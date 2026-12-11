@@ -2,6 +2,8 @@ name: Build APK & Web
 on:
   push:
     branches: [ main ]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,7 +14,12 @@ jobs:
           channel: 'stable'
       - run: flutter pub get
       - run: flutter build apk --release
+      - run: flutter build web --release --base-href "/tu_dien_nhat-app/"
       - uses: actions/upload-artifact@v4
         with:
           name: TuDienNhat-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web

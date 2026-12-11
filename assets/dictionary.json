@@ -21894,7 +21894,16 @@
     "hiragana": "BÀI 3 - 限定・日限定・付加",
     "romaji": "",
     "meaning": "Nếu hội nghị hòa bình thế giới được tiến hành ở Nhật thì ngoài 広島 và 長崎",
-    "example": "[Shinkanzen Ngữ pháp N1 - Trang 7]\n今、こんな素晴らしい色使いの染色ができる人は、彼をおいてほかには\nいない。\n日本で世界的な平和会議を行うなら、広島か長崎をおいてほかに候補地\nは考えられない。\nNếu hội nghị hòa bình thế giới được tiến hành ở Nhật thì ngoài 広島 và 長崎\nthì tôi không thể nghĩ đến một địa điểm nào khác.\n② ～ならでは\nれば実現できない。」. Thông thường, sử dụng mẫu câu 「～ならではの…\nだ・～ならではだ」\nN + ならでは\nアリティーがある\nQuả thực sự là buổi biểu diễn vủa diễn viên ca vũ kịch Ichinosuke. Có được sự\nすよ。\nNhất định phải thử lên thuyền buồm 1 lần, thấy được không? Trải nghiệm này"
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 7]\n今、こんな素晴らしい色使いの染色ができる人は、彼をおいてほかには\nいない。\n日本で世界的な平和会議を行うなら、広島か長崎をおいてほかに候補地\nは考えられない。\nNếu hội nghị hòa bình thế giới được tiến hành ở Nhật thì ngoài 広島 và 長崎\nthì tôi không thể nghĩ đến một địa điểm nào khác."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～ならでは",
+    "hiragana": "BÀI 3 - 限定・日限定・付加",
+    "romaji": "",
+    "meaning": "れば実現できない。」. Thông thường, sử dụng mẫu câu 「～ならではの…",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 7]\nれば実現できない。」. Thông thường, sử dụng mẫu câu 「～ならではの…\nだ・～ならではだ」\nN + ならでは\nアリティーがある\nQuả thực sự là buổi biểu diễn vủa diễn viên ca vũ kịch Ichinosuke. Có được sự\nすよ。\nNhất định phải thử lên thuyền buồm 1 lần, thấy được không? Trải nghiệm này"
   },
   {
     "type": "grammar",
@@ -21920,7 +21929,556 @@
     "kanji": "〜もさることながら",
     "hiragana": "BÀI 3 - 限定・日限定・付加",
     "romaji": "",
+    "meaning": "Những cuốn sách mà tác giả này viết thì ngoài cảm giác nhạy bén thì cách vận",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 9]\nN + もさることながら\nれた語彙と分の運び方が素晴らしい。\nNhững cuốn sách mà tác giả này viết thì ngoài cảm giác nhạy bén thì cách vận\nぐい引っ張っていく。\nAnh ấy thì ngoài nhân cách thì bằng sự vận dụng đầu óc linh hoạt cũng thúc"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～なり…なり",
+    "hiragana": "BÀI 4 - 例示",
+    "romaji": "",
+    "meaning": "Con cá này, tôi đã câu được. Nướng hay hầm rồi ăn thử xem.",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 10]\n1. 昼休みは４０分しかないだから、おにぎりなり、サンドイッチなり\n何か買って早く食べたほうがいい。\n2. この魚、僕が釣ったんだ。焼くなり煮るなりして食べてみて。\nCon cá này, tôi đã câu được. Nướng hay hầm rồi ăn thử xem."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～であれ…であれ・～であろうと…であろうと",
+    "hiragana": "BÀI 4 - 例示",
+    "romaji": "",
+    "meaning": "Mẫu ngữ pháp N1 (BÀI 4 - 例示)",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 10]\n1. 地震であれ火事であれ、緊急の場合に冷静になれる人は少ないだろ\nう。\n2. ビールであろうとワインであろうと、酒は酒だ。運転前に絶対飲ん\nではいけません。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～といい…～といい",
+    "hiragana": "BÀI 4 - 例示",
+    "romaji": "",
+    "meaning": "Con côn trùng này nói về màu sắc hay hình dạng thì thực sự quá giống lá cây.",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 11]\n1. この映画は映像の美しさといい音楽の素晴らしさといい、最高の作\n品だ。\n2. この虫は色といい形といい、木の葉にそっくりだ\nCon côn trùng này nói về màu sắc hay hình dạng thì thực sự quá giống lá cây."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～といわず…～といわず",
+    "hiragana": "BÀI 4 - 例示",
+    "romaji": "",
+    "meaning": "Bởi vì nuôi chó trong nhà cho nên bất kể hành lang hay trong phòng lông chó",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 11]\n1. 砂浜で遊んでいた子供たちは、手といわず足といわず全身砂だらけ\nだ。\nが落ちている。\nBởi vì nuôi chó trong nhà cho nên bất kể hành lang hay trong phòng lông chó\n出て働いている。\nLà nhân viên kinh doanh như anh Shinada thì bất kể ngày thường hay cuối tuần"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～いかんだ",
+    "hiragana": "BÀI 5 - 関連・無関係",
+    "romaji": "",
+    "meaning": "態度,...Vế sau là câu văn mang ý nghĩa có nhiều khả năng thay đổi hoặc quyết",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 12]\n態度,...Vế sau là câu văn mang ý nghĩa có nhiều khả năng thay đổi hoặc quyết\nđịnh vấn đề.Vế sau có khả năng dễ thay đổi, chuyển biến lớn\nんだ。.\nGiải vô địch thế giới có thể được tổ chức ở quốc gia này hay không là tùy thuộc"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～いかんにかからわず・～いかんによらず・～いかんをとわず",
+    "hiragana": "BÀI 5 - 関連・無関係",
+    "romaji": "",
     "meaning": "Việc gì đó được thành lập mà không phụ thuộc,ảnh hưởng bởi N.",
-    "example": "[Shinkanzen Ngữ pháp N1 - Trang 9]\nN + もさることながら\nれた語彙と分の運び方が素晴らしい。\nNhững cuốn sách mà tác giả này viết thì ngoài cảm giác nhạy bén thì cách vận\nぐい引っ張っていく。\nAnh ấy thì ngoài nhân cách thì bằng sự vận dụng đầu óc linh hoạt cũng thúc\n1. ～なり…なり\n1. 昼休みは４０分しかないだから、おにぎりなり、サンドイッチなり\n何か買って早く食べたほうがいい。\n2. この魚、僕が釣ったんだ。焼くなり煮るなりして食べてみて。\nCon cá này, tôi đã câu được. Nướng hay hầm rồi ăn thử xem.\n2. ～であれ…であれ・～であろうと…であろうと\n1. 地震であれ火事であれ、緊急の場合に冷静になれる人は少ないだろ\nう。\n2. ビールであろうとワインであろうと、酒は酒だ。運転前に絶対飲ん\nではいけません。\n3.～といい…～といい\n1. この映画は映像の美しさといい音楽の素晴らしさといい、最高の作\n品だ。\n2. この虫は色といい形といい、木の葉にそっくりだ\nCon côn trùng này nói về màu sắc hay hình dạng thì thực sự quá giống lá cây.\n4. ～といわず…～といわず\n1. 砂浜で遊んでいた子供たちは、手といわず足といわず全身砂だらけ\nだ。\nが落ちている。\nBởi vì nuôi chó trong nhà cho nên bất kể hành lang hay trong phòng lông chó\n出て働いている。\nLà nhân viên kinh doanh như anh Shinada thì bất kể ngày thường hay cuối tuần\n1. ～いかんだ\n態度,...Vế sau là câu văn mang ý nghĩa có nhiều khả năng thay đổi hoặc quyết\nđịnh vấn đề.Vế sau có khả năng dễ thay đổi, chuyển biến lớn\nんだ。.\nGiải vô địch thế giới có thể được tổ chức ở quốc gia này hay không là tùy thuộc\n2.～いかんにかからわず・～いかんによらず・～いかんをとわず\nÝ nghĩa: Việc gì đó được thành lập mà không phụ thuộc,ảnh hưởng bởi N.\nN (の) +いかんにかからわず・いかんによらず\nN の +いかんを問わず\nおりません。\nBất kể nội dung gì, những câu hỏi liên quan đến thông tin cá nhân thì không trả\nまった。\nBất chấp kết quả trận đấu ngày mai, việc không thể giành chức vô địch đã được\n3.～をものともせず（に）\nN+をものともせず（に）\nった。\nMẹ đã thật mạnh mẽ. Không đầu hàng với bản án căn bệnh ung thư mà có\n1. 家族の心配をよそに、子供は退院したその日から友達と遊びに出か\nけた。\n2. 住民たちの抗議行動をよそに、ダムの建設計画が進められている。\nHoàn toàn không bận tâm đến hành động phản đối của người dân, kế hoạch xây\n5.～ならいざしらず\nđoan (神、赤ん坊、大昔). Vế sau là câu văn đưa ra những ví dụ trái ngược\nhoàn toàn để bày tỏ một cách rõ ràng quan điểm bất mãn.\nN ・Vthông thường +の (A な-なの・N-なの) + ならいざしらず\nなんて許せない。\nNếu là khách sạn rẻ tiền thì không nói làm gì, đằng này khách hạng hạng nhất\n使わないよ。\nNếu là thời của ông bà thì không nói làm gì, thời buổi bây giờ chẳng ai dùng\n1.～んばかりだ\nV ない +んばかりだ    例外：する→せん\nCách dùng: Gắn vào nguyên mẫu vào những mẫu câu hội thoại như 「か\nえれ」「だめだ」(có trường hợp không dùng ngoặc 「」)。Sử dụng trong\nケーキを買って帰ったら、「待ってました」とばかり、みんながテーブ\nルに集まった。\n子供はもう歩けないとばかりに、この場にじゃがみ込んでしまった。\nĐứa trẻ đã ngồi bệt xuống chỗ đó giống như là muốn nói “Không thể nào đi bộ\nいろいろな意見を言った。\nCuộc họp trao đổi ý kiến về kế hoạch khai thác, xây dựng đã được tổ chức.\n3.～ともなく・～ともなしに\n★Cách sử dụng thứ nhất:\nCách dùng: Kết hợp với các động từ có ý chí trong giới hạn như 見る、\n聞く、待つ, tuy nhiên biểu hiện cho sự việc là tiến hành hành động đó một\nV từ điển + ともなく・ともなして\nた。\nKhông định xem ti vi nhưng khi vô tình xem thì rất bất ngờ khi thấy người bạn\nどこからともなく、おいしそうなカレーのにおいがしている。\nKhông biết là từ chỗ nào nhưng nghe được mùi cà ri có vẻ rất ngon.\nだれともなく、熊田さんのことをクマちゃんとあだ名で呼び始めた。\nKhông biết là do ai nhưng mọi người đã bắt đầu gọi chị Kumada với biệt danh\n4.～ながらに（して）\nV ます・N + ながらに（して）\ngiảm cường độ như どうも、少し、ともすれば,...\nV từ điển/ない・N_の +きらいがある\n1. 彼はどうも物事を悲観的に考えるきらいがある。\nAnh ấy có tật là luôn suy nghĩ bi quan về mọi thứ.\n2. うちの部長は自分と違う考え方を認めようとしないきらいがある。\nÔng trưởng phòng của tôi có tật là không bao giờ chấp nhận cách suy nghĩ khác\n1. ～がてら\nsự chuyển động như 散歩、買い物、...\nNdanh động từする +V ます  +がてら\n1. 散歩がてらちょっとパンを買いに行ってきます。\nNhân tiện đi tản bộ di mua bánh mì luôn.\n2. 花火を見物がてら一度うちへもおいでください\nNhân tiện đi xem pháo hoa hãy ghé về nhà một lần.\n2. ～かたがた\nNdanh động từ  する+かたがた\n1. 彼は教師の仕事をするかたわら小説を書いている。\nAnh ấy vừa làm công việc giáo viên vừa viết tiểu thuyết.\n2. 私は会社勤務のかたわら子供たちにサッカーを教えています。\nTôi vừa làm việc tại công ty vừa dạy bóng đá cho bọn trẻ.\n1. ～ところを\n1. すぐにご報告しなければならないところを遅くなってしまって申し\n訳ありません。\nか。\nĐột nhiên thế này thành thật xin lỗi. Tôi có thể ghé qua chỗ anh một chút được\n1. 安静していれば誤解されないものを、彼の強引なやり方がいつも誤\n解を招く。\n2. 一言声でかけてくれれば手伝ったものを。\nNếu nói với tôi một tiếng thì đã giúp rồi đằng này…\n3. ～とはいえ\n1. ダイエット中とはいえ、出されたごちそうに手をつけないなんて失\n礼だと思う。\n2. まだ締め切りまで時間があるとはいえ、早めに完成させておいたほ\nうがいい。\nN・V thông thường + といえども\n2. いかに困難な状況にあったといえども、罪を犯したことは許さない。\nCho dù ở trong hoàn cảnh khó khăn đến thế nào đi chăng nữa thì cũng không\n5. ～と思いきや\n1. 試験問題は簡単だったので、満点を取れたと思いきや、名前を書く\nのを忘れて０点にされてしまった。\n2. あの政党は選挙で圧勝したので、長く政権が続くかと思いきや、た\nちまち支持率が落ち、一年ともたなった。\n1.～とあれば\nN ・V thông thường + とあれば\nV た +ら最後・が最後\nう。\nBởi vì anh của tôi là người nghiện rượu nên nếu mà bắt đầu uống là sẽ uống\n3.～ようでは\n小さな失敗をいちいち気にするようでは、この会社ではやっていけない\nよ。\nああ、僕は忘れっぽくて困る。こんなにすぐ忘れるようでは、この先の\nことが心配だ\n4. ～なしに（は）・～なしでは・なくして（は）\n資金を確保することなしには、どんな計画も実行できない。\nNếu không bảo đảm được tiền vốn thì bất cứ kế hoạch gì cũng không thể thực\n5. ～くらいなら\n満員のバスに乗るくらいなら、駅まで25 分歩く方がいい。\nSo với việc phải lên xe buýt chật ních người thì thà đi bộ 25 phút đến nhà ga\nす。\nCái áo đó, bỏ hả. Thay vì bỏ hãy cho tôi. Tôi mặc.\n1.～（よ）うと（も）・（よ）うが\nHoặc thường kết hợp với các từ như: たとえ、いかに biết bao, どんなに\nV-う・よう形・イ形かろう・な形/ N -だろう/であろう + と（も）が\nV II, III → V từ điển / ます + まい\nする→するまい・すまい\n1. 田中先生は、学生たちが理解しようするまいと、どんどん難しい話\nを続けた。\n2. 雨が降ろうが降るまいが、サッカーの練習に休みはない。\nKhông cần biết trời có mưa hay không nhưng buổi luyện tập bóng đá không\n3. ～であれ・～であろと\nN・từ hỏi + であれ・であろうと\n4. ～たところで\nÝ nghĩa: Cho dù thử làm・Cho dù trạng thái trở nên thế nào đi nữa thì\ncũng vô ích, vô nghĩa.\nに、いまさら\nV た + ところで\n1. 今さら駆けつけたところで、もう会議は終わっているだろう。\nNgay lúc này dù có lao vào thì chắc là hội nghĩ cũng kết thúc.\n2. どんなに説明したところで、私の気持ちは分かってもらえないだろ\nう。\n5. ～ば～で、～なら～で・～たら～たで\nA いければ+ A いい+で\nA いかったら+ A いかった+で\nA ななら+ A な+で\nBAI 11_目的・手段\n1.〜べく\nV từ điển + べく\nする→するべく・すべく\n2. 新型の機械を購入するべく、社長はいろいろ調べている。\nMuốn mua máy móc có kiểu dáng mới nên giám đốc đang nghiên cứu rất nhiều.\n3. 介護ロボットを開発すべく、私たちは今日も実験を続ける。\nMuốn phát triển robot chăm sóc con người nên hôm nay chúng tôi cũng phải\nV ない +んがため（に）\nする→せんがため（に）\nんがために、そうするのである。\nNhìn thấy sư tử ăn thịt ngựa vằn thì thật tàn bạo nhưng vì sự sống nên sư tử\n3. 〜をもって\n2. 何をもって人の価値を評価するかは難しい問題だ。\nĐánh giá giá trị con người dựa trên phương diện nào đó là vấn đề rất khó khăn\n3. 最新の医療技術をもってすれば、人はさらに寿命を延ばせるだろう。\nNếu sử dụng các kĩ thuật trị liệu tiên tiến thì tuổi thọ của con người sẽ được kéo\nBAI 12_原因・理由\n1.〜ばこそ\nThể điều kiện ば + そこ\nに注意しなさい。\nChính vì có sức khỏe thì mới có thể thách thức với mọi việc lớn. Trước tiên thì\n1. 久しぶりの快晴の連休とあって、行楽地はどこも人でいっぱいだっ\nた。\n2. その女優は初めて映画の主役を務めるとあって、とても緊張してい\nる様子だ。\n3. 〜ではあるまいし\n1. 子供ではあるまいし、眠かったり空腹だったりするだけでそんなに\n不機嫌な顔をするものではない\n2. あなたは悪かったわけではあるまいし、そんなに自分を責めること\nはないよ。\nればなりません。\nChính vì đã hẹn là giải quyết vấn đề này vào cuối tháng 5 nên bằng mọi giá\n出なければ。。。\nChính vì lúc nào cũng nhận được sự giúp đỡ nên lần này phải để tôi giúp.\n5. ～ゆえ（に）\n1. 慣れないことゆえ、数々の不手際、どうぞお許してください。\nBởi vì chưa quen nên có nhiều cái còn vụng về xin thứ lỗi.\n2. 理想ばかり申し上げたゆえ、実践が伴わないと思われたかもしれま\nせん.\nBAI 13_可能・不可能・禁止\n1.〜にかたくない（難くない）\nN danh động từ・V từ điển + にかたくない\nい。\nNếu nhìn vào tác phẩm đã hoàn thành thì dễ dàng suy đoán được rằng anh sự nổ\nkhả năng. 「～に～ない」thì thường thể hiện sự tình mang tính tâm lý,\n「（よ）うにも～ない」thì thường thể hiện sự tình mang tính sự vật, sự việc.\nV từ điển + に + thể phủ định của động từ thể khả năng\nV_う・よう形 +にも+ thể phủ định của động từ thể khả năng\nっている。\nĐã nhận được rất nhiều rau nhưng không thể ăn hết. Vứt thì không thể vứt nên\n3.〜て（は）いられない\nV_て +はいられない\nVí dụ:\n1. やると決めたら、。のんびりしてはいられない。今すぐ準備を始め\nよう。\n2. あれだけひどいことを言われて、私も黙っていられなかった。\nChỉ có vậy thôi mà bị mắng té tát như thế thì tôi cũng không thể im lặng được.\n4.〜べくもない\nV từ điển + べくもない\nする→するべく・すべく\n1. その絵が偽物であることなど、素人の私は知るべくもなかった。\nViệc bức tranh đó là đồ giả thì người nghiệp dư như tôi không thể biết được.\n2. 状況から見て、この男は犯人であることは否定すべくもない事実で\nあろう。\n5.〜べからず・べからざる\nCách dùng:～べからず: thông báo, biển báo. ～べからざる: văn nói\ncứng\nV từ điển +べからず\nV từ điển +べからざる +N\n1. 「工事現場の張り紙」危険。立ち入るべからず。\n「Trên tờ giấy dán ở công trường đang thi công」Nguy hiểm. Cấm vào.\n2. 経営者にとって決断力は欠くべきらざるものである。\nSự quyết đoán thì không thể thiếu đối với người kinh doanh.\n6.〜まじき\nV từ điển +まじき +N\n2. これは、子を持つ親として許すまじき犯罪である。\nĐây là hành vi phạm tội không thể tha thứ được đối với những người cha mẹ đã\nBAI 14_話題・評価の基準\n1.〜ときたら\n1. 最近の若い人ときたら、言葉の使い方を知らない。\nNếu mà nhắc đến những người trẻ tuổi dạo gần đây thì không biết cách sử dụng\nCách dùng: Đi kèm với những từ thể hiện giai đoạn tiến triển (中学生、\n部長) hoặc thể hiện trường hợp đặc biệt (祭り、正月). Chủ ngữ thường đi kèm\nvới 「も」để thể hiện cảm giác thay đổi như ví dụ ①. Vế sau thể hiện khi đạt\nđến một giai đoạn nhất định thì trạng thái đương nhiên sẽ trở nên như thế.\nN + ともなると・ともなれば\nVí dụ:\n1. 子供も小さいときは素直だが、中学生ともなると、親の言うことを\n聞かなくなる\n2. 人間50 歳ともなれば、親の介護や自分の老後のことを考え始める。\nCon người khi mà đến 50 tuổi thì bắt đầu nghĩ đến việc chăm sóc cho bố mẹ\n3.〜ともあろう\nN + ともなろう + N\n学会の会長ともあろう人は、最近の研究テーマについてしっかり把握し\nておくべきだ。\n4.〜たるもの（は）\nN + たるもの\nばならない。\nVới vai trò là người kinh doanh thì phải nắm được chế độ bảo hiểm xã hội và\n5.〜なりに\nứng với trạng thái đó. Ví dụ ②「それなり」thường được sử dụng\nN・V thông thường (A な bỏ な) + なりに\n1. あの子も子供なりに親のことを心配して気を遣っているのだ。\nĐứa bé đó thì lo lắng cho bố mẹ nó theo cách của một đứa trẻ.\n2. 少し傷があっても、この作家の作った皿ならそれなりの価値は十分\nある。\nBAI 15_比較対照\n1.～にひきかえ\nかえ\n私は何とだらしないのだろう。\nMặc dù trong thời kì khó khăn thì so với nhân vật chính cố gắng để sống thì có\nのだ。\nSo với người chị luôn gọn gàng sạch sẽ người em thì lúc nào cũng bừa bãi. Thật\nthì những việc khác・những việc bây giờ có mức độ cao hơn.\n去年は猛暑で連日気温が33 度を超えたが、今年は去年にもまして暑さ\nが厳しい。\n結婚式の日の彼女は、いつにもまして美しかった。\nCô ấy vào ngày cưới thì đẹp hơn bao giờ hết.\n3.～ないまでも\nまでも・とは言わないまでも」thì kết hợp với danh từ như ví dụ ②.\nV ない + までも\nプロにはなれないまでも、演戯はずっと続けていくつもりだ。\nCho dù không thể trở thành chuyên nghiệp nhưng tôi tôi dự định sẽ tiếp tục mãi\nBAI 16_結末・最終の状態\n1.〜に至って・～に至っても\ntiến triển đó thì sẽ trở nên như thế nào, sau 「～に至っても」thể hiện sự tình\ncho dù với sự tiến triển đó thì cũng sẽ không trở nên như thế nào.\nN・V từ điển +に至って・に至っても\nいたのだ。\nCho đến khi có người chết thì quốc gia mới bắt đầu nhận ra sự nghiêm trọng\nN+に至っては\nの支店が閉店した。\nCác trung tâm thương mai liên tiếp đóng cửa. Ví dụ như đến trung tâm thương\n回目だ。\nMỗi năm, các tỉnh này đều phải chịu thiệt hại do lũ lụt. Ví dụ như 長崎県 thì\n3.〜始末だ\nvới những từ nhấn mạnh kết cục (ついに、とうとう、～まで)\nV từ điển + 始末だ\n1. おいは遊んでばかりいてまじめに働きもせず、とうとう会社を辞め\nてしまう始末だ。\n2. 田中さんはお酒を飲んで大きな声でしゃべり続けた後で、ついに泣\nき出す始末だった。\nAnh 田中 thì sau khi liên tục uống rượu, nói chuyện lớn tiếng cuối cùng đã bật\nkhóc.\n4.〜つぱなしだ\nV ます+ っぱなしだ\n1.〜たりとも...ない\nたりとも」\n1 từ chỉ đơn vị + たりとも...ない\n1. あなたのことは１日たりとも忘れたことはありません。\nNhững chuyện của bạn thì1 ngày tôi cũng không quên.\n2. 何人たりともこの神聖な場所に立ち入ることは許されていない。\nDù bất cứ ai cũng không được phép đi vào khu vực linh thiêng này.\n2.〜すら\nN(trợ từ) +すら\nられない。\nCái này là hư hỏng mà thậm chí chuyên gia thì việc sửa cũng rất khó khăn.\n3.〜だに\nく,...\nN (trợ từ)・V từ điển +だに\n1. 病気が広まって１００万人もの人が死ぬなど、想像するだに恐ろし\nい。\n2. まさか私が歌手としてステージに立つなんて、夢にだに思わなかっ\nた。\n4.〜にして\nÝ nghĩa: Phù hợp・không phù hợp với điều kiện đặc biệt, giai đoạn cuối.\nN + にして\nた。\nSau khi kết hôn đã muốn có con liền nhưng phải đến năm thứ 8 thì cuối cùng\nがないだろう。\nCho đến người chuyên nghiệp còn thất bại. Cậu không làm tốt được thì cũng\n5.〜あっての\nN + あっての + N\nない。\nBuổi thành hôn này cũng nhờ có anh ấy, nếu mà không có anh ấy không thể\nらする」 dùng với giá cả, 「～からの」dùng với người.\nN + あっての + N\n1. ２トンからあるこの岩を、昔の人はどうやって運んだんだろう。\nNgày xưa, không biết bằng cách nào mà người ta có thể vận chuyển được tảng\n1.〜までもない\n1. このぐらいの雨なら、傘をさすまでもない。\nNếu mà mưa cỡ này thì không cần thiết phải mở dù.\n2. 確認するまでもないことですが、明日の場所集合は駅前の広場です。\nKhông cần thiết phải xác nhận đâu, chỗ tập trung ngày mai là quảng trường\n1. その日に全部作業が終わらなければ、次の日に続きをやるまでだ。\nNếu ngày hôm đó toàn bộ công việc không hoàn tất thì phải tiếp tục vào ngày\n1. お褒めの言葉をいただきましたが、私はただ自分のするべきことを\nしたまでです。\n2. 先日のメールは、あなたの発言が気になったから一言書き添えたま\nでで、他意はありません。\n3.〜ばそれまでだ\nCách dùng:Thường sử dụng dưới dạng 「～でも...ばそれまでだ」.\nNhư ví dụ ②「と言われればそれまでだ」là cách nói thường được sử dụng.\nV khả điều kiện ば + それまでだ\nをやろう。\nCon người nếu mà chết đi thì sẽ chấm dứt. Trong lúc còn sống thì muốn làm gì\nはなんとなく好きになれない。\nNếu bị nói rằng có vấn đề về sở thích thì chịu nhưng tôi thì không thể thích nội\n4.〜には当たらない\nVtừ điển ・N động từ する + には当たらない\nVí dụ:\n1. 山田さんは通勤に１時間半かかるそうだが、驚くにはあたらない。\nそれは日本では珍しくない。\n2. 今度の大会での成績を悲観するには当たりません。これから先、チ\nャンスはまだたくさんあります。\n5.〜でなくてなんだろう（か）\nCách dùng:Thể hiện cảm xúc như: 感動 cảm động, 嘆きnỗi đau buồn, 称\n賛 sự hâm mộ,...Đi kèm với những từ ngữ thể hiện ý nghĩa hơi quá một chút.\nN + でなくてなんだろう（か）\nVí dụ:\n1. 毎日仕事が楽しくて仕方がない。これそれ天職でなくてなんだろう。\nMỗi ngày, chỉ biết vui vẻ với công việc. Nếu đây không phải là công việc phù\nなんだろうか。\nCó thể trình diễn hoàn hảo được ca khúc mà chỉ nghe qua một lần, anh ấy mà\n1.〜に足る\nphủ định thì 「～にたらない」không chỉ đứng sau danh từ mà còn thể hiện\nthể phủ định ở cuối câu như ví dụ ②. Cụm từ 「取るに足らない」trong ví dụ\n③ là cách nói thường được sử dụng, có ý nghĩa là 「取り上げる評価がない」\nV từ điển・N_する+ に足る\n1. 次の首相は国民の代表と言うに足る人物であってほしい。\nThủ tướng tiếp theo thì tôi hy vọng rằng là người xứng đáng nói chuyện với đại\n2.〜に耐える・～に耐えない\nÝ nghĩa:  Được・Không được đánh giá tốt khi mà chỉ dựa vào điều đó.\nKhông thể chịu được tình trạng tồi tệ.\nV từ điển・N_する+ 〜に耐える\n2. 人の悪口は聞くに堪えない。\nLời nói xấu xa thì rất khó nghe.\n3.〜といったらない\ncách thêm 「さ」vào tính từ. Có trường hợp lược bỏ 「ない」giống như ví dụ\n②.\nイ形い・な形（だ）・N + といったらない\nーズだし。。。\nGã đó lôi thôi không diễn tả nỗi. Đồ đạc thì hay làm mất, thời gian thì chậm\nっとまた行きたい。\nCảnh sắc nhìn từ đỉnh núi Phú Sĩ thì đẹp không nói nên lời. Lúc nào đó nhất\n1. 最近友達はみんな忙しいのか、だれからも連絡がなく、寂しい限り\nだ。\n5.〜極まる・～極まりない\nCách dùng:Thường dùng chung với những tính từな (dạng Hán tự, không\nphải ひらがな) có ý nghĩa đánh giá xấu, không tốt. Bằng cách nói thường hay\ndùng như ví dụ ③「感極まる」thể hiện sự cảm động mạnh một cách nhất thời.\nな形な+ 極まる\nな形(なこと)・い形(いこと) + 極まりない\n涙を流した。\nTuyển thủ đó cuối cùng đã giành được chức vô địch lần đầu tiên, quá xúc động\nThể thông thường (な形（だ）・名（だ）)+とは\nVí dụ:\n1. 鳥の足が２本であることさえ知らない子供がいるとは驚きだ。\nViệc có những đứa trẻ không biết những việc cỡ như chim có 2 chân thì làm\n行き止まりとは。。。\nVì nghe là phía trước có con thác nên đã chạy đến như thế này rồi vậy mà đến\n1.〜てやまない\nnhư 願う、期待する、愛する...Không sử dụng đối với những động từ thể\nhiện cảm xúc nhất thời như 失望する、腹を立てる,... Chủ ngữ thì thường là\n1. この写真に写っているのは私が愛してやまないふるさとの風景だ。\nNhững hình ảnh được chụp trong bức ảnh này là phong cảnh ở quê nhà nơi tôi\n謝、感激、同情,...Chủ ngữ thì thường là ngôi thứ nhất nhưng không có nêu ra\ntrong câu.\nV た + きり\n2. 田中君はこのような賞を受けたことは、友達である私も喜びに耐え\nません。\n3.〜ないではすまない・～ずにはすまない\n1. 人の心を傷つけてしまったなら、謝らないではすまない。\nNếu lỡ gây tổn thương cho người khác thì không xin lỗi là không xong.\n2. 家のお金を黙って持ち出したなんて、親に知られたらしかられない\nではすまないぞ。\n4.〜ないではおかない・～ずにはおかない\nV ない +ではおかない\nV ない +ずにはおかない *以外 する→せず\n1. あの話はやはり嘘だったと、絶対に白状させないではおかないぞ。\nQuả nhiên câu chuyện đó là bịa đặt, tuyệt đối nếu không thú nhận là không\nを感じだ。\nTừ lời nói của cảnh sát trưởng, tôi cảm nhận được quyết tâm nhất định phải bắt\n5.〜禁じ得ない\n1. 生々しい戦争の傷跡を目の当たりにし、涙を禁じ得なかった。\nTrực tiếp thấy được vết thương chiến tranh một cách chân thực nhất nên đã\n6.〜を余儀なくされる／～を余儀なくさせる\nCách dùng:Chủ ngữ của 「〜を余儀なくされる」là người, chủ ngữ của\n「～を余儀なくさせる」là sự tình, không phải con người.\nV + を余儀なくされる／～を余儀なくさせる\nTuyển thu 中川 tuy còn trẻ nhưng những chấn thương liên tiếp khiến cho anh\nấy buộc phải giải nghệ.\n2. 彼は病気で入院を余儀なくされている間に、この小説を執筆した。\nAnh ấy trong thời gian buộc phải nhập viện vì bệnh tình thì đã viết nên cuốn"
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 12]\nÝ nghĩa: Việc gì đó được thành lập mà không phụ thuộc,ảnh hưởng bởi N.\nN (の) +いかんにかからわず・いかんによらず\nN の +いかんを問わず\nおりません。\nBất kể nội dung gì, những câu hỏi liên quan đến thông tin cá nhân thì không trả\nまった。\nBất chấp kết quả trận đấu ngày mai, việc không thể giành chức vô địch đã được"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～をものともせず（に）",
+    "hiragana": "BÀI 5 - 関連・無関係",
+    "romaji": "",
+    "meaning": "Mẹ đã thật mạnh mẽ. Không đầu hàng với bản án căn bệnh ung thư mà có",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 13]\nN+をものともせず（に）\nった。\nMẹ đã thật mạnh mẽ. Không đầu hàng với bản án căn bệnh ung thư mà có\n1. 家族の心配をよそに、子供は退院したその日から友達と遊びに出か\nけた。\n2. 住民たちの抗議行動をよそに、ダムの建設計画が進められている。\nHoàn toàn không bận tâm đến hành động phản đối của người dân, kế hoạch xây"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～ならいざしらず",
+    "hiragana": "BÀI 5 - 関連・無関係",
+    "romaji": "",
+    "meaning": "đoan (神、赤ん坊、大昔). Vế sau là câu văn đưa ra những ví dụ trái ngược",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 14]\nđoan (神、赤ん坊、大昔). Vế sau là câu văn đưa ra những ví dụ trái ngược\nhoàn toàn để bày tỏ một cách rõ ràng quan điểm bất mãn.\nN ・Vthông thường +の (A な-なの・N-なの) + ならいざしらず\nなんて許せない。\nNếu là khách sạn rẻ tiền thì không nói làm gì, đằng này khách hạng hạng nhất\n使わないよ。\nNếu là thời của ông bà thì không nói làm gì, thời buổi bây giờ chẳng ai dùng"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～んばかりだ",
+    "hiragana": "BÀI 6 - 様子",
+    "romaji": "",
+    "meaning": "Cách dùng: Gắn vào nguyên mẫu vào những mẫu câu hội thoại như 「か",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 15]\nV ない +んばかりだ    例外：する→せん\nCách dùng: Gắn vào nguyên mẫu vào những mẫu câu hội thoại như 「か\nえれ」「だめだ」(có trường hợp không dùng ngoặc 「」)。Sử dụng trong\nケーキを買って帰ったら、「待ってました」とばかり、みんながテーブ\nルに集まった。\n子供はもう歩けないとばかりに、この場にじゃがみ込んでしまった。\nĐứa trẻ đã ngồi bệt xuống chỗ đó giống như là muốn nói “Không thể nào đi bộ\nいろいろな意見を言った。\nCuộc họp trao đổi ý kiến về kế hoạch khai thác, xây dựng đã được tổ chức."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～ともなく・～ともなしに",
+    "hiragana": "BÀI 6 - 様子",
+    "romaji": "",
+    "meaning": "★Cách sử dụng thứ nhất:",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 16]\n★Cách sử dụng thứ nhất:\nCách dùng: Kết hợp với các động từ có ý chí trong giới hạn như 見る、\n聞く、待つ, tuy nhiên biểu hiện cho sự việc là tiến hành hành động đó một\nV từ điển + ともなく・ともなして\nた。\nKhông định xem ti vi nhưng khi vô tình xem thì rất bất ngờ khi thấy người bạn\nどこからともなく、おいしそうなカレーのにおいがしている。\nKhông biết là từ chỗ nào nhưng nghe được mùi cà ri có vẻ rất ngon.\nだれともなく、熊田さんのことをクマちゃんとあだ名で呼び始めた。\nKhông biết là do ai nhưng mọi người đã bắt đầu gọi chị Kumada với biệt danh"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～ながらに（して）",
+    "hiragana": "BÀI 6 - 様子",
+    "romaji": "",
+    "meaning": "giảm cường độ như どうも、少し、ともすれば,...",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 17]\nV ます・N + ながらに（して）\ngiảm cường độ như どうも、少し、ともすれば,...\nV từ điển/ない・N_の +きらいがある\n1. 彼はどうも物事を悲観的に考えるきらいがある。\nAnh ấy có tật là luôn suy nghĩ bi quan về mọi thứ.\n2. うちの部長は自分と違う考え方を認めようとしないきらいがある。\nÔng trưởng phòng của tôi có tật là không bao giờ chấp nhận cách suy nghĩ khác"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～がてら",
+    "hiragana": "BÀI 7 - 付随行動",
+    "romaji": "",
+    "meaning": "sự chuyển động như 散歩、買い物、...",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 18]\nsự chuyển động như 散歩、買い物、...\nNdanh động từする +V ます  +がてら\n1. 散歩がてらちょっとパンを買いに行ってきます。\nNhân tiện đi tản bộ di mua bánh mì luôn.\n2. 花火を見物がてら一度うちへもおいでください\nNhân tiện đi xem pháo hoa hãy ghé về nhà một lần."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～かたがた",
+    "hiragana": "BÀI 7 - 付随行動",
+    "romaji": "",
+    "meaning": "Ndanh động từ  する+かたがた",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 18]\nNdanh động từ  する+かたがた\n1. 彼は教師の仕事をするかたわら小説を書いている。\nAnh ấy vừa làm công việc giáo viên vừa viết tiểu thuyết.\n2. 私は会社勤務のかたわら子供たちにサッカーを教えています。\nTôi vừa làm việc tại công ty vừa dạy bóng đá cho bọn trẻ."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～ところを",
+    "hiragana": "BÀI 8 - 逆接",
+    "romaji": "",
+    "meaning": "Đột nhiên thế này thành thật xin lỗi. Tôi có thể ghé qua chỗ anh một chút được",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 19]\n1. すぐにご報告しなければならないところを遅くなってしまって申し\n訳ありません。\nか。\nĐột nhiên thế này thành thật xin lỗi. Tôi có thể ghé qua chỗ anh một chút được\n1. 安静していれば誤解されないものを、彼の強引なやり方がいつも誤\n解を招く。\n2. 一言声でかけてくれれば手伝ったものを。\nNếu nói với tôi một tiếng thì đã giúp rồi đằng này…"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～とはいえ",
+    "hiragana": "BÀI 8 - 逆接",
+    "romaji": "",
+    "meaning": "N・V thông thường + といえども",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 20]\n1. ダイエット中とはいえ、出されたごちそうに手をつけないなんて失\n礼だと思う。\n2. まだ締め切りまで時間があるとはいえ、早めに完成させておいたほ\nうがいい。\nN・V thông thường + といえども\n2. いかに困難な状況にあったといえども、罪を犯したことは許さない。\nCho dù ở trong hoàn cảnh khó khăn đến thế nào đi chăng nữa thì cũng không"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～と思いきや",
+    "hiragana": "BÀI 8 - 逆接",
+    "romaji": "",
+    "meaning": "Mẫu ngữ pháp N1 (BÀI 8 - 逆接)",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 21]\n1. 試験問題は簡単だったので、満点を取れたと思いきや、名前を書く\nのを忘れて０点にされてしまった。\n2. あの政党は選挙で圧勝したので、長く政権が続くかと思いきや、た\nちまち支持率が落ち、一年ともたなった。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～とあれば",
+    "hiragana": "BÀI 9 - 条件",
+    "romaji": "",
+    "meaning": "N ・V thông thường + とあれば",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 22]\nN ・V thông thường + とあれば\nV た +ら最後・が最後\nう。\nBởi vì anh của tôi là người nghiện rượu nên nếu mà bắt đầu uống là sẽ uống"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～ようでは",
+    "hiragana": "BÀI 9 - 条件",
+    "romaji": "",
+    "meaning": "Mẫu ngữ pháp N1 (BÀI 9 - 条件)",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 23]\n小さな失敗をいちいち気にするようでは、この会社ではやっていけない\nよ。\nああ、僕は忘れっぽくて困る。こんなにすぐ忘れるようでは、この先の\nことが心配だ"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～なしに（は）・～なしでは・なくして（は）",
+    "hiragana": "BÀI 9 - 条件",
+    "romaji": "",
+    "meaning": "Nếu không bảo đảm được tiền vốn thì bất cứ kế hoạch gì cũng không thể thực",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 23]\n資金を確保することなしには、どんな計画も実行できない。\nNếu không bảo đảm được tiền vốn thì bất cứ kế hoạch gì cũng không thể thực"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～くらいなら",
+    "hiragana": "BÀI 9 - 条件",
+    "romaji": "",
+    "meaning": "So với việc phải lên xe buýt chật ních người thì thà đi bộ 25 phút đến nhà ga",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 24]\n満員のバスに乗るくらいなら、駅まで25 分歩く方がいい。\nSo với việc phải lên xe buýt chật ních người thì thà đi bộ 25 phút đến nhà ga\nす。\nCái áo đó, bỏ hả. Thay vì bỏ hãy cho tôi. Tôi mặc."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～（よ）うと（も）・（よ）うが",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Hoặc thường kết hợp với các từ như: たとえ、いかに biết bao, どんなに",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 25]\nHoặc thường kết hợp với các từ như: たとえ、いかに biết bao, どんなに\nV-う・よう形・イ形かろう・な形/ N -だろう/であろう + と（も）が\nV II, III → V từ điển / ます + まい\nする→するまい・すまい\n1. 田中先生は、学生たちが理解しようするまいと、どんどん難しい話\nを続けた。\n2. 雨が降ろうが降るまいが、サッカーの練習に休みはない。\nKhông cần biết trời có mưa hay không nhưng buổi luyện tập bóng đá không"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～であれ・～であろと",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "N・từ hỏi + であれ・であろうと",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 26]\nN・từ hỏi + であれ・であろうと"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～たところで",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Cho dù thử làm・Cho dù trạng thái trở nên thế nào đi nữa thì",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 26]\nÝ nghĩa: Cho dù thử làm・Cho dù trạng thái trở nên thế nào đi nữa thì\ncũng vô ích, vô nghĩa.\nに、いまさら\nV た + ところで\n1. 今さら駆けつけたところで、もう会議は終わっているだろう。\nNgay lúc này dù có lao vào thì chắc là hội nghĩ cũng kết thúc.\n2. どんなに説明したところで、私の気持ちは分かってもらえないだろ\nう。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～ば～で、～なら～で・～たら～たで",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Mẫu ngữ pháp N1 (BÀI 10 - 逆接条件)",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 27]\nA いければ+ A いい+で\nA いかったら+ A いかった+で\nA ななら+ A な+で\nBAI 11_目的・手段"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜べく",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "V từ điển + べく",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 28]\nV từ điển + べく\nする→するべく・すべく\n2. 新型の機械を購入するべく、社長はいろいろ調べている。\nMuốn mua máy móc có kiểu dáng mới nên giám đốc đang nghiên cứu rất nhiều.\n3. 介護ロボットを開発すべく、私たちは今日も実験を続ける。\nMuốn phát triển robot chăm sóc con người nên hôm nay chúng tôi cũng phải\nV ない +んがため（に）\nする→せんがため（に）\nんがために、そうするのである。\nNhìn thấy sư tử ăn thịt ngựa vằn thì thật tàn bạo nhưng vì sự sống nên sư tử"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜をもって",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Đánh giá giá trị con người dựa trên phương diện nào đó là vấn đề rất khó khăn",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 29]\n2. 何をもって人の価値を評価するかは難しい問題だ。\nĐánh giá giá trị con người dựa trên phương diện nào đó là vấn đề rất khó khăn\n3. 最新の医療技術をもってすれば、人はさらに寿命を延ばせるだろう。\nNếu sử dụng các kĩ thuật trị liệu tiên tiến thì tuổi thọ của con người sẽ được kéo\nBAI 12_原因・理由"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜ばこそ",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Thể điều kiện ば + そこ",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 30]\nThể điều kiện ば + そこ\nに注意しなさい。\nChính vì có sức khỏe thì mới có thể thách thức với mọi việc lớn. Trước tiên thì\n1. 久しぶりの快晴の連休とあって、行楽地はどこも人でいっぱいだっ\nた。\n2. その女優は初めて映画の主役を務めるとあって、とても緊張してい\nる様子だ。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜ではあるまいし",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Chính vì đã hẹn là giải quyết vấn đề này vào cuối tháng 5 nên bằng mọi giá",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 31]\n1. 子供ではあるまいし、眠かったり空腹だったりするだけでそんなに\n不機嫌な顔をするものではない\n2. あなたは悪かったわけではあるまいし、そんなに自分を責めること\nはないよ。\nればなりません。\nChính vì đã hẹn là giải quyết vấn đề này vào cuối tháng 5 nên bằng mọi giá\n出なければ。。。\nChính vì lúc nào cũng nhận được sự giúp đỡ nên lần này phải để tôi giúp."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～ゆえ（に）",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Bởi vì chưa quen nên có nhiều cái còn vụng về xin thứ lỗi.",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 32]\n1. 慣れないことゆえ、数々の不手際、どうぞお許してください。\nBởi vì chưa quen nên có nhiều cái còn vụng về xin thứ lỗi.\n2. 理想ばかり申し上げたゆえ、実践が伴わないと思われたかもしれま\nせん.\nBAI 13_可能・不可能・禁止"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜にかたくない（難くない）",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "N danh động từ・V từ điển + にかたくない",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 33]\nN danh động từ・V từ điển + にかたくない\nい。\nNếu nhìn vào tác phẩm đã hoàn thành thì dễ dàng suy đoán được rằng anh sự nổ\nkhả năng. 「～に～ない」thì thường thể hiện sự tình mang tính tâm lý,\n「（よ）うにも～ない」thì thường thể hiện sự tình mang tính sự vật, sự việc.\nV từ điển + に + thể phủ định của động từ thể khả năng\nV_う・よう形 +にも+ thể phủ định của động từ thể khả năng\nっている。\nĐã nhận được rất nhiều rau nhưng không thể ăn hết. Vứt thì không thể vứt nên"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜て（は）いられない",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Ví dụ:",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 34]\nV_て +はいられない\nVí dụ:\n1. やると決めたら、。のんびりしてはいられない。今すぐ準備を始め\nよう。\n2. あれだけひどいことを言われて、私も黙っていられなかった。\nChỉ có vậy thôi mà bị mắng té tát như thế thì tôi cũng không thể im lặng được."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜べくもない",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "V từ điển + べくもない",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 34]\nV từ điển + べくもない\nする→するべく・すべく\n1. その絵が偽物であることなど、素人の私は知るべくもなかった。\nViệc bức tranh đó là đồ giả thì người nghiệp dư như tôi không thể biết được.\n2. 状況から見て、この男は犯人であることは否定すべくもない事実で\nあろう。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜べからず・べからざる",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Cách dùng:～べからず: thông báo, biển báo. ～べからざる: văn nói",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 35]\nCách dùng:～べからず: thông báo, biển báo. ～べからざる: văn nói\ncứng\nV từ điển +べからず\nV từ điển +べからざる +N\n1. 「工事現場の張り紙」危険。立ち入るべからず。\n「Trên tờ giấy dán ở công trường đang thi công」Nguy hiểm. Cấm vào.\n2. 経営者にとって決断力は欠くべきらざるものである。\nSự quyết đoán thì không thể thiếu đối với người kinh doanh."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜まじき",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "V từ điển +まじき +N",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 35]\nV từ điển +まじき +N\n2. これは、子を持つ親として許すまじき犯罪である。\nĐây là hành vi phạm tội không thể tha thứ được đối với những người cha mẹ đã\nBAI 14_話題・評価の基準"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜ときたら",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Nếu mà nhắc đến những người trẻ tuổi dạo gần đây thì không biết cách sử dụng",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 36]\n1. 最近の若い人ときたら、言葉の使い方を知らない。\nNếu mà nhắc đến những người trẻ tuổi dạo gần đây thì không biết cách sử dụng\nCách dùng: Đi kèm với những từ thể hiện giai đoạn tiến triển (中学生、\n部長) hoặc thể hiện trường hợp đặc biệt (祭り、正月). Chủ ngữ thường đi kèm\nvới 「も」để thể hiện cảm giác thay đổi như ví dụ ①. Vế sau thể hiện khi đạt\nđến một giai đoạn nhất định thì trạng thái đương nhiên sẽ trở nên như thế.\nN + ともなると・ともなれば\nVí dụ:\n1. 子供も小さいときは素直だが、中学生ともなると、親の言うことを\n聞かなくなる\n2. 人間50 歳ともなれば、親の介護や自分の老後のことを考え始める。\nCon người khi mà đến 50 tuổi thì bắt đầu nghĩ đến việc chăm sóc cho bố mẹ"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜ともあろう",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Mẫu ngữ pháp N1 (BÀI 10 - 逆接条件)",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 37]\nN + ともなろう + N\n学会の会長ともあろう人は、最近の研究テーマについてしっかり把握し\nておくべきだ。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜たるもの（は）",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Với vai trò là người kinh doanh thì phải nắm được chế độ bảo hiểm xã hội và",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 37]\nN + たるもの\nばならない。\nVới vai trò là người kinh doanh thì phải nắm được chế độ bảo hiểm xã hội và"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜なりに",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "ứng với trạng thái đó. Ví dụ ②「それなり」thường được sử dụng",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 38]\nứng với trạng thái đó. Ví dụ ②「それなり」thường được sử dụng\nN・V thông thường (A な bỏ な) + なりに\n1. あの子も子供なりに親のことを心配して気を遣っているのだ。\nĐứa bé đó thì lo lắng cho bố mẹ nó theo cách của một đứa trẻ.\n2. 少し傷があっても、この作家の作った皿ならそれなりの価値は十分\nある。\nBAI 15_比較対照"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～にひきかえ",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Mặc dù trong thời kì khó khăn thì so với nhân vật chính cố gắng để sống thì có",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 39]\nかえ\n私は何とだらしないのだろう。\nMặc dù trong thời kì khó khăn thì so với nhân vật chính cố gắng để sống thì có\nのだ。\nSo với người chị luôn gọn gàng sạch sẽ người em thì lúc nào cũng bừa bãi. Thật\nthì những việc khác・những việc bây giờ có mức độ cao hơn.\n去年は猛暑で連日気温が33 度を超えたが、今年は去年にもまして暑さ\nが厳しい。\n結婚式の日の彼女は、いつにもまして美しかった。\nCô ấy vào ngày cưới thì đẹp hơn bao giờ hết."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "～ないまでも",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "までも・とは言わないまでも」thì kết hợp với danh từ như ví dụ ②.",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 40]\nまでも・とは言わないまでも」thì kết hợp với danh từ như ví dụ ②.\nV ない + までも\nプロにはなれないまでも、演戯はずっと続けていくつもりだ。\nCho dù không thể trở thành chuyên nghiệp nhưng tôi tôi dự định sẽ tiếp tục mãi\nBAI 16_結末・最終の状態"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜に至って・～に至っても",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "tiến triển đó thì sẽ trở nên như thế nào, sau 「～に至っても」thể hiện sự tình",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 41]\ntiến triển đó thì sẽ trở nên như thế nào, sau 「～に至っても」thể hiện sự tình\ncho dù với sự tiến triển đó thì cũng sẽ không trở nên như thế nào.\nN・V từ điển +に至って・に至っても\nいたのだ。\nCho đến khi có người chết thì quốc gia mới bắt đầu nhận ra sự nghiêm trọng\nN+に至っては\nの支店が閉店した。\nCác trung tâm thương mai liên tiếp đóng cửa. Ví dụ như đến trung tâm thương\n回目だ。\nMỗi năm, các tỉnh này đều phải chịu thiệt hại do lũ lụt. Ví dụ như 長崎県 thì"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜始末だ",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "với những từ nhấn mạnh kết cục (ついに、とうとう、～まで)",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 42]\nvới những từ nhấn mạnh kết cục (ついに、とうとう、～まで)\nV từ điển + 始末だ\n1. おいは遊んでばかりいてまじめに働きもせず、とうとう会社を辞め\nてしまう始末だ。\n2. 田中さんはお酒を飲んで大きな声でしゃべり続けた後で、ついに泣\nき出す始末だった。\nAnh 田中 thì sau khi liên tục uống rượu, nói chuyện lớn tiếng cuối cùng đã bật\nkhóc."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜つぱなしだ",
+    "hiragana": "BÀI 10 - 逆接条件",
+    "romaji": "",
+    "meaning": "Mẫu ngữ pháp N1 (BÀI 10 - 逆接条件)",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 42]\nV ます+ っぱなしだ"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜たりとも...ない",
+    "hiragana": "BÀI 17 - 強調",
+    "romaji": "",
+    "meaning": "1 từ chỉ đơn vị + たりとも...ない",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 43]\nたりとも」\n1 từ chỉ đơn vị + たりとも...ない\n1. あなたのことは１日たりとも忘れたことはありません。\nNhững chuyện của bạn thì1 ngày tôi cũng không quên.\n2. 何人たりともこの神聖な場所に立ち入ることは許されていない。\nDù bất cứ ai cũng không được phép đi vào khu vực linh thiêng này."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜すら",
+    "hiragana": "BÀI 17 - 強調",
+    "romaji": "",
+    "meaning": "N(trợ từ) +すら",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 43]\nN(trợ từ) +すら\nられない。\nCái này là hư hỏng mà thậm chí chuyên gia thì việc sửa cũng rất khó khăn."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜だに",
+    "hiragana": "BÀI 17 - 強調",
+    "romaji": "",
+    "meaning": "N (trợ từ)・V từ điển +だに",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 44]\nく,...\nN (trợ từ)・V từ điển +だに\n1. 病気が広まって１００万人もの人が死ぬなど、想像するだに恐ろし\nい。\n2. まさか私が歌手としてステージに立つなんて、夢にだに思わなかっ\nた。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜にして",
+    "hiragana": "BÀI 17 - 強調",
+    "romaji": "",
+    "meaning": "Phù hợp・không phù hợp với điều kiện đặc biệt, giai đoạn cuối.",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 44]\nÝ nghĩa: Phù hợp・không phù hợp với điều kiện đặc biệt, giai đoạn cuối.\nN + にして\nた。\nSau khi kết hôn đã muốn có con liền nhưng phải đến năm thứ 8 thì cuối cùng\nがないだろう。\nCho đến người chuyên nghiệp còn thất bại. Cậu không làm tốt được thì cũng"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜あっての",
+    "hiragana": "BÀI 17 - 強調",
+    "romaji": "",
+    "meaning": "Buổi thành hôn này cũng nhờ có anh ấy, nếu mà không có anh ấy không thể",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 45]\nN + あっての + N\nない。\nBuổi thành hôn này cũng nhờ có anh ấy, nếu mà không có anh ấy không thể\nらする」 dùng với giá cả, 「～からの」dùng với người.\nN + あっての + N\n1. ２トンからあるこの岩を、昔の人はどうやって運んだんだろう。\nNgày xưa, không biết bằng cách nào mà người ta có thể vận chuyển được tảng"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜までもない",
+    "hiragana": "BÀI 18 - 主張・断定",
+    "romaji": "",
+    "meaning": "Nếu mà mưa cỡ này thì không cần thiết phải mở dù.",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 46]\n1. このぐらいの雨なら、傘をさすまでもない。\nNếu mà mưa cỡ này thì không cần thiết phải mở dù.\n2. 確認するまでもないことですが、明日の場所集合は駅前の広場です。\nKhông cần thiết phải xác nhận đâu, chỗ tập trung ngày mai là quảng trường\n1. その日に全部作業が終わらなければ、次の日に続きをやるまでだ。\nNếu ngày hôm đó toàn bộ công việc không hoàn tất thì phải tiếp tục vào ngày\n1. お褒めの言葉をいただきましたが、私はただ自分のするべきことを\nしたまでです。\n2. 先日のメールは、あなたの発言が気になったから一言書き添えたま\nでで、他意はありません。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜ばそれまでだ",
+    "hiragana": "BÀI 18 - 主張・断定",
+    "romaji": "",
+    "meaning": "Cách dùng:Thường sử dụng dưới dạng 「～でも...ばそれまでだ」.",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 47]\nCách dùng:Thường sử dụng dưới dạng 「～でも...ばそれまでだ」.\nNhư ví dụ ②「と言われればそれまでだ」là cách nói thường được sử dụng.\nV khả điều kiện ば + それまでだ\nをやろう。\nCon người nếu mà chết đi thì sẽ chấm dứt. Trong lúc còn sống thì muốn làm gì\nはなんとなく好きになれない。\nNếu bị nói rằng có vấn đề về sở thích thì chịu nhưng tôi thì không thể thích nội"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜には当たらない",
+    "hiragana": "BÀI 18 - 主張・断定",
+    "romaji": "",
+    "meaning": "Vtừ điển ・N động từ する + には当たらない",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 48]\nVtừ điển ・N động từ する + には当たらない\nVí dụ:\n1. 山田さんは通勤に１時間半かかるそうだが、驚くにはあたらない。\nそれは日本では珍しくない。\n2. 今度の大会での成績を悲観するには当たりません。これから先、チ\nャンスはまだたくさんあります。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜でなくてなんだろう（か）",
+    "hiragana": "BÀI 18 - 主張・断定",
+    "romaji": "",
+    "meaning": "Cách dùng:Thể hiện cảm xúc như: 感動 cảm động, 嘆きnỗi đau buồn, 称",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 48]\nCách dùng:Thể hiện cảm xúc như: 感動 cảm động, 嘆きnỗi đau buồn, 称\n賛 sự hâm mộ,...Đi kèm với những từ ngữ thể hiện ý nghĩa hơi quá một chút.\nN + でなくてなんだろう（か）\nVí dụ:\n1. 毎日仕事が楽しくて仕方がない。これそれ天職でなくてなんだろう。\nMỗi ngày, chỉ biết vui vẻ với công việc. Nếu đây không phải là công việc phù\nなんだろうか。\nCó thể trình diễn hoàn hảo được ca khúc mà chỉ nghe qua một lần, anh ấy mà"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜に足る",
+    "hiragana": "BÀI 19 - 評価・感想",
+    "romaji": "",
+    "meaning": "phủ định thì 「～にたらない」không chỉ đứng sau danh từ mà còn thể hiện",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 49]\nphủ định thì 「～にたらない」không chỉ đứng sau danh từ mà còn thể hiện\nthể phủ định ở cuối câu như ví dụ ②. Cụm từ 「取るに足らない」trong ví dụ\n③ là cách nói thường được sử dụng, có ý nghĩa là 「取り上げる評価がない」\nV từ điển・N_する+ に足る\n1. 次の首相は国民の代表と言うに足る人物であってほしい。\nThủ tướng tiếp theo thì tôi hy vọng rằng là người xứng đáng nói chuyện với đại"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜に耐える・～に耐えない",
+    "hiragana": "BÀI 19 - 評価・感想",
+    "romaji": "",
+    "meaning": "Được・Không được đánh giá tốt khi mà chỉ dựa vào điều đó.",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 49]\nÝ nghĩa:  Được・Không được đánh giá tốt khi mà chỉ dựa vào điều đó.\nKhông thể chịu được tình trạng tồi tệ.\nV từ điển・N_する+ 〜に耐える\n2. 人の悪口は聞くに堪えない。\nLời nói xấu xa thì rất khó nghe."
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜といったらない",
+    "hiragana": "BÀI 19 - 評価・感想",
+    "romaji": "",
+    "meaning": "cách thêm 「さ」vào tính từ. Có trường hợp lược bỏ 「ない」giống như ví dụ",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 50]\ncách thêm 「さ」vào tính từ. Có trường hợp lược bỏ 「ない」giống như ví dụ\n②.\nイ形い・な形（だ）・N + といったらない\nーズだし。。。\nGã đó lôi thôi không diễn tả nỗi. Đồ đạc thì hay làm mất, thời gian thì chậm\nっとまた行きたい。\nCảnh sắc nhìn từ đỉnh núi Phú Sĩ thì đẹp không nói nên lời. Lúc nào đó nhất\n1. 最近友達はみんな忙しいのか、だれからも連絡がなく、寂しい限り\nだ。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜極まる・～極まりない",
+    "hiragana": "BÀI 19 - 評価・感想",
+    "romaji": "",
+    "meaning": "Cách dùng:Thường dùng chung với những tính từな (dạng Hán tự, không",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 51]\nCách dùng:Thường dùng chung với những tính từな (dạng Hán tự, không\nphải ひらがな) có ý nghĩa đánh giá xấu, không tốt. Bằng cách nói thường hay\ndùng như ví dụ ③「感極まる」thể hiện sự cảm động mạnh một cách nhất thời.\nな形な+ 極まる\nな形(なこと)・い形(いこと) + 極まりない\n涙を流した。\nTuyển thủ đó cuối cùng đã giành được chức vô địch lần đầu tiên, quá xúc động\nThể thông thường (な形（だ）・名（だ）)+とは\nVí dụ:\n1. 鳥の足が２本であることさえ知らない子供がいるとは驚きだ。\nViệc có những đứa trẻ không biết những việc cỡ như chim có 2 chân thì làm\n行き止まりとは。。。\nVì nghe là phía trước có con thác nên đã chạy đến như thế này rồi vậy mà đến"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜てやまない",
+    "hiragana": "BÀI 20 - 心情・強制的思う",
+    "romaji": "",
+    "meaning": "như 願う、期待する、愛する...Không sử dụng đối với những động từ thể",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 52]\nnhư 願う、期待する、愛する...Không sử dụng đối với những động từ thể\nhiện cảm xúc nhất thời như 失望する、腹を立てる,... Chủ ngữ thì thường là\n1. この写真に写っているのは私が愛してやまないふるさとの風景だ。\nNhững hình ảnh được chụp trong bức ảnh này là phong cảnh ở quê nhà nơi tôi\n謝、感激、同情,...Chủ ngữ thì thường là ngôi thứ nhất nhưng không có nêu ra\ntrong câu.\nV た + きり\n2. 田中君はこのような賞を受けたことは、友達である私も喜びに耐え\nません。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜ないではすまない・～ずにはすまない",
+    "hiragana": "BÀI 20 - 心情・強制的思う",
+    "romaji": "",
+    "meaning": "Nếu lỡ gây tổn thương cho người khác thì không xin lỗi là không xong.",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 53]\n1. 人の心を傷つけてしまったなら、謝らないではすまない。\nNếu lỡ gây tổn thương cho người khác thì không xin lỗi là không xong.\n2. 家のお金を黙って持ち出したなんて、親に知られたらしかられない\nではすまないぞ。"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜ないではおかない・～ずにはおかない",
+    "hiragana": "BÀI 20 - 心情・強制的思う",
+    "romaji": "",
+    "meaning": "Quả nhiên câu chuyện đó là bịa đặt, tuyệt đối nếu không thú nhận là không",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 53]\nV ない +ではおかない\nV ない +ずにはおかない *以外 する→せず\n1. あの話はやはり嘘だったと、絶対に白状させないではおかないぞ。\nQuả nhiên câu chuyện đó là bịa đặt, tuyệt đối nếu không thú nhận là không\nを感じだ。\nTừ lời nói của cảnh sát trưởng, tôi cảm nhận được quyết tâm nhất định phải bắt"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜禁じ得ない",
+    "hiragana": "BÀI 20 - 心情・強制的思う",
+    "romaji": "",
+    "meaning": "Trực tiếp thấy được vết thương chiến tranh một cách chân thực nhất nên đã",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 54]\n1. 生々しい戦争の傷跡を目の当たりにし、涙を禁じ得なかった。\nTrực tiếp thấy được vết thương chiến tranh một cách chân thực nhất nên đã"
+  },
+  {
+    "type": "grammar",
+    "level": "N1",
+    "kanji": "〜を余儀なくされる／～を余儀なくさせる",
+    "hiragana": "BÀI 20 - 心情・強制的思う",
+    "romaji": "",
+    "meaning": "l Cách dùng:Chủ ngữ của 「〜を余儀なくされる」là người, chủ ngữ của",
+    "example": "[Shinkanzen Ngữ pháp N1 - Trang 54]\nCách dùng:Chủ ngữ của 「〜を余儀なくされる」là người, chủ ngữ của\n「～を余儀なくさせる」là sự tình, không phải con người.\nV + を余儀なくされる／～を余儀なくさせる\nTuyển thu 中川 tuy còn trẻ nhưng những chấn thương liên tiếp khiến cho anh\nấy buộc phải giải nghệ.\n2. 彼は病気で入院を余儀なくされている間に、この小説を執筆した。\nAnh ấy trong thời gian buộc phải nhập viện vì bệnh tình thì đã viết nên cuốn"
   }
 ]

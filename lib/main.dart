@@ -44,23 +44,17 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   String? _errorMessage;
 
   String _selectedLevel = 'N1';
-  String _selectedType = 'all';
+  String _selectedType = 'kanji';
+  bool _isKanjiGridMode = false;
 
-  final List<String> _levels = [
-    'Tất cả',
-    'N5',
-    'N4',
-    'N3',
-    'N2',
-    'N1',
-  ];
+  final List<String> _levels = ['Tất cả', 'N5', 'N4', 'N3', 'N2', 'N1'];
 
   final List<WordItem> _categories = [
-    {'value': 'all', 'label': 'Tất cả'},
     {'value': 'kanji', 'label': 'Kanji'},
     {'value': 'vocab', 'label': 'Từ vựng'},
     {'value': 'grammar', 'label': 'Ngữ pháp'},
     {'value': 'reading', 'label': 'Đọc hiểu'},
+    {'value': 'all', 'label': 'Tất cả'},
   ];
 
   @override
@@ -105,16 +99,23 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           await rootBundle.loadString('assets/dictionary.json');
       final List<dynamic> data = json.decode(response);
 
+      final Map<String, int> counters = {};
+
       final List<WordItem> loadedWords = data.map((item) {
-        final rawLevel = (item['level'] ?? 'N1').toString();
+        final type = (item['type'] ?? 'vocab').toString().trim().toLowerCase();
+        final level = _normalizeLevel((item['level'] ?? 'N1').toString());
+        final counterKey = '${level}_$type';
+        counters[counterKey] = (counters[counterKey] ?? 0) + 1;
+
         return <String, String>{
-          'type': (item['type'] ?? 'vocab').toString(),
-          'level': _normalizeLevel(rawLevel),
-          'kanji': (item['kanji'] ?? '').toString(),
-          'hiragana': (item['hiragana'] ?? '').toString(),
-          'romaji': (item['romaji'] ?? '').toString(),
-          'meaning': (item['meaning'] ?? '').toString(),
-          'example': (item['example'] ?? '').toString(),
+          'order': counters[counterKey].toString(),
+          'type': type,
+          'level': level,
+          'kanji': (item['kanji'] ?? '').toString().trim(),
+          'hiragana': (item['hiragana'] ?? '').toString().trim(),
+          'romaji': (item['romaji'] ?? '').toString().trim(),
+          'meaning': (item['meaning'] ?? '').toString().trim(),
+          'example': (item['example'] ?? '').toString().trim(),
         };
       }).toList();
 
@@ -145,10 +146,17 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           word['hiragana']!.contains(keyword) ||
           word['romaji']!.toLowerCase().contains(keyword) ||
           word['meaning']!.toLowerCase().contains(keyword) ||
-          word['example']!.toLowerCase().contains(keyword);
+          word['example']!.toLowerCase().contains(keyword) ||
+          word['order'] == keyword;
 
       return matchesLevel && matchesType && matchesKeyword;
     }).toList();
+
+    results.sort((a, b) {
+      final orderA = int.tryParse(a['order'] ?? '0') ?? 0;
+      final orderB = int.tryParse(b['order'] ?? '0') ?? 0;
+      return orderA.compareTo(orderB);
+    });
 
     setState(() {
       _foundWords = results;
@@ -178,8 +186,482 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     }
   }
 
+  void _showKanjiDetailDialog(WordItem item, int totalInFilter) {
+    final meaningText = item['meaning'] ?? '';
+    final exampleText = item['example'] ?? '';
+    final hiraganaText = item['hiragana'] ?? '';
+    final kanjiText = item['kanji'] ?? '';
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 16),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.redAccent,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      "${item['level']} • Chữ #${item['order']}/$totalInFilter",
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+                  IconButton.filledTonal(
+                    icon: const Icon(Icons.volume_up, color: Colors.redAccent),
+                    onPressed: () {
+                      final speakText =
+                          hiraganaText.isNotEmpty ? hiraganaText : kanjiText;
+                      _speak(speakText);
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Center(
+                child: Container(
+                  width: 110,
+                  height: 110,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: Colors.purple.shade50,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.purple.shade200, width: 2),
+                  ),
+                  child: Text(
+                    kanjiText,
+                    style: const TextStyle(
+                      fontSize: 56,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              if (hiraganaText.isNotEmpty) ...[
+                Text(
+                  "Âm đọc: $hiraganaText",
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.redAccent,
+                  ),
+                ),
+                const SizedBox(height: 8),
+              ],
+              Text(
+                "Hán Việt & Nghĩa: $meaningText",
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                  height: 1.4,
+                ),
+              ),
+              if (exampleText.isNotEmpty) ...[
+                const Divider(height: 24),
+                const Text(
+                  "Từ ghép / Ví dụ:",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.grey,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  exampleText,
+                  style: const TextStyle(fontSize: 15, height: 1.5),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildKanjiGridView() {
+    final totalCount = _countByTypeInCurrentLevel('kanji');
+    return GridView.builder(
+      itemCount: _foundWords.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        crossAxisSpacing: 8,
+        mainAxisSpacing: 8,
+        childAspectRatio: 0.92,
+      ),
+      itemBuilder: (context, index) {
+        final item = _foundWords[index];
+        return InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => _showKanjiDetailDialog(item, totalCount),
+          child: Card(
+            elevation: 2,
+            margin: EdgeInsets.zero,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(color: Colors.purple.shade100),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(6.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "#${item['order']}",
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.purple.shade700,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          final speakText = item['hiragana']!.isNotEmpty
+                              ? item['hiragana']!
+                              : item['kanji']!;
+                          _speak(speakText);
+                        },
+                        child: const Icon(
+                          Icons.volume_up,
+                          size: 16,
+                          color: Colors.redAccent,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    item['kanji']!,
+                    style: const TextStyle(
+                      fontSize: 34,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  Text(
+                    item['meaning']!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.grey.shade800,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildKanjiCard(WordItem item, int totalCount) {
+    final meaningText = item['meaning'] ?? '';
+    final exampleText = item['example'] ?? '';
+    final hiraganaText = item['hiragana'] ?? '';
+
+    return Card(
+      elevation: 2,
+      margin: const EdgeInsets.symmetric(vertical: 6),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () => _showKanjiDetailDialog(item, totalCount),
+        child: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 76,
+                height: 84,
+                decoration: BoxDecoration(
+                  color: Colors.purple.shade50,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.purple.shade200),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "#${item['order']}",
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.purple.shade700,
+                      ),
+                    ),
+                    Text(
+                      item['kanji']!,
+                      style: const TextStyle(
+                        fontSize: 38,
+                        fontWeight: FontWeight.bold,
+                        height: 1.15,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
+                            color: Colors.redAccent,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            item['level']!,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            meaningText,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                          icon: const Icon(
+                            Icons.volume_up,
+                            color: Colors.redAccent,
+                            size: 24,
+                          ),
+                          onPressed: () {
+                            final speakText = hiraganaText.isNotEmpty
+                                ? hiraganaText
+                                : item['kanji']!;
+                            _speak(speakText);
+                          },
+                        ),
+                      ],
+                    ),
+                    if (hiraganaText.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        "Âm đọc: $hiraganaText",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.purple.shade800,
+                        ),
+                      ),
+                    ],
+                    if (exampleText.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        "Ví dụ: $exampleText",
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.grey.shade700,
+                          height: 1.35,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGeneralCard(WordItem item) {
+    final type = item['type']!;
+    final isReading = type == 'reading';
+    final badge = _getTypeBadge(type);
+    final MaterialColor badgeColor = badge['color'];
+    final meaningText = item['meaning'] ?? '';
+    final exampleText = item['example'] ?? '';
+    final kanjiText = item['kanji'] ?? '';
+    final hiraganaText = item['hiragana'] ?? '';
+
+    return Card(
+      elevation: 2,
+      margin: const EdgeInsets.symmetric(vertical: 6),
+      child: Padding(
+        padding: const EdgeInsets.all(14.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: Colors.redAccent,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    item['level']!,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: badgeColor.shade50,
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: badgeColor),
+                  ),
+                  child: Text(
+                    badge['label'],
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: badgeColor.shade800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: isReading
+                      ? Text(
+                          kanjiText,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                          ),
+                        )
+                      : RubyText(
+                          [RubyTextData(kanjiText, ruby: hiraganaText)],
+                          style: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                          ),
+                          rubyStyle: const TextStyle(
+                            fontSize: 13,
+                            color: Colors.redAccent,
+                          ),
+                        ),
+                ),
+                IconButton(
+                  icon: const Icon(
+                    Icons.volume_up,
+                    color: Colors.redAccent,
+                    size: 28,
+                  ),
+                  tooltip: 'Nghe phát âm',
+                  onPressed: () {
+                    final speakText =
+                        hiraganaText.isNotEmpty ? hiraganaText : kanjiText;
+                    _speak(speakText);
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            if (isReading)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade100,
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                ),
+                child: Text(
+                  meaningText,
+                  style: const TextStyle(fontSize: 15, height: 1.5),
+                ),
+              )
+            else ...[
+              Text(
+                "Nghĩa: $meaningText",
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  height: 1.4,
+                ),
+              ),
+              if (exampleText.isNotEmpty) ...[
+                const Divider(),
+                Text(
+                  "Ví dụ: $exampleText",
+                  style: TextStyle(fontSize: 13, color: Colors.grey[700]),
+                ),
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final totalKanjiInLevel = _countByTypeInCurrentLevel('kanji');
+
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -188,6 +670,20 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         ),
         backgroundColor: Colors.redAccent,
         foregroundColor: Colors.white,
+        actions: [
+          if (_selectedType == 'kanji')
+            IconButton(
+              icon: Icon(_isKanjiGridMode ? Icons.view_list : Icons.grid_view),
+              tooltip: _isKanjiGridMode
+                  ? 'Chuyển sang dạng Danh sách'
+                  : 'Chuyển sang dạng Lưới 400 chữ',
+              onPressed: () {
+                setState(() {
+                  _isKanjiGridMode = !_isKanjiGridMode;
+                });
+              },
+            ),
+        ],
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
@@ -212,7 +708,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                         onChanged: (_) => _applyFilters(),
                         decoration: InputDecoration(
                           hintText:
-                              'Tìm Kanji, Từ vựng, Ngữ pháp, Đọc hiểu...',
+                              'Tìm Kanji, âm Hán Việt, số thứ tự (1-400)...',
                           prefixIcon: const Icon(Icons.search),
                           suffixIcon: IconButton(
                             icon: const Icon(Icons.clear),
@@ -297,176 +793,19 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                       const SizedBox(height: 8),
                       Expanded(
                         child: _foundWords.isNotEmpty
-                            ? ListView.builder(
-                                itemCount: _foundWords.length,
-                                itemBuilder: (context, index) {
-                                  final item = _foundWords[index];
-                                  final type = item['type']!;
-                                  final isReading = type == 'reading';
-                                  final badge = _getTypeBadge(type);
-                                  final MaterialColor badgeColor =
-                                      badge['color'];
-                                  final meaningText = item['meaning'] ?? '';
-                                  final exampleText = item['example'] ?? '';
-
-                                  return Card(
-                                    elevation: 2,
-                                    margin:
-                                        const EdgeInsets.symmetric(vertical: 6),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(14.0),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 8,
-                                                        vertical: 2),
-                                                decoration: BoxDecoration(
-                                                  color: Colors.redAccent,
-                                                  borderRadius:
-                                                      BorderRadius.circular(6),
-                                                ),
-                                                child: Text(
-                                                  item['level']!,
-                                                  style: const TextStyle(
-                                                    fontSize: 12,
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Colors.white,
-                                                  ),
-                                                ),
-                                              ),
-                                              const SizedBox(width: 8),
-                                              Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 8,
-                                                        vertical: 2),
-                                                decoration: BoxDecoration(
-                                                  color: badgeColor.shade50,
-                                                  borderRadius:
-                                                      BorderRadius.circular(6),
-                                                  border: Border.all(
-                                                      color: badgeColor),
-                                                ),
-                                                child: Text(
-                                                  badge['label'],
-                                                  style: TextStyle(
-                                                    fontSize: 12,
-                                                    fontWeight: FontWeight.bold,
-                                                    color: badgeColor.shade800,
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          const SizedBox(height: 10),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Expanded(
-                                                child: isReading
-                                                    ? Text(
-                                                        item['kanji']!,
-                                                        style: const TextStyle(
-                                                          fontSize: 18,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Colors.black87,
-                                                        ),
-                                                      )
-                                                    : RubyText(
-                                                        [
-                                                          RubyTextData(
-                                                            item['kanji']!,
-                                                            ruby: item[
-                                                                'hiragana']!,
-                                                          ),
-                                                        ],
-                                                        style: TextStyle(
-                                                          fontSize:
-                                                              type == 'kanji'
-                                                                  ? 34
-                                                                  : 22,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Colors.black87,
-                                                        ),
-                                                        rubyStyle:
-                                                            const TextStyle(
-                                                          fontSize: 13,
-                                                          color:
-                                                              Colors.redAccent,
-                                                        ),
-                                                      ),
-                                              ),
-                                              IconButton(
-                                                icon: const Icon(
-                                                  Icons.volume_up,
-                                                  color: Colors.redAccent,
-                                                  size: 28,
-                                                ),
-                                                tooltip: 'Nghe phát âm',
-                                                onPressed: () {
-                                                  final speakText =
-                                                      item['hiragana']!
-                                                              .isNotEmpty
-                                                          ? item['hiragana']!
-                                                          : item['kanji']!;
-                                                  _speak(speakText);
-                                                },
-                                              ),
-                                            ],
-                                          ),
-                                          const SizedBox(height: 6),
-                                          if (isReading) ...[
-                                            Container(
-                                              width: double.infinity,
-                                              padding: const EdgeInsets.all(10),
-                                              decoration: BoxDecoration(
-                                                color: Colors.grey.shade100,
-                                                borderRadius:
-                                                    BorderRadius.circular(8),
-                                              ),
-                                              child: Text(
-                                                meaningText,
-                                                style: const TextStyle(
-                                                  fontSize: 15,
-                                                  height: 1.5,
-                                                ),
-                                              ),
-                                            ),
-                                          ] else ...[
-                                            Text(
-                                              "Nghĩa: $meaningText",
-                                              style: const TextStyle(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w500,
-                                                height: 1.4,
-                                              ),
-                                            ),
-                                            if (exampleText.isNotEmpty) ...[
-                                              const Divider(),
-                                              Text(
-                                                "Ví dụ: $exampleText",
-                                                style: TextStyle(
-                                                  fontSize: 13,
-                                                  color: Colors.grey[700],
-                                                ),
-                                              ),
-                                            ],
-                                          ],
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                },
-                              )
+                            ? (_selectedType == 'kanji' && _isKanjiGridMode)
+                                ? _buildKanjiGridView()
+                                : ListView.builder(
+                                    itemCount: _foundWords.length,
+                                    itemBuilder: (context, index) {
+                                      final item = _foundWords[index];
+                                      if (item['type'] == 'kanji') {
+                                        return _buildKanjiCard(
+                                            item, totalKanjiInLevel);
+                                      }
+                                      return _buildGeneralCard(item);
+                                    },
+                                  )
                             : Center(
                                 child: Text(
                                   "Chưa có dữ liệu cho mục này ở cấp $_selectedLevel",

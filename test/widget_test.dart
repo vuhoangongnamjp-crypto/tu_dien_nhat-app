@@ -3,6 +3,6 @@ import 'package:tu_dien_nhat/main.dart';
 
 void main() {
   testWidgets('App loads smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(const TuDienNhatApp());
+    await tester.pumpWidget(const JapaneseDictionaryApp());
   });
 }

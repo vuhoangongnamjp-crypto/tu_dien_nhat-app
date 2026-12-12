@@ -51910,5 +51910,950 @@
     "romaji": "",
     "meaning": "tòa thị chính",
     "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "税",
+    "hiragana": "On: ゼイ",
+    "romaji": "THUẾ",
+    "meaning": "Thuế (12 nét)",
+    "example": "税金（ぜいきん）: tiền thuế\n消費税（しょうひぜい）: thuế tiêu dùng\n免税（めんぜい）: miễn thuế"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "消費税",
+    "hiragana": "しょうひぜい",
+    "romaji": "",
+    "meaning": "thuế tiêu dùng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "免税",
+    "hiragana": "めんぜい",
+    "romaji": "",
+    "meaning": "miễn thuế",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "賞",
+    "hiragana": "On: ショウ",
+    "romaji": "THƯỞNG",
+    "meaning": "Giải thưởng, khen thưởng (15 nét)",
+    "example": "賞（しょう）: giải thưởng\n賞金（しょうきん）: tiền thưởng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "賞",
+    "hiragana": "しょう",
+    "romaji": "",
+    "meaning": "giải thưởng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "賞金",
+    "hiragana": "しょうきん",
+    "romaji": "",
+    "meaning": "tiền thưởng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "罰",
+    "hiragana": "On: バツ・バチ",
+    "romaji": "PHẠT",
+    "meaning": "Hình phạt, phạt tiền (14 nét)",
+    "example": "罰（ばつ）: hình phạt\n罰金（ばっきん）: tiền phạt"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "罰",
+    "hiragana": "ばつ",
+    "romaji": "",
+    "meaning": "hình phạt",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "罰金",
+    "hiragana": "ばっきん",
+    "romaji": "",
+    "meaning": "tiền phạt",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "罪",
+    "hiragana": "On: ザイ | Kun: つみ",
+    "romaji": "TỘI",
+    "meaning": "Tội lỗi, phạm tội (13 nét)",
+    "example": "罪（つみ）: tội lỗi\n犯罪（はんざい）: tội phạm"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "罪",
+    "hiragana": "つみ",
+    "romaji": "",
+    "meaning": "tội lỗi",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "犯罪",
+    "hiragana": "はんざい",
+    "romaji": "",
+    "meaning": "tội phạm",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "犯",
+    "hiragana": "On: ハン | Kun: おかす",
+    "romaji": "PHẠM",
+    "meaning": "Phạm tội, thủ phạm (5 nét)",
+    "example": "犯人（はんにん）: thủ phạm\n犯罪（はんざい）: tội phạm"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "捕",
+    "hiragana": "On: ホ | Kun: つかまえる・とらえる",
+    "romaji": "BỘ",
+    "meaning": "Bắt giữ (10 nét)",
+    "example": "捕まえる（つかまえる）: bắt lấy\n逮捕（たいほ）: bắt giữ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "逮捕",
+    "hiragana": "たいほ",
+    "romaji": "",
+    "meaning": "bắt giữ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "警",
+    "hiragana": "On: ケイ",
+    "romaji": "CẢNH",
+    "meaning": "Cảnh giác, cảnh sát (19 nét)",
+    "example": "警察（けいさつ）: cảnh sát\n警告（けいこく）: cảnh báo"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "警察",
+    "hiragana": "けいさつ",
+    "romaji": "",
+    "meaning": "cảnh sát",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "警告",
+    "hiragana": "けいこく",
+    "romaji": "",
+    "meaning": "cảnh báo",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "察",
+    "hiragana": "On: サツ",
+    "romaji": "SÁT",
+    "meaning": "Quan sát, thanh tra (14 nét)",
+    "example": "警察（けいさつ）: cảnh sát\n観察（かんさつ）: quan sát\n診察（しんさつ）: khám bệnh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "診察",
+    "hiragana": "しんさつ",
+    "romaji": "",
+    "meaning": "khám bệnh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "査",
+    "hiragana": "On: サ",
+    "romaji": "TRA",
+    "meaning": "Điều tra, kiểm tra (9 nét)",
+    "example": "調査（ちょうさ）: điều tra, khảo sát\n検査（けんさ）: kiểm tra, xét nghiệm"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "証",
+    "hiragana": "On: ショウ",
+    "romaji": "CHỨNG",
+    "meaning": "Chứng minh, bằng chứng (12 nét)",
+    "example": "証拠（しょうこ）: bằng chứng\n免許証（めんきょしょう）: bằng lái xe"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "証拠",
+    "hiragana": "しょうこ",
+    "romaji": "",
+    "meaning": "bằng chứng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "免許証",
+    "hiragana": "めんきょしょう",
+    "romaji": "",
+    "meaning": "bằng lái xe",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "許",
+    "hiragana": "On: キョ | Kun: ゆるす",
+    "romaji": "HỨA",
+    "meaning": "Tha thứ, cho phép (11 nét)",
+    "example": "許す（ゆるす）: tha thứ, cho phép\n許可（きょか）: sự cho phép"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "許可",
+    "hiragana": "きょか",
+    "romaji": "",
+    "meaning": "sự cho phép",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "規",
+    "hiragana": "On: キ",
+    "romaji": "QUY",
+    "meaning": "Quy tắc, quy định (11 nét)",
+    "example": "規則（きそく）: quy tắc\n規定（きてい）: quy định"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "規則",
+    "hiragana": "きそく",
+    "romaji": "",
+    "meaning": "quy tắc",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "規定",
+    "hiragana": "きてい",
+    "romaji": "",
+    "meaning": "quy định",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "則",
+    "hiragana": "On: ソク",
+    "romaji": "TẮC",
+    "meaning": "Quy tắc, nguyên tắc (9 nét)",
+    "example": "規則（きそく）: quy tắc\n原則（げんそく）: nguyên tắc"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "原則",
+    "hiragana": "げんそく",
+    "romaji": "",
+    "meaning": "nguyên tắc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "律",
+    "hiragana": "On: リツ・リチ",
+    "romaji": "LUẬT",
+    "meaning": "Luật lệ, kỷ luật (9 nét)",
+    "example": "法律（ほうりつ）: pháp luật\n規律（きりつ）: kỷ luật"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "規律",
+    "hiragana": "きりつ",
+    "romaji": "",
+    "meaning": "kỷ luật",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "令",
+    "hiragana": "On: レイ",
+    "romaji": "LỆNH",
+    "meaning": "Mệnh lệnh, sắc lệnh (5 nét)",
+    "example": "命令（めいれい）: mệnh lệnh\n法令（ほうれい）: pháp lệnh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "命令",
+    "hiragana": "めいれい",
+    "romaji": "",
+    "meaning": "mệnh lệnh",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "法令",
+    "hiragana": "ほうれい",
+    "romaji": "",
+    "meaning": "pháp lệnh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "権",
+    "hiragana": "On: ケン・ゴン",
+    "romaji": "QUYỀN",
+    "meaning": "Quyền lợi, quyền lực (15 nét)",
+    "example": "権利（けんり）: quyền lợi\n人権（じんけん）: nhân quyền"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "人権",
+    "hiragana": "じんけん",
+    "romaji": "",
+    "meaning": "nhân quyền",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "義",
+    "hiragana": "On: ギ",
+    "romaji": "NGHĨA",
+    "meaning": "Nghĩa vụ, chính nghĩa (13 nét)",
+    "example": "義務（ぎむ）: nghĩa vụ\n意味（いみ）: ý nghĩa"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "義務",
+    "hiragana": "ぎむ",
+    "romaji": "",
+    "meaning": "nghĩa vụ",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "意味",
+    "hiragana": "いみ",
+    "romaji": "",
+    "meaning": "ý nghĩa",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "責",
+    "hiragana": "On: セキ | Kun: せめる",
+    "romaji": "TRÁCH",
+    "meaning": "Trách nhiệm, trách móc (11 nét)",
+    "example": "責任（せきにん）: trách nhiệm\n責める（せめる）: trách móc"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "責める",
+    "hiragana": "せめる",
+    "romaji": "",
+    "meaning": "trách móc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "任",
+    "hiragana": "On: ニン | Kun: まかせる",
+    "romaji": "NHIỆM",
+    "meaning": "Nhiệm vụ, giao phó (6 nét)",
+    "example": "責任（せきにん）: trách nhiệm\n任せる（まかせる）: giao phó"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "職",
+    "hiragana": "On: ショク",
+    "romaji": "CHỨC",
+    "meaning": "Nghề nghiệp, chức vụ (18 nét)",
+    "example": "職業（しょくぎょう）: nghề nghiệp\n就職（しゅうしょく）: tìm việc, nhậm chức"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "職業",
+    "hiragana": "しょくぎょう",
+    "romaji": "",
+    "meaning": "nghề nghiệp",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "雇",
+    "hiragana": "On: コ | Kun: やとう",
+    "romaji": "CỐ",
+    "meaning": "Thuê mướn nhân công (12 nét)",
+    "example": "雇う（やとう）: thuê người làm\n雇用（こよう）: tuyển dụng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "雇う",
+    "hiragana": "やとう",
+    "romaji": "",
+    "meaning": "thuê người làm",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "雇用",
+    "hiragana": "こよう",
+    "romaji": "",
+    "meaning": "tuyển dụng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "給",
+    "hiragana": "On: キュウ",
+    "romaji": "CẤP",
+    "meaning": "Cung cấp, tiền lương (12 nét)",
+    "example": "給料（きゅうりょう）: tiền lương\n時給（じきゅう）: lương theo giờ"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "昇",
+    "hiragana": "On: ショウ | Kun: のぼる",
+    "romaji": "THĂNG",
+    "meaning": "Thăng tiến, mọc lên (8 nét)",
+    "example": "昇進（しょうしん）: thăng chức\n上昇（じょうしょう）: tăng lên"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "昇進",
+    "hiragana": "しょうしん",
+    "romaji": "",
+    "meaning": "thăng chức",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "上昇",
+    "hiragana": "じょうしょう",
+    "romaji": "",
+    "meaning": "tăng lên",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "退",
+    "hiragana": "On: タイ | Kun: しりぞく",
+    "romaji": "THOÁI",
+    "meaning": "Rút lui, nghỉ việc (9 nét)",
+    "example": "退職（たいしょく）: nghỉ việc\n退院（たいいん）: xuất viện"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "退院",
+    "hiragana": "たいいん",
+    "romaji": "",
+    "meaning": "xuất viện",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "辞",
+    "hiragana": "On: ジ | Kun: やめる",
+    "romaji": "TỪ",
+    "meaning": "Từ chức, từ điển (13 nét)",
+    "example": "辞める（やめる）: nghỉ việc\n辞書（じしょ）: từ điển"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "辞書",
+    "hiragana": "じしょ",
+    "romaji": "",
+    "meaning": "từ điển",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "営",
+    "hiragana": "On: エイ | Kun: いとなむ",
+    "romaji": "DOANH",
+    "meaning": "Kinh doanh, vận hành (12 nét)",
+    "example": "営業（えいぎょう）: kinh doanh, mở cửa\n経営（けいえい）: quản trị kinh doanh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "営業",
+    "hiragana": "えいぎょう",
+    "romaji": "",
+    "meaning": "kinh doanh, mở cửa",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "業",
+    "hiragana": "On: ギョウ・ゴウ | Kun: わざ",
+    "romaji": "NGHIỆP",
+    "meaning": "Nghề nghiệp, công nghiệp (13 nét)",
+    "example": "産業（さんぎょう）: công nghiệp\n卒業（そつぎょう）: tốt nghiệp"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "産業",
+    "hiragana": "さんぎょう",
+    "romaji": "",
+    "meaning": "công nghiệp",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "卒業",
+    "hiragana": "そつぎょう",
+    "romaji": "",
+    "meaning": "tốt nghiệp",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "産",
+    "hiragana": "On: サン | Kun: うむ・うまれる",
+    "romaji": "SẢN",
+    "meaning": "Sản xuất, sinh đẻ (11 nét)",
+    "example": "生産（せいさん）: sản xuất\nお土産（おみやげ）: quà lưu niệm"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "製",
+    "hiragana": "On: セイ",
+    "romaji": "CHẾ",
+    "meaning": "Chế tạo, sản xuất (14 nét)",
+    "example": "製品（せいひん）: sản phẩm\n日本製（にほんせい）: sản xuất tại Nhật"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "日本製",
+    "hiragana": "にほんせい",
+    "romaji": "",
+    "meaning": "sản xuất tại Nhật",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "造",
+    "hiragana": "On: ゾウ | Kun: つくる",
+    "romaji": "TẠO",
+    "meaning": "Chế tạo, xây dựng (10 nét)",
+    "example": "製造（せいぞう）: chế tạo\n構造（こうぞう）: cấu trúc"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "製造",
+    "hiragana": "せいぞう",
+    "romaji": "",
+    "meaning": "chế tạo",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "構造",
+    "hiragana": "こうぞう",
+    "romaji": "",
+    "meaning": "cấu trúc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "販",
+    "hiragana": "On: ハン",
+    "romaji": "PHIẾN",
+    "meaning": "Buôn bán, phân phối (11 nét)",
+    "example": "販売（はんばい）: bán hàng\n自動販売機（じどうはんばいき）: máy bán hàng tự động"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "販売",
+    "hiragana": "はんばい",
+    "romaji": "",
+    "meaning": "bán hàng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "自動販売機",
+    "hiragana": "じどうはんばいき",
+    "romaji": "",
+    "meaning": "máy bán hàng tự động",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "貿",
+    "hiragana": "On: ボウ",
+    "romaji": "MẬU",
+    "meaning": "Thương mại, mậu dịch (12 nét)",
+    "example": "貿易（ぼうえき）: thương mại quốc tế"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "貿易",
+    "hiragana": "ぼうえき",
+    "romaji": "",
+    "meaning": "thương mại quốc tế",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "易",
+    "hiragana": "On: エキ・イ | Kun: やさしい",
+    "romaji": "DỊCH",
+    "meaning": "Dễ dàng, trao đổi (8 nét)",
+    "example": "貿易（ぼうえき）: mậu dịch\n容易（ようい）: dễ dàng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "容易",
+    "hiragana": "ようい",
+    "romaji": "",
+    "meaning": "dễ dàng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "輸",
+    "hiragana": "On: ユ",
+    "romaji": "THÂU",
+    "meaning": "Vận chuyển, xuất nhập khẩu (16 nét)",
+    "example": "輸出（ゆしゅつ）: xuất khẩu\n輸入（ゆにゅう）: nhập khẩu"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "輸出",
+    "hiragana": "ゆしゅつ",
+    "romaji": "",
+    "meaning": "xuất khẩu",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "輸入",
+    "hiragana": "ゆにゅう",
+    "romaji": "",
+    "meaning": "nhập khẩu",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "貨",
+    "hiragana": "On: カ",
+    "romaji": "HÓA",
+    "meaning": "Hàng hóa, tiền tệ (11 nét)",
+    "example": "貨物（かもつ）: hàng hóa\n硬貨（こうか）: tiền xu"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "貨物",
+    "hiragana": "かもつ",
+    "romaji": "",
+    "meaning": "hàng hóa",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "硬貨",
+    "hiragana": "こうか",
+    "romaji": "",
+    "meaning": "tiền xu",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "幣",
+    "hiragana": "On: ヘイ",
+    "romaji": "TỆ",
+    "meaning": "Tiền tệ (15 nét)",
+    "example": "紙幣（しへい）: tiền giấy\n貨幣（かへい）: tiền tệ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "紙幣",
+    "hiragana": "しへい",
+    "romaji": "",
+    "meaning": "tiền giấy",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "貨幣",
+    "hiragana": "かへい",
+    "romaji": "",
+    "meaning": "tiền tệ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "貯",
+    "hiragana": "On: チョ",
+    "romaji": "TRỮ",
+    "meaning": "Tiết kiệm, tích trữ (12 nét)",
+    "example": "貯金（ちょきん）: tiền tiết kiệm\n貯める（ためる）: tích góp"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "貯める",
+    "hiragana": "ためる",
+    "romaji": "",
+    "meaning": "tích góp",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "預",
+    "hiragana": "On: ヨ | Kun: あずける・あずかる",
+    "romaji": "DỰ",
+    "meaning": "Gửi gắm, gửi ngân hàng (13 nét)",
+    "example": "預ける（あずける）: gửi giữ\n預金（よきん）: tiền gửi ngân hàng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "預金",
+    "hiragana": "よきん",
+    "romaji": "",
+    "meaning": "tiền gửi ngân hàng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "借",
+    "hiragana": "On: シャク | Kun: かりる",
+    "romaji": "TÁ",
+    "meaning": "Vay, mượn (10 nét)",
+    "example": "借りる（かりる）: mượn\n借金（しゃっきん）: món nợ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "借りる",
+    "hiragana": "かりる",
+    "romaji": "",
+    "meaning": "mượn",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "借金",
+    "hiragana": "しゃっきん",
+    "romaji": "",
+    "meaning": "món nợ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "貸",
+    "hiragana": "On: タイ | Kun: かす",
+    "romaji": "THẢI",
+    "meaning": "Cho vay, cho mượn (12 nét)",
+    "example": "貸す（かす）: cho mượn\n貸し出し（かしだし）: cho mượn sách/đồ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "貸す",
+    "hiragana": "かす",
+    "romaji": "",
+    "meaning": "cho mượn",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "貸し出し",
+    "hiragana": "かしだし",
+    "romaji": "",
+    "meaning": "cho mượn sách/đồ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "損",
+    "hiragana": "On: ソン | Kun: そこなう",
+    "romaji": "TỔN",
+    "meaning": "Thiệt hại, lỗ vốn (13 nét)",
+    "example": "損（そん）: thiệt thòi, lỗ\n損害（そんがい）: thiệt hại"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "損害",
+    "hiragana": "そんがい",
+    "romaji": "",
+    "meaning": "thiệt hại",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "益",
+    "hiragana": "On: エキ・ヤク",
+    "romaji": "ÍCH",
+    "meaning": "Lợi ích, lãi (10 nét)",
+    "example": "利益（りえき）: lợi nhuận, lợi ích\n有益（ゆうえき）: hữu ích"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "利益",
+    "hiragana": "りえき",
+    "romaji": "",
+    "meaning": "lợi nhuận, lợi ích",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "有益",
+    "hiragana": "ゆうえき",
+    "romaji": "",
+    "meaning": "hữu ích",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "価",
+    "hiragana": "On: カ | Kun: あたい",
+    "romaji": "GIÁ",
+    "meaning": "Giá trị, giá cả (8 nét)",
+    "example": "価格（かかく）: giá cả\n評価（ひょうか）: đánh giá"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "評価",
+    "hiragana": "ひょうか",
+    "romaji": "",
+    "meaning": "đánh giá",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "値",
+    "hiragana": "On: チ | Kun: ね・あたい",
+    "romaji": "TRỊ",
+    "meaning": "Giá cả, giá trị (10 nét)",
+    "example": "値段（ねだん）: giá tiền\n価値（かち）: giá trị"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "値段",
+    "hiragana": "ねだん",
+    "romaji": "",
+    "meaning": "giá tiền",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "価値",
+    "hiragana": "かち",
+    "romaji": "",
+    "meaning": "giá trị",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "割",
+    "hiragana": "On: カツ | Kun: わる・われる",
+    "romaji": "CÁT",
+    "meaning": "Chia, phần trăm, giảm giá (12 nét)",
+    "example": "割引（わりびき）: giảm giá\n割合（わりあい）: tỷ lệ"
   }
 ]

@@ -50938,5 +50938,977 @@
     "romaji": "",
     "meaning": "bế quan tỏa cảng",
     "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "向",
+    "hiragana": "On: コウ | Kun: むく・むける・むかう",
+    "romaji": "HƯỚNG",
+    "meaning": "Hướng về, đối diện (6 nét)",
+    "example": "向こう（むこう）: phía bên kia\n向かう（むかう）: hướng tới\n方向（ほうこう）: phương hướng"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "側",
+    "hiragana": "On: ソク | Kun: がわ",
+    "romaji": "TRẮC",
+    "meaning": "Phía, bên cạnh (11 nét)",
+    "example": "右側（みぎがわ）: bên phải\n左側（ひだりがわ）: bên trái\n両側（りょうがわ）: hai bên"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "左側",
+    "hiragana": "ひだりがわ",
+    "romaji": "",
+    "meaning": "bên trái",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "奥",
+    "hiragana": "On: オウ | Kun: おく",
+    "romaji": "ÁO",
+    "meaning": "Bên trong sâu, vợ (12 nét)",
+    "example": "奥（おく）: phía sâu bên trong\n奥さん（おくさん）: vợ (người khác)"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "奥",
+    "hiragana": "おく",
+    "romaji": "",
+    "meaning": "phía sâu bên trong",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "奥さん",
+    "hiragana": "おくさん",
+    "romaji": "",
+    "meaning": "vợ (người khác)",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "隅",
+    "hiragana": "On: グウ | Kun: すみ",
+    "romaji": "NGUNG",
+    "meaning": "Góc phòng, xó (12 nét)",
+    "example": "隅（すみ）: góc, xó\n片隅（かたすみ）: một góc nhỏ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "隅",
+    "hiragana": "すみ",
+    "romaji": "",
+    "meaning": "góc, xó",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "片隅",
+    "hiragana": "かたすみ",
+    "romaji": "",
+    "meaning": "một góc nhỏ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "端",
+    "hiragana": "On: タン | Kun: はし・はた",
+    "romaji": "ĐOAN",
+    "meaning": "Mép, rìa, đầu mút (14 nét)",
+    "example": "端（はし）: mép, rìa\n極端（きょくたん）: cực đoan"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "端",
+    "hiragana": "はし",
+    "romaji": "",
+    "meaning": "mép, rìa",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "極端",
+    "hiragana": "きょくたん",
+    "romaji": "",
+    "meaning": "cực đoan",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "裏",
+    "hiragana": "On: リ | Kun: うら",
+    "romaji": "LÝ",
+    "meaning": "Mặt sau, mặt trái (13 nét)",
+    "example": "裏（うら）: mặt sau\n裏口（うらぐち）: cửa sau"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "裏",
+    "hiragana": "うら",
+    "romaji": "",
+    "meaning": "mặt sau",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "裏口",
+    "hiragana": "うらぐち",
+    "romaji": "",
+    "meaning": "cửa sau",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "表",
+    "hiragana": "おもて",
+    "romaji": "",
+    "meaning": "mặt trước, bên ngoài",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "辺",
+    "hiragana": "On: ヘン | Kun: あたり・べ",
+    "romaji": "BIÊN",
+    "meaning": "Vùng lân cận, cạnh (5 nét)",
+    "example": "この辺（このへん）: quanh đây\n海辺（うみべ）: bờ biển"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "この辺",
+    "hiragana": "このへん",
+    "romaji": "",
+    "meaning": "quanh đây",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "海辺",
+    "hiragana": "うみべ",
+    "romaji": "",
+    "meaning": "bờ biển",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "周",
+    "hiragana": "On: シュウ | Kun: まわり",
+    "romaji": "CHU",
+    "meaning": "Xung quanh, chu vi (8 nét)",
+    "example": "周り（まわり）: xung quanh\n一周（いっしゅう）: một vòng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "周り",
+    "hiragana": "まわり",
+    "romaji": "",
+    "meaning": "xung quanh",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "一周",
+    "hiragana": "いっしゅう",
+    "romaji": "",
+    "meaning": "một vòng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "央",
+    "hiragana": "On: オウ",
+    "romaji": "ƯƠNG",
+    "meaning": "Trung tâm, chính giữa (5 nét)",
+    "example": "中央（ちゅうおう）: trung tâm"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "中央",
+    "hiragana": "ちゅうおう",
+    "romaji": "",
+    "meaning": "trung tâm",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "域",
+    "hiragana": "On: イキ",
+    "romaji": "VỰC",
+    "meaning": "Khu vực, lãnh vực (11 nét)",
+    "example": "地域（ちいき）: khu vực, địa phương\n領域（りょういき）: lãnh vực"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "地域",
+    "hiragana": "ちいき",
+    "romaji": "",
+    "meaning": "khu vực, địa phương",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "領域",
+    "hiragana": "りょういき",
+    "romaji": "",
+    "meaning": "lãnh vực",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "境",
+    "hiragana": "On: キョウ・ケイ | Kun: さかい",
+    "romaji": "CẢNH",
+    "meaning": "Biên giới, ranh giới (14 nét)",
+    "example": "国境（こっきょう）: biên giới quốc gia\n環境（かんきょう）: môi trường"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "国境",
+    "hiragana": "こっきょう",
+    "romaji": "",
+    "meaning": "biên giới quốc gia",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "跡",
+    "hiragana": "On: セキ | Kun: あと",
+    "romaji": "TÍCH",
+    "meaning": "Dấu vết, di tích (13 nét)",
+    "example": "跡（あと）: dấu vết\n遺跡（いせき）: di tích"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "跡",
+    "hiragana": "あと",
+    "romaji": "",
+    "meaning": "dấu vết",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "遺跡",
+    "hiragana": "いせき",
+    "romaji": "",
+    "meaning": "di tích",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "迷路",
+    "hiragana": "めいろ",
+    "romaji": "",
+    "meaning": "mê cung",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "橋",
+    "hiragana": "On: キョウ | Kun: はし",
+    "romaji": "KIỀU",
+    "meaning": "Cây cầu (16 nét)",
+    "example": "橋（はし）: cây cầu\n歩道橋（ほどうきょう）: cầu vượt đi bộ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "橋",
+    "hiragana": "はし",
+    "romaji": "",
+    "meaning": "cây cầu",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "歩道橋",
+    "hiragana": "ほどうきょう",
+    "romaji": "",
+    "meaning": "cầu vượt đi bộ",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "上り坂",
+    "hiragana": "のぼりざか",
+    "romaji": "",
+    "meaning": "dốc lên",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "湾",
+    "hiragana": "On: ワン",
+    "romaji": "LOAN",
+    "meaning": "Vịnh biển (12 nét)",
+    "example": "湾（わん）: vịnh\n鹿児島湾（かごしまわん）: vịnh Kagoshima"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "湾",
+    "hiragana": "わん",
+    "romaji": "",
+    "meaning": "vịnh",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "鹿児島湾",
+    "hiragana": "かごしまわん",
+    "romaji": "",
+    "meaning": "vịnh Kagoshima",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "陸",
+    "hiragana": "On: リク",
+    "romaji": "LỤC",
+    "meaning": "Đất liền, lục địa (11 nét)",
+    "example": "大陸（たいりく）: lục địa\n着陸（ちゃくりく）: hạ cánh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "着陸",
+    "hiragana": "ちゃくりく",
+    "romaji": "",
+    "meaning": "hạ cánh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "航",
+    "hiragana": "On: コウ",
+    "romaji": "HÀNG",
+    "meaning": "Hàng hải, hàng không (10 nét)",
+    "example": "航空（こうくう）: hàng không\n航海（こうかい）: chuyến đi biển"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "航空",
+    "hiragana": "こうくう",
+    "romaji": "",
+    "meaning": "hàng không",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "航海",
+    "hiragana": "こうかい",
+    "romaji": "",
+    "meaning": "chuyến đi biển",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "船",
+    "hiragana": "On: セン | Kun: ふね・ふな",
+    "romaji": "THUYỀN",
+    "meaning": "Con tàu, thuyền (11 nét)",
+    "example": "船（ふね）: tàu thủy\n風船（ふうせん）: bóng bay"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "船",
+    "hiragana": "ふね",
+    "romaji": "",
+    "meaning": "tàu thủy",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "風船",
+    "hiragana": "ふうせん",
+    "romaji": "",
+    "meaning": "bóng bay",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "新幹線",
+    "hiragana": "しんかんせん",
+    "romaji": "",
+    "meaning": "tàu cao tốc Shinkansen",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "一輪車",
+    "hiragana": "いちりんしゃ",
+    "romaji": "",
+    "meaning": "xe đạp một bánh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "速",
+    "hiragana": "On: ソク | Kun: はやい・すみやか",
+    "romaji": "TỐC",
+    "meaning": "Nhanh, tốc độ (10 nét)",
+    "example": "速度（そくど）: tốc độ\n高速道路（こうそくどうろ）: đường cao tốc"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "遅",
+    "hiragana": "On: チ | Kun: おくれる・おそい",
+    "romaji": "TRÌ",
+    "meaning": "Muộn, chậm trễ (12 nét)",
+    "example": "遅れる（おくれる）: bị muộn\n遅刻（ちこく）: đi muộn"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "遅れる",
+    "hiragana": "おくれる",
+    "romaji": "",
+    "meaning": "bị muộn",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "迷",
+    "hiragana": "On: メイ | Kun: まよう",
+    "romaji": "MÊ",
+    "meaning": "Lạc đường, phân vân (9 nét)",
+    "example": "迷う（まよう）: bị lạc, do dự\n迷子（まいご）: trẻ đi lạc\n迷惑（めいわく）: phiền phức"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "迷子",
+    "hiragana": "まいご",
+    "romaji": "",
+    "meaning": "trẻ đi lạc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "追",
+    "hiragana": "On: ツイ | Kun: おう",
+    "romaji": "TRUY",
+    "meaning": "Đuổi theo, theo đuổi (9 nét)",
+    "example": "追う（おう）: đuổi theo\n追いつく（おいつく）: đuổi kịp"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "追いつく",
+    "hiragana": "おいつく",
+    "romaji": "",
+    "meaning": "đuổi kịp",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "逃",
+    "hiragana": "On: トウ | Kun: にげる・のがす",
+    "romaji": "ĐÀO",
+    "meaning": "Chạy trốn, bỏ lỡ (9 nét)",
+    "example": "逃げる（にげる）: chạy trốn\n見逃す（みのがす）: bỏ lỡ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "逃げる",
+    "hiragana": "にげる",
+    "romaji": "",
+    "meaning": "chạy trốn",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "見逃す",
+    "hiragana": "みのがす",
+    "romaji": "",
+    "meaning": "bỏ lỡ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "避",
+    "hiragana": "On: ヒ | Kun: さける",
+    "romaji": "TỊ",
+    "meaning": "Tránh né (16 nét)",
+    "example": "避ける（さける）: tránh\n避難（ひなん）: lánh nạn, sơ tán"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "避ける",
+    "hiragana": "さける",
+    "romaji": "",
+    "meaning": "tránh",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "避難",
+    "hiragana": "ひなん",
+    "romaji": "",
+    "meaning": "lánh nạn, sơ tán",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "越",
+    "hiragana": "On: エツ | Kun: こす・こえる",
+    "romaji": "VIỆT",
+    "meaning": "Vượt qua, chuyển nhà (12 nét)",
+    "example": "引っ越す（ひっこす）: chuyển nhà\n越える（こえる）: vượt qua"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "越える",
+    "hiragana": "こえる",
+    "romaji": "",
+    "meaning": "vượt qua",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "渡",
+    "hiragana": "On: ト | Kun: わたる・わたす",
+    "romaji": "ĐỘ",
+    "meaning": "Băng qua, trao tay (12 nét)",
+    "example": "渡る（わたる）: băng qua\n渡す（わたす）: đưa cho, trao"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "渡る",
+    "hiragana": "わたる",
+    "romaji": "",
+    "meaning": "băng qua",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "渡す",
+    "hiragana": "わたす",
+    "romaji": "",
+    "meaning": "đưa cho, trao",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "達",
+    "hiragana": "On: タツ",
+    "romaji": "ĐẠT",
+    "meaning": "Đạt tới, thành thạo (12 nét)",
+    "example": "友達（ともだち）: bạn bè\n配達（はいたつ）: giao hàng\n上達（じょうたつ）: tiến bộ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "友達",
+    "hiragana": "ともだち",
+    "romaji": "",
+    "meaning": "bạn bè",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "上達",
+    "hiragana": "じょうたつ",
+    "romaji": "",
+    "meaning": "tiến bộ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "迎",
+    "hiragana": "On: ゲイ | Kun: むかえる",
+    "romaji": "NGHÊNH",
+    "meaning": "Đón tiếp (7 nét)",
+    "example": "迎える（むかえる）: đón tiếp\n歓迎（かんげい）: hoan nghênh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "迎える",
+    "hiragana": "むかえる",
+    "romaji": "",
+    "meaning": "đón tiếp",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "歓迎",
+    "hiragana": "かんげい",
+    "romaji": "",
+    "meaning": "hoan nghênh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "招",
+    "hiragana": "On: ショウ | Kun: まねく",
+    "romaji": "CHIÊU",
+    "meaning": "Mời, vẫy gọi (8 nét)",
+    "example": "招待（しょうたい）: mời\n招く（まねく）: mời gọi"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "招待",
+    "hiragana": "しょうたい",
+    "romaji": "",
+    "meaning": "mời",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "招く",
+    "hiragana": "まねく",
+    "romaji": "",
+    "meaning": "mời gọi",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "旅",
+    "hiragana": "On: リョ | Kun: たび",
+    "romaji": "LỮ",
+    "meaning": "Du lịch, chuyến đi (10 nét)",
+    "example": "旅行（りょこう）: du lịch\n旅館（りょかん）: lữ quán kiểu Nhật"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "旅行",
+    "hiragana": "りょこう",
+    "romaji": "",
+    "meaning": "du lịch",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "旅館",
+    "hiragana": "りょかん",
+    "romaji": "",
+    "meaning": "lữ quán kiểu Nhật",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "宿",
+    "hiragana": "On: シュク | Kun: やど・やどる",
+    "romaji": "TÚC",
+    "meaning": "Trọ lại, bài tập (11 nét)",
+    "example": "宿題（しゅくだい）: bài tập về nhà\n宿泊（しゅくはく）: lưu trú"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "宿題",
+    "hiragana": "しゅくだい",
+    "romaji": "",
+    "meaning": "bài tập về nhà",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "宿泊",
+    "hiragana": "しゅくはく",
+    "romaji": "",
+    "meaning": "lưu trú",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "景",
+    "hiragana": "On: ケイ",
+    "romaji": "CẢNH",
+    "meaning": "Phong cảnh, cảnh tượng (12 nét)",
+    "example": "景色（けしき）: phong cảnh\n風景（ふうけい）: phong cảnh\n夜景（やけい）: cảnh đêm"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "夜景",
+    "hiragana": "やけい",
+    "romaji": "",
+    "meaning": "cảnh đêm",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "観",
+    "hiragana": "On: カン",
+    "romaji": "QUAN",
+    "meaning": "Quan sát, tham quan (18 nét)",
+    "example": "観光（かんこう）: tham quan, du lịch\n観察（かんさつ）: quan sát"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "観察",
+    "hiragana": "かんさつ",
+    "romaji": "",
+    "meaning": "quan sát",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "寺",
+    "hiragana": "On: ジ | Kun: てら",
+    "romaji": "TỰ",
+    "meaning": "Ngôi chùa (6 nét)",
+    "example": "お寺（おてら）: ngôi chùa\n寺院（じいん）: chùa chiền"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "お寺",
+    "hiragana": "おてら",
+    "romaji": "",
+    "meaning": "ngôi chùa",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "寺院",
+    "hiragana": "じいん",
+    "romaji": "",
+    "meaning": "chùa chiền",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "宮",
+    "hiragana": "On: キュウ・グウ | Kun: みや",
+    "romaji": "CUNG",
+    "meaning": "Cung điện, đền Thần đạo (10 nét)",
+    "example": "神宮（じんぐう）: đền Thần đạo\n宮殿（きゅうでん）: cung điện"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "神宮",
+    "hiragana": "じんぐう",
+    "romaji": "",
+    "meaning": "đền Thần đạo",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "宮殿",
+    "hiragana": "きゅうでん",
+    "romaji": "",
+    "meaning": "cung điện",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "城",
+    "hiragana": "On: ジョウ | Kun: しろ",
+    "romaji": "THÀNH",
+    "meaning": "Tòa thành, lâu đài (9 nét)",
+    "example": "お城（おしろ）: tòa thành\n熊本城（くまもとじょう）: thành Kumamoto"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "お城",
+    "hiragana": "おしろ",
+    "romaji": "",
+    "meaning": "tòa thành",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "熊本城",
+    "hiragana": "くまもとじょう",
+    "romaji": "",
+    "meaning": "thành Kumamoto",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "塔",
+    "hiragana": "On: トウ",
+    "romaji": "THÁP",
+    "meaning": "Ngọn tháp (12 nét)",
+    "example": "塔（とう）: ngọn tháp\n五重塔（ごじゅうのとう）: tháp năm tầng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "塔",
+    "hiragana": "とう",
+    "romaji": "",
+    "meaning": "ngọn tháp",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "五重塔",
+    "hiragana": "ごじゅうのとう",
+    "romaji": "",
+    "meaning": "tháp năm tầng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "園",
+    "hiragana": "On: エン | Kun: その",
+    "romaji": "VIÊN",
+    "meaning": "Công viên, khu vườn (13 nét)",
+    "example": "公園（こうえん）: công viên\n動物園（どうぶつえん）: sở thú\n幼稚園（ようちえん）: trường mẫu giáo"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "公園",
+    "hiragana": "こうえん",
+    "romaji": "",
+    "meaning": "công viên",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "動物園",
+    "hiragana": "どうぶつえん",
+    "romaji": "",
+    "meaning": "sở thú",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "幼稚園",
+    "hiragana": "ようちえん",
+    "romaji": "",
+    "meaning": "trường mẫu giáo",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "殿",
+    "hiragana": "On: デン・テン | Kun: との・どの",
+    "romaji": "ĐIỆN",
+    "meaning": "Cung điện, ngài (13 nét)",
+    "example": "宮殿（きゅうでん）: cung điện\n神殿（しんでん）: đền thờ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "神殿",
+    "hiragana": "しんでん",
+    "romaji": "",
+    "meaning": "đền thờ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "庁",
+    "hiragana": "On: チョウ",
+    "romaji": "SẢNH",
+    "meaning": "Cơ quan hành chính, sở (5 nét)",
+    "example": "県庁（けんちょう）: ủy ban tỉnh\n市役所（しやくしょ）: tòa thị chính"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "県庁",
+    "hiragana": "けんちょう",
+    "romaji": "",
+    "meaning": "ủy ban tỉnh",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "市役所",
+    "hiragana": "しやくしょ",
+    "romaji": "",
+    "meaning": "tòa thị chính",
+    "example": ""
   }
 ]

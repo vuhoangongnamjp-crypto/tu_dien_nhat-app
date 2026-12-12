@@ -17,7 +17,7 @@ jobs:
           channel: 'stable'
       - run: flutter pub get
       - run: flutter build apk --release
-      - run: flutter build web --release --base-href "/tu_dien_nhat-app/"
+      - run: flutter build web --release --base-href "/"
       - uses: actions/upload-artifact@v4
         with:
           name: TuDienNhat-APK

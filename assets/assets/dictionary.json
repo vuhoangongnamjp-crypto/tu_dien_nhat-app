@@ -53764,5 +53764,716 @@
     "romaji": "",
     "meaning": "cùng nhau",
     "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "喜",
+    "hiragana": "On: キ | Kun: よろこぶ",
+    "romaji": "HỶ",
+    "meaning": "Vui mừng (12 nét)",
+    "example": "喜ぶ（よろこぶ）: vui mừng\n喜び（よろこび）: niềm vui"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "喜ぶ",
+    "hiragana": "よろこぶ",
+    "romaji": "",
+    "meaning": "vui mừng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "怒",
+    "hiragana": "On: ド | Kun: いかる・おこる",
+    "romaji": "NỘ",
+    "meaning": "Tức giận (9 nét)",
+    "example": "怒る（おこる）: tức giận\n怒り（いかり）: cơn giận"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "怒る",
+    "hiragana": "おこる",
+    "romaji": "",
+    "meaning": "tức giận",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "驚",
+    "hiragana": "On: キョウ | Kun: おどろく",
+    "romaji": "KINH",
+    "meaning": "Ngạc nhiên, kinh ngạc (22 nét)",
+    "example": "驚く（おどろく）: ngạc nhiên\n驚き（おどろき）: sự ngạc nhiên"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "驚く",
+    "hiragana": "おどろく",
+    "romaji": "",
+    "meaning": "ngạc nhiên",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "恐",
+    "hiragana": "On: キョウ | Kun: おそれる・おそろしい",
+    "romaji": "KHỦNG",
+    "meaning": "Sợ hãi, e rằng (10 nét)",
+    "example": "恐ろしい（おそろしい）: đáng sợ\n恐れ（おそれ）: nỗi lo sợ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "恐れ",
+    "hiragana": "おそれ",
+    "romaji": "",
+    "meaning": "nỗi lo sợ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "怖",
+    "hiragana": "On: フ | Kun: こわい",
+    "romaji": "BỐ",
+    "meaning": "Sợ hãi (8 nét)",
+    "example": "怖い（こわい）: sợ hãi\n恐怖（きょうふ）: nỗi kinh hoàng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "怖い",
+    "hiragana": "こわい",
+    "romaji": "",
+    "meaning": "sợ hãi",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "恥",
+    "hiragana": "On: チ | Kun: はじる・はずかしい",
+    "romaji": "SỈ",
+    "meaning": "Xấu hổ, nhục nhã (10 nét)",
+    "example": "恥ずかしい（はずかしい）: xấu hổ\n恥（はじ）: sự xấu hổ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "恥ずかしい",
+    "hiragana": "はずかしい",
+    "romaji": "",
+    "meaning": "xấu hổ",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "恥",
+    "hiragana": "はじ",
+    "romaji": "",
+    "meaning": "sự xấu hổ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "悔",
+    "hiragana": "On: カイ | Kun: くいる・くやしい",
+    "romaji": "HỐI",
+    "meaning": "Hối hận, ấm ức (9 nét)",
+    "example": "後悔（こうかい）: hối hận\n悔しい（くやしい）: ấm ức, tiếc nuối"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "悩",
+    "hiragana": "On: ノウ | Kun: なやむ・なやます",
+    "romaji": "NÃO",
+    "meaning": "Phiền não, lo âu (10 nét)",
+    "example": "悩む（なやむ）: phiền muộn, băn khoăn\n悩み（なやみ）: nỗi lo âu"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "悩む",
+    "hiragana": "なやむ",
+    "romaji": "",
+    "meaning": "phiền muộn, băn khoăn",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "悩み",
+    "hiragana": "なやみ",
+    "romaji": "",
+    "meaning": "nỗi lo âu",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "疑",
+    "hiragana": "On: ギ | Kun: うたがう",
+    "romaji": "NGHI",
+    "meaning": "Nghi ngờ (14 nét)",
+    "example": "疑う（うたがう）: nghi ngờ\n疑問（ぎもん）: nghi vấn, thắc mắc"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "迷信",
+    "hiragana": "めいしん",
+    "romaji": "",
+    "meaning": "mê tín",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "感覚",
+    "hiragana": "かんかく",
+    "romaji": "",
+    "meaning": "cảm giác",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "覚",
+    "hiragana": "On: カク | Kun: おぼえる・さめる",
+    "romaji": "GIÁC",
+    "meaning": "Nhớ, tỉnh giấc (12 nét)",
+    "example": "覚える（おぼえる）: ghi nhớ\n目が覚める（めがさめる）: tỉnh giấc"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "覚える",
+    "hiragana": "おぼえる",
+    "romaji": "",
+    "meaning": "ghi nhớ",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "目が覚める",
+    "hiragana": "めがさめる",
+    "romaji": "",
+    "meaning": "tỉnh giấc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "識",
+    "hiragana": "On: シキ",
+    "romaji": "THỨC",
+    "meaning": "Nhận biết, kiến thức (19 nét)",
+    "example": "知識（ちしき）: kiến thức\n常識（じょうしき）: thường thức"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "常識",
+    "hiragana": "じょうしき",
+    "romaji": "",
+    "meaning": "thường thức",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "判",
+    "hiragana": "On: ハン・バン",
+    "romaji": "PHÁN",
+    "meaning": "Phán đoán, phân biệt (7 nét)",
+    "example": "判断（はんだん）: phán đoán\n評判（ひょうばん）: danh tiếng, đánh giá"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "判断",
+    "hiragana": "はんだん",
+    "romaji": "",
+    "meaning": "phán đoán",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "評判",
+    "hiragana": "ひょうばん",
+    "romaji": "",
+    "meaning": "danh tiếng, đánh giá",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "賛",
+    "hiragana": "On: サン",
+    "romaji": "TÁN",
+    "meaning": "Tán thành, khen ngợi (15 nét)",
+    "example": "賛成（さんせい）: tán thành, đồng ý"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "賛成",
+    "hiragana": "さんせい",
+    "romaji": "",
+    "meaning": "tán thành, đồng ý",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "否",
+    "hiragana": "On: ヒ | Kun: いな",
+    "romaji": "PHỦ",
+    "meaning": "Phủ nhận, không (7 nét)",
+    "example": "否定（ひてい）: phủ định\n可否（かひ）: được hay không"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "否定",
+    "hiragana": "ひてい",
+    "romaji": "",
+    "meaning": "phủ định",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "可否",
+    "hiragana": "かひ",
+    "romaji": "",
+    "meaning": "được hay không",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "肯",
+    "hiragana": "On: コウ",
+    "romaji": "KHẲNG",
+    "meaning": "Khẳng định, đồng tình (8 nét)",
+    "example": "肯定（こうてい）: khẳng định"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "肯定",
+    "hiragana": "こうてい",
+    "romaji": "",
+    "meaning": "khẳng định",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "承",
+    "hiragana": "On: ショウ | Kun: うけたまわる",
+    "romaji": "THỪA",
+    "meaning": "Chấp nhận, tiếp thu (8 nét)",
+    "example": "承知（しょうち）: đồng ý, rõ rồi\n承認（しょうにん）: phê duyệt"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "承知",
+    "hiragana": "しょうち",
+    "romaji": "",
+    "meaning": "đồng ý, rõ rồi",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "承認",
+    "hiragana": "しょうにん",
+    "romaji": "",
+    "meaning": "phê duyệt",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "謝",
+    "hiragana": "On: シャ | Kun: あやまる",
+    "romaji": "TẠ",
+    "meaning": "Xin lỗi, cảm tạ (17 nét)",
+    "example": "謝る（あやまる）: xin lỗi\n感謝（かんしゃ）: cảm ơn"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "謝る",
+    "hiragana": "あやまる",
+    "romaji": "",
+    "meaning": "xin lỗi",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "誤",
+    "hiragana": "On: ゴ | Kun: あやまる",
+    "romaji": "NGỘ",
+    "meaning": "Sai lầm, nhầm lẫn (14 nét)",
+    "example": "誤り（あやまり）: sai sót\n誤解（ごかい）: hiểu lầm"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "誤り",
+    "hiragana": "あやまり",
+    "romaji": "",
+    "meaning": "sai sót",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "失",
+    "hiragana": "On: シツ | Kun: うしなう",
+    "romaji": "THẤT",
+    "meaning": "Mất, thất bại (5 nét)",
+    "example": "失う（うしなう）: đánh mất\n失敗（しっぱい）: thất bại\n失礼（しつれい）: thất lễ"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "敗",
+    "hiragana": "On: ハイ | Kun: やぶれる",
+    "romaji": "BẠI",
+    "meaning": "Thất bại, thua cuộc (11 nét)",
+    "example": "失敗（しっぱい）: thất bại\n敗れる（やぶれる）: thua trận"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "敗れる",
+    "hiragana": "やぶれる",
+    "romaji": "",
+    "meaning": "thua trận",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "功",
+    "hiragana": "On: コウ・ク",
+    "romaji": "CÔNG",
+    "meaning": "Thành công, công lao (5 nét)",
+    "example": "成功（せいこう）: thành công\n功績（こうせき）: công trạng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "功績",
+    "hiragana": "こうせき",
+    "romaji": "",
+    "meaning": "công trạng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "栄",
+    "hiragana": "On: エイ | Kun: さかえる・はえる",
+    "romaji": "VINH",
+    "meaning": "Vinh quang, phồn vinh (9 nét)",
+    "example": "栄養（えいよう）: dinh dưỡng\n光栄（こうえい）: vinh hạnh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "光栄",
+    "hiragana": "こうえい",
+    "romaji": "",
+    "meaning": "vinh hạnh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "富",
+    "hiragana": "On: フ・フウ | Kun: とむ・とみ",
+    "romaji": "PHÚ",
+    "meaning": "Giàu có, phong phú (12 nét)",
+    "example": "豊富（ほうふ）: phong phú\n富士山（ふじさん）: núi Phú Sĩ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "富士山",
+    "hiragana": "ふじさん",
+    "romaji": "",
+    "meaning": "núi Phú Sĩ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "貧",
+    "hiragana": "On: ヒン・ビン | Kun: まずしい",
+    "romaji": "BẦN",
+    "meaning": "Nghèo khó (11 nét)",
+    "example": "貧しい（まずしい）: nghèo\n貧乏（びんぼう）: nghèo túng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "貧乏",
+    "hiragana": "びんぼう",
+    "romaji": "",
+    "meaning": "nghèo túng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "幸",
+    "hiragana": "On: コウ | Kun: さいわい・しあわせ",
+    "romaji": "HẠNH",
+    "meaning": "Hạnh phúc, may mắn (8 nét)",
+    "example": "幸せ（しあわせ）: hạnh phúc\n幸運（こううん）: may mắn\n不幸（ふこう）: bất hạnh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "幸せ",
+    "hiragana": "しあわせ",
+    "romaji": "",
+    "meaning": "hạnh phúc",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "不幸",
+    "hiragana": "ふこう",
+    "romaji": "",
+    "meaning": "bất hạnh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "福",
+    "hiragana": "On: フク",
+    "romaji": "PHÚC",
+    "meaning": "Phúc đức, may mắn (13 nét)",
+    "example": "幸福（こうふく）: hạnh phúc\n福岡（ふくおか）: Fukuoka"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "福岡",
+    "hiragana": "ふくおか",
+    "romaji": "",
+    "meaning": "Fukuoka",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "優秀",
+    "hiragana": "ゆうしゅう",
+    "romaji": "",
+    "meaning": "ưu tú, xuất sắc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "秀",
+    "hiragana": "On: シュウ | Kun: ひいでる",
+    "romaji": "TÚ",
+    "meaning": "Xuất sắc, ưu tú (7 nét)",
+    "example": "優秀（ゆうしゅう）: ưu tú"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "偉",
+    "hiragana": "On: イ | Kun: えらい",
+    "romaji": "VĨ",
+    "meaning": "Vĩ đại, giỏi giang (12 nét)",
+    "example": "偉い（えらい）: giỏi, vĩ đại"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "偉い",
+    "hiragana": "えらい",
+    "romaji": "",
+    "meaning": "giỏi, vĩ đại",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "賢",
+    "hiragana": "On: ケン | Kun: かしこい",
+    "romaji": "HIỀN",
+    "meaning": "Thông minh, hiền tài (16 nét)",
+    "example": "賢い（かしこい）: thông minh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "賢い",
+    "hiragana": "かしこい",
+    "romaji": "",
+    "meaning": "thông minh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "愚",
+    "hiragana": "On: グ | Kun: おろか",
+    "romaji": "NGU",
+    "meaning": "Ngu ngốc (13 nét)",
+    "example": "愚か（おろか）: ngu ngốc"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "愚か",
+    "hiragana": "おろか",
+    "romaji": "",
+    "meaning": "ngu ngốc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "純",
+    "hiragana": "On: ジュン",
+    "romaji": "THUẦN",
+    "meaning": "Thuần khiết, đơn thuần (10 nét)",
+    "example": "単純（たんじゅん）: đơn giản\n純粋（じゅんすい）: thuần khiết"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "純粋",
+    "hiragana": "じゅんすい",
+    "romaji": "",
+    "meaning": "thuần khiết",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "複",
+    "hiragana": "On: フク",
+    "romaji": "PHỨC",
+    "meaning": "Kép, nhiều lớp, phức tạp (14 nét)",
+    "example": "複雑（ふくざつ）: phức tạp\n復習（ふくしゅう）: ôn tập"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "複雑",
+    "hiragana": "ふくざつ",
+    "romaji": "",
+    "meaning": "phức tạp",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "復習",
+    "hiragana": "ふくしゅう",
+    "romaji": "",
+    "meaning": "ôn tập",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "雑",
+    "hiragana": "On: ザツ・ゾウ",
+    "romaji": "TẠP",
+    "meaning": "Lẫn lộn, tạp nham (14 nét)",
+    "example": "雑誌（ざっし）: tạp chí\n複雑（ふくざつ）: phức tạp\n混雑（こんざつ）: đông đúc"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "簡",
+    "hiragana": "On: カン",
+    "romaji": "GIẢN",
+    "meaning": "Đơn giản, ngắn gọn (18 nét)",
+    "example": "簡単（かんたん）: đơn giản"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "簡単",
+    "hiragana": "かんたん",
+    "romaji": "",
+    "meaning": "đơn giản",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "単",
+    "hiragana": "On: タン",
+    "romaji": "ĐƠN",
+    "meaning": "Đơn lẻ, đơn giản (9 nét)",
+    "example": "簡単（かんたん）: đơn giản\n単語（たんご）: từ vựng\n単位（たんい）: đơn vị, tín chỉ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "単位",
+    "hiragana": "たんい",
+    "romaji": "",
+    "meaning": "đơn vị, tín chỉ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "特",
+    "hiragana": "On: トク",
+    "romaji": "ĐẶC",
+    "meaning": "Đặc biệt (10 nét)",
+    "example": "特別（とくべつ）: đặc biệt\n特に（とくに）: đặc biệt là\n特徴（とくちょう）: đặc trưng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "特別",
+    "hiragana": "とくべつ",
+    "romaji": "",
+    "meaning": "đặc biệt",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "普段",
+    "hiragana": "ふだん",
+    "romaji": "",
+    "meaning": "ngày thường",
+    "example": ""
   }
 ]

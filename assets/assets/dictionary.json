@@ -48715,5 +48715,1193 @@
     "romaji": "",
     "meaning": "khó",
     "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "氷",
+    "hiragana": "On: ヒョウ | Kun: こおり・ひ",
+    "romaji": "BĂNG",
+    "meaning": "Nước đá, băng (5 nét)",
+    "example": "氷（こおり）: nước đá\nかき氷（かきごおり）: đá bào"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "氷",
+    "hiragana": "こおり",
+    "romaji": "",
+    "meaning": "nước đá",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "かき氷",
+    "hiragana": "かきごおり",
+    "romaji": "",
+    "meaning": "đá bào",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "皮",
+    "hiragana": "On: ヒ | Kun: かわ",
+    "romaji": "BÌ",
+    "meaning": "Da, vỏ (5 nét)",
+    "example": "皮（かわ）: da, vỏ\n毛皮（けがわ）: lông thú"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "毛皮",
+    "hiragana": "けがわ",
+    "romaji": "",
+    "meaning": "lông thú",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "血",
+    "hiragana": "On: ケツ | Kun: ち",
+    "romaji": "HUYẾT",
+    "meaning": "Máu (6 nét)",
+    "example": "血（ち）: máu\n血液（けつえき）: máu, huyết dịch\n出血（しゅっけつ）: chảy máu"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "血",
+    "hiragana": "ち",
+    "romaji": "",
+    "meaning": "máu",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "出血",
+    "hiragana": "しゅっけつ",
+    "romaji": "",
+    "meaning": "chảy máu",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "汗",
+    "hiragana": "On: カン | Kun: あせ",
+    "romaji": "HÃN",
+    "meaning": "Mồ hôi (6 nét)",
+    "example": "汗（あせ）: mồ hôi\n冷や汗（ひやあせ）: mồ hôi lạnh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "冷や汗",
+    "hiragana": "ひやあせ",
+    "romaji": "",
+    "meaning": "mồ hôi lạnh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "虫",
+    "hiragana": "On: チュウ | Kun: むし",
+    "romaji": "TRÙNG",
+    "meaning": "Côn trùng, sâu bọ (6 nét)",
+    "example": "虫（むし）: côn trùng\n虫歯（むしば）: sâu răng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "虫",
+    "hiragana": "むし",
+    "romaji": "",
+    "meaning": "côn trùng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "虫歯",
+    "hiragana": "むしば",
+    "romaji": "",
+    "meaning": "sâu răng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "草",
+    "hiragana": "On: ソウ | Kun: くさ",
+    "romaji": "THẢO",
+    "meaning": "Cỏ (9 nét)",
+    "example": "草（くさ）: cỏ\n雑草（ざっそう）: cỏ dại"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "草",
+    "hiragana": "くさ",
+    "romaji": "",
+    "meaning": "cỏ",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "雑草",
+    "hiragana": "ざっそう",
+    "romaji": "",
+    "meaning": "cỏ dại",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "葉",
+    "hiragana": "On: ヨウ | Kun: は",
+    "romaji": "DIỆP",
+    "meaning": "Lá cây (12 nét)",
+    "example": "葉（は）: lá\n紅葉（こうよう）: lá đỏ mùa thu\n言葉（ことば）: từ ngữ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "葉",
+    "hiragana": "は",
+    "romaji": "",
+    "meaning": "lá",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "紅葉",
+    "hiragana": "こうよう",
+    "romaji": "",
+    "meaning": "lá đỏ mùa thu",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "言葉",
+    "hiragana": "ことば",
+    "romaji": "",
+    "meaning": "từ ngữ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "坂",
+    "hiragana": "On: ハン | Kun: さか",
+    "romaji": "PHẢN",
+    "meaning": "Con dốc (7 nét)",
+    "example": "坂（さか）: dốc\n坂道（さかみち）: đường dốc"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "坂道",
+    "hiragana": "さかみち",
+    "romaji": "",
+    "meaning": "đường dốc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "池",
+    "hiragana": "On: チ | Kun: いけ",
+    "romaji": "TRÌ",
+    "meaning": "Ao, hồ nhỏ (6 nét)",
+    "example": "池（いけ）: cái ao\n電池（でんち）: pin"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "池",
+    "hiragana": "いけ",
+    "romaji": "",
+    "meaning": "cái ao",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "電池",
+    "hiragana": "でんち",
+    "romaji": "",
+    "meaning": "pin",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "波",
+    "hiragana": "On: ハ | Kun: なみ",
+    "romaji": "BA",
+    "meaning": "Sóng (8 nét)",
+    "example": "波（なみ）: sóng\n電波（でんぱ）: sóng điện từ\n津波（つなみ）: sóng thần"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "波",
+    "hiragana": "なみ",
+    "romaji": "",
+    "meaning": "sóng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "電波",
+    "hiragana": "でんぱ",
+    "romaji": "",
+    "meaning": "sóng điện từ",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "津波",
+    "hiragana": "つなみ",
+    "romaji": "",
+    "meaning": "sóng thần",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "油",
+    "hiragana": "On: ユ | Kun: あぶら",
+    "romaji": "DU",
+    "meaning": "Dầu ăn, xăng dầu (8 nét)",
+    "example": "油（あぶら）: dầu ăn\n石油（せきゆ）: dầu mỏ\n醤油（しょうゆ）: nước tương"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "油",
+    "hiragana": "あぶら",
+    "romaji": "",
+    "meaning": "dầu ăn",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "石油",
+    "hiragana": "せきゆ",
+    "romaji": "",
+    "meaning": "dầu mỏ",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "醤油",
+    "hiragana": "しょうゆ",
+    "romaji": "",
+    "meaning": "nước tương",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "河",
+    "hiragana": "On: カ | Kun: かわ",
+    "romaji": "HÀ",
+    "meaning": "Con sông (8 nét)",
+    "example": "河（かわ）: sông\n河川（かせん）: sông ngòi"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "河",
+    "hiragana": "かわ",
+    "romaji": "",
+    "meaning": "sông",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "河川",
+    "hiragana": "かせん",
+    "romaji": "",
+    "meaning": "sông ngòi",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "岸",
+    "hiragana": "On: ガン | Kun: きし",
+    "romaji": "NGẠN",
+    "meaning": "Bờ biển, bờ sông (8 nét)",
+    "example": "海岸（かいがん）: bờ biển\n向こう岸（むこうぎし）: bờ bên kia"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "海岸",
+    "hiragana": "かいがん",
+    "romaji": "",
+    "meaning": "bờ biển",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "向こう岸",
+    "hiragana": "むこうぎし",
+    "romaji": "",
+    "meaning": "bờ bên kia",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "岩",
+    "hiragana": "On: ガン | Kun: いわ",
+    "romaji": "NHAM",
+    "meaning": "Tảng đá, đá núi (8 nét)",
+    "example": "岩（いわ）: tảng đá\n岩石（がんせき）: đất đá"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "岩",
+    "hiragana": "いわ",
+    "romaji": "",
+    "meaning": "tảng đá",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "岩石",
+    "hiragana": "がんせき",
+    "romaji": "",
+    "meaning": "đất đá",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "島",
+    "hiragana": "On: トウ | Kun: しま",
+    "romaji": "ĐẢO",
+    "meaning": "Hòn đảo (10 nét)",
+    "example": "島（しま）: đảo\n半島（はんとう）: bán đảo\n桜島（さくらじま）: đảo Sakurajima"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "島",
+    "hiragana": "しま",
+    "romaji": "",
+    "meaning": "đảo",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "半島",
+    "hiragana": "はんとう",
+    "romaji": "",
+    "meaning": "bán đảo",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "桜島",
+    "hiragana": "さくらじま",
+    "romaji": "",
+    "meaning": "đảo Sakurajima",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "港",
+    "hiragana": "On: コウ | Kun: みなと",
+    "romaji": "CẢNG",
+    "meaning": "Bến cảng (12 nét)",
+    "example": "港（みなと）: bến cảng\n空港（くうこう）: sân bay"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "港",
+    "hiragana": "みなと",
+    "romaji": "",
+    "meaning": "bến cảng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "空港",
+    "hiragana": "くうこう",
+    "romaji": "",
+    "meaning": "sân bay",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "湖",
+    "hiragana": "On: コ | Kun: みずうみ",
+    "romaji": "HỒ",
+    "meaning": "Hồ nước (12 nét)",
+    "example": "湖（みずうみ）: hồ\n琵琶湖（びわこ）: hồ Biwa"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "琵琶湖",
+    "hiragana": "びわこ",
+    "romaji": "",
+    "meaning": "hồ Biwa",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "湯",
+    "hiragana": "On: トウ | Kun: ゆ",
+    "romaji": "THANG",
+    "meaning": "Nước nóng, suối nước nóng (12 nét)",
+    "example": "お湯（おゆ）: nước nóng\n銭湯（せんとう）: nhà tắm công cộng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "お湯",
+    "hiragana": "おゆ",
+    "romaji": "",
+    "meaning": "nước nóng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "銭湯",
+    "hiragana": "せんとう",
+    "romaji": "",
+    "meaning": "nhà tắm công cộng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "温",
+    "hiragana": "On: オン | Kun: あたたかい・あたたまる",
+    "romaji": "ÔN",
+    "meaning": "Ấm áp, nhiệt độ (12 nét)",
+    "example": "温度（おんど）: nhiệt độ\n温かい（あたたかい）: ấm áp\n温泉（おんせん）: suối nước nóng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "温かい",
+    "hiragana": "あたたかい",
+    "romaji": "",
+    "meaning": "ấm áp",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "晴",
+    "hiragana": "On: セイ | Kun: はれる・はらす",
+    "romaji": "TÌNH",
+    "meaning": "Trời nắng, quang đãng (12 nét)",
+    "example": "晴れる（はれる）: trời nắng\n晴れ（はれ）: nắng\n素晴らしい（すばらしい）: tuyệt vời"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "晴れる",
+    "hiragana": "はれる",
+    "romaji": "",
+    "meaning": "trời nắng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "晴れ",
+    "hiragana": "はれ",
+    "romaji": "",
+    "meaning": "nắng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "素晴らしい",
+    "hiragana": "すばらしい",
+    "romaji": "",
+    "meaning": "tuyệt vời",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "曇",
+    "hiragana": "On: ドン | Kun: くもる",
+    "romaji": "ĐÀM",
+    "meaning": "Trời nhiều mây, âm u (16 nét)",
+    "example": "曇る（くもる）: nhiều mây, mờ\n曇り（くもり）: trời râm"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "曇る",
+    "hiragana": "くもる",
+    "romaji": "",
+    "meaning": "nhiều mây, mờ",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "曇り",
+    "hiragana": "くもり",
+    "romaji": "",
+    "meaning": "trời râm",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "雪",
+    "hiragana": "On: セツ | Kun: ゆき",
+    "romaji": "TUYẾT",
+    "meaning": "Tuyết (11 nét)",
+    "example": "雪（ゆき）: tuyết\n大雪（おおゆき）: tuyết rơi dày"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "雪",
+    "hiragana": "ゆき",
+    "romaji": "",
+    "meaning": "tuyết",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "大雪",
+    "hiragana": "おおゆき",
+    "romaji": "",
+    "meaning": "tuyết rơi dày",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "雲",
+    "hiragana": "On: ウン | Kun: くも",
+    "romaji": "VÂN",
+    "meaning": "Đám mây (12 nét)",
+    "example": "雲（くも）: mây\n雨雲（あまぐも）: mây mưa"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "雲",
+    "hiragana": "くも",
+    "romaji": "",
+    "meaning": "mây",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "雨雲",
+    "hiragana": "あまぐも",
+    "romaji": "",
+    "meaning": "mây mưa",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "霜",
+    "hiragana": "On: ソウ | Kun: しも",
+    "romaji": "SƯƠNG",
+    "meaning": "Sương giá (17 nét)",
+    "example": "霜（しも）: sương muối, sương giá"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "霜",
+    "hiragana": "しも",
+    "romaji": "",
+    "meaning": "sương muối, sương giá",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "霧",
+    "hiragana": "On: ム | Kun: きり",
+    "romaji": "VỤ",
+    "meaning": "Sương mù (19 nét)",
+    "example": "霧（きり）: sương mù\n霧島（きりしま）: Kirishima"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "霧",
+    "hiragana": "きり",
+    "romaji": "",
+    "meaning": "sương mù",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "霧島",
+    "hiragana": "きりしま",
+    "romaji": "",
+    "meaning": "Kirishima",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "露",
+    "hiragana": "On: ロ・ロウ | Kun: つゆ",
+    "romaji": "LỘ",
+    "meaning": "Hạt sương, lộ ra (21 nét)",
+    "example": "露（つゆ）: sương đọng\n露天風呂（ろてんぶろ）: bồn tắm lộ thiên"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "露",
+    "hiragana": "つゆ",
+    "romaji": "",
+    "meaning": "sương đọng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "露天風呂",
+    "hiragana": "ろてんぶろ",
+    "romaji": "",
+    "meaning": "bồn tắm lộ thiên",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "陽",
+    "hiragana": "On: ヨウ | Kun: ひ",
+    "romaji": "DƯƠNG",
+    "meaning": "Mặt trời, ánh nắng (12 nét)",
+    "example": "太陽（たいよう）: mặt trời\n陽気（ようき）: vui vẻ, thời tiết"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "陽気",
+    "hiragana": "ようき",
+    "romaji": "",
+    "meaning": "vui vẻ, thời tiết",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "星",
+    "hiragana": "On: セイ・ショウ | Kun: ほし",
+    "romaji": "TINH",
+    "meaning": "Ngôi sao (9 nét)",
+    "example": "星（ほし）: ngôi sao\n火星（かせい）: sao Hỏa"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "星",
+    "hiragana": "ほし",
+    "romaji": "",
+    "meaning": "ngôi sao",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "火星",
+    "hiragana": "かせい",
+    "romaji": "",
+    "meaning": "sao Hỏa",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "庭",
+    "hiragana": "On: テイ | Kun: にわ",
+    "romaji": "ĐÌNH",
+    "meaning": "Khu vườn, sân (10 nét)",
+    "example": "庭（にわ）: sân vườn\n家庭（かてい）: gia đình"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "庭",
+    "hiragana": "にわ",
+    "romaji": "",
+    "meaning": "sân vườn",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "畳",
+    "hiragana": "On: ジョウ | Kun: たたみ・たたむ",
+    "romaji": "ĐIỆP",
+    "meaning": "Chiếu Tatami, gấp lại (12 nét)",
+    "example": "畳（たたみ）: chiếu cói Tatami\n畳む（たたむ）: gấp quần áo"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "畳",
+    "hiragana": "たたみ",
+    "romaji": "",
+    "meaning": "chiếu cói Tatami",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "壁",
+    "hiragana": "On: ヘキ | Kun: かべ",
+    "romaji": "BÍCH",
+    "meaning": "Bức tường (16 nét)",
+    "example": "壁（かべ）: tường\n壁紙（かべがみ）: giấy dán tường, hình nền"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "壁",
+    "hiragana": "かべ",
+    "romaji": "",
+    "meaning": "tường",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "壁紙",
+    "hiragana": "かべがみ",
+    "romaji": "",
+    "meaning": "giấy dán tường, hình nền",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "柱",
+    "hiragana": "On: チュウ | Kun: はしら",
+    "romaji": "TRỤ",
+    "meaning": "Cái cột, trụ cột (9 nét)",
+    "example": "柱（はしら）: cái cột\n電柱（でんちゅう）: cột điện"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "柱",
+    "hiragana": "はしら",
+    "romaji": "",
+    "meaning": "cái cột",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "電柱",
+    "hiragana": "でんちゅう",
+    "romaji": "",
+    "meaning": "cột điện",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "鍵",
+    "hiragana": "On: ケン | Kun: かぎ",
+    "romaji": "KIỆN",
+    "meaning": "Chìa khóa (17 nét)",
+    "example": "鍵（かぎ）: chìa khóa\n鍵をかける（かぎをかける）: khóa cửa"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "鍵",
+    "hiragana": "かぎ",
+    "romaji": "",
+    "meaning": "chìa khóa",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "鍵をかける",
+    "hiragana": "かぎをかける",
+    "romaji": "",
+    "meaning": "khóa cửa",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "肩",
+    "hiragana": "On: ケン | Kun: かた",
+    "romaji": "KIÊN",
+    "meaning": "Bờ vai (8 nét)",
+    "example": "肩（かた）: vai\n肩こり（かたこり）: đau mỏi vai gáy"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "肩",
+    "hiragana": "かた",
+    "romaji": "",
+    "meaning": "vai",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "肩こり",
+    "hiragana": "かたこり",
+    "romaji": "",
+    "meaning": "đau mỏi vai gáy",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "腕",
+    "hiragana": "On: ワン | Kun: うで",
+    "romaji": "OẢN",
+    "meaning": "Cánh tay (12 nét)",
+    "example": "腕（うで）: cánh tay\n腕時計（うでどけい）: đồng hồ đeo tay"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "腕",
+    "hiragana": "うで",
+    "romaji": "",
+    "meaning": "cánh tay",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "腕時計",
+    "hiragana": "うでどけい",
+    "romaji": "",
+    "meaning": "đồng hồ đeo tay",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "腰",
+    "hiragana": "On: ヨウ | Kun: こし",
+    "romaji": "YÊU",
+    "meaning": "Thắt lưng, hông (13 nét)",
+    "example": "腰（こし）: thắt lưng, eo\n腰痛（ようつう）: đau lưng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "腰痛",
+    "hiragana": "ようつう",
+    "romaji": "",
+    "meaning": "đau lưng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "腹",
+    "hiragana": "On: フク | Kun: はら",
+    "romaji": "PHÚC",
+    "meaning": "Cái bụng (13 nét)",
+    "example": "お腹（おなか）: bụng\n腹痛（ふくつう）: đau bụng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "お腹",
+    "hiragana": "おなか",
+    "romaji": "",
+    "meaning": "bụng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "腹痛",
+    "hiragana": "ふくつう",
+    "romaji": "",
+    "meaning": "đau bụng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "胸",
+    "hiragana": "On: キョウ | Kun: むね",
+    "romaji": "HUNG",
+    "meaning": "Ngực (10 nét)",
+    "example": "胸（むね）: ngực"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "背",
+    "hiragana": "On: ハイ | Kun: せ・せい・そむく",
+    "romaji": "BỐI",
+    "meaning": "Cái lưng, chiều cao (9 nét)",
+    "example": "背中（せなか）: lưng\n背が高い（せがたかい）: cao (vóc dáng)"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "背中",
+    "hiragana": "せなか",
+    "romaji": "",
+    "meaning": "lưng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "背が高い",
+    "hiragana": "せがたかい",
+    "romaji": "",
+    "meaning": "cao (vóc dáng)",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "歯",
+    "hiragana": "On: シ | Kun: は",
+    "romaji": "XỈ",
+    "meaning": "Cái răng (12 nét)",
+    "example": "歯（は）: răng\n歯医者（はいしゃ）: nha sĩ\n歯ブラシ（はブラシ）: bàn chải đánh răng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "歯",
+    "hiragana": "は",
+    "romaji": "",
+    "meaning": "răng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "歯医者",
+    "hiragana": "はいしゃ",
+    "romaji": "",
+    "meaning": "nha sĩ",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "歯ブラシ",
+    "hiragana": "はブラシ",
+    "romaji": "",
+    "meaning": "bàn chải đánh răng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "髪",
+    "hiragana": "On: ハツ | Kun: かみ",
+    "romaji": "PHÁT",
+    "meaning": "Mái tóc (14 nét)",
+    "example": "髪（かみ）: tóc\n髪の毛（かみのけ）: sợi tóc\n白髪（しらが）: tóc bạc"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "髪",
+    "hiragana": "かみ",
+    "romaji": "",
+    "meaning": "tóc",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "髪の毛",
+    "hiragana": "かみのけ",
+    "romaji": "",
+    "meaning": "sợi tóc",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "白髪",
+    "hiragana": "しらが",
+    "romaji": "",
+    "meaning": "tóc bạc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "眠",
+    "hiragana": "On: ミン | Kun: ねむる・ねむい",
+    "romaji": "MIÊN",
+    "meaning": "Buồn ngủ, ngủ (10 nét)",
+    "example": "眠い（ねむい）: buồn ngủ\n眠る（ねむる）: ngủ\n睡眠（すいみん）: giấc ngủ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "眠い",
+    "hiragana": "ねむい",
+    "romaji": "",
+    "meaning": "buồn ngủ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "疲",
+    "hiragana": "On: ヒ | Kun: つかれる",
+    "romaji": "BÌ",
+    "meaning": "Mệt mỏi (10 nét)",
+    "example": "疲れる（つかれる）: mệt mỏi\nお疲れ様（おつかれさま）: vất vả rồi"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "疲れる",
+    "hiragana": "つかれる",
+    "romaji": "",
+    "meaning": "mệt mỏi",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "お疲れ様",
+    "hiragana": "おつかれさま",
+    "romaji": "",
+    "meaning": "vất vả rồi",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "痛",
+    "hiragana": "On: ツウ | Kun: いたい・いたむ",
+    "romaji": "THỐNG",
+    "meaning": "Đau đớn (12 nét)",
+    "example": "痛い（いたい）: đau\n頭痛（ずつう）: đau đầu"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "痛い",
+    "hiragana": "いたい",
+    "romaji": "",
+    "meaning": "đau",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "熱",
+    "hiragana": "On: ネツ | Kun: あつい",
+    "romaji": "NHIỆT",
+    "meaning": "Sốt, nóng, nhiệt tình (15 nét)",
+    "example": "熱（ねつ）: cơn sốt\n熱い（あつい）: nóng\n熱心（ねっしん）: nhiệt tình"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "熱",
+    "hiragana": "ねつ",
+    "romaji": "",
+    "meaning": "cơn sốt",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "熱い",
+    "hiragana": "あつい",
+    "romaji": "",
+    "meaning": "nóng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "熱心",
+    "hiragana": "ねっしん",
+    "romaji": "",
+    "meaning": "nhiệt tình",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "薬",
+    "hiragana": "On: ヤク | Kun: くすり",
+    "romaji": "DƯỢC",
+    "meaning": "Thuốc men (16 nét)",
+    "example": "薬（くすり）: thuốc\n薬局（やっきょく）: hiệu thuốc"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "薬",
+    "hiragana": "くすり",
+    "romaji": "",
+    "meaning": "thuốc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "傷",
+    "hiragana": "On: ショウ | Kun: きず・いたむ",
+    "romaji": "THƯƠNG",
+    "meaning": "Vết thương, làm tổn thương (13 nét)",
+    "example": "傷（きず）: vết thương, vết trầy\n火傷（やけど）: bị bỏng"
   }
 ]

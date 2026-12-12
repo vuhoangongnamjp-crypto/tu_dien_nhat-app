@@ -46762,5 +46762,1004 @@
     "romaji": "",
     "meaning": "dịu dàng, tốt bụng",
     "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "欠",
+    "hiragana": "On: ケツ | Kun: かける・かく",
+    "romaji": "KHIẾM",
+    "meaning": "Thiếu, vắng mặt (4 nét)",
+    "example": "欠席（けっせき）: vắng mặt\n欠点（けってん）: khuyết điểm\n欠ける（かける）: thiếu, sứt mẻ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "欠点",
+    "hiragana": "けってん",
+    "romaji": "",
+    "meaning": "khuyết điểm",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "欠ける",
+    "hiragana": "かける",
+    "romaji": "",
+    "meaning": "thiếu, sứt mẻ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "予",
+    "hiragana": "On: ヨ",
+    "romaji": "DỰ",
+    "meaning": "Dự tính, trước (4 nét)",
+    "example": "予定（よてい）: dự định\n予約（よやく）: đặt trước\n天気予報（てんきよほう）: dự báo thời tiết"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "予定",
+    "hiragana": "よてい",
+    "romaji": "",
+    "meaning": "dự định",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "予約",
+    "hiragana": "よやく",
+    "romaji": "",
+    "meaning": "đặt trước",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "天気予報",
+    "hiragana": "てんきよほう",
+    "romaji": "",
+    "meaning": "dự báo thời tiết",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "比",
+    "hiragana": "On: ヒ | Kun: くらべる",
+    "romaji": "TỶ",
+    "meaning": "So sánh (4 nét)",
+    "example": "比べる（くらべる）: so sánh\n比較（ひかく）: sự so sánh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "比較",
+    "hiragana": "ひかく",
+    "romaji": "",
+    "meaning": "sự so sánh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "冷",
+    "hiragana": "On: レイ | Kun: つめたい・ひえる・さめる",
+    "romaji": "LÃNH",
+    "meaning": "Lạnh, nguội (7 nét)",
+    "example": "冷たい（つめたい）: lạnh (cảm giác)\n冷える（ひえる）: lạnh đi\n冷蔵庫（れいぞうこ）: tủ lạnh"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "冷蔵庫",
+    "hiragana": "れいぞうこ",
+    "romaji": "",
+    "meaning": "tủ lạnh",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "込",
+    "hiragana": "Kun: こむ・こめる",
+    "romaji": "NHẬP",
+    "meaning": "Đông đúc, cho vào (5 nét)",
+    "example": "込む（こむ）: đông đúc\n申し込む（もうしこむ）: đăng ký\n振り込む（ふりこむ）: chuyển khoản"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "込む",
+    "hiragana": "こむ",
+    "romaji": "",
+    "meaning": "đông đúc",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "申し込む",
+    "hiragana": "もうしこむ",
+    "romaji": "",
+    "meaning": "đăng ký",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "振り込む",
+    "hiragana": "ふりこむ",
+    "romaji": "",
+    "meaning": "chuyển khoản",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "付",
+    "hiragana": "On: フ | Kun: つける・つく",
+    "romaji": "PHỤ",
+    "meaning": "Gắn vào, đính kèm (5 nét)",
+    "example": "受付（うけつけ）: quầy tiếp tân\n片付ける（かたづける）: dọn dẹp\n気が付く（きがつく）: nhận ra"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "受付",
+    "hiragana": "うけつけ",
+    "romaji": "",
+    "meaning": "quầy tiếp tân",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "気が付く",
+    "hiragana": "きがつく",
+    "romaji": "",
+    "meaning": "nhận ra",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "申",
+    "hiragana": "On: シン | Kun: もうす",
+    "romaji": "THÂN",
+    "meaning": "Nói (khiêm nhường), đăng ký (5 nét)",
+    "example": "申し込む（もうしこむ）: đăng ký\n申し訳ない（もうしわけない）: xin lỗi"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "申し訳ない",
+    "hiragana": "もうしわけない",
+    "romaji": "",
+    "meaning": "xin lỗi",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "礼",
+    "hiragana": "On: レイ・ライ",
+    "romaji": "LỄ",
+    "meaning": "Lễ phép, cảm ơn (5 nét)",
+    "example": "お礼（おれい）: lời cảm ơn\n失礼（しつれい）: thất lễ, xin phép"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "失礼",
+    "hiragana": "しつれい",
+    "romaji": "",
+    "meaning": "thất lễ, xin phép",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "困",
+    "hiragana": "On: コン | Kun: こまる",
+    "romaji": "KHỐN",
+    "meaning": "Khó khăn, rắc rối (7 nét)",
+    "example": "困る（こまる）: gặp rắc rối, khó xử\n困難（こんなん）: khó khăn"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "困る",
+    "hiragana": "こまる",
+    "romaji": "",
+    "meaning": "gặp rắc rối, khó xử",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "困難",
+    "hiragana": "こんなん",
+    "romaji": "",
+    "meaning": "khó khăn",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "払",
+    "hiragana": "Kun: はらう",
+    "romaji": "PHẤT",
+    "meaning": "Trả tiền, thanh toán (5 nét)",
+    "example": "払う（はらう）: trả tiền\n支払い（しはらい）: sự thanh toán"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "払う",
+    "hiragana": "はらう",
+    "romaji": "",
+    "meaning": "trả tiền",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "支払い",
+    "hiragana": "しはらい",
+    "romaji": "",
+    "meaning": "sự thanh toán",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "戻",
+    "hiragana": "On: レイ | Kun: もどる・もどす",
+    "romaji": "LỆ",
+    "meaning": "Quay lại, trả lại (7 nét)",
+    "example": "戻る（もどる）: quay trở lại\n戻す（もどす）: trả lại vị trí cũ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "戻る",
+    "hiragana": "もどる",
+    "romaji": "",
+    "meaning": "quay trở lại",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "戻す",
+    "hiragana": "もどす",
+    "romaji": "",
+    "meaning": "trả lại vị trí cũ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "忘",
+    "hiragana": "On: ボウ | Kun: わすれる",
+    "romaji": "VONG",
+    "meaning": "Quên (7 nét)",
+    "example": "忘れる（わすれる）: quên\n忘れ物（わすれもの）: đồ bỏ quên"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "忘れる",
+    "hiragana": "わすれる",
+    "romaji": "",
+    "meaning": "quên",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "忘れ物",
+    "hiragana": "わすれもの",
+    "romaji": "",
+    "meaning": "đồ bỏ quên",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "折",
+    "hiragana": "On: セツ | Kun: おる・おれる",
+    "romaji": "CHIẾT",
+    "meaning": "Gấp, bẻ gãy (7 nét)",
+    "example": "折る（おる）: gấp, bẻ\n折れる（おれる）: bị gãy\n折り紙（おりがみ）: nghệ thuật gấp giấy"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "折り紙",
+    "hiragana": "おりがみ",
+    "romaji": "",
+    "meaning": "nghệ thuật gấp giấy",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "束",
+    "hiragana": "On: ソク | Kun: たば",
+    "romaji": "THÚC",
+    "meaning": "Bó, lời hứa (7 nét)",
+    "example": "約束（やくそく）: cuộc hẹn, lời hứa\n花束（はなたば）: bó hoa"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "約束",
+    "hiragana": "やくそく",
+    "romaji": "",
+    "meaning": "cuộc hẹn, lời hứa",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "花束",
+    "hiragana": "はなたば",
+    "romaji": "",
+    "meaning": "bó hoa",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "並",
+    "hiragana": "On: ヘイ | Kun: ならぶ・ならべる",
+    "romaji": "TỊNH",
+    "meaning": "Xếp hàng, bày ra (8 nét)",
+    "example": "並ぶ（ならぶ）: xếp hàng\n並べる（ならべる）: sắp xếp, bày ra"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "並ぶ",
+    "hiragana": "ならぶ",
+    "romaji": "",
+    "meaning": "xếp hàng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "並べる",
+    "hiragana": "ならべる",
+    "romaji": "",
+    "meaning": "sắp xếp, bày ra",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "取",
+    "hiragana": "On: シュ | Kun: とる",
+    "romaji": "THỦ",
+    "meaning": "Lấy, cầm (8 nét)",
+    "example": "取る（とる）: lấy\n取り消す（とりけす）: hủy bỏ\n受け取る（うけとる）: nhận lấy"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "取る",
+    "hiragana": "とる",
+    "romaji": "",
+    "meaning": "lấy",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "取り消す",
+    "hiragana": "とりけす",
+    "romaji": "",
+    "meaning": "hủy bỏ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "受",
+    "hiragana": "On: ジュ | Kun: うける・うかる",
+    "romaji": "THỤ",
+    "meaning": "Nhận, thi đỗ (8 nét)",
+    "example": "受ける（うける）: nhận, dự thi\n受付（うけつけ）: quầy tiếp tân\n受験（じゅけん）: dự thi"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "受ける",
+    "hiragana": "うける",
+    "romaji": "",
+    "meaning": "nhận, dự thi",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "呼",
+    "hiragana": "On: コ | Kun: よぶ",
+    "romaji": "HÔ",
+    "meaning": "Gọi, mời (8 nét)",
+    "example": "呼ぶ（よぶ）: gọi\n呼吸（こきゅう）: hô hấp, hơi thở"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "呼吸",
+    "hiragana": "こきゅう",
+    "romaji": "",
+    "meaning": "hô hấp, hơi thở",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "和",
+    "hiragana": "On: ワ・オ | Kun: やわらぐ・なごむ",
+    "romaji": "HÒA",
+    "meaning": "Hòa bình, kiểu Nhật (8 nét)",
+    "example": "平和（へいわ）: hòa bình\n和食（わしょく）: món ăn Nhật\n和室（わしつ）: phòng kiểu Nhật"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "和食",
+    "hiragana": "わしょく",
+    "romaji": "",
+    "meaning": "món ăn Nhật",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "和室",
+    "hiragana": "わしつ",
+    "romaji": "",
+    "meaning": "phòng kiểu Nhật",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "届",
+    "hiragana": "Kun: とどく・とどける",
+    "romaji": "GIỚI",
+    "meaning": "Gửi tới, giao tới (8 nét)",
+    "example": "届く（とどく）: được gửi tới\n届ける（とどける）: gửi đi, khai báo"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "抱",
+    "hiragana": "On: ホウ | Kun: だく・いだく・かかえる",
+    "romaji": "BÃO",
+    "meaning": "Ôm, bế (8 nét)",
+    "example": "抱く（だく）: ôm, bế\n抱える（かかえる）: ôm ấp, gánh vác"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "抱える",
+    "hiragana": "かかえる",
+    "romaji": "",
+    "meaning": "ôm ấp, gánh vác",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "放",
+    "hiragana": "On: ホウ | Kun: はなす・はなれる",
+    "romaji": "PHÓNG",
+    "meaning": "Thả ra, phát sóng (8 nét)",
+    "example": "放送（ほうそう）: phát sóng\n放す（はなす）: thả ra, buông ra"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "放送",
+    "hiragana": "ほうそう",
+    "romaji": "",
+    "meaning": "phát sóng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "放す",
+    "hiragana": "はなす",
+    "romaji": "",
+    "meaning": "thả ra, buông ra",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "泊",
+    "hiragana": "On: ハク | Kun: とまる・とめる",
+    "romaji": "BẠC",
+    "meaning": "Trọ lại, qua đêm (8 nét)",
+    "example": "泊まる（とまる）: trọ lại\n一泊（いっぱく）: một đêm trọ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "泊まる",
+    "hiragana": "とまる",
+    "romaji": "",
+    "meaning": "trọ lại",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "一泊",
+    "hiragana": "いっぱく",
+    "romaji": "",
+    "meaning": "một đêm trọ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "直",
+    "hiragana": "On: チョク・ジキ | Kun: なおす・なおる",
+    "romaji": "TRỰC",
+    "meaning": "Sửa chữa, thẳng (8 nét)",
+    "example": "直す（なおす）: sửa chữa\n直接（ちょくせつ）: trực tiếp\n正直（しょうじき）: trung thực"
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "育",
+    "hiragana": "On: イク | Kun: そだつ・そだてる",
+    "romaji": "DỤC",
+    "meaning": "Nuôi dưỡng, giáo dục (8 nét)",
+    "example": "育てる（そだてる）: nuôi dưỡng\n教育（きょういく）: giáo dục\n体育（たいいく）: thể dục"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "教育",
+    "hiragana": "きょういく",
+    "romaji": "",
+    "meaning": "giáo dục",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "表",
+    "hiragana": "On: ヒョウ | Kun: おもて・あらわす",
+    "romaji": "BIỂU",
+    "meaning": "Bề mặt, biểu thị (8 nét)",
+    "example": "表（ひょう）: bảng biểu\n表現（ひょうげん）: biểu hiện\n発表（はっぴょう）: phát biểu, công bố"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "表",
+    "hiragana": "ひょう",
+    "romaji": "",
+    "meaning": "bảng biểu",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "変",
+    "hiragana": "On: ヘン | Kun: かわる・かえる",
+    "romaji": "BIẾN",
+    "meaning": "Thay đổi, kỳ lạ (9 nét)",
+    "example": "変（へん）: kỳ lạ\n変わる（かわる）: thay đổi\n大変（たいへん）: vất vả, nghiêm trọng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "変",
+    "hiragana": "へん",
+    "romaji": "",
+    "meaning": "kỳ lạ",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "大変",
+    "hiragana": "たいへん",
+    "romaji": "",
+    "meaning": "vất vả, nghiêm trọng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "保",
+    "hiragana": "On: ホ | Kun: たもつ",
+    "romaji": "BẢO",
+    "meaning": "Bảo vệ, giữ gìn (9 nét)",
+    "example": "保存（ほぞん）: bảo tồn, lưu trữ\n保険（ほけん）: bảo hiểm"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "保険",
+    "hiragana": "ほけん",
+    "romaji": "",
+    "meaning": "bảo hiểm",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "便",
+    "hiragana": "On: ベン・ビン | Kun: たより",
+    "romaji": "TIỆN",
+    "meaning": "Tiện lợi, chuyến thư (9 nét)",
+    "example": "便利（べんり）: tiện lợi\n不便（ふべん）: bất tiện\n郵便局（ゆうびんきょく）: bưu điện"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "便利",
+    "hiragana": "べんり",
+    "romaji": "",
+    "meaning": "tiện lợi",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "不便",
+    "hiragana": "ふべん",
+    "romaji": "",
+    "meaning": "bất tiện",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "郵便局",
+    "hiragana": "ゆうびんきょく",
+    "romaji": "",
+    "meaning": "bưu điện",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "洗",
+    "hiragana": "On: セン | Kun: あらう",
+    "romaji": "TẨY",
+    "meaning": "Rửa, giặt (9 nét)",
+    "example": "洗う（あらう）: rửa\n洗濯（せんたく）: giặt giũ"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "洗う",
+    "hiragana": "あらう",
+    "romaji": "",
+    "meaning": "rửa",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "洗濯",
+    "hiragana": "せんたく",
+    "romaji": "",
+    "meaning": "giặt giũ",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "相",
+    "hiragana": "On: ソウ・ショウ | Kun: あい",
+    "romaji": "TƯƠNG",
+    "meaning": "Lẫn nhau, tướng mạo (9 nét)",
+    "example": "相談（そうだん）: bàn bạc, tư vấn\n相手（あいて）: đối phương"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "相談",
+    "hiragana": "そうだん",
+    "romaji": "",
+    "meaning": "bàn bạc, tư vấn",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "約",
+    "hiragana": "On: ヤク",
+    "romaji": "ƯỚC",
+    "meaning": "Hẹn, khoảng chừng (9 nét)",
+    "example": "約束（やくそく）: lời hứa\n予約（よやく）: đặt trước\n約（やく）: khoảng chừng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "約",
+    "hiragana": "やく",
+    "romaji": "",
+    "meaning": "khoảng chừng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "要",
+    "hiragana": "On: ヨウ | Kun: いる",
+    "romaji": "YẾU",
+    "meaning": "Cần thiết, trọng yếu (9 nét)",
+    "example": "必要（ひつよう）: cần thiết\n重要（じゅうよう）: quan trọng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "必要",
+    "hiragana": "ひつよう",
+    "romaji": "",
+    "meaning": "cần thiết",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "重要",
+    "hiragana": "じゅうよう",
+    "romaji": "",
+    "meaning": "quan trọng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "連",
+    "hiragana": "On: レン | Kun: つれる・つらなる",
+    "romaji": "LIÊN",
+    "meaning": "Liên lạc, dẫn theo (10 nét)",
+    "example": "連絡（れんらく）: liên lạc\n連れる（つれる）: dẫn theo\n連続（れんぞく）: liên tục"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "連絡",
+    "hiragana": "れんらく",
+    "romaji": "",
+    "meaning": "liên lạc",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "連続",
+    "hiragana": "れんぞく",
+    "romaji": "",
+    "meaning": "liên tục",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "消",
+    "hiragana": "On: ショウ | Kun: きえる・けす",
+    "romaji": "TIÊU",
+    "meaning": "Tắt, xóa bỏ (10 nét)",
+    "example": "消す（けす）: tắt, xóa\n消える（きえる）: biến mất, tắt\n消しゴム（けしゴム）: cục tẩy"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "消す",
+    "hiragana": "けす",
+    "romaji": "",
+    "meaning": "tắt, xóa",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "消える",
+    "hiragana": "きえる",
+    "romaji": "",
+    "meaning": "biến mất, tắt",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "消しゴム",
+    "hiragana": "けしゴム",
+    "romaji": "",
+    "meaning": "cục tẩy",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "残",
+    "hiragana": "On: ザン | Kun: のこる・のこす",
+    "romaji": "TÀN",
+    "meaning": "Còn lại, để lại (10 nét)",
+    "example": "残る（のこる）: còn lại\n残業（ざんぎょう）: làm thêm giờ\n残念（ざんねん）: đáng tiếc"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "残念",
+    "hiragana": "ざんねん",
+    "romaji": "",
+    "meaning": "đáng tiếc",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "破",
+    "hiragana": "On: ハ | Kun: やぶる・やぶれる",
+    "romaji": "PHÁ",
+    "meaning": "Làm rách, phá vỡ (10 nét)",
+    "example": "破る（やぶる）: làm rách, vi phạm\n破れる（やぶれる）: bị rách"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "破れる",
+    "hiragana": "やぶれる",
+    "romaji": "",
+    "meaning": "bị rách",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "笑",
+    "hiragana": "On: ショウ | Kun: わらう・えむ",
+    "romaji": "TIẾU",
+    "meaning": "Cười (10 nét)",
+    "example": "笑う（わらう）: cười\n笑顔（えがお）: khuôn mặt tươi cười"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "笑う",
+    "hiragana": "わらう",
+    "romaji": "",
+    "meaning": "cười",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "笑顔",
+    "hiragana": "えがお",
+    "romaji": "",
+    "meaning": "khuôn mặt tươi cười",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "差",
+    "hiragana": "On: サ | Kun: さす",
+    "romaji": "SAI",
+    "meaning": "Chênh lệch, đưa ra (10 nét)",
+    "example": "差（さ）: sự chênh lệch\n交差点（こうさてん）: ngã tư"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "差",
+    "hiragana": "さ",
+    "romaji": "",
+    "meaning": "sự chênh lệch",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "交差点",
+    "hiragana": "こうさてん",
+    "romaji": "",
+    "meaning": "ngã tư",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "配",
+    "hiragana": "On: ハイ | Kun: くばる",
+    "romaji": "PHỐI",
+    "meaning": "Phân phát, lo lắng (10 nét)",
+    "example": "心配（しんぱい）: lo lắng\n配る（くばる）: phân phát\n配達（はいたつ）: giao hàng"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "心配",
+    "hiragana": "しんぱい",
+    "romaji": "",
+    "meaning": "lo lắng",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "配達",
+    "hiragana": "はいたつ",
+    "romaji": "",
+    "meaning": "giao hàng",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "閉",
+    "hiragana": "On: ヘイ | Kun: しまる・しめる・とじる",
+    "romaji": "BẾ",
+    "meaning": "Đóng lại (11 nét)",
+    "example": "閉まる（しまる）: đóng lại\n閉める（しめる）: đóng cửa\n閉店（へいてん）: đóng cửa tiệm"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "閉まる",
+    "hiragana": "しまる",
+    "romaji": "",
+    "meaning": "đóng lại",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "閉める",
+    "hiragana": "しめる",
+    "romaji": "",
+    "meaning": "đóng cửa",
+    "example": ""
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "閉店",
+    "hiragana": "へいてん",
+    "romaji": "",
+    "meaning": "đóng cửa tiệm",
+    "example": ""
+  },
+  {
+    "type": "kanji",
+    "level": "N3",
+    "kanji": "掛",
+    "hiragana": "Kun: かかる・かける",
+    "romaji": "QUẢI",
+    "meaning": "Treo, tốn, gọi điện (11 nét)",
+    "example": "掛ける（かける）: treo, gọi điện\n出掛ける（でかける）: ra ngoài"
+  },
+  {
+    "type": "vocab",
+    "level": "N3",
+    "kanji": "出掛ける",
+    "hiragana": "でかける",
+    "romaji": "",
+    "meaning": "ra ngoài",
+    "example": ""
   }
 ]

@@ -44521,5 +44521,941 @@
     "romaji": "",
     "meaning": "váy dài liền thân",
     "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~たばかり",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Vừa mới (làm gì)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ようになる",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Trở nên, trở thành (thay đổi thói quen, khả năng)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ことになる",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Được quyết định là, được sắp xếp là, trở nên (cơ quan, tổ chức, nhóm)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~らしい",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Có vẻ là, dường như là, nghe nói là",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~てはじめて",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Rồi thì mới, sau khi... rồi thì mới... (nhận ra, cảm nhận được)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~によって",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "1. Do, vì (nguyên nhân, lý do); 2. Tùy thuộc vào; 3. Bằng cách thức, phương pháp; 4. Dựa trên căn cứ",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~のような",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "1. Giống như (so sánh); 2. Đưa ra ví dụ: Kiểu như là...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ば~ほど",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Càng ~ thì càng ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ばかり",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Toàn, chỉ ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~をはじめ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Trước tiên là, trước hết phải kể đến là...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~くらい・ほど",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Khoảng cỡ, đến mức, như là...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~さえ〜ば",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Chỉ cần có... là đủ",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~まま",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Cứ để nguyên, vẫn giữ nguyên tình trạng",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~としたら",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Giả sử, nếu cho rằng",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~たものだ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Thường hay... (kể về kỷ niệm xưa)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~たて",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Vừa mới làm xong (vẫn còn nhìn thấy kết quả)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~かえって",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Ngược lại, trái lại",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~っぽい",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Như là..., giống như..., có vẻ như..., thường hay..., dễ...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~に関する (~にかんする)",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Liên quan đến..., về...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~まさか",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Chẳng lẽ..., chắc rằng... không",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~まい",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Quyết không..., không có ý định...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~きり (~切り)",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Kể từ khi, sau khi... thì chưa có thay đổi khác",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ふり (~振り)",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Giả vờ, giả bộ, bắt chước, ra vẻ",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~おかげで",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nhờ vào (đạt được kết quả tốt)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~すでに (既に)",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Đã, hoàn toàn",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~つい",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Lỡ... (~てしまう)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~むしろ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Trái lại, ngược lại",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~さえ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Đến cả, thậm chí...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~に違いない (~にちがいない)",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Đúng là, chắc chắn là",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~なかなか",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Mãi mà chưa, mãi mà không...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ために",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "1. Vì... nên; 2. Để mà... / Dành cho",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "〜ず",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Không ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~によると",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Trích dẫn thông tin theo nguồn thông tin (~そうだ・ということだ)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~代わりに (~かわりに)",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "1. Thay thế, đại diện cho; 2. Đổi lại; 3. Thay vì làm A thì làm B",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ようにする",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Chắc chắn làm, cố làm ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ても",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Cho dù / cho dẫu ~ cũng, mặc dù ~ nhưng cũng",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~として",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Xem như là, với tư cách là",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ように",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Để mà có thể... (cố gắng để có thể)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~こそ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Chính vì ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ないうちに",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Trước khi, tranh thủ khi...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~どうしても",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Dù thế nào cũng, nhất định ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~がち",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Có khuynh hướng ~, thường là ~ (tần suất nhiều lần trong 1 khoảng thời gian)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~に限る",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Tốt nhất là...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~とともに~",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Cùng với, đi kèm với, càng... càng",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~たび(に)",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Mỗi khi, mỗi dịp, mỗi lần ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~に過ぎない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Chỉ là, không hơn ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~において / ~おいて",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Ở, tại, trong (chỉ địa điểm, thời gian)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~げ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Có vẻ ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~つもりで",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Có ý định (thể hiện ý chí)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~うちに",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Trong lúc ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~得る (~える)",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Có thể ~ / Trong phạm vi có thể",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~たとたん(に)",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Ngay sau đó... thì xảy ra điều bất ngờ, ngoài dự tính",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ばかりに",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Chỉ vì ~ mà dẫn đến kết quả xấu",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~だけに",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Vì... nên (dẫn đến kết quả phù hợp, dễ hiểu)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~だけあって",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Quả đúng là ~, tương xứng với ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~だらけ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Toàn là, đầy là ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~っけ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nhớ không lầm là... đúng không (xác nhận lại thông tin)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "〜っこない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Tuyệt đối không",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ついでに",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nhân tiện ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~つつ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "1. Trong khi ~, vừa ~ vừa ~; 2. Mặc dù ~ nhưng",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~つつある",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Dần dần đang",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~て以来",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Kể từ, suốt từ khi... thì...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~てからでないと / ~てからでなければ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nếu không... thì cũng không...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~てしかたがない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Không thể chịu được ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~てしようがない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Không thể chịu được ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~てたまらない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Rất...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~でさえ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Đến cả ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~てならない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Hết sức, vô cùng, chịu không nổi",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ということだ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nghe thấy nói là ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~というものだ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nói về những điều được nhận định theo lẽ thường và là bản chất sự việc",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~というものでもない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Không thể nói hết là ~, không thể nói rằng ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~というより",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "So với việc nói là A thì nói B sẽ hợp lý hơn",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~と言えば / ~と言うと / ~と言ったら",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nói về ~, Nói đến ~, hễ nói tới thì nghĩ ngay tới",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "〜と言っても",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Dù nói là... nhưng",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ないことには",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nếu không ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~ながら(も)",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Ấy thế mà ~, tuy nhiên ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~において / ~におけるN",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Ở, Trong, Tại",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~に応じて",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Tương ứng với... thì...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~にかかわらず",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Bất chấp ~, không liên quan ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~にしたがって",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Cùng với ~, dựa theo ~ (vế trước biến đổi thì vế sau cũng thay đổi)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~にしろ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Dẫu là ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~に対して",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "1. Đối với ~; 2. Đối lập với ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~について",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Về việc",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~につれて",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Cùng với ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~にとって",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Đối với ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~に伴って",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Cùng với..., Càng... càng",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~に反して",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Trái với... (mong muốn, dự định, nguyện vọng...)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~に渡る / ~に渡って",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Suốt, trải suốt, trải khắp",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~はともかく",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Để sau, khoan bàn",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~はもとより",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "A là đương nhiên rồi và B cũng vậy",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~反面",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Ngược lại, mặt khác ~ (trong cùng 1 sự vật, sự việc, con người)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~べき / ~べきではない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nên / không nên",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~向きだ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Phù hợp với đối tượng",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~向けだ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Dành riêng cho đối tượng nào đó",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~も~なら~も / ~も~ば~も",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Cũng... cũng...",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~やら〜やら",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nào là, nào là ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~よりほかない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Chẳng còn cách nào khác là ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~わけない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Lẽ nào lại, làm sao ~ được",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~わけだ",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Có nghĩa là ~, là vì ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~わけではない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Không nhất thiết là",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~わけでもない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Cũng không nhất thiết là",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~わけにはいかない",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Nên không thể / làm không được / Phải ~",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~を通じて / ~を通して",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "1. Thông qua (trung gian nào đó) ~; 2. Thông suốt (1 năm, 1 đời...)",
+    "example": ""
+  },
+  {
+    "type": "grammar",
+    "level": "N3",
+    "kanji": "~を問わず",
+    "hiragana": "Ngữ pháp N3-N2",
+    "romaji": "",
+    "meaning": "Không liên quan đến ~, Không là vấn đề ~",
+    "example": ""
   }
 ]

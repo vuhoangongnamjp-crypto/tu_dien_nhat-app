@@ -25,8 +25,7 @@ class DokkaiCleanQuestion {
   factory DokkaiCleanQuestion.fromJson(Map<String, dynamic> json) {
     final rawOpts = json['options'] as List<dynamic>? ?? [];
     final opts = rawOpts
-        .where((e) => e is Map)
-        .map((e) => DokkaiCleanOption.fromJson(Map<String, dynamic>.from(e as Map)))
+        .whereType().map((e) => DokkaiCleanOption.fromJson(Map<String, dynamic>.from(e)))
         .toList();
     return DokkaiCleanQuestion(
       question: json['question']?.toString() ?? '',
@@ -69,8 +68,7 @@ class DokkaiCleanItem {
 
     final rawQuestions = json['questions'] as List<dynamic>? ?? [];
     final parsedQuestions = rawQuestions
-        .where((e) => e is Map)
-        .map((e) => DokkaiCleanQuestion.fromJson(Map<String, dynamic>.from(e as Map)))
+        .whereType().map((e) => DokkaiCleanQuestion.fromJson(Map<String, dynamic>.from(e)))
         .toList();
 
     return DokkaiCleanItem(

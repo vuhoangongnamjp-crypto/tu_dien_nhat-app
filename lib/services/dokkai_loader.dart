@@ -16,7 +16,7 @@ class DokkaiLoader {
     if (kIsWeb) return null;
     try {
       final dir = await getApplicationDocumentsDirectory();
-      return File(dir.path + '/n3_dokkai_clean_cache.json');
+      return File(File('\${dir.path}/n3_dokkai_clean_cache.json'));
     } catch (_) {
       return null;
     }
@@ -62,8 +62,7 @@ class DokkaiLoader {
   List<DokkaiCleanItem> _parse(String jsonString) {
     final decoded = jsonDecode(jsonString) as List<dynamic>;
     return decoded
-        .where((e) => e is Map)
-        .map((e) => DokkaiCleanItem.fromJson(Map<String, dynamic>.from(e as Map)))
+        .whereType().map((e) => DokkaiCleanItem.fromJson(Map<String, dynamic>.from(e)))
         .toList();
   }
 }

@@ -19,7 +19,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
   @override
   void initState() {
     super.initState();
-    _futureItems = _loader.loadItems(syncFromGithub: true);
+    _futureItems = _loader.loadItems(syncFromGithub: false);
   }
 
   void _refresh({bool syncFromGithub = true}) {

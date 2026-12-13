@@ -5,9 +5,13 @@ class DokkaiCleanOption {
   DokkaiCleanOption({required this.index, required this.text});
 
   factory DokkaiCleanOption.fromJson(Map<String, dynamic> json) {
+    final rawIndex = json['index'];
+    final parsedIndex = rawIndex is int
+        ? rawIndex
+        : int.tryParse(rawIndex?.toString() ?? '') ?? 0;
     return DokkaiCleanOption(
-      index: json['index'] as int? ?? 0,
-      text: json['text'] as String? ?? '',
+      index: parsedIndex,
+      text: json['text']?.toString() ?? '',
     );
   }
 }
@@ -19,11 +23,13 @@ class DokkaiCleanQuestion {
   DokkaiCleanQuestion({required this.question, required this.options});
 
   factory DokkaiCleanQuestion.fromJson(Map<String, dynamic> json) {
-    final opts = (json['options'] as List<dynamic>? ?? [])
-        .map((e) => DokkaiCleanOption.fromJson(e as Map<String, dynamic>))
+    final rawOpts = json['options'] as List<dynamic>? ?? [];
+    final opts = rawOpts
+        .where((e) => e is Map)
+        .map((e) => DokkaiCleanOption.fromJson(Map<String, dynamic>.from(e as Map)))
         .toList();
     return DokkaiCleanQuestion(
-      question: json['question'] as String? ?? '',
+      question: json['question']?.toString() ?? '',
       options: opts,
     );
   }
@@ -51,19 +57,31 @@ class DokkaiCleanItem {
   });
 
   factory DokkaiCleanItem.fromJson(Map<String, dynamic> json) {
+    final rawId = json['id'];
+    final parsedId =
+        rawId is int ? rawId : int.tryParse(rawId?.toString() ?? '') ?? 0;
+
+    final rawAnswers = json['answer_key'] as List<dynamic>? ?? [];
+    final parsedAnswers = rawAnswers
+        .map((e) => e is int ? e : int.tryParse(e?.toString() ?? '') ?? -1)
+        .where((v) => v >= 0)
+        .toList();
+
+    final rawQuestions = json['questions'] as List<dynamic>? ?? [];
+    final parsedQuestions = rawQuestions
+        .where((e) => e is Map)
+        .map((e) => DokkaiCleanQuestion.fromJson(Map<String, dynamic>.from(e as Map)))
+        .toList();
+
     return DokkaiCleanItem(
-      id: json['id'] as int? ?? 0,
-      level: json['level'] as String? ?? 'N3',
-      title: json['title'] as String? ?? '',
-      passageJp: json['passage_jp'] as String? ?? '',
-      translationVi: json['translation_vi'] as String? ?? '',
-      questions: (json['questions'] as List<dynamic>? ?? [])
-          .map((e) => DokkaiCleanQuestion.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      answerKey: (json['answer_key'] as List<dynamic>? ?? [])
-          .map((e) => e as int)
-          .toList(),
-      notesVi: json['notes_vi'] as String? ?? '',
+      id: parsedId,
+      level: json['level']?.toString() ?? 'N3',
+      title: json['title']?.toString() ?? '',
+      passageJp: json['passage_jp']?.toString() ?? '',
+      translationVi: json['translation_vi']?.toString() ?? '',
+      questions: parsedQuestions,
+      answerKey: parsedAnswers,
+      notesVi: json['notes_vi']?.toString() ?? '',
     );
   }
 }

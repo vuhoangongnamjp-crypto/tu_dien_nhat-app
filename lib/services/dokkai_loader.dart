@@ -16,13 +16,18 @@ class DokkaiLoader {
     if (kIsWeb) return null;
     try {
       final dir = await getApplicationDocumentsDirectory();
-      return File('${dir.path}/n3_dokkai_clean_cache.json');
+      return File(dir.path + '/n3_dokkai_clean_cache.json');
     } catch (_) {
       return null;
     }
   }
 
-  Future<List<DokkaiCleanItem>> loadItems({bool syncFromGithub = true}) async {
+  Future<List<DokkaiCleanItem>> loadItems({bool syncFromGithub = false}) async {
+    if (kIsWeb && !syncFromGithub) {
+      final bundled = await rootBundle.loadString(assetPath);
+      return _parse(bundled);
+    }
+
     final cache = await _cacheFileOrNull();
 
     if (syncFromGithub) {
@@ -57,7 +62,8 @@ class DokkaiLoader {
   List<DokkaiCleanItem> _parse(String jsonString) {
     final decoded = jsonDecode(jsonString) as List<dynamic>;
     return decoded
-        .map((e) => DokkaiCleanItem.fromJson(e as Map<String, dynamic>))
+        .where((e) => e is Map)
+        .map((e) => DokkaiCleanItem.fromJson(Map<String, dynamic>.from(e as Map)))
         .toList();
   }
 }

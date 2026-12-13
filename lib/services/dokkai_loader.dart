@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' show File;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
@@ -11,29 +12,42 @@ class DokkaiLoader {
 
   static const String assetPath = 'assets/data/n3_dokkai_clean.json';
 
-  Future<File> _cacheFile() async {
-    final dir = await getApplicationDocumentsDirectory();
-    return File('${dir.path}/n3_dokkai_clean_cache.json');
+  Future<File?> _cacheFileOrNull() async {
+    if (kIsWeb) return null;
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      return File('${dir.path}/n3_dokkai_clean_cache.json');
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<List<DokkaiCleanItem>> loadItems({bool syncFromGithub = true}) async {
-    final cache = await _cacheFile();
+    final cache = await _cacheFileOrNull();
 
     if (syncFromGithub) {
       try {
         final res = await http
             .get(Uri.parse(githubRawUrl))
-            .timeout(const Duration(seconds: 12));
+            .timeout(const Duration(seconds: 8));
         if (res.statusCode == 200) {
           final body = utf8.decode(res.bodyBytes);
-          await cache.writeAsString(body);
+          if (cache != null) {
+            try {
+              await cache.writeAsString(body);
+            } catch (_) {}
+          }
           return _parse(body);
         }
       } catch (_) {}
     }
 
-    if (await cache.exists()) {
-      return _parse(await cache.readAsString());
+    if (cache != null) {
+      try {
+        if (await cache.exists()) {
+          return _parse(await cache.readAsString());
+        }
+      } catch (_) {}
     }
 
     final bundled = await rootBundle.loadString(assetPath);

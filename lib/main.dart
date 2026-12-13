@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:ruby_text/ruby_text.dart';
+import 'screens/dokkai_screen.dart';
 
 typedef WordItem = Map<String, String>;
 
@@ -671,6 +672,15 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         backgroundColor: Colors.redAccent,
         foregroundColor: Colors.white,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.menu_book),
+            tooltip: 'Luyện đọc hiểu N3 (Dokkai)',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const DokkaiScreen()),
+              );
+            },
+          ),
           if (_selectedType == 'kanji')
             IconButton(
               icon: Icon(_isKanjiGridMode ? Icons.view_list : Icons.grid_view),

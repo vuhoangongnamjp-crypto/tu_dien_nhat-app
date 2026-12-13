@@ -8,9 +8,9 @@ import '../models/dokkai_clean_item.dart';
 
 class DokkaiLoader {
   static const String githubRawUrl =
-      'https://raw.githubusercontent.com/vuhoangongnamjp-crypto/tu_dien_nhat-app/main/assets/data/n3_dokkai_clean.json';
+      'https://raw.githubusercontent.com/vuhoangongnamjp-crypto/tu_dien_nhat-app/main/assets/n3_dokkai_clean.json';
 
-  static const String assetPath = 'assets/data/n3_dokkai_clean.json';
+  static const String assetPath = 'assets/n3_dokkai_clean.json';
 
   Future<File?> _cacheFileOrNull() async {
     if (kIsWeb) return null;

@@ -363,12 +363,19 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                       ),
                     ],
                   ),
-                  Text(
-                    item['kanji']!,
-                    style: const TextStyle(
-                      fontSize: 34,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black87,
+                  Expanded(
+                    child: Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          item['kanji']!,
+                          style: const TextStyle(
+                            fontSize: 34,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                   Text(
@@ -409,8 +416,9 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 76,
-                height: 84,
+                width: 80,
+                height: 100,
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
                 decoration: BoxDecoration(
                   color: Colors.purple.shade50,
                   borderRadius: BorderRadius.circular(10),
@@ -427,13 +435,21 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                         color: Colors.purple.shade700,
                       ),
                     ),
-                    Text(
-                      item['kanji']!,
-                      style: const TextStyle(
-                        fontSize: 38,
-                        fontWeight: FontWeight.bold,
-                        height: 1.15,
-                        color: Colors.black87,
+                    const SizedBox(height: 2),
+                    Expanded(
+                      child: Center(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            item['kanji']!,
+                            style: const TextStyle(
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                              height: 1.1,
+                              color: Colors.black87,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -674,7 +690,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.menu_book),
-            tooltip: 'Luyện đọc hiểu N3 (Dokkai)',
+            tooltip: 'Luyện đọc hiểu N3',
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const DokkaiScreen()),

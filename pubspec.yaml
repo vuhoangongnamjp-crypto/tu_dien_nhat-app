@@ -24,3 +24,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/dictionary.json
+    - assets/data/n3_dokkai_clean.json

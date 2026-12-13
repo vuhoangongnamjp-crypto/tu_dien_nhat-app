@@ -1,0 +1,1752 @@
+[
+  {
+    "id": 1,
+    "level": "N3",
+    "title": "まんが",
+    "passage_jp": "１「まんが」\n\n日本では 子どもの ための まんがから 大人も 楽しめる まんがまで、いろいろな\nまんがが 売られて います。絵が じょうずだと いう ことも ありますが、話が\nおもしろいのです。「この 後 どうなるのだろう。」と 思うと、とちゅうで 止め\nる ことが できなく なるほどです。\n\n人気が ある まんがから 映画や テレビの ばんぐみが 生まれる ことも ありま\nす。今では「まんが」は「ＭＡＮＧＡ」と なって 世界中で 日本の まんがが 読ま\nれて います。\n\n問題１ まんがは どの くらい おもしろいですか。\n\n１ 世界中で 読まれて いるほど おもしろいです。\n\n２ とちゅうで 止める ことが できないほど おもしろいです。\n\n３ この 後 どう なるのだろうと 思うほど おもしろいです。\n\n４ 子どもだけでなく 大人も 読むほどおもしろいです。",
+    "translation_vi": "Truyện tranh\n\nỞ Nhật, có rất nhiều truyện tranh được bán, từ truyện tranh dành cho trẻ em đến truyện\n\ntranh mà người lớn cũng có thể đọc được. Không những có hình ảnh đẹp mà câu chuyện\n\ncũng thú vị. Tới mức mà không thể dừng giữa chừng được vì không biết sau đấy nó sẽ\n\nnhư thế nào.\n\nTừ những truyện tranh được yêu thích, có những bộ phim điện ảnh và chương trình\n\ntruyền hình cho trẻ em ra đời. Bây giờ, 「まんが」 đã trở thành Manga, truyện tranh Nhật\n\nBản được đọc trên toàn thế giới.",
+    "questions": [
+      {
+        "question": "問題１ まんがは どの くらい おもしろいですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "世界中で 読まれて いるほど おもしろいです。"
+          },
+          {
+            "index": 2,
+            "text": "とちゅうで 止める ことが できないほど おもしろいです。"
+          },
+          {
+            "index": 3,
+            "text": "この 後 どう なるのだろうと 思うほど おもしろいです。"
+          },
+          {
+            "index": 4,
+            "text": "子どもだけでなく 大人も 読むほどおもしろいです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 2,
+    "level": "N3",
+    "title": "運動",
+    "passage_jp": "運動」\n\n日本では 毎日の 生活が べんりに なって、体を 動かす ことが たいへん 少な\nく なりました。どこへ 行くのにも 車や 電車に 乗り、エレベーターや エスカ\nレーター使うので、かいだんを 上がったり 下りたり することも 少なく なりまし\nた。（\n___\n）さいきん 体の ぐあいが 悪い 人が ふえて きました。病院で 行\nくほど ではないけれど、元気が 出ません。多くの 人の体が よわく なって いる\nようです。その うちに ほんとうに 元気になる 人が ふえて きそうな 気が し\nます。\n\n問題１（ ）の中にてきとうなことばを入れなさい。\n\n１ それに\n\n２ それが\n\n３ それで\n\n４ それから\n\n問題２さいきん 日本人の 体は どう なって いますか。\n\n１ 病気ではないないけれど、元気がない という 人が 多く なって きた。\n\n２ 体が よわく なったので かいだんなどを 使わなく なって きた。\n\n３ 元気に なる 人が ふえて きた。\n\n４ 体の ぐあいが 悪い 人で 病院は いっぱいだ。",
+    "translation_vi": "Vận động\n\nVì cuộc sống hàng ngày ở Nhật rất tiện lợi nên việc di chuyển trở nên không mấy vất vả.\n\nDù có đi đến bất cứ đâu thì cũng lên ô tô hay tàu điện, sau đó sử dụng thang máy hay\n\nthang cuốn, nên việc đi lên, đi xuống bằng cầu thang cũng trở nên ít hơn. Vì vậy, gần\n\nđây, số lượng người có sức khỏe xấu tăng lên. Mặc dù không phải đến mức phải đi đến\n\nbệnh viện nhưng thấy không khỏe mạnh. Có vẻ sức khỏe của nhiều người đã trở nên xấu\n\nđi. Trong khi đó tôi thực sự cảm thấy rằng số người bị bệnh tăng lên.\n\n問題１（ ）の中にてきとうなことばを入れなさい。\n\nHãy điền từ thích hợp vào trong dấu ( )\n\n１ それに\n\nHơn nữa\n\n２ それが\n\nKhông hiểu sao\n\n３ それで\n\nVì thế\n\n４ それから\n\nKể từ sau đó\n\n問題２さいきん 日本人の 体は どう なって いますか。\n\nGần đây sức khoẻ của người Nhật như thế nào?\n\n１ 病気ではないないけれど、元気がない という 人が 多く なって きた。\n\nDù không bệnh nhưng số người không khoẻ rất nhiều.\n\n２ 体が よわく なったので かいだんなどを 使わなく なって きた。\n\nVì cơ thể yếu nên không sử dụng những thứ như cầu thang được.\n\n３ 元気に なる 人が ふえて きた。\n\nNgười khoẻ mạnh đang tăng lên.\n\n４ 体の ぐあいが 悪い 人で 病院は いっぱいだ。\n\nNhững người sức khoẻ xấu ở bệnh viện rất nhiều.",
+    "questions": [
+      {
+        "question": "問題１（ ）の中にてきとうなことばを入れなさい。",
+        "options": [
+          {
+            "index": 1,
+            "text": "それに"
+          },
+          {
+            "index": 2,
+            "text": "それが"
+          },
+          {
+            "index": 3,
+            "text": "それで"
+          },
+          {
+            "index": 4,
+            "text": "それから"
+          }
+        ]
+      },
+      {
+        "question": "問題２さいきん 日本人の 体は どう なって いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "病気ではないないけれど、元気がない という 人が 多く なって きた。"
+          },
+          {
+            "index": 2,
+            "text": "体が よわく なったので かいだんなどを 使わなく なって きた。"
+          },
+          {
+            "index": 3,
+            "text": "元気に なる 人が ふえて きた。"
+          },
+          {
+            "index": 4,
+            "text": "体の ぐあいが 悪い 人で 病院は いっぱいだ。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 3,
+    "level": "N3",
+    "title": "病気",
+    "passage_jp": "病気」\n\n木や 草や 花が 病気を なおすと 言ったら、おどろくでしょう。\n\nガンに なって\nもう 病気は なおらないと 医者に 言われた 人が 森に ひっこして 毎日 何\n時間も 木の そばで すごす 生活を 始めたら、いつのまにか ガンが なおって\nいた という ことも あるそうです。病気が なおった ほんとうのりゆうは 分から\nないのですが、花を 見ただけで あるいは 花の いい においで 気持ちが よく\nなる ことは だれでも けいけん した ことが あるでしょう。\n\nわらうと 病気が よく なったり、いやな ことが つづくと 病気に なったりしま\nす。病気と 心の 間に ふかい かんけいが ある ことが 分かって きました。\n\nガン\n→cancer\n\n問題１ 何が 書かれて いますか。\n\n１ 悪い 病気に なったら 森で 生活することが いいです。\n\n２ ガンは なおる りゆうが 分かりません。\n\n３ 病気と 気持ちは ふかい かんけいが あります。\n\n４ すべての 病気の げんいんは 心に あります。",
+    "translation_vi": "Bệnh tật\n\nThật ngạc nhiên khi nói rằng cây cỏ và hoa giúp ta chữa khỏi bệnh. Bác sĩ đã nói rằng,\n\nmột khi nó đã trở thành ung thư thì không thể khỏi bệnh được, nhiều người đã chuyển\n\nvào rừng sống, sau khi họ bắt đầu dành nhiều giờ mỗi ngày trải qua cuộc sống bên cây\n\ncối, cũng có những chuyện không ngờ rằng họ đã chữa khỏi bệnh ung thư. Tôi không biết\n\nlý do thực sự vì sao mà họ khỏi bệnh nhưng chắc là bất cứ ai trong chúng ta cũng đều đã\n\ntừng cảm thấy việc khi nhìn thấy những bông hoa, với hương thơm tươi mát của hoa, tâm\n\ntrạng của chúng ta trở nên tốt hơn.\n\nCười nhiều hơn hay không tiếp tục buồn chán cũng sẽ giúp chữa khỏi bệnh. Tôi biết rằng\n\ncó một mối quan hệ sâu sắc giữa bệnh tật và tâm trạng.\n\n問題１ 何が 書かれて いますか。\n\nBài viết được viết về vấn đề gì?\n\n１ 悪い 病気に なったら 森で 生活することが いいです。\n\nNếu bị bệnh nặng thì tốt hơn là nên vào rừng sống.\n\n２ ガンは なおる りゆうが 分かりません。\n\nKhông biết lý do khỏi bệnh ung thư.\n\n３ 病気と 気持ちは ふかい かんけいが あります。\n\nBệnh tình và tâm trạng có mối quan hệ cực kì sâu sắc.\n\n４ すべての 病気の げんいんは 心に あります。\n\nNguyên nhân của các căn bệnh là ở tâm tư của mình.",
+    "questions": [
+      {
+        "question": "問題１ 何が 書かれて いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "悪い 病気に なったら 森で 生活することが いいです。"
+          },
+          {
+            "index": 2,
+            "text": "ガンは なおる りゆうが 分かりません。"
+          },
+          {
+            "index": 3,
+            "text": "病気と 気持ちは ふかい かんけいが あります。"
+          },
+          {
+            "index": 4,
+            "text": "すべての 病気の げんいんは 心に あります。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 4,
+    "level": "N3",
+    "title": "超越紙",
+    "passage_jp": "超越紙」\n\n水に ぬれない 紙が できたそうです。超越紙と 名前を つけられて、今 少しずつ\n使われ始めて います。ふつうの 紙と ちがって、水に ぬれませんし 水を 通さ\nない ガラスの ような 物です。けれども 空気の ような 物は 通します。紙です\nが 紙では ありません。ガラスですが ガラスでは ありません。水にも ねつにも\n強いので とても べんりな 物だそうです。\n\n紙ですから 使った 後で 燃やして すてる ことも できますし、そのときに 悪い\nガスなどを出しませんから 人にも やさしいのです。また とても うつくしいそうで\nす。まだ新しい 品物ですから、今は かざりに 使われて いるぐらいですが、これか\nら いろいろな ところで 使われて いくのは まちがいないでしょう。\n\n問題１ 超越紙について 何と 言って いますか。\n\n１ ねつと 水に 強い とても べんりな 物です。\n\n２ ガラスのように 何も 通す ことは ありません。\n\n３ ねつに 強いので 燃やすのが むずかしいです。\n\n４ うつくしいので いろいろな ところで 使われて きました。",
+    "translation_vi": "Giấy siêu việt\n\nTôi nghe nói rằng người ta đã hoàn thành ra loại giấy không bị thấm nước. Nó được đặt\n\ntên là Giấy siêu việt, ngày nay nó đang dần dần được sử dụng. Khác với giấy thông\n\nthường, loại giấy này giống như kính không bị thấm nước. Nhưng nó lại bị những thứ như\n\nkhông khí xuyên qua. Nó là giấy mà không phải là giấy, là kính mà cũng không phải kính.\n\nNghe nói rằng nó rất bền dù là nước hay nhiệt độ cao.\n\nVì là giấy nên sau khi sử dụng cũng có thể đốt hay vứt đi, lúc đó để thân thiện hơn với\n\ncon người, ngườit ta không đốt để không thải ra khí độc như khí gas. Hơn nữa, nó cũng\n\nrất đẹp. Bởi vì chưa có sản phẩm mới, nên bây giờ nó mới được sử dụng trong trang trí\n\nnhưng sau này chắc rằng nó sẽ được sử dụng trong nhiều trường hợp hơn nữa.\n\n問題１ 超越紙について 何と 言って いますか。\n\nNói gì về giấy siêu việt?\n\n１ ねつと 水に 強い とても べんりな 物です。\n\nLà một sản phẩm rất tiện lợi vì rất chắc chắn trong nước hay nhiệt độ cao.\n\n２ ガラスのように 何も 通す ことは ありません。\n\nKhông để bất cứ thứ gì đi qua, giống như kính vậy.\n\n３ ねつに 強いので 燃やすのが むずかしいです。\n\nVì rất tốt trong môi trường nhiệt độ cao nên khó đốt.\n\n４ うつくしいので いろいろな ところで 使われて きました。\n\nVì đẹp nên được sử dụng ở khắp nơi.",
+    "questions": [
+      {
+        "question": "問題１ 超越紙について 何と 言って いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "ねつと 水に 強い とても べんりな 物です。"
+          },
+          {
+            "index": 2,
+            "text": "ガラスのように 何も 通す ことは ありません。"
+          },
+          {
+            "index": 3,
+            "text": "ねつに 強いので 燃やすのが むずかしいです。"
+          },
+          {
+            "index": 4,
+            "text": "うつくしいので いろいろな ところで 使われて きました。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 5,
+    "level": "N3",
+    "title": "無水トイレ",
+    "passage_jp": "無水トイレ」\n\n無水というのは 水が ない という 意味です。ですから 無水トイレは まったく\n水を 使わない トイレです。水のかわりに くすりを 使って います。大きな じし\nんの とき いちばん こまるのが トイレだと 言われて いますが、この無水トイレ\nなら そんな しんぱいが ありません。また トイレの いやな においが しない\n気持ちのいい トイレなのです。世界的に 水が 足りませんから このような トイレ\nは これから とても やくに 立つでしょう。ざんねんなのは まだ 男性用しか で\nきて いない ことです。\n\n日本の いろいろな 場所で、この トイレが 使われ始めて います。\n\n問題１ この トイレが 使われて いる りゆうは 何ですか。\n\n１ 水を ほとんど 使わない トイレだからです。\n\n２ 何も 使って いないのに においが しない トイレだからです。\n\n３ 水を ぜんぜん 使わないからです。\n\n４ 水より くすりの ほうが 安いからです。",
+    "translation_vi": "Nhà vệ sinh khan\n\nKhan có nghĩa là không có nước. Như vậy nhà vệ sinh khan là nhà vệ sinh hoàn toàn\n\nkhông sử dụng nước. Người ta sẽ sử dụng thuốc thay cho nước. Khi xảy ra những trận\n\nđộng đất lớn, cái khó khăn nhất được nói đến là nhà vệ sinh, nhưng với nhà vệ sinh khan\n\nthì không còn vấn đề gì phải lo lắng nữa. Hơn nữa, nhà vệ sinh này cũng không có mùi\n\nkhó chịu, cảm giác là một nhà vệ sinh rất tốt. Vì nước trên thế giới là không đủ nên nhà vệ\n\nsinh giống như vậy là rất có ích. Đáng tiếc là mới chỉ có nhà vệ sinh dành cho đàn ông.\n\nỞ rất nhiều nơi ở Nhật Bản, nhà vệ sinh này cũng đã bắt đầu được sử dụng.\n\n問題１ この トイレが 使われて いる りゆうは 何ですか。\n\nLý do để ta sử dụng nhà vệ sinh này là gì?\n\n１ 水を ほとんど 使わない トイレだからです。\n\nVì đây là nhà vệ sinh hầu như không sử dụng nước\n\n２ 何も 使って いないのに においが しない トイレだからです。\n\nVì không sử dụng gì cả nên nhà vệ sinh không có mùi khó chịu.\n\n３ 水を ぜんぜん 使わないからです。\n\nVì hoàn toàn không sử dụng nước.\n\n４ 水より くすりの ほうが 安いからです。\n\nVì thuốc rẻ hơn nước.",
+    "questions": [
+      {
+        "question": "問題１ この トイレが 使われて いる りゆうは 何ですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "水を ほとんど 使わない トイレだからです。"
+          },
+          {
+            "index": 2,
+            "text": "何も 使って いないのに においが しない トイレだからです。"
+          },
+          {
+            "index": 3,
+            "text": "水を ぜんぜん 使わないからです。"
+          },
+          {
+            "index": 4,
+            "text": "水より くすりの ほうが 安いからです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 6,
+    "level": "N3",
+    "title": "電話",
+    "passage_jp": "電話」\n\n公衆電話が 町の 中から どんどん なくなって きました。\n\n携帯電話を 持つ\n人が 多く なって きたからです。たくさんの 人が 集まる 駅の 近くにも 電話\nが ない ことが あります。きのう レストランで 友だちと 会う ことに しまし\nたが レストランが 見つかりませんでした。れんらくを しようと 電話を さがしま\nしたけれど、ぜんぜん ありませんでした。仕方がないので、そばに いた 知らない\n人に 携帯電話を 借りることに しました。そして やっと 友だちと 会うことが\nできました。携帯電話を貸してくれる 親切な 人が いなかったら、友だちとは 会え\nなかったでしょう。携帯電話を持たない 人には、住みにくい 社会に なって きまし\nた。\n\n公衆電話\n→public phone\n\n携帯電話\n→cell phone\n\n問題１ どんな ことが 書いて ありますか。\n\n１ 携帯電話が ないと 生活できない 社会に なった という ことです。\n\n２ みんなが 携帯電話を 持たなければならない 社会に なった という ことです。\n\n３ さいきんは だれでも 携帯電話を 持って いる という ことです。\n\n４ 携帯電話が ないと こまることが ある という ことです。\n\nĐiện thoại",
+    "translation_vi": "Từ ở trong thành phố, những điện thoại công cộng đang dần dần biến mất. Vì bây giờ\n\nnhiều người mang theo điện thoại di động. Dù ở gần nhà ga nơi tập trung nhiều người\n\nnhưng cũng không có điện thoại. Hôm qua tôi có cuộc hẹn với bạn bè ở nhà hàng nhưng\n\ntôi không tìm thấy được nhà hàng. Tôi định tìm điện thoại để liên lạc nhưng mà hoàn toàn\n\nkhông có cái nào. Vì không có cách nào khác, nên tôi đã mượn điện thoại di động từ một\n\nngười mà tôi không biết. Sau đó, cuối cùng tôi cũng có thể gặp được bạn mình. Nếu như\n\nkhông có người tốt bụng cho tôi mượn điện thoại di động thì chắc là tôi đã không thể gặp\n\nđược bạn của mình. Những người không mang theo điện thoại di động thực sự rất khó\n\nsinh sống trong xã hội hiện tại.\n\n問題１ どんな ことが 書いて ありますか。\n\nBài viết viết như thế nào?\n\n１ 携帯電話が ないと 生活できない 社会に なった という ことです。\n\nNếu không có điện thoại di động thì sẽ không thể sống được trong xã hội.\n\n２ みんなが 携帯電話を 持たなければならない 社会に なった という ことです。\n\nMọi người sống trong xã hội đều phải có điện thoại di động.\n\n３ さいきんは だれでも 携帯電話を 持って いる という ことです。\n\nDạo gần đây ai cũng có điện thoại di động.\n\n４ 携帯電話が ないと こまることが ある という ことです。\n\nNếu không có điện thoại di động sẽ rất khó khăn.\n\n年」",
+    "questions": [
+      {
+        "question": "問題１ どんな ことが 書いて ありますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "携帯電話が ないと 生活できない 社会に なった という ことです。"
+          },
+          {
+            "index": 2,
+            "text": "みんなが 携帯電話を 持たなければならない 社会に なった という ことです。"
+          },
+          {
+            "index": 3,
+            "text": "さいきんは だれでも 携帯電話を 持って いる という ことです。"
+          },
+          {
+            "index": 4,
+            "text": "携帯電話が ないと こまることが ある という ことです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 7,
+    "level": "N3",
+    "title": "年より わかく（",
+    "passage_jp": "年より わかく（\n___\n）と考える 人も いれば 年の 通りで いいと 考える\n人も います。ほとんどの人は 前の 考え方を するのでしょう。「おわかいです\nね。」と 言われて よろこんで います。しかし ほんとうに わかい 人には、 だ\nれも そんなことは 言わないのです。\n\n問題１ （\n___\n）の 中に 入られないのは どれですか。\n\n１ 見せたい\n\n２ 見られたい\n\n３ 見せられたい\n\n４ 見てもらいたい\n\n問題２ 「おわかいですね。」と 言われるのは どんな 人ですか。\n\n１ わかく 見える 年を とった 人です。\n\n２ わかい ひと ぜんぶです。\n\n３ 年を とって 見える 人です。\n\n４ 年より わかく 見える わかい 人です。\n\n「年」\n\n\"Tuổi tác\"",
+    "translation_vi": "Nếu có người muốn được nhìn trẻ hơn tuổi thì cũng có người nghĩ sẽ tốt nếu bằng tuổi.\n\nĐây là cách suy nghĩ trước đây của khá nhiều người. Khi được ai đó khen \"bạn trẻ thế\" sẽ\n\nrất hạnh phúc.Thế nhưng chẳng ai nói như vậy với những người trẻ thật sự đâu.\n\n問題１ （\n__\n）の 中に 入られないのは どれですか。\n\nTừ không thể điền vào ( ) là từ nào?\n\n１ 見せたい\n\nMuốn cho xem\n\n２ 見られたい\n\nMuốn được xem\n\n３ 見せられたい\n\nMuốn được cho xem\n\n４ 見てもらいたい\n\nMuốn cho xem\n\n問題２ 「おわかいですね。」と 言われるのは どんな 人ですか。\n\nNhững người được khen \"Bạn trẻ trung nhỉ\" là người như thế nào?\n\n１ わかく 見える 年を とった 人です。\n\nLà người cao tuổi nhìn trẻ tuổi.\n\n２ わかい ひと ぜんぶです。\n\nToàn là người trẻ tuổi.\n\n３ 年を とって 見える 人です。\n\nLà người trông lớn tuổi\n\n４ 年より わかく 見える わかい 人です。\n\nLà người trẻ tuổi trông trẻ hơn tuổi.\n\n家」",
+    "questions": [
+      {
+        "question": "問題１ （",
+        "options": [
+          {
+            "index": 1,
+            "text": "見せたい"
+          },
+          {
+            "index": 2,
+            "text": "見られたい"
+          },
+          {
+            "index": 3,
+            "text": "見せられたい"
+          },
+          {
+            "index": 4,
+            "text": "見てもらいたい"
+          }
+        ]
+      },
+      {
+        "question": "問題２ 「おわかいですね。」と 言われるのは どんな 人ですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "わかく 見える 年を とった 人です。"
+          },
+          {
+            "index": 2,
+            "text": "わかい ひと ぜんぶです。"
+          },
+          {
+            "index": 3,
+            "text": "年を とって 見える 人です。"
+          },
+          {
+            "index": 4,
+            "text": "年より わかく 見える わかい 人です。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 8,
+    "level": "N3",
+    "title": "むかしの 日本の 家は すずしく 生活できるように つくられて いました。",
+    "passage_jp": "むかしの 日本の 家は すずしく 生活できるように つくられて いました。\n\n風が よく 通るように 南と 北に まどを つけました。暑い日は にわに 水を\nまいて 家を すずしく しましたが、今は そんな ことを する 人は ほとんど\nいません。今は\n\nエアコンが あるので、どこに まどを つけるか あまり 気に し\nないようです。でも へやの 空気は 入れかえないと 病気に なる ことも あるそ\nうです。\n\nエアコンを 止めて 風を 通した ほうが 体のためには いいようです。\n\nエアコン\n→air-conditioner\n\nまく\n→sprinkle\n\n問題１ 今と むかしと どこが ちがいますか。\n\n１ 今は 夏の 生活を 考えて 家を つくる 人が 少なく なりました。\n\n２ 今の 家は まどが 南と 北に ありません。\n\n３ 今は 家に 風が 通る 道が ぜんぜん ないので 病気に なります。\n\n４ 今は エアコンで すずしいので 体の ために いいです。\n\n9. Nhà",
+    "translation_vi": "Nhà của Nhật Bản ngày xưa được làm để có thể sống mát mẻ vào mùa hè. Khi mở cửa\n\ntheo hướng Bắc hay hướng Nam thì thường có nhiều gió thổi qua. Vào những ngày nóng\n\nnực thì sẽ làm mát nhà bằng cách tưới nước cho cây ở vườn nhưng bây giờ hầu hết\n\nngười ta không làm những việc đó nữa. Bây giờ vì có điều hòa nên dường như họ không\n\ncó quan niệm mở cửa nữa. Nhưng không khí không thể vào trong phòng nên cũng có thể\n\nsẽ bị bệnh.\n\nTắt điều hòa và để gió thổi qua thì sẽ tốt hơn cho cơ thể.\n\n問題１ 今と むかしと どこが ちがいますか。\n\nHiện tại và ngày xưa khác nhau như thế nào?\n\n１ 今は 夏の 生活を 考えて 家を つくる 人が 少なく なりました。\n\nBây giờ những người suy nghĩ đến cuộc sống vào ngày hè để xây nhà đang trở nên ít dần\n\nđi.\n\n２ 今の 家は まどが 南と 北に ありません。\n\nNhà ngày nay không có cửa sổ ở hướng Nam và hướng Bắc.\n\n３ 今は 家に 風が 通る 道が ぜんぜん ないので 病気に なります。\n\nHiện nay vì những con đường có gió lùa vào nhà hoàn toàn không có nên dễ gây bệnh.\n\n４ 今は エアコンで すずしいので 体の ために いいです。\n\nHiện nay vì máy điều hoà rất mát mẻ nên tốt cho sức khoẻ.\n\nティッシュ」",
+    "questions": [
+      {
+        "question": "問題１ 今と むかしと どこが ちがいますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "今は 夏の 生活を 考えて 家を つくる 人が 少なく なりました。"
+          },
+          {
+            "index": 2,
+            "text": "今の 家は まどが 南と 北に ありません。"
+          },
+          {
+            "index": 3,
+            "text": "今は 家に 風が 通る 道が ぜんぜん ないので 病気に なります。"
+          },
+          {
+            "index": 4,
+            "text": "今は エアコンで すずしいので 体の ために いいです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 9,
+    "level": "N3",
+    "title": "日本の 町では 歩いて いる 人に よく",
+    "passage_jp": "日本の 町では 歩いて いる 人に よく\n\nティッシュを くれます。大きな 駅の\n近くでは ティッシュを くれる 人が １０人（ ）もいるので、買わな\nくても いいほど 集まります。\n\n広告の 紙は もらいたくないけれど、ティッシュなら ほしいと 言う 人が 多い\nので、ティッシュに 広告を 入れて わたす ことに なったのでしょう。だから わ\nかい 人だけとか、わかい 女の 人だけとか、男の 人だけにしか くれない ことも\nあります。\n\nティッシュ\n→tissue\n\n広告\n→advertisement\n\n問題１ （ ）の中に てきとうな ことばを 入れなさい。\n\n１ 以内\n\n２ 以外\n\n３ 以下\n\n４ 以上\n\n問題２ ティッシュは だれに あげますか。\n\n１ 歩いて いる 人には だれにでも あげます。\n\n２ 広告によって あげる 人が ちがいます。\n\n３ ティッシュが ほしい 人には だれにでも あげます。\n\n４ わかい 女の 人は ぜんぶの ティッシュを もらえます。\n\n「ティッシュ」\n\nKhăn giấy",
+    "translation_vi": "Tại các thành phố ở Nhật Bản, những người đi bộ trên đường thường được phát cho\n\nkhăn giấy.Số người phát khăn giấy ở gần các nhà ga lớn có hơn 10 người lận, nên gom\n\nlại nhiều đến độ khỏi mua cũng được.\n\nNhiều người bảo rằng giấy quảng cáo thì họ không muốn nhận, nhưng nếu là khăn giấy\n\nthì họ lại muốn lấy, bởi vậy người ta quyết định phát khăn giấy có kèm quảng cáo trên\n\nđó.Bởi vậy cũng có khi người ta chỉ phát cho giới trẻ, khi thì phụ nữ trẻ, khi thì nam giới\n\nmà thôi.\n\nティッシュ\n→tissue\n\n広告\n→advertisement\n\n問題１ （ ）の中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào trong ngoặc\n\n１ 以内\n\nnội trong, trong vòng\n\n２ 以外\n\nngoại trừ\n\n３ 以下\n\ndưới, ít hơn\n\n４ 以上\n\ntrên, nhiều hơn\n\n問題２ ティッシュは だれに あげますか。\n\nKhăn giấy sẽ phát cho ai?\n\n１ 歩いて いる 人には だれにでも あげます。\n\nPhát cho người đi đường, bất kể là ai\n\n２ 広告によって あげる 人が ちがいます。\n\nTùy vào quảng cáo mà người cho sẽ khác nhau\n\n３ ティッシュが ほしい 人には だれにでも あげます。\n\nCho bất cứ ai thích có khăn giấy\n\n４ わかい 女の 人は ぜんぶの ティッシュを もらえます。\n\nPhụ nữ trẻ có thể nhận được tất cả khăn giấy\n\nいっしょに住みませんか」",
+    "questions": [
+      {
+        "question": "問題１ （ ）の中に てきとうな ことばを 入れなさい。",
+        "options": [
+          {
+            "index": 1,
+            "text": "以内"
+          },
+          {
+            "index": 2,
+            "text": "以外"
+          },
+          {
+            "index": 3,
+            "text": "以下"
+          },
+          {
+            "index": 4,
+            "text": "以上"
+          }
+        ]
+      },
+      {
+        "question": "問題２ ティッシュは だれに あげますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "歩いて いる 人には だれにでも あげます。"
+          },
+          {
+            "index": 2,
+            "text": "広告によって あげる 人が ちがいます。"
+          },
+          {
+            "index": 3,
+            "text": "ティッシュが ほしい 人には だれにでも あげます。"
+          },
+          {
+            "index": 4,
+            "text": "わかい 女の 人は ぜんぶの ティッシュを もらえます。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 10,
+    "level": "N3",
+    "title": "私は ３５歳の じょせいの 会社員です。Ａ駅から 歩いて １０分の ところに 住",
+    "passage_jp": "私は ３５歳の じょせいの 会社員です。Ａ駅から 歩いて １０分の ところに 住\nんで います。\n\n６畳の きれいで 明るい へやが 空いて います。いっしょに 住\nんで くださる 方を さがして います。へや代は ４万円です。電話代などは 使っ\nた 分を 半分ずつ 分けましょう。\n\n３０代の 女の人、いっしょに 住みませんか。どこの 国の 人でも 学生でも 仕事\nを して いる 人でも いいです。日本語が 話せなくても かまいません。私は 少\nし 英語が 話せますから。私の しゅみは テニスです。同じ しゅみだったら、もっ\nと うれしいです。興味の ある方、連絡して ください。\n\n～畳（一畳は 畳（８７．９ｘ１７５．８ｍ）１まいの大きさ）\n\n問題１ どんな 人と 住みたいですか。\n\n１ 同じ しゅみの ３０代の 女の 人です。\n\n２ 日本語が 少し 話せる ３０代の 女の 人です。\n\n３ ３０代の 人なら だれでも いいです。\n\n４ ３０代の じょせいなら 働いて いなくても いいです。\n\nBạn có muốn sống cùng tôi không?",
+    "translation_vi": "Tôi là một phụ nữ 35 tuổi, là một nhân viên công ty. Đi bộ từ 10 phút từ nhà ga A sẽ đến\n\nnơi tôi đang sống. Tôi có một căn phòng trống sang sủa và rất đẹp với diện tích 6 chiếu\n\nđang để trống. Tôi đang tìm kiếm một người có thể sống cùng tôi. Một phòng giá 40000\n\nYên. Những phần sử dụng như là điện chẳng hạn thì sẽ được chia đôi.\n\nBạn có muốn sống cùng những phụ nữ tuổi 30? Dù bạn là người ở quốc gia nào hay ở\n\nbất cứ đâu, là học sinh hay là người đi làm cũng được. Dù bạn không thể nói tiếng Nhật\n\ncũng không sao. Vì tôi có thể nói được một chút tiếng Anh. Sở thích của tôi là chơi\n\nTennis. Nếu sở thích của chúng ta giống nhau thì chắc sẽ rất vui. Nếu bạn có hứng thú\n\nhãy lien lạc với tôi nhé.\n\n問題１ どんな 人と 住みたいですか。\n\nCô muốn sống chung với người như thế nào?\n\n１ 同じ しゅみの ３０代の 女の 人です。\n\nNữ 30 tuổi có chung sở thích.\n\n２ 日本語が 少し 話せる ３０代の 女の 人です。\n\nNữ 30 tuổi có thể nói được một chút tiếng Nhật.\n\n３ ３０代の 人なら だれでも いいです。\n\nNếu là 30 tuổi thì ai cũng được.\n\n４ ３０代の じょせいなら 働いて いなくても いいです。\n\nNếu là nữ ở độ tuổi 30 thì không cần đang làm cũng được\n\nむかしのけしき」",
+    "questions": [
+      {
+        "question": "問題１ どんな 人と 住みたいですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "同じ しゅみの ３０代の 女の 人です。"
+          },
+          {
+            "index": 2,
+            "text": "日本語が 少し 話せる ３０代の 女の 人です。"
+          },
+          {
+            "index": 3,
+            "text": "３０代の 人なら だれでも いいです。"
+          },
+          {
+            "index": 4,
+            "text": "３０代の じょせいなら 働いて いなくても いいです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 11,
+    "level": "N3",
+    "title": "東京にも むかしの 日本らしい けしきが のこって います。高い ビルが ならん",
+    "passage_jp": "東京にも むかしの 日本らしい けしきが のこって います。高い ビルが ならん\nで いる ところばかりでは ありません。せまい 道に １階建ての 古い 家が な\nらんで いる 場所も あります。日本しきの にわも たくさん あります。むかしの\n建物を 集めて 見せる 場所も あれば、てらやじんじゃも あります。また 人が\n（ ）行かないような場所にも、古い 日本の けしきが のこって いて\nおどろかされる ことも 多いです。\n\n問題１ （ ）の 中にてきとうな ことばを 入れなさい。\n\n１ たいへん\n\n２ 少し\n\n３ よく\n\n４ あまり\n\n問題２ この 人は どうして おどろかされると 言って いますか。\n\n１ 古い 家が ならんで いる 場所が のこって いるからです。\n\n２ 人が 住んで いない ところに 日本のけいしきが のこって いるからです。\n\n３ 知られて いない ところにも 日本らしい ところが あるからです。\n\n４ 日本の にわや てらや じんじゃが たくさん のこって いるからです。\n\n「むかしのけしき」\n\nCảnh xưa",
+    "translation_vi": "Ở Tokyo cũng vẫn còn những cảnh vật rất Nhật của ngày xưa.Đó không phải là nơi chỉ\n\ntoàn những toà nhà cao tầng xếp san sát nhau.Cũng có nơi có những ngôi nhà cũ một lầu\n\ntrong một con đường nhỏ hẹp.Cũng có rất nhiều khu vườn bốn mùa kiểu Nhật.Nếu có nơi\n\ntập hợp những toà nhà cổ xưa thì cũng sẽ có chùa hay đền thờ. また 人が （\n）行かないような場所にも、古い 日本の けしきが のこって いて おどろかされ\nる ことも 多いです。 Hơn nữa ở những nơi ít người qua lại cũng có những quang\n\ncảnh cổ xưa của Nhật còn sót lại khiến tôi rất ngạc nhiên.\n\n問題１ （ ）の 中にてきとうな ことばを 入れなさい。\n\nHãy điền từ thích hợp vào chỗ trống.\n\n１ たいへん\n\nRất\n\n２ 少し\n\nMột ít\n\n３ よく\n\nRất nhiều\n\n４ あまり\n\nKhông mấy\n\n問題２ この 人は どうして おどろかされると 言って いますか。\n\nNgười này tại sao lại nói là đã rất ngạc nhiên.\n\n１ 古い 家が ならんで いる 場所が のこって いるからです。\n\nLà vì vẫn còn tồn tại những nơi có các ngôi nhà cổ xếp liền nhau.\n\n２ 人が 住んで いない ところに 日本のけいしきが のこって いるからです。\n\nLà vì vẫn còn những quang cảnh của Nhật ở những nơi không có người sống.\n\n３ 知られて いない ところにも 日本らしい ところが あるからです。\n\nLà vì có nơi giống như Nhật Bản ở những nơi không ai biết đến.\n\n４ 日本の にわや てらや じんじゃが たくさん のこって いるからです。\n\nVì còn có rất nhiều vườn, chùa hay đền thờ của Nhật còn sót lại.\n\n手紙」",
+    "questions": [
+      {
+        "question": "問題１ （ ）の 中にてきとうな ことばを 入れなさい。",
+        "options": [
+          {
+            "index": 1,
+            "text": "たいへん"
+          },
+          {
+            "index": 2,
+            "text": "少し"
+          },
+          {
+            "index": 3,
+            "text": "よく"
+          },
+          {
+            "index": 4,
+            "text": "あまり"
+          }
+        ]
+      },
+      {
+        "question": "問題２ この 人は どうして おどろかされると 言って いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "古い 家が ならんで いる 場所が のこって いるからです。"
+          },
+          {
+            "index": 2,
+            "text": "人が 住んで いない ところに 日本のけいしきが のこって いるからです。"
+          },
+          {
+            "index": 3,
+            "text": "知られて いない ところにも 日本らしい ところが あるからです。"
+          },
+          {
+            "index": 4,
+            "text": "日本の にわや てらや じんじゃが たくさん のこって いるからです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 12,
+    "level": "N3",
+    "title": "メイさん、しばらく お会いして いませんが、お元気ですか。大学院の勉強はどうです",
+    "passage_jp": "メイさん、しばらく お会いして いませんが、お元気ですか。大学院の勉強はどうです\nか。むずかしいのでしょうね。でも ぼくとは ちがって、まじめな メイさんだから、\nきっと けいざいの勉強を がんばって いると 思います。\n\nぼくは 国に 帰ってから、自動車を 売る 会社に つとめて いましたが、今は 自\n分で 会社を 始める じゅんびを して います。つとめて いた ときは 新しい\n車を 売って いましたが、今度は 古い 車を 売る つもりです。こちらでは 古い\n車でも よく 売れる からです。ですから ぼくは 日本の 車を ゆにゅうする\nつもりです。日本語学校で 習った 日本語が やくに 立って います。また 日本人\nの 友だちも 手つだって くれて います。\n\n来月 仕事で 日本へ 行く よていです。その とき もし 時間が あれば、日本語\n学校で いっしょだった 友だちに 会いたいと 思って います。知って いると 思\nいますが、アリさんも ヤンさんも まだ 大学に います。大学へ行かないで 帰った\nのは ぼくだけですから。先生にも お会いしたいですね。\n\nクラス会をしたいのですが、メイさん、ほかの 人に れんらくして いただけません\nか。ぼくの メールは ｘｘｘ\n@\nｘｘｘｘｘｘです。寒いですから、かぜをひかないよう\nに。では メールを 待って います。\n\n問題１ 手紙で いちばん 大切な ことは 何ですか。\n\n１ メイさんに クラス会の れんれくを たのむ ことです。\n\n２ メイさんに 仕事を 手つだって もらう ことです。\n\n３ メイさんに さいきんの 自分の ことを 知らせる ことです。\n\n４ メイさんの さいきんの 生活について 知る ことです。\n\n問題２ ローさんは 今 何を して いますか。\n\n１ 国に 帰ってから ずっと 車を 売る 会社で 働いて います。\n\n２ 自分の 会社を 作って 車を ゆにゅうして います。\n\n３ 自分の 会社を 作って 自動車を ゆにゅうしようと して います。\n\n４ 今 新しい 車を ゆにゅうする 会社を 作って います。\n\nThư",
+    "translation_vi": "Mei à, nhanh quá đã một thời gian không gặp rồi, cậu có khỏe không? Việc học ở trường\n\nđại học thế nào? Chắc là khó nhỉ. Nhưng mà vì Mei là một người rất nghiêm túc khác với\n\ntớ nên tớ nghĩ rằng cậu chắc chắn là rất cố gắng học kinh tế.\n\nSau khi về nước, tớ làm việc ở một công ty bán xe hơi nhưng mà bây giờ tớ đang chuẩn\n\nbị tự mở công ty. Khi làm việc tớ bán những chiếc xe hơi mới nhưng lần này tớ dự định\n\nsẽ bán những chiếc xe hơi cổ. Những chiếc xe cổ cũng có thể bán chạy được. Vì vậy, tớ\n\ndự định là sẽ nhập khẩu xe của Nhật Bản. Việc học tiếng Nhật ở trường Nhật ngữ thực\n\nsự có ích với tớ. Hơn nữa, tớ cũng nhận được rất nhiều sự giúp đỡ từ những người bạn\n\nNhật Bản.\n\nTháng sau, tớ dự định sẽ đi Nhật vì công việc. Lúc đó nếu có thời gian tớ muốn gặp các\n\nbạn cùng học ở trường Nhật ngữ. Tớ nghĩ là nên cho cậu biết, Ali và An vẫn đang học ở\n\ntrường đại học. Chỉ có tớ đã về mà không đến trường được. Nên tớ cũng rất muốn gặp cả\n\nthầy cô nữa.\n\nTớ muốn gặp các cậu trong lớp nhưng mà cậu có thể liên lạc giúp tớ cho Mei và các bạn\n\nkhác không? Mail của tớ là xxx@xxxx. Vì trời trở lạnh rồi nên cậu cố gắng đừng để bị cảm\n\nnhé. Tớ chờ thư của cậu.\n\n問題１ 手紙で いちばん 大切な ことは 何ですか。\n\nViệc quan trọng nhất trong thư là gì?\n\n１ メイさんに クラス会の れんれくを たのむ ことです。\n\nNhờ anh Mei liên lạc họp lớp.\n\n２ メイさんに 仕事を 手つだって もらう ことです。\n\nNhận sự giúp đỡ công việc từ anh Mei.\n\n３ メイさんに さいきんの 自分の ことを 知らせる ことです。\n\nThông báo cho anh Mei về chuyện của mình dạo gần đây.\n\n４ メイさんの さいきんの 生活について 知る ことです。\n\nBiết về cuộc sống dạo gần đây của anh Mei.\n\n問題２ ローさんは 今 何を して いますか。\n\nAnh Ro bây giờ đang làm gì?\n\n１ 国に 帰ってから ずっと 車を 売る 会社で 働いて います。\n\nTừ sau khi về nước thì làm việc ở công ty bán xe hơi.\n\n２ 自分の 会社を 作って 車を ゆにゅうして います。\n\nMở công ty riêng và đang nhập khẩu xe hơi.\n\n３ 自分の 会社を 作って 自動車を ゆにゅうしようと して います。\n\nMở công ty riêng và dự định nhập khẩu xe hơi.\n\n４ 今 新しい 車を ゆにゅうする 会社を 作って います。\n\nHiện tại đang mở công ty nhập khẩu xe hơi.\n\n品物をかえる」",
+    "questions": [
+      {
+        "question": "問題１ 手紙で いちばん 大切な ことは 何ですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "メイさんに クラス会の れんれくを たのむ ことです。"
+          },
+          {
+            "index": 2,
+            "text": "メイさんに 仕事を 手つだって もらう ことです。"
+          },
+          {
+            "index": 3,
+            "text": "メイさんに さいきんの 自分の ことを 知らせる ことです。"
+          },
+          {
+            "index": 4,
+            "text": "メイさんの さいきんの 生活について 知る ことです。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ ローさんは 今 何を して いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "国に 帰ってから ずっと 車を 売る 会社で 働いて います。"
+          },
+          {
+            "index": 2,
+            "text": "自分の 会社を 作って 車を ゆにゅうして います。"
+          },
+          {
+            "index": 3,
+            "text": "自分の 会社を 作って 自動車を ゆにゅうしようと して います。"
+          },
+          {
+            "index": 4,
+            "text": "今 新しい 車を ゆにゅうする 会社を 作って います。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 13,
+    "level": "N3",
+    "title": "アンさんは おととい、デパートで",
+    "passage_jp": "アンさんは おととい、デパートで\n千\n百円の セーターを 買いました。うすい\nきいろい 色の かわいい セーターでした。とても きれいな 色だと 思いまし\nた。しかし 家に 帰って 着て（ ）と 少し 小さかったし、家族に ふ\nとって 見える 色だと 言われたので いやに なって しまいました。やせて 見え\nるように もっと こい 色の 物に しようと 思いました。そこで つぎの 日 デ\nパートへ 持って 行って かえて もらう ことに しました。\n\n店員に 品物を 見せると「\n\n領収書をお持ちでしょうか」と 聞かれました。領収書\nが なかったので かえられないと 言われて しまいました。家のどこかに あるはず\nなので、また あした 来る ことに して その 日は 映画を 見て 帰りました。\n\n領収書\n→receipt\n\n問題１ （ ）の 中に てきとうな ことばを 入れなさい。\n\n１ おく\n\n２ いる\n\n３ みる\n\n４ ある\n\n問題２ どうして アンさんは セーターを かえたいのですか。\n\n１ 色は いいですが、小さかったからです。\n\n２ 色と 大きさに 問題が あったからです。\n\n３ 大きさが いいですが ふとって 見える 色だったからです。\n\n４ 家族が 小さい ほうが いいと 言ったからです。\n\n問題３ つぎの 日 アンさんは 何を しましたか。\n\n１ デパートへ 行って セーターを かえて もらいました。\n\n２ 映画を 見てから デパートへ 行きました。\n\n３ 領収書を 家に とりに 帰りました。\n\n４ 映画を 見る 前に デパートへ 行きました。\n\n「品物をかえる」\n\nĐổi sản phẩm",
+    "translation_vi": "Anh An đã mua một cái áo len 8400 yen ở tiệm bách hoá vào ngày hôm kia.Là một áo len\n\ndễ thương màu vàng nhạt.Tôi nghĩ đó là một màu rất đẹp.Tuy nhiên khi về nhà mặc (\n\n) thì hơi nhỏ và gia đình thì bảo rằng trông mập mạp nên tôi không thích nữa.Tôi định mua\n\nloại màu đậm hơn nữa để có thể trông ốm đi.Vì vậy tôi quyết định hôm sau mang đến cửa\n\nhàng bách hoá để được người ta đổi cho.\n\nKhi đưa cho nhân viên cửa hàng xem sản phầm thì tôi bị hỏi rằng \"Anh có mang hoá đơn\n\nkhông?Vì không có hoá đơn tôi được người ta bảo rằng họ không thể đổi trả.Vì tôi nghĩ\n\nchắc nó còn ở đâu đó trong nhà, nên tôi quyết định ngày mai sẽ đến, và ngày hôm đó tôi\n\nđi xem phim rồi về.\n\n問題１ （ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào dấu ngoặc.\n\n１ おく\n\ntrước, sẵn\n\n２ いる\n\nđang\n\n３ みる\n\nthử\n\n４ ある\n\ncó\n\n​\n問題２ どうして アンさんは セーターを かえたいのですか。\n\nTại sao anh An muốn đổi chiếc áo len?\n\n１ 色は いいですが、小さかったからです。\n\nMàu thì đẹp nhưng vì nó nhỏ.\n\n２ 色と 大きさに 問題が あったからです。\n\nVì có vấn đề về kích thước và màu sắc.\n\n３ 大きさが いいですが ふとって 見える 色だったからです。\n\nKích thước thì được nhưng vì màu sắc trông mập mạp.\n\n４ 家族が 小さい ほうが いいと 言ったからです。\n\nVì gia đình bảo rằng cái nhỏ được hơn.\n\n​\n問題３ つぎの 日 アンさんは 何を しましたか。\n\nNgày hôm sau anh An đã làm gì?\n\n１ デパートへ 行って セーターを かえて もらいました。\n\nĐi đến cửa hàng bách hoá để được đổi chiếc áo len.\n\n２ 映画を 見てから デパートへ 行きました。\n\nSau khi xem phim thì đi cửa hàng bách hoá.\n\n３ 領収書を 家に とりに 帰りました。\n\nVề nhà lấy hoá đơn.\n\n４ 映画を 見る 前に デパートへ 行きました。\n\nTrước khi xem phim thì đi cửa hàng bách hoá.\n\nバイキング」",
+    "questions": [
+      {
+        "question": "問題１ （ ）の 中に てきとうな ことばを 入れなさい。",
+        "options": [
+          {
+            "index": 1,
+            "text": "おく"
+          },
+          {
+            "index": 2,
+            "text": "いる"
+          },
+          {
+            "index": 3,
+            "text": "みる"
+          },
+          {
+            "index": 4,
+            "text": "ある"
+          }
+        ]
+      },
+      {
+        "question": "問題２ どうして アンさんは セーターを かえたいのですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "色は いいですが、小さかったからです。"
+          },
+          {
+            "index": 2,
+            "text": "色と 大きさに 問題が あったからです。"
+          },
+          {
+            "index": 3,
+            "text": "大きさが いいですが ふとって 見える 色だったからです。"
+          },
+          {
+            "index": 4,
+            "text": "家族が 小さい ほうが いいと 言ったからです。"
+          }
+        ]
+      },
+      {
+        "question": "問題３ つぎの 日 アンさんは 何を しましたか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "デパートへ 行って セーターを かえて もらいました。"
+          },
+          {
+            "index": 2,
+            "text": "映画を 見てから デパートへ 行きました。"
+          },
+          {
+            "index": 3,
+            "text": "領収書を 家に とりに 帰りました。"
+          },
+          {
+            "index": 4,
+            "text": "映画を 見る 前に デパートへ 行きました。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 14,
+    "level": "N3",
+    "title": "日本で バイキング料理と いうと、いろいろな 物を 何でも 好きなだけ 食べられ",
+    "passage_jp": "日本で バイキング料理と いうと、いろいろな 物を 何でも 好きなだけ 食べられ\nる 料理の 意味です。でも ６０分以内とか ９０分以内とか 時間が きまって い\nる ことが 多いのです。たくさん 食べる わかい 人が バイキングが 好きなのは\nよく わかりますが、５０代の 人も けっこう そう いう 店に 行って いま\nす。いろいろな 料理を 食べたいからとか 好きな料理だけを 食べたいからだそうで\nす。\n\nすべてが バイキングでは なくて、サラダバーが ついて いる 料理も あります。\nこちらは ふつう 料理は 別で サラダだけが または サラダと 飲み物だけが、じ\nゆうに 飲んだり 食べたり できます。\n\nどちらも おきゃくが 自分で 料理などを とりに 行かなければ なりません。レス\nトランは 働く 人を 少しでも 少なく して、料理の ねだんを 安く しようと\nして いるのです。\n\n問題１ 「いう」と 同じ 使い方の ことばは どれですか。\n\n１ いつでも\n\n２ いうので\n\n３ いって\n\n４ いえば\n\n問題２ バイキング料理や サラダバーの説明は どれですか。\n\n１ バイキングは わかい 人が 食べる 料理です。\n\n２ サラダバーは サラダだけを 食べたい ときに たのみます。\n\n３ バイキングは 好きな 食べ物を じゅうに 食べる ことが できます。\n\n４ どちらも たくさん 食べられるし 安いです。\n\nTiệc buffet(Kiểu ăn uống trọn gói ở nhà hàng)",
+    "translation_vi": "Ở Nhật khi nói đến thức ăn buffet thì có nghĩa là thức ăn có thể ăn nhiều thứ bao nhiêu\n\ntuỳ thích.Nhưng nhiều khi chỉ quy định thời gian là trong 60 hoặc 90 phút.Tôi biết rõ rằng\n\nngười trẻ ăn nhiều thì sẽ rất thích tiệc buffet nhưng U50 cũng có khá nhiều người đến\n\nnhững cửa hàng như vậy.Nghe nói là vì muốn ăn nhiều món, hay là vì muốn ăn những\n\nmón ăn mình thích.\n\nKhông phải tất cả các món đều là buffet mà cũng có các món kèm món xà lách nữa.\n\nĐây là món ăn bình thường có món xà lách để riêng hoặc là thức uống và món xà lách. có\n\nthể tự do thoải mái ăn uống.\n\nCái nào thì khách hàng cũng phải tự mình đi lấy thức ăn cả.Nhà hàng muốn giảm giá\n\nthành cho món ăn bằng cách giảm số lượng nhân viên làm việc dù chỉ là chút ít.\n\n問題１ 「いうと」と 同じ 使い方の ことばは どれですか。\n\nTừ nào có cung cách sử dụng với \"iuto\"?\n\n１ いつでも\n\nitsudemo (lúc nào cũng)\n\n２ いうので\n\niunode (vì nói rằng)\n\n３ いって\n\nitte (nói)\n\n４ いえば\n\nieba (nói đến)\n\n問題２ バイキング料理や サラダバーの説明は どれですか。\n\nCái nào giải thích về món ăn buffet và các món xà lách?\n\n１ バイキングは わかい 人が 食べる 料理です。\n\nTiệc buffet là các món ăn người trẻ ăn.\n\n２ サラダバーは サラダだけを 食べたい ときに たのみます。\n\nCác món xà lách sẽ phục vụ khi chỉ muốn ăn món xà lách.\n\n３ バイキングは 好きな 食べ物を じゆうに 食べる ことが できます。\n\nTiệc buffet có thể ăn tự do thoải mái những món mình thích.\n\n４ どちらも たくさん 食べられるし 安いです。\n\nCái nào cũng có thể ăn nhiều mà còn rẻ nữa.\n\n日本の文字」",
+    "questions": [
+      {
+        "question": "問題１ 「いう」と 同じ 使い方の ことばは どれですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "いつでも"
+          },
+          {
+            "index": 2,
+            "text": "いうので"
+          },
+          {
+            "index": 3,
+            "text": "いって"
+          },
+          {
+            "index": 4,
+            "text": "いえば"
+          }
+        ]
+      },
+      {
+        "question": "問題２ バイキング料理や サラダバーの説明は どれですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "バイキングは わかい 人が 食べる 料理です。"
+          },
+          {
+            "index": 2,
+            "text": "サラダバーは サラダだけを 食べたい ときに たのみます。"
+          },
+          {
+            "index": 3,
+            "text": "バイキングは 好きな 食べ物を じゅうに 食べる ことが できます。"
+          },
+          {
+            "index": 4,
+            "text": "どちらも たくさん 食べられるし 安いです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 15,
+    "level": "N3",
+    "title": "日本で 今 使われて いる 文字は 中国から 来た 漢字と 日本で 作った ひら",
+    "passage_jp": "日本で 今 使われて いる 文字は 中国から 来た 漢字と 日本で 作った ひら\nがなと カタカナの ３つです。かなは 音だけで 意味が ありません。漢字は むず\nかしいですから、かなだけで 書こうと いう 意見も ありました。しかし 漢字を\n使わなかったら たいへんです。本も 新聞も ページが 今の ２ばいぐらいに なっ\nて しまいます。\n\nそれに 意味が 分からなく なって しまいます。日本語は 同じ 音の ことばが\n多いからです。たとえば、川の「はし」も ごはんを 食べる「はし」も、ひらがなで\n書くと 同じなのです。\n\nまた、 意味が ぜんぜん ちがって しまう ことも あります。たとえば 日本人な\nら よく 知って いる「ここではきものをぬいでください。」と いう 文が ありま\nす。つづけて 書くと「ここで きものを ぬいで ください。」の どちらか 分かり\nません。「はきもの」というのは くつなどの ことです。ぬぐ物が「はき物」と「着\n物」では まちがえると たいへんな ことに なります。これを 漢字を 使って 書\nけば、「ここで履物を脱いでください。」あるいは「ここでは着物を脱いでください。」\nと なりますから よく わかります。「ここで はきものを ぬいで ください」と\n分けて 書いたり、「ここで、はきものをぬいでください」のように「、」をつけたり\nしなくても 見て すぐに 分かります。\n\n問題１ 漢字について いちばん 言いたい ことは 何ですか。\n\n１ 漢字は とても べんりだと いう ことです。\n\n２ 漢字は むずかしいと いう ことです。\n\n３ 漢字が ないと 字が 長く なると いう ことです。\n\n４ 漢字は 中国から 来たと いう ことです。\n\n問題２ 日本の 文字について 何と 言って いますか。\n\n１ 日本の 文字は 日本で 中国の 文字から 作りました。\n\n２ 漢字が なくても かなだけで 何でも 書く ことが できます。\n\n３ かなだけで 書く ときは 分けて 書かなければ 意味が わかりません。\n\n４ どの 文字も 音と 意味の りょうほう 持って います。\n\nChữ cái của Nhật Bản",
+    "translation_vi": "Ở Nhật Bản hiện nay đang sử dụng 3 loại chữ cái, nó bao gồm chữ Hán tự đến từ Trung\n\nQuốc và chữ do Nhật Bản tạo ra là chữ Hiragana và chữ Katakana. Chữ cái tiếng nhật chỉ\n\ncó âm thì không có nghĩa. Vì chữ Hán tự khó nên có ý kiến cho rằng chỉ viết bằng chữ cái\n\ntiếng Nhật. Nhưng nếu không sử dụng chữ Hán tự thì sẽ rất khó khăn. Sách, báo sẽ dài\n\ngấp 2 lần so với hiện nay.\n\nHơn nữa, chúng ta sẽ không thể hiểu được ý nghĩa của nó. Vì tiếng Nhật có rất nhiều từ\n\nđồng âm. Ví dụ, như từ “hashi –cầu” trong sông và từ “hashi –đũa” trong ăn cơm, đều\n\nđược viết bằng chữ Hiragana giống nhau.\n\nHơn nữa, Cũng có những cái có ý nghĩa hoàn toàn khác nhau. Ví dụ như người Nhật Bản\n\nthường biết có những câu như thế này “ ここではきものをぬいでください ”. Chúng ta sẽ\n\nkhông hiểu được nó là cái nào trong hai cái sau “Hãy cởi giày dép ở đây” hay là “Hãy cởi\n\nKimono ở đây”. はきもの là một loại giày. Sẽ trở nên rất khó cho chúng ta vì có thể nhầm\n\ngiữa “giày dép” hay là “kimono”. Với câu đó, nếu chúng ta viết bằng Hán tự, chúng ta có\n\nthể hiểu được nó là “ ここで履き物を脱いでください ” hay là “ ここでは着物を脱いでくだ\nさい ”. Hoặc chúng ta phải viết cách các chữ “ ここで はきものを ぬいでください ” hay\n\nphải để dấu “,” “ ここで , はきものをぬいでください ” thì người nhìn cũng có thể hiểu được\n\nngay.\n\n問題１ 漢字について いちばん 言いたい ことは 何ですか。\n\nĐiều gì muốn nói nhất về kanji?\n\n１ 漢字は とても べんりだと いう ことです。\n\nChữ kanji rất tiện lợi.\n\n２ 漢字は むずかしいと いう ことです。\n\nChữ kanji rất khó.\n\n３ 漢字が ないと 字が 長く なると いう ことです。\n\nNếu không có kanji thì chữ viết sẽ dài.\n\n４ 漢字は 中国から 来たと いう ことです。\n\nChữ kanji đến từ Trung Quốc.\n\n​\n問題２ 日本の 文字について 何と 言って いますか。\n\nNói gì về chữ viết Nhật?\n\n１ 日本の 文字は 日本で 中国の 文字から 作りました。\n\nChữ Nhật làm từ chữ Trung Quốc tại Nhật.\n\n２ 漢字が なくても かなだけで 何でも 書く ことが できます。\n\nDù không có chữ kanji, chỉ với chữ kana thì cái gì cũng có thể viết được.\n\n３ かなだけで 書く ときは 分けて 書かなければ 意味が わかりません。\n\nKhi chỉ viết bằng chữ kana, nếu không cách khoảng thì sẽ không hiểu ý nghĩa.\n\n４ どの 文字も 音と 意味の りょうほう 持って います。\n\nChữ cái nào cũng có cả âm thanh lẫn ý nghĩa.\n\nねない 子ども」",
+    "questions": [
+      {
+        "question": "問題１ 漢字について いちばん 言いたい ことは 何ですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "漢字は とても べんりだと いう ことです。"
+          },
+          {
+            "index": 2,
+            "text": "漢字は むずかしいと いう ことです。"
+          },
+          {
+            "index": 3,
+            "text": "漢字が ないと 字が 長く なると いう ことです。"
+          },
+          {
+            "index": 4,
+            "text": "漢字は 中国から 来たと いう ことです。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ 日本の 文字について 何と 言って いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "日本の 文字は 日本で 中国の 文字から 作りました。"
+          },
+          {
+            "index": 2,
+            "text": "漢字が なくても かなだけで 何でも 書く ことが できます。"
+          },
+          {
+            "index": 3,
+            "text": "かなだけで 書く ときは 分けて 書かなければ 意味が わかりません。"
+          },
+          {
+            "index": 4,
+            "text": "どの 文字も 音と 意味の りょうほう 持って います。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 16,
+    "level": "N3",
+    "title": "むかしからねる 子は そだつ。と ねる ことが 大切だと 言われて きました",
+    "passage_jp": "むかしから「ねる 子は そだつ。」と ねる ことが 大切だと 言われて きました\nが、さいきんの 子どもは ねなく なったようです。ある\n\n調査では ３さいの 子\nどもの 半分以上が 夜 １０時前に ねて いなかったそうです。\n\nげんいんは 大人が 夜 子どもを つれて 出かけたり、おそくまで テレビを 見て\nいたり する ことです。子どもが 夜 おそくまで 起きて いて 朝も 大人と\nいっしょに 起きて しまうと、ねむる 時間が 足りなくて 体の ぐあいが 悪く\nなって しまいます。昼間 ねれば いいのでは ないかと 考えるかも しれませんが\n夜 ねない 子どもは 昼間も ねないそうです。小さい 赤ちゃんでも 同じだそう\nです。とちゅうで なんども 起きて しまうそうです。\n\nねる 時間が 短いと ねて いる 間に 体を そだてたり じょうぶに したり で\nきません。心も そだたないと 言われて います。\n\n調査\n→\n調べること\n\n問題１ どうして 夜 早く ねない 子どもが ふえましたか。\n\n１ 大人が 子どもを ねかせないように して いる からです。\n\n２ 大人の 生活が 子どもに かんけいして いるからです。\n\n３ 朝 大人と いっしょに 起きて しまうからです。\n\n４ 昼間 ねすぎて しまうからです。\n\n問題２ どうして 夜 早く ねない ことが 問題に なって いるのですか。\n\n１ 朝 起きられないからです。\n\n２ 昼間 ねたり 起きたり して しまうからです。\n\n３ 心や 体が そだたないからです。\n\n４ ねないと 病気に なって しまうからです。\n\nTrẻ em không ngủ",
+    "translation_vi": "Từ ngày xưa, người ta đã nói về sự quan trọng của giấc ngủ “Giấc ngủ của trẻ con nuôi\n\nlớn chúng”, nhưng gần đây trẻ em bắt đầu không ngủ. Một điều tra đã chỉ ra rằng hơn một\n\nnửa trẻ em 3 tuổi không ngủ lúc 10 giờ tối.\n\nNguyên nhân là do người lớn dẫn theo bọn trẻ ra ngoài vào buổi tối hay là họ xem tivi\n\nđến muộn. Vì vậy nên trẻ con thức đến khuya và buổi sáng chúng cũng dạy cùng người\n\nlớn, việc thời gian ngủ không đủ sẽ làm tình trạng sức khỏe cơ thể của chúng xấu đi. Có\n\nnhững người nghĩ rằng nếu trẻ con ngủ trưa tốt thì buổi tối chúng sẽ không ngủ nên buổi\n\ntrưa bọn trẻ cũng không ngủ. Những em bé nhỏ cũng giống như vậy. Nghe nói chúng luôn\n\ntỉnh giấc giữa chừng.\n\nVì thời gian ngủ ngắn nên việc phát triển cơ thể không thể ổn được. Người ta cũng nói\n\nrằng tâm hồn của trẻ con cũng không được phát triển tốt,\n\n問題１ どうして 夜 早く ねない 子どもが ふえましたか。\n\nTại sao số trẻ em không ngủ sớm vào buổi tối lại tăng lên?\n\n１ 大人が 子どもを ねかせないように して いる からです。\n\nVì người lớn cố gắng không để trẻ em ngủ..\n\n２ 大人の 生活が 子どもに かんけいして いるからです。\n\nVì cuộc sống của người lớn liên quan đến trẻ em.\n\n３ 朝 大人と いっしょに 起きて しまうからです。\n\nVì buổi sáng thức dậy cùng người lớn.\n\n４ 昼間 ねすぎて しまうからです。\n\nVì buổi trưa ngủ quá nhiều.\n\n問題２ どうして 夜 早く ねない ことが 問題に なって いるのですか。\n\nTại sao việc không ngủ sớm vào buổi tối đang trở thành vấn đề?\n\n１ 朝 起きられないからです。\n\nVì buổi sáng không thể dậy nổi.\n\n２ 昼間 ねたり 起きたり して しまうからです。\n\nVì buổi trưa lúc thì ngủ lúc thì thức.\n\n３ 心や 体が そだたないからです。\n\nVì cơ thể và tâm hồn không được nuôi dưỡng.\n\n４ ねないと 病気に なって しまうからです。\n\nVì nếu không ngủ thì sẽ bị bệnh.\n\n孫の 日」",
+    "questions": [
+      {
+        "question": "問題１ どうして 夜 早く ねない 子どもが ふえましたか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "大人が 子どもを ねかせないように して いる からです。"
+          },
+          {
+            "index": 2,
+            "text": "大人の 生活が 子どもに かんけいして いるからです。"
+          },
+          {
+            "index": 3,
+            "text": "朝 大人と いっしょに 起きて しまうからです。"
+          },
+          {
+            "index": 4,
+            "text": "昼間 ねすぎて しまうからです。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ どうして 夜 早く ねない ことが 問題に なって いるのですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "朝 起きられないからです。"
+          },
+          {
+            "index": 2,
+            "text": "昼間 ねたり 起きたり して しまうからです。"
+          },
+          {
+            "index": 3,
+            "text": "心や 体が そだたないからです。"
+          },
+          {
+            "index": 4,
+            "text": "ねないと 病気に なって しまうからです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 17,
+    "level": "N3",
+    "title": "月の ３ばん目の 日曜日は孫の 日だと デパートが 言い始めた。その 日",
+    "passage_jp": "１０月の ３ばん目の 日曜日は「孫の 日」だと デパートが 言い始めた。その 日\nは 孫と あそぶ 日なのだそうだが、おもちゃ売り場に 大きな 字で「孫の 日の\nプレゼント」などと 書かれて いるのを 見ると デパートは 頭が いいと 思う。\nほとんどの 人が「孫の 日」を 知ったのは、新聞で 読んだり デパートに 行った\nり した ときだと 答えて いる。しかし まだ 知らない 人も 多い。はじめて\n書いた ときに「デパートは うまい ことを 考えた ものだ。」と 多くの 人が\n思ったそうだ。\n\nおじいさん、おばあさんは お金を 持って いる。孫は かわいいから 孫のために\nお金を 使うだろう。\n\nいつか「母の日」の ように 孫に プレゼントを 買う 日に なる かも しれな\nい。\n\n孫\n→\n子どもの子ども\n\n問題１ 孫の日の 説明と 合って いるのは 何ですか。\n\n１ 孫の 日は 国が きめました。\n\n２ デパートに 行かない 人は 孫の日を 知りません。\n\n３ デパートが きめたので ふつうの 人は 知りません。\n\n４ まだ 孫の日を 知らない 人も おおぜい います。\n\n問題２ 孫の日は これから どう なると 言って いますか。\n\n１ すぐに みんなに 知られる ように なるだろう。\n\n２ いつか みんなに 知られる ように なるかも しれない。\n\n３ 世界中に 知られる ように なるかも しれない。\n\n４ 孫の日は みんなが こまる 日に なるだろう。\n\nNgày của cháu",
+    "translation_vi": "Ngày của cháu là ngày chủ nhật thứ 3 của tháng 10 nó bắt đầu nói đến ở bách hóa. Vào\n\nngày đó là ngày trẻ em được vui chơi và chúng ta có thể nhìn thấy một dòng chữ rất lớn ở\n\nkhu bán đồ chơi “Quà tặng ngày của cháu”, tôi nghĩ rằng bách hóa đó thật thông minh.\n\nHầu hết mọi người đều biết Ngày của cháu, họ trả lời rằng họ đã đọc ở báo khi họ đi đến\n\nbách hóa. Nhưng cũng có nhiều người không biết. Lần đầu khi nghe nhiều người nghĩ\n\nrằng “Hàng hóa của bách hóa này rất tốt”.\n\nÔng, bà mang theo tiền. Họ sẽ sử dụng tiền vì cháu của họ, vì những đứa cháu đáng yêu.\n\nMột lúc nào đó, có thể giống như Ngày của mẹ sẽ là ngày chúng ta mua quà cho trẻ con.\n\n問題１ 孫の日の 説明と 合って いるのは 何ですか。\n\nCái nào thích hợp với lời giải thích về ngày của cháu?\n\n１ 孫の 日は 国が きめました。\n\nNgày của cháu do nhà nước quy định.\n\n２ デパートに 行かない 人は 孫の日を 知りません。\n\nNgười không đi cửa hàng bách hoá sẽ không biết ngày của cháu.\n\n３ デパートが きめたので ふつうの 人は 知りません。\n\nVì là ngày do cửa hàng bách hoá quy định nên người bình thường không biết được.\n\n４ まだ 孫の日を 知らない 人も おおぜい います。\n\nVẫn có nhiều người cũng chưa biết ngày của cháu.\n\n問題２ 孫の日は これから どう なると 言って いますか。\n\nNói rằng từ bây giờ ngày của cháu sẽ như thế nào?\n\nbig>\n１ すぐに みんなに 知られる ように なるだろう。\n\nChắc có lẽ được mọi người biết đến ngay.\n\n２ いつか みんなに 知られる ように なるかも しれない。\n\nMột ngày nào đó chắc có lẽ sẽ được mọi người biết đến.\n\n３ 世界中に 知られる ように なるかも しれない。\n\nCó thể sẽ được cả thế giới biết đến.\n\n４ 孫の日は みんなが こまる 日に なるだろう。\n\nNgày của cháu có thể sẽ trở thành ngày mọi người đều khổ sở.\n\nバス」",
+    "questions": [
+      {
+        "question": "問題１ 孫の日の 説明と 合って いるのは 何ですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "孫の 日は 国が きめました。"
+          },
+          {
+            "index": 2,
+            "text": "デパートに 行かない 人は 孫の日を 知りません。"
+          },
+          {
+            "index": 3,
+            "text": "デパートが きめたので ふつうの 人は 知りません。"
+          },
+          {
+            "index": 4,
+            "text": "まだ 孫の日を 知らない 人も おおぜい います。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ 孫の日は これから どう なると 言って いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "すぐに みんなに 知られる ように なるだろう。"
+          },
+          {
+            "index": 2,
+            "text": "いつか みんなに 知られる ように なるかも しれない。"
+          },
+          {
+            "index": 3,
+            "text": "世界中に 知られる ように なるかも しれない。"
+          },
+          {
+            "index": 4,
+            "text": "孫の日は みんなが こまる 日に なるだろう。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 18,
+    "level": "N3",
+    "title": "年を とった 人に なるべく 外に 出て もらおうと、ある 市で 小さな バスを",
+    "passage_jp": "年を とった 人に なるべく 外に 出て もらおうと、ある 市で 小さな バスを\n走らせる ことに しました。その バスは、ふつうの バスが 通らない 場所や\nせまい 道を 走ります。止まる 場所も たくさん あります。それに １人 １００\n円です。これは ふつうの バスの 半分ぐらいの ねだんです。\n\nはじめは 市から たくさん お金を もらわなければ バスを 走らせることは でき\nないと 考えられて いました。でも 安いから、近くに 行くのにも バスに 乗る\n人が ふえました。いろいろな 人が バスを 使って います。それで 市の お金を\n使わなくても すんで います。\n\n今では いろいろな 町や 市で この ような バスが 走って います。\n\n問題１ 市は どんな バスを 走らせる ことに しましたか。\n\n１ 年 とった 人だけを 乗せる ための バスです。\n\n２ 市の 人だけを 乗せる ための バスです。\n\n３ せまい 道でも 通れる 小さい バスです。\n\n４ １００円で 市の 中の すべてを 通る バスです。\n\n問題２ この バスについて 何と 言って いますか。\n\n１ バスの おかげで 年を とった 人が 外に 出るように なりました。\n\n２ お金が 足りないので 市が はらって います。\n\n３ いつも こんで いるので みんな こまって います。\n\n４ 思って いたより おきゃくが いたので 市から お金を もらって いません。\n\nXe bus",
+    "translation_vi": "Những người già luôn muốn được ra ngoài nếu có thể, và có một thành phố họ chạy\n\nnhững chiếc xe bus nhỏ. Với loại xe bus đó, nó sẽ chạy qua những con đường nhỏ và\n\nnhững địa điểm mà xe bus thường không chạy qua. Nó cũng có rất nhiều điểm dừng.\n\nHơn nữa, giá vé 1 người là 100 Yên. Giá nó chỉ bằng một nửa so với xe bus thường.\n\nLúc đầu, tôi nghĩ rằng nếu họ nhận được tiền từ tỉnh thì họ sẽ không thể chạy được xe\n\nbus này. Nhưng mà vì nó rẻ nên số lượng người đi xe bus tăng lên dù là họ chỉ đi đến\n\nnhững nơi gần đó. Có rất nhiều người sử dụng xe bus. Vì vậy, dù không sử dụng tiền trợ\n\ncấp của tỉnh, nó vẫn có thể sống được.\n\nNgày nay đã có nhiều thành phố và tỉnh chạy xe bus giống như vậy.\n\n問題１ 市は どんな バスを 走らせる ことに しましたか。\n\nThành phố đã quyết định cho các xe buýt như thế nào chạy.\n\n１ 年 とった 人だけを 乗せる ための バスです。\n\nXe buýt chỉ để người lớn tuổi đi.\n\n２ 市の 人だけを 乗せる ための バスです。\n\nXe buýt chỉ để người trong thành phố đi.\n\n３ せまい 道でも 通れる 小さい バスです。\n\nXe buýt nhỏ có thể đi qua các con đường hẹp.\n\n４ １００円で 市の 中の すべてを 通る バスです。\n\nXe buýt có thể đi qua tất các đường trong thành phố chỉ với 100 yen.\n\n問題２ この バスについて 何と 言って いますか。\n\nNói gì về xe buýt này?\n\n１ バスの おかげで 年を とった 人が 外に 出るように なりました。\n\nNhờ vào xe buýt mà những người lớn tuổi đã có thể đi ra ngoài.\n\n２ お金が 足りないので 市が はらって います。\n\nVì không đủ tiền nên thành phố chi trả.\n\n３ いつも こんで いるので みんな こまって います。\n\nVì lúc nào cũng đông đúc nên ai cũng lo lắng.\n\n４ 思って いたより おきゃくが いたので 市から お金を もらって いません。\n\nVì có nhiều khách hơn đã nghĩ nên không nhận tiền của thành phố.\n\n駅中」",
+    "questions": [
+      {
+        "question": "問題１ 市は どんな バスを 走らせる ことに しましたか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "年 とった 人だけを 乗せる ための バスです。"
+          },
+          {
+            "index": 2,
+            "text": "市の 人だけを 乗せる ための バスです。"
+          },
+          {
+            "index": 3,
+            "text": "せまい 道でも 通れる 小さい バスです。"
+          },
+          {
+            "index": 4,
+            "text": "１００円で 市の 中の すべてを 通る バスです。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ この バスについて 何と 言って いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "バスの おかげで 年を とった 人が 外に 出るように なりました。"
+          },
+          {
+            "index": 2,
+            "text": "お金が 足りないので 市が はらって います。"
+          },
+          {
+            "index": 3,
+            "text": "いつも こんで いるので みんな こまって います。"
+          },
+          {
+            "index": 4,
+            "text": "思って いたより おきゃくが いたので 市から お金を もらって いません。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 19,
+    "level": "N3",
+    "title": "駅は 電車を りようする ために ある。しかし このごろは それだけでなく、買い",
+    "passage_jp": "駅は 電車を りようする ために ある。しかし このごろは それだけでなく、買い\n物する 場所にも なって きた。駅の 中に 店が ふえて いるのだ。\n\n小さい 駅では 前から 新聞や 飲み物なども 売って いた。大きい 駅では お\nみやげや おべんとう、飲み物なども 売って きた。しかし 今は 大きな 駅では\n洋服、ネクタイ、かばんなども 売られて いる。有名な ケーキ屋や きっさ店など\n何十けんも 店が ならんで いる 駅も ある。\n\n駅の 中の 店は 電車に 乗ったり おりたり する とき りようできる ので べ\nんりだ。きゃくも 多い。電車の 会社は 駅の 空いて いる 場所を 貸したり、自\n分たちで 店を 出したり して いる。とこ屋まで ある 駅も ある。１０分ぐらい\nで かみを 切って くれるし、安いので いつも たくさんの人が ならんで 待って\nいる とこ屋も ある。\n\n駅が 買い物を する きゃくで にぎやかに なって きた。\n\n問題１ 駅中は どう かわりましたか。\n\n１ 前は さびしかったが、今は にぎやかに なりました。\n\n２ 前は 店が 少なくなったが、今は いろいろな 店が たくさん できました。\n\n３ 前は 電車に 乗ったり おりたり する ところだったが、今は 店が あります。\n\n４ 前は 売って いる 物が 少なかったが、今は 何でも 売って います。\n\n問題２ 駅中の 店について 何と 言って いますか。\n\n１ 駅の 中の 店に 買い物に 来る 人が ふえました。\n\n２ 電車の 会社は 駅の 中に 自分の 店を たくさん 作りました。\n\n３ 前には なかったような ケーキ屋や とこ屋なども あります。\n\n４ 駅の とこ屋は 外の とこ屋より 安いです。\n\nTrong nhà ga",
+    "translation_vi": "Nhà ga sử dụng để chạy tàu điện. Nhưng mà gần đây thì nó không chỉ chạy tàu điện mà\n\ncũng có nhiều địa điểm để mua sắm. Số cửa hàng trong nhà ga đã tăng lên.\n\nPhía trước những nhà ga nhỏ bán báo và đồ uống. Ở những nhà ga lớn hơn thì có quà\n\ntặng, cơm hộp và đồ uống. Nhưng ngày nay thì ở những nhà ga lớn họ bán cả quần áo\n\nkiểu Tây, cà vạt và túi xách. Cũng có những nhà ga họ bày trí hàng chục cửa hàng như\n\nquán cà phê và quán bánh nổi tiếng.\n\nVì mọi người có thể sử dụng các cửa hàng bên trong nhà ga khi lên, xuống tàu điện nên\n\nnó rất tiện lợi. Khách hàng cũng đông. Có những công ty tàu điện họ cho thuê các địa\n\nđiểm trống trong nhà ga và tự mở các cửa hàng. Cũng có nhà ga có cửa hàng như vậy.\n\nVì nó rẻ nên lúc nào cũng có rất nhiều người xếp hàng chờ.\n\nKhách hàng đến nhà ga mua sắm rất náo nhiệt.\n\n問題１ 駅中は どう かわりましたか。\n\nBên trong nhà ga đã thay đổi như thế nào?\n\n１ 前は さびしかったが、今は にぎやかに なりました。\n\nTrước đây thì buồn tẻ còn bây giờ thì nhộn nhịp.\n\n２ 前は 店が 少なくなったが、今は いろいろな 店が たくさん できました。\n\nNgày xưa ít cửa hàng, còn bây giờ thì đã có nhiều cửa hàng mọc lên.\n\n３ 前は 電車に 乗ったり おりたり する ところだったが、今は 店が あります。\n\nTrước đây là nơi lên xuống xe điện còn bây giờ có nhiều cửa hàng.\n\n４ 前は 売って いる 物が 少なかったが、今は 何でも 売って います。\n\nTrước đây có ít đồ bán, còn bây giờ thì bán bất kể thứ gì.\n\n問題２ 駅中の 店について 何と 言って いますか。\n\nNói gì về các cửa hàng trong nhà ga?\n\n１ 駅の 中の 店に 買い物に 来る 人が ふえました。\n\nSố người đến mua sắm tại các cửa hàng trong nhà ga tăng lên.\n\n２ 電車の 会社は 駅の 中に 自分の 店を たくさん 作りました。\n\nCông ty xe điện đã lập nhiều cửa hàng của mình bên trong nhà ga.\n\n３ 前には なかったような ケーキ屋や とこ屋なども あります。\n\nCũng có những tiệm hớt tóc, tiệm bánh mà trước đây không có.\n\n４ 駅の とこ屋は 外の とこ屋より 安いです。\n\nTiệm hớt tóc bên trong nhà ga rẻ hơn tiệm hớt tóc bên ngoài.\n\nおばあさん」",
+    "questions": [
+      {
+        "question": "問題１ 駅中は どう かわりましたか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "前は さびしかったが、今は にぎやかに なりました。"
+          },
+          {
+            "index": 2,
+            "text": "前は 店が 少なくなったが、今は いろいろな 店が たくさん できました。"
+          },
+          {
+            "index": 3,
+            "text": "前は 電車に 乗ったり おりたり する ところだったが、今は 店が あります。"
+          },
+          {
+            "index": 4,
+            "text": "前は 売って いる 物が 少なかったが、今は 何でも 売って います。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ 駅中の 店について 何と 言って いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "駅の 中の 店に 買い物に 来る 人が ふえました。"
+          },
+          {
+            "index": 2,
+            "text": "電車の 会社は 駅の 中に 自分の 店を たくさん 作りました。"
+          },
+          {
+            "index": 3,
+            "text": "前には なかったような ケーキ屋や とこ屋なども あります。"
+          },
+          {
+            "index": 4,
+            "text": "駅の とこ屋は 外の とこ屋より 安いです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 20,
+    "level": "N3",
+    "title": "家の 近くに 小さな 道が ある。長さは ３００メトールほどだが、寒さが きびし",
+    "passage_jp": "家の 近くに 小さな 道が ある。長さは ３００メトールほどだが、寒さが きびし\nい 冬以外は、いつも 花が いっぱい さいて いる。だれが 花の 世話を して\nいるのか 分からなかったが、自分の にわでも ないのに ありがたい ことだと\n思って いた。\n\nある日 朝 早く その道を 通ったら、８０さい 近い おばあさんが 花の 間の\nゴミを とって いた。思わず「おはようございます。いつも お花の 世話を して\nいらっしゃるんですか。」と 声をかけた。おばあさんは 毎日 花の 世話を して\nいると いう ことだった。だれに たのまれたのでも ないのに、（ ）そだ\nてて いる。\n\n私は 急に おれいが 言いたく なった。「毎日 お世話して くださって いるか\nら、\n\nこんなに うつくしい 花が たくさんですね。この 道を 通るのが 楽しみです。\n\n毎日 たいへんでしょう。いつも ありがとうございます。」と 言ったら、おばあさん\nは はずかしそうに わらって「たいへんじゃ ありません。楽しみで して いるんで\nすから。」と 言った。\n\n私は、 いつも 人の ために 働いて いた そぼの ことを 思い出して いた。\n\n問題１（ ）の 中に てきとうな ことばを 入れなさい。\n\n１ 人に 知られて\n\n２ 人に 知らないで\n\n３ 人に 知れず\n\n４ 人が 知らなくて\n\n問題２ どうして この 人は おばあさんを 思い出したのですか。\n\n１ おばあさんと かおが にて いたからです。\n\n２ おばあさんも 花の 世話が 好きだったからです。\n\n３ おばあさんが 働くのが 好きな 人だったからです。\n\n４ おばあさんが 人の ことを 考える 人だったからです。\n\nBà",
+    "translation_vi": "Gần nhà tôi có một con đường nhỏ. Nó dài khoảng 300m, ngoài mùa đông lạnh khắc\n\nnghiệt thì lúc nào hoa cũng nở rực rỡ. Tôi không biết là ai đã chăm sóc cho hoa, mặc dù\n\nkhông phải vườn của mình nhưng tôi thực sự rất cảm kích.\n\nMột buổi sáng sớm hôm nọ, khi đi qua con đường đó, tôi thấy một bà lão gần 80 tuổi đang\n\ndọn rác ở chỗ những cây hoa. Bất giác tôi cất tiếng hỏi “Chào buổi sáng. Bà là người luôn\n\nchăm sóc những cây hoa phải không ạ?”. Bà lão đã nói rằng hàng ngày bà chăm sóc\n\nnhững cây hoa ở đây. Mặc dù không có ai nhờ làm việc đó, nhưng tôi biết có người chăm\n\nsóc những cây hoa ấy.\n\nTôi đã ngay lập tức cảm ơn bà. Tôi nói: “Vì hàng ngày bà chăm sóc cho những cây hoa\n\nnên nó mới nở rực rỡ như thế này. Mỗi khi đi qua con đường này cháu đều cảm thấy rất\n\nvui vẻ. Hàng ngày chắc rất vất vả đúng không ạ? Cháu luôn cảm thấy rất biết ơn ạ.” Bà\n\nlão ngượng ngùng trả lời: “Không có gì vất vả đâu, vì bà cảm thấy rất vui.”\n\nTôi nghĩ rằng luôn có người làm việc vì mọi người giống như việc của bà lão làm vậy.\n\n問題１（ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào dấu ngoặc.\n\n１ 人に 知られて\n\nBị người khác biết\n\n２ 人に 知らないで\n\nKhông bị người khác biết\n\n３ 人に 知れず\n\nChẳng ai hay biết\n\n４ 人が 知らなくて\n\nNgười khác không biết\n\n問題２ どうして この 人は おばあさんを 思い出したのですか。\n\nTại sao người này nhớ bà mình?\n\n１ おばあさんと かおが にて いたからです。\n\nVì khuôn mặt giống bà.\n\n２ おばあさんも 花の 世話が 好きだったからです。\n\nVì bà cũng thích chăm sóc hoa.\n\n３ おばあさんが 働くのが 好きな 人だったからです。\n\nVì bà là người thích làm việc.\n\n４ おばあさんが 人の ことを 考える 人だったからです。\n\nVì bà là người suy nghĩ cho người khác.\n\n電話ばんごう」",
+    "questions": [
+      {
+        "question": "問題１（ ）の 中に てきとうな ことばを 入れなさい。",
+        "options": [
+          {
+            "index": 1,
+            "text": "人に 知られて"
+          },
+          {
+            "index": 2,
+            "text": "人に 知らないで"
+          },
+          {
+            "index": 3,
+            "text": "人に 知れず"
+          },
+          {
+            "index": 4,
+            "text": "人が 知らなくて"
+          }
+        ]
+      },
+      {
+        "question": "問題２ どうして この 人は おばあさんを 思い出したのですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "おばあさんと かおが にて いたからです。"
+          },
+          {
+            "index": 2,
+            "text": "おばあさんも 花の 世話が 好きだったからです。"
+          },
+          {
+            "index": 3,
+            "text": "おばあさんが 働くのが 好きな 人だったからです。"
+          },
+          {
+            "index": 4,
+            "text": "おばあさんが 人の ことを 考える 人だったからです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 21,
+    "level": "N3",
+    "title": "国が（ ）警察や",
+    "passage_jp": "国が（ ）警察や\n\n救急車の 電話ばんごうが ちがいます。日本で 警察は\n\n１１０ばんです。火事と 救急車は １１９ばんです。アメリカは 警察、火事、救急車\nの どこも ９１１ばんです。オーストラリアは ぜんぶ ０００です。かんたんな ば\nんごう たとえば １７，９２，０１などを 警察に 使って いる 国も 多いです。\nほとんどの 国が おぼえやすい ばんごうに して います。急いで れんらくしなけ\nれば ならない\n\nからです。\n\nしかし はんたいに\n\n数字が ６つも つづいて いる 長い ばんごうの 国も\n\nあります。これでは とちゅうで まちがえて しまうでしょう。りゆうを 聞いてみた\nい\n\nです。\n\n救急車\n→ambulance\n\n数字\n→number\n\n問題１ （１）の 中に てきとうな ことばを いれなさい。\n\n１ かわって\n\n２ かえて\n\n３ ちがって\n\n４ ちがうと\n\n問題２ どんな ことを 聞きたいですか。\n\n１ 警察に かけられない ばんごうを つけて いる りゆうです。\n\n２ 警察に 長い ばんごうを つけて いる りゆうです。\n\n３ 警察に まちがえる ばんごうを つけて いる りゆうです。\n\n４ 警察に おぼえられない ばんごうを つけて いる りゆうです。\n\nSố điện thoại",
+    "translation_vi": "Ở những nước khác nhau thì số điện thoại của cảnh sát và cấp cứu cũng khác nhau. Ở\n\nNhật Bản, số của cảnh sát là 110. Cứu hỏa và xe cấp cứu là 119. Ở Mỹ thì cả cảnh sát,\n\ncứu hỏa và cấp cứu đều là 911. Ở Australia thì tất cả đều là 000. Nhiều nước sử dụng\n\ncho cảnh sát những số đơn giản chẳng hạn như là 17, 92, 01. Hầu hết nó đều là những\n\nsố dễ nhớ. Vì mọi người phải liên lạc khi nguy cấp.\n\nNhưng ngược lại cũng có những nước họ sự dụng những dãy số dài 6 số liên tục. Như\n\nvậy để mọi người không bị nhầm giữa các số. Đó là lý do mà tôi nghe được.\n\n問題１ （１）の 中に てきとうな ことばを いれなさい。\n\nĐiền từ thích hợp vào dấu ngoặc.\n\n１ かわって\n\nbiến đổi\n\n２ かえて\n\nthay đổi\n\n３ ちがって\n\nkhác nhau\n\n４ ちがうと\n\nnếu khác\n\n問題２ どんな ことを 聞きたいですか。\n\nMuốn hỏi điều gì?\n\n１ 警察に かけられない ばんごうを つけて いる りゆうです。\n\nLý do làm số không thể gọi cho cảnh sát được.\n\n２ 警察に 長い ばんごうを つけて いる りゆうです。\n\nLý do làm số điện thoại gọi cảnh sát dài.\n\n３ 警察に まちがえる ばんごうを つけて いる りゆうです。\n\nLý do làm số nhầm sang số gọi cảnh sát.\n\n４ 警察に おぼえられない ばんごうを つけて いる りゆうです。\n\nLý do làm số gọi cảnh sát không thể nhớ nổi.\n\n山への りゅうがく」",
+    "questions": [
+      {
+        "question": "問題１ （１）の 中に てきとうな ことばを いれなさい。",
+        "options": [
+          {
+            "index": 1,
+            "text": "かわって"
+          },
+          {
+            "index": 2,
+            "text": "かえて"
+          },
+          {
+            "index": 3,
+            "text": "ちがって"
+          },
+          {
+            "index": 4,
+            "text": "ちがうと"
+          }
+        ]
+      },
+      {
+        "question": "問題２ どんな ことを 聞きたいですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "警察に かけられない ばんごうを つけて いる りゆうです。"
+          },
+          {
+            "index": 2,
+            "text": "警察に 長い ばんごうを つけて いる りゆうです。"
+          },
+          {
+            "index": 3,
+            "text": "警察に まちがえる ばんごうを つけて いる りゆうです。"
+          },
+          {
+            "index": 4,
+            "text": "警察に おぼえられない ばんごうを つけて いる りゆうです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 22,
+    "level": "N3",
+    "title": "子どもを 外国へ りゅうがくさせる 人も いますが、山の 村に りゅうがくさせる",
+    "passage_jp": "子どもを 外国へ りゅうがくさせる 人も いますが、山の 村に りゅうがくさせる\n人も います。\n\n山に りゅうがくすると、子どもたちは ２\n∼\n３人ずつ 分かれて 村の 家で 生活し\nます。子どもは その 家の 子どもに（ ）新しい 生活を 始めます。学校\nも 近くには ありませんから、７キロも 歩いて 学校へ 行かなければ ならない\nことも めずらしく ありません。小さな 村の 学校は せいとが 少ないので クラ\nスは ３つしか ないと いう 場合も あります。たとえば １年生と ２年生、３年\n生と ４年生、５年生、６年生が いっしょに 勉強して います。学校の せいとは\nみんな 友だちです。また 家に 帰れば おとうさんや おかあさんを 手つだわなけ\nれば なりません。\n\n見る もの 聞く ものが ぜんぶ はじめての けいけんです。山の 中で １年か\n２年生活すると 強い 子どもに なるそうです。\n\n問題１ （ ）の 中に てきとうな ことばを 入れなさい。\n\n１ して\n\n２ なって\n\n３ うまれて\n\n４ かわって\n\n問題２ 山の りゅうがく生活は どんなですか。\n\n１ 学校が 遠いので どの 子も ７キロ 歩かなければ なりません。\n\n２ 村の 学校は みんな 小さいので クラスが ３しか ありません。\n\n３ いろいろな けいけんを するので 子どもは 強く なるそうです。\n\n４ 村の 生活は きびしいので 楽しく ありません。\n\nDu học trên núi",
+    "translation_vi": "Có nhiều người cho con đi du học ở nước ngoài nhưng cũng có những người cho con đi\n\nhọc ở những làng trên núi.\n\nKhi đi du học trên núi, Bọn trẻ sẽ được chia ra khoảng 2-3 người sống ở một nhà trong\n\nthôn. Bọn trẻ sẽ bắt đầu một cuộc sống mới mà nó là con của những nhà đó. Vì không có\n\ntrường học ở gần đấy, nên việc phải đi bộ 7 km để đi đến trường thì không có gì là lạ cả.\n\nVì ở những trường học ở thôn nhỏ có ít học sinh nên cũng có trường trường hợp chỉ có 3\n\nlớp học. Ví dụ như lớp 1, lớp 2, lớp 3, lớp 4, lớp 5 và lớp 6 học cùng nhau. Học sinh trong\n\ntrường tất cả đều là bạn bè của nhau. Hơn nữa khi về nhà chúng ohair giúp đỡ bố mẹ.\n\nBọn trẻ có những kinh nghiệm đầu tiên của mình về những thứ chúng nhìn thấy và nghe\n\nthấy. Khi sống ở trong núi khoảng 1 đến 2 năm, chúng sẽ trở nên mạnh mẽ hơn.\n\n問題１ （ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào dấu ngoặc.\n\n１ して\n\nlàm trở thành\n\n２ なって\n\ntrở thành\n\n３ うまれて\n\nsinh ra\n\n４ かわって\n\nthay thế\n\n問題２ 山の りゅうがく生活は どんなですか。\n\nCuộc sống du học trên núi như thế nào?\n\n１ 学校が 遠いので どの 子も ７キロ 歩かなければ なりません。\n\nVì trường học xa nên đứa trẻ nào cũng phải đi bộ tới 7 km.\n\n２ 村の 学校は みんな 小さいので クラスが ３しか ありません。\n\nVì trường học ở làng cái nào cũng nhỏ nên chỉ có 3 lớp học thôi.\n\n３ いろいろな けいけんを するので 子どもは 強く なるそうです。\n\nVì trải nghiệm nhiều nên nghe nói các đứa trẻ sẽ trở nên mạnh mẽ.\n\n４ 村の 生活は きびしいので 楽しく ありません。\n\nCuộc sống ở thôn làng vì quá khắc nghiệt nên chẳng vui vẻ.\n\n名前」",
+    "questions": [
+      {
+        "question": "問題１ （ ）の 中に てきとうな ことばを 入れなさい。",
+        "options": [
+          {
+            "index": 1,
+            "text": "して"
+          },
+          {
+            "index": 2,
+            "text": "なって"
+          },
+          {
+            "index": 3,
+            "text": "うまれて"
+          },
+          {
+            "index": 4,
+            "text": "かわって"
+          }
+        ]
+      },
+      {
+        "question": "問題２ 山の りゅうがく生活は どんなですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "学校が 遠いので どの 子も ７キロ 歩かなければ なりません。"
+          },
+          {
+            "index": 2,
+            "text": "村の 学校は みんな 小さいので クラスが ３しか ありません。"
+          },
+          {
+            "index": 3,
+            "text": "いろいろな けいけんを するので 子どもは 強く なるそうです。"
+          },
+          {
+            "index": 4,
+            "text": "村の 生活は きびしいので 楽しく ありません。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 23,
+    "level": "N3",
+    "title": "日本人が 英語で 名前を いう とき、たとえば山下友子なら",
+    "passage_jp": "日本人が 英語で 名前を いう とき、たとえば「山下友子」なら「\nTomoko\n\nYamashita\n」の ように 家族の 名前と 自分の 名前を はんたいに して 言いま\nす。これは 英語の しゅうかんに 合わせて いる からです。ところが 韓国人は\nたとえば 「金元培」なら、「\nKim Weon – Bae\n」の ように まず 家族の 名前 そ\nれから 自分の 名前を 言う 人が ほとんどです。中国人も 同じです。そこで 日\n本でも、日本人なのだから 日本で 使って いるように しようと いう 運動が 生\nまれました。私も なるべく そう しようと 考えて いました。\n\nしかし この間 オーストラリアの 学生が 日本語で「スミス・サラです。」と しょ\nうかいして いるのを 聞きました。かのじょは 日本の 言い方に 合わせて 家族の\n名前を 先に 自分の 名前を 後に して 言いました。英語を 話す ときと 日\n本語を 話す ときで、言い方を かえて いるのだそうです。\n\n今度 英語で 名前を 言う きかいが あったら、どちらに しようかと 考えさせら\nれました。\n\n問題１ この 人の 考えは どれですか。\n\n１ 前は 家族の 名前、自分の 名前のように 言おうと 考えて いましたが、今は\nどちらに するか きめて いません。\n\n２ 前は 家族の 名前、自分の 名前のように 言おうと 考えて いましたが、今は\nはんたいに 言おうと 考えて います。\n\n３ 前は 自分の 名前、家族の 名前のように 言おうと 考えて いましたが、今は\nどちらに するか 考えて います。\n\n４ 前は 韓国人や 中国人のように しようと 考えて いましたが、今は 英語の\nしゅうかんに 合わせようと 考えて います。\n\n問題２ 名前について 何と 言って いますか。\n\n１ 日本人は 名前を 大切に しないです。\n\n２ 日本人以外は 自分の 国の しゅうかんに 合わせて います。\n\n３ この 人は 運動を もっと 進めようと 考えて います。\n\n４ この 人は サラさんの 考え方も 悪くないと 考えて います。\n\nTên",
+    "translation_vi": "Người Nhật khi nói tên mình bằng tiếng Anh, ví dụ như “ 山下友子 ” thì sẽ nói là “Tomoko\n\nYamashita” nghĩa là họ nói đảo ngược lại tên và họ. Vì để phù hợp với kiểu của tiếng Anh.\n\nNhững nơi khác như người Hàn Quốc, ví dụ là “ キムウンベイ ” thì hầu hết họ sẽ nói họ\n\ntrước và sau đó là tên như là “Kim Weon Bae”. Người Trung Quốc cũng giống như vậy. Ở\n\nNhật cũng sinh ra phong trào mọi người sử dụng tên giống như người Nhật dùng ở nước\n\nNhật. Tôi cũng đã suy nghĩ về việc sử dụng nếu có thể.\n\nNhưng trong số học sinh ở Úc, khi nghe giới thiệu có một học sinh nói bằng tiếng Nhật là\n\n“Tôi là Misumi.sara”. Cô ấy nói phù hợp với cách nói của người Nhật nghĩa là họ trước và\n\ntên sau. Khi nói bằng tiếng anh và khi nói bằng tiếng Nhật sẽ đổi lại với nhau.\n\nLần tới nếu có cơ hội nói tên bằng tiếng Anh, tôi sẽ có thể suy nghĩ xem sử dụng cách\n\nnào.\n\n​\n問題１ この 人の 考えは どれですか。\n\nĐâu là suy nghĩ của người này?\n\n１ Trước đây nghĩ rằng sẽ nói theo như tên họ của mình, nhưng bây giờ thì không quyết\n\nđịnh là sẽ chọn cái nào.\n\n２ Trước đây nghĩ rằng sẽ nói theo như tên họ của mình, nhưng bây giờ sẽ nói ngược lại.\n\n３ Trước đây nghĩ rằng sẽ nói theo như tên họ của mình, nhưng bây giờ thì đang suy nghĩ\n\nlà sẽ chọn cái nào.\n\n４ Trước đây nghĩ rằng sẽ nói như người Hàn Quốc và người Trung Quốc, nhưng bây giờ\n\nthì sẽ nói sao cho phù hợp với tập quán trong tiếng Anh.\n\n問題２ 名前について 何と 言って いますか。\n\nNói điều gì về tên gọi?\n\n１ 日本人は 名前を 大切に しないです。\n\nNgười Nhật không trân trọng tên gọi.\n\n２ 日本人以外は 自分の 国の しゅうかんに 合わせて います。\n\nTrừ người Nhật thì người ta đều làm theo tập quán đất nước mình.\n\n３ この 人は 運動を もっと 進めようと 考えて います。\n\nNgười này muốn thúc đẩy cuộc vận động hơn nữa.\n\n４ この 人は サラさんの 考え方も 悪くないと 考えて います。\n\nNgười này nghĩ rằng cách suy nghĩ của bạn Sara cũng không có gì xấu cả.\n\n好きな数」",
+    "questions": [
+      {
+        "question": "問題１ この 人の 考えは どれですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "前は 家族の 名前、自分の 名前のように 言おうと 考えて いましたが、今は"
+          },
+          {
+            "index": 2,
+            "text": "前は 家族の 名前、自分の 名前のように 言おうと 考えて いましたが、今は"
+          },
+          {
+            "index": 3,
+            "text": "前は 自分の 名前、家族の 名前のように 言おうと 考えて いましたが、今は"
+          },
+          {
+            "index": 4,
+            "text": "前は 韓国人や 中国人のように しようと 考えて いましたが、今は 英語の"
+          }
+        ]
+      },
+      {
+        "question": "問題２ 名前について 何と 言って いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "日本人は 名前を 大切に しないです。"
+          },
+          {
+            "index": 2,
+            "text": "日本人以外は 自分の 国の しゅうかんに 合わせて います。"
+          },
+          {
+            "index": 3,
+            "text": "この 人は 運動を もっと 進めようと 考えて います。"
+          },
+          {
+            "index": 4,
+            "text": "この 人は サラさんの 考え方も 悪くないと 考えて います。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 24,
+    "level": "N3",
+    "title": "日本人が 好きな 数は １・３・５・７などですが、９は 好きでは ありません。",
+    "passage_jp": "日本人が 好きな 数は １・３・５・７などですが、９は 好きでは ありません。\n９の 読み方の １つが「く」で 苦しいの 苦と 同じ 発音だからです。日本人は\n同じ りゆうで ４も きらいです。４は「死」と 読む ことが あるからです。だか\nら 病院の へやの ばんごうには ふつうは「４」は つけません。\n\nしかし 中国人は 「９」は いい 意味を 持つ ことばと 発音が 同じなので\n好きなのだそうです。「４」は 中国語の 発音でも 同じように「死」と にて いる\nそうで、きらいだそうです。\n\n西洋人は やはり 「１３」が きらいな 人が 多いです。こちらは キリストの\nさいごの 食事が １３人だったと 言う 話から 生まれました。中国人や 日本人が\n発音が げんいんで きらいだと 言って いるのは ちがいます。\n\n問題１ 「９」について 何と 言って いますか。\n\n１ 「きゅう」と 読むのは いいですが、「く」と 読むのは よく ないです。\n\n２ 中国語で「く」や 「きゅう」と いう 発音の ことばは いい 意味です。\n\n３ よくない 意味の ことばと 同じ 発音 ですから きらいなのです。\n\n４「く」を 使うと よくない ことが 起きるから きらいなのです。\n\n問題２ きらいな 数について 何と 言って いますか。\n\n１ 中国人と 日本人は 同じ りゆうで ４が きらいです。\n\n２ 日本の 病院では ４は 使いません。\n\n３ 西洋人は みんな １３が きらいです。\n\n４ きらいな 数は 国によって ぜんぶ ちがいます。\n\nCon số yêu thích",
+    "translation_vi": "Người Nhật thích những số như là 1,3,5,7, họ không thích số 9. Vì cách đọc số 9 có một\n\ncái là “ku”, nó phát âm giống chữ “ku” trong cực khổ. Người Nhật cũng ghét số 4 với lý do\n\ngiống như vậy. Vì số 4 có cách đọc là “shi”. Vì thế, các phòng trong bệnh viện thường sẽ\n\nkhông đặt số 4.\n\nNhững người Trung Quốc họ lại thích số 9 dù nó phát âm giống như vậy nhưng nó mang\n\ný nghĩa tốt. Số 4 trong tiếng Trung cũng phát âm là “shi” nên họ cũng ghét số 4.\n\nNgười phương Tây thì nhiều người ghét số 13. Nó phát sinh từ câu chuyện bữa ăn cuối\n\ncùng của Chúa có 13 người. Họ ghét các con số nguyên nhân vì cách phát âm của nó\n\nnên có sự khác nhau giữa người Trung Quốc và người Nhật.\n\n​\n問題１ 「９」について 何と 言って いますか。\n\nNói gì về số 9?\n\n１ 「きゅう」と 読むのは いいですが、「く」と 読むのは よく ないです。\n\nĐọc là \"kyuu\" thì được, nhưng đọc là \"ku\" thì không tốt.\n\n２ 中国語で「く」や 「きゅう」と いう 発音の ことばは いい 意味です。\n\nTrong tiếng Trung Quốc, chữ phát âm là \"ku\" hay \"kyu\" mang ý nghĩa tốt.\n\n３ よくない 意味の ことばと 同じ 発音 ですから きらいなのです。\n\nVì phát âm giống với từ mang nghĩa không tốt nên ghét.\n\n４「く」を 使うと よくない ことが 起きるから きらいなのです。\n\nVì nếu dùng chữ \"ku\" thì sẽ nảy sinh chuyện không hay nên ghét.\n\n問題２ きらいな 数について 何と 言って いますか。\n\nNói gì về con số không thích.\n\n１ 中国人と 日本人は 同じ りゆうで ４が きらいです。\n\nNgười Trung Quốc và người Nhật ghét số 4 với củng lý do như nhau.\n\n２ 日本の 病院では ４は 使いません。\n\nBệnh viện ở Nhật không dùng số 4.\n\n３ 西洋人は みんな １３が きらいです。\n\nNgười phương tây ai cũng ghét số 13.\n\n４ きらいな 数は 国によって ぜんぶ ちがいます。\n\nTuỳ vào mỗi quốc gia mà con số ghét cũng khác nhau.\n\nお茶」",
+    "questions": [
+      {
+        "question": "問題１ 「９」について 何と 言って いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "「きゅう」と 読むのは いいですが、「く」と 読むのは よく ないです。"
+          },
+          {
+            "index": 2,
+            "text": "中国語で「く」や 「きゅう」と いう 発音の ことばは いい 意味です。"
+          },
+          {
+            "index": 3,
+            "text": "よくない 意味の ことばと 同じ 発音 ですから きらいなのです。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ きらいな 数について 何と 言って いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "中国人と 日本人は 同じ りゆうで ４が きらいです。"
+          },
+          {
+            "index": 2,
+            "text": "日本の 病院では ４は 使いません。"
+          },
+          {
+            "index": 3,
+            "text": "西洋人は みんな １３が きらいです。"
+          },
+          {
+            "index": 4,
+            "text": "きらいな 数は 国によって ぜんぶ ちがいます。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 25,
+    "level": "N3",
+    "title": "お茶は コーヒーと 同じように、世界中で 飲まれて います。しかし 国が ちがう",
+    "passage_jp": "お茶は コーヒーと 同じように、世界中で 飲まれて います。しかし 国が ちがう\nと その 作り方や 飲み方が ちがいます。お茶は 中国で 生まれましたが、中国で\nは 半分\n\n発酵させた「ウーロン茶」などを 飲んで います。インドは 世界で いち\nばん たくさん お茶を 作って います。つぎに 中国です。インド人は「こう茶」を\nよく 飲みます。ヨーロッパや アメリカなどでも よく 飲まれて います。こう茶\nは ぜんぶ 発行させて 作ります。また ほかの お茶と ちがって、こう茶は 何も\n入れないで 飲んだり\n\nさとうや ミルクと いっしょに 飲んだり します。日本では 発行させない 日本茶\nが いちばん よく 飲まれて います。日本茶は 「ウーロン茶」と同じように 何も\n入れないで 飲みます。\n\n３つの お茶は 作り方が ちがいますし、味も 中に 入って いる 物も ちがいま\nすが、お茶の 木は 同じです。そして どれも 体に いいのです。\n\n発酵\n→fermentation\n\n問題１ お茶の ちがいについて 何と 書かれて いますか。\n\n１ お茶は 作り方が ちがっても 入って いる 物は 同じです。\n\n２ 味が ちがうのは お茶の 木が ちがうからです。\n\n３ 作り方は ちがっても みんな 体に いいです。\n\n４ 日本茶は あまり 発行させない ほうが 味が いいです。\n\n問題２ 何が 書かれて いますか。\n\n１ 飲む お茶で どこの 国の 人が 分かります。\n\n２ インド人は 毎日 こうちゃを 飲んで います。\n\n３ 中国は 世界で 三ばん目に お茶を たくさん 作って います。\n\n４ どれだけ 発行させるかで ちがった お茶が 生まれます。\n\nTrà",
+    "translation_vi": "Trà cũng giống như cà phê, nó đang được mọi người uống trên toàn thế giới. Nhưng ở\n\nnhững quốc gia khác nhau thì cách làm và cách uống có sự khác nhau. Trà được sinh ra\n\nở Trung Quốc nhưng ở Trung Quốc họ uống trà như trà Ô long, chỉ được lên men một\n\nnửa. Ấn Độ là nước sản xuất trà nhiều nhất thế giới. Tiếp theo là Trung Quốc. Ở Ấn Độ\n\nngười ta thường hay uống hồng trà. Ở châu Âu và Mỹ cũng thường dùng như vậy. Hồng\n\ntrà được làm bằng cách lên men toàn bộ. Vẫn có sự khác nhau giữa các loại trà khác\n\nnhau, Hồng trà họ uống mà không cho cái gì vào hoặc có thể uống cùng với đường và\n\nsữa. Ở Nhật họ không lên men, họ uống nhiều nhất là trà Nhật. Trà Nhật giống như trà Ô\n\nlong, họ không cho gì vào khi uống.\n\n3 loại trà có cách làm khác nhau, trong trà cũng cho vào những thứ khác nhau nhưng\n\ngiống nhau nó đều từ cây cỏ. Và cái nào thì cũng đều tốt cho cơ thể.\n\n問題１ お茶の ちがいについて 何と 書かれて いますか。\n\nĐoạn văn viết gì về sự khác nhau của các loại trà?\n\n１ お茶は 作り方が ちがっても 入って いる 物は 同じです。\n\nTuy cách pha khác nhau nhưng cái bỏ vào bên trong trà thì lại như nhau.\n\n２ 味が ちがうのは お茶の 木が ちがうからです。\n\nMùi vị khác nhau là do cây trà khác nhau.\n\n３ 作り方は ちがっても みんな 体に いいです。\n\nTuy cách pha khác nhau nhưng đều tốt cho sức khoẻ.\n\n４ 日本茶は あまり 発行させない ほうが 味が いいです。\n\nTrà Nhật thì loại không lên men nhiều sẽ tốt cho sức khoẻ hơn.\n\n問題２ 何が 書かれて いますか。\n\nĐoạn văn viết về gì?\n\n１ 飲む お茶で どこの 国の 人が 分かります。\n\nVới trà uống thì người nước nào cũng biết.\n\n２ インド人は 毎日 こうちゃを 飲んで います。\n\nNgười Ấn Độ ngày nào cũng uống hồng trà.\n\n３ 中国は 世界で 三ばん目に お茶を たくさん 作って います。\n\nTrung Quốc làm nhiều hồng trà thứ ba trên thế giới.\n\n４ どれだけ 発酵させるかで ちがった お茶が 生まれます。\n\nBằng cách cho lên men đến đâu, sẽ cho ra loại trà đó.\n\nカレー」",
+    "questions": [
+      {
+        "question": "問題１ お茶の ちがいについて 何と 書かれて いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "お茶は 作り方が ちがっても 入って いる 物は 同じです。"
+          },
+          {
+            "index": 2,
+            "text": "味が ちがうのは お茶の 木が ちがうからです。"
+          },
+          {
+            "index": 3,
+            "text": "作り方は ちがっても みんな 体に いいです。"
+          },
+          {
+            "index": 4,
+            "text": "日本茶は あまり 発行させない ほうが 味が いいです。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ 何が 書かれて いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "飲む お茶で どこの 国の 人が 分かります。"
+          },
+          {
+            "index": 2,
+            "text": "インド人は 毎日 こうちゃを 飲んで います。"
+          },
+          {
+            "index": 3,
+            "text": "中国は 世界で 三ばん目に お茶を たくさん 作って います。"
+          },
+          {
+            "index": 4,
+            "text": "どれだけ 発行させるかで ちがった お茶が 生まれます。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 26,
+    "level": "N3",
+    "title": "日本の カレーを 食べた ある アメリカ人がこれは カレーじゃなくて",
+    "passage_jp": "日本の カレーを 食べた ある アメリカ人が「これは カレーじゃなくて\n\nシチュー\nようだ。」と 言った。インドの カレーは 水の ように うすい。それに くらべて\n日本のカレーは\n\nとろっと して たしかに シチューに近い。カレーシチューと\n言ったら いちばん 合って いるだろう。\n\nにほんでは ほとんど、レストランでも 家でも とろっと した カレーだ。私は は\nじめて インドカレーを 食べた とき「これがカレーなんだ。」と びっくり した。\n\nその 日本の カレーを 外国へ 売り始めた。おいしいし 安いので、すしのように\nいろいろな 国で 食べられる ように なるかも しれない。\n\nシチュー\n→stew\n\nとろっと\n→thick\n\n問題１ 日本と インドの カレーは どこが ちがいますか。\n\n１ 日本の カレーは カレーでは なく シチューです。\n\n２ 日本の カレーは カレーシチューと 言うのが ぴったりです。\n\n３ インドの カレーは 味が うすいですが 日本の カレーは こいです。\n\n４ 日本では インドの カレーは 家で 食べられません。\n\n問題２ カレーについて どんな ことが 書かれて いますか。\n\n１ 日本の カレーは 世界中で 売られて います。\n\n２ 日本では インドカレーは 食べられません。\n\n３ 日本が 外国へ 売って いる カレーは とろっと した カレーです。\n\n４ 日本人は インドカレーを はじめて 食べると おどろきます。\n\nCà ri",
+    "translation_vi": "Khi ăn cà ri của Nhật, người Mỹ nói rằng: “Đây không phải là cà ri mà là thịt hầm”. Cà ri\n\ncủa Ấn Độ thì nhạt như nước. Hơn nữa, khi so sánh thì cà ti của Nhật thực sự rất đậm\n\nđặc, gần như là thịt hầm. Gọi nó là cà ri thịt hầm là phù hợp nhất.\n\nỞ Nhật hầu hết mọi người ở nhà hàng, hay ở nhà đều làm cà ri đậm đặc. Khi lần đầu tiên\n\ntôi ăn cà ri Ấn Độ, tôi đã rất ngạc nhiên và thốt lên rằng: “Đây không phải là cà ri”.\n\nCà ri của Nhật được bán ở nước ngoài. Vì nó vừa ngon, vừa rẻ, giống như sushi nên có\n\nlẽ được ăn ở nhiều nước khác nhau.\n\n問題１ 日本と インドの カレーは どこが ちがいますか。\n\nCà ri Nhật và cà ri Ấn Độ khác nhau ở chỗ nào?\n\n１ 日本の カレーは カレーでは なく シチューです。\n\nCà ri Nhật không phải là cà ri mà là món hầm.\n\n２ 日本の カレーは カレーシチューと 言うのが ぴったりです。\n\nCà ri Nhật gọi là cà ri hầm thì hợp lý.\n\n３ インドの カレーは 味が うすいですが 日本の カレーは こいです。\n\nCà ri Ấn Độ có vị nhạt, còn cà ri Nhật có vị đậm đà.\n\n４ 日本では インドの カレーは 家で 食べられません。\n\nỞ Nhật thì không thể ăn cà ri Ấn Độ tại nhà.\n\n問題２ カレーについて どんな ことが 書かれて いますか。\n\nĐoạn văn viết gì về cà rì?\n\n日本の カレーは 世界中で 売られて います。\n\nCà ri Nhật được bán trên khắp thế giới.\n\n２ 日本では インドカレーは 食べられません。\n\nỞ Nhật, không thể ăn cà ri Ấn Độ.\n\n３ 日本が 外国へ 売って いる カレーは とろっと した カレーです。\n\nCà ri mà Nhật Bản bán cho các nước là cà ri đặc.\n\n４ 日本人は インドカレーを はじめて 食べると おどろきます。\n\nNgười Nhật ngạc nhiên khi lần đầu tiên ăn cà ri Ấn Độ.\n\n自動販売機」",
+    "questions": [
+      {
+        "question": "問題１ 日本と インドの カレーは どこが ちがいますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "日本の カレーは カレーでは なく シチューです。"
+          },
+          {
+            "index": 2,
+            "text": "日本の カレーは カレーシチューと 言うのが ぴったりです。"
+          },
+          {
+            "index": 3,
+            "text": "インドの カレーは 味が うすいですが 日本の カレーは こいです。"
+          },
+          {
+            "index": 4,
+            "text": "日本では インドの カレーは 家で 食べられません。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ カレーについて どんな ことが 書かれて いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "日本の カレーは 世界中で 売られて います。"
+          },
+          {
+            "index": 2,
+            "text": "日本では インドカレーは 食べられません。"
+          },
+          {
+            "index": 3,
+            "text": "日本が 外国へ 売って いる カレーは とろっと した カレーです。"
+          },
+          {
+            "index": 4,
+            "text": "日本人は インドカレーを はじめて 食べると おどろきます。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 27,
+    "level": "N3",
+    "title": "日本ほど 自動販売機が 多い 国は ないだろう。自動販売機が こわされて 品物や",
+    "passage_jp": "日本ほど 自動販売機が 多い 国は ないだろう。自動販売機が こわされて 品物や\n金が ぬすまれる ことも ほとんど ない 安全な 国だからだと 言われて い\nる。\n\n駅の きっぷや 映画の きっぷを 売る 自動販売機は べんりだと 思う。おかしや\nラーメンなどの 食べ物を 売って いる 自動販売機も ある。品物 ぜんぶを 自\n動販売機で 売って いるので 店員が いない 店まで ある。\n\n道を 歩くと あちらにも こちらにも 飲み物の 自動販売機が おいて ある。中に\nは ビールが 入れて あるのも ある。たばこの 自動販売機も 多い。ビールや た\nばこは 子どもには 売っては いけないから、その 自動販売機があるのは 問題だ。\n自動販売機は 人を えらぶ ことが できない。子どもでも かんたんに 買う こと\nが できるからだ。\n\n自動販売機\n→vending machine\n\n問題１ 自動販売機が 問題に なって いる りゆうは 何ですか。\n\n１ あちらにも こちらにも たくさん ありすぎる ことです。\n\n２ 中の お金が どろぼうに とられて しまう ことです。\n\n３ ビールや たばこなどの 自動販売機が ある ことです。\n\n４ 店員の 仕事が なくなる ことです。\n\n問題２ 自動販売機について 何と 書かれて いますか。\n\n１ 自動販売機は べんりですが 何でも 売るのは 問題です。\n\n２ ビールや たばこの 自動販売機は 子どもには 使わせて いけません。\n\n３ 日本の 自動販売機は とても 強いので こわれません。\n\n４ 人を えらべる 自動販売機が ひつようです。\n\nMáy bán hàng tự động",
+    "translation_vi": "Không có nước nào có nhiều máy bán hàng tự động như ở Nhật. Máy bán hàng tự động\n\nở nước này được nói là rất an toàn, nó gần như không bị làm hỏng hay bị mất trộm tiền\n\nvà hàng hóa.\n\nMáy bán hàng tự động bán cả vé tàu điện và vé xem phim nên rất tiện lợi. Cũng có máy\n\nbán hàng tự động bán đồ ăn như là bánh kẹo và mì. Vì tất cả hàng hóa được bán bằng\n\nmáy bán hàng tự động nên không có nhân viên bán hàng.\n\nKhi đi bộ, ở chỗ này hay chỗ kia đều được đặt máy bán hàng tự động. Ở trong đó, cũng\n\ncó cho vào bia. Có nhiều máy bán hàng tự động có thuốc lá. Vì trẻ con thì không được\n\nmua bia và thuốc lá, nên đó là vấn đề của những máy bán hàng tự động đó. Máy bán\n\nhàng tự động không thể chọn người mua. Trẻ con có thể mua được nó một cách đơn\n\ngiản.\n\n問題１ 自動販売機が 問題に なって いる りゆうは 何ですか。\n\nLý do các máy bán hàng tự động trở thành vấn đề là gì?\n\n１ あちらにも こちらにも たくさん ありすぎる ことです。\n\nỞ đâu đâu cũng có quá nhiều.\n\n２ 中の お金が どろぼうに とられて しまう ことです。\n\nTiền bên trong bị trộm lấy đi.\n\n３ ビールや たばこなどの 自動販売機が ある ことです。\n\nCó máy bán hàng tự động bán bia và thuốc lá.\n\n４ 店員の 仕事が なくなる ことです。\n\nCông việc của nhân viên bán hàng không còn nữa.\n\n問題２ 自動販売機について 何と 書かれて いますか。\n\nĐoạn văn viết gì về máy bán hàng tự động?\n\n１ 自動販売機は べんりですが 何でも 売るのは 問題です。\n\nMáy bán hàng tự động thì tiện lợi nhưng cái gì cũng bán mới là vấn đề.\n\n２ ビールや たばこの 自動販売機は 子どもには 使わせて いけません。\n\nKhông thể để trẻ em sử dụng máy bán hàng tự động bán bia rượu và thuốc lá.\n\n３ 日本の 自動販売機は とても 強いので こわれません。\n\nVì máy bán hàng tự động ở Nhật rất mạnh nên không bị hư.\n\n４ 人を えらべる 自動販売機が ひつようです。\n\nCần máy bán hàng tự động có thể chọn lựa người./tv]\n\n野菜工場」",
+    "questions": [
+      {
+        "question": "問題１ 自動販売機が 問題に なって いる りゆうは 何ですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "あちらにも こちらにも たくさん ありすぎる ことです。"
+          },
+          {
+            "index": 2,
+            "text": "中の お金が どろぼうに とられて しまう ことです。"
+          },
+          {
+            "index": 3,
+            "text": "ビールや たばこなどの 自動販売機が ある ことです。"
+          },
+          {
+            "index": 4,
+            "text": "店員の 仕事が なくなる ことです。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ 自動販売機について 何と 書かれて いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "自動販売機は べんりですが 何でも 売るのは 問題です。"
+          },
+          {
+            "index": 2,
+            "text": "ビールや たばこの 自動販売機は 子どもには 使わせて いけません。"
+          },
+          {
+            "index": 3,
+            "text": "日本の 自動販売機は とても 強いので こわれません。"
+          },
+          {
+            "index": 4,
+            "text": "人を えらべる 自動販売機が ひつようです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 28,
+    "level": "N3",
+    "title": "工場で 車や きかいなどを （ ）野菜を 作って いると 聞いたらおどろ",
+    "passage_jp": "工場で 車や きかいなどを （ ）野菜を 作って いると 聞いたらおどろ\nくでしょう。野菜を へやの 中で コンピューターを 使って、\n\n土のかわりに 水で\nそだてて います。今は レタスなどを 作って います。薬を 使わないから ふつ\nうの 野菜より 高くても あんぜんなので よく 売れて いるそうです。また １年\n２８回も 作れる 野菜も あるそうです。今では ビルの 地下で 野菜を 作って\nいる ところも あります。野菜の 作り方が かわって いく 気が します。\n\n土\n→soil\n\n問題１ （ ）の中にてきとうな言葉を入れなさい。\n\n１ 作るのでないで\n\n２ 作るのではなくて\n\n３ 作らなくて\n\n４ 作らないのではなくて\n\n問題２ 工場で 作る 野菜について 何と 言って いますか。\n\n１ １年に ２８回も 作れるので 安いです。\n\n２ 水に 土を 入れて そだてて います。\n\n３ 高いですが 薬を 作って いないので 売れて います。\n\n４ 水以外 何も 使わないで 作って います。\n\nNhà máy rau",
+    "translation_vi": "Tôi đã rất ngạc nhiên khi nghe nói rằng họ trồng rau ở nhà máy mà không sử dụng ô tô và\n\nmáy móc. Họ sử dụng máy tính trong những nhà trồng rau. Họ trồng nó trên nước thay vì\n\nlà đất. Bây giờ họ đang trồng những cây như là xà lách. Vì nó không sử dụng thuốc nên\n\nđắt hơn rau bình thường nhưng vì an toàn hơn nên bán rất chạy. Hơn nữa, 1 năm chỉ\n\ntrồng rau được 28 lần. Bây giờ cũng có những nơi họ trồng rau dưới đất của những tòa\n\nnhà. Tôi cảm thấy họ đang thay đổi cách trồng rau.\n\n問題１ （ ）の中にてきとうな言葉を入れなさい。\n\nĐiền từ thích hợp vào trong ngoặc.\n\n１ 作るのでないで\n\nkhông làm\n\n２ 作るのではなくて\n\nkhông phải làm\n\n３ 作らなくて\n\nkhông làm\n\n４ 作らないのではなくて\n\nkhông phải không làm\n\n問題２ 工場で 作る 野菜について 何と 言って いますか。\n\nĐoạn văn nói gì về rau trồng ở nhà máy?\n\n１ １年に ２８回も 作れるので 安いです。\n\nVì có thể làm mỗi năm 28 lần nên rẻ.\n\n２ 水に 土を 入れて そだてて います。\n\nBỏ đất vào trong nước để trồng.\n\n３ 高いですが 薬を 作って いないので 売れて います。\n\nMắc nhưng vì không dùng thuốc nên bán rất chạy.\n\n４ 水以外 何も 使わないで 作って います。\n\nNgoài nước ra, không dùng gì thêm cả.\n\nクレジットカード」",
+    "questions": [
+      {
+        "question": "問題１ （ ）の中にてきとうな言葉を入れなさい。",
+        "options": [
+          {
+            "index": 1,
+            "text": "作るのでないで"
+          },
+          {
+            "index": 2,
+            "text": "作るのではなくて"
+          },
+          {
+            "index": 3,
+            "text": "作らなくて"
+          },
+          {
+            "index": 4,
+            "text": "作らないのではなくて"
+          }
+        ]
+      },
+      {
+        "question": "問題２ 工場で 作る 野菜について 何と 言って いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "１年に ２８回も 作れるので 安いです。"
+          },
+          {
+            "index": 2,
+            "text": "水に 土を 入れて そだてて います。"
+          },
+          {
+            "index": 3,
+            "text": "高いですが 薬を 作って いないので 売れて います。"
+          },
+          {
+            "index": 4,
+            "text": "水以外 何も 使わないで 作って います。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 29,
+    "level": "N3",
+    "title": "私は クレジットカードが きらいだ。前に カードを おとして たいへん こまった",
+    "passage_jp": "私は クレジットカードが きらいだ。前に カードを おとして たいへん こまった\nことが あるからだ。ほんとうは １つも 持ちたくないのだが、さいきん スーパー\nの カードは 別だ。持って いないと １年に 何回も ある\n\n割り引きが うけら\nれないのだ。洋服や くつ、ちゃわんや、なべ、おもちゃなど いろいろな 物が ２０\n％から １０％も 引いて もらえるから、カードは どうしても ひつようだ。また\nその ほかに、毎朝 ９時から １０時まで その スーパーの カードで 食料品を\n買うと ５％の 割り引きも うけられる。\n\nそれに カードには ポイントが ついて いる。１０００円の 品物を 買うと １ポ\nイントが もらえる。毎日 買い物を するから ポイントが ふえる。\n\nそれを 集めて 品物と かえる ことが できる。小さな 品物から 車や 旅行まで\nも ある。（ ）楽しみだ。\n\nクレジットカード\n→credit card\n\n割り引き\n→discount\n\n問題１ （ ）の 中に てきとうな ことばを 入れなさい。\n\n１ それに\n\n２ それも\n\n３ それと\n\n４ それから\n\n問題２ この 人が クレジットカードを 持って いる いちばんの りゆうは なんで\nすか。\n\n１ お金を 持って いない ときに べんりだからです。\n\n２ ポイントを 集めたいからです。\n\n３ 割り引きして もらえるからです。\n\n４ ポイントの 品物が いいからです。\n\nThẻ tín dụng (Credit card)",
+    "translation_vi": "Tôi rất ghét dùng thẻ tín dụng. Vì trước đây tôi đã rất khổ sở khi đánh rơi mất thẻ đó.\n\nThực sự tôi không mang một cái nào theo trừ thẻ của siêu thị gần đây. Nếu không mang\n\nthẻ thì một năm dù mua bao nhiêu lần cũng không được nhận giảm giá. Vì rất nhiều đồ\n\nđược giảm giá từ 10% đến 20% như âu phục, bát đĩa, nồi chảo, đồ chơi, nên thẻ rất cần\n\nthiết. Hơn nữa, còn có những cái khác, mỗi sáng từ 9 giờ đến 10 giờ khi sử dụng thẻ ở\n\nsiêu thị đó sẽ nhận được giảm giá 5% khi mua thực phẩm.\n\nHơn nữa, thẻ sẽ được tích điểm. Nếu bạn mua hàng hóa hết 1000 Yên bạn sẽ được tích\n\n1 điểm. Hàng ngày vì đều mua sắm nên số điểm tăng lên. Bạn có thể đổi được hàng hóa\n\nkhi tổng hợp điểm đó lại. Vì có từ hàng hóa nhỏ cho đến xe ô tô và đi du lịch. Nên tôi rất\n\nmong chờ.\n\n問題１ （ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiển từ thích hợp vào trong ngoặc.\n\n１ それに\n\nNgoài ra\n\n２ それも\n\nĐiều đó cũng\n\n３ それと\n\nThêm vào đó\n\n４ それから\n\nSau đó\n\n問題２ この 人が クレジットカードを 持って いる いちばんの りゆうは なんで\nすか。\n\nLý do hàng đầu mà người này có thẻ tín dụng là gì?\n\n１ お金を 持って いない ときに べんりだからです。\n\nVì sẽ rất tiện lợi khi không có tiền.\n\n２ ポイントを 集めたいからです。\n\nVì muốn tích lũy điểm thưởng.\n\n３ 割り引きして もらえるからです。\n\nVì có thể được giảm giá.\n\n４ ポイントの 品物が いいからです。\n\nVì sản phẩm điểm tốt.\n\nことば」",
+    "questions": [
+      {
+        "question": "問題１ （ ）の 中に てきとうな ことばを 入れなさい。",
+        "options": [
+          {
+            "index": 1,
+            "text": "それに"
+          },
+          {
+            "index": 2,
+            "text": "それも"
+          },
+          {
+            "index": 3,
+            "text": "それと"
+          },
+          {
+            "index": 4,
+            "text": "それから"
+          }
+        ]
+      },
+      {
+        "question": "問題２ この 人が クレジットカードを 持って いる いちばんの りゆうは なんで",
+        "options": [
+          {
+            "index": 1,
+            "text": "お金を 持って いない ときに べんりだからです。"
+          },
+          {
+            "index": 2,
+            "text": "ポイントを 集めたいからです。"
+          },
+          {
+            "index": 3,
+            "text": "割り引きして もらえるからです。"
+          },
+          {
+            "index": 4,
+            "text": "ポイントの 品物が いいからです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 30,
+    "level": "N3",
+    "title": "えんぴつ ありますか。と 聞かれたらはい、どうぞ。と えんぴつを わたし",
+    "passage_jp": "「えんぴつ ありますか。」と 聞かれたら「はい、どうぞ。」と えんぴつを わたし\nて あげる。へやの 中に いて「暑いですね。」と 言われたら「まどを 開けましょ\nう。」とか「れいぼう 入れましょう。」あるいは 何も 言わなくても れいぼうを\n入れるなど するのが 生きた 会話では ないでしょうか。「はい、あります。」「は\nい、暑いです。」と 答えたら 話した 人の 気持ちは どうでしょうか。わかって\nもらえなかったと 思うのでは ないでしょうか。さいしょの れいは やさしいです\nが、２ばん目の ほうは ちょっと できないかも しれません。そんな ことを 言わ\nないで はっきり 言った ほうが いいと いう 意見も あります。特に わかい\n人には そう いう 意見が 多いようです。しかし 特に 年を とった 人は 言わ\nないでも わかって ほしいと 思う 人が 多いようです。\n\nことばは 人の 気持ちや 意見などを 表す ものです。何でも はっきり 言う 人\nも いれば 言わなくても わかって もらいたいと いう 人もいることを 頭に 入\nれて おいた ほうが いいでしょう。\n\n問題１ 「そんな ことを 言わない」の そんな ことは 何を さしますか。\n\n１ 「はい、あります。」や「はい、暑いです。」です。\n\n２ 「はい、どうぞ。」や「れいぼう、 入れましょう。」です。\n\n３ 「えんぴつ 貸して ください。」や「れいぼう 入れて ください。」です。\n\n４ 「えんぴつ ありますか。」や「暑いですね。」です。\n\n問題２ どんな ことを 「頭に 入れて おいた」ほうが いいでしょうか。\n\n１ はっきり 言う 人だけでは ないと いう ことです。\n\n２ はっきり 言わない 人の ことばは 聞きにくいと いう ことです。\n\n３ はっきり 言う 人が はっきり 言わない ことも ある ことです。\n\n４ どんな 人か 分かってから 話を するのが いいと いう ことです。\n\nNgôn ngữ",
+    "translation_vi": "Nếu được hỏi: “Bạn có bút chì không?” thì bạn sẽ đưa bút chì và nói: “Mình có. Bạn dùng\n\nđi.” Khi ở trong phòng, nếu nói là “Nóng nhỉ” thì bạn sẽ nói là “Mở cửa số ra nhé” hay “Vào\n\nphòng lạnh nhé” hoặc là không nói gì và vào phòng lạnh, mọi người không nói chuyện mà\n\nvẫn tiếp tục sống. Nếu mà trả lời là “Có. Mình có” hay “Ử. Nóng.” thì người nói sẽ cảm\n\nthấy thế nào? Tôi nghĩ họ sẽ không thể hiểu được, đúng vậy không? Ví dụ đầu tiên thì\n\nnhẹ nhàng, nhưng ở ví dụ thứ 2 thì có chút không thể. Cũng có ý kiến cho rằng nên nói rõ\n\nràng và không nói những câu như vậy. Đặc biệt nhiều người trẻ tuổi có ý kiến như vậy.\n\nNhưng nhiều người, đặc biệt là người già nghĩ là họ có thể hiểu được dù không nói.\n\nNgôn ngữ có nhiều cách thể hiện như là cảm xúc hay ý kiến. Dù có người nói rõ ràng\n\nhoặc có người không nói nhưng muốn hiểu được thì tốt nhất nên đặt vào đầu mình việc\n\nđó.\n\n問題１ 「そんな ことを 言わない」の そんな ことは 何を さしますか。\n\n\"Không nói như vậy\" ám chỉ điều gì?\n\n１ 「はい、あります。」や「はい、暑いです。」です。\n\n\"vâng ,có\", \"vâng, nóng.\"\n\n２ 「はい、どうぞ。」や「れいぼう、 入れましょう。」です。\n\n\"Vâng, xin mời.\", \"Mình bật máy lạnh cho nhé.\"\n\n３ 「えんぴつ 貸して ください。」や「れいぼう 入れて ください。」です。\n\n\"Làm ơn cho mượn bút chì.\" Bật máy lạnh dùm nhé.\"\n\n４ 「えんぴつ ありますか。」や「暑いですね。」です。\n\n\"Bạn có bút chì không\", \"Nóng nực nhỉ.\"\n\n問題２ どんな ことを 「頭に 入れて おいた」ほうが いいでしょうか。\n\nNên ghi nhớ điều gì?\n\n１ はっきり 言う 人だけでは ないと いう ことです。\n\nKhông chỉ có người nói rõ ràng.\n\n２ はっきり 言わない 人の ことばは 聞きにくいと いう ことです。\n\nNgôn ngữ của người không nói rõ ràng thì khó nghe.\n\n３ はっきり 言う 人が はっきり 言わない ことも ある ことです。\n\nNgười nói rõ ràng cũng có khi không nói rõ ràng.\n\n４ どんな 人か 分かってから 話を するのが いいと いう ことです。\n\nNên nói khi hiểu đó là người như thế nào.\n\n植玩」",
+    "questions": [
+      {
+        "question": "問題１ 「そんな ことを 言わない」の そんな ことは 何を さしますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "「はい、あります。」や「はい、暑いです。」です。"
+          },
+          {
+            "index": 2,
+            "text": "「はい、どうぞ。」や「れいぼう、 入れましょう。」です。"
+          },
+          {
+            "index": 3,
+            "text": "「えんぴつ 貸して ください。」や「れいぼう 入れて ください。」です。"
+          },
+          {
+            "index": 4,
+            "text": "「えんぴつ ありますか。」や「暑いですね。」です。"
+          }
+        ]
+      },
+      {
+        "question": "問題２ どんな ことを 「頭に 入れて おいた」ほうが いいでしょうか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "はっきり 言う 人だけでは ないと いう ことです。"
+          },
+          {
+            "index": 2,
+            "text": "はっきり 言わない 人の ことばは 聞きにくいと いう ことです。"
+          },
+          {
+            "index": 3,
+            "text": "はっきり 言う 人が はっきり 言わない ことも ある ことです。"
+          },
+          {
+            "index": 4,
+            "text": "どんな 人か 分かってから 話を するのが いいと いう ことです。"
+          }
+        ]
+      }
+    ],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 31,
+    "level": "N3",
+    "title": "今植玩が 売れて います。植玩と いうのは",
+    "passage_jp": "今「植玩」が 売れて います。「植玩」と いうのは\n\n植物の「植」とおもちゃを\n意味する「玩具」の「玩」を 合わせて 作った 新しい ことばで植物と おもちゃが\nいっしょに なった ものです。 たとえば、\nA\n社の 植玩は、開けて 水を やる\nと、\n～\n日で「ありがとう」「おめでとう」「だいすき」「\nI love you\n」と いう こと\nばが 書かれた\n\n芽が 出て きます。\nB\n社では 開けて たまごに 水を 十分に\nやると、たまごが われて、中から 芽が 出て きます。 ことばは「ありがとう」\n「だいすき」です。どちらも\n円以内 買え、子どもばかりで なく 大人にも 売\nれて いるそうです。\n\n植物：\nplant\n\n芽：\nbud/sprout\n\n問題\n「植玩」と いうのは 何ですか。\n\n植物を 使った おもちゃの ことです。\n\n芽に ことばが 書いて ある おもちゃの ことです。\n\n子どもが 好きな ことばを 書いた おもちゃです。\n\n植物に 字を 書いた ものです。",
+    "translation_vi": "Bây giờ, chúng tôi đang bán sản phẩm shokugan. Shokugan có nghĩa là chữ “thực” trong\n\nthực vật và nó là từ mới được tạo ra kết hợp với từ “ngoạn” trong gangu, nó trở thành đồ\n\nvật vừa là đồ chơi, vừa là thực vật. Ví dụ như “thực ngoạn” của công ty A, khi mở nó ra và\n\ntưới nước, sau khoảng 4 đến 10 ngày nó sẽ đâm chồi và ở lá mầm của nó được viết các\n\ntừ như là “cảm ơn”, “chúc mừng”, “yêu”, “I love you”. Ở công ty B khi mở ra, tưới nước\n\nvào quả trứng, sau 10 phút quả trứng sẽ vỡ, từ bên trong cây sẽ đâm chồi. Có các từ là\n\n“cảm ơn”, “yêu”. Bạn có thể mua bất cứ cái nào cũng trong khoảng 800 Yên, nó được bán\n\ncho không chỉ trẻ con mà cả cho người lớn nữa.\n\n問題\n「植玩」と いうのは 何ですか。\n\n\"Thực ngoạn\" là gì?\n\n植物を 使った おもちゃの ことです。\n\nLà đồ chơi sử dụng thực vật.\n\n芽に ことばが 書いて ある おもちゃの ことです。\n\nLà đồ chơi có chữ viết trên mầm.\n\n子どもが 好きな ことばを 書いた おもちゃです。\n\nLà đồ chơi trẻ em viết những điều mình thích.\n\n植物に 字を 書いた ものです。\n\nLà cái viết chữ trên thực vật.",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 32,
+    "level": "N3",
+    "title": "dự báo thời tiết",
+    "passage_jp": "dự báo thời tiết\n\n天気よほうでは 「\nA\n｜\nB\n」は「\nA\nですが ときどき\nB\nです。」か「\nA\nですが、少しの時\n間\nB\nです。」の 意味です。「\nA\n／\nB\n」は 「はじめは\nA\nで 後で\nB\nに なりま\nす。」の 意味です。\n\n南から 台風が 近づいて いる ために「福岡」「高知」は\n日中 雨が ふるで\nしょう。「名古屋」は 台風の ため 午前中は くもって いますが、その後 雨が\nふって くるでしょう。「大阪」は 朝の うちは いい 天気ですが、午後から 雨に\nなるでしょう。「東京」と「仙台」は 午前中 はれ、午後から 雨に なるでしょ\nう。「新潟」「秋田」は はれますが、ときどき くもるでしょう。「札幌」は\n日中\nいい 天気が つづくでしょう。\n\n問題\n天気よほうの せつめいと 絵が ちがう 場所は どこですか。\n\n大阪です。\n名古屋です。\n\n仙台です。\n秋田です。\n\n問題\nきょうは どんな 天気に なると 言って いますか。\n\n台風の ために 日本 ぜんぶの 天気が よく ないです。\n\n南ほど また 時間が たつほど 天気が 悪く なる 場所が ふえます。\n\n東京都 新潟では 東京の ほうが 天気が いいです。\n\n大阪は 名古屋ほど 雨が ふりません。",
+    "translation_vi": "Dự báo thời tiết\n\nDự báo thời tiết là [A I B] có nghĩa là có A nhưng thỉnh thoảng sẽ có B hoặc là có A nhưng\n\ntrong thời gian ngắn có B. [A/B] có nghĩa là ban đầu là A nhưng sau đó sẽ chuyển sang B.\n\nVì có cơn bão đã đổ bộ vào gần khu vực phía Nam nên Fukuoka và Kouchi trong ngày\n\nhôm nay dự báo là sẽ có mưa. Nagoya do chịu ảnh hưởng của bão nên trời nhiều mây\n\nnhưng vào buổi chiều dự báo trời sẽ chuyển mưa. Osaka buổi sáng thời tiết đẹp nhưng từ\n\nbuổi chiều trời sẽ chuyển mưa. Tokyo và Sendai trong buổi sáng trời có nắng, từ buổi\n\nchiều dự báo trời sẽ chuyển mưa. Nigata và Akita trời có nắng nhưng thỉnh thoảng trời sẽ\n\nnhiều mây. Sapporo dự báo trong ngày hôm nay sẽ tiếp tục có thời tiết đẹp.\n\n​\n問題\n天気よほうの せつめいと 絵が ちがう 場所は どこですか。\n\nChỗ nào trong bức tranh khác với lời thuyết minh dự báo thời tiết?\n\n大阪です。\n\nOsaka\n\n名古屋です。\n\nNagoya\n\n仙台です。\n\nSendai\n\n秋田です。\n\nAkita\n\n問題\nきょうは どんな 天気に なると 言って いますか。\n\nNói rằng hôm nay thời tiết sẽ như thế nào?\n\n台風の ために 日本 ぜんぶの 天気が よく ないです。\n\nDo cơn bão mà toàn bộ thời tiết ở Nhật đều không tốt.\n\n南ほど また 時間が たつほど 天気が 悪く なる 場所が ふえます。\n\nCàng xuống về phía nam và thời gian càng lâu thì nhiều nơi có thời tiết càng xấu đi.\n\n東京都 新潟では 東京の ほうが 天気が いいです。\n\nỞ vùng Tokyo và Niigata thì thời tiết Tokyo tốt hơn.\n\n大阪は 名古屋ほど 雨が ふりません。\n\nOsaka không mưa nhiều bằng Nagoya.",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 33,
+    "level": "N3",
+    "title": "ちきゅうが あたたかく なる",
+    "passage_jp": "ちきゅうが あたたかく なる」\n\n地球が だんだん あたたかく なって います。その ため 海の 水が ふえて\n南の 小さな 島が なくなって しまいそうです。どの 島にも おおぜいの 人が\n住んで います。その 人たちの 生活は どう なるのでしょうか。ほかの 島に\nひっこせば いいと いうのでしょうか。ずっと 長い 間 そこに 住んで 生活して\nいるのですから、かんたんに うつることは できません。\n\n地球は 私たちの 生活が べんりに なれば なるほど あたたかく なって しまい\nます。車に 乗ったり 電気を 使ったり する 私たちの 生活の 仕方が げんいん\nを 作って いるのです。\n\nこまるのは 島の 人たちだけでは ありません、地球が あたたかく なると、いろい\nろな ことが 起きて きます。さいきん 天気が へんに なって います。地球の\nあちら こちらで 雨が ひどく ふったり、はんたいに 雨が ぜんぜん ふらなく\nなったり して います。そのうち 地球には 人が 住めなく なって しまうかも\nしれません。\n\n国や 会社も 地球が あたたかく なるのを 止める ために いろいろなことを し\nようと して います。私たちも 同じです。一人の 力では 何も できないと 思う\nかも しれません。けれども みんなの 力を 集めれば 大きな力に なります。毎日\nの 生活の 中で、なるべく 車に のらない、れいぼうを（ ）、電気を けすな\nど すぐに できる ことも たくさん あるのですから。\n\n地球：\nearth\n\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\n小さく する\n\nよわく する\n\n低く する\n\n下げる",
+    "translation_vi": "問題\n「雨が ひどく ふったり」と同じ 意味の「ひどい」は どれですか。\n\nアンさんは 生活に ひどく こまって いるそうです。\n\nかれは 動物を いじめる ひどい 人です。\n\nふつうの 人の 生活は むかしより ひどく なって います。\n\nやくそくを わすれるなんて ひどいですよ。\n\n問題\n地球が あたたかく なると どう なると 言って いますか。\n\n南の 小さい 島は ぜんぶ なくなるだろうと 言って います。\n\n地球が こわれて 人が 住めなく なるだろうと 言って います。\n\n天気が かわったり 消える島が 出て くるだろうと 言って います。\n\nべんりな 生活は できなく なるだろうと 言って います。\n\n問題\nそれを どう やって 止めようと 言って いますか。\n\n国や 会社に おねがいしようと 言って います。\n\n世界中の 人に おねがいしようと 言って います。\n\n社会を かえようと 言って います。\n\n自分たちも 生活の 仕方を かえようと 言って います。",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 34,
+    "level": "N3",
+    "title": "Trái đất nóng lên",
+    "passage_jp": "Trái đất nóng lên\n\nTrái đất đang dần dần nóng lên. Điều đó là vì nước biển đang dâng lên, những hòn đảo\n\nnhỏ ở phía Tây sẽ dần biến mất. Có rất nhiều người sống trên những hòn đảo ấy. Cuộc\n\nsống của họ sẽ thế nào? Chuyển đến những hòn đảo khác có phải là một ý tốt hay\n\nkhông? Vì họ đã sống trong suốt một thời gian dài ở đó nên việc di chuyển là không hề\n\nđơn giản.\n\nĐể cuộc sống của chúng ta trở nên tiện lợi hơn, trái đất đã dần nóng lên. Nguyên nhân là\n\ndo những việc chúng ta làm trong cuộc sống như là đi ô tô, sử dụng điện.\n\nKhó khăn không chỉ là đối với những người sống trên đảo. Mà trái đất nóng lên dẫn đến\n\nrất nhiều hệ lụy khác xảy ra. Gần đây, đã xuất hiện những hiện tượng thời tiết lạ. Ở nơi\n\nnày hay nơi khác trên trái đất, xảy ra những cơn mưa rất lớn, ngược lại có những nơi\n\nhoàn toàn không có mưa. Có lẽ con người không thể sống ở một trái đất như thế.\n\nĐể dừng được việc trái đất nóng lên nên các đất nước và doanh nghiệp phải làm rất\n\nnhiều việc. Và chúng ta cũng giống như vậy. Sức lực của một người có thể không làm\n\nđược gì, Nhưng sức lực của tất cả mọi người hợp lại sẽ là một sức mạnh to lớn. Trong\n\ncuộc sống hàng ngày, nếu có thể đừng đi ô tô, giảm sử dụng phòng lạnh, hay tắt điện, có\n\nrất nhiều việc chúng ta có thể làm ngay được.\n\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào trong ngoặc.\n\n小さく する\n\nlàm nhỏ đi\n\nよわく する\n\nlàm yếu đi\n\n低く する\n\nhạ thấp xuống\n\n下げる\n\nhạ xuống",
+    "translation_vi": "問題\n「雨が ひどく ふったり」と同じ 意味の「ひどい」は どれですか。\n\nCâu nào mà từ \"dữ dội có cùng nghĩa như trong câu \"Mưa to dữ dội\"?\n\nアンさんは 生活に ひどく こまって いるそうです。\n\nNghe nói bạn An rất khổ sở với cuộc sống.\n\nかれは 動物を いじめる ひどい 人です。\n\nAnh ấy là người kinh khủng bắt nát động vật.\n\nふつうの 人の 生活は むかしより ひどく なって います。\n\nCuộc sống của người bình thường kinh khủng hơn ngày xưa.\n\nやくそくを わすれるなんて ひどいですよ。\n\nQuên lời hẹn thì thật là kinh khủng.\n\n問題\n地球が あたたかく なると どう なると 言って いますか。\n\nNói rằng khi trái đất nóng dần lên thì sẽ như thế nào?\n\n南の 小さい 島は ぜんぶ なくなるだろうと 言って います。\n\nTất cả các hòn đảo nhỏ ở phía nam sẽ bị mất đi.\n\n地球が こわれて 人が 住めなく なるだろうと 言って います。\n\nTrái đất sụp đổ và con người chắc không thể sống được nữa.\n\n天気が かわったり 消える島が 出て くるだろうと 言って います。\n\nThời tiết thay đổi và xuất hiện các hòn đảo bị biến mất.\n\nべんりな 生活は できなく なるだろうと 言って います。\n\nKhông thể sống một cuộc sống tiện lợi.\n\n問題\nそれを どう やって 止めようと 言って いますか。\n\nNói rằng làm cách nào để ngăn chặn điều đó?\n\n国や 会社に おねがいしようと 言って います。\n\nHãy nhờ đến các quốc gia, công ty.\n\n世界中の 人に おねがいしようと 言って います。\n\nHãy nhờ những người trên khắp thế giới\n\n社会を かえようと 言って います。\n\nHãy thay đổi xã hội\n\n自分たちも 生活の 仕方を かえようと 言って います。\n\nChúng ta hãy thay đổi cách sống.",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 35,
+    "level": "N3",
+    "title": "そぼからの プレゼント",
+    "passage_jp": "そぼからの プレゼント」\n\n私の そぼは\n\n明治時代（\n1868\n～\n1912\n年）に 生まれた。\nさいから ほかの 家で\n働かされて いたので、学校に 行かせて もらえなかった。だから 長い間、字を 読\nんだり 書いたり できなかった。そぼが 字を 習おうと 思った とき、もう\nさいを すぎて いた。その 年に なって ひまな 時間が 持てるように なったの\nだ。そぼは\n\n孫に 教えて もらいながら\nつ\nつ おぼえて いった。年の せいで\nすぐには おぼえられなかったが、毎日 毎日 続けた。そして 時間は かかったが\nひらがなを ぜんぶ おぼえて しまった。それから かたかな、漢字と つづけて\nいった。\n\nそぼは 字を おぼえても すぐに わすれた。その ため ひまさえ あれば 紙に\n字を 書いて いた。そんな そぼが 私は とても 好きだった。\n\nある 日 そぼは「たまご」を 漢字で 書くと「卵」と「玉子」の\nつ ある けれ\nど、どちらが 正しいのかと 聞いて きた。どんな ことでも 分からない ことを\nすぐに 質問する そぼを すばらしい 人だと 思った。今でも たまごを 見ると、\nその ときの ことを 思い出す。\n\nだから いつも 思い出すのは 勉強して いる そぼだ。そぼは ことばでは 何でも\n言わなかったが、いくつに なっても 勉強する ことは 大切だ、何さいでも 勉強\nできる、また 勉強の きかいが あるのは いい ことだと、教えて くれたような\n気が する。\n\nけれども 私は 勉強が 好きな 子どもでは なかった。漢字の 試験が あした あ\nると 分かって いても あそんで いて、半分ぐらいしか できなかった。学校で 先\n生に おこられて 立たされたり のこって 勉強させられたり する ことも あっ\nた。\n\nしかし\nさいを すぎた 今、私は なぜか まだ 勉強を つづけて いる。今は\n勉強が いやではない。 こんな 自分を 見て、そぼの おかげかなと 思う こと\nが ある。あの ころ そぼに 字を 教えて いた\n\nいとこたちが、みんな 学校の\n先生に なって いる。いとこたちも また、そぼから プレゼントを もらったのだ\nと 思う。\n\n孫：子どもの子ども\n\nいとこ：おじやおばのこども",
+    "translation_vi": "問題\nどうして おばあさんは 字を 習い始めたのですか。\n\n孫が 字を 教えられる 年に なったからです。\n\n孫に 字を 教えて やりたかったからです。\n\n子どもの ころ 習った 字を わすれない ためです。\n\nさいに なって 時間が できたからです。\n\n問題\nこの 人は どんな 子どもでしたか。\n\nおばあさんの おかげで よく 勉強する 子どもでした。\n\n勉強した ときは 試験が よく できました。\n\n勉強が きらいで よく 先生に しかられていました。\n\n学校に のこって 勉強する ねっしんな 子どもでした。\n\n問題\nこの ひとが おぼえて いる おばあさんは どんな人でしたか。\n\n何でも 知って いて わからない ことを すぐに 教えて くれました。\n\nいつも 勉強して いる すばらしい ひとでした。\n\n学校に 行く ことが できない かわいそうな 人でした。\n\n子どもの ころから 勉強したかったので\nさいから 始めた りっぱな 人でし\nた。\n\n問題\nおばあさんは 何を プレゼントして くれたのでしょうか。\n\n勉強する ことが 大切だと 教えて くれた ことです。\n\n勉強で いい てんを とる ことが 大切だと 教えて くれた ことです。",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 36,
+    "level": "N3",
+    "title": "教える ことが できる ことが 大切だと 教えて くれた ことです。",
+    "passage_jp": "教える ことが できる ことが 大切だと 教えて くれた ことです。\n\n先生の 仕事は 大切だと 教えて くれた ことです。\n\nMón quà của bà\n\nBà tôi sinh ra ở thời Minh trị (1868-1912). Vì từ năm 10 tuổi bà đã phải đi làm việc ở nhà\n\nngười khác nên bà không được đến trường. Vì vậy, trong suốt một khoảng thời gian dài,\n\nbà không thể đọc và viết. Bà học chữ khi bà đã hơn 70 tuổi rồi. Vì khi còn trẻ bà không có\n\nthời gian rảnh để học. Bà nhớ từng cái, từng cái một mà đứa cháu đã dạy bà. Vì khi có\n\ntuổi không thể nhớ nhanh được nên bà đã liên tục học từ ngày nay qua ngày khác. Và\n\nsau một thời gian, bà đã nhớ được tất cả chữ Hiragana. Tiếp tục sau đó là chữ Katakana\n\nvà kanji.\n\nMột ngày nọ bà viết chữ “ たまご – trứng” bằng chữ kanji theo 2 cách là 卵 và 玉子 , bà đã\n\nhỏi tôi cách nào thì đúng. Khi nào có bất cứ điều gì không hiểu bà sẽ hỏi ngay lập tức. Tôi\n\nnghĩ bà thực sự là một người tuyệt vời. Đến bây giờ, khi nhìn thấy quả trứng, tôi lại nhớ\n\nlại chuyện đó.\n\nKhi học bà luôn ghi nhớ lại. Bà không nói nhưng những điều quan trong khi học như khi\n\nhỏi tuổi cũng được nói là bao nhiêu tuổi, hơn nữa khi có cơ hội bà đều nói những câu\n\nđúng, tôi cảm thấy giống như đã được dạy.\n\nNhưng tôi không phải là một đứa con thích học. Dù biết là ngày mai có bài kiểm tra kanji\n\nnhưng tôi vẫn đi chơi mặc dù chỉ học được khoảng một nửa. Ở trường cũng có những\n\nthứ phải học khác, nhiều khi tôi còn làm thầy cô bực mình.\n\nNhưng bây giờ khi đã hơn 50 tuổi, tôi đã biết tại sao mình tiếp tục học. Bây giờ tôi không\n\nghét việc học. Có những việc tôi nghĩ nhờ vào bà mà tôi có thể tự mình nhìn ra được. Vào\n\nkhoảng thời gian đó, những người anh em họ đã dạy chữ cho bà, bây giờ đều đã trở\n\nthành những giáo viên trong trường. Ngoài từ những người anh em họ ra, tôi nghĩ tôi đã\n\nnhận được một món quà từ bà.\n\n問題\nどうして おばあさんは 字を 習い始めたのですか。\n\nTại sao người bà bắt đầu học chữ?\n\n孫が 字を 教えられる 年に なったからです。\n\nVì đã đến tuổi mà cháu của bà có thể dạy chữ.\n\n孫に 字を 教えて やりたかったからです。\n\nVì muốn dạy chữ cho cháu.\n\n子どもの ころ 習った 字を わすれない ためです。\n\nVì không quên những chữ đã học hồi còn nhỏ.",
+    "translation_vi": "さいに なって 時間が できたからです。\n\nVì khi đến 70 tuồi thì có nhiều thời gian.\n\n問題\nこの 人は どんな 子どもでしたか。\n\nNgười này là đứa trẻ như thế nào?\n\nおばあさんの おかげで よく 勉強する 子どもでした。\n\nLà đứa trẻ nhờ bà mà học hành chăm chỉ.\n\n勉強した ときは 試験が よく できました。\n\nLà đứa trẻ khi học thì làm bài thi rất tốt.\n\n勉強が きらいで よく 先生に しかられていました。\n\nGhét học và thường bị thầy cô la rầy.\n\n}4\n学校に のこって 勉強する ねっしんな 子どもでした。\n\nLà đứa trẻ ở lại trường chăm chỉ học bài.\n\n問題\nこの ひとが おぼえて いる おばあさんは どんな人でしたか。\n\nNgười bà mà người này nhớ là người như thế nào?\n\n何でも 知って いて わからない ことを すぐに 教えて くれました。\n\nChỉ ngay cho tôi bất cứ những gì bà biết tôi không biết.\n\nいつも 勉強して いる すばらしい ひとでした。\n\nLà người tuyệt vời lúc nào cũng học hành.\n\n学校に 行く ことが できない かわいそうな 人でした。\n\nLà người tội nghiệp vì không thể đến trường học.\n\n子どもの ころから 勉強したかったので\nさいから 始めた りっぱな 人でし\nた。\n\nVì muốn học từ lúc còn nhỏ, nên là người vĩ đại khi bắt đầu từ năm 70 tuổi.\n\n問題\nおばあさんは 何を プレゼントして くれたのでしょうか。\n\nNgười bà đã tặng món quà gì cho tác giả?\n\n勉強する ことが 大切だと 教えて くれた ことです。\n\nDạy rằng việc học là quan trọng.\n\n勉強で いい てんを とる ことが 大切だと 教えて くれた ことです。\n\nDạy rằng đạt điểm cao trong việc học là quan trọng.\n\n教える ことが できる ことが 大切だと 教えて くれた ことです。\n\nDạy rằng việc có thể dạy là cần thiết.\n\n先生の 仕事は 大切だと 教えて くれた ことです。\n\nDạy rằng công việc của giáo viên là quan trọng",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 37,
+    "level": "N3",
+    "title": "レストラン",
+    "passage_jp": "レストラン」\n\n友だちと 安くて おいしいと 有名な 店に 行った ことが ある。店の 前に\nメートルぐらい 人が ならんで いた。しばらく して 店の 人が 出て きて\n「きょうは ここまで。」と 書いて ある 木を 私たちの\n人ほど 後ろに おい\nた。「よかった。食べられない ところだった。」と 友だちが 言った。近くの 会社\nで 働いて いるらしい 人たちも おおぜい いた。みんな 持つのに なれて いる\nらしく、話を しながら 持って いた。これでは なかなか 入れないだろうと 思っ\nて いたが、\n分ぐらいで 中に 入れた。料理は すぐに できて きた。ゆっくり\nと 食事を 楽しむ ことは できなかったが 安くて おいしかった。\n\n私たちと よく 行く レストランは（ ）\n\n主婦で いっぱいだ。昼ご飯と いっ\nても\n千円ぐらいは かかるから、サラリーマンが 食べるには 高すぎる。かれらは\n毎日の ことだから コーヒーを 入れて 千円ぐらいしか 使えないだろう。主婦は\nたまに 行くのだから 少しぐらい 高くても かまわないと 考える。コンピュー\nターなどで おいしそうな 店を えらんで 行く。いい 店は こんで いて、よやく\nしなければ\n分ぐらい 待たされるのが ふつうだ。主婦の 目は きびしいから\n味だけでなく 店の いすや テーブル、花など みんな 大切だ。それらが よければ\n待たされる ことは 少しも 気に ならないのだ。\n\n主婦：\nhousewife\n\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\nどこが\nどこか\n\nどこも\nどこに\n\n問題\n「よかった。食べられない ところだった。」と 言ったのは なぜですか。\n\nおおぜいの 人が ならんで いたからです。\n\n店の 人が 「きょうは ここまで。」と 言ったからです。",
+    "translation_vi": "「きょうは ここまで。」と 書かれた 木が 私たちの 前に おかれた からで\nす。\n\n「きょうは ここまで。」と 書かれた 木が 私たちの すぐ 後ろに おかれたか\nらです。\n\n問題\nなぜ 主婦は 昼ご飯に\n千円 使いますか。\n\nその 日\n千円 使う ために いつもは 安い 物を 食べて いるからです。\n\nたまに 外で 食事を するのだから 高くても いいと 考えるからです。\n\n外での 食事は 高いのが ふつうだからです。\n\nコンピューターで さがすと やすい ところが ないからです。\n\n問題\n正しいのは どれですか。\n\nおいしい ものを 食べる ために ならぶ ことは よく ある ことです。\n\n人が ならんで いる 店は おいしいですが 高いです。\n\n昼ご飯が\n千円も する 店の きゃくは 主婦しか いません。\n\n主婦が 行く 店は 高いですが おいしいです。\n\nNhà hàng\n\nCó một cửa hàng nổi tiếng ngon và rẻ mà tôi thường hay cùng bạn đến. Mọi người xếp\n\nhàng khoảng 20m trước cửa hàng. Người trong cửa hàng nhanh chóng đi ra mang theo\n\nmột tấm gỗ để sau 5 người chúng tôi có viết: “Hôm nay dừng đến đây”. Bạn tôi thở phào:\n\n“May quá. Họ không thể ăn ở đây rồi”. Vì nó gần công ty tôi đang làm việc nên cũng có rất\n\nnhiều người. Mọi người đều đã quen với việc chờ rồi nên đều đứng chờ mà không nói\n\nchuyện gì. Tôi đang nghĩ sao mãi mà không mang thức ăn vào, chúng tôi đã vào được\n\nkhoảng 20 phút rồi. Ngay lập tức lúc đó thức ăn được mang tới. Thức ăn vừa rẻ, vừa\n\nngon nên tôi không thể nào từ từ ăn được.\n\nNhững nhà hàng tôi và bạn tôi hay đến ở đâu cũng đông nghẹt những người vợ. Vì bữa\n\ntrưa nào cũng mất khoảng 5000 Yên nên việc ăn với nhân viên văn phòng là quá cao. Do\n\nđó, hàng ngày họ vào chỉ để uống cà phê với 1000 Yên. Vì những người vợ thỉnh thoảng\n\nmới đến đó, nên họ nghĩ cao một chút như vậy cũng không sao. Họ đã chọn món bằng\n\nmáy tính ở một cửa hàng có vẻ ngon. Những cửa hàng ngon thường rất đông khách nên",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 38,
+    "level": "N3",
+    "title": "thông thường họ phải đợi khoảng 30 phút nếu muốn đặt trước. Vì trong con mắt khắt khe",
+    "passage_jp": "thông thường họ phải đợi khoảng 30 phút nếu muốn đặt trước. Vì trong con mắt khắt khe\n\ncủa những người vợ, không chỉ có vị mà tất cả những thứ như bàn, ghế, hoa đều rất quan\n\ntrọng. Vì vậy, họ cảm thấy nếu tốt thì phải chờ một chút cũng không sao.\n\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào trong ngoặc.\n\n1 どこが Ở đâu 2 どこか Ở đâu đó\n\n3 どこも Ở đâu cũng 4 どこに Ở nơi nào\n\n問題\n「よかった。食べられない ところだった。」と 言ったのは なぜですか。\n\nTại sao lại nói là \"May quá. Sém chút nữa là không thể ăn được rồi.\"\n\nおおぜいの 人が ならんで いたからです。\n\nVì có nhiều người đang xếp hàng.\n\n店の 人が 「きょうは ここまで。」と 言ったからです。\n\nNgười của cửa hàng nói rằng \"Hôm nay đến đây thôi.\"\n\n「きょうは ここまで。」と 書かれた 木が 私たちの 前に おかれた からで\nす。\n\nVì cây có dòng chữ \"Hôm nay đến đây thôi.\" đặt trước chúng tôi.\n\n「きょうは ここまで。」と 書かれた 木が 私たちの すぐ 後ろに おかれたか\nらです。\n\nVì cây có dòng chữ \"Hôm nay đến đây thôi.\" đặt ngay sau chúng tôi.\n\n問題\nなぜ 主婦は 昼ご飯に\n千円 使いますか。\n\nTại sao các bà nội trợ dùng 5000 yen để ăn trưa?\n\nその 日\n千円 使う ために いつもは 安い 物を 食べて いるからです。\n\nVì lúc nào cũng ăn những món rẻ để dùng 5000 yen cho ngày hôm đó.\n\nたまに 外で 食事を するのだから 高くても いいと 考えるからです。\n\nVì ít khi ăn ở ngoài nên nghĩ rằng mắc chút cũng không sao.\n\n外での 食事は 高いのが ふつうだからです。\n\nĂn ở ngoài thì mắc là chuyện binh thường.\n\nコンピューターで さがすと やすい ところが ないからです。\n\nVì nếu tìm bằng máy tính thì không có chỗ nào rẻ.\n\n問題\n正しいのは どれで\n​\nすか。\n\nCâu nào là đúng?\n\nおいしい ものを 食べる ために ならぶ ことは よく ある ことです。\n\nThường phải xếp hàng để ăn thức ăn ngon.\n\n人が ならんで いる 店は おいしいですが 高いです。\n\nCửa hàng mà người người xếp hàng thì ngon nhưng mà mắc.",
+    "translation_vi": "昼ご飯が\n千円も する 店の きゃくは 主婦しか いません。\n\nKhách hàng của các tiệm có bữa ăn trưa tới 5000 yên chỉ là các bà nội trợ.\n\n主婦が 行く 店は 高いですが おいしいです。\n\nCác cửa hàng mà các bà nội trợ đi thì mắc nhưng ngon.\n\n自転車」\n\n自転車は べんりで 空気も よごさないです。むかし 中国へ 行った とき、自転車\nが 多いので おどろいた ことが あります。しかし 自転車と いえば、オランダを\nわすれては いけません。オランダは 世界で いちばんの 自転車国なのです。国の\n広さも 人口も、日本の\n％ぐらいしか、ありませんが、\n人が どれだけ 自転車\nを 持って いるかを 見ても 自転車用の 道の 長さを 考えても 世界一だそうで\nす。国が どこでも 自転車を りようしやすいように できて いる ことが 大きい\nようです。\n\nオランダでは 電車は 自転車を 乗せられるように なって います。また 駅も 自\n転車が 通れるように なって います。それに 自転車で 会社に 通うと、お金が\nもらえると いう 話です。\n\n日本でも 自転車を りようする 人は 多いですが、いろいろな 問題が 生まれて\nいます。たとえば 止めては いけない 駅の 前の 道に、自転車が いっぱい おか\nれて じゃまに なって います。また 自転車用の ための 道が ほとんど ないの\nで 道を 歩いて いる 人に あぶないし じゃまにも なって います。\n\n「自転車に もっと 乗ろう。」と 言う 声が あがって いますが、（ ）りよ\nうする 人は ふえないでしょう。\n\n​\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\nそれだけでは\n\nそれでも\n\nそればかりは\n\nそれにしても\n\n問題\nどうして オランダでは 自転車を りようする 人が 多いのですか。\n\n自転車は お金が かからないからです。",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 39,
+    "level": "N3",
+    "title": "自転車を りようしやすいように 国 全体が つくられて いるからです。",
+    "passage_jp": "自転車を りようしやすいように 国 全体が つくられて いるからです。\n\n自転車の 道が あるので どこへでも 何よりも 早く 行けるからです。\n\n自転車の ほうが ほかの 物より べんりだからです。\n\n問題\n日本の 問題は 何ですか。\n\n自転車を りようする 人が ふえない ことです。\n\n自転車を りようする 人が 多すぎる ことです。\n\n自転車を りようしても お金を もらえない ことです。\n\n自転車を りようが ほかの 人の じゃまに なって いる ことです。\n\n問題\n自転車について 何と 言って いますか。\n\n自転車を もっと 使った ほうが いいと 言う 意見が あります。\n\nオランダが 世界で いちばん 自転車が あります。\n\n日本には 自転車の ための 道が ぜんぜん ありません。\n\n日本は 自転車を へらせば 問題が なくなります。\n\nXe đạp\n\nXe đạp rất tiện lợi và cũng không làm bẩn không khí. Ngày xưa, khi đi đến Trung Quốc, tôi\n\nđã rất ngạc nhiên vì có rất nhiều xe đạp. Nhưng, nếu nói đến xe đạp thì không thể không\n\nkể đến Hà Lan. Hà Lan là đất nước sử dụng xe đạp nhiều nhất thế giới. Chiều rộng hay\n\ndân số của nước này chỉ bằng khoảng 10% so với Nhật Bản nhưng ở đây là một thế giới\n\nmà người ta cân nhắc về chiều dài của những đường sử dụng xe đạp, khi nhìn ta cũng sẽ\n\nthấy mỗi người dù là ai cũng mang theo một chiếc xe đạp. Ở bất cứ đâu trong đất nước\n\nngười ta cũng có thể dễ dàng sử dụng xe đạp.\n\nỞ Hà Lan, người ta có quy định có thể cho xe đạp lên tàu điện. Ngoài ra, xe đạp cũng có\n\nthể đi qua nhà ga. Hơn nữa, nếu họ đi làm bằng xe đạp, có chuyện nói rằng họ có thể\n\nđược nhận tiền.\n\nỞ Nhật Bản, cũng có nhiều người sử dụng xe đạp, nhưng nó sinh ra nhiều vấn đề. Ví dụ\n\nnhư ở con đường phía trước nhà ga không cho dừng xe nên xe đạp xếp đầy gây cản trở.\n\nHơn nữa, vì hầu như không có những con đường dùng riêng cho xe đạp nên sẽ gây cản",
+    "translation_vi": "trở và nguy hiểm cho những người đi bộ trên đường.Đã có phong trào mọi người lên tiếng\n\nkêu gọi “Hãy sử dụng xe đạp nhiều hơn nữa”, chuyện đó có lẽ sẽ không chỉ làm tăng\n\nthêm một người sử dụng.\n\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào dấu ngoặc.\n\nそれだけでは\n\nChỉ bấy nhiêu\n\nそれでも\n\nDù vậy\n\nそればかりは\n\nChỉ có vậy\n\nそれにしても\n\nDù cho có làm vậy\n\n問題\nどうして オランダでは 自転車を りようする 人が 多いのですか。\n\nTại sao ở Hà Lan có nhiều người sử dụng xe đạp?\n\n自転車は お金が かからないからです。\n\nVì xe đạp không tốn tiền.\n\n自転車を りようしやすいように 国 全体が つくられて いるからです。\n\nVì cả nước được xây dựng để cho có thể sử dụng xe đạp một cách dễ dàng.\n\n自転車の 道が あるので どこへでも 何よりも 早く 行けるからです。\n\nVì có đường cho xe đạp nên đi đến đâu cũng có thể đi sớm hơn bất cứ phương tiện nào.\n\n自転車の ほうが ほかの 物より べんりだからです。\n\nVì xe đạp tiện lợi hơn các phương tiện khác.\n\n問題\n日本の 問題は 何ですか。\n\nVấn đề ở Nhật là gì?\n\n自転車を りようする 人が ふえない ことです。\n\nNgười sử dụng xe đạp không tăng lên.\n\n自転車を りようする 人が 多すぎる ことです。\n\nNgười sử dụng xe đạp quá nhiều.\n\n自転車を りようしても お金を もらえない ことです。\n\nDẫu có sử dụng xe đạp cũng không thể nhận tiền.\n\n自転車を りようが ほかの 人の じゃまに なって いる ことです。\n\nViệc sử dụng xe đạp sẽ gây phiền phức cho người khác.\n\n問題\n自転車について 何と 言って いますか。\n\nNói gì về xe đạp?\n\n自転車を もっと 使った ほうが いいと 言う 意見が あります。\n\nCó ý kiến cho rằng nên sử dụng xe đạp nhiều hơn nữa.",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 40,
+    "level": "N3",
+    "title": "オランダが 世界で いちばん 自転車が あります。",
+    "passage_jp": "オランダが 世界で いちばん 自転車が あります。\n\nHà Lan có xe đạp nhiều nhất trên thế giới.\n\n日本には 自転車の ための 道が ぜんぜん ありません。\n\nỞ Nhật hoàn toàn không có đường dành cho xe đạp.\n\n日本は 自転車を へらせば 問題が なくなります。\n\nNhật Bản nếu giảm lượng xe đạp thì vấn đề sẽ không còn nữa.\n\n歩く」\n\nわかい ころ 歩くのが（ ）だった。特別な 場所を 歩くのでは ない。どこか\nへ 行かなければ ならない ときに よく\nつ 前の 駅で おりた。そして 地図\nを 見ながら 歩く。とちゅうで てらや じんじゃ、公園などが あったら よって\nみるのだ。\n\nある日 入った 小さな てらの 池で\n\n古代ハスが さいて いるのを 見つけた。\n話には 聞いて いたが、その てらにも あるとは 知らなかった。ほかの 人も 知\nらないに ちがいなかった。前から 見たいと 思って いたので とても うれしかっ\nた。\n\n家に 帰ってから 歩いた 道を 思い出しながら えんぴつで 赤い 色を ぬるのも\n楽しみだった。私が 用事が ある ところは ほとんどが 東京の 中だったから、\n東京の 地図が ほとんど 歩く なった。\n\nいちばん 遠くまで 歩いて 行ったのは 私が\nさいの ときだった。友だちと\n鎌倉まで 歩く ことに なった。 夜の\n時に 家を 出て、はじめは 走るよう\nに 歩いて いった。これなら かんたんに 着けそうだと 思ったが、まちがいだっ\nた。鎌倉は 私の 家から\nキロ以上も あったので だんだん つかれて きた。\n広い 道の はじを 歩くのだが、車は 切れる ことなく 走って いくから 空気が\n悪い。\n％ほど 歩いた ところで つかれて 休みたく なった。道に すわって\n休んだ 後、歩こうと したら 足が 動かない。ふつうに 歩けるように なるまで\n何分も かかった。こんな ことは はじめての けいけんだった。ほんとうに つか\nれて いる ときは、すわっては だめだと 分かった。その 後は 立って 休む こ\nとに した。鎌倉に 着く 前は 少し 道が 上って それから 下がって いる。つ\nかれて いたので 上って 行くのは たいへんだった。それでも とちゅうで 止めな\nいで 鎌倉まで 歩いた。\n時間くらい かかり、着いた ときは お昼に なって\nいた。\n\n今は 場所を のんびり 歩く。にわに うえられて いる 花や 木を 見ながら 歩\nくのが 楽しみに なって いる。\n\n古代ハス：\n2000\n年前のハス（\nlotus\n）",
+    "translation_vi": "​\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\nしゅみ\nきょうみ\n\nあそび\nゆめ\n\n問題\nわかい ころ どの ような 歩き方を して いましたか。\n\nじんじゃや てらに 行く ために 歩きました。\n\n特に どこに 行くか きめないで 歩きました。\n\n有名な 場所へ 行く ために 歩きました。\n\n有名な 物を さがす ために 歩きました。\n\n問題\n鎌倉まで 歩いた ときの けいけんは どれですか。\n\n半分 歩いたら もう つかれて 歩けなく なって きました。\n\n車と 同じ 道を 歩いたので 空気も 悪いし あぶなかったです。\n\nすわる ことも できないほど つかれたので 立って 休みました。\n\nつかれても 歩きつづけたので お昼には 鎌倉へ 着きました。\n\n問題\n歩く ことについて 何と 言って いますか。\n\nわかい ころは 地図に 赤い いろを ぬる ために 歩いて いました。\n\nどこかへ 行く ときは いつも 一つ 前の 駅で おりて いました。\n\n今は むかしと ちがって 近所の さんぽを して います。\n\nわかい ころは 鎌倉など 遠い ところへ 行く ことが 多かったです。",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 41,
+    "level": "N3",
+    "title": "問題",
+    "passage_jp": "問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào trong ngoặc.\n\nしゅみ\n\nsở thích\n\nきょうみ\n\nhứng thú, quan tâm\n\nあそび\n\ntrò chơi\n\nゆめ\n\ngiấc mơ\n\n問題\nわかい ころ どの ような 歩き方を して いましたか。\n\nHồi còn trẻ thường đi bộ như thế nào?\n\nじんじゃや てらに 行く ために 歩きました。\n\nĐi bộ đến chùa chiền, điện thờ.\n\n特に どこに 行くか きめないで 歩きました。\n\nĐi bộ mà không tính trước rằng mình sẽ đi đâu cả.\n\n有名な 場所へ 行く ために 歩きました。\n\nĐi bộ đến những nơi nổi tiếng.\n\n有名な 物を さがす ために 歩きました。\n\nĐi bộ để tìm những thứ nổi tiếng.\n\n問題\n鎌倉まで 歩いた ときの けいけんは どれですか。\n\nĐâu là trải nghiệm khi đi bộ đến Kamakura?\n\n半分 歩いたら もう つかれて 歩けなく なって きました。\n\nĐi bộ được một nửa chặng đường thì mệt nên không thể đi tiếp được nữa.\n\n車と 同じ 道を 歩いたので 空気も 悪いし あぶなかったです。\n\nVì đi bộ trên đường ô tô chạy nên không khí không tốt và nguy hiểm nữa.\n\nすわる ことも できないほど つかれたので 立って 休みました。\n\nVì mệt đến độ không thể ngồi được nên đã đứng nghỉ ngơi.\n\nつかれても 歩きつづけたので お昼には 鎌倉へ 着きました。\n\nVì dẫu có mệt cũng vẫn tiếp tục đi bộ nên đã đến Kamakura vào buổi trưa.\n\n問題\n歩く ことについて 何と 言って いますか。",
+    "translation_vi": "Nói gì về việc đi bộ?\n\nわかい ころは 地図に 赤い いろを ぬる ために 歩いて いました。\n\nHồi còn trẻ đi bộ để tô màu đỏ vào bản đồ.\n\nどこかへ 行く ときは いつも 一つ 前の 駅で おりて いました。\n\nKhi đi đâu đó lúc nào cũng xuống trước một nhà ga.\n\n今は むかしと ちがって 近所の さんぽを して います。\n\nKhác với ngày xưa, bây giờ chì tản bộ những nơi gần.\n\nわかい ころは 鎌倉など 遠い ところへ 行く ことが 多かったです。\n\nHồi trẻ nhiều lần đi những nơi xa như Kamakura.\n\nけんか」\n\nある日「おばちゃん、\nA\nくんが けんかして いるよ。」と 近所の 子どもが よびに\nきた。急いで 行って みると、近くの 公園で むすこ\nA\nが 友だちの\nB\nくんと\n\n殴りあって いた。そこへ\nB\nくんの おかあさんも 来た。\n\n「どうしましょう。」\n\n「止めましょうか。」\n\n「（ ）おきましょう。けんかも いい けいけんだから。」\n\n「そうね。殴られたら いたいって 分かるでしょう。」\n\n「止めるまで 待って いましょう。」\n\nでも\n人の けんかは なかなか 終わらなかった。\n\n「まだ つづけるのかしら。」\n\n「ほんとうに\n…\n。」\n\n道を 通る 人たちは みんな「けんかを 止めなくて いいの。」「けんかを 止めさ\nせたら。」と いうような 顔を して 私たちを 見て いた。\n\nその うちに\nB\nくんが\nA\nの はなを 殴った ために ちが 出て きた。これには\n\n人とも びっくりしたようだった。そして けんかは 終わった。\n\nつぎの 日 学校へ 行ったら、先生に「けんかは まけるが かち。」と 言われて\n人とも おこられたと\nA\nが 言って いた。\n\nあのとき\nA\nは 小学\n年だった。けんかを 止めた ほうが よかったのかどうか 分\nからない。その後、\nA\nが あんな ひどい けんかを した ことは ない。\n\n殴る：\nhit/punch",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 42,
+    "level": "N3",
+    "title": "問題",
+    "passage_jp": "問題\n（ ）の 中に てきとうな 言葉を 入れなさい。\n\nやって\nやられて\n\nやらせて\nやらさせて\n\n問題\nけんかについて どんな 意見が ありますか。\n\n二人の おかあさんは けんかは もっと した ほうが いいと いう 意見です。\n\n先生は けんかを するのは だめだと いう 意見です。\n\nけんかを 見た 人たちは けんかを 止めさせない 人の ほうが 悪いと いう\n意見です。\n\nおかあさんは けんかに かった ほうが いいと いう 意見です。\n\n問題\nけんかが 終わったのは なぜですか。\n\nおかあさんが 止めたからです。\n\nB\nくんが けがを したからです。\n\n殴られて いたくて びっくりしたからです。\n\nA\nくんの はなから ちが 出たからです。\n\n問題\nどちらが けんかに かちましたか。\n\nかった 人は いませんでした。\n\nA\nくんが かちました。\n\nB\nくんが かちました。",
+    "translation_vi": "まけた 人が かちました。\n\n「けんか」\nCãi nhau\n\nある日「おばちゃん、\nA\nくんが けんかして いるよ。」と 近所の 子どもが よびに\nきた。 Một ngày nọ, đứa trẻ hàng xóm đến gọi \"Cô ơi, bạn A đang cãi nhau đấy ạ.\"\n\n急いで 行って みると、近くの 公園で むすこ\nA\nが 友だちの\nB\nくんと\n\n殴りあっ\nて いた。 Tôi vội vàng đến thử xem thì thằng A, con trai tôi, đang đánh nhau với thằng B,\n\nbạn của nó, ở công viên gần đó.\n\nそこへ B くんの おかあさんも 来た。 Mẹ của thằng B cũng đến đó nữa.\n\n「どうしましょう。」\n\"Làm sao đây.\"\n\n「止めましょうか。」 \"Tôi sẽ ngăn chúng lại nhé.\"\n\n「（ ）おきましょう。けんかも いい けいけんだから。」 \"Hãy ( ) trước. Vì\n\ncãi nhau cũng là trải nghiệm tốt mà.\"\n\n「そうね。殴られたら いたいって 分かるでしょう。」 \"Ừ nhỉ, chắc nó biết rằng bị đánh\n\nthì sẽ đau\"\n\n「止めるまで 待って いましょう。」 \"Chúng ta hãy chờ đến khi chúng dừng lại.\"\n\nでも\n人の けんかは なかなか 終わらなかった。\n\n\"Nhưng mà hai đứa cãi nhau thì sẽ khó kết thúc lắm.\"\n\nまだ つづけるのかしら。」 \"Nó vẫn sẽ tiếp tục sao.\"\n\n「ほんとうに … 。」 \"Thật sự thì...\"\n\n道を 通る 人たちは みんな「けんかを 止めなくて いいの。」「けんかを 止めさせ\nたら。」と いうような 顔を して 私たちを 見て いた。 Những người đi đường\n\nnhìn chúng ta với vẻ mặt như muốn nói \"Không ngăn nó cãi nhau cũng được sao?\" \"Sao\n\nkhông cản chúng cãi nhau nhỉ.\"\n\nその うちに\nB\nくんが\nA\nの はなを 殴った ために ちが 出て きた。\nLúc đó thì\n\nthằng B đánh mũi thằng A nên chảy máu.\n\nこれには 2 人とも びっくりしたようだった。 Cả hai đứa nó dường như sẽ kinh ngạc với\n\nchuyện này.\n\nそして けんかは 終わった。 Và tụi nó cãi nhau cũng xong.\n\nつぎの 日 学校へ 行ったら、先生に「けんかは まけるが かち。」と 言われて\n人とも おこられたと A が 言って いた。 Ngày hôm sau đến trường thằng A nói rằng bị\n\nthầy cô bảo là \"trong cãi nhau thì thua tức là thắng.\" và cả hai đều bị tức giận.\n\nあのとき A は 小学 2 年だった。 Khi đó, A là học sinh lớp hai tiểu học.\n\nけんかを 止めた ほうが よかったのかどうか 分からない。 Không biết có nên ngừng\n\ncãi nhau hay không.\n\nその後、 A が あんな ひどい けんかを した ことは ない。 Sau đó thằng A chưa\n\ntừng cãi nhau kinh khủng như thế.",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 43,
+    "level": "N3",
+    "title": "殴る：",
+    "passage_jp": "殴る：\nhit/punch\n\n問題\n（ ）の 中に てきとうな 言葉を 入れなさい。\n\nĐiển từ thích hợp vào dấu ngoặc.\n\nやって\n\nlàm\n\nやられて\n\nbị làm\n\nやらせて\n\nđể cho làm\n\nやらさせて\n\nđể bị làm\n\n問題\nけんかについて どんな 意見が ありますか。\n\nCó những ý kiến như thế nào về cãi nhau?\n\n二人の おかあさんは けんかは もっと した ほうが いいと いう 意見です。\n\nHai bà mẹ có ý kiến rằng nên cãi nhau nhiều hơn nữa.\n\n先生は けんかを するのは だめだと いう 意見です。\n\nThầy cô có ý kiến rằng không được cãi nhau.\n\nけんかを 見た 人たちは けんかを 止めさせない 人の ほうが 悪いと いう\n意見です。\n\nCó ý kiến rằng những người thấy cãi nhau mà không ngăn sẽ xấu.\n\nおかあさんは けんかに かった ほうが いいと いう 意見です。\n\nCó ý kiến rằng nên thắng trong cãi nhau.\n\n問題\nけんかが 終わったのは なぜですか。\n\nTại sao cãi nhau kết thúc?\n\nおかあさんが 止めたからです。\n\nVì các bà mẹ ngăn lại.\n\nB\nくんが けがを したからです。\n\nVì bạn B bị thương.\n\n殴られて いたくて びっくりしたからです。\n\nVì bị đánh đau nên ngạc nhiên.\n\nA\nくんの はなから ちが 出たからです。",
+    "translation_vi": "Vì bạn A chảy máu mũi.\n\n問題\nどちらが けんかに かちましたか。\n\nAi thắng trong cãi nhau?\n\nかった 人は いませんでした。\n\nKhông có người thắng.\n\nA\nくんが かちました。\n\nBạn A thắng.\n\nB\nくんが かちました。\n\nBạn B thắng.\n\nまけた 人が かちました。\n\n仕事と 子ども」\n\nわかい ころから 何度も 仕事を かえて きた。どの 仕事も やめたく なかった\nが、やめなければ ならなかった。考えて みると、子どもを うむ ときには かなら\nず 仕事を やめなければ ならなかった。働きながら 子どもを うめる 社会では\nなかったからだ。そのころにも、子どもを うむ 人には 休みを あげなければ なら\nないと いう\n\n法律は あったが、やくに 立たなかった。会社を 休むと ほかの\n人が もっと いそがしく なるので 休めなかったのだ。私だけでなく、多くの 女の\n人が こうして 会社を やめて いった。\n\n今、日本では 毎年 うまれる 子どもが 少なく なって きて いる。子どもを う\nむ ために 会社を やめる 女の 人は 少なく、はんたいに 子どもを うむのを\nやめて しまうらしい。だから しょうらい（ ）と 言って みんなが しんぱい\nして いる。\n\n子どもを うむ ことで 止めなければ ならない ことや できない ことが たくさ\nん あったり せいかつに こまったり するので あれば だれも 子どもを うみた\nくない。法律だけで なく 社会を かえなければ 子どもは けっして ふえないだろ\nう。\n\n法律：\nlaw\n\n​\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\n子どもが いなく なった\n\n働く 人が 少なく なる\n\n年 とった 人が 多い",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 44,
+    "level": "N3",
+    "title": "働いて いる 人が いなく なる",
+    "passage_jp": "働いて いる 人が いなく なる\n\n​\n問題\nこの 人は なぜ 何度も 仕事を かえたのですか。\n\n子どもを うむ ためです。\n\n働きながら 子どもを そだてる ことは できないと 思ったからです。\n\n会社から うんでは いけないと 言われたからです。\n\nいろいろな 仕事を したかったからです。\n\n​\n問題\nこの 人が わかい ころは どんな 社会でしたか。\n\n子どもが たくさん いたので うむ ための 休みが とりにくかった。\n\n子どもを うむ 人は 会社を やめる ことに なって いた。\n\n子どもを うむ ための 休みは 会社には なかった。\n\n子どもを うむ ために 会社を やめる 人が おおぜい いた。\n\n問題\nこれから どう したら いいと 言って いますか。\n\n休みを とりやすく するなど 社会を かえなければ ならないと 言って いま\nす。\n\n法律を きびしく しなければ ならないと 言って います。\n\n子どもは 社会で そだてなければ ならないと 言って います。\n\n子どもを うみたい 人が 社会を かえなければ ならないと 言って います。",
+    "translation_vi": "「仕事と 子ども」\n\nCông việc và con cái\n\nわかい ころから 何度も 仕事を かえて きた。\n\nTừ hồi còn trẻ tôi đã nhiều lần thay đổi công việc.\n\nどの 仕事も やめたく なかったが、やめなければ ならなかった。\n\nCông việc nào tôi cũng không muốn bỏ nhưng tôi phải bỏ nó.\n\n考えて みると、子どもを うむ と\n\nきには かならず 仕事を やめなければ ならな\nかった。\n\nThử suy nghĩ thì thấy rằng khi sinh em bé thì nhất định phải nghỉ làm.\n\n働きながら 子どもを うめる 社会では なかったからだ。\n\nVì không phải là xã hội có thể vừa sinh con vừa làm việc được.\n\nそのころにも、子どもを うむ 人に\n\nは 休みを あげなければ ならないと いう\n\n法\n律は あったが、やくに 立たなかった。\n\nKhi đó cũng có pháp luật phải cho những người sinh em bé được nghỉ, nhưng không ích lợi\n\ngì.\n\n会社を 休むと ほかの 人が もっと いそがしく なるので\n\n休めなかったのだ。\n\nVì nếu nghỉ làm thì những người khác sẽ bận thêm nữa nên tôi không thể nghỉ.\n\n私だけでなく、多くの 女の 人が こうして 会社を やめて いった。\n\nKhông chỉ có tôi mà nhiều phụ nữ nghỉ làm bằng cách này.\n\n今、日本では 毎年 うまれる 子どもが 少なく なって きて いる。\n\nHiện tại, ở Nhật số trẻ được sinh ra mỗi năm đang giảm đi.\n\n子どもを うむ ために 会社を やめる 女の 人は 少なく、はんたいに 子どもを\nうむのを やめて しまうらしい。\n\nÍt phụ nữ nghỉ làm để sinh em bé, mà ngược lại, dường như họ đã ngừng việc sinh con.\n\nだから しょうらい（ ）と 言って みんなが しんぱいして いる。\n\nVì vậy mọi người đều lo lắng nói rằng tương lai ( ).\n\n子どもを うむ ことで 止めなければ ならない ことや できない ことが たくさん\nあったり せいかつに こまったり するので あれば だれも 子どもを うみたくな\nい。\n\nNếu như vì chuyện sinh con mà có nhiều chuyện phải từ bỏ, nhiều điều không thể làm, trở\n\nngại cho cuộc sống thì chẳng ai muốn sinh con cả.\n\n法律だけで なく 社会を かえなければ 子どもは けっして ふえないだろう。",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 45,
+    "level": "N3",
+    "title": "Nếu thay đổi cả pháp luật và xã hội thì chắc có lẽ trẻ em sẽ không tăng lên.",
+    "passage_jp": "Nếu thay đổi cả pháp luật và xã hội thì chắc có lẽ trẻ em sẽ không tăng lên.\n\n題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào dấu ngoặc.\n\n子どもが いなく なった\n\nKhông có trẻ em nữa.\n\n働く 人が 少なく なる\n\nSố người làm sẽ giảm đi.\n\n年 とった 人が 多い\n\nNhiều người cao tuổi.\n\n働いて いる 人が いなく なる\n\nKhông có người làm việc nữa\n\n問題\nこの 人は なぜ 何度も 仕事を かえたのですか。\n\nTại sao người này thay đổi công việc nhiều lần?\n\n子どもを うむ ためです。\n\nVì sinh con.\n\n働きながら 子どもを そだてる ことは できないと 思ったからです。\n\nVì nghĩ rằng không thể vừa nuôi dạy con vừa đi làm được.\n\n会社から うんでは いけないと 言われたからです。\n\nVì bị công ty bảo rằng không được phép sinh con.\n\nいろいろな 仕事を したかったからです。\n\nVì muốn làm nhiều việc.\n\n問題\nこの 人が わかい ころは どんな 社会でしたか。\n\nLúc người này còn trẻ thì xã hội như thế nào?\n\n子どもが たくさん いたので うむ ための 休みが とりにくかった。\n\nVì có nhiều trẻ em nên khó được nghỉ để sinh con.\n\n子どもを うむ 人は 会社を やめる ことに なって いた。\n\nNgười sinh con theo quy định sẽ nghỉ làm.\n\n子どもを うむ ための 休みは 会社には なかった。\n\nViệc nghỉ làm đê sinh con không có trong công ty.",
+    "translation_vi": "子どもを うむ ために 会社を やめる 人が おおぜい いた。\n\nCó nhiều người nghỉ làm để sinh con.\n\n問題\nこれから どう したら いいと 言って いますか。\n\nNói rằng từ bây giờ nên làm gì?\n\n休みを とりやすく するなど 社会を かえなければ ならないと 言って いま\nす。\n\nPhải thay đổi xã hội để có thể dễ lấy ngày nghỉ.\n\n法律を きびしく しなければ ならないと 言って います。\n\nPhải làm luật thật nghiêm khắc.\n\n子どもは 社会で そだてなければ ならないと 言って います。\n\nPhải nuôi trẻ em trong xã hội.\n\n子どもを うみたい 人が 社会を かえなければ ならないと 言って います。\n\nNgười muốn sinh con phải thay đổi xã hội.\n\nロボット」\n\n世界で いちばん ロボットを 使って いる 国は 日本です。また 日本では ロ\nボットの 研究も さかんです。ほとんどの ロボット（ ）で 働いて います。\n自動車などを 作ったり 物を 入れたり つつんだり いろいろな ことを して い\nます。けれども これが ロボットだと 言われても きかいにしか 見えません。人の\nかたちを して いないからです。私たちが 考える ロボットは、まんがの 中で\n見られるように、人の かたちを して いる ものです。\n\n立って 歩ける ロボットが 生まれたのは\n1996\n年です。今では ぎじゅつが 進ん\nだので、うけつけで あんないする ことが できる ロボットも います。場所を 聞\nくと、行き方を 正しく 答えて くれます。へんな 質問を しても、それに 合わせ\nた 答えが かえって きます。だんだん ロボットが\n\n人間に 近く なって いま\nす。\n\n生活する 中で 使われる ロボットも あります。何か するのを 手つだって くれ\nます。しょうらい、工場でも 家の 中でも、ロボットが 何でも して くれるように\nなって、人は 働らなくても すむかも しれません。\n\nロボット：\nrobot\n\n人間：人\n\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 46,
+    "level": "N3",
+    "title": "工場",
+    "passage_jp": "工場\n\n学校\n\nじむしょ\n\n家\n\n問題\n人間の かたちを した ロボットについて 何と 言って いますか。\n\nまだ まんがの 中で 見られるだけです。\n\n私たちが 考えて いるような ロボットです。\n\nきかいの ような かたちの ロボットより 進んでいます。\n\n人と 同じように 動けます。\n\n問題\nあんないロボットは どんな ことが できますか。\n\n行きたい 場所まで あんないして くれます。\n\nいろいろな 国の ことばが わかります。\n\n場所以外の ことを 聞いても 答えて くれます。\n\nしつれいな ことを きくと おこります。\n\n問題\nしょうらい ロボットと 人の かんけいは どう なりますか。\n\nロボットが いないと 生活が できなく なって しまいます。\n\nロボットは 自分で 働くように なります。",
+    "translation_vi": "ロボットが 働くので 工場や 家の 中に 人が いなく なります。\n\n多くの 仕事を ロボットが して くれるように なるでしょう。\n\n「ロボット」\n\nRobot\n\n世界で いちばん ロボットを 使って いる 国は 日本です。\n\nQuco61 gia sử dụng nhiều robot nhất thế giới là Nhật Bản.\n\nまた 日本では ロボットの 研究も さかんです。\n\nNgoài ra ở Nhật việc nghiên cứu robot cũng rất phát đạt.\n\nほとんどの ロボット（ ）で 働い\n\nて います。\n\nHầu hết robot đều làm việc ở ( ).\n\n自動車などを 作ったり 物を 入れたり つつんだり いろいろな ことを して いま\nす。\n\nChúng làm nhiều thứ như làm ô tô, bỏ đồ vào và gói lại.\n\nけれども これが ロボットだと 言われても きかいにしか 見えません。\n\nTuy nhiên mặc dù chúng được gọi lả robot nhưng tôi chỉ có thể thấy mấy móc thôi.\n\n人の かたちを して いないからです。\n\nVì chúng không có hình dạng của con người.\n\n私たちが 考える ロボットは、まんがの 中で 見られるように、人の かたちを して\n\nいる ものです。\n\nRobot mà chúng ta suy nghĩ là cái có hình dạng con người như những gì chúng ta có thề\n\nthấy trong manga.\n\n立って 歩ける ロボットが 生まれたのは\n1996\n年です。\n\nRobot có thể đứng và đi lại được sinh ra vào năm 1996.\n\n今では ぎじゅつが 進んだので、\n\nうけつけで あんないする ことが できる ロボッ\nトも います。\n\nBây giờ do kĩ thuật phát triển nên cũng có robot có thể hướng dẫn ở bàn tiếp tân.\n\n場所を 聞くと、行き方を 正しく 答えて くれます。\n\nKhi hỏi về nơi chốn thì chúng sẽ trả lời chính xác cách đi cho mình.\n\nへんな 質問を しても、それに\n\n合わせた 答えが かえって きます。\n\nCho dù câu hỏi có lạ thì chúng sẽ thay đổi câu trả lời cho phù hợp.\n\nだんだん ロボットが\n\n人間に 近く なって います。",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 47,
+    "level": "N3",
+    "title": "Robot đang dần gần giống với con người.",
+    "passage_jp": "Robot đang dần gần giống với con người.\n\n生活する 中で 使われる ロボットも あります。\n\nCũng có robot được dùng trong cuộc sống.\n\n何か するのを 手つだって くれます。\n\nChúng giúp chúng ta làm việc gì đó.\n\nしょうらい、工場でも 家の 中でも、ロボットが 何でも して くれるように なっ\nて、人は 働らなくても すむかも しれません。\n\nTương lai, dù ở nhà máy hay hộ gia đình, robot cũng có thể làm bất cứ việc gì, nên chắc có\n\nlẽ con người không cần làm cũng được.\n\n題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào dấu ngoặc.\n\n工場\n\nnhà máy\n\n学校\n\ntrường học\n\nじむしょ\n\nvăn phòng\n\n家\n\nnhà ở\n\n問題\n人間の かたちを した ロボットについて 何と 言って いますか。\n\nNói gì về robot có hình dạng con người.\n\nまだ まんがの 中で 見られるだけです。\n\nVẫn chỉ có thể nhìn thấy trong manga.\n\n私たちが 考えて いるような ロボットです。\n\nRobot như chúng ta đang nghĩ.\n\nきかいの ような かたちの ロボットより 進んでいます。\n\nTiến bộ hơn robot có hình dạng máy móc.\n\n人と 同じように 動けます。\n\nCó thể làm việc như con người.\n\n問題\nあんないロボットは どんな ことが できますか。\n\nRobot hướng dẫn có thể làm những việc như thế nào?\n\n行きたい 場所まで あんないして くれます。\n\nHướng dẫn những nơi mà mình muốn đi.",
+    "translation_vi": "いろいろな 国の ことばが わかります。\n\nHiểu được ngôn ngữ của nhiều nước.\n\n場所以外の ことを 聞いても 答えて くれます。\n\nDẫu có hỏi những thứ ngoài nơi chốn vẫn có thể trả lời.\n\nしつれいな ことを きくと おこります。\n\nNếu hỏi những điều thất lễ thì sẽ tức giận.\n\n問題\nしょうらい ロボットと 人の かんけいは どう なりますか。\n\nTương lai mối quan hệ giữa robot và con người sẽ như thế nào?\n\nロボットが いないと 生活が できなく なって しまいます。\n\nNếu không có robot thì không thể sống được.\n\nロボットは 自分で 働くように なります。\n\nRobot sẽ có thể tự mình làm việc.\n\nロボットが 働くので 工場や 家の 中に 人が いなく なります。\n\nVì robot làm việc nên không còn người ở nhà máy cũng như các hộ gia đình.\n\n多くの 仕事を ロボットが して くれるように なるでしょう。\n\nCó lẽ robot sẽ làm cho chúng ta được nhiều việc.\n\n働く 時間\n\nフランスでは\n週間に 働く 時間が\n時間だそうだ。働く 時間が 短いから、み\nどりが 多い いなかに 住む 人も ふえて きたと いう。ひまな 時間を 使って\n生活を 楽しんで いる 人々が おおぜい いる。休みの 日には テーブルや い\nす、たななどを 作ったり、にわに 花や 木を うえたり、子どもと あそんだり す\nる 時間が 十分に ある。しかし 働く 時間が 短い ことが、国の けいざいを\n悪くして いると 言われ始めた。そして、とうとう 今年から、会社が 働く 時間を\n長く できるように なった。しかし、働く 時間は なかなか 長く ならない。\n人々は ゆっくりと 生活する ことに なれて しまって いて、もう いそがしい\n生活は できなく なって いるからだ。一度 手に した せいかつを すてる こと\nは むずかしいのだ。\n\nフランスでは、つまも 働いて いる 場合が 多いそうだ。\n人では もらう お金が\n少なくて せいかつが たいへんでも\n人なら\n時間 働く ことに なり、十分\nせいかつできるのだ。わかい 人は もらう お金が 少しぐらい 少なくても、働く\n時間が 短い ほうが いいと いう 意見の 人が 多いらしい。\n\n日本では、\n週間に 働く 時間が\n時間だ。フランスと くらべて\n日に\n時間し\nか ちがわないでは ないかと 思うかも 知れない。しかし、\n時間しか 働いて\nいない 人は ほんとうに 少ない。日本では、\n\n残業が 多いのだ。また 残業代が\nなければ 生活が できないと いう 人も 多い。もっと 問題なのは お金を もら\nわない 残業や 時間が 長すぎる 残業だ。働きすぎて 体を こわした 人の 時間\nを しらべて みたら、おもてに 出ない 長い 残業時間が あったと いう ことも\nある。病気に なるだけでなく 死んで しまう ことも ある。会社に くらべて\n働く 人が よわすぎる。まず 残業の 問題から 何とか しなければ ならない。働",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 48,
+    "level": "N3",
+    "title": "く 人には 残業したら、その 分の お金も かならず はらわなければ ならない。",
+    "passage_jp": "く 人には 残業したら、その 分の お金も かならず はらわなければ ならない。\nこのような 問題が なくなって ほんとうに ゆっくりと せいかつできるように な\nる 日が 早く 来れば いいのだが。\n\n残業：\novertime work\n\n問題\n「一度 手に した せいかつ」とは どんな 生活ですか。\n\n休みの 日には にわに 花を うえる ことが できる せいかつです。\n\n会社から 遠くに 住む せいかつです。\n\nしゅみで いそがしい せいかつです。\n\nひまな 時間が たくさん ある せいかつです。\n\n問題\n「体に こわした」とは どんな ことですか。\n\n死んだと いう 意味です。\n\nけがを したと いう 意味です。\n\n病気に なったと いう 意味です。\n\n体が 動かなく なったと いう 意味です。\n\n問題\nフランスと 日本と どんな ちがいが ありますか。\n\n日本と ちがって フランスには 残業が ありません。\n\n働く 時間が\n日に\n時間だけ ちがうだけです。\n\nフランス人は\n人で 働いて\n人分の お金を もらえば いいと 考えて いま\nす。\n\n時間だけの ちがいだけでなく 日本には ほかにも 問題が あります。",
+    "translation_vi": "問題\n「この ような 問題」に 入らないのは どれですか。\n\n残業時間が 少なく なる ことです。\n\n残業しすぎて 体を こわす ことです。\n\n残業しないと せいかつできない ことです。\n\n残業代が もらえない ことです。\n\n働く 時間 Thời gian làm việc\n\nフランスでは 1 週間に 働く 時間が 35 時間だそうだ。 Nghe nói ở bên Pháp thì thời\n\ngian làm việc một tuần là 35 giờ.\n\n働く 時間が 短いから、みどりが 多い いなかに 住む 人も ふえて きたと い\nう。 Vì thời gian làm việc ít nên người ta bảo rằng số người sống ở miền quê nhiều cây\n\nxanh tăng lên.\n\nひまな 時間を 使って 生活を 楽しんで いる 人々が おおぜい いる。 Nhiều\n\nngười tận hưởng cuộc sống bằng việc sử dụng thời gian rảnh rỗi.\n\n休みの 日には テーブルや いす、たななどを 作ったり、にわに 花や 木を う\n\nえ\nたり、子どもと あそんだり する 時間が 十分に ある。 Vào ngày nghỉ họ có đủ thời\n\ngian để chơi cùng con cái, trồng hoa, cây cối trong vườn, làm bàn ghế, tủ kệ.\n\nしかし 働く 時間が 短い ことが、国の けいざいを 悪くして いると 言われ始め\nた。 Tuy nhiên người ta bắt đầu nói rằng thời gian làm việc ngắn sẽ làm xấu nền kinh tế của\n\nquốc gia.\n\nそして、とうとう 今年から、会社が 働く 時間を 長く できるように なった。\nVà\n\ncuối cùng thì từ năm nay các công ty đã có thể tăng thời gian làm việc.\n\nしかし、働く 時間は なかなか 長く ならない。 Thế nhưng thời gian làm việc vẫn\n\nkhông tăng.\n\n人々は ゆっくりと 生活する ことに なれて しまって いて、もう いそがしい 生\n活は できなく なって いるからだ。 Bởi vì mọi người đã quen với cuộc sống thảnh thơi\n\nnên không thể sống một cuộc sống bận rộn hơn.\n\n一度 手に した せいかつを すてる ことは むずかしいのだ。 Việc vứt bỏ đi cuộc\n\nsống mà đã một lần có được thì thật khó khăn.\n\nフランスで は、つまも 働いて いる 場合が 多いそうだ。 Ở Pháp có nhiều trường\n\nhợp các bà vợ đi làm.",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 49,
+    "level": "N3",
+    "title": "人では もらう お金が 少なくて せいかつが たいへんでも",
+    "passage_jp": "人では もらう お金が 少なくて せいかつが たいへんでも\n人なら\n時間 働\nく ことに な り、十分 せいかつできるのだ。 Số tiền một người nhận được ít ỏi nên\n\nmặc dù cuộc sống khó khăn nhưng nếu đi đến quyết định là nếu hai người làm việc thì sẽ\n\nlàm 70 giờ, và cũng có thể sống đủ đầy.\n\nわかい 人は もらう お金が 少しぐらい 少なくても、働く 時間が 短い ほうが\nいいと いう 意見の 人が 多いらしい。 Dường như nhiều người giới trẻ có ý kiến rằng\n\nthời gian làm việc nên ngắn đi, dẫu là số tiền nhận được có ít chút đỉnh.\n\n日本では、 1 週間に 働く 時間が 40 時間だ。 Ở Nhật, thời gian làm việc một tuần là 40\n\ngiờ.\n\nフランスと くらべて\n日に\n時間しか ちがわないで\n\nは ないかと 思うかも 知れ\nない。 So với Pháp thì có lẽ chỉ chênh lệch 1 tiếng mỗi ngày thôi.\n\nしかし、 40 時間しか 働いて いない 人は ほんとうに 少ない。 Tuy nhiên ít người chỉ\n\nlàm 40 giờ lắm.\n\n日本では、\n\nまた 残業代が なければ 生活が できないと いう 人も 多い。 Cũng có nhiều\n\nngười nói rằng nếu không có tiền tăng ca thì không thể sống được.\n\nもっと 問題なのは お金を もらわない 残業や 時間が 長すぎる 残業だ。 Vấn đề\n\nnữa là tăng ca không có thêm tiền và tăng ca quá nhiều giờ.\n\n働きすぎて 体を こわした\n\n人の 時間を しらべて みたら、おもてに 出ない 長\nい 残業時間が あったと いう ことも ある。 Thử điều tra số thời gian của những\n\nngười tổn hại sức khoẻ vì làm việc quá sức, cũng có giờ tăng ca dài không thể hiện ra.\n\n病気に なるだけでなく 死んで しまう ことも ある。 Không chỉ có bệnh không thôi\n\nmà có khi còn tử vong nữa.\n\n会社に くらべて 働く 人が よわすぎる。 So với công ty thì người làm quá yếu.\n\nまず 残業の 問題から 何とか しなければ ならない。 Trước tiên mình phải làm điều\n\ngì đó từ vấn đề làm thêm.\n\n働く 人には 残業したら、その 分の お金も かならず はらわなければ ならない。\nNhất định phải trả phần tiền thêm cho người lao động nếu họ tăng ca.\n\nこのような 問題が なくなって ほんとうに ゆっくりと せいかつできるように なる\n日が 早く 来れば いいのだが。 Ngày mà vấn đề này không còn nữa và có thể sống\n\nthật sự thảnh thơi nếu đến sớm thì hay biết mấy.\n\n問題\n「一度 手に した せいかつ」とは どんな 生活ですか。\n\n\"Cuộc sống đã một lần có được\" là cuộc sống như thế nào?\n\n休みの 日には にわに 花を うえる ことが できる せいかつです。\n\nCuộc sống có thể trồng hoa trong vườn vào ngày nghỉ.\n\n会社から 遠くに 住む せいかつです。\n\nCuộc sống sống xa công ty.\n\nしゅみで いそがしい せいかつです。\n\nCuộc sống bận rộn vì những thú vui.\n\nひまな 時間が たくさん ある せいかつです。\n\nCuộc sống có nhiều thời gian rảnh rỗi.",
+    "translation_vi": "問題\n「体に こわした」とは どんな ことですか。\n\n\"Tổn hại sức khoẻ\" là việc như thế nào?\n\n死んだと いう 意味です。\n\nNghĩa là chết đi.\n\nけがを したと いう 意味です。\n\nNghĩa là bị thương.\n\n病気に なったと いう 意味です。\n\nNghĩa là bị bệnh.\n\n体が 動かなく なったと いう 意味です。\n\nNghĩa là cơ thể không cử động được.\n\n問題\nフランスと 日本と どんな ちがいが ありますか。\n\nPháp và Nhật Bản khác nhau chỗ nào?\n\n日本と ちがって フランスには 残業が ありません。\n\nKhác với Nhật Bản, ở Pháp không có tăng ca.\n\n働く 時間が\n日に\n時間だけ ちがうだけです。\n\nThời gian làm việc chỉ khác nhau mỗi ngày 1 tiếng.\n\nフランス人は\n人で 働いて\n人分の お金を もらえば いいと 考えて いま\nす。\n\nNgười Pháp nghĩ rằng hai người làm việc nhưng nhận phần tiền của một người.\n\n時間だけの ちがいだけでなく 日本には ほかにも 問題が あります。\n\nKhông chỉ khác nhau 1 giờ mà ở Nhật cũng có những vấn đề khác nữa.\n\n問題\n「この ような 問題」に 入らないのは どれですか。\n\nCái nào không thích hợp với vấn đề này?\n\n残業時間が 少なく なる ことです。\n\nThời gian tăng ca giảm đi.\n\n残業しすぎて 体を こわす ことです。\n\nTổn hại sức khoẻ do tăng ca quá nhiều.\n\n残業しないと せいかつできない ことです。\n\nNếu không tăng ca thì không thể sống được.\n\n残業代が もらえない ことです。\n\nKhông được nhận tiền tăng ca.",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 50,
+    "level": "N3",
+    "title": "図書館",
+    "passage_jp": "図書館」\n\n私は よく 駅の 近くの 図書館に 行きます。本を 借りる ことも ありますが、\nほとんど 新聞や ざっしを 読む ためです。日本の 新聞ばかりでなく 英語や 韓\n国語や 中国語などの 新聞が おいて ありますから、外国の人も 読みに 来ます。\n暑い 夏も すずしいし 寒い 冬も あたたかいですから、毎日の ように 図書館に\n来る 人も います。\n\n新聞や ざっしを 読む ための 場所には やわらかくて 気持ちが いい いすが\nおいて あります。でも いつ 行っても、ほとんど すわる ことは できません。い\nつも おじいさんたちが おおぜい すわって 新聞などを 読んで いるからです。図\n書館では ねては いけないのですが、そこには たまに 読みながら ねて しまって\nいる 人も います。\n\n勉強する 場所や 小さい 子どもたちの ための 場所も あります。勉強する 場所\nは 学生たちで いっぱいです。みんな ねっしんに 勉強して います。\n\n小さい 子どもたちの ための 場所には くつを ぬいで 入ります。そこでは 小さ\nい 子どもが おかあさんに 本を 読んで もらって いるのを 見る ことが でき\nます。",
+    "translation_vi": "いつ 行っても こんで いるので、私は すみに おいて ある かたい いすや、小\nさい 子どもの ための 場所に 行く ことも あります。（ ）スポーツ新聞や\nざっしを 読むのです。いちばん 新しい 新聞や ざっしは 借りて 帰れないから\nです。\n\n図書館で 働いて いる 人は 親切で 何か しらべる ときに 手つだって くれま\nす。図書館に ない 本も ほかの 図書館から 借りて きて くれます。図書館は\nとても べんりです。\n\n問題\n（ ）の 中に てきとうな 言葉を 入れなさい。\n\nそこは\n\nそこで\n\nそれは\n\nそれで\n\n問題\nこの 図書館は どんな 図書館ですか。\n\n外国の 本や 新聞が たくさん おいて あります。\n\n図書館の 本や ざっしは 何でも 借りる ことが できます。\n\nここに ない 本も 借りる ことが できます。\n\nこの 図書館は ねても いいです。\n\n問題\n図書館で 見られない ことは どれですか。\n\n学生が ねっしんに 勉強して いる ところです。\n\nおかあさんが 子どもに 本を 読んで いる ところです。\n\n新聞を 読んで いる 外国の 人です。",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 51,
+    "level": "N3",
+    "title": "子どもの ための 場所で ねて いる 大人です。",
+    "passage_jp": "子どもの ための 場所で ねて いる 大人です。\n\n問題\nこの 人は 図書館へ 行って 何を しますか。\n\nどこか すわれる ところを 見つけて 新聞などを 読みます。\n\n本を 借りたら すぐに 帰って きます。\n\n古い 新聞や ざっしなどを 読みます。\n\nスポーツ新聞を 読んだり たまに 勉強したり します。\n\n「図書館」\n\nThư viện\n\n私 は よく 駅の 近くの 図書館に 行きます。 Tôi thường đi thư viện ở gần nhà ga.\n\n本を 借りる ことも ありますが、ほとんど 新聞や ざっしを 読む ためです。\nCũng có khi là mượn sách nhưng phần lớn là để đọc báo và tạp chí.\n\n日本の 新聞ばかりでな\n\nく 英語や 韓国語や 中国語などの 新聞が おいて ありま\nすから、外国の人も 読みに 来ます。 Không chỉ có báo Nhật mà còn có báo tiếng Anh,\n\ntiếng Hàn, tiếng Hoa, nên người nước ngoài cũng đến đọc nữa.\n\n暑い 夏も すずしいし 寒い 冬も あたたかいですから、毎日の ように 図書館に\n来る 人も います。 Mùa hè nóng bức cũng trở nên mát mẻ và mùa đông lạnh giá cũng\n\nấm hơn nên cũng có người đến thư viện gần như mỗi ngày.\n\n新聞や ざっしを 読む ための 場所には やわらかくて\n\n気持ちが いい いすが\nおいて あります。 Ở nơi đọc báo và tạp chí có đặt những chiếc ghế mềm mại và thoải\n\nmái.\n\nでも いつ 行っても、ほとんど すわる ことは できません。 Nhưng lúc nào tôi đến\n\ncũng hầu như không thể ngồi.\n\nいつも おじいさんたちが おおぜい すわって 新聞などを 読んで いるからです。\nVì\n\nlúc nào cũng có nhiều ông lão ngồi ở đó đọc báo,...",
+    "translation_vi": "図書館では ねては いけないのですが、そこには たまに 読みながら ねて しまって\nいる 人も います。 Ở thư viện thì không được ngủ, nhưng cũng có người thỉnh thoảng\n\nvừa đọc vừa ngủ ở đó nữa.\n\n勉強する 場所や 小さい 子どもたちの ための 場所も あります。\nCũng có nơi dành\n\ncho trẻ nhỏ và nơi để học tập.\n\n勉強する 場所は 学生たちで いっぱいです。 Nơi để học tập thì đầy nhóc những học\n\nsinh.\n\nみんな ねっしんに 勉強して います。 Ai ai cũng chăm chỉ học hành.\n\n小さい 子どもたちの ための 場所には くつを ぬいで 入ります。 Ở nơi dành cho\n\ntrẻ nhỏ thì các em bỏ cởi giầy dép ra rồi vào.\n\nそこでは 小さい 子どもが おかあさんに 本を 読んで もらって いるのを 見る\nことが できます。 Ở đó có thể thấy các em nhỏ được mẹ của mình đọc sách cho.\n\nいつ 行っても こんで いるので、私は すみに おいて ある かたい いすや、小さ\nい 子どもの ための 場所に 行く ことも あります。 Lần nào tôi đến cũng đông đúc,\n\nnên cũng có khi tôi ngồi chiếc ghế cứng đặt ở góc phòng, hay đến nơi dành cho trẻ nhỏ.\n\n（ ）スポーツ新聞や ざっしを 読むのです。 ( ) tôi đọc báo và tạp chí thể\n\nthao.\n\nいちばん 新しい 新聞や ざっしは 借りて 帰れないからです。\n\nBởi vì báo và tạp chí mới nhất thì không thể mượn đem về được.\n\n図書館で 働いて いる 人は 親切で 何か しらべる ときに 手つだって くれま\nす。 Những người làm ở thư viện rất tử tế, khi tôi tìm gì đó, họ cũng giúp tôi hết.\n\n図書館に ない 本も ほかの 図書館から 借りて きて くれます。\nSách không có\n\ntrong thư viện thì họ cũng mượn thư viện khác cho tôi.\n\n図書館は とても べんりです。 Thư viện thực sự rất tiện lợi.\n\n問題\n（ ）の 中に てきとうな 言葉を 入れなさい。\n\nĐiền từ thích hợp vào dấu ngoặc.\n\nそこは\n\nỞ đó thì\n\nそこで\n\nTại đó\n\nそれは\n\nCái đó thì\n\nそれで\n\nVì thế\n\n問題\nこの 図書館は どんな 図書館ですか。\n\nThư viện này là thư viện như thế nào?\n\n外国の 本や 新聞が たくさん おいて あります。\n\nCó nhiều sách báo nước ngoài.\n\n図書館の 本や ざっしは 何でも 借りる ことが できます。\n\nSách, tạp chí của thư viện có thể mượn bất cứ thứ gì?",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 52,
+    "level": "N3",
+    "title": "ここに ない 本も 借りる ことが できます。",
+    "passage_jp": "ここに ない 本も 借りる ことが できます。\n\nCó thể mượn những cuốn sách không có ở đây.\n\nこの 図書館は ねても いいです。\n\nThư viện này có thể ngủ được.\n\n問題\n図書館で 見られない ことは どれですか。\n\nĐiều gì không tể nhìn thấy trong thư viện.\n\n学生が ねっしんに 勉強して いる ところです。\n\nLà nơi học sinh chăm chỉ học hành.\n\nおかあさんが 子どもに 本を 読んで いる ところです。\n\nLà nơi các bà mẹ đọc sách cho con.\n\n新聞を 読んで いる 外国の 人です。\n\nNgười nước ngoài đọc báo.\n\n子どもの ための 場所で ねて いる 大人です。\n\nNgười lớn ngủ ở khu vực dành cho trẻ em.\n\n問題\nこの 人は 図書館へ 行って 何を しますか。\n\nNgười này đến thư viện làm gì?\n\nどこか すわれる ところを 見つけて 新聞などを 読みます。\n\nTìm chỗ nào đó có thể ngồi đọc báo.\n\n本を 借りたら すぐに 帰って きます。\n\nMượn sách xong là về ngay.\n\n古い 新聞や ざっしなどを 読みます。\n\nĐọc báo và tạp chí cũ.\n\nスポーツ新聞を 読んだり たまに 勉強したり します。\n\nĐọc báo thể thao và thỉnh thoảng học tập.\n\nキャラクター」\n\nおかしや 子どもの 服や かばんなどに\n\nキャラクターが ついて いることが 多\nい。多くの 子どもが キャラクターが ついて いる 物を ほしがるからだ。味も\nねだんも そんなに かわなければ、そちらを えらんでも 大人は 何も 言わない。\n\nA\n\n子どもばかりでなく 大人の、特に 女の 人に 人気が ある キャラクターには そ\nういう 物が 多いらしい。もう 大人だから キャラクターに きょうみが あるのは\nへんだと 思うかも しれないが、大人用の キャラクターも ある。キャラクターで\n心が\n\n慰められ 楽しく なるそうだ。見て いるだけで 気持ちが しずかに や\nさしく なるらしい。\n\nB",
+    "translation_vi": "だから、まんがや まんが以外でも 新しい キャラクターを 作ろうと する人が お\nおぜい いる。そして いろいろな キャラクターが 生まれたが、人気が つづく 物\nは 少ない。その 中で のこった 物は かわいらしい 物が 多い。\n\nC\n\nさいきん そういう ものでは なく 今までなら キャラクターとは ぜんぜん かん\nけいの ないような\n\n製品にも キャラクターが ついて いることが ある。ある\n会社が 電気製品に キャラクターを つけて 売り出したら、キャラクターが かわい\nいと 人気が 出た。その 会社は それまで あまり 知られて いなかったが、キャ\nラクターが 有名に なるにしたがって 会社の 名前も 知られるように なった。そ\nして 電気製品が よく 売れるように なったそうだ。何にでも キャラクターを つ\nける（ ）が やって きたのかも しれない。\n\nD\n\nキャラクターと いえば、ディズニーの キャラクターは むかしから ずっと人気が\nある。しかし さいきんは ほかの まんがに 出て くる キャラクターなども とて\nも 人気が ある。もし まんがで 人気が 出れば、映画も 作られるし、ゲームが\n作られる ことも ある。同時に キャラクターに かんけいが ある いろいろな 製\n品も 売り出される。そして それが おかしや いろいろな 製品にも 使われるよう\nに なる。キャラクターが お金を 生む ことに なる。\n\nキャラクターは これから、けいざいてきな 意味でも こころの 問題でも 大切に\nなって いくだろう。\n\nキャラクター：\ncharacter\n\n製品：\nproduct\n\n慰める：\nconsole\n\n問題\n\nA\n・\nB\n・\nC\n・\nD\nを 正しく ならべなさい。\n\nC→D→A→B→\nです。\n\nC→D→B→A\nです。\n\nD→A→C→B\nです。\n\nC→A→B→D\nです。\n\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\n時代",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 53,
+    "level": "N3",
+    "title": "時間",
+    "passage_jp": "時間\n\nころ\n\n今\n\n問題\n大人の 女の 人が キャラクターが 好きな りゆうは 何ですか。\n\nキャラクターを 見ると 気持ちが よく なるからです。\n\n体は 大人ですが まだ 心が 子どもだからです。\n\n大人用の キャラクターが あるからです。\n\n女の 人は かわいらしい 物が 好きだからです。\n\n問題\nキャラクター人気は かわって きましたか。\n\nディズニーの 人気が 今は ほかの キャラクターに うつって きた。\n\n今は かわいらしくない キャラクターは ぜんぜん 人気が ない。\n\n人気が ある キャラクターが ふえて いる。\n\n大人が 子どもの キャラクターを 好きに なって きた。\n\n「キャラクター」 Nhân vật hoạt hình\n\nCác nhân vật hoạt hình nhiều khi được dán vào bánh kẹo, cặp táp, quần áo trẻ em.\n\nVì nhiều trẻ em muốn có những thứ có gắn các nhân vật hoạt hình vào.Nếu mùi vị và giá\n\ncả không thay đổi thì dẫu chúng có chọn thì người lớn cũng sẽ chẳng nói gì.\n\nA\n\nDường như có nhiều thứ như vậy có gắn các nhân vật hoạt hình đang được không chỉ trẻ\n\nem yêu thích mà còn người lớn nữa, đặc biệt là phụ nữ.Có lẽ là người ta nghĩ rằng đã lớn\n\nrồi vậy mà cũng còn hứng thú với các nhân vật hoạt hình thật là lạ., nhưng cũng có những\n\nnhân vật hoạt hình dành cho người lớn nữa.Nghe nói là với các nhân vật hoạt hình thì họ\n\nsẽ thấy vui vì được an ủi tâm hồn.Dường như là chỉ nhìn chúng thôi thì cảm xúc lại dễ chịu\n\nmột cách tĩnh lặng.\n\nB",
+    "translation_vi": "Vì thế nhiều người định sẽ làm các nhân vật hoạt hình mới trong cũng như ngoài manga.\n\nVà có nhiều nhân vật hoạt hình được làm ra nhưng ít có cái nào duy trì được sự yêu\n\nmến.Những cái còn lại trong đó có nhiều cái rất dễ thương.\n\nC\n\nGần đây các sản phẩm dường như không có liên quan gì hết đến nhân vật hoạt hình\n\nnhưng vẫn cứ gắn được vào mà trước giờ chưa từng có.Một công ty nọ tung ra sản phẩm\n\nđiện có gắn nhân vật hoạt hình, thì nhận được sự yêu mến rằng nhân vật hoạt hình dễ\n\nthương.Công ty đó trước giờ không được biết đến nhiều nhưng do nhân vật hoạt hình đang\n\nnổi tiếng nên theo đó tên công ty cũng được biết đến.Và nghe nói rằng các sản phẩm điện\n\nđã bán rất chạy.Chắc có lẽ ( ) mà cái gì cũng gắn nhân vật hoạt hình đã đến.\n\nD\n\nNói đến nhân vật hoạt hình thì nhân vật Disney được yêu mến suốt từ trước đến giờ.Tuy\n\nnhiên gần đây các nhân vật xuất hiện trong các manga khác lại rất được yêu mến.Nếu như\n\nmanga được yêu mến thì có thể sẽ dựng thành phim, cũng có khi làm game nữa.Đồng thời\n\nnhiều sản phẩm có liên quan đến nhân vật hoạt hình cũng được tung ra bán.Và cái đó cũng\n\nsẽ được sử dụng trong nhiều sản phẩm và bánh kẹo.Các nhân vật hoạt hình sẽ sinh ra\n\ntiền.\n\nTừ bây giờ các nhân vật hoạt hình có lẽ sẽ rất cần thiết dù là mang ý nghĩa kinh tế hay vấn\n\nđề con tim đi nữa.\n\n問題\n\nA\n・\nB\n・\nC\n・\nD\nを 正しく ならべなさい。\n\nHãy sắp xếp theo thứ tự đúng.\n\nC→D→A→B→\nです。\n\nC-D-A-B\n\nC→D→B→A\nです。\n\nC-D-B-A\n\nD→A→C→B\nです。\n\nD-A-C-B\n\nC→A→B→D\nです。\n\nC-A-B-D\n\n問題\n（ ）の 中に てきとうな ことばを 入れなさい。\n\nĐiền từ thích hợp vào dấu ngoặc.\n\n時代",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 54,
+    "level": "N3",
+    "title": "thời đại",
+    "passage_jp": "thời đại\n\n時間\n\nthời gian\n\nころ\n\nlúc, khoảng\n\n今\n\nhiện tại\n\n問題\n大人の 女の 人が キャラクターが 好きな りゆうは 何ですか。\n\nLý do phụ nữ yêu thích nhân vật hoạt hình là gì?\n\nキャラクターを 見ると 気持ちが よく なるからです。\n\nVì mỗi khi nhìn nhân vật hoạt hình thì tâm trạng sẽ tốt lên,\n\n体は 大人ですが まだ 心が 子どもだからです。\n\nVì thân xác là người lớn nhưng tâm hồn vẫn còn trẻ con.\n\n大人用の キャラクターが あるからです。\n\nVì có những nhân vật dành cho người lớn.\n\n女の 人は かわいらしい 物が 好きだからです。\n\nVì phụ nữ thích các nhân vật dễ thương.\n\n問題\nキャラクター人気は かわって きましたか。\n\nSự yêu thích nhân vật hoạt hình đã thay đổi?\n\nディズニーの 人気が 今は ほかの キャラクターに うつって きた。\n\nSự yêu mến nhân vật Disney phản ánh nhân vật khác hiện tại.\n\n今は かわいらしくない キャラクターは ぜんぜん 人気が ない。\n\nHiện giờ những nhân vật không đáng yêu hoàn toàn không được yêu thích.\n\n人気が ある キャラクターが ふえて いる。\n\nCác nhân vật được yêu thích tăng lên.\n\n大人が 子どもの キャラクターを 好きに なって きた。\n\nNgười lớn thích các nhân vật trẻ em.\n\n友だちを たずねる」\n\nA\n「ごめんなさい。」\n\nB\n「（ ア ）でしょうか。」\n\nA\n「スミスです。」\n\nB\n「スミスさん、遠い ところを よく いらっしゃいました。\n\nさあ、どうぞ、お上がり ください。」\n\nA\n「はい、しつれいします。」",
+    "translation_vi": "B\n「こちらの スリッパを（ イ ）ください。」\n\nA\n「はい、ありがとうございます。」\n\nB\n「せまい ところですが こちらへ どうぞ。」\n\nA\n「はい。おじゃまします。」\n\nB\n「たたみの へやですが すわるの だいじょうぶですか。」\n\nA\n「日本の へやは はじめてですから とても きょうみが あります。」\n\nB\n「では こちらに。あしが いたかったら いすを 持って きますが。」\n\nA\n「けっこうですよ。すわって（ ウ ）。」\n\nB\n「スミスさん コーヒーで いいですか。\n\nすぐ お持ちしますから、少々 お持ち ください。」\n\nA\n「あのう、コーヒーじゃ なくて 日本の お茶が いいんですが。」\n\nB\n「そうですか。」\n\nA\n「日本の ことは（ エ ）けいけんしたいんです。\n\nB\n「日本茶 はじめて なんですか。」\n\nA\n「そうなんです。」\n\n​\n問題\n（ ア ）（ イ ）（ ウ ）（ エ ）には 何を 入れた\nら いいですか。\n\nア\n\nどっちさま\n\nどれさま\n\n何さま\n\nどちらさま",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 55,
+    "level": "N3",
+    "title": "イ",
+    "passage_jp": "イ\n\n着て\n\nはいて\n\nつけて\n\nぬいで\n\nウ\n\nみます\n\nきます\n\nおきます\n\nあります\n\nエ\n\n何も\n\n何か\n\n何でも\n\n何だけ\n\n​\n問題\n会話と 合っているのは どれですか。\n\nスミスさんは 日本の お茶が 好きです。\n\nスミスさんは いすに すわります。\n\nスミスさんは くつを ぬぎました。\n\nスミスさんは たたみの 上に すわった ことが あります。\n\n「友だちを たずねる」\n\nHỏi thăm bạn bè",
+    "translation_vi": "A 「ごめんなさい。」 Xin lỗi\n\nB 「（ ア ）でしょうか。」 ( ) vậy?\n\nA\n「スミスです。」\nMình là Smith đây?\n\nB\n「スミスさん、遠い ところを よく いらっしゃいました。 さあ、どうぞ、お上がり\nください。」 À Smith, cảm ơn bạn đã nhọc công đường xá xa xôi đến đây. Nào mời anh\n\nvào nhà.\n\nA\n「はい、しつれいします。」\nVâng, tôi xin phép.\n\nB 「こちらの スリッパを（ イ ）ください。」 Hãy ( ) dép ở đây.\n\nA 「はい、ありがとうございます。」 Ừ, cảm ơn.\n\nB 「せまい ところですが こちらへ どうぞ。」 Nhà cửa chật chội quá, mời bạn vào.\n\nA 「はい。おじゃまします。」 Ừ, mình xin phép.\n\nB 「たたみの へやですが すわるの だいじょうぶですか。」 Phòng chiếu tatami, cậu\n\nngồi được không?\n\nA 「日本の へやは はじめてですから とても きょうみが あります。」 Vì lần đầu tiên\n\nvào phòng Nhật nên mình rất có hứng thú.\n\nB 「では こちらに。あしが いたかったら いすを 持って きますが。」 Vậy thì ở đây\n\nđi. Nếu chân đau thì mình sẽ mang ghế tới./tv]\n\nA 「けっこうですよ。すわって（ ウ ）。」 Được rồi. Mình sẽ ngồi ( ).\n\nB\n「スミスさん コーヒーで いいですか。\n\nすぐ お持ちしますから、少々 お持ち ください。」 Smith bạn uống cà phê được\n\nchứ? Mình sẽ mang đến ngay. Chờ mình chút nhé.\n\nA 「あのう、コーヒーじゃ なくて 日本の お茶が いいんですが。」 Ừ...m, không phải\n\ncà phê mà trà Nhật cũng được.\n\nB 「そうですか。」 Vậy hả?\n\nA 「日本の ことは（ エ ）けいけんしたいんです。 Mình muốn trải nghiệm những\n\nchuyện Nhật ( ).\n\nB 「日本茶 はじめて なんですか。」 Cậu lần đầu tiên dùng trà Nhật hả?\n\nA 「そうなんです。」 Đúng vậy.\n\n問題\n（ ア ）（ イ ）（ ウ ）（ エ ）には 何を 入れた\nら いいですか。\n\nア\n\nどっちさま\n\nchỗ nào\n\nどれさま\n\ncái nào\n\n何さま\n\ncái gì\n\nどちらさま",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 56,
+    "level": "N3",
+    "title": "vị nào",
+    "passage_jp": "vị nào\n\nイ\n\n着て\n\nmặc\n\nはいて\n\nmang\n\nつけて\n\nđính kèm\n\nぬいで\n\ncởi ra\n\nウ\n\nみます\n\nthử\n\nきます\n\nđến\n\nおきます\n\nsẵn\n\nあります\n\ncó\n\nエ\n\n何も\n\ncái nào cũng\n\n何か\n\ncái gì đó\n\n何でも\n\nbất cứ thứ gì\n\n何だけ\n\nchỉ cái gì\n\n問題\n会話と 合っているのは どれですか。\n\nCâu nào phù hợp với bài hội thoại?\n\nスミスさんは 日本の お茶が 好きです。\n\nSmith thích trà Nhật.\n\nスミスさんは いすに すわります。\n\nSmith ngồi vào ghế\n\nスミスさんは くつを ぬぎました。",
+    "translation_vi": "Smith đã cởi giầy ra.\n\nスミスさんは たたみの 上に すわった ことが あります。\n\nSmith đã từng ngồi trên chiếu tatami.\n\nよやくする」\n\nA\n「はい、日本レストランで ございます。」\n\nB\n「もしもし、ちょっと（ ア ）インターネットに お店の ページを\n\n印刷して\n持って 行くと、\n％ ひいて くれると 書いて ありますが\n…\n。」\n\nA\n「はい、そうです。」\n\nB\n「それから\n人以上は\n％ ひいて くれるんですよね。」",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 57,
+    "level": "N3",
+    "title": "A",
+    "passage_jp": "A\n「ええ、お一人さま\n3000\n円以上の 場合は おひきいたします。」\n\nB\n「それじゃ、\n\n飲み放題\n3000\n円で\n人だったら どう なりますか。」\n\nA\n「ぜんぶで\n％ おひきいたします。\n\nでも 飲み放題は 時間が きまって います。\n\n時間以内ですが、よろしいでしょうか。」\n\nB\n「ええ、いいです。\n\n日の 夜\n時半から 空いて いますか。」\n\nA\n「\n日 金曜日の\n時半から\n名さまですね。\n\n少々（ イ ）。」\n\n………\n\nA\n「お待たせいたしました。\n\n日 夜\n時半から\n時半まで。\n\n飲み放題\n3000\n円で\n名さまですね。\n\n（ ウ ）。\n\nでは お名前と ごれんらく先を おねがいいたします。」\n\nB\n「スミスです。\n\n電話ばんごうは\n042-422-XXXX\nです。」\n\nA\n「スミスさまですね。\n\n電話ばんごうは\n042-422-XXXX\nで ございますね。\n\nでは\n日\n時半に（ エ ）おります。\n\nありがとうございました。」\n\n印刷：\nprint\n\n飲み放題：\ndrink as much as one likes\n\n問題\n（ ア ）（ イ ）（ ウ ）（ エ ）には 何を 入れた\nら いいですか。\n\nア\n\nお聞きしたいんですが\n\nお聞きなんですが",
+    "translation_vi": "お聞きになりたいんですが\n\nお聞きになるんですが\n\nイ\n\nお待ってください\n\nお待ちください\n\nお待ちいただいてください\n\n待っていただいてください\n\nウ\n\nしょうちになりました\n\nしょうちできました\n\nしょうちいたしました\n\nしょうちでございます\n\nエ\n\nお待ちで\n\nお待ちになって\n\nお待ちにして\n\nお待ちいたして\n\n​\n問題\n会話と 合って いるのは どれですか。\n\n％の 割り引きに なります。\n\n人\n2700\n円 はらえば いいです。\n\n時半までしか レストランに いられません。\n\n日の 金曜日に します。\n\n「よやくする」 Đặt trước\n\nA 「はい、日本レストランで ございます。」 Vâng, nhà hàng Nhật Bản xin nghe.",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 58,
+    "level": "N3",
+    "title": "B",
+    "passage_jp": "B\n「もしもし、ちょっと（ ア ）インターネットに お店の ページを\n\n印刷して\n持って 行くと、\n％ ひいて くれると 書いて ありますが\n…\n。」\n\nA lô, xin lỗi, ( ), trên internet có ghi rằng nếu như in trang của cửa hàng và mang theo\n\nthì sẽ được giảm 10%...\n\nA 「はい、そうです。」 Vâng, đúng ạ.\n\nB\n「それから\n人以上は\n％ ひいて くれるんですよね。」\nNgoài ra thì trên 10\n\nngười sẽ giảm 10% phải không?\n\nA 「ええ、お一人さま 3000 円以上の 場合は おひきいたします。」 Vâng, trường hợp\n\ntrên 3000 yen / người thì chúng tôi sẽ giảm ạ.\n\nB 「それじゃ、\n\n15 người uống thoải mái với 3000 yen thì như thế nào?\n\nA\n「ぜんぶで\n％ おひきいたします。\n\nでも 飲み放題は 時間が きまって います。\n\n時間以内ですが、よろしいでしょうか。」\n\nTổng cộng sẽ giảm 20%. Nhưng giờ uống thoải mái sẽ theo quy định. Trong vòng 2 giờ có\n\nđược không ạ?\n\nB\n「ええ、いいです。\n\n12 日の 夜 7 時半から 空いて いますか。」 Ừ, được. Từ 7 giờ rưỡi tối ngày 12 có\n\ntrống không?\n\nA\n「\n日 金曜日の\n時半から\n名さまですね。\n\n少々（ イ ）。」 15 người 7 giờ rưỡi thứ sáu ngày 12 ạ? ( ) một chút.\n\n………\n\nA\n「お待たせいたしました。\n\n日 夜\n時半から\n時半まで。\n\n飲み放題\n3000\n円で\n名さまですね。\n\n（ ウ ）。\n\nでは お名前と ごれんらく先を おねがいいたします。」\n\nXin lỗi đã để anh đợi. Từ 7 giờ rưỡi đến 9 giờ rưỡi tối ngày 12, uống thoải mái với 3000 yen\n\n15 người phải không ạ. ( ). Vậy thì anh vui lòng cho biết tên và thông tin liên lạc ạ.\n\nB\n「スミスです。\n\n電話ばんごうは 042-422-XXXX です。」 Smith điện thoại là 042-422-XXXX.\n\nA\n「スミスさまですね。\n\n電話ばんごうは\n042-422-XXXX\nで ございますね。\n\nでは\n日\n時半に（ エ ）おります。\n\nありがとうございました。」\n\nAnh Smith điện thoại là 042-422-XXXX phải không ạ. Vậy chúng tôi sẽ ( ) lúc 7 giờ\n\nrưỡi ngày 12. Cảm ơn quý khách.\n\n問題\n（ ア ）（ イ ）（ ウ ）（ エ ）には 何を 入れた\nら いいですか。 Điền từ thích hợp vào các dấu ngoặc.\n\nア\n\nお聞きしたいんですが\n\nTôi muốn hỏi",
+    "translation_vi": "お聞きなんですが\n\nTôi sẽ hỏi\n\nお聞きになりたいんですが\n\nAnh muốn hỏi\n\nお聞きになるんですが\n\nAnh sẽ hỏi\n\nイ\n\nお待ってください\n\nChờ đi\n\nお待ちください\n\nVui lòng chờ\n\nお待ちいただいてください\n\nHãy được chờ\n\n待っていただいてください\n\nHãy được chờ\n\nウ\n\nしょうちになりました\n\nAnh đã hiểu\n\nしょうちできました\n\nTôi đã có thể hiểu\n\nしょうちいたしました\n\nTôi đã hiểu\n\nしょうちでございます\n\nHiểu rồi\n\nエ\n\nお待ちで\n\nChờ\n\nお待ちになって\n\nAnh sẽ chờ\n\nお待ちにして\n\nTôi chờ\n\n4 お待ちいたして Tôi sẽ chờ\n\n​\n問題\n会話と 合って いるのは どれですか。\n\nCái nào phù hợp với nội dung bài hội thoại?\n\n％の 割り引きに なります。\n\nGiảm giá 10%\n\n人\n2700\n円 はらえば いいです。\n\nMỗi người trả 2700 yên là được.\n\n時半までしか レストランに いられません。",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  },
+  {
+    "id": 59,
+    "level": "N3",
+    "title": "Chỉ có thể ở nhà hàng đến 8 giờ rưỡi.",
+    "passage_jp": "Chỉ có thể ở nhà hàng đến 8 giờ rưỡi.\n\n日の 金曜日に します。\n\nSẽ chọn thứ sáu ngày 12.",
+    "translation_vi": "",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": ""
+  }
+]

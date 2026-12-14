@@ -1,52 +1,26 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
-import 'dart:js_interop' if (dart.library.io) 'package:flutter/material.dart';
-
-@JS('window.speechSynthesis')
-external JSObject? get _speechSynthesis;
-
-@JS('SpeechSynthesisUtterance')
-external JSObject _createUtterance(JSString text);
-
-@JS()
-extension type _SynthExt(JSObject _) implements JSObject {
-  external void speak(JSObject utterance);
-  external void cancel();
-}
-
-@JS()
-extension type _UtteranceExt(JSObject _) implements JSObject {
-  external set lang(JSString value);
-  external set rate(JSNumber value);
-}
+import 'package:flutter_tts/flutter_tts.dart';
 
 class TtsReader {
-  static void stop() {
-    if (!kIsWeb) return;
+  static final FlutterTts _tts = FlutterTts();
+
+  static Future<void> stop() async {
+    try { await _tts.stop(); } catch (_) {}
+  }
+
+  static Future<void> speak(String text, {required String langCode, double rate = 0.5}) async {
+    final t = text.trim();
+    if (t.isEmpty) return;
     try {
-      final synth = _speechSynthesis;
-      if (synth != null) {
-        _SynthExt(synth).cancel();
-      }
+      await _tts.stop();
+      await _tts.setLanguage(langCode);
+      await _tts.setSpeechRate(rate);
+      await _tts.speak(t);
     } catch (_) {}
   }
 
-  static void speak(String text, {required String langCode, double rate = 0.95}) {
-    if (!kIsWeb || text.trim().isEmpty) return;
-    try {
-      final synth = _speechSynthesis;
-      if (synth == null) return;
-      final s = _SynthExt(synth);
-      s.cancel();
-      final utter = _UtteranceExt(_createUtterance(text.toJS));
-      utter.lang = langCode.toJS;
-      utter.rate = rate.toJS;
-      s.speak(utter);
-    } catch (_) {}
-  }
-
-  static void speakJapanese(String text) => speak(text, langCode: 'ja-JP', rate: 0.92);
-  static void speakVietnamese(String text) => speak(text, langCode: 'vi-VN', rate: 1.0);
+  static Future<void> speakJapanese(String text) => speak(text, langCode: 'ja-JP', rate: 0.48);
+  static Future<void> speakVietnamese(String text) => speak(text, langCode: 'vi-VN', rate: 0.52);
 }
 
 class TtsControlsBar extends StatelessWidget {
@@ -93,7 +67,7 @@ class TtsControlsBar extends StatelessWidget {
           ),
         IconButton(
           tooltip: 'Dừng đọc',
-          onPressed: TtsReader.stop,
+          onPressed: () { TtsReader.stop(); },
           icon: const Icon(Icons.stop_circle_outlined),
         ),
       ],

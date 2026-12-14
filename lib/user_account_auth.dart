@@ -158,6 +158,38 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
     }
   }
 
+  Future<void> _createProviderProfileLocally(String providerName) async {
+    final typedHandle = _contactController.text.trim();
+    final typedName = _nameController.text.trim();
+    final String fallbackHandle;
+    switch (providerName) {
+      case 'Gmail':
+        fallbackHandle = 'gmail_linked@member.local';
+        break;
+      case 'TikTok':
+        fallbackHandle = 'tiktok_linked@member.local';
+        break;
+      case 'LINE':
+        fallbackHandle = 'line_linked@member.local';
+        break;
+      case 'Facebook':
+      default:
+        fallbackHandle = 'facebook_linked@member.local';
+        break;
+    }
+
+    final profile = UserAccountProfile(
+      name: typedName.isNotEmpty ? typedName : 'Học viên $providerName',
+      emailOrHandle: typedHandle.isNotEmpty ? typedHandle : fallbackHandle,
+      provider: providerName,
+      jlptGoal: _selectedGoal,
+    );
+    await AccountStore.saveProfile(profile);
+    if (mounted) {
+      Navigator.of(context).pop(profile);
+    }
+  }
+
   Future<void> _submitForm() async {
     final name = _nameController.text.trim();
     final contact = _contactController.text.trim();
@@ -274,6 +306,39 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
               }).toList(),
             ),
             const SizedBox(height: 12),
+            const SizedBox(height: 8),
+            const Text(
+              'Tạo tài khoản liên kết nhanh tại chỗ (không mở tab mới):',
+              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                ActionChip(
+                  avatar: const Icon(Icons.facebook, size: 16, color: Color(0xFF1D4ED8)),
+                  label: const Text('Facebook', style: TextStyle(fontSize: 12)),
+                  onPressed: () => _createProviderProfileLocally('Facebook'),
+                ),
+                ActionChip(
+                  avatar: const Icon(Icons.mail, size: 16, color: Color(0xFFDC2626)),
+                  label: const Text('Gmail', style: TextStyle(fontSize: 12)),
+                  onPressed: () => _createProviderProfileLocally('Gmail'),
+                ),
+                ActionChip(
+                  avatar: const Icon(Icons.music_note, size: 16, color: Color(0xFF111827)),
+                  label: const Text('TikTok', style: TextStyle(fontSize: 12)),
+                  onPressed: () => _createProviderProfileLocally('TikTok'),
+                ),
+                ActionChip(
+                  avatar: const Icon(Icons.chat_bubble, size: 16, color: Color(0xFF16A34A)),
+                  label: const Text('LINE', style: TextStyle(fontSize: 12)),
+                  onPressed: () => _createProviderProfileLocally('LINE'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
             const Divider(),
             const SizedBox(height: 8),
             if (_isRegisterMode) ...[

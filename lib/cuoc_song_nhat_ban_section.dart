@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class CuocSongNhatBanSection extends StatefulWidget {
@@ -9,18 +11,162 @@ class CuocSongNhatBanSection extends StatefulWidget {
   State<CuocSongNhatBanSection> createState() => _CuocSongNhatBanSectionState();
 }
 
+class _BilingualReadSegment {
+  final String jaText;
+  final String viText;
+  const _BilingualReadSegment({required this.jaText, required this.viText});
+}
+
 class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
   static const String _rakutenUrl =
       'https://px.a8.net/svt/ejp?a8mat=4B3R35+54KEB6+5W58+5YZ75';
   static const String _gasshukuUrl =
       'https://px.a8.net/svt/ejp?a8mat=45K45A+DXB04Y+2C9M+62ENL';
 
+  final FlutterTts _flutterTts = FlutterTts();
   late bool _isExpanded;
+  bool _isReadingAll = false;
+  String? _activeStatusLabel;
+  int _readSessionId = 0;
 
   @override
   void initState() {
     super.initState();
     _isExpanded = widget.initiallyExpanded;
+    _initTts();
+  }
+
+  Future<void> _initTts() async {
+    try {
+      await _flutterTts.awaitSpeakCompletion(true);
+      await _flutterTts.setSpeechRate(0.46);
+      await _flutterTts.setPitch(1.0);
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    _readSessionId++;
+    _flutterTts.stop();
+    super.dispose();
+  }
+
+  Future<void> _stopSpeaking({bool resetUi = true}) async {
+    _readSessionId++;
+    try {
+      await _flutterTts.stop();
+    } catch (_) {}
+    if (resetUi && mounted) {
+      setState(() {
+        _isReadingAll = false;
+        _activeStatusLabel = null;
+      });
+    }
+  }
+
+  Future<void> _speakSingle({
+    required String text,
+    required String langCode,
+    required String statusLabel,
+  }) async {
+    final cleaned = text.trim();
+    if (cleaned.isEmpty) return;
+    await _stopSpeaking(resetUi: false);
+    final int session = ++_readSessionId;
+    if (mounted) {
+      setState(() {
+        _isReadingAll = false;
+        _activeStatusLabel = statusLabel;
+      });
+    }
+    try {
+      await _flutterTts.setLanguage(langCode);
+      await _flutterTts.speak(cleaned);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              kIsWeb
+                  ? 'Trình duyệt chưa hỗ trợ giọng đọc trực tiếp cho $langCode: $cleaned'
+                  : 'Không thể phát âm thanh ($langCode). Hãy kiểm tra gói giọng đọc trên thiết bị.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted && _readSessionId == session) {
+        setState(() {
+          _activeStatusLabel = null;
+        });
+      }
+    }
+  }
+
+  Future<void> _readFullArticle({
+    required String cardTitle,
+    required List<_BilingualReadSegment> segments,
+  }) async {
+    if (_isReadingAll) {
+      await _stopSpeaking(resetUi: true);
+      return;
+    }
+    await _stopSpeaking(resetUi: false);
+    final int session = ++_readSessionId;
+    if (mounted) {
+      setState(() {
+        _isReadingAll = true;
+        _activeStatusLabel = 'Đang đọc toàn bộ: $cardTitle';
+      });
+    }
+
+    try {
+      for (int i = 0; i < segments.length; i++) {
+        if (!mounted || _readSessionId != session) break;
+        final seg = segments[i];
+
+        if (seg.jaText.trim().isNotEmpty) {
+          if (mounted && _readSessionId == session) {
+            setState(() {
+              _activeStatusLabel =
+                  '[$cardTitle • ${i + 1}/${segments.length}] Đọc tiếng Nhật (ja-JP): ${seg.jaText}';
+            });
+          }
+          await _flutterTts.setLanguage('ja-JP');
+          await _flutterTts.speak(seg.jaText.trim());
+        }
+
+        if (!mounted || _readSessionId != session) break;
+
+        if (seg.viText.trim().isNotEmpty) {
+          if (mounted && _readSessionId == session) {
+            setState(() {
+              _activeStatusLabel =
+                  '[$cardTitle • ${i + 1}/${segments.length}] Đọc tiếng Việt (vi-VN): ${seg.viText}';
+            });
+          }
+          await _flutterTts.setLanguage('vi-VN');
+          await _flutterTts.speak(seg.viText.trim());
+        }
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Không thể đọc toàn bộ bằng TTS trên môi trường này. Hãy kiểm tra cài đặt giọng đọc ja-JP / vi-VN.',
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted && _readSessionId == session) {
+        setState(() {
+          _isReadingAll = false;
+          _activeStatusLabel = null;
+        });
+      }
+    }
   }
 
   Future<void> _openExternalUrl(BuildContext context, String rawUrl) async {
@@ -117,6 +263,90 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     );
   }
 
+  Widget _buildBilingualBlock({
+    required String sectionTitle,
+    required List<_BilingualReadSegment> items,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 12),
+        Text(
+          sectionTitle,
+          style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 6),
+        ...items.map(
+          (item) => Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFAFAFA),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFE5E7EB)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.jaText,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF111827),
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  item.viText,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    height: 1.4,
+                    color: Color(0xFF4B5563),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        foregroundColor: const Color(0xFFDC2626),
+                      ),
+                      onPressed: () => _speakSingle(
+                        text: item.jaText,
+                        langCode: 'ja-JP',
+                        statusLabel: 'Đọc tiếng Nhật: ${item.jaText}',
+                      ),
+                      icon: const Icon(Icons.volume_up, size: 15),
+                      label: const Text('Đọc Nhật', style: TextStyle(fontSize: 12)),
+                    ),
+                    OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        foregroundColor: const Color(0xFF1D4ED8),
+                      ),
+                      onPressed: () => _speakSingle(
+                        text: item.viText,
+                        langCode: 'vi-VN',
+                        statusLabel: 'Đọc tiếng Việt: ${item.viText}',
+                      ),
+                      icon: const Icon(Icons.record_voice_over, size: 15),
+                      label: const Text('Đọc Việt', style: TextStyle(fontSize: 12)),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildGuideCard({
     required BuildContext context,
     required IconData badgeIcon,
@@ -127,10 +357,17 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     required String subtitle,
     String? buttonLabel,
     String? url,
-    required String prepText,
-    required String stepsText,
-    required String vocabAndTipsText,
+    required List<_BilingualReadSegment> prepItems,
+    required List<_BilingualReadSegment> stepItems,
+    required List<_BilingualReadSegment> tipItems,
   }) {
+    final allSegments = <_BilingualReadSegment>[
+      _BilingualReadSegment(jaText: title, viText: subtitle),
+      ...prepItems,
+      ...stepItems,
+      ...tipItems,
+    ];
+
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 14),
@@ -177,6 +414,56 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             heading: illustrationHeading,
             summary: illustrationSummary,
           ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFFB91C1C),
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: () => _readFullArticle(
+                  cardTitle: title,
+                  segments: allSegments,
+                ),
+                icon: Icon(
+                  _isReadingAll ? Icons.stop_circle : Icons.play_circle_fill,
+                  size: 18,
+                ),
+                label: Text(
+                  _isReadingAll ? 'Dừng đọc toàn bộ' : 'Đọc toàn bộ (Nhật + Việt)',
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+              if (_activeStatusLabel != null)
+                OutlinedButton.icon(
+                  onPressed: () => _stopSpeaking(resetUi: true),
+                  icon: const Icon(Icons.stop, size: 16),
+                  label: const Text('Tắt âm thanh'),
+                ),
+            ],
+          ),
+          if (_activeStatusLabel != null) ...[
+            const SizedBox(height: 8),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFEF2F2),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                _activeStatusLabel!,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF991B1B),
+                ),
+              ),
+            ),
+          ],
           if (buttonLabel != null && url != null) ...[
             const SizedBox(height: 12),
             SizedBox(
@@ -196,35 +483,17 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
               ),
             ),
           ],
-          const SizedBox(height: 14),
-          const Text(
-            '1. Chuẩn bị & nhận diện nhanh',
-            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+          _buildBilingualBlock(
+            sectionTitle: '1. Chuẩn bị & nhận diện nhanh',
+            items: prepItems,
           ),
-          const SizedBox(height: 4),
-          Text(
-            prepText,
-            style: const TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF4B5563)),
+          _buildBilingualBlock(
+            sectionTitle: '2. Các bước thực hiện chi tiết',
+            items: stepItems,
           ),
-          const SizedBox(height: 12),
-          const Text(
-            '2. Các bước thực hiện chi tiết',
-            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            stepsText,
-            style: const TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF4B5563)),
-          ),
-          const SizedBox(height: 12),
-          const Text(
-            '3. Nội quy / từ khóa & lưu ý quan trọng',
-            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            vocabAndTipsText,
-            style: const TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF4B5563)),
+          _buildBilingualBlock(
+            sectionTitle: '3. Nội quy / từ khóa & lưu ý quan trọng',
+            items: tipItems,
           ),
         ],
       ),
@@ -253,22 +522,45 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             badgeIcon: Icons.home_work,
             assetPath: 'assets/life/sim_housing_vocab_jp.png',
             illustrationHeading: 'Minh họa thủ tục SIM & nhà ở Nhật Bản',
-            illustrationSummary: '新規契約 • MNP/のりかえ • 本人確認書類 • 賃貸契約 • 敷金/礼金 • 転入/転居届',
+            illustrationSummary:
+                '新規契約 • MNP/のりかえ • 本人確認書類 • 賃貸契約 • 敷金/礼金 • 転入/転居届',
             title: 'Từ vựng thủ tục đăng ký SIM & nhà ở tại Nhật',
             subtitle:
                 'Tổng hợp thuật ngữ tiếng Nhật thường gặp khi đăng ký SIM điện thoại, thuê nhà và khai báo chuyển địa chỉ.',
-            prepText:
-                '• 新規契約 (shinki keiyaku): Đăng ký hợp đồng số mới.\n'
-                '• MNP / のりかえ (norikae): Chuyển mạng giữ số điện thoại cũ.\n'
-                '• 本人確認書類 (honnin kakunin shorui): Giấy tờ xác thực danh tính (在留カード / 運転免許証).\n'
-                '• プラン変更 (puran henkō): Đổi gói cước • 解約 (kaiyaku): Hủy hợp đồng.',
-            stepsText:
-                '• 賃貸契約 (chintai keiyaku): Hợp đồng thuê nhà ở.\n'
-                '• 敷金 (shikikin): Tiền đặt cọc • 礼金 (reikin): Tiền cảm ơn chủ nhà.\n'
-                '• 入居審査 (nyūkyo shinsa): Xét duyệt hồ sơ đăng ký vào ở.\n'
-                '• 転入届 / 転居届 (tennyū / tenkyo todoke): Khai báo chuyển đến hoặc chuyển địa chỉ.',
-            vocabAndTipsText:
-                '• Lưu ý khi làm thủ tục: địa chỉ trên giấy tờ tùy thân và hồ sơ đăng ký phải khớp nhau; đọc kỹ điều khoản hợp đồng và phí ban đầu trước khi ký hoặc gửi hồ sơ.',
+            prepItems: const [
+              _BilingualReadSegment(
+                jaText: '新規契約（しんきけいやく）と MNP・のりかえ',
+                viText: 'Đăng ký hợp đồng số mới và chuyển mạng giữ số điện thoại cũ.',
+              ),
+              _BilingualReadSegment(
+                jaText: '本人確認書類（在留カード・運転免許証）',
+                viText: 'Giấy tờ xác thực danh tính còn hạn và khớp địa chỉ hiện tại.',
+              ),
+              _BilingualReadSegment(
+                jaText: 'プラン変更（ぷらんへんこう）と 解約（かいやく）',
+                viText: 'Đổi gói cước dịch vụ và hủy hợp đồng khi không còn nhu cầu.',
+              ),
+            ],
+            stepItems: const [
+              _BilingualReadSegment(
+                jaText: '賃貸契約（ちんたいけいやく）と 入居審査（にゅうきょしんさ）',
+                viText: 'Hợp đồng thuê nhà ở và bước xét duyệt hồ sơ đăng ký vào ở.',
+              ),
+              _BilingualReadSegment(
+                jaText: '敷金（しききん）と 礼金（れいきん）',
+                viText: 'Tiền đặt cọc và tiền cảm ơn chủ nhà khi thuê nhà tại Nhật.',
+              ),
+              _BilingualReadSegment(
+                jaText: '転入届（てんにゅうとどけ）・転居届（てんきょとどけ）',
+                viText: 'Khai báo chuyển đến hoặc chuyển địa chỉ khi đổi nơi ở.',
+              ),
+            ],
+            tipItems: const [
+              _BilingualReadSegment(
+                jaText: '住所と氏名は本人確認書類と一致させてください',
+                viText: 'Họ tên và địa chỉ trên hồ sơ phải khớp giấy tờ tùy thân; kiểm tra kỹ phí ban đầu và điều khoản trước khi ký.',
+              ),
+            ],
           ),
           _buildGuideCard(
             context: context,
@@ -279,45 +571,67 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             title: 'Từ vựng biển báo & thuật ngữ giao thông Nhật Bản',
             subtitle:
                 'Tổng hợp biển báo và cụm từ giao thông thường gặp khi học lý thuyết, thực hành lái xe và đi lại tại Nhật.',
-            prepText:
-                '• 止まれ (tomare): Dừng lại — dừng hẳn xe hoàn toàn trước vạch dừng.\n'
-                '• 一時停止 (ichiji teishi): Dừng tạm thời — dừng hẳn rồi quan sát kỹ trước khi đi.\n'
-                '• 徐行 (jokō): Đi chậm — chạy chậm có thể dừng ngay tại ngã khuất/đường hẹp.\n'
-                '• 通行止め (tsūkō dome): Cấm lưu thông — không đi vào đoạn đường bị cấm/đóng.',
-            stepsText:
-                '• 一方通行 (ippō tsūkō): Đường một chiều — chú ý hướng mũi tên để tránh đi ngược chiều.\n'
-                '• 駐車禁止 (chūsha kinshi): Cấm đỗ xe — chú ý quy định dừng/đỗ xe theo biển báo.\n'
-                '• 踏切 (fumikiri): Đường ngang đường sắt — dừng xe, hạ kính/nghe và quan sát hai hướng.\n'
-                '• 優先道路 (yūsen dōro): Đường ưu tiên — nhận diện xe được ưu tiên theo quy tắc giao thông.',
-            vocabAndTipsText:
-                '• Mẹo ghi nhớ nhanh: 止まれ / 一時停止 = dừng hẳn; 徐行 = đi chậm; 踏切 = đường ray tàu.\n'
-                '• Lưu ý an toàn: luôn tuân thủ biển báo thực tế trên đường, quan sát điểm mù khi rẽ/chuyển làn và không lái xe khi có rượu bia hoặc dùng điện thoại.',
+            prepItems: const [
+              _BilingualReadSegment(
+                jaText: '止まれ（とまれ）・一時停止（いちじていし）',
+                viText: 'Dừng lại / dừng tạm thời — dừng hẳn xe hoàn toàn trước vạch dừng.',
+              ),
+              _BilingualReadSegment(
+                jaText: '徐行（じょこう）・通行止め（つうこうどめ）',
+                viText: 'Đi chậm an toàn và cấm lưu thông qua đoạn đường đóng/cấm.',
+              ),
+            ],
+            stepItems: const [
+              _BilingualReadSegment(
+                jaText: '一方通行（いっぽうつうこう）・駐車禁止（ちゅうしゃきんし）',
+                viText: 'Đường một chiều và khu vực cấm đỗ xe theo biển báo.',
+              ),
+              _BilingualReadSegment(
+                jaText: '踏切（ふみきり）・優先道路（ゆうせんどうろ）',
+                viText: 'Đường ngang đường sắt phải dừng quan sát kỹ và đường ưu tiên.',
+              ),
+            ],
+            tipItems: const [
+              _BilingualReadSegment(
+                jaText: '安全確認を徹底し、飲酒運転やながら運転は厳禁です',
+                viText: 'Luôn tuân thủ biển báo, quan sát điểm mù và tuyệt đối không lái xe khi có rượu bia hoặc dùng điện thoại.',
+              ),
+            ],
           ),
           _buildGuideCard(
             context: context,
             badgeIcon: Icons.directions_car,
             assetPath: 'assets/life/driving_license_jp.png',
             illustrationHeading: 'Minh họa học & thi bằng lái 合宿免許',
-            illustrationSummary: 'Giai đoạn 1 (第1段階) • 仮免許 • Giai đoạn 2 (第2段階) • 本免許 / 運転免許証',
+            illustrationSummary:
+                'Giai đoạn 1 (第1段階) • 仮免許 • Giai đoạn 2 (第2段階) • 本免許 / 運転免許証',
             title: 'Lộ trình học & thi bằng lái xe 合宿免許 tại Nhật',
             subtitle:
                 'Chi tiết các bước từ chuẩn bị giấy tờ, học lý thuyết/thực hành, thi bằng giả định (仮免許) tới bằng chính thức (本免許) và đăng ký 合宿免許.',
             buttonLabel: 'Mở trang đăng ký 合宿免許 ngay',
             url: _gasshukuUrl,
-            prepText:
-                '• Giấy tờ tùy thân hợp lệ tại Nhật (在留カード còn hạn và khớp địa chỉ hiện tại; hộ chiếu hoặc bằng lái hiện có nếu có).\n'
-                '• Đáp ứng tiêu chuẩn thị lực/nhận diện màu sắc và sắp xếp quỹ thời gian rảnh liên tục (thường từ khoảng 2 tuần trở lên tùy loại số AT/MT và lịch trường).\n'
-                '• Làm quen trước biển báo, thuật ngữ giao thông cơ bản và bật dịch trình duyệt khi đọc giao diện tiếng Nhật nếu cần.',
-            stepsText:
-                '• Bước 1: Nhấn nút đăng ký 合宿免許 ở trên để chọn khóa học (AT/MT), khu vực, thời gian khởi hành và điền thông tin hồ sơ.\n'
-                '• Bước 2: Xác nhận lịch nhập học, chi phí/ưu đãi và giấy tờ mang theo.\n'
-                '• Bước 3: Học lý thuyết (学科) và thực hành sa hình (所内) ở Giai đoạn 1 (第1段階), sau đó thi lấy bằng giả định (仮免許).\n'
-                '• Bước 4: Lái xe thực hành đường trường (路上) và hoàn thiện lý thuyết ở Giai đoạn 2 (第2段階).\n'
-                '• Bước 5: Thi tốt nghiệp và làm thủ tục cấp bằng lái xe chính thức (本免許) tại trung tâm sát hạch theo hướng dẫn.\n'
-                '• Bước 6: Nhận bằng lái xe (運転免許証) và luôn mang theo khi điều khiển phương tiện.',
-            vocabAndTipsText:
-                '• Nội quy lái xe cốt lõi: xe chạy bên trái đường, bật xi-nhan sớm & quan sát gương/điểm mù khi rẽ/chuyển làn, dừng hẳn trước biển 止まれ và đường ray 踏切, tuyệt đối không lái xe khi có rượu bia hoặc dùng điện thoại cầm tay.\n'
-                '• Lưu ý: lịch mở khóa, chi phí và điều kiện ưu đãi có thể thay đổi theo mùa — kiểm tra trực tiếp trên trang đăng ký.',
+            prepItems: const [
+              _BilingualReadSegment(
+                jaText: '在留カードと視力確認・スケジュール準備',
+                viText: 'Chuẩn bị thẻ cư trú còn hạn & đúng địa chỉ, thị lực đạt chuẩn và quỹ thời gian học phù hợp.',
+              ),
+            ],
+            stepItems: const [
+              _BilingualReadSegment(
+                jaText: '第1段階の学科・所内技能と仮免許試験',
+                viText: 'Học lý thuyết/thực hành sa hình ở Giai đoạn 1 và thi bằng lái giả định (仮免許).',
+              ),
+              _BilingualReadSegment(
+                jaText: '第2段階の路上教習と本免許・運転免許証取得',
+                viText: 'Lái xe đường trường ở Giai đoạn 2, thi sát hạch và nhận bằng lái xe chính thức (運転免許証).',
+              ),
+            ],
+            tipItems: const [
+              _BilingualReadSegment(
+                jaText: '左側通行と死角確認・一時停止を守りましょう',
+                viText: 'Đi bên trái đường, bật xi-nhan sớm, quan sát điểm mù và kiểm tra điều kiện khóa học trực tiếp trên trang đăng ký.',
+              ),
+            ],
           ),
           _buildGuideCard(
             context: context,
@@ -330,20 +644,28 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 'Hướng dẫn từng bước cho người ít hoặc chưa biết tiếng Nhật: bật dịch trang, chuẩn bị giấy tờ, đăng ký số mới/MNP và kích hoạt SIM/eSIM.',
             buttonLabel: 'Mở trang đăng ký SIM 楽天モバイル ngay',
             url: _rakutenUrl,
-            prepText:
-                '• Thẻ cư trú (在留カード) còn hạn và đã cập nhật đúng địa chỉ hiện tại tại Nhật.\n'
-                '• Điện thoại đã mở khóa mạng (SIMフリー) hoặc hỗ trợ eSIM; nếu muốn giữ số cũ thì chuẩn bị MNP.\n'
-                '• Thẻ thanh toán / phương thức thanh toán hợp lệ đứng tên người đăng ký và tài khoản Rakuten.',
-            stepsText:
-                '• Bước 1: Nhấn nút đăng ký 楽天モバイル ở trên để mở trang chính thức.\n'
-                '• Bước 2: Bật tính năng dịch trang của trình duyệt sang tiếng Việt nếu cần hỗ trợ đọc mục.\n'
-                '• Bước 3: Chọn số mới (新規) hoặc chuyển mạng giữ số (MNP), chọn SIM vật lý (SIMカード) hoặc eSIM và gói cước.\n'
-                '• Bước 4: Điền chính xác họ tên (氏名), ngày sinh và địa chỉ (住所) khớp với thẻ cư trú.\n'
-                '• Bước 5: Chụp ảnh xác thực danh tính (本人確認) đủ 4 góc, rõ chữ, không lóa đèn.\n'
-                '• Bước 6: Kiểm tra phương thức thanh toán (お支払い方法), đối chiếu điều kiện ưu đãi rồi gửi hồ sơ và kích hoạt SIM/eSIM.',
-            vocabAndTipsText:
-                '• Từ khóa cần nhận diện: 新規 (số mới), MNP/のりかえ (chuyển mạng giữ số), SIMカード/eSIM, 本人確認 (xác thực danh tính), 氏名 (họ tên), 住所 (địa chỉ).\n'
-                '• Lưu ý: họ tên và địa chỉ phải khớp tuyệt đối với giấy tờ; điều kiện điểm thưởng/ưu đãi kiểm tra trực tiếp trên trang đăng ký.',
+            prepItems: const [
+              _BilingualReadSegment(
+                jaText: '楽天アカウント・本人確認書類・お支払い方法の準備',
+                viText: 'Chuẩn bị tài khoản Rakuten, giấy tờ tùy thân hợp lệ, máy SIMフリー/eSIM và phương thức thanh toán.',
+              ),
+            ],
+            stepItems: const [
+              _BilingualReadSegment(
+                jaText: '新規またはMNP・SIMカード/eSIMとプラン選択',
+                viText: 'Mở trang đăng ký, bật dịch nếu cần, chọn số mới hoặc MNP, chọn SIM/eSIM và gói cước.',
+              ),
+              _BilingualReadSegment(
+                jaText: '本人確認書類のアップロードと開通手続き',
+                viText: 'Nhập đúng họ tên/địa chỉ, tải ảnh xác thực rõ nét, kiểm tra ưu đãi và kích hoạt SIM/eSIM.',
+              ),
+            ],
+            tipItems: const [
+              _BilingualReadSegment(
+                jaText: '契約者情報と本人確認書類の内容を一致させてください',
+                viText: 'Thông tin đăng ký phải khớp giấy tờ; điều kiện điểm thưởng/ưu đãi kiểm tra trực tiếp trên trang đăng ký.',
+              ),
+            ],
           ),
         ],
       ],

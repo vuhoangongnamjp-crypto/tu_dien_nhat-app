@@ -7,6 +7,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:ruby_text/ruby_text.dart';
 import 'screens/dokkai_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
+import 'tts_reader.dart';
 
 typedef WordItem = Map<String, String>;
 

@@ -89,8 +89,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     required String assetPath,
     required String title,
     required String subtitle,
-    required String buttonLabel,
-    required String url,
+    String? buttonLabel,
+    String? url,
     required String prepText,
     required String stepsText,
     required String vocabAndTipsText,
@@ -140,26 +140,28 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             fallbackIcon: badgeIcon,
             caption: title,
           ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFFDC2626),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
-              ),
-              onPressed: () => _openExternalUrl(context, url),
-              icon: const Icon(Icons.open_in_new, size: 18),
-              label: Text(
-                buttonLabel,
-                style: const TextStyle(fontWeight: FontWeight.w600),
+          if (buttonLabel != null && url != null) ...[
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFFDC2626),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                ),
+                onPressed: () => _openExternalUrl(context, url),
+                icon: const Icon(Icons.open_in_new, size: 18),
+                label: Text(
+                  buttonLabel,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
               ),
             ),
-          ),
+          ],
           const SizedBox(height: 14),
           const Text(
-            '1. Chuẩn bị trước khi đăng ký',
+            '1. Chuẩn bị & nhận diện nhanh',
             style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 4),
@@ -209,6 +211,27 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
         ),
         if (_isExpanded) ...[
           const SizedBox(height: 10),
+          _buildGuideCard(
+            context: context,
+            badgeIcon: Icons.traffic,
+            assetPath: 'assets/life/traffic_signs_jp.png',
+            title: 'Từ vựng biển báo & thuật ngữ giao thông Nhật Bản',
+            subtitle:
+                'Tổng hợp biển báo và cụm từ giao thông thường gặp khi học lý thuyết, thực hành lái xe và đi lại tại Nhật.',
+            prepText:
+                '• 止まれ (tomare): Dừng lại — dừng hẳn xe hoàn toàn trước vạch dừng.\n'
+                '• 一時停止 (ichiji teishi): Dừng tạm thời — dừng hẳn rồi quan sát kỹ trước khi đi.\n'
+                '• 徐行 (jokō): Đi chậm — chạy chậm có thể dừng ngay tại ngã khuất/đường hẹp.\n'
+                '• 通行止め (tsūkō dome): Cấm lưu thông — không đi vào đoạn đường bị cấm/đóng.',
+            stepsText:
+                '• 一方通行 (ippō tsūkō): Đường một chiều — chú ý hướng mũi tên để tránh đi ngược chiều.\n'
+                '• 駐車禁止 (chūsha kinshi): Cấm đỗ xe — chú ý quy định dừng/đỗ xe theo biển báo.\n'
+                '• 踏切 (fumikiri): Đường ngang đường sắt — dừng xe, hạ kính/nghe và quan sát hai hướng.\n'
+                '• 優先道路 (yūsen dōro): Đường ưu tiên — nhận diện xe được ưu tiên theo quy tắc giao thông.',
+            vocabAndTipsText:
+                '• Mẹo ghi nhớ nhanh: 止まれ / 一時停止 = dừng hẳn; 徐行 = đi chậm; 踏切 = đường ray tàu.\n'
+                '• Lưu ý an toàn: luôn tuân thủ biển báo thực tế trên đường, quan sát điểm mù khi rẽ/chuyển làn và không lái xe khi có rượu bia hoặc dùng điện thoại.',
+          ),
           _buildGuideCard(
             context: context,
             badgeIcon: Icons.directions_car,

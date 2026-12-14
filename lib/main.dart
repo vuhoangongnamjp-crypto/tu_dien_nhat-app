@@ -682,14 +682,6 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   Widget build(BuildContext context) {
     final totalKanjiInLevel = _countByTypeInCurrentLevel('kanji');
 
-    if (_selectedType == 'life')
-      return Scaffold(
-        appBar: AppBar(title: const Text('Cuộc sống Nhật Bản')),
-        body: const SingleChildScrollView(
-          padding: EdgeInsets.all(12),
-          child: CuocSongNhatBanSection(initiallyExpanded: true),
-        ),
-      );
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -843,12 +835,17 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                       return _buildGeneralCard(item);
                                     },
                                   )
-                            : Center(
-                                child: Text(
-                                  "Chưa có dữ liệu cho mục này ở cấp $_selectedLevel",
-                                  style: const TextStyle(fontSize: 16),
-                                ),
-                              ),
+                            : (_selectedType == 'life'
+                                    ? const SingleChildScrollView(
+                                        padding: EdgeInsets.all(12),
+                                        child: CuocSongNhatBanSection(initiallyExpanded: true),
+                                      )
+                                    : Center(
+                                        child: Text(
+                                          "Chưa có dữ liệu cho mục này ở cấp $_selectedLevel",
+                                          style: const TextStyle(fontSize: 16),
+                                        ),
+                                      )),
                       ),
                     ],
                   ),

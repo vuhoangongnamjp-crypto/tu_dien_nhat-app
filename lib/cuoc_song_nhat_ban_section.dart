@@ -505,18 +505,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ChoiceChip(
-          label: const Text('Cuộc sống Nhật Bản'),
-          selected: _isExpanded,
-          selectedColor: const Color(0xFFDC2626),
-          labelStyle: TextStyle(
-            color: _isExpanded ? Colors.white : const Color(0xFFB91C1C),
-            fontWeight: FontWeight.w600,
-          ),
-          onSelected: (v) => setState(() => _isExpanded = v),
-        ),
         if (_isExpanded) ...[
-          const SizedBox(height: 10),
           _buildGuideCard(
             context: context,
             badgeIcon: Icons.home_work,

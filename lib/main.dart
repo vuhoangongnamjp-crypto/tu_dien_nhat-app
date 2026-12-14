@@ -50,7 +50,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   String _selectedType = 'kanji';
   bool _isKanjiGridMode = false;
 
-  final List<String> _levels = ['Tất cả', 'N5', 'N4', 'N3', 'N2', 'N1'];
+  final List<String> _levels = ['Tất cả', 'N5', 'N4', 'N3', 'N2', 'N1', 'Cuộc sống Nhật Bản'];
 
   final List<WordItem> _categories = [
     {'value': 'kanji', 'label': 'Kanji'},
@@ -774,6 +774,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                 if (selected) {
                                   setState(() {
                                     _selectedLevel = level;
+                        if (level == 'Cuộc sống Nhật Bản') {
+                          _selectedType = 'life';
+                        } else if (_selectedType == 'life') {
+                          _selectedType = 'kanji';
+                        }
                                   });
                                   _applyFilters();
                                 }

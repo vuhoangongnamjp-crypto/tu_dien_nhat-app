@@ -1,0 +1,3 @@
+import 'package:flutter/material.dart';
+class CuocSongNhatBanSection extends StatefulWidget { const CuocSongNhatBanSection({super.key}); @override State<CuocSongNhatBanSection> createState() => _State(); }
+class _State extends State<CuocSongNhatBanSection> { bool open = false; @override Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [ChoiceChip(label: const Text('Cuộc sống Nhật Bản'), selected: open, onSelected: (v) => setState(() => open = v)), if (open) const Padding(padding: EdgeInsets.only(top: 8), child: Text('• Học lái xe & thi bằng tại Nhật\n• Đăng ký SIM mạng & kết nối\n• Sinh hoạt & đời sống hằng ngày'))]); }

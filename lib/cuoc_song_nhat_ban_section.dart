@@ -12,6 +12,9 @@ class CuocSongNhatBanSection extends StatefulWidget {
 class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
   static const String _rakutenUrl =
       'https://px.a8.net/svt/ejp?a8mat=4B3R35+54KEB6+5W58+5YZ75';
+  static const String _gasshukuUrl =
+      'https://px.a8.net/svt/ejp?a8mat=45K45A+DXB04Y+2C9M+62ENL';
+
   late bool _isExpanded;
 
   @override
@@ -20,8 +23,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     _isExpanded = widget.initiallyExpanded;
   }
 
-  Future<void> _openRegister(BuildContext context) async {
-    final uri = Uri.parse(_rakutenUrl);
+  Future<void> _openExternalUrl(BuildContext context, String rawUrl) async {
+    final uri = Uri.parse(rawUrl);
     try {
       final ok = await launchUrl(
         uri,
@@ -30,16 +33,91 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
       );
       if (!ok && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Link đăng ký: $_rakutenUrl')),
+          SnackBar(content: Text('Link đăng ký: $rawUrl')),
         );
       }
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Link đăng ký: $_rakutenUrl')),
+          SnackBar(content: Text('Link đăng ký: $rawUrl')),
         );
       }
     }
+  }
+
+  Widget _buildGuideCard({
+    required BuildContext context,
+    required IconData badgeIcon,
+    required String title,
+    required String subtitle,
+    required String buttonLabel,
+    required String url,
+    required String bodyText,
+  }) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFF3D5D5)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CircleAvatar(
+                radius: 22,
+                backgroundColor: const Color(0xFFFEE2E2),
+                child: Icon(badgeIcon, color: const Color(0xFFDC2626), size: 22),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(fontSize: 13.5, color: Color(0xFF374151)),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFFDC2626),
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+              ),
+              onPressed: () => _openExternalUrl(context, url),
+              icon: const Icon(Icons.open_in_new, size: 18),
+              label: Text(
+                buttonLabel,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            bodyText,
+            style: const TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF4B5563)),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -57,88 +135,35 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
           ),
           onSelected: (v) => setState(() => _isExpanded = v),
         ),
-        if (_isExpanded)
-          Container(
-            width: double.infinity,
-            margin: const EdgeInsets.only(top: 10),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFF3D5D5)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Đăng ký SIM 楽天モバイル (Rakuten Mobile) tại Nhật',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 6),
-                const Text(
-                  'Hướng dẫn chuẩn bị giấy tờ, đăng ký số mới hoặc chuyển mạng giữ số (MNP) và kích hoạt SIM/eSIM tại Nhật.',
-                  style: TextStyle(fontSize: 13.5, color: Color(0xFF374151)),
-                ),
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFFDC2626),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
-                    ),
-                    onPressed: () => _openRegister(context),
-                    icon: const Icon(Icons.open_in_new, size: 18),
-                    label: const Text(
-                      'Mở trang đăng ký SIM 楽天モバイル ngay',
-                      style: TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                const Text(
-                  '1. Chuẩn bị trước khi đăng ký',
-                  style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  '• Tài khoản Rakuten để quản lý hợp đồng và tích điểm.\n'
-                  '• Giấy tờ tùy thân hợp lệ tại Nhật (thẻ cư trú 在留カード còn hạn và đúng địa chỉ, hoặc bằng lái xe 運転免許証).\n'
-                  '• Phương thức thanh toán (thẻ tín dụng/ghi nợ đứng tên bạn hoặc tài khoản ngân hàng được hỗ trợ).\n'
-                  '• Điện thoại đã mở khóa mạng (SIMフリー) hoặc hỗ trợ eSIM; nếu giữ số cũ thì chuẩn bị thủ tục MNP.',
-                  style: TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF4B5563)),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  '2. Các bước đăng ký online',
-                  style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  '• Bước 1: Nhấn nút đăng ký 楽天モバイル ở trên để vào trang chính thức.\n'
-                  '• Bước 2: Chọn đăng ký số mới hoặc MNP, chọn SIM vật lý hoặc eSIM và gói cước.\n'
-                  '• Bước 3: Đăng nhập tài khoản Rakuten, nhập chính xác họ tên, ngày sinh và địa chỉ cư trú.\n'
-                  '• Bước 4: Tải ảnh xác thực danh tính (本人確認) rõ nét và khớp địa chỉ trên giấy tờ.\n'
-                  '• Bước 5: Chọn phương thức thanh toán, kiểm tra điều kiện ưu đãi và gửi hồ sơ.\n'
-                  '• Bước 6: Sau khi duyệt, kích hoạt eSIM trực tiếp trên máy hoặc lắp SIM vật lý và kiểm tra sóng/data.',
-                  style: TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF4B5563)),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  '3. Lưu ý thực tế',
-                  style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  '• Tên và địa chỉ trên giấy tờ phải khớp thông tin đăng ký để tránh bị trả hồ sơ xác thực.\n'
-                  '• Điều kiện điểm thưởng/chiến dịch áp dụng theo từng thời điểm — nên kiểm tra trực tiếp trên trang đăng ký.\n'
-                  '• Nên kiểm tra chất lượng sóng thực tế tại khu vực ở và nơi làm việc hằng ngày.',
-                  style: TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF4B5563)),
-                ),
-              ],
-            ),
+        if (_isExpanded) ...[
+          const SizedBox(height: 10),
+          _buildGuideCard(
+            context: context,
+            badgeIcon: Icons.directions_car,
+            title: 'Học bằng lái xe & nội quy lái xe tại Nhật',
+            subtitle:
+                'Tổng hợp lộ trình học bằng lái, quy tắc giao thông cốt lõi và đăng ký khóa học 合宿免許.',
+            buttonLabel: 'Mở trang đăng ký 合宿免許 ngay',
+            url: _gasshukuUrl,
+            bodyText:
+                '• Lộ trình & chuẩn bị: chọn học gần nhà hoặc khóa tập trung 合宿免許; chuẩn bị 在留カード còn hạn & đúng địa chỉ, vốn tiếng Nhật biển báo/lý thuyết và lịch rảnh phù hợp.\n'
+                '• Nội quy lái xe quan trọng: đi bên trái đường, quan sát gương & điểm mù khi rẽ/chuyển làn, dừng hẳn trước biển 止まれ và đường ray tàu hỏa (踏切), luôn mang bằng lái & giấy tờ tùy thân, không lái xe khi có rượu bia hoặc dùng điện thoại cầm tay.\n'
+                '• Lưu ý: kiểm tra trực tiếp lịch mở khóa, loại số AT/MT, chi phí và điều kiện ưu đãi trên trang đăng ký tại thời điểm đặt.',
           ),
+          _buildGuideCard(
+            context: context,
+            badgeIcon: Icons.sim_card,
+            title: 'Đăng ký SIM 楽天モバイル (Rakuten Mobile) tại Nhật',
+            subtitle:
+                'Hướng dẫn chuẩn bị giấy tờ, đăng ký số mới hoặc chuyển mạng giữ số (MNP) và kích hoạt SIM/eSIM tại Nhật.',
+            buttonLabel: 'Mở trang đăng ký SIM 楽天モバイル ngay',
+            url: _rakutenUrl,
+            bodyText:
+                '• Chuẩn bị: tài khoản Rakuten, giấy tờ tùy thân tại Nhật (在留カード / 運転免許証), phương thức thanh toán, máy hỗ trợ SIM/eSIM hoặc mã MNP.\n'
+                '• Các bước: bấm nút đăng ký ở trên -> chọn số mới/MNP & SIM/eSIM -> đăng nhập Rakuten & điền thông tin -> xác thực danh tính (本人確認) -> thanh toán & kích hoạt.\n'
+                '• Lưu ý: họ tên và địa chỉ phải khớp giấy tờ; đối chiếu điều kiện ưu đãi trực tiếp trên trang đăng ký.',
+          ),
+        ],
       ],
     );
   }

@@ -213,6 +213,26 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
           const SizedBox(height: 10),
           _buildGuideCard(
             context: context,
+            badgeIcon: Icons.home_work,
+            assetPath: 'assets/life/sim_housing_vocab_jp.png',
+            title: 'Từ vựng thủ tục đăng ký SIM & nhà ở tại Nhật',
+            subtitle:
+                'Tổng hợp thuật ngữ tiếng Nhật thường gặp khi đăng ký SIM điện thoại, thuê nhà và khai báo chuyển địa chỉ.',
+            prepText:
+                '• 新規契約 (shinki keiyaku): Đăng ký hợp đồng số mới.\n'
+                '• MNP / のりかえ (norikae): Chuyển mạng giữ số điện thoại cũ.\n'
+                '• 本人確認書類 (honnin kakunin shorui): Giấy tờ xác thực danh tính (在留カード / 運転免許証).\n'
+                '• プラン変更 (puran henkō): Đổi gói cước • 解約 (kaiyaku): Hủy hợp đồng.',
+            stepsText:
+                '• 賃貸契約 (chintai keiyaku): Hợp đồng thuê nhà ở.\n'
+                '• 敷金 (shikikin): Tiền đặt cọc • 礼金 (reikin): Tiền cảm ơn chủ nhà.\n'
+                '• 入居審査 (nyūkyo shinsa): Xét duyệt hồ sơ đăng ký vào ở.\n'
+                '• 転入届 / 転居届 (tennyū / tenkyo todoke): Khai báo chuyển đến hoặc chuyển địa chỉ.',
+            vocabAndTipsText:
+                '• Lưu ý khi làm thủ tục: địa chỉ trên giấy tờ tùy thân và hồ sơ đăng ký phải khớp nhau; đọc kỹ điều khoản hợp đồng và phí ban đầu trước khi ký hoặc gửi hồ sơ.',
+          ),
+          _buildGuideCard(
+            context: context,
             badgeIcon: Icons.traffic,
             assetPath: 'assets/life/traffic_signs_jp.png',
             title: 'Từ vựng biển báo & thuật ngữ giao thông Nhật Bản',

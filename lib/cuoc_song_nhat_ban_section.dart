@@ -45,40 +45,74 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     }
   }
 
-  Widget _buildIllustrationBanner({
+  Widget _buildIllustrationCard({
     required String assetPath,
-    required IconData fallbackIcon,
-    required String caption,
+    required IconData icon,
+    required String heading,
+    required String summary,
   }) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(10),
-      child: Image.asset(
-        assetPath,
-        width: double.infinity,
-        height: 165,
-        fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => Container(
-          width: double.infinity,
-          height: 130,
-          color: const Color(0xFFFEF2F2),
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(fallbackIcon, color: const Color(0xFFDC2626), size: 28),
-              const SizedBox(width: 10),
-              Flexible(
-                child: Text(
-                  caption,
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        gradient: const LinearGradient(
+          colors: [Color(0xFFFEE2E2), Color(0xFFFFF1F2)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        border: Border.all(color: const Color(0xFFFECACA)),
+      ),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: SizedBox(
+              width: 72,
+              height: 72,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(
+                    assetPath,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) =>
+                        Container(color: const Color(0xFFFECACA)),
+                  ),
+                  Container(
+                    color: const Color(0xFFDC2626).withValues(alpha: 0.14),
+                    alignment: Alignment.center,
+                    child: Icon(icon, color: const Color(0xFFB91C1C), size: 32),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  heading,
                   style: const TextStyle(
-                    fontWeight: FontWeight.w600,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF7F1D1D),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  summary,
+                  style: const TextStyle(
+                    fontSize: 12.5,
                     color: Color(0xFF991B1B),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -87,6 +121,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     required BuildContext context,
     required IconData badgeIcon,
     required String assetPath,
+    required String illustrationHeading,
+    required String illustrationSummary,
     required String title,
     required String subtitle,
     String? buttonLabel,
@@ -135,10 +171,11 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             ],
           ),
           const SizedBox(height: 12),
-          _buildIllustrationBanner(
+          _buildIllustrationCard(
             assetPath: assetPath,
-            fallbackIcon: badgeIcon,
-            caption: title,
+            icon: badgeIcon,
+            heading: illustrationHeading,
+            summary: illustrationSummary,
           ),
           if (buttonLabel != null && url != null) ...[
             const SizedBox(height: 12),
@@ -215,6 +252,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             context: context,
             badgeIcon: Icons.home_work,
             assetPath: 'assets/life/sim_housing_vocab_jp.png',
+            illustrationHeading: 'Minh họa thủ tục SIM & nhà ở Nhật Bản',
+            illustrationSummary: '新規契約 • MNP/のりかえ • 本人確認書類 • 賃貸契約 • 敷金/礼金 • 転入/転居届',
             title: 'Từ vựng thủ tục đăng ký SIM & nhà ở tại Nhật',
             subtitle:
                 'Tổng hợp thuật ngữ tiếng Nhật thường gặp khi đăng ký SIM điện thoại, thuê nhà và khai báo chuyển địa chỉ.',
@@ -235,6 +274,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             context: context,
             badgeIcon: Icons.traffic,
             assetPath: 'assets/life/traffic_signs_jp.png',
+            illustrationHeading: 'Minh họa biển báo & giao thông Nhật Bản',
+            illustrationSummary: '止まれ (Dừng hẳn) • 徐行 (Đi chậm) • 一方通行 • 踏切 • 駐車禁止',
             title: 'Từ vựng biển báo & thuật ngữ giao thông Nhật Bản',
             subtitle:
                 'Tổng hợp biển báo và cụm từ giao thông thường gặp khi học lý thuyết, thực hành lái xe và đi lại tại Nhật.',
@@ -256,6 +297,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             context: context,
             badgeIcon: Icons.directions_car,
             assetPath: 'assets/life/driving_license_jp.png',
+            illustrationHeading: 'Minh họa học & thi bằng lái 合宿免許',
+            illustrationSummary: 'Giai đoạn 1 (第1段階) • 仮免許 • Giai đoạn 2 (第2段階) • 本免許 / 運転免許証',
             title: 'Lộ trình học & thi bằng lái xe 合宿免許 tại Nhật',
             subtitle:
                 'Chi tiết các bước từ chuẩn bị giấy tờ, học lý thuyết/thực hành, thi bằng giả định (仮免許) tới bằng chính thức (本免許) và đăng ký 合宿免許.',
@@ -280,6 +323,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             context: context,
             badgeIcon: Icons.sim_card,
             assetPath: 'assets/life/rakuten_sim_jp.png',
+            illustrationHeading: 'Minh họa đăng ký SIM 楽天モバイル',
+            illustrationSummary: '新規 / MNP • SIMカード / eSIM • 本人確認 • Kích hoạt nhanh',
             title: 'Đăng ký SIM 楽天モバイル (Rakuten Mobile) tại Nhật',
             subtitle:
                 'Hướng dẫn từng bước cho người ít hoặc chưa biết tiếng Nhật: bật dịch trang, chuẩn bị giấy tờ, đăng ký số mới/MNP và kích hoạt SIM/eSIM.',

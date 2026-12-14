@@ -1,3 +1,4 @@
+import 'user_account_auth.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -49,6 +50,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   String _selectedLevel = 'N1';
   String _selectedType = 'kanji';
   bool _isKanjiGridMode = false;
+  UserAccountProfile? _currentUser;
 
   final List<String> _levels = ['Tất cả', 'N5', 'N4', 'N3', 'N2', 'N1', 'Cuộc sống Nhật Bản'];
 
@@ -66,6 +68,9 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     super.initState();
     _initTts();
     _loadDictionaryData();
+    AccountStore.loadProfile().then((p) {
+      if (mounted && p != null) setState(() => _currentUser = p);
+    });
   }
 
   @override
@@ -691,6 +696,43 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         backgroundColor: Colors.redAccent,
         foregroundColor: Colors.white,
         actions: [
+          PopupMenuButton<String>(
+            tooltip: 'Tài khoản & Đăng nhập',
+            icon: Icon(
+              _currentUser == null ? Icons.account_circle_outlined : Icons.account_circle,
+            ),
+            onSelected: (value) async {
+              if (value == 'auth') {
+                final res = await showDialog<UserAccountProfile>(
+                  context: context,
+                  builder: (_) => AccountAuthDialog(currentProfile: _currentUser),
+                );
+                if (res != null && mounted) {
+                  setState(() => _currentUser = res);
+                }
+              } else if (value == 'logout') {
+                await AccountStore.clearProfile();
+                if (mounted) {
+                  setState(() => _currentUser = null);
+                }
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem<String>(
+                value: 'auth',
+                child: Text(
+                  _currentUser == null
+                      ? 'Tạo tài khoản / Đăng nhập (Gmail, FB, TikTok, LINE)'
+                      : '${_currentUser!.name} (${_currentUser!.provider}) - Đổi/Sửa',
+                ),
+              ),
+              if (_currentUser != null)
+                const PopupMenuItem<String>(
+                  value: 'logout',
+                  child: Text('Đăng xuất'),
+                ),
+            ],
+          ),
           IconButton(
             icon: const Icon(Icons.menu_book),
             tooltip: 'Luyện đọc hiểu N3',

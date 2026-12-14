@@ -20,6 +20,8 @@ class _BilingualReadSegment {
 class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
   static const String _rakutenUrl =
       'https://px.a8.net/svt/ejp?a8mat=4B3R35+54KEB6+5W58+5YZ75';
+    static const String _adminFacebookUrl =
+      'https://www.facebook.com/Vuhoangongnam/?locale=vi_VN';
   static const String _gasshukuUrl =
       'https://px.a8.net/svt/ejp?a8mat=45K45A+DXB04Y+2C9M+62ENL';
 
@@ -506,6 +508,36 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (_isExpanded) ...[
+          _buildGuideCard(
+            context: context,
+            badgeIcon: Icons.support_agent,
+            assetPath: 'assets/life/sim_housing_vocab_jp.png',
+            illustrationHeading: 'Hỏi đáp trực tiếp Admin • Vũ Hoàng Ông Nam',
+            illustrationSummary: 'Chưa rõ thủ tục SIM, nhà ở, bằng lái hay cách dùng app? Nhắn tin hỏi trực tiếp',
+            title: 'Nhắn tin hỏi trực tiếp Admin (Vũ Hoàng Ông Nam)',
+            subtitle:
+                'Nếu trong quá trình đăng ký SIM, thuê nhà, học lái xe hoặc sử dụng từ điển có chỗ chưa hiểu, bấm nút bên dưới để mở trang cá nhân Facebook và nhắn tin hỏi trực tiếp.',
+            buttonLabel: 'Nhắn tin hỏi Admin trên Facebook ngay',
+            url: _adminFacebookUrl,
+            prepItems: const [
+              _BilingualReadSegment(
+                jaText: 'わからない点があれば、いつでも管理者に質問してください',
+                viText: 'Chuẩn bị câu hỏi cụ thể hoặc ảnh chụp màn hình chỗ bạn đang vướng mắc để trao đổi nhanh.',
+              ),
+            ],
+            stepItems: const [
+              _BilingualReadSegment(
+                jaText: '公式ページを開いて、メッセージを送信してください',
+                viText: 'Nhấn nút mở trang cá nhân Facebook của Admin rồi gửi tin nhắn nêu rõ mục bạn cần hỗ trợ.',
+              ),
+            ],
+            tipItems: const [
+              _BilingualReadSegment(
+                jaText: '最新の手順や条件は必要に応じて直接ご確認ください',
+                viText: 'Lưu ý: thông tin chi tiết về hồ sơ, gói cước hoặc lịch khóa học có thể thay đổi theo thời điểm.',
+              ),
+            ],
+          ),
           _buildGuideCard(
             context: context,
             badgeIcon: Icons.home_work,

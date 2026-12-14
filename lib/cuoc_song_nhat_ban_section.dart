@@ -45,14 +45,55 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     }
   }
 
+  Widget _buildIllustrationBanner({
+    required String assetPath,
+    required IconData fallbackIcon,
+    required String caption,
+  }) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Image.asset(
+        assetPath,
+        width: double.infinity,
+        height: 165,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Container(
+          width: double.infinity,
+          height: 130,
+          color: const Color(0xFFFEF2F2),
+          alignment: Alignment.center,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(fallbackIcon, color: const Color(0xFFDC2626), size: 28),
+              const SizedBox(width: 10),
+              Flexible(
+                child: Text(
+                  caption,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF991B1B),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildGuideCard({
     required BuildContext context,
     required IconData badgeIcon,
+    required String assetPath,
     required String title,
     required String subtitle,
     required String buttonLabel,
     required String url,
-    required String bodyText,
+    required String prepText,
+    required String stepsText,
+    required String vocabAndTipsText,
   }) {
     return Container(
       width: double.infinity,
@@ -94,6 +135,12 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             ],
           ),
           const SizedBox(height: 12),
+          _buildIllustrationBanner(
+            assetPath: assetPath,
+            fallbackIcon: badgeIcon,
+            caption: title,
+          ),
+          const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
@@ -110,9 +157,34 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
+          const Text(
+            '1. Chuẩn bị trước khi đăng ký',
+            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 4),
           Text(
-            bodyText,
+            prepText,
+            style: const TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF4B5563)),
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            '2. Các bước thực hiện chi tiết',
+            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            stepsText,
+            style: const TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF4B5563)),
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            '3. Nội quy / từ khóa & lưu ý quan trọng',
+            style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            vocabAndTipsText,
             style: const TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF4B5563)),
           ),
         ],
@@ -140,28 +212,50 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
           _buildGuideCard(
             context: context,
             badgeIcon: Icons.directions_car,
-            title: 'Học bằng lái xe & nội quy lái xe tại Nhật',
+            assetPath: 'assets/life/driving_license_jp.png',
+            title: 'Lộ trình học & thi bằng lái xe 合宿免許 tại Nhật',
             subtitle:
-                'Tổng hợp lộ trình học bằng lái, quy tắc giao thông cốt lõi và đăng ký khóa học 合宿免許.',
+                'Chi tiết các bước từ chuẩn bị giấy tờ, học lý thuyết/thực hành, thi bằng giả định (仮免許) tới bằng chính thức (本免許) và đăng ký 合宿免許.',
             buttonLabel: 'Mở trang đăng ký 合宿免許 ngay',
             url: _gasshukuUrl,
-            bodyText:
-                '• Lộ trình & chuẩn bị: chọn học gần nhà hoặc khóa tập trung 合宿免許; chuẩn bị 在留カード còn hạn & đúng địa chỉ, vốn tiếng Nhật biển báo/lý thuyết và lịch rảnh phù hợp.\n'
-                '• Nội quy lái xe quan trọng: đi bên trái đường, quan sát gương & điểm mù khi rẽ/chuyển làn, dừng hẳn trước biển 止まれ và đường ray tàu hỏa (踏切), luôn mang bằng lái & giấy tờ tùy thân, không lái xe khi có rượu bia hoặc dùng điện thoại cầm tay.\n'
-                '• Lưu ý: kiểm tra trực tiếp lịch mở khóa, loại số AT/MT, chi phí và điều kiện ưu đãi trên trang đăng ký tại thời điểm đặt.',
+            prepText:
+                '• Giấy tờ tùy thân hợp lệ tại Nhật (在留カード còn hạn và khớp địa chỉ hiện tại; hộ chiếu hoặc bằng lái hiện có nếu có).\n'
+                '• Đáp ứng tiêu chuẩn thị lực/nhận diện màu sắc và sắp xếp quỹ thời gian rảnh liên tục (thường từ khoảng 2 tuần trở lên tùy loại số AT/MT và lịch trường).\n'
+                '• Làm quen trước biển báo, thuật ngữ giao thông cơ bản và bật dịch trình duyệt khi đọc giao diện tiếng Nhật nếu cần.',
+            stepsText:
+                '• Bước 1: Nhấn nút đăng ký 合宿免許 ở trên để chọn khóa học (AT/MT), khu vực, thời gian khởi hành và điền thông tin hồ sơ.\n'
+                '• Bước 2: Xác nhận lịch nhập học, chi phí/ưu đãi và giấy tờ mang theo.\n'
+                '• Bước 3: Học lý thuyết (学科) và thực hành sa hình (所内) ở Giai đoạn 1 (第1段階), sau đó thi lấy bằng giả định (仮免許).\n'
+                '• Bước 4: Lái xe thực hành đường trường (路上) và hoàn thiện lý thuyết ở Giai đoạn 2 (第2段階).\n'
+                '• Bước 5: Thi tốt nghiệp và làm thủ tục cấp bằng lái xe chính thức (本免許) tại trung tâm sát hạch theo hướng dẫn.\n'
+                '• Bước 6: Nhận bằng lái xe (運転免許証) và luôn mang theo khi điều khiển phương tiện.',
+            vocabAndTipsText:
+                '• Nội quy lái xe cốt lõi: xe chạy bên trái đường, bật xi-nhan sớm & quan sát gương/điểm mù khi rẽ/chuyển làn, dừng hẳn trước biển 止まれ và đường ray 踏切, tuyệt đối không lái xe khi có rượu bia hoặc dùng điện thoại cầm tay.\n'
+                '• Lưu ý: lịch mở khóa, chi phí và điều kiện ưu đãi có thể thay đổi theo mùa — kiểm tra trực tiếp trên trang đăng ký.',
           ),
           _buildGuideCard(
             context: context,
             badgeIcon: Icons.sim_card,
+            assetPath: 'assets/life/rakuten_sim_jp.png',
             title: 'Đăng ký SIM 楽天モバイル (Rakuten Mobile) tại Nhật',
             subtitle:
-                'Hướng dẫn chuẩn bị giấy tờ, đăng ký số mới hoặc chuyển mạng giữ số (MNP) và kích hoạt SIM/eSIM tại Nhật.',
+                'Hướng dẫn từng bước cho người ít hoặc chưa biết tiếng Nhật: bật dịch trang, chuẩn bị giấy tờ, đăng ký số mới/MNP và kích hoạt SIM/eSIM.',
             buttonLabel: 'Mở trang đăng ký SIM 楽天モバイル ngay',
             url: _rakutenUrl,
-            bodyText:
-                '• Chuẩn bị: tài khoản Rakuten, giấy tờ tùy thân tại Nhật (在留カード / 運転免許証), phương thức thanh toán, máy hỗ trợ SIM/eSIM hoặc mã MNP.\n'
-                '• Các bước: bấm nút đăng ký ở trên -> chọn số mới/MNP & SIM/eSIM -> đăng nhập Rakuten & điền thông tin -> xác thực danh tính (本人確認) -> thanh toán & kích hoạt.\n'
-                '• Lưu ý: họ tên và địa chỉ phải khớp giấy tờ; đối chiếu điều kiện ưu đãi trực tiếp trên trang đăng ký.',
+            prepText:
+                '• Thẻ cư trú (在留カード) còn hạn và đã cập nhật đúng địa chỉ hiện tại tại Nhật.\n'
+                '• Điện thoại đã mở khóa mạng (SIMフリー) hoặc hỗ trợ eSIM; nếu muốn giữ số cũ thì chuẩn bị MNP.\n'
+                '• Thẻ thanh toán / phương thức thanh toán hợp lệ đứng tên người đăng ký và tài khoản Rakuten.',
+            stepsText:
+                '• Bước 1: Nhấn nút đăng ký 楽天モバイル ở trên để mở trang chính thức.\n'
+                '• Bước 2: Bật tính năng dịch trang của trình duyệt sang tiếng Việt nếu cần hỗ trợ đọc mục.\n'
+                '• Bước 3: Chọn số mới (新規) hoặc chuyển mạng giữ số (MNP), chọn SIM vật lý (SIMカード) hoặc eSIM và gói cước.\n'
+                '• Bước 4: Điền chính xác họ tên (氏名), ngày sinh và địa chỉ (住所) khớp với thẻ cư trú.\n'
+                '• Bước 5: Chụp ảnh xác thực danh tính (本人確認) đủ 4 góc, rõ chữ, không lóa đèn.\n'
+                '• Bước 6: Kiểm tra phương thức thanh toán (お支払い方法), đối chiếu điều kiện ưu đãi rồi gửi hồ sơ và kích hoạt SIM/eSIM.',
+            vocabAndTipsText:
+                '• Từ khóa cần nhận diện: 新規 (số mới), MNP/のりかえ (chuyển mạng giữ số), SIMカード/eSIM, 本人確認 (xác thực danh tính), 氏名 (họ tên), 住所 (địa chỉ).\n'
+                '• Lưu ý: họ tên và địa chỉ phải khớp tuyệt đối với giấy tờ; điều kiện điểm thưởng/ưu đãi kiểm tra trực tiếp trên trang đăng ký.',
           ),
         ],
       ],

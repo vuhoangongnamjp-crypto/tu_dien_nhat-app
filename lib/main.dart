@@ -682,6 +682,14 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   Widget build(BuildContext context) {
     final totalKanjiInLevel = _countByTypeInCurrentLevel('kanji');
 
+    if (_selectedType == 'life')
+      return Scaffold(
+        appBar: AppBar(title: const Text('Cuộc sống Nhật Bản')),
+        body: const SingleChildScrollView(
+          padding: EdgeInsets.all(12),
+          child: CuocSongNhatBanSection(initiallyExpanded: true),
+        ),
+      );
     return Scaffold(
       appBar: AppBar(
         title: Text(

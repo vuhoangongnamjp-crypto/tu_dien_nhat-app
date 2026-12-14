@@ -656,7 +656,26 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                     _speak(speakText);
                   },
                 ),
-              ],
+              
+                      OutlinedButton.icon(
+                        onPressed: () async {
+                          final res = await showDialog<UserAccountProfile>(
+                            context: context,
+                            builder: (_) => AccountAuthDialog(currentProfile: _currentUser),
+                          );
+                          if (res != null && mounted) {
+                            setState(() => _currentUser = res);
+                          }
+                        },
+                        icon: const Icon(Icons.account_circle, size: 16),
+                        label: const Text('Tài khoản'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: _openAdminContactLink,
+                        icon: const Icon(Icons.support_agent, size: 16),
+                        label: const Text('Liên hệ với Admin'),
+                      ),
+                    ],
             ),
             const SizedBox(height: 6),
             if (isReading)

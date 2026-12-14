@@ -1,3 +1,4 @@
+import 'package:url_launcher/url_launcher.dart';
 import 'user_account_auth.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -100,6 +101,17 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     if (upper.contains('N2')) return 'N2';
     if (upper.contains('N1')) return 'N1';
     return 'N1';
+  }
+
+  Future<void> _openAdminContactLink() async {
+    final uri = Uri.parse('https://www.facebook.com/Vuhoangongnam/?locale=vi_VN');
+    try {
+      await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+        webOnlyWindowName: '_blank',
+      );
+    } catch (_) {}
   }
 
   Future<void> _loadDictionaryData() async {

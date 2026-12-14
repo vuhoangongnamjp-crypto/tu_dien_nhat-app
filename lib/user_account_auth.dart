@@ -141,22 +141,6 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
     super.dispose();
   }
 
-  Future<void> _createFacebookProfileLocally() async {
-    final typedHandle = _contactController.text.trim();
-    final typedName = _nameController.text.trim();
-    final profile = UserAccountProfile(
-      name: typedName.isNotEmpty ? typedName : 'Học viên Facebook',
-      emailOrHandle: typedHandle.isNotEmpty
-          ? typedHandle
-          : 'facebook_linked@member.local',
-      provider: 'Facebook',
-      jlptGoal: _selectedGoal,
-    );
-    await AccountStore.saveProfile(profile);
-    if (mounted) {
-      Navigator.of(context).pop(profile);
-    }
-  }
 
   Future<void> _createProviderProfileLocally(String providerName) async {
     final typedHandle = _contactController.text.trim();

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../user_account_auth.dart';
 
 class SupabaseSocialService {
   SupabaseSocialService._();
@@ -364,6 +365,8 @@ class JapaneseSocialHub extends StatefulWidget {
 
 class _JapaneseSocialHubState extends State<JapaneseSocialHub>
     with SingleTickerProviderStateMixin {
+  UserAccountProfile? _localAccount;
+  String _levelFilter = 'ALL';
   late final TabController _tabController = TabController(length: 3, vsync: this);
   final _postCtrl = TextEditingController();
   final _imgUrlCtrl = TextEditingController();
@@ -377,9 +380,23 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   String? _selectedPeerName;
   bool _loading = false;
 
-  @override
+    Future<void> _loadLocalAccount() async {
+    try {
+      final acc = await AccountStore.loadProfile();
+      if (!mounted) return;
+      setState(() {
+        _localAccount = acc;
+        if (acc != null && _levelFilter == 'ALL') {
+          _levelFilter = acc.jlptGoal;
+        }
+      });
+    } catch (_) {}
+  }
+
+@override
   void initState() {
     super.initState();
+    _loadLocalAccount();
     _reloadAll();
   }
 
@@ -590,49 +607,100 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
 
   Widget _buildFriendsTab() {
     final uid = SupabaseSocialService.instance.currentUser?.id;
-    final others = _profiles.where((p) => p['id']?.toString() != uid).toList();
-    if (others.isEmpty) {
-      return const Center(child: Text('Chua co thanh vien khac trong danh sach.'));
-    }
-    return ListView.builder(
-      itemCount: others.length,
-      itemBuilder: (context, index) {
-        final prof = others[index];
-        final pid = prof['id'].toString();
-        final name = (prof['display_name'] ?? 'Hoc vien').toString();
-        final lv = (prof['jlpt_level'] ?? 'N5').toString();
-        return ListTile(
-          leading: CircleAvatar(child: Text(lv)),
-          title: Text(name),
-          subtitle: Text('Trinh do: $lv'),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextButton(
-                onPressed: () async {
-                  await SupabaseSocialService.instance.sendFriendRequest(pid);
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Da gui loi moi ket ban')),
-                    );
-                  }
-                },
-                child: const Text('Ket ban'),
+    final filteredProfiles = _levelFilter == 'ALL'
+        ? _profiles
+        : _profiles
+            .where((p) =>
+                (p['jlpt_level'] ?? 'N5').toString().toUpperCase() ==
+                _levelFilter.toUpperCase())
+            .toList();
+    final others =
+        filteredProfiles.where((p) => p['id']?.toString() != uid).toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          children: [
+            ChoiceChip(
+              label: const Text('Tất cả level'),
+              selected: _levelFilter == 'ALL',
+              onSelected: (_) => setState(() => _levelFilter = 'ALL'),
+            ),
+            for (final lv in ['N5', 'N4', 'N3', 'N2', 'N1'])
+              ChoiceChip(
+                label: Text(_localAccount?.jlptGoal == lv ? '$lv (Của bạn)' : lv),
+                selected: _levelFilter == lv,
+                onSelected: (_) => setState(() => _levelFilter = lv),
               ),
-              IconButton(
-                icon: const Icon(Icons.chat),
-                onPressed: () {
-                  setState(() {
-                    _selectedPeerId = pid;
-                    _selectedPeerName = name;
-                  });
-                  _tabController.animateTo(2);
-                },
-              ),
-            ],
+          ],
+        ),
+        if (_localAccount != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 4),
+            child: Text(
+              'Tài khoản nhanh: ${_localAccount!.name} (${_localAccount!.provider}) • Mục tiêu: ${_localAccount!.jlptGoal}',
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+            ),
           ),
-        );
-      },
+        Expanded(
+          child: others.isEmpty
+              ? const Center(child: Text('Chua co thanh vien khac trong danh sach.'))
+              : ListView.builder(
+                  itemCount: others.length,
+                  itemBuilder: (context, index) {
+                    final prof = others[index];
+                    final pid = prof['id'].toString();
+                    final name = (prof['display_name'] ?? 'Hoc vien').toString();
+                    final lv = (prof['jlpt_level'] ?? 'N5').toString();
+                    return Card(
+                      child: ListTile(
+                        title: Text('$name ($lv)'),
+                        subtitle: Text((prof['bio'] ?? '').toString()),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: 'Ket ban',
+                              icon: const Icon(Icons.person_add_alt_1),
+                              onPressed: () async {
+                                try {
+                                  await SupabaseSocialService.instance
+                                      .sendFriendRequest(pid);
+                                  if (!context.mounted) return;
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                        content: Text('Da gui loi moi ket ban.')),
+                                  );
+                                } catch (e) {
+                                  if (!context.mounted) return;
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(content: Text('Loi ket ban: $e')),
+                                  );
+                                }
+                              },
+                            ),
+                            IconButton(
+                              tooltip: 'Nhan tin',
+                              icon: const Icon(Icons.chat_bubble_outline),
+                              onPressed: () {
+                                setState(() {
+                                  _selectedPeerId = pid;
+                                  _selectedPeerName = name;
+                                });
+                                _tabController.animateTo(2);
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+        ),
+      ],
     );
   }
 

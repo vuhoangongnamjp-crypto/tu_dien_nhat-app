@@ -7,6 +7,7 @@ import 'bilingual_dictionary_widget.dart';
 import 'screens/dokkai_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
+import 'social/japanese_social_hub.dart';
 
 typedef WordItem = Map<String, String>;
 
@@ -988,6 +989,15 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                   ),
               ],
             ),
+          IconButton(
+            icon: const Icon(Icons.forum),
+            tooltip: 'Mạng xã hội học tiếng Nhật',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const JapaneseSocialHub()),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.translate),
             tooltip: 'Đọc song ngữ Kanji & Từ vựng (N5 - N1)',

@@ -1,5 +1,8 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:web/web.dart' as web;
 
 class BilingualTtsHelper {
   static final FlutterTts _tts = FlutterTts();
@@ -10,29 +13,96 @@ class BilingualTtsHelper {
     required String vietnameseText,
   }) async {
     if (_isSpeaking) {
-      await _tts.stop();
-      _isSpeaking = false;
+      await stop();
       return;
     }
+
     _isSpeaking = true;
-    final cleanVi = vietnameseText.replaceAll(RegExp(r'\(.*?\)'), '').replaceAll('Nghĩa:', '').trim();
-    await _tts.setLanguage('ja-JP');
-    await _tts.setSpeechRate(0.45);
-    await _tts.awaitSpeakCompletion(true);
-    await _tts.speak(japaneseText);
-    if (_isSpeaking && cleanVi.isNotEmpty) {
-      await Future.delayed(const Duration(milliseconds: 400));
-      await _tts.setLanguage('vi-VN');
-      await _tts.setSpeechRate(0.5);
-      await _tts.awaitSpeakCompletion(true);
-      await _tts.speak(cleanVi);
+    final cleanVi = vietnameseText
+        .replaceAll(RegExp(r'\(.*?\)'), '')
+        .replaceAll('Nghĩa:', '')
+        .trim();
+
+    if (kIsWeb) {
+      await _speakWeb(japaneseText.trim(), cleanVi);
+    } else {
+      try {
+        if (japaneseText.trim().isNotEmpty) {
+          await _tts.setLanguage('ja-JP');
+          await _tts.setSpeechRate(0.45);
+          await _tts.awaitSpeakCompletion(true);
+          await _tts.speak(japaneseText.trim());
+        }
+        if (_isSpeaking && cleanVi.isNotEmpty) {
+          await Future.delayed(const Duration(milliseconds: 350));
+          await _tts.setLanguage('vi-VN');
+          await _tts.setSpeechRate(0.5);
+          await _tts.awaitSpeakCompletion(true);
+          await _tts.speak(cleanVi);
+        }
+      } finally {
+        _isSpeaking = false;
+      }
     }
-    _isSpeaking = false;
+  }
+
+  static Future<void> _speakWeb(String jaText, String viText) async {
+    final synth = web.window.speechSynthesis;
+    synth.cancel();
+
+    final voices = synth.getVoices().toDart;
+    web.SpeechSynthesisVoice? jaVoice;
+    web.SpeechSynthesisVoice? viVoice;
+
+    for (final v in voices) {
+      final lang = v.lang.toLowerCase();
+      if (jaVoice == null && lang.startsWith('ja')) jaVoice = v;
+      if (viVoice == null && lang.startsWith('vi')) viVoice = v;
+    }
+
+    Future<void> speakUtterance(
+      String text,
+      String langCode,
+      web.SpeechSynthesisVoice? voice,
+      double rate,
+    ) {
+      if (text.isEmpty || !_isSpeaking) return Future.value();
+      final completer = Completer<void>();
+      final utter = web.SpeechSynthesisUtterance(text);
+      utter.lang = langCode;
+      utter.rate = rate;
+      if (voice != null) utter.voice = voice;
+
+      utter.onend = ((web.Event _) {
+        if (!completer.isCompleted) completer.complete();
+      }).toJS;
+
+      utter.onerror = ((web.Event _) {
+        if (!completer.isCompleted) completer.complete();
+      }).toJS;
+
+      synth.speak(utter);
+      return completer.future;
+    }
+
+    try {
+      await speakUtterance(jaText, 'ja-JP', jaVoice, 0.9);
+      if (_isSpeaking && viText.isNotEmpty) {
+        await Future.delayed(const Duration(milliseconds: 350));
+        await speakUtterance(viText, 'vi-VN', viVoice, 0.95);
+      }
+    } finally {
+      _isSpeaking = false;
+    }
   }
 
   static Future<void> stop() async {
     _isSpeaking = false;
-    await _tts.stop();
+    if (kIsWeb) {
+      web.window.speechSynthesis.cancel();
+    } else {
+      await _tts.stop();
+    }
   }
 }
 
@@ -105,7 +175,10 @@ class DictionaryItemCard extends StatelessWidget {
                       icon: Icon(Icons.volume_up, color: Colors.red.shade600),
                       onPressed: () {
                         final textToReadJa = furigana.isNotEmpty ? furigana : word;
-                        BilingualTtsHelper.speakJaVi(japaneseText: textToReadJa, vietnameseText: meaning);
+                        BilingualTtsHelper.speakJaVi(
+                          japaneseText: textToReadJa,
+                          vietnameseText: meaning,
+                        );
                       },
                     ),
                   ),

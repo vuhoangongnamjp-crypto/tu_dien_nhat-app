@@ -1,6 +1,6 @@
 import 'user_account_auth.dart';
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:ruby_text/ruby_text.dart';
 import 'bilingual_dictionary_widget.dart';

@@ -11,7 +11,7 @@ dependencies:
   url_launcher: ^6.3.0
   flutter:
     sdk: flutter
-  flutter_tts: ^4.0.2
+  flutter_tts: ^4.2.5
   ruby_text: ^3.0.1
   cupertino_icons: ^1.0.8
   http: ^1.7.0

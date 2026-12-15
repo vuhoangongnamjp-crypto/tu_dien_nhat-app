@@ -1,10 +1,9 @@
-import 'package:url_launcher/url_launcher.dart';
 import 'user_account_auth.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:flutter_tts/flutter_tts.dart';
 import 'package:ruby_text/ruby_text.dart';
+import 'bilingual_dictionary_widget.dart';
 import 'screens/dokkai_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
@@ -40,7 +39,6 @@ class DictionaryHomeScreen extends StatefulWidget {
 }
 
 class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
-  final FlutterTts flutterTts = FlutterTts();
   final TextEditingController _searchController = TextEditingController();
 
   List<WordItem> _allWords = [];
@@ -67,7 +65,6 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   @override
   void initState() {
     super.initState();
-    _initTts();
     _loadDictionaryData();
     AccountStore.loadProfile().then((p) {
       if (mounted && p != null) setState(() => _currentUser = p);
@@ -77,21 +74,25 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   @override
   void dispose() {
     _searchController.dispose();
-    flutterTts.stop();
+    TtsReader.stop();
     super.dispose();
   }
 
-  Future<void> _initTts() async {
-    await flutterTts.setLanguage('ja-JP');
-    await flutterTts.setSpeechRate(0.5);
+  String _itemKey(WordItem item, String suffix) =>
+      '${item['level']}_${item['type']}_${item['order']}_${item['kanji']}_$suffix';
+
+  String _japaneseSpeechFor(WordItem item) {
+    final hiragana = (item['hiragana'] ?? '').trim();
+    final kanji = (item['kanji'] ?? '').trim();
+    return hiragana.isNotEmpty ? hiragana : kanji;
   }
 
-  Future<void> _speak(String text) async {
-    final cleanText = text.replaceAll('〜', '').replaceAll('～', '').trim();
-    if (cleanText.isEmpty) return;
-    await flutterTts.stop();
-    await flutterTts.speak(cleanText);
+  String _vietnameseSpeechFor(WordItem item) {
+    return (item['meaning'] ?? '').trim();
   }
+
+  bool _hasJapaneseChars(String text) =>
+      RegExp(r'[\u3040-\u30FF\u4E00-\u9FAF]').hasMatch(text);
 
   String _normalizeLevel(String rawLevel) {
     final upper = rawLevel.toUpperCase();
@@ -101,17 +102,6 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     if (upper.contains('N2')) return 'N2';
     if (upper.contains('N1')) return 'N1';
     return 'N1';
-  }
-
-  Future<void> _openAdminContactLink() async {
-    final uri = Uri.parse('https://www.facebook.com/Vuhoangongnam/?locale=vi_VN');
-    try {
-      await launchUrl(
-        uri,
-        mode: LaunchMode.externalApplication,
-        webOnlyWindowName: '_blank',
-      );
-    } catch (_) {}
   }
 
   Future<void> _loadDictionaryData() async {
@@ -207,12 +197,66 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     }
   }
 
+  void _openBilingualDictionaryScreen() {
+    TtsReader.stop();
+    final entries = _allWords
+        .where((w) => w['type'] == 'kanji' || w['type'] == 'vocab')
+        .map((w) {
+      final ex = (w['example'] ?? '').trim();
+      return BilingualEntry(
+        level: w['level'] ?? 'N1',
+        category: w['type'] ?? 'vocab',
+        japanese: w['kanji'] ?? '',
+        reading: w['hiragana'] ?? '',
+        vietnamese: w['meaning'] ?? '',
+        exampleJa: ex.isNotEmpty && _hasJapaneseChars(ex) ? ex : null,
+      );
+    }).toList();
+
+    final initLevel =
+        ['N5', 'N4', 'N3', 'N2', 'N1'].contains(_selectedLevel)
+            ? _selectedLevel
+            : 'ALL';
+    final initCategory =
+        (_selectedType == 'kanji' || _selectedType == 'vocab')
+            ? _selectedType
+            : 'all';
+
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(
+            title: const Text('Đọc Song Ngữ Kanji & Từ vựng'),
+            backgroundColor: Colors.redAccent,
+            foregroundColor: Colors.white,
+          ),
+          body: Padding(
+            padding: const EdgeInsets.all(12),
+            child: BilingualDictionaryWidget(
+              entries: entries,
+              initialLevel: initLevel,
+              initialCategory: initCategory,
+              shrinkWrap: false,
+            ),
+          ),
+        ),
+      ),
+    ).then((_) => TtsReader.stop());
+  }
+
   void _showKanjiDetailDialog(WordItem item, int totalInFilter) {
     final meaningText = item['meaning'] ?? '';
     final exampleText = item['example'] ?? '';
     final hiraganaText = item['hiragana'] ?? '';
     final kanjiText = item['kanji'] ?? '';
+    final jaSpeech = _japaneseSpeechFor(item);
+    final viSpeech = _vietnameseSpeechFor(item);
+    final exampleJa =
+        exampleText.isNotEmpty && _hasJapaneseChars(exampleText)
+            ? exampleText
+            : null;
 
+    TtsReader.stop();
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -220,7 +264,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
-        return Padding(
+        return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -256,12 +300,26 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                       ),
                     ),
                   ),
-                  IconButton.filledTonal(
-                    icon: const Icon(Icons.volume_up, color: Colors.redAccent),
-                    onPressed: () {
-                      final speakText =
-                          hiraganaText.isNotEmpty ? hiraganaText : kanjiText;
-                      _speak(speakText);
+                  ValueListenableBuilder<TtsPlaybackState>(
+                    valueListenable: TtsReader.state,
+                    builder: (context, playback, _) {
+                      final key = _itemKey(item, 'dialog_quick_bi');
+                      final isActive =
+                          playback.isSpeaking && playback.activeKey == key;
+                      return IconButton.filledTonal(
+                        tooltip: isActive
+                            ? 'Dừng đọc'
+                            : 'Đọc song ngữ (Nhật + Việt)',
+                        icon: Icon(
+                          isActive ? Icons.stop : Icons.record_voice_over,
+                          color: Colors.redAccent,
+                        ),
+                        onPressed: () => TtsReader.speakBilingual(
+                          japaneseText: jaSpeech,
+                          vietnameseText: viSpeech,
+                          keyId: key,
+                        ),
+                      );
                     },
                   ),
                 ],
@@ -307,6 +365,13 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                   height: 1.4,
                 ),
               ),
+              const SizedBox(height: 12),
+              TtsControlsBar(
+                japaneseText: jaSpeech,
+                vietnameseText: viSpeech,
+                exampleJapanese: exampleJa,
+                keyPrefix: _itemKey(item, 'dialog'),
+              ),
               if (exampleText.isNotEmpty) ...[
                 const Divider(height: 24),
                 const Text(
@@ -327,7 +392,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           ),
         );
       },
-    );
+    ).whenComplete(TtsReader.stop);
   }
 
   Widget _buildKanjiGridView() {
@@ -342,6 +407,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
       ),
       itemBuilder: (context, index) {
         final item = _foundWords[index];
+        final jaSpeech = _japaneseSpeechFor(item);
+        final viSpeech = _vietnameseSpeechFor(item);
+        final jaKey = _itemKey(item, 'grid_ja');
+        final biKey = _itemKey(item, 'grid_bi');
+
         return InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: () => _showKanjiDetailDialog(item, totalCount),
@@ -357,31 +427,56 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        "#${item['order']}",
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.purple.shade700,
-                        ),
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          final speakText = item['hiragana']!.isNotEmpty
-                              ? item['hiragana']!
-                              : item['kanji']!;
-                          _speak(speakText);
-                        },
-                        child: const Icon(
-                          Icons.volume_up,
-                          size: 16,
-                          color: Colors.redAccent,
-                        ),
-                      ),
-                    ],
+                  ValueListenableBuilder<TtsPlaybackState>(
+                    valueListenable: TtsReader.state,
+                    builder: (context, playback, _) {
+                      final isJa =
+                          playback.isSpeaking && playback.activeKey == jaKey;
+                      final isBi =
+                          playback.isSpeaking && playback.activeKey == biKey;
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            "#${item['order']}",
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.purple.shade700,
+                            ),
+                          ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              GestureDetector(
+                                onTap: () => TtsReader.speakJapanese(
+                                  jaSpeech,
+                                  keyId: jaKey,
+                                ),
+                                child: Icon(
+                                  isJa ? Icons.stop : Icons.volume_up,
+                                  size: 16,
+                                  color: Colors.redAccent,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              GestureDetector(
+                                onTap: () => TtsReader.speakBilingual(
+                                  japaneseText: jaSpeech,
+                                  vietnameseText: viSpeech,
+                                  keyId: biKey,
+                                ),
+                                child: Icon(
+                                  isBi ? Icons.stop : Icons.record_voice_over,
+                                  size: 16,
+                                  color: Colors.deepPurple,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      );
+                    },
                   ),
                   Expanded(
                     child: Center(
@@ -422,6 +517,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     final meaningText = item['meaning'] ?? '';
     final exampleText = item['example'] ?? '';
     final hiraganaText = item['hiragana'] ?? '';
+    final jaSpeech = _japaneseSpeechFor(item);
+    final viSpeech = _vietnameseSpeechFor(item);
+    final jaKey = _itemKey(item, 'kanji_ja');
+    final viKey = _itemKey(item, 'kanji_vi');
+    final biKey = _itemKey(item, 'kanji_bi');
 
     return Card(
       elevation: 2,
@@ -509,21 +609,6 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                             ),
                           ),
                         ),
-                        IconButton(
-                          padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints(),
-                          icon: const Icon(
-                            Icons.volume_up,
-                            color: Colors.redAccent,
-                            size: 24,
-                          ),
-                          onPressed: () {
-                            final speakText = hiraganaText.isNotEmpty
-                                ? hiraganaText
-                                : item['kanji']!;
-                            _speak(speakText);
-                          },
-                        ),
                       ],
                     ),
                     if (hiraganaText.isNotEmpty) ...[
@@ -550,6 +635,77 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                         ),
                       ),
                     ],
+                    const SizedBox(height: 8),
+                    ValueListenableBuilder<TtsPlaybackState>(
+                      valueListenable: TtsReader.state,
+                      builder: (context, playback, _) {
+                        final isBi =
+                            playback.isSpeaking && playback.activeKey == biKey;
+                        final isJa =
+                            playback.isSpeaking && playback.activeKey == jaKey;
+                        final isVi =
+                            playback.isSpeaking && playback.activeKey == viKey;
+                        return Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                visualDensity: VisualDensity.compact,
+                                foregroundColor: Colors.redAccent,
+                              ),
+                              onPressed: () => TtsReader.speakBilingual(
+                                japaneseText: jaSpeech,
+                                vietnameseText: viSpeech,
+                                keyId: biKey,
+                              ),
+                              icon: Icon(
+                                isBi ? Icons.stop : Icons.record_voice_over,
+                                size: 15,
+                              ),
+                              label: Text(
+                                isBi ? 'Dừng' : 'Song ngữ',
+                                style: const TextStyle(fontSize: 12),
+                              ),
+                            ),
+                            OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                visualDensity: VisualDensity.compact,
+                              ),
+                              onPressed: () => TtsReader.speakJapanese(
+                                jaSpeech,
+                                keyId: jaKey,
+                              ),
+                              icon: Icon(
+                                isJa ? Icons.stop : Icons.volume_up,
+                                size: 15,
+                              ),
+                              label: const Text(
+                                'Nhật (JP)',
+                                style: TextStyle(fontSize: 12),
+                              ),
+                            ),
+                            OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                visualDensity: VisualDensity.compact,
+                              ),
+                              onPressed: () => TtsReader.speakVietnamese(
+                                viSpeech,
+                                keyId: viKey,
+                              ),
+                              icon: Icon(
+                                isVi ? Icons.stop : Icons.subtitles,
+                                size: 15,
+                              ),
+                              label: const Text(
+                                'Việt (VI)',
+                                style: TextStyle(fontSize: 12),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
                   ],
                 ),
               ),
@@ -569,6 +725,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     final exampleText = item['example'] ?? '';
     final kanjiText = item['kanji'] ?? '';
     final hiraganaText = item['hiragana'] ?? '';
+    final jaSpeech = _japaneseSpeechFor(item);
+    final viSpeech = _vietnameseSpeechFor(item);
+    final jaKey = _itemKey(item, 'gen_ja');
+    final viKey = _itemKey(item, 'gen_vi');
+    final biKey = _itemKey(item, 'gen_bi');
 
     return Card(
       elevation: 2,
@@ -643,39 +804,26 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           ),
                         ),
                 ),
-                IconButton(
-                  icon: const Icon(
-                    Icons.volume_up,
-                    color: Colors.redAccent,
-                    size: 28,
-                  ),
-                  tooltip: 'Nghe phát âm',
-                  onPressed: () {
-                    final speakText =
-                        hiraganaText.isNotEmpty ? hiraganaText : kanjiText;
-                    _speak(speakText);
+                ValueListenableBuilder<TtsPlaybackState>(
+                  valueListenable: TtsReader.state,
+                  builder: (context, playback, _) {
+                    final isJa =
+                        playback.isSpeaking && playback.activeKey == jaKey;
+                    return IconButton(
+                      icon: Icon(
+                        isJa ? Icons.stop_circle : Icons.volume_up,
+                        color: Colors.redAccent,
+                        size: 28,
+                      ),
+                      tooltip: isJa ? 'Dừng đọc' : 'Nghe phát âm tiếng Nhật',
+                      onPressed: () => TtsReader.speakJapanese(
+                        jaSpeech,
+                        keyId: jaKey,
+                      ),
+                    );
                   },
                 ),
-              
-                      OutlinedButton.icon(
-                        onPressed: () async {
-                          final res = await showDialog<UserAccountProfile>(
-                            context: context,
-                            builder: (_) => AccountAuthDialog(currentProfile: _currentUser),
-                          );
-                          if (res != null && mounted) {
-                            setState(() => _currentUser = res);
-                          }
-                        },
-                        icon: const Icon(Icons.account_circle, size: 16),
-                        label: const Text('Tài khoản'),
-                      ),
-                      OutlinedButton.icon(
-                        onPressed: _openAdminContactLink,
-                        icon: const Icon(Icons.support_agent, size: 16),
-                        label: const Text('Liên hệ với Admin'),
-                      ),
-                    ],
+              ],
             ),
             const SizedBox(height: 6),
             if (isReading)
@@ -700,6 +848,77 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                   height: 1.4,
                 ),
               ),
+              const SizedBox(height: 8),
+              ValueListenableBuilder<TtsPlaybackState>(
+                valueListenable: TtsReader.state,
+                builder: (context, playback, _) {
+                  final isBi =
+                      playback.isSpeaking && playback.activeKey == biKey;
+                  final isJa =
+                      playback.isSpeaking && playback.activeKey == jaKey;
+                  final isVi =
+                      playback.isSpeaking && playback.activeKey == viKey;
+                  return Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          foregroundColor: Colors.redAccent,
+                        ),
+                        onPressed: () => TtsReader.speakBilingual(
+                          japaneseText: jaSpeech,
+                          vietnameseText: viSpeech,
+                          keyId: biKey,
+                        ),
+                        icon: Icon(
+                          isBi ? Icons.stop : Icons.record_voice_over,
+                          size: 16,
+                        ),
+                        label: Text(
+                          isBi ? 'Dừng song ngữ' : 'Đọc song ngữ (JP + VI)',
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                      ),
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        onPressed: () => TtsReader.speakJapanese(
+                          jaSpeech,
+                          keyId: jaKey,
+                        ),
+                        icon: Icon(
+                          isJa ? Icons.stop : Icons.volume_up,
+                          size: 16,
+                        ),
+                        label: const Text(
+                          'Nhật (JP)',
+                          style: TextStyle(fontSize: 12),
+                        ),
+                      ),
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        onPressed: () => TtsReader.speakVietnamese(
+                          viSpeech,
+                          keyId: viKey,
+                        ),
+                        icon: Icon(
+                          isVi ? Icons.stop : Icons.subtitles,
+                          size: 16,
+                        ),
+                        label: const Text(
+                          'Việt (VI)',
+                          style: TextStyle(fontSize: 12),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
               if (exampleText.isNotEmpty) ...[
                 const Divider(),
                 Text(
@@ -717,6 +936,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final totalKanjiInLevel = _countByTypeInCurrentLevel('kanji');
+    final isLifeSection = _selectedType == 'life';
 
     return Scaffold(
       appBar: AppBar(
@@ -727,47 +947,57 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         backgroundColor: Colors.redAccent,
         foregroundColor: Colors.white,
         actions: [
-          PopupMenuButton<String>(
-            tooltip: 'Tài khoản & Đăng nhập',
-            icon: Icon(
-              _currentUser == null ? Icons.account_circle_outlined : Icons.account_circle,
-            ),
-            onSelected: (value) async {
-              if (value == 'auth') {
-                final res = await showDialog<UserAccountProfile>(
-                  context: context,
-                  builder: (_) => AccountAuthDialog(currentProfile: _currentUser),
-                );
-                if (res != null && mounted) {
-                  setState(() => _currentUser = res);
-                }
-              } else if (value == 'logout') {
-                await AccountStore.clearProfile();
-                if (mounted) {
-                  setState(() => _currentUser = null);
-                }
-              }
-            },
-            itemBuilder: (context) => [
-              PopupMenuItem<String>(
-                value: 'auth',
-                child: Text(
-                  _currentUser == null
-                      ? 'Tạo tài khoản / Đăng nhập (Gmail, FB, TikTok, LINE)'
-                      : '${_currentUser!.name} (${_currentUser!.provider}) - Đổi/Sửa',
-                ),
+          if (isLifeSection)
+            PopupMenuButton<String>(
+              tooltip: 'Tài khoản & Đăng nhập',
+              icon: Icon(
+                _currentUser == null
+                    ? Icons.account_circle_outlined
+                    : Icons.account_circle,
               ),
-              if (_currentUser != null)
-                const PopupMenuItem<String>(
-                  value: 'logout',
-                  child: Text('Đăng xuất'),
+              onSelected: (value) async {
+                if (value == 'auth') {
+                  final res = await showDialog<UserAccountProfile>(
+                    context: context,
+                    builder: (_) =>
+                        AccountAuthDialog(currentProfile: _currentUser),
+                  );
+                  if (res != null && mounted) {
+                    setState(() => _currentUser = res);
+                  }
+                } else if (value == 'logout') {
+                  await AccountStore.clearProfile();
+                  if (mounted) {
+                    setState(() => _currentUser = null);
+                  }
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem<String>(
+                  value: 'auth',
+                  child: Text(
+                    _currentUser == null
+                        ? 'Tạo tài khoản / Đăng nhập (Gmail, FB, TikTok, LINE)'
+                        : '${_currentUser!.name} (${_currentUser!.provider}) - Đổi/Sửa',
+                  ),
                 ),
-            ],
+                if (_currentUser != null)
+                  const PopupMenuItem<String>(
+                    value: 'logout',
+                    child: Text('Đăng xuất'),
+                  ),
+              ],
+            ),
+          IconButton(
+            icon: const Icon(Icons.translate),
+            tooltip: 'Đọc song ngữ Kanji & Từ vựng (N5 - N1)',
+            onPressed: _openBilingualDictionaryScreen,
           ),
           IconButton(
             icon: const Icon(Icons.menu_book),
             tooltip: 'Luyện đọc hiểu N3',
             onPressed: () {
+              TtsReader.stop();
               Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const DokkaiScreen()),
               );
@@ -780,6 +1010,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                   ? 'Chuyển sang dạng Danh sách'
                   : 'Chuyển sang dạng Lưới 400 chữ',
               onPressed: () {
+                TtsReader.stop();
                 setState(() {
                   _isKanjiGridMode = !_isKanjiGridMode;
                 });
@@ -807,7 +1038,10 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                     children: [
                       TextField(
                         controller: _searchController,
-                        onChanged: (_) => _applyFilters(),
+                        onChanged: (_) {
+                          TtsReader.stop();
+                          _applyFilters();
+                        },
                         decoration: InputDecoration(
                           hintText:
                               'Tìm Kanji, âm Hán Việt, số thứ tự (1-400)...',
@@ -815,6 +1049,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           suffixIcon: IconButton(
                             icon: const Icon(Icons.clear),
                             onPressed: () {
+                              TtsReader.stop();
                               _searchController.clear();
                               _applyFilters();
                             },
@@ -845,13 +1080,14 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                               ),
                               onSelected: (selected) {
                                 if (selected) {
+                                  TtsReader.stop();
                                   setState(() {
                                     _selectedLevel = level;
-                        if (level == 'Cuộc sống Nhật Bản') {
-                          _selectedType = 'life';
-                        } else if (_selectedType == 'life') {
-                          _selectedType = 'kanji';
-                        }
+                                    if (level == 'Cuộc sống Nhật Bản') {
+                                      _selectedType = 'life';
+                                    } else if (_selectedType == 'life') {
+                                      _selectedType = 'kanji';
+                                    }
                                   });
                                   _applyFilters();
                                 }
@@ -888,6 +1124,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                     : FontWeight.normal,
                               ),
                               onSelected: (_) {
+                                TtsReader.stop();
                                 setState(() {
                                   _selectedType = value;
                                 });
@@ -914,16 +1151,24 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                     },
                                   )
                             : (_selectedType == 'life'
-                                    ? const SingleChildScrollView(
-                                        padding: EdgeInsets.all(12),
-                                        child: CuocSongNhatBanSection(initiallyExpanded: true),
-                                      )
-                                    : Center(
-                                        child: Text(
-                                          "Chưa có dữ liệu cho mục này ở cấp $_selectedLevel",
-                                          style: const TextStyle(fontSize: 16),
-                                        ),
-                                      )),
+                                ? SingleChildScrollView(
+                                    padding: const EdgeInsets.all(12),
+                                    child: CuocSongNhatBanSection(
+                                      initiallyExpanded: true,
+                                      currentUser: _currentUser,
+                                      onUserChanged: (user) {
+                                        if (mounted) {
+                                          setState(() => _currentUser = user);
+                                        }
+                                      },
+                                    ),
+                                  )
+                                : Center(
+                                    child: Text(
+                                      "Chưa có dữ liệu cho mục này ở cấp $_selectedLevel",
+                                      style: const TextStyle(fontSize: 16),
+                                    ),
+                                  )),
                       ),
                     ],
                   ),

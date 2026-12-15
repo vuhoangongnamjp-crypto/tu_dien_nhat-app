@@ -2,10 +2,20 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'tts_reader.dart';
+import 'user_account_auth.dart';
 
 class CuocSongNhatBanSection extends StatefulWidget {
   final bool initiallyExpanded;
-  const CuocSongNhatBanSection({super.key, this.initiallyExpanded = true});
+  final UserAccountProfile? currentUser;
+  final ValueChanged<UserAccountProfile?>? onUserChanged;
+
+  const CuocSongNhatBanSection({
+    super.key,
+    this.initiallyExpanded = true,
+    this.currentUser,
+    this.onUserChanged,
+  });
 
   @override
   State<CuocSongNhatBanSection> createState() => _CuocSongNhatBanSectionState();
@@ -30,12 +40,29 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
   bool _isReadingAll = false;
   String? _activeStatusLabel;
   int _readSessionId = 0;
+  UserAccountProfile? _userProfile;
 
   @override
   void initState() {
     super.initState();
     _isExpanded = widget.initiallyExpanded;
+    _userProfile = widget.currentUser;
+    if (_userProfile == null) {
+      AccountStore.loadProfile().then((p) {
+        if (mounted && p != null && _userProfile == null) {
+          setState(() => _userProfile = p);
+        }
+      });
+    }
     _initTts();
+  }
+
+  @override
+  void didUpdateWidget(covariant CuocSongNhatBanSection oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.currentUser != oldWidget.currentUser) {
+      _userProfile = widget.currentUser;
+    }
   }
 
   Future<void> _initTts() async {
@@ -50,11 +77,13 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
   void dispose() {
     _readSessionId++;
     _flutterTts.stop();
+    TtsReader.stop();
     super.dispose();
   }
 
   Future<void> _stopSpeaking({bool resetUi = true}) async {
     _readSessionId++;
+    await TtsReader.stop();
     try {
       await _flutterTts.stop();
     } catch (_) {}
@@ -502,12 +531,72 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     );
   }
 
+  Future<void> _openAccountDialog() async {
+    final res = await showDialog<UserAccountProfile>(
+      context: context,
+      builder: (_) => AccountAuthDialog(currentProfile: _userProfile),
+    );
+    if (res != null && mounted) {
+      setState(() => _userProfile = res);
+      widget.onUserChanged?.call(res);
+    }
+  }
+
+  Future<void> _logoutAccount() async {
+    await AccountStore.clearProfile();
+    if (mounted) {
+      setState(() => _userProfile = null);
+      widget.onUserChanged?.call(null);
+    }
+  }
+
+  Widget _buildLifeSupportActionsBar(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFBFB),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFF3D5D5)),
+      ),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          OutlinedButton.icon(
+            onPressed: _openAccountDialog,
+            icon: const Icon(Icons.account_circle, size: 18),
+            label: Text(
+              _userProfile == null
+                  ? 'Tài khoản'
+                  : 'Tài khoản: ${_userProfile!.name}',
+            ),
+          ),
+          if (_userProfile != null)
+            TextButton.icon(
+              onPressed: _logoutAccount,
+              icon: const Icon(Icons.logout, size: 16),
+              label: const Text('Đăng xuất'),
+            ),
+          OutlinedButton.icon(
+            onPressed: () => _openExternalUrl(context, _adminFacebookUrl),
+            icon: const Icon(Icons.support_agent, size: 18),
+            label: const Text('Liên hệ với Admin'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (_isExpanded) ...[
+          _buildLifeSupportActionsBar(context),
           _buildGuideCard(
             context: context,
             badgeIcon: Icons.support_agent,

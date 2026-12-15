@@ -1,187 +1,8 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../user_account_auth.dart';
-
-class SupabaseSocialService {
-  SupabaseSocialService._();
-  static final SupabaseSocialService instance = SupabaseSocialService._();
-
-  static const String supabaseUrl = String.fromEnvironment(
-    'SUPABASE_URL',
-    defaultValue: 'YOUR_SUPABASE_URL',
-  );
-  static const String supabaseAnonKey = String.fromEnvironment(
-    'SUPABASE_ANON_KEY',
-    defaultValue: 'YOUR_SUPABASE_ANON_KEY',
-  );
-
-  static bool get isConfigured =>
-      supabaseUrl.isNotEmpty &&
-      !supabaseUrl.contains('YOUR_SUPABASE_URL') &&
-      supabaseAnonKey.isNotEmpty &&
-      !supabaseAnonKey.contains('YOUR_SUPABASE_ANON_KEY');
-
-  static Future<void> initialize() async {
-    if (!isConfigured) return;
-    try {
-      await Supabase.initialize(
-        url: supabaseUrl,
-        publishableKey: supabaseAnonKey,
-      );
-    } catch (_) {}
-  }
-
-  SupabaseClient? get client {
-    if (!isConfigured) return null;
-    try {
-      return Supabase.instance.client;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  User? get currentUser => client?.auth.currentUser;
-  Stream<AuthState>? get authStateChanges => client?.auth.onAuthStateChange;
-
-  Future<void> signInWithEmail(String email, String password) async {
-    final c = client;
-    if (c == null) throw Exception('Chua cau hinh Supabase');
-    await c.auth.signInWithPassword(email: email.trim(), password: password);
-  }
-
-  Future<void> signUpWithEmail({
-    required String email,
-    required String password,
-    required String displayName,
-    String jlptLevel = 'N5',
-  }) async {
-    final c = client;
-    if (c == null) throw Exception('Chua cau hinh Supabase');
-    final res = await c.auth.signUp(
-      email: email.trim(),
-      password: password,
-      data: {'full_name': displayName.trim(), 'jlpt_level': jlptLevel},
-    );
-    final user = res.user;
-    if (user != null) {
-      await c.from('profiles').upsert({
-        'id': user.id,
-        'display_name': displayName.trim(),
-        'jlpt_level': jlptLevel,
-      });
-    }
-  }
-
-  Future<void> signInWithOAuth(OAuthProvider provider) async {
-    final c = client;
-    if (c == null) throw Exception('Chua cau hinh Supabase');
-    await c.auth.signInWithOAuth(
-      provider,
-      redirectTo: kIsWeb ? Uri.base.origin : null,
-    );
-  }
-
-  Future<void> signOut() async {
-    await client?.auth.signOut();
-  }
-
-  Future<String?> uploadFile({
-    required Uint8List bytes,
-    required String fileName,
-    required String folder,
-  }) async {
-    final c = client;
-    final uid = currentUser?.id;
-    if (c == null || uid == null) return null;
-    final safe = fileName.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
-    final path = '$uid/$folder/${DateTime.now().millisecondsSinceEpoch}_$safe';
-    await c.storage.from('community-media').uploadBinary(path, bytes);
-    return c.storage.from('community-media').getPublicUrl(path);
-  }
-
-  Future<List<Map<String, dynamic>>> fetchPosts() async {
-    final c = client;
-    if (c == null) return const [];
-    final rows = await c
-        .from('posts')
-        .select('id, author_id, content, jlpt_tag, image_url, doc_url, doc_name, created_at')
-        .order('created_at', ascending: false)
-        .limit(50);
-    return List<Map<String, dynamic>>.from(rows);
-  }
-
-  Future<List<Map<String, dynamic>>> fetchProfiles() async {
-    final c = client;
-    if (c == null) return const [];
-    final rows = await c
-        .from('profiles')
-        .select('id, display_name, jlpt_level, bio')
-        .order('display_name');
-    return List<Map<String, dynamic>>.from(rows);
-  }
-
-  Future<void> createPost({
-    required String content,
-    String? jlptTag,
-    String? imageUrl,
-    String? docUrl,
-    String? docName,
-  }) async {
-    final c = client;
-    final uid = currentUser?.id;
-    if (c == null || uid == null) throw Exception('Vui long dang nhap');
-    await c.from('posts').insert({
-      'author_id': uid,
-      'content': content.trim(),
-      'jlpt_tag': jlptTag,
-      'image_url': (imageUrl == null || imageUrl.trim().isEmpty) ? null : imageUrl.trim(),
-      'doc_url': (docUrl == null || docUrl.trim().isEmpty) ? null : docUrl.trim(),
-      'doc_name': (docName == null || docName.trim().isEmpty) ? null : docName.trim(),
-    });
-  }
-
-  Future<void> sendFriendRequest(String targetId) async {
-    final c = client;
-    final uid = currentUser?.id;
-    if (c == null || uid == null || uid == targetId) return;
-    await c.from('friendships').upsert({
-      'requester_id': uid,
-      'addressee_id': targetId,
-      'status': 'pending',
-    });
-  }
-
-  Stream<List<Map<String, dynamic>>> watchMessagesWith(String peerId) {
-    final c = client;
-    final uid = currentUser?.id;
-    if (c == null || uid == null) return const Stream.empty();
-    return c
-        .from('messages')
-        .stream(primaryKey: ['id'])
-        .order('created_at', ascending: true)
-        .map((rows) => rows.where((m) {
-              final s = m['sender_id']?.toString();
-              final r = m['receiver_id']?.toString();
-              return (s == uid && r == peerId) || (s == peerId && r == uid);
-            }).toList());
-  }
-
-  Future<void> sendMessage({
-    required String receiverId,
-    required String content,
-  }) async {
-    final c = client;
-    final uid = currentUser?.id;
-    if (c == null || uid == null) throw Exception('Vui long dang nhap');
-    await c.from('messages').insert({
-      'sender_id': uid,
-      'receiver_id': receiverId,
-      'content': content.trim(),
-    });
-  }
-}
+import 'supabase_social_service.dart';
 
 class SocialAuthDialog extends StatefulWidget {
   const SocialAuthDialog({super.key});
@@ -457,8 +278,11 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
 
   @override
   Widget build(BuildContext context) {
-    final user = SupabaseSocialService.instance.currentUser;
-    return Column(
+    return StreamBuilder<AuthState>(
+      stream: SupabaseSocialService.instance.authStateChanges,
+      builder: (context, _) {
+        final user = SupabaseSocialService.instance.currentUser;
+        final bodyContent = Column(
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -506,6 +330,18 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
           ),
         ),
       ],
+    );
+        final hasScaffold = Scaffold.maybeOf(context) != null;
+        if (hasScaffold) return bodyContent;
+        return Scaffold(
+          appBar: AppBar(
+            title: const Text('Cộng đồng học tiếng Nhật'),
+            backgroundColor: Colors.redAccent,
+            foregroundColor: Colors.white,
+          ),
+          body: bodyContent,
+        );
+      },
     );
   }
 

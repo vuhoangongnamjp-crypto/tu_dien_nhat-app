@@ -8,10 +8,13 @@ import 'screens/dokkai_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
 import 'social/japanese_social_hub.dart';
+import 'social/supabase_social_service.dart';
 
 typedef WordItem = Map<String, String>;
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SupabaseSocialService.initialize();
   runApp(const JapaneseDictionaryApp());
 }
 

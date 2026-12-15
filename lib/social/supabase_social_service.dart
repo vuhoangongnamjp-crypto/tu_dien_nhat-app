@@ -1,13 +1,375 @@
 import 'dart:async';
-import 'dart:typed_data';
+
 import 'package:flutter/foundation.dart';
-import 'package:supabase_flutter/supase_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseSocialService {
   SupabaseSocialService._();
-  static final SupabaseSocialService instance = SupabaseSocialService._();
+
+  static final SupabaseSocialService instance =
+      SupabaseSocialService._();
+
+  // ==========================================
+  // 1. SUPABASE CONFIGURATION
+  // ==========================================
 
   static const String supabaseUrl = String.fromEnvironment(
     'SUPABASE_URL',
-    defaultValue: 'YOUR_SUPABASE_URL',"’ ¢7FF–26öç7B7G&–ær7W&6Tæöä¶W’Ò7G&–æræg&öÔVçf—&öæÖVçB€¢u5U$4Uôäôåô´U’rÂ)"
-    defaultValue: 'YOUR_SUPABASE_ANON_KEY',"’  ¢7FF–2&ööÂvWB—46öæf–wW&VBÓà¢7W&6UW&Âæ—4æ÷DV×G’b`¢7W&6UW&Âæ6öçF–ç2‚u”õU%õ5U$4UõU$Âr’b`¢7W&6Tæöä¶W’æ—4æ÷DV×G’b`¢7W&6Tæöä¶W’æ6öçF–ç2‚u”õU%õ5U$4Uôäôåô´U’r“° ¢7FF–2gWGW&SÇfö–Câ–æ—F–Æ—¦R‚’7–æ2°¢–b‚—46öæf–wW&VB’&WGW&ã°¢G'’°¢v—B7W&6Ræ–æ—F–Æ—¦R€¢W&Ã¢7W&6UW&ÂÀ¢æöä¶W“¢7W&6Tæöä¶W’À¢“°¢Ò6F6‚…ò’·Ð¢Ð ¢7W6W46Æ–VçCòvWB6Æ–VçB°¢–b‚—46öæf–wW&VB’&WGW&âçVÆÃ°¢G'’°¢&WGW&â7W&6Ræ–ç7Fæ6Ræ6Æ–VçC°¢Ò6F6‚…ò’°¢&WGW&âçVÆÃ°¢Ð¢Ð ¢W6W"òvWB7W'&VçEW6W"Óâ6Æ–VçCòæWF‚æ7W'&VçEW6W"ÇÂ6Æ–VçCòæWF‚æ7W'&VçEW6W#°¢7G&VÓÄWF…7FFSãòvWBWF…7FFT6†ævW2Óâ6Æ–VçCòæWF‚æöäWF…7FFT6†ævS° ¢gWGW&SÇfö–Câ6–vä–åv—F„VÖ–Â…7G&–ærVÖ–ÂÂ7G&–ær77v÷&B’7–æ2°¢f–æÂ2Ò6Æ–VçC°¢–b†2ÓÒçVÆÂ’F‡&÷rW†6WF–öâ‚t6‡V6R†–æ‚7W&6Rr“°¢v—B2æWF‚ç6–vä–åv—F…77v÷&B†VÖ–Ã¢VÖ–ÂçG&–Ò‚’Â77v÷&C¢77v÷&B“°¢Ð ¢gWGW&SÇfö–Câ6–våWv—F„VÖ–Â‡°¢&WV—&VB7G&–ærVÖ–ÂÀ¢&WV—&VB7G&–ær77v÷&BÀ¢&WV—&VB7G&–ærF—7Æ”æÖRÀ¢7G&–ær¦ÇDÆWfVÂÒtãRrÀ¢Ò’7–æ2°¢f–æÂ2Ò6Æ–VçC°¢–b†2ÓÒçVÆÂ’F‡&÷rW†6WF–öâ‚t6‡V6R†–æ‚7W&6Rr“°¢f–æÂ&W2Òv—B2æWF‚ç6–våW€¢VÖ–Ã¢VÖ–ÂçG&–Ò‚’À¢77v÷&C¢77v÷&BÀ¢FF¢²vgVÆÅöæÖRs¢F—7Æ”æÖRçG&–Ò‚’Âv¦ÇEöÆWfVÂs¢¦ÇDÆWfVÇÒÀ¢“°¢f–æÂW6W"Ò&W2çW6W#°¢–b‡W6W"ÒçVÆÂ’°¢v—B2æg&öÒ‚w&öf–ÆW2r’çW6W'B‡°¢vVÖ–Âs¢W6W"æVÖ–ÂÀ¢v–Bs¢W6W"æ–BÀ¢vF—7Æ•öæÖRs¢F—7Æ”æÖRçG&–Ò‚’À¢v¦ÇEöÆWfVÂs¢¦ÇDÆWfVÂÀ¢Ò“°¢Ð¢Ð ¢gWGW&SÇfö–Câ6–vä–åv—F„ôWF‚„ôWF…&÷f–FW"&÷f–FW"’7–æ2°¢f–æÂ2Ò6Æ–VçC°¢–b†2ÓÒçVÆÂ’F‡&÷rW†6WF–öâ‚t6‡V6R†–æ‚7W&6Rr“°¢v—B2æWF‚ç6–vä–åv—F„ôWF‚€¢&÷f–FW"À¢&VF—&V7EFó¢´—5vV"òW&’æ&6Ræ÷&–v–â¢çVÆÂÀ¢“°¢Ð ¢gWGW&SÇfö–Câ6–vä÷WB‚’7–æ2°¢v—B6Æ–VçCòæWF‚ç6–vä÷WB‚“°¢Ð ¢gWGW&SÅ7G&–æsóâWÆöDf–ÆR‡°¢&WV—&VBV–çC„Æ—7B'—FW2À¢&WV—&VB7G&–ærf–ÆTæÖRÀ¢&WV—&VB7G&–ærföÆFW"À¢Ò’7–æ2°¢f–æÂ2Ò6Æ–VçC°¢f–æÂV–BÒ7W'&VçEW6W#òæ–C°¢–b†2ÓÒçVÆÂÇÂV–BÓÒçVÆÂ’&WGW&âçVÆÃ°¢f–æÂ6fRÒf–ÆTæÖRç&WÆ6TÆÂ…&VtW‡‡"uµæ×¤Õ£Ó’åòÕÒr’Âuòr“°¢f–æÂF‚ÒrGV–BòFföÆFW"òB´FFUF–ÖRææ÷r‚’æÖ–ÆÆ—6V6öæG56–æ6TWö6‚•òG6fRs°¢v—B2ç7F÷&vRæg&öÒ‚v6öÖ×Væ—G’ÖÖVF–r’çWÆöD&–æ'’‡F‚Â'—FW2“°¢&WGW&â2ç7F÷&vRæg&öÒ‚v6öÖ×Væ—G’ÖÖVF–r’ævWEV&Æ–5W&Â‡F‚“°¢Ð ¢gWGW&SÄÆ—7CÄÖÅ7G&–ærÂG–æÖ–3ããâfWF6…÷7G2‚’7–æ2°¢f–æÂ2Ò6Æ–VçC°¢–b†2ÓÒçVÆÂ’&WGW&â6öç7BµÓ°¢f–æÂ&÷w2Òv—B2æg&öÒ‚w÷7G2r¢ç6VÆV7B‚v–BÂWF†÷%ö–BÂ6öçFVçBÂ¦ÇE÷FrÂ–ÖvU÷W&ÂÂFö5÷W&ÂÂFö5öæÖRÂ7&VFVEöBr¢æ÷&FW"‚v7&VFVEöBrÂ66VæF–æs¢fÇ6R¢æÆ–Ö—BƒS“°¢&WGW&âÆ—7CÄÖÅ7G&–ærÂG–æÖ–3ãâæg&öÒ‡&÷w2“°¢Ð ¢gWGW&SÇfö–Câ7&VFU÷7B‡°¢&WV—&VB7G&–ær6öçFVçBÀ¢7G&–æsò¦ÇEFrÀ¢V–çC„Æ—7Cò–ÖvT'—FW2À¢7G&–æsò–ÖvTæÖRÀ¢V–çC„Æ—7CòFö4'—FW2À¢7G&–æsòFö4æÖRÀ¢Ò’7–æ2°¢f–æÂ2Ò6Æ–VçC°¢f–æÂV–BÒ7W'&VçEW6W#òæ–C°¢–b†2ÓÒçVÆÂÇÂV–BÓÒçVÆÂ’F‡&÷rW†6WF–öâ‚t6âFæræ†r“°¢7G&–æsò–ÖvUW&Ã°¢7G&–æsòFö5W&Ã°¢–b†–ÖvT'—FW2ÒçVÆÂbb–ÖvTæÖRÒçVÆÂ’°¢–ÖvUW&ÂÒv—BWÆöDf–ÆR†'—FW3¢–ÖvT'—FW2Âf–ÆTæÖS¢–ÖvTæÖRÂföÆFW#¢v–ÖvW2r“°¢Ð¢–b†Fö4'—FW2ÒçVÆÂbbFö4æÖRÒçVÆÂ’°¢Fö5W&ÂÒv—BWÆöDf–ÆR†'—FW3¢Fö4'—FW2Âf–ÆTæÖS¢Fö4æÖRÂföÆFW"¢vFö72r“°¢Ð¢v—B2æg&öÒ‚w÷7G2r’æ–ç6W'B‡°¢vWF†÷%ö–Bs¢V–BÀ¢v6öçFVçBs¢6öçFVçBçG&–Ò‚’À¢v¦ÇE÷Frs¢¦ÇEFrÀ¢v–ÖvU÷W&Âs¢–ÖvUW&ÂÀ¢vFö5÷W&Âs¢Fö5W&ÂÀ¢vFö5öæÖRs¢Fö4æÖRÀ¢Ò“°¢Ð ¢7G&VÓÄÆ—7CÄÖÅ7G&–ærÂG–æÖ–3ããâvF6„ÖW76vW5v—F‚…7G&–ærVW$–B’°¢f–æÂ2Ò6Æ–VçC°¢f–æÂV–BÒ7W'&VçEW6W#òæ–C°¢–b†2ÓÒçVÆÂÇÂV–BÓÒçn"’(i"&WGW&â6öç7B7G&VÒæV×G’‚“°¢&WGW&â2æg&öÒ‚vÖW76vW2r¢ç7G&VÒ‡&–Ö'”¶W“¢²v–BuÒ¢æ÷&FW"‚v7&VFVEöBrÂ66VæF–æs¢G'VR¢æÖ‚‡&÷w2’Óâ&÷w2çv‡&R‚†Ò’°¢f–æÂ2ÒÕ²w6VæFW%ö–BuÓòçFõ7G&–ær‚“°¢f–æÂ"ÒÕ²sv6V—fW%ö–BuÓòçFõ7G&–ær‚“°¢&WGW&â‡2ÓÒV–Bbb"ÓÒVW$–B’ÇÂ‡3ÓÒVW$–Bbb#ÓÒV–B“°¢Ò“°¢Ð ¢gWGW&SÇfö–Câ6VæDÖW76vR‡° ¢&WV—&VB7G&–ær&V6V—fW$–BÀ¢&WV—&VB7G&–ær6öçFVçBÀ¢7G&–æsòGF6†ÖVçEW&ÂÀ¢Ò’7–æ2°¢f–æÂ2Ò6Æ–VçC°¢f–æÂV–BÒ7W'&VçEW6W#òæ–C°¢–b†2ÓÒçVÆÂÇÂV–BÓÒçVÆÂ’F‡&÷rW†6WF–öâ‚t6âFæræƒ‡r“°¢v—B2æg&öÒ‚vÖW76vW2r’æ–ç6W'B‡°¢w6VæFW%ö–Bs¢V–BÀ¢w&V6V—fW%ö–Bs¢&V6V—fW$–BÀ¢v6öçFVçBs¢6öçFVçBçG&–Ò‚’À¢vGF6†ÖVçE÷W&Âs¢GF6†ÖVçEW&ÂÀ¢Ò“°¢Ð§
+    defaultValue: 'https://whtxuqdjlwpcrbbptced.supabase.co',
+  );
+
+  static const String supabaseAnonKey = String.fromEnvironment(
+    'SUPABASE_ANON_KEY',
+    defaultValue: 'sb_publishable_SJxJ_RVc0iYLF4GhL9ylIA_wHeKoa0f',
+  );
+
+  static bool _initialized = false;
+  static String? initializationError;
+
+  static bool get isInitialized => _initialized;
+
+  static bool get isConfigured {
+    final uri = Uri.tryParse(supabaseUrl);
+
+    return uri != null &&
+        uri.scheme == 'https' &&
+        uri.host.isNotEmpty &&
+        supabaseAnonKey.isNotEmpty &&
+        !supabaseAnonKey.startsWith('YOUR_');
+  }
+
+  // ==========================================
+  // 2. INITIALIZE
+  // ==========================================
+
+  static Future<void> initialize() async {
+    if (_initialized) return;
+
+    if (!isConfigured) {
+      initializationError =
+          'Supabase URL hoáº·c Publishable Key khÃ´ng há»£p lá»‡.';
+      debugPrint(initializationError);
+      return;
+    }
+
+    try {
+      await Supabase.initialize(
+        url: supabaseUrl,
+        publishableKey: supabaseAnonKey,
+      );
+
+      _initialized = true;
+      initializationError = null;
+
+      debugPrint('MINAMI SUPABASE CONNECTED');
+    } catch (e, stack) {
+      initializationError = e.toString();
+
+      debugPrint('SUPABASE ERROR: $e');
+      debugPrintStack(stackTrace: stack);
+    }
+  }
+
+  // ==========================================
+  // 3. CLIENT AND USER
+  // ==========================================
+
+  SupabaseClient? get client {
+    if (!_initialized) return null;
+    return Supabase.instance.client;
+  }
+
+  SupabaseClient get _requireClient {
+    final c = client;
+
+    if (c == null) {
+      throw Exception(
+        initializationError ?? 'Supabase chÆ°a Ä‘Æ°á»£c khá»Ÿi táº¡o.',
+      );
+    }
+
+    return c;
+  }
+
+  User? get currentUser => client?.auth.currentUser;
+
+  Session? get currentSession => client?.auth.currentSession;
+
+  bool get isLoggedIn => currentUser != null;
+
+  Stream<AuthState>? get authStateChanges =>
+      client?.auth.onAuthStateChange;
+
+  // ==========================================
+  // 4. EMAIL LOGIN
+  // ==========================================
+
+  Future<void> signInWithEmail(
+    String email,
+    String password,
+  ) async {
+    if (email.trim().isEmpty || password.isEmpty) {
+      throw Exception('Vui lÃ²ng nháº­p Email vÃ  máº­t kháº©u.');
+    }
+
+    await _requireClient.auth.signInWithPassword(
+      email: email.trim(),
+      password: password,
+    );
+  }
+
+  // ==========================================
+  // 5. EMAIL REGISTER
+  // ==========================================
+
+  Future<void> signUpWithEmail({
+    required String email,
+    required String password,
+    required String displayName,
+    String jlptLevel = 'N5',
+  }) async {
+    if (email.trim().isEmpty) {
+      throw Exception('Vui lÃ²ng nháº­p Email.');
+    }
+
+    if (password.length < 6) {
+      throw Exception('Máº­t kháº©u pháº£i cÃ³ Ã­t nháº¥t 6 kÃ½ tá»±.');
+    }
+
+    final c = _requireClient;
+
+    final response = await c.auth.signUp(
+      email: email.trim(),
+      password: password,
+      data: {
+        'full_name': displayName.trim(),
+        'jlpt_level': jlptLevel,
+      },
+    );
+
+    final user = response.user;
+
+    if (user != null) {
+      await c.from('profiles').upsert({
+        'id': user.id,
+        'display_name': displayName.trim(),
+        'jlpt_level': jlptLevel,
+      });
+    }
+  }
+
+  // ==========================================
+  // 6. GOOGLE / FACEBOOK LOGIN
+  // ==========================================
+
+  Future<void> signInWithOAuth(OAuthProvider provider) async {
+    await _requireClient.auth.signInWithOAuth(
+      provider,
+      redirectTo: kIsWeb ? Uri.base.origin : null,
+    );
+  }
+
+  Future<void> signInWithGoogle() async {
+    await signInWithOAuth(OAuthProvider.google);
+  }
+
+  Future<void> signInWithFacebook() async {
+    await signInWithOAuth(OAuthProvider.facebook);
+  }
+
+  // ==========================================
+  // 7. LOGOUT
+  // ==========================================
+
+  Future<void> signOut() async {
+    await _requireClient.auth.signOut();
+  }
+
+  // ==========================================
+  // 8. PASSWORD RESET
+  // ==========================================
+
+  Future<void> resetPassword(String email) async {
+    if (email.trim().isEmpty) {
+      throw Exception('Vui lÃ²ng nháº­p Email.');
+    }
+
+    await _requireClient.auth.resetPasswordForEmail(
+      email.trim(),
+      redirectTo: kIsWeb ? Uri.base.origin : null,
+    );
+  }
+
+  // ==========================================
+  // 9. UPLOAD FILE / IMAGE
+  // ==========================================
+
+  Future<String?> uploadFile({
+    required Uint8List bytes,
+    required String fileName,
+    required String folder,
+  }) async {
+    final c = _requireClient;
+    final uid = currentUser?.id;
+
+    if (uid == null) {
+      throw Exception('Vui lÃ²ng Ä‘Äƒng nháº­p trÆ°á»›c.');
+    }
+
+    final safeName = fileName.replaceAll(
+      RegExp(r'[^a-zA-Z0-9._-]'),
+      '_',
+    );
+
+    final safeFolder = folder.replaceAll(
+      RegExp(r'[^a-zA-Z0-9_-]'),
+      '_',
+    );
+
+    final path =
+        '$uid/$safeFolder/${DateTime.now().millisecondsSinceEpoch}_$safeName';
+
+    await c.storage
+        .from('community-media')
+        .uploadBinary(path, bytes);
+
+    return c.storage
+        .from('community-media')
+        .getPublicUrl(path);
+  }
+
+  // ==========================================
+  // 10. FETCH POSTS
+  // ==========================================
+
+  Future<List<Map<String, dynamic>>> fetchPosts() async {
+    final rows = await _requireClient
+        .from('posts')
+        .select(
+          'id, author_id, content, jlpt_tag, image_url, doc_url, doc_name, created_at',
+        )
+        .order('created_at', ascending: false)
+        .limit(50);
+
+    return List<Map<String, dynamic>>.from(rows);
+  }
+
+  // ==========================================
+  // 11. FETCH PROFILES
+  // ==========================================
+
+  Future<List<Map<String, dynamic>>> fetchProfiles() async {
+    final rows = await _requireClient
+        .from('profiles')
+        .select('id, display_name, jlpt_level, bio')
+        .order('display_name');
+
+    return List<Map<String, dynamic>>.from(rows);
+  }
+
+  // ==========================================
+  // 12. CREATE POST
+  // ==========================================
+
+  Future<void> createPost({
+    required String content,
+    String? jlptTag,
+    String? imageUrl,
+    String? docUrl,
+    String? docName,
+  }) async {
+    final uid = currentUser?.id;
+
+    if (uid == null) {
+      throw Exception('Vui lÃ²ng Ä‘Äƒng nháº­p.');
+    }
+
+    await _requireClient.from('posts').insert({
+      'author_id': uid,
+      'content': content.trim(),
+      'jlpt_tag': jlptTag,
+      'image_url': _nullableText(imageUrl),
+      'doc_url': _nullableText(docUrl),
+      'doc_name': _nullableText(docName),
+    });
+  }
+
+  static String? _nullableText(String? value) {
+    final result = value?.trim() ?? '';
+    return result.isEmpty ? null : result;
+  }
+
+  // ==========================================
+  // 13. FRIEND REQUEST
+  // ==========================================
+
+  Future<void> sendFriendRequest(String targetId) async {
+    final uid = currentUser?.id;
+
+    if (uid == null) {
+      throw Exception('Vui lÃ²ng Ä‘Äƒng nháº­p.');
+    }
+
+    if (uid == targetId) return;
+
+    await _requireClient.from('friendships').upsert({
+      'requester_id': uid,
+      'addressee_id': targetId,
+      'status': 'pending',
+    });
+  }
+
+  // ==========================================
+  // 14. REALTIME MESSAGES
+  // ==========================================
+
+  Stream<List<Map<String, dynamic>>> watchMessagesWith(
+    String peerId,
+  ) {
+    final c = client;
+    final uid = currentUser?.id;
+
+    if (c == null || uid == null) {
+      return const Stream.empty();
+    }
+
+    return c
+        .from('messages')
+        .stream(primaryKey: ['id'])
+        .order('created_at', ascending: true)
+        .map((rows) {
+      return rows.where((message) {
+        final sender = message['sender_id']?.toString();
+        final receiver = message['receiver_id']?.toString();
+
+        return (sender == uid && receiver == peerId) ||
+            (sender == peerId && receiver == uid);
+      }).toList();
+    });
+  }
+
+  // ==========================================
+  // 15. SEND MESSAGE
+  // ==========================================
+
+  Future<void> sendMessage({
+    required String receiverId,
+    required String content,
+  }) async {
+    final uid = currentUser?.id;
+
+    if (uid == null) {
+      throw Exception('Vui lÃ²ng Ä‘Äƒng nháº­p.');
+    }
+
+    if (content.trim().isEmpty) {
+      throw Exception('Tin nháº¯n khÃ´ng Ä‘Æ°á»£c Ä‘á»ƒ trá»‘ng.');
+    }
+
+    await _requireClient.from('messages').insert({
+      'sender_id': uid,
+      'receiver_id': receiverId,
+      'content': content.trim(),
+    });
+  }
+}

@@ -365,6 +365,9 @@ class JapaneseSocialHub extends StatefulWidget {
 
 class _JapaneseSocialHubState extends State<JapaneseSocialHub>
     with SingleTickerProviderStateMixin {
+  String _mediaKind = 'none';
+  final Set<String> _reportedPosts = <String>{};
+  final Set<String> _blockedAuthors = <String>{};
   UserAccountProfile? _localAccount;
   String _levelFilter = 'ALL';
   late final TabController _tabController = TabController(length: 3, vsync: this);
@@ -510,6 +513,16 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
+        _buildRulesBanner(),
+        Row(children: [
+          ChoiceChip(label: const Text('Không media'), selected: _mediaKind == 'none', onSelected: (_) => setState(() => _mediaKind = 'none')),
+          const SizedBox(width: 6),
+          ChoiceChip(label: const Text('Ảnh'), selected: _mediaKind == 'image', onSelected: (_) => setState(() => _mediaKind = 'image')),
+          const SizedBox(width: 6),
+          ChoiceChip(label: const Text('Video'), selected: _mediaKind == 'video', onSelected: (_) => setState(() => _mediaKind = 'video')),
+        ]),
+        _buildMediaPreviewCard({'image_url': _imgUrlCtrl.text.trim(), 'doc_url': _docUrlCtrl.text.trim()}),
+        Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => _showReportBlockMenu(<String, dynamic>{}), icon: const Icon(Icons.flag_outlined, size: 16), label: const Text('Báo cáo / Chặn'))),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(12),
@@ -604,6 +617,102 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
       ],
     );
   }
+  Widget _buildRulesBanner() {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: Colors.amber.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: const Text(
+        'Quy tắc cộng đồng: Tôn trọng người học, không đăng nội dung vi phạm bản quyền hoặc thông tin cá nhân nhạy cảm; dùng Báo cáo / Chặn khi cần.',
+        style: TextStyle(fontSize: 12),
+      ),
+    );
+  }
+
+  Widget _buildMediaPreviewCard(Map<String, dynamic> post) {
+    final img = (post['image_url'] ?? '').toString().trim();
+    final vid = (post['doc_url'] ?? '').toString().trim();
+    if (img.isNotEmpty) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.network(
+            img,
+            height: 170,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) => Text('Ảnh: $img'),
+          ),
+        ),
+      );
+    }
+    if (vid.isNotEmpty) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Row(
+          children: [
+            const Icon(Icons.videocam, size: 18),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                'Video/Tài liệu: $vid',
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 12),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    return const SizedBox.shrink();
+  }
+
+  Future<void> _showReportBlockMenu(Map<String, dynamic> post) async {
+    final pid = (post['id'] ?? '').toString();
+    final aid = (post['author_id'] ?? '').toString();
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.flag_outlined, color: Colors.orange),
+              title: const Text('Báo cáo bài viết'),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                setState(() {
+                  if (pid.isNotEmpty) _reportedPosts.add(pid);
+                });
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Đã báo cáo và ẩn bài viết.')),
+                );
+              },
+            ),
+            if (aid.isNotEmpty)
+              ListTile(
+                leading: const Icon(Icons.block, color: Colors.red),
+                title: const Text('Chặn người dùng này'),
+                onTap: () {
+                  Navigator.of(ctx).pop();
+                  setState(() => _blockedAuthors.add(aid));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Đã chặn người dùng.')),
+                  );
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
 
   Widget _buildFriendsTab() {
     final uid = SupabaseSocialService.instance.currentUser?.id;

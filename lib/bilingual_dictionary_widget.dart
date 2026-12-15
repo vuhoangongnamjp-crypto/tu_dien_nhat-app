@@ -1,214 +1,311 @@
-import 'dart:async';
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:web/web.dart' as web;
 
-class BilingualTtsHelper {
-  static final FlutterTts _tts = FlutterTts();
-  static bool _isSpeaking = false;
+class BilingualEntry {
+  final String japanese;
+  final String reading;
+  final String vietnamese;
+  final String? exampleJa;
+  final String? exampleVi;
 
-  static Future<void> speakJaVi({
-    required String japaneseText,
-    required String vietnameseText,
-  }) async {
-    if (_isSpeaking) {
-      await stop();
-      return;
-    }
-
-    _isSpeaking = true;
-    final cleanVi = vietnameseText
-        .replaceAll(RegExp(r'\(.*?\)'), '')
-        .replaceAll('Nghĩa:', '')
-        .trim();
-
-    if (kIsWeb) {
-      await _speakWeb(japaneseText.trim(), cleanVi);
-    } else {
-      try {
-        if (japaneseText.trim().isNotEmpty) {
-          await _tts.setLanguage('ja-JP');
-          await _tts.setSpeechRate(0.45);
-          await _tts.awaitSpeakCompletion(true);
-          await _tts.speak(japaneseText.trim());
-        }
-        if (_isSpeaking && cleanVi.isNotEmpty) {
-          await Future.delayed(const Duration(milliseconds: 350));
-          await _tts.setLanguage('vi-VN');
-          await _tts.setSpeechRate(0.5);
-          await _tts.awaitSpeakCompletion(true);
-          await _tts.speak(cleanVi);
-        }
-      } finally {
-        _isSpeaking = false;
-      }
-    }
-  }
-
-  static Future<void> _speakWeb(String jaText, String viText) async {
-    final synth = web.window.speechSynthesis;
-    synth.cancel();
-
-    final voices = synth.getVoices().toDart;
-    web.SpeechSynthesisVoice? jaVoice;
-    web.SpeechSynthesisVoice? viVoice;
-
-    for (final v in voices) {
-      final lang = v.lang.toLowerCase();
-      if (jaVoice == null && lang.startsWith('ja')) jaVoice = v;
-      if (viVoice == null && lang.startsWith('vi')) viVoice = v;
-    }
-
-    Future<void> speakUtterance(
-      String text,
-      String langCode,
-      web.SpeechSynthesisVoice? voice,
-      double rate,
-    ) {
-      if (text.isEmpty || !_isSpeaking) return Future.value();
-      final completer = Completer<void>();
-      final utter = web.SpeechSynthesisUtterance(text);
-      utter.lang = langCode;
-      utter.rate = rate;
-      if (voice != null) utter.voice = voice;
-
-      utter.onend = ((web.Event _) {
-        if (!completer.isCompleted) completer.complete();
-      }).toJS;
-
-      utter.onerror = ((web.Event _) {
-        if (!completer.isCompleted) completer.complete();
-      }).toJS;
-
-      synth.speak(utter);
-      return completer.future;
-    }
-
-    try {
-      await speakUtterance(jaText, 'ja-JP', jaVoice, 0.9);
-      if (_isSpeaking && viText.isNotEmpty) {
-        await Future.delayed(const Duration(milliseconds: 350));
-        await speakUtterance(viText, 'vi-VN', viVoice, 0.95);
-      }
-    } finally {
-      _isSpeaking = false;
-    }
-  }
-
-  static Future<void> stop() async {
-    _isSpeaking = false;
-    if (kIsWeb) {
-      web.window.speechSynthesis.cancel();
-    } else {
-      await _tts.stop();
-    }
-  }
+  const BilingualEntry({
+    required this.japanese,
+    required this.reading,
+    required this.vietnamese,
+    this.exampleJa,
+    this.exampleVi,
+  });
 }
 
-class DictionaryItemCard extends StatelessWidget {
-  final String level;
-  final String category;
-  final String furigana;
-  final String word;
-  final String meaning;
-  final VoidCallback onAccountTap;
-  final VoidCallback onAdminTap;
+class BilingualDictionaryWidget extends StatefulWidget {
+  final List<BilingualEntry> entries;
+  final String title;
 
-  const DictionaryItemCard({
+  const BilingualDictionaryWidget({
     super.key,
-    required this.level,
-    required this.category,
-    required this.furigana,
-    required this.word,
-    required this.meaning,
-    required this.onAccountTap,
-    required this.onAdminTap,
+    required this.entries,
+    this.title = 'Đọc Song Ngữ Nhật - Việt',
   });
 
   @override
-  Widget build(BuildContext context) {
-    final bool isJapanLife = category.toLowerCase().contains('cuộc sống nhật bản') ||
-        level.toLowerCase().contains('cuộc sống nhật bản');
-    final bool isKanjiOrVocab = category.toLowerCase().contains('từ vựng') ||
-        category.toLowerCase().contains('kanji');
+  State<BilingualDictionaryWidget> createState() =>
+      _BilingualDictionaryWidgetState();
+}
 
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      elevation: 0.5,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
-        side: BorderSide(color: Colors.grey.shade200),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      _buildTag(level, Colors.red.shade600, Colors.white),
-                      const SizedBox(width: 6),
-                      _buildTag(category, Colors.orange.shade50, Colors.orange.shade800),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  if (furigana.isNotEmpty)
-                    Text(furigana, style: TextStyle(fontSize: 12, color: Colors.red.shade700)),
-                  Text(word, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 4),
-                  Text('Nghĩa: $meaning', style: TextStyle(fontSize: 14, color: Colors.grey.shade800)),
-                ],
-              ),
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (isKanjiOrVocab)
-                  Tooltip(
-                    message: 'Đọc song ngữ Nhật - Việt',
-                    child: IconButton(
-                      icon: Icon(Icons.volume_up, color: Colors.red.shade600),
-                      onPressed: () {
-                        final textToReadJa = furigana.isNotEmpty ? furigana : word;
-                        BilingualTtsHelper.speakJaVi(
-                          japaneseText: textToReadJa,
-                          vietnameseText: meaning,
-                        );
-                      },
-                    ),
-                  ),
-                if (isJapanLife) ...[
-                  const SizedBox(width: 4),
-                  OutlinedButton.icon(
-                    onPressed: onAccountTap,
-                    icon: const Icon(Icons.account_circle, size: 16),
-                    label: const Text('Tài khoản', style: TextStyle(fontSize: 12)),
-                  ),
-                  const SizedBox(width: 6),
-                  OutlinedButton.icon(
-                    onPressed: onAdminTap,
-                    icon: const Icon(Icons.support_agent, size: 16),
-                    label: const Text('Liên hệ với Admin', style: TextStyle(fontSize: 12)),
-                  ),
-                ],
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
+class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
+  final FlutterTts _flutterTts = FlutterTts();
+
+  String? _activeKey;
+  bool _isSpeaking = false;
+  bool _ttsReady = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initTts();
   }
 
-  Widget _buildTag(String text, Color bgColor, Color textColor) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(color: bgColor, borderRadius: BorderRadius.circular(4)),
-      child: Text(text, style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: textColor)),
+  Future<void> _initTts() async {
+    try {
+      if (!kIsWeb) {
+        await _flutterTts.awaitSpeakCompletion(true);
+      }
+
+      _flutterTts.setStartHandler(() {
+        if (!mounted) return;
+        setState(() {
+          _isSpeaking = true;
+        });
+      });
+
+      _flutterTts.setCompletionHandler(() {
+        if (!mounted) return;
+        setState(() {
+          _isSpeaking = false;
+          _activeKey = null;
+        });
+      });
+
+      _flutterTts.setCancelHandler(() {
+        if (!mounted) return;
+        setState(() {
+          _isSpeaking = false;
+          _activeKey = null;
+        });
+      });
+
+      _flutterTts.setErrorHandler((_) {
+        if (!mounted) return;
+        setState(() {
+          _isSpeaking = false;
+          _activeKey = null;
+        });
+      });
+
+      if (kIsWeb) {
+        try {
+          await _flutterTts.getVoices;
+        } catch (_) {}
+      }
+
+      if (mounted) {
+        setState(() {
+          _ttsReady = true;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _ttsReady = true;
+        });
+      }
+    }
+  }
+
+  Future<void> _speak({
+    required String text,
+    required String langCode,
+    required String keyId,
+  }) async {
+    final cleaned = text.trim();
+    if (cleaned.isEmpty) return;
+
+    if (_isSpeaking && _activeKey == keyId) {
+      await _stopSpeaking();
+      return;
+    }
+
+    try {
+      await _flutterTts.stop();
+    } catch (_) {}
+
+    if (!mounted) return;
+    setState(() {
+      _activeKey = keyId;
+      _isSpeaking = true;
+    });
+
+    try {
+      await _flutterTts.setLanguage(langCode);
+      await _flutterTts.setSpeechRate(langCode.startsWith('ja') ? 0.85 : 0.95);
+      await _flutterTts.setPitch(1.0);
+      await _flutterTts.speak(cleaned);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _isSpeaking = false;
+        _activeKey = null;
+      });
+    }
+  }
+
+  Future<void> _stopSpeaking() async {
+    try {
+      await _flutterTts.stop();
+    } catch (_) {}
+    if (!mounted) return;
+    setState(() {
+      _isSpeaking = false;
+      _activeKey = null;
+    });
+  }
+
+  @override
+  void dispose() {
+    _flutterTts.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            const Icon(Icons.translate, size: 20),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                widget.title,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+            if (_isSpeaking)
+              TextButton.icon(
+                onPressed: _stopSpeaking,
+                icon: const Icon(Icons.stop, size: 18),
+                label: const Text('Dừng'),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        if (!_ttsReady)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 8),
+            child: LinearProgressIndicator(minHeight: 2),
+          ),
+        ListView.separated(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: widget.entries.length,
+          separatorBuilder: (_, __) => const SizedBox(height: 10),
+          itemBuilder: (context, index) {
+            final item = widget.entries[index];
+            final jaKey = 'ja_$index';
+            final viKey = 'vi_$index';
+            final isPlayingJa = _isSpeaking && _activeKey == jaKey;
+            final isPlayingVi = _isSpeaking && _activeKey == viKey;
+
+            return Card(
+              elevation: 1,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                item.japanese,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              if (item.reading.trim().isNotEmpty) ...[
+                                const SizedBox(height: 2),
+                                Text(
+                                  item.reading,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: isPlayingJa ? 'Dừng đọc tiếng Nhật' : 'Nghe tiếng Nhật',
+                          onPressed: () => _speak(
+                            text: item.japanese,
+                            langCode: 'ja-JP',
+                            keyId: jaKey,
+                          ),
+                          icon: Icon(
+                            isPlayingJa ? Icons.stop : Icons.volume_up,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Divider(height: 14),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            item.vietnamese,
+                            style: theme.textTheme.bodyMedium,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: isPlayingVi ? 'Dừng đọc tiếng Việt' : 'Nghe tiếng Việt',
+                          onPressed: () => _speak(
+                            text: item.vietnamese,
+                            langCode: 'vi-VN',
+                            keyId: viKey,
+                          ),
+                          icon: Icon(
+                            isPlayingVi ? Icons.stop : Icons.volume_up,
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (item.exampleJa != null &&
+                        item.exampleJa!.trim().isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              item.exampleJa!,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            if (item.exampleVi != null &&
+                                item.exampleVi!.trim().isNotEmpty) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                item.exampleVi!,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ],
     );
   }
 }

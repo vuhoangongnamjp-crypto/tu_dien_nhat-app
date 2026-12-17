@@ -270,6 +270,10 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   List<Map<String, dynamic>> _profiles = [];
   List<Map<String, dynamic>> _friendships = [];
 
+  StreamSubscription<AuthState>? _authSubscription;
+  String? _lastAuthUserId;
+  int _reloadRequestId = 0;
+
   String? _selectedPeerId;
   String? _selectedPeerName;
 
@@ -284,11 +288,24 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   void initState() {
     super.initState();
     _loadLocalAccount();
+
+    final service = SupabaseSocialService.instance;
+    _lastAuthUserId = service.currentUser?.id;
+
+    _authSubscription = service.authStateChanges?.listen((authState) {
+      final nextUserId = authState.session?.user.id;
+      if (nextUserId == _lastAuthUserId) return;
+
+      _lastAuthUserId = nextUserId;
+      _reloadAll();
+    });
+
     _reloadAll();
   }
 
   @override
   void dispose() {
+    _authSubscription?.cancel();
     _tabController.dispose();
     _postCtrl.dispose();
     _imgUrlCtrl.dispose();
@@ -313,30 +330,76 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   Future<void> _reloadAll() async {
     if (!mounted) return;
 
+    final requestId = ++_reloadRequestId;
+    final service = SupabaseSocialService.instance;
+    final userId = service.currentUser?.id;
+
+    if (userId == null) {
+      setState(() {
+        _posts = [];
+        _profiles = [];
+        _friendships = [];
+        _loading = false;
+      });
+      return;
+    }
+
     setState(() => _loading = true);
 
-    try {
-      final results = await Future.wait([
-        SupabaseSocialService.instance.fetchPosts(),
-        SupabaseSocialService.instance.fetchProfiles(),
-        SupabaseSocialService.instance.fetchFriendships(),
-      ]);
+    List<Map<String, dynamic>>? posts;
+    List<Map<String, dynamic>>? profiles;
+    List<Map<String, dynamic>>? friendships;
+    final errors = <String>[];
 
-      if (!mounted) return;
-
-      setState(() {
-        _posts = results[0];
-        _profiles = results[1];
-        _friendships = results[2];
-      });
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Không tải được dữ liệu: $e')),
-        );
+    Future<void> loadPosts() async {
+      try {
+        posts = await service.fetchPosts();
+      } catch (e) {
+        errors.add('bài viết: $e');
       }
-    } finally {
-      if (mounted) setState(() => _loading = false);
+    }
+
+    Future<void> loadProfiles() async {
+      try {
+        profiles = await service.fetchProfiles();
+      } catch (e) {
+        errors.add('thành viên: $e');
+      }
+    }
+
+    Future<void> loadFriendships() async {
+      try {
+        friendships = await service.fetchFriendships();
+      } catch (e) {
+        errors.add('bạn bè: $e');
+      }
+    }
+
+    await Future.wait([
+      loadPosts(),
+      loadProfiles(),
+      loadFriendships(),
+    ]);
+
+    if (!mounted ||
+        requestId != _reloadRequestId ||
+        service.currentUser?.id != userId) {
+      return;
+    }
+
+    setState(() {
+      if (posts != null) _posts = posts!;
+      if (profiles != null) _profiles = profiles!;
+      if (friendships != null) _friendships = friendships!;
+      _loading = false;
+    });
+
+    if (errors.isNotEmpty && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Một số dữ liệu chưa tải được: ${errors.join('; ')}'),
+        ),
+      );
     }
   }
 

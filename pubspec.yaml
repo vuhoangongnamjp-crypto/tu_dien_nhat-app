@@ -19,6 +19,8 @@ dependencies:
   supabase_flutter: ^2.18.5
 
   material_ui: any
+  file_picker: ^13.6.3
+  video_player: ^2.9.2
 dev_dependencies:
   flutter_test:
     sdk: flutter

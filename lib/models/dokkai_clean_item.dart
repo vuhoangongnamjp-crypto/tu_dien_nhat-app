@@ -1,4 +1,3 @@
-
 class DokkaiCleanOption {
   final int index;
   final String text;
@@ -79,18 +78,16 @@ class DokkaiCleanItem {
   factory DokkaiCleanItem.fromJson(Map<String, dynamic> json) {
     final rawId = json['id'];
 
-    final id = rawId is int
-        ? rawId
-        : int.tryParse(rawId?.toString() ?? '') ?? 0;
+    final id =
+        rawId is int ? rawId : int.tryParse(rawId?.toString() ?? '') ?? 0;
 
     final rawAnswers = json['answer_key'];
     final answers = <int>[];
 
     if (rawAnswers is List) {
       for (final value in rawAnswers) {
-        final answer = value is int
-            ? value
-            : int.tryParse(value?.toString() ?? '');
+        final answer =
+            value is int ? value : int.tryParse(value?.toString() ?? '');
 
         if (answer != null && answer >= 0) {
           answers.add(answer);

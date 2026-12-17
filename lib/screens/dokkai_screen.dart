@@ -48,7 +48,8 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
             icon: Icon(
               _showTranslation ? Icons.translate : Icons.translate_outlined,
             ),
-            onPressed: () => setState(() => _showTranslation = !_showTranslation),
+            onPressed: () =>
+                setState(() => _showTranslation = !_showTranslation),
           ),
           IconButton(
             tooltip: 'Đồng bộ dữ liệu từ GitHub',
@@ -96,7 +97,8 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                 height: 52,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   itemCount: items.length,
                   separatorBuilder: (_, __) => const SizedBox(width: 8),
                   itemBuilder: (context, idx) {
@@ -129,10 +131,13 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                         ),
                       ),
                     ),
-                    if (_showTranslation && current.translationVi.isNotEmpty) ...[
+                    if (_showTranslation &&
+                        current.translationVi.isNotEmpty) ...[
                       const SizedBox(height: 12),
                       Card(
-                        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .surfaceContainerHighest,
                         child: Padding(
                           padding: const EdgeInsets.all(14),
                           child: Column(
@@ -145,7 +150,8 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                               const SizedBox(height: 6),
                               SelectableText(
                                 current.translationVi,
-                                style: const TextStyle(fontSize: 15, height: 1.6),
+                                style:
+                                    const TextStyle(fontSize: 15, height: 1.6),
                               ),
                             ],
                           ),

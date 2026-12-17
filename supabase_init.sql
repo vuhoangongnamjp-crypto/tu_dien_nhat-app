@@ -53,6 +53,7 @@ create table if not exists public.posts (
   image_url text,
   doc_url text,
   doc_name text,
+  attachments jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now()
 );
 

@@ -70,8 +70,8 @@ class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
 
   List<BilingualEntry> get _filteredEntries {
     return widget.entries.where((e) {
-      final matchLevel = _selectedLevel == 'ALL' ||
-          e.level.toUpperCase() == _selectedLevel;
+      final matchLevel =
+          _selectedLevel == 'ALL' || e.level.toUpperCase() == _selectedLevel;
       final matchCat = _selectedCategory == 'all' ||
           e.category.toLowerCase() == _selectedCategory;
       return matchLevel && matchCat;
@@ -83,8 +83,8 @@ class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
     return reading.isNotEmpty ? reading : item.japanese;
   }
 
-  Widget _buildList(ThemeData theme, List<BilingualEntry> items,
-      TtsPlaybackState playback) {
+  Widget _buildList(
+      ThemeData theme, List<BilingualEntry> items, TtsPlaybackState playback) {
     if (items.isEmpty) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 20),

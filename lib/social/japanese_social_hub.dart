@@ -1,8 +1,16 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
+import 'package:file_picker/file_picker.dart' as fp;
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:video_player/video_player.dart';
+import 'package:url_launcher/url_launcher.dart';
+
 import '../user_account_auth.dart';
 import 'supabase_social_service.dart';
+
+// ============================================================
+// ĐĂNG NHẬP / ĐĂNG KÝ CỘNG ĐỒNG
+// ============================================================
 
 class SocialAuthDialog extends StatefulWidget {
   const SocialAuthDialog({super.key});
@@ -15,6 +23,7 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
   final _emailCtrl = TextEditingController();
   final _passCtrl = TextEditingController();
   final _nameCtrl = TextEditingController();
+
   String _jlptLevel = 'N5';
   bool _isSignUp = false;
   bool _loading = false;
@@ -29,27 +38,36 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
   }
 
   Future<void> _submitEmail() async {
+    if (_emailCtrl.text.trim().isEmpty || _passCtrl.text.isEmpty) {
+      setState(() => _error = 'Vui lòng nhập email và mật khẩu.');
+      return;
+    }
+
     setState(() {
       _loading = true;
       _error = null;
     });
+
     try {
       if (_isSignUp) {
         await SupabaseSocialService.instance.signUpWithEmail(
-          email: _emailCtrl.text,
+          email: _emailCtrl.text.trim(),
           password: _passCtrl.text,
-          displayName: _nameCtrl.text.trim().isEmpty ? 'Hoc vien JLPT' : _nameCtrl.text,
+          displayName: _nameCtrl.text.trim().isEmpty
+              ? 'Hoc vien JLPT'
+              : _nameCtrl.text.trim(),
           jlptLevel: _jlptLevel,
         );
       } else {
         await SupabaseSocialService.instance.signInWithEmail(
-          _emailCtrl.text,
+          _emailCtrl.text.trim(),
           _passCtrl.text,
         );
       }
+
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      setState(() => _error = e.toString());
+      if (mounted) setState(() => _error = e.toString());
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -60,11 +78,12 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
       _loading = true;
       _error = null;
     });
+
     try {
       await SupabaseSocialService.instance.signInWithOAuth(provider);
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      setState(() => _error = e.toString());
+      if (mounted) setState(() => _error = e.toString());
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -73,10 +92,13 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
   @override
   Widget build(BuildContext context) {
     final user = SupabaseSocialService.instance.currentUser;
+
     return AlertDialog(
-      title: Text(user != null
-          ? 'Tai khoan cong dong'
-          : (_isSignUp ? 'Dang ky tai khoan' : 'Dang nhap cong dong')),
+      title: Text(
+        user != null
+            ? 'Tài khoản cộng đồng'
+            : (_isSignUp ? 'Đăng ký tài khoản' : 'Đăng nhập cộng đồng'),
+      ),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -86,83 +108,116 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
               const Padding(
                 padding: EdgeInsets.only(bottom: 12),
                 child: Text(
-                  'Chua truyen SUPABASE_URL / SUPABASE_ANON_KEY khi chay app.',
+                  'Chưa cấu hình SUPABASE_URL / SUPABASE_ANON_KEY.',
                   style: TextStyle(color: Colors.red, fontSize: 12),
                 ),
               ),
             if (user != null) ...[
-              Text('Da dang nhap: ${user.email ?? user.id}'),
+              Text('Đã đăng nhập: ${user.email ?? user.id}'),
               const SizedBox(height: 12),
               ElevatedButton.icon(
                 onPressed: () async {
                   await SupabaseSocialService.instance.signOut();
-                  if (context.mounted) Navigator.of(context).pop(true);
+                  if (context.mounted) {
+                    Navigator.of(context).pop(true);
+                  }
                 },
                 icon: const Icon(Icons.logout),
-                label: const Text('Dang xuat'),
+                label: const Text('Đăng xuất'),
               ),
             ] else ...[
               if (_isSignUp) ...[
                 TextField(
                   controller: _nameCtrl,
-                  decoration: const InputDecoration(labelText: 'Ten hien thi'),
+                  decoration: const InputDecoration(
+                    labelText: 'Tên hiển thị',
+                  ),
                 ),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
                   initialValue: _jlptLevel,
-                  decoration: const InputDecoration(labelText: 'Cap do JLPT'),
+                  decoration: const InputDecoration(
+                    labelText: 'Cấp độ JLPT',
+                  ),
                   items: const ['N5', 'N4', 'N3', 'N2', 'N1']
-                      .map((lv) => DropdownMenuItem(value: lv, child: Text(lv)))
+                      .map(
+                        (lv) => DropdownMenuItem(
+                          value: lv,
+                          child: Text(lv),
+                        ),
+                      )
                       .toList(),
-                  onChanged: (v) => setState(() => _jlptLevel = v ?? 'N5'),
+                  onChanged: (v) {
+                    setState(() => _jlptLevel = v ?? 'N5');
+                  },
                 ),
                 const SizedBox(height: 8),
               ],
               TextField(
                 controller: _emailCtrl,
-                decoration: const InputDecoration(labelText: 'Email (Gmail)'),
+                decoration: const InputDecoration(
+                  labelText: 'Email',
+                ),
                 keyboardType: TextInputType.emailAddress,
               ),
               const SizedBox(height: 8),
               TextField(
                 controller: _passCtrl,
-                decoration: const InputDecoration(labelText: 'Mat khau'),
+                decoration: const InputDecoration(
+                  labelText: 'Mật khẩu',
+                ),
                 obscureText: true,
               ),
               const SizedBox(height: 12),
               ElevatedButton(
                 onPressed: _loading ? null : _submitEmail,
-                child: Text(_loading
-                    ? 'Dang xu ly...'
-                    : (_isSignUp ? 'Tao tai khoan' : 'Dang nhap Email')),
+                child: Text(
+                  _loading
+                      ? 'Đang xử lý...'
+                      : (_isSignUp ? 'Tạo tài khoản' : 'Đăng nhập Email'),
+                ),
               ),
               TextButton(
-                onPressed: () => setState(() => _isSignUp = !_isSignUp),
-                child: Text(_isSignUp
-                    ? 'Da co tai khoan? Dang nhap'
-                    : 'Chua co tai khoan? Dang ky nhanh'),
+                onPressed: _loading
+                    ? null
+                    : () => setState(() {
+                          _isSignUp = !_isSignUp;
+                          _error = null;
+                        }),
+                child: Text(
+                  _isSignUp
+                      ? 'Đã có tài khoản? Đăng nhập'
+                      : 'Chưa có tài khoản? Đăng ký nhanh',
+                ),
               ),
               const Divider(),
               OutlinedButton.icon(
                 onPressed: _loading ? null : () => _oauth(OAuthProvider.google),
                 icon: const Icon(Icons.g_mobiledata),
-                label: const Text('Dang nhap bang Google (Gmail)'),
+                label: const Text('Đăng nhập bằng Google'),
               ),
               const SizedBox(height: 6),
               OutlinedButton.icon(
-                onPressed: _loading ? null : () => _oauth(OAuthProvider.facebook),
+                onPressed:
+                    _loading ? null : () => _oauth(OAuthProvider.facebook),
                 icon: const Icon(Icons.facebook),
-                label: const Text('Dang nhap bang Facebook'),
+                label: const Text('Đăng nhập bằng Facebook'),
               ),
               const SizedBox(height: 8),
               const Text(
-                'TikTok Login: Can cau hinh TikTok Developer OAuth tren Supabase truoc khi bat.',
+                'TikTok Login cần cấu hình TikTok Developer OAuth trên Supabase.',
                 style: TextStyle(fontSize: 11, color: Colors.grey),
               ),
             ],
             if (_error != null) ...[
               const SizedBox(height: 8),
-              Text(_error!, style: const TextStyle(color: Colors.red, fontSize: 12)),
+              Text(
+                _error!,
+                style: const TextStyle(
+                  color: Colors.red,
+                  fontSize: 12,
+                ),
+              ),
             ],
           ],
         ),
@@ -170,12 +225,16 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Dong'),
+          child: const Text('Đóng'),
         ),
       ],
     );
   }
 }
+
+// ============================================================
+// TRANG CỘNG ĐỒNG MINAMI
+// ============================================================
 
 class JapaneseSocialHub extends StatefulWidget {
   const JapaneseSocialHub({super.key});
@@ -186,38 +245,41 @@ class JapaneseSocialHub extends StatefulWidget {
 
 class _JapaneseSocialHubState extends State<JapaneseSocialHub>
     with SingleTickerProviderStateMixin {
-  String _mediaKind = 'none';
   final Set<String> _reportedPosts = <String>{};
   final Set<String> _blockedAuthors = <String>{};
+
   UserAccountProfile? _localAccount;
+
   String _levelFilter = 'ALL';
-  late final TabController _tabController = TabController(length: 3, vsync: this);
+  String _tag = 'N5';
+
+  late final TabController _tabController =
+      TabController(length: 3, vsync: this);
+
   final _postCtrl = TextEditingController();
   final _imgUrlCtrl = TextEditingController();
   final _docUrlCtrl = TextEditingController();
   final _docNameCtrl = TextEditingController();
   final _chatCtrl = TextEditingController();
-  String _tag = 'N5';
-  List<Map<String, dynamic>> _posts = const [];
-  List<Map<String, dynamic>> _profiles = const [];
+
+  final List<fp.PlatformFile> _selectedImages = [];
+  final List<fp.PlatformFile> _selectedVideos = [];
+  final List<fp.PlatformFile> _selectedDocuments = [];
+
+  List<Map<String, dynamic>> _posts = [];
+  List<Map<String, dynamic>> _profiles = [];
+
   String? _selectedPeerId;
   String? _selectedPeerName;
+
   bool _loading = false;
+  bool _uploading = false;
 
-    Future<void> _loadLocalAccount() async {
-    try {
-      final acc = await AccountStore.loadProfile();
-      if (!mounted) return;
-      setState(() {
-        _localAccount = acc;
-        if (acc != null && _levelFilter == 'ALL') {
-          _levelFilter = acc.jlptGoal;
-        }
-      });
-    } catch (_) {}
-  }
+  // ----------------------------------------------------------
+  // KHỞI TẠO
+  // ----------------------------------------------------------
 
-@override
+  @override
   void initState() {
     super.initState();
     _loadLocalAccount();
@@ -235,104 +297,392 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
     super.dispose();
   }
 
+  Future<void> _loadLocalAccount() async {
+    try {
+      final acc = await AccountStore.loadProfile();
+
+      if (!mounted) return;
+
+      setState(() {
+        _localAccount = acc;
+
+        if (acc != null && _levelFilter == 'ALL') {
+          _levelFilter = acc.jlptGoal;
+        }
+      });
+    } catch (_) {}
+  }
+
   Future<void> _reloadAll() async {
+    if (!mounted) return;
+
     setState(() => _loading = true);
+
     try {
       final results = await Future.wait([
         SupabaseSocialService.instance.fetchPosts(),
         SupabaseSocialService.instance.fetchProfiles(),
       ]);
+
+      if (!mounted) return;
+
+      setState(() {
+        _posts = results[0];
+        _profiles = results[1];
+      });
+    } catch (e) {
       if (mounted) {
-        setState(() {
-          _posts = results[0];
-          _profiles = results[1];
-        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Không tải được dữ liệu: $e')),
+        );
       }
-    } catch (_) {}
-    if (mounted) setState(() => _loading = false);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  // ----------------------------------------------------------
+  // CHỌN NHIỀU ẢNH / VIDEO / TÀI LIỆU
+  // ----------------------------------------------------------
+
+  Future<void> _pickImages() async {
+    try {
+      final files = await fp.FilePicker.pickFiles(
+        type: fp.FileType.custom,
+        allowedExtensions: ['jpg', 'jpeg', 'png', 'webp', 'gif'],
+      );
+      if (files.isEmpty) return;
+      for (final file in files) {
+        final size = await file.length();
+        if (size == null || size == 0) continue;
+        if (size > 15 * 1024 * 1024) {
+          throw Exception('Ảnh ${file.name} vượt quá 15 MB.');
+        }
+      }
+      if (!mounted) return;
+      setState(() {
+        for (final file in files) {
+          if (!_selectedImages.any((item) => item.name == file.name)) {
+            _selectedImages.add(file);
+          }
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Lỗi chọn ảnh: $e')),
+      );
+    }
+  }
+
+  Future<void> _pickVideos() async {
+    try {
+      final files = await fp.FilePicker.pickFiles(
+        type: fp.FileType.custom,
+        allowedExtensions: ['mp4', 'mov', 'webm', 'm4v'],
+      );
+      if (files.isEmpty) return;
+      for (final file in files) {
+        final size = await file.length();
+        if (size == null || size == 0) continue;
+        if (size > 50 * 1024 * 1024) {
+          throw Exception('Video ${file.name} vượt quá 50 MB.');
+        }
+      }
+      if (!mounted) return;
+      setState(() {
+        for (final file in files) {
+          if (!_selectedVideos.any((item) => item.name == file.name)) {
+            _selectedVideos.add(file);
+          }
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Lỗi chọn video: $e')),
+      );
+    }
+  }
+
+  Future<void> _pickDocuments() async {
+    try {
+      final files = await fp.FilePicker.pickFiles(
+        type: fp.FileType.custom,
+        allowedExtensions: [
+          'pdf',
+          'doc',
+          'docx',
+          'xls',
+          'xlsx',
+          'ppt',
+          'pptx',
+          'txt',
+          'csv',
+          'zip',
+        ],
+      );
+      if (files.isEmpty) return;
+      for (final file in files) {
+        final size = await file.length();
+        if (size == null || size == 0) continue;
+        if (size > 30 * 1024 * 1024) {
+          throw Exception('Tài liệu ${file.name} vượt quá 30 MB.');
+        }
+      }
+      if (!mounted) return;
+      setState(() {
+        for (final file in files) {
+          if (!_selectedDocuments.any((item) => item.name == file.name)) {
+            _selectedDocuments.add(file);
+          }
+        }
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Lỗi chọn tài liệu: $e')),
+      );
+    }
   }
 
   Future<void> _publishPost() async {
-    if (_postCtrl.text.trim().isEmpty) return;
-    try {
-      await SupabaseSocialService.instance.createPost(
-        content: _postCtrl.text,
-        jlptTag: _tag,
-        imageUrl: _imgUrlCtrl.text,
-        docUrl: _docUrlCtrl.text,
-        docName: _docNameCtrl.text,
+    if (_uploading) return;
+
+    final user = SupabaseSocialService.instance.currentUser;
+    if (user == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Bạn cần đăng nhập trước khi đăng bài.')),
       );
+      return;
+    }
+
+    final hasAttachments = _selectedImages.isNotEmpty ||
+        _selectedVideos.isNotEmpty ||
+        _selectedDocuments.isNotEmpty ||
+        _imgUrlCtrl.text.trim().isNotEmpty ||
+        _docUrlCtrl.text.trim().isNotEmpty;
+
+    if (_postCtrl.text.trim().isEmpty && !hasAttachments) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Hãy nhập nội dung hoặc đính kèm file.')),
+      );
+      return;
+    }
+
+    setState(() => _uploading = true);
+
+    try {
+      final service = SupabaseSocialService.instance;
+      final List<Map<String, dynamic>> attachments = [];
+
+      Future<void> uploadGroup(
+        List<fp.PlatformFile> files,
+        String type,
+        String folder,
+      ) async {
+        for (final file in files) {
+          final url = await service.uploadFile(
+            bytes: await file.readAsBytes(),
+            fileName: file.name,
+            folder: folder,
+          );
+          attachments.add({
+            'type': type,
+            'url': url,
+            'name': file.name,
+            'size': await file.length(),
+          });
+        }
+      }
+
+      await uploadGroup(_selectedImages, 'image', 'images');
+      await uploadGroup(_selectedVideos, 'video', 'videos');
+      await uploadGroup(_selectedDocuments, 'document', 'documents');
+
+      final externalImage = _imgUrlCtrl.text.trim();
+      if (externalImage.isNotEmpty) {
+        attachments.add({
+          'type': 'image',
+          'url': externalImage,
+          'name': 'Ảnh từ liên kết',
+        });
+      }
+
+      final externalDocument = _docUrlCtrl.text.trim();
+      if (externalDocument.isNotEmpty) {
+        attachments.add({
+          'type': 'document',
+          'url': externalDocument,
+          'name': _docNameCtrl.text.trim().isEmpty
+              ? 'Tài liệu'
+              : _docNameCtrl.text.trim(),
+        });
+      }
+
+      final firstImage = attachments.where((a) => a['type'] == 'image');
+      final firstDocument = attachments.where((a) => a['type'] == 'document');
+
+      await service.createPost(
+        content: _postCtrl.text.trim(),
+        jlptTag: _tag,
+        imageUrl: firstImage.isEmpty ? null : firstImage.first['url'] as String,
+        docUrl:
+            firstDocument.isEmpty ? null : firstDocument.first['url'] as String,
+        docName: firstDocument.isEmpty
+            ? null
+            : firstDocument.first['name'] as String,
+        attachments: attachments,
+      );
+
+      if (!mounted) return;
       _postCtrl.clear();
       _imgUrlCtrl.clear();
       _docUrlCtrl.clear();
       _docNameCtrl.clear();
+      setState(() {
+        _selectedImages.clear();
+        _selectedVideos.clear();
+        _selectedDocuments.clear();
+      });
+
       await _reloadAll();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Đăng bài thành công!')),
+      );
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString())),
-        );
-      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Không thể đăng bài: $e')),
+      );
+    } finally {
+      if (mounted) setState(() => _uploading = false);
     }
   }
+
+  Widget _buildSelectedFiles() {
+    final entries = <({fp.PlatformFile file, String type})>[
+      for (final file in _selectedImages) (file: file, type: 'Ảnh'),
+      for (final file in _selectedVideos) (file: file, type: 'Video'),
+      for (final file in _selectedDocuments) (file: file, type: 'Tài liệu'),
+    ];
+
+    if (entries.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Column(
+        children: entries.map((entry) {
+          final list = entry.type == 'Ảnh'
+              ? _selectedImages
+              : entry.type == 'Video'
+                  ? _selectedVideos
+                  : _selectedDocuments;
+          return ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              entry.type == 'Ảnh'
+                  ? Icons.image
+                  : entry.type == 'Video'
+                      ? Icons.videocam
+                      : Icons.insert_drive_file,
+            ),
+            title: Text(entry.file.name,
+                maxLines: 1, overflow: TextOverflow.ellipsis),
+            subtitle: Text(entry.type),
+            trailing: IconButton(
+              tooltip: 'Bỏ file',
+              onPressed: _uploading
+                  ? null
+                  : () => setState(() => list.remove(entry.file)),
+              icon: const Icon(Icons.close),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  // ----------------------------------------------------------
+  // GIAO DIỆN CHÍNH
+  // ----------------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<AuthState>(
       stream: SupabaseSocialService.instance.authStateChanges,
-      builder: (context, _) {
+      builder: (context, snapshot) {
         final user = SupabaseSocialService.instance.currentUser;
+
         final bodyContent = Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  user != null
-                      ? 'Cong dong hoc tieng Nhat (${user.email ?? 'Da dang nhap'})'
-                      : 'Cong dong hoc tieng Nhat (Chua dang nhap)',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 8,
               ),
-              ElevatedButton.icon(
-                onPressed: () async {
-                  await showDialog<bool>(
-                    context: context,
-                    builder: (_) => const SocialAuthDialog(),
-                  );
-                  if (mounted) setState(() {});
-                  await _reloadAll();
-                },
-                icon: Icon(user != null ? Icons.person : Icons.login),
-                label: Text(user != null ? 'Tai khoan' : 'Dang nhap'),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      user != null
+                          ? 'Cộng đồng học tiếng Nhật (${user.email ?? 'Đã đăng nhập'})'
+                          : 'Cộng đồng học tiếng Nhật (Chưa đăng nhập)',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  ElevatedButton.icon(
+                    onPressed: () async {
+                      await showDialog<bool>(
+                        context: context,
+                        builder: (_) => const SocialAuthDialog(),
+                      );
+
+                      if (!mounted) return;
+
+                      setState(() {});
+                      await _reloadAll();
+                    },
+                    icon: Icon(
+                      user != null ? Icons.person : Icons.login,
+                    ),
+                    label: Text(
+                      user != null ? 'Tài khoản' : 'Đăng nhập',
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-        TabBar(
-          controller: _tabController,
-          tabs: const [
-            Tab(text: 'Bai dang & Tai lieu'),
-            Tab(text: 'Ket ban'),
-            Tab(text: 'Chat'),
+            ),
+            TabBar(
+              controller: _tabController,
+              isScrollable: true,
+              tabs: const [
+                Tab(text: 'Bài đăng & Tài liệu'),
+                Tab(text: 'Kết bạn'),
+                Tab(text: 'Chat'),
+              ],
+            ),
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  _buildFeedTab(),
+                  _buildFriendsTab(),
+                  _buildChatTab(),
+                ],
+              ),
+            ),
           ],
-        ),
-        Expanded(
-          child: TabBarView(
-            controller: _tabController,
-            children: [
-              _buildFeedTab(),
-              _buildFriendsTab(),
-              _buildChatTab(),
-            ],
-          ),
-        ),
-      ],
-    );
+        );
+
         final hasScaffold = Scaffold.maybeOf(context) != null;
+
         if (hasScaffold) return bodyContent;
+
         return Scaffold(
           appBar: AppBar(
             title: const Text('Cộng đồng học tiếng Nhật'),
@@ -345,114 +695,355 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
     );
   }
 
+  // ----------------------------------------------------------
+  // BẢNG TIN
+  // ----------------------------------------------------------
+
   Widget _buildFeedTab() {
+    final visiblePosts = _posts.where((post) {
+      final id = (post['id'] ?? '').toString();
+      final author = (post['author_id'] ?? '').toString();
+
+      return !_reportedPosts.contains(id) && !_blockedAuthors.contains(author);
+    }).toList();
+
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [
         _buildRulesBanner(),
-        Row(children: [
-          ChoiceChip(label: const Text('Không media'), selected: _mediaKind == 'none', onSelected: (_) => setState(() => _mediaKind = 'none')),
-          const SizedBox(width: 6),
-          ChoiceChip(label: const Text('Ảnh'), selected: _mediaKind == 'image', onSelected: (_) => setState(() => _mediaKind = 'image')),
-          const SizedBox(width: 6),
-          ChoiceChip(label: const Text('Video'), selected: _mediaKind == 'video', onSelected: (_) => setState(() => _mediaKind = 'video')),
-        ]),
-        _buildMediaPreviewCard({'image_url': _imgUrlCtrl.text.trim(), 'doc_url': _docUrlCtrl.text.trim()}),
-        Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => _showReportBlockMenu(<String, dynamic>{}), icon: const Icon(Icons.flag_outlined, size: 16), label: const Text('Báo cáo / Chặn'))),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const Text(
+                  'Chia sẻ với cộng đồng',
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
                 TextField(
                   controller: _postCtrl,
-                  maxLines: 3,
+                  maxLines: 4,
                   decoration: const InputDecoration(
-                    hintText: 'Chia se ghi chep, Kanji, cau hoi hoc tieng Nhat...',
+                    hintText:
+                        'Chia sẻ ghi chép, Kanji, câu hỏi học tiếng Nhật...',
                     border: OutlineInputBorder(),
                   ),
                 ),
-                const SizedBox(height: 8),
+
+                const SizedBox(height: 10),
+
                 Row(
                   children: [
+                    const Text('Trình độ: '),
+                    const SizedBox(width: 8),
                     DropdownButton<String>(
                       value: _tag,
-                      items: const ['N5', 'N4', 'N3', 'N2', 'N1', 'LIFE', 'GENERAL']
-                          .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                      items: const [
+                        'N5',
+                        'N4',
+                        'N3',
+                        'N2',
+                        'N1',
+                        'LIFE',
+                        'GENERAL',
+                      ]
+                          .map(
+                            (tag) => DropdownMenuItem(
+                              value: tag,
+                              child: Text(tag),
+                            ),
+                          )
                           .toList(),
-                      onChanged: (v) => setState(() => _tag = v ?? 'N5'),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: TextField(
-                        controller: _imgUrlCtrl,
-                        decoration: const InputDecoration(labelText: 'Link anh (tuy chon)'),
-                      ),
+                      onChanged: _uploading
+                          ? null
+                          : (value) {
+                              setState(() => _tag = value ?? 'N5');
+                            },
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                Row(
+
+                const Divider(),
+
+                // ĐÍNH KÈM NHIỀU LOẠI FILE TRONG CÙNG MỘT BÀI
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _docNameCtrl,
-                        decoration: const InputDecoration(labelText: 'Ten tai lieu'),
+                    OutlinedButton.icon(
+                      onPressed: _uploading ? null : _pickImages,
+                      icon: const Icon(Icons.photo_library_outlined),
+                      label: const Text('Ảnh'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: _uploading ? null : _pickVideos,
+                      icon: const Icon(Icons.video_library_outlined),
+                      label: const Text('Video'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: _uploading ? null : _pickDocuments,
+                      icon: const Icon(Icons.attach_file),
+                      label: const Text('Tài liệu'),
+                    ),
+                  ],
+                ),
+                _buildSelectedFiles(),
+
+                // LINK FILE CŨ NẾU MUỐN DÙNG
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: const Text(
+                    'Hoặc nhập đường dẫn ảnh / tài liệu',
+                    style: TextStyle(fontSize: 13),
+                  ),
+                  children: [
+                    TextField(
+                      controller: _imgUrlCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Link ảnh',
+                        border: OutlineInputBorder(),
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: TextField(
-                        controller: _docUrlCtrl,
-                        decoration: const InputDecoration(labelText: 'Link tai lieu'),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _docNameCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Tên tài liệu',
+                        border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _docUrlCtrl,
+                      decoration: const InputDecoration(
+                        labelText: 'Link tài liệu',
+                        border: OutlineInputBorder(),
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                ElevatedButton(
-                  onPressed: _publishPost,
-                  child: const Text('Dang bai'),
+
+                const SizedBox(height: 12),
+
+                SizedBox(
+                  height: 46,
+                  child: ElevatedButton.icon(
+                    onPressed: _uploading ? null : _publishPost,
+                    icon: _uploading
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : const Icon(Icons.send),
+                    label: Text(
+                      _uploading ? 'Đang tải tệp lên...' : 'Đăng bài',
+                    ),
+                  ),
                 ),
               ],
             ),
           ),
         ),
-        const SizedBox(height: 8),
-        if (_loading)
-          const Center(child: Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator()))
-        else if (_posts.isEmpty)
-          const Center(child: Padding(padding: EdgeInsets.all(16), child: Text('Chua co bai dang nao.')))
-        else
-          ..._posts.map((p) => Card(
-                margin: const EdgeInsets.only(bottom: 8),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('[${p['jlpt_tag'] ?? 'JLPT'}] ${p['content'] ?? ''}'),
-                      if ((p['image_url'] ?? '').toString().isNotEmpty) ...[
-                        const SizedBox(height: 8),
-                        Image.network(
-                          p['image_url'].toString(),
-                          height: 180,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Text('Anh: ${p['image_url']}'),
-                        ),
-                      ],
-                      if ((p['doc_url'] ?? '').toString().isNotEmpty) ...[
-                        const SizedBox(height: 6),
-                        Text('Tai lieu: ${p['doc_name'] ?? 'Tai lieu'} - ${p['doc_url']}'),
-                      ],
-                    ],
-                  ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            const Expanded(
+              child: Text(
+                'Bài viết cộng đồng',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
                 ),
-              )),
+              ),
+            ),
+            IconButton(
+              tooltip: 'Tải lại',
+              onPressed: _reloadAll,
+              icon: const Icon(Icons.refresh),
+            ),
+          ],
+        ),
+        if (_loading)
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(20),
+              child: CircularProgressIndicator(),
+            ),
+          )
+        else if (visiblePosts.isEmpty)
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(20),
+              child: Text('Chưa có bài đăng nào.'),
+            ),
+          )
+        else
+          ...visiblePosts.map(_buildPostCard),
       ],
     );
   }
+
+  // ----------------------------------------------------------
+  // THẺ BÀI VIẾT
+  // ----------------------------------------------------------
+
+  Widget _buildPostCard(Map<String, dynamic> post) {
+    final content = (post['content'] ?? '').toString();
+    final imageUrl = (post['image_url'] ?? '').toString();
+    final docUrl = (post['doc_url'] ?? '').toString();
+    final docName = (post['doc_name'] ?? 'Tài liệu').toString();
+    final rawAttachments = post['attachments'];
+    final attachments = <Map<String, dynamic>>[];
+    if (rawAttachments is List) {
+      for (final item in rawAttachments) {
+        if (item is Map) {
+          attachments.add(Map<String, dynamic>.from(item));
+        }
+      }
+    }
+    // Hỗ trợ các bài cũ trước khi có trường attachments.
+    if (attachments.isEmpty && imageUrl.isNotEmpty) {
+      attachments.add({'type': 'image', 'url': imageUrl, 'name': 'Ảnh'});
+    }
+    if (attachments.every((item) => item['type'] != 'document') &&
+        docUrl.isNotEmpty) {
+      attachments.add({
+        'type': 'document',
+        'url': docUrl,
+        'name': docName,
+      });
+    }
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const CircleAvatar(
+                  child: Icon(Icons.person),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Thành viên • ${post['jlpt_tag'] ?? 'JLPT'}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Báo cáo / Chặn',
+                  onPressed: () => _showReportBlockMenu(post),
+                  icon: const Icon(Icons.more_vert),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            if (content.isNotEmpty)
+              Text(
+                content,
+                style: const TextStyle(fontSize: 15),
+              ),
+            if (attachments.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              ...attachments.map(_buildPostAttachment),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPostAttachment(Map<String, dynamic> attachment) {
+    final type = (attachment['type'] ?? '').toString();
+    final url = (attachment['url'] ?? '').toString();
+    final name = (attachment['name'] ?? 'Tệp đính kèm').toString();
+
+    if (url.isEmpty) return const SizedBox.shrink();
+
+    if (type == 'image') {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.network(
+            url,
+            width: double.infinity,
+            fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) => const Padding(
+              padding: EdgeInsets.all(12),
+              child: Text('Không thể hiển thị ảnh.'),
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (type == 'video') {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: SocialVideoPreview(url: url, name: name),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: InkWell(
+        onTap: () async {
+          final uri = Uri.tryParse(url);
+          if (uri == null || !await canLaunchUrl(uri)) {
+            if (!mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Không mở được tài liệu này.')),
+            );
+            return;
+          }
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+        },
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.blue.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.insert_drive_file, color: Colors.blue, size: 28),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  name,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const Icon(Icons.open_in_new),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ----------------------------------------------------------
+  // QUY TẮC CỘNG ĐỒNG
+  // ----------------------------------------------------------
+
   Widget _buildRulesBanner() {
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -462,179 +1053,214 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
         borderRadius: BorderRadius.circular(8),
       ),
       child: const Text(
-        'Quy tắc cộng đồng: Tôn trọng người học, không đăng nội dung vi phạm bản quyền hoặc thông tin cá nhân nhạy cảm; dùng Báo cáo / Chặn khi cần.',
+        'Quy tắc cộng đồng: Tôn trọng người học, không đăng nội dung vi phạm bản quyền hoặc thông tin cá nhân nhạy cảm. Dùng Báo cáo / Chặn khi cần.',
         style: TextStyle(fontSize: 12),
       ),
     );
   }
 
-  Widget _buildMediaPreviewCard(Map<String, dynamic> post) {
-    final img = (post['image_url'] ?? '').toString().trim();
-    final vid = (post['doc_url'] ?? '').toString().trim();
-    if (img.isNotEmpty) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Image.network(
-            img,
-            height: 170,
-            width: double.infinity,
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => Text('Ảnh: $img'),
-          ),
-        ),
-      );
-    }
-    if (vid.isNotEmpty) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Row(
-          children: [
-            const Icon(Icons.videocam, size: 18),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Text(
-                'Video/Tài liệu: $vid',
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 12),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-    return const SizedBox.shrink();
-  }
+  // ----------------------------------------------------------
+  // BÁO CÁO / CHẶN
+  // ----------------------------------------------------------
 
-  Future<void> _showReportBlockMenu(Map<String, dynamic> post) async {
+  Future<void> _showReportBlockMenu(
+    Map<String, dynamic> post,
+  ) async {
     final pid = (post['id'] ?? '').toString();
     final aid = (post['author_id'] ?? '').toString();
+
     if (!mounted) return;
+
     await showModalBottomSheet<void>(
       context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.flag_outlined, color: Colors.orange),
-              title: const Text('Báo cáo bài viết'),
-              onTap: () {
-                Navigator.of(ctx).pop();
-                setState(() {
-                  if (pid.isNotEmpty) _reportedPosts.add(pid);
-                });
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Đã báo cáo và ẩn bài viết.')),
-                );
-              },
-            ),
-            if (aid.isNotEmpty)
+      builder: (ctx) {
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
               ListTile(
-                leading: const Icon(Icons.block, color: Colors.red),
-                title: const Text('Chặn người dùng này'),
+                leading: const Icon(
+                  Icons.flag_outlined,
+                  color: Colors.orange,
+                ),
+                title: const Text('Báo cáo bài viết'),
                 onTap: () {
                   Navigator.of(ctx).pop();
-                  setState(() => _blockedAuthors.add(aid));
+
+                  setState(() {
+                    if (pid.isNotEmpty) {
+                      _reportedPosts.add(pid);
+                    }
+                  });
+
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Đã chặn người dùng.')),
+                    const SnackBar(
+                      content: Text('Đã báo cáo và ẩn bài viết.'),
+                    ),
                   );
                 },
               ),
-          ],
-        ),
-      ),
+              if (aid.isNotEmpty)
+                ListTile(
+                  leading: const Icon(
+                    Icons.block,
+                    color: Colors.red,
+                  ),
+                  title: const Text('Chặn người dùng này'),
+                  onTap: () {
+                    Navigator.of(ctx).pop();
+
+                    setState(() {
+                      _blockedAuthors.add(aid);
+                    });
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Đã chặn người dùng.'),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 
+  // ----------------------------------------------------------
+  // KẾT BẠN
+  // ----------------------------------------------------------
 
   Widget _buildFriendsTab() {
     final uid = SupabaseSocialService.instance.currentUser?.id;
+
     final filteredProfiles = _levelFilter == 'ALL'
         ? _profiles
         : _profiles
-            .where((p) =>
-                (p['jlpt_level'] ?? 'N5').toString().toUpperCase() ==
-                _levelFilter.toUpperCase())
+            .where(
+              (profile) =>
+                  (profile['jlpt_level'] ?? 'N5').toString().toUpperCase() ==
+                  _levelFilter.toUpperCase(),
+            )
             .toList();
-    final others =
-        filteredProfiles.where((p) => p['id']?.toString() != uid).toList();
+
+    final others = filteredProfiles
+        .where((profile) => profile['id']?.toString() != uid)
+        .toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          spacing: 6,
-          runSpacing: 4,
-          children: [
-            ChoiceChip(
-              label: const Text('Tất cả level'),
-              selected: _levelFilter == 'ALL',
-              onSelected: (_) => setState(() => _levelFilter = 'ALL'),
-            ),
-            for (final lv in ['N5', 'N4', 'N3', 'N2', 'N1'])
+        Padding(
+          padding: const EdgeInsets.all(8),
+          child: Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            children: [
               ChoiceChip(
-                label: Text(_localAccount?.jlptGoal == lv ? '$lv (Của bạn)' : lv),
-                selected: _levelFilter == lv,
-                onSelected: (_) => setState(() => _levelFilter = lv),
+                label: const Text('Tất cả level'),
+                selected: _levelFilter == 'ALL',
+                onSelected: (_) {
+                  setState(() => _levelFilter = 'ALL');
+                },
               ),
-          ],
+              for (final lv in ['N5', 'N4', 'N3', 'N2', 'N1'])
+                ChoiceChip(
+                  label: Text(
+                    _localAccount?.jlptGoal == lv ? '$lv (Của bạn)' : lv,
+                  ),
+                  selected: _levelFilter == lv,
+                  onSelected: (_) {
+                    setState(() => _levelFilter = lv);
+                  },
+                ),
+            ],
+          ),
         ),
         if (_localAccount != null)
           Padding(
-            padding: const EdgeInsets.only(top: 6, bottom: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Text(
-              'Tài khoản nhanh: ${_localAccount!.name} (${_localAccount!.provider}) • Mục tiêu: ${_localAccount!.jlptGoal}',
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              'Tài khoản nhanh: ${_localAccount!.name} '
+              '(${_localAccount!.provider}) • '
+              'Mục tiêu: ${_localAccount!.jlptGoal}',
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         Expanded(
           child: others.isEmpty
-              ? const Center(child: Text('Chua co thanh vien khac trong danh sach.'))
+              ? const Center(
+                  child: Text(
+                    'Chưa có thành viên khác trong danh sách.',
+                  ),
+                )
               : ListView.builder(
                   itemCount: others.length,
                   itemBuilder: (context, index) {
-                    final prof = others[index];
-                    final pid = prof['id'].toString();
-                    final name = (prof['display_name'] ?? 'Hoc vien').toString();
-                    final lv = (prof['jlpt_level'] ?? 'N5').toString();
+                    final profile = others[index];
+
+                    final pid = profile['id'].toString();
+                    final name =
+                        (profile['display_name'] ?? 'Học viên').toString();
+                    final level = (profile['jlpt_level'] ?? 'N5').toString();
+
                     return Card(
                       child: ListTile(
-                        title: Text('$name ($lv)'),
-                        subtitle: Text((prof['bio'] ?? '').toString()),
+                        leading: const CircleAvatar(
+                          child: Icon(Icons.person),
+                        ),
+                        title: Text('$name ($level)'),
+                        subtitle: Text(
+                          (profile['bio'] ?? '').toString(),
+                        ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              tooltip: 'Ket ban',
-                              icon: const Icon(Icons.person_add_alt_1),
+                              tooltip: 'Kết bạn',
+                              icon: const Icon(
+                                Icons.person_add_alt_1,
+                              ),
                               onPressed: () async {
                                 try {
                                   await SupabaseSocialService.instance
                                       .sendFriendRequest(pid);
+
                                   if (!context.mounted) return;
+
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
-                                        content: Text('Da gui loi moi ket ban.')),
+                                      content: Text(
+                                        'Đã gửi lời mời kết bạn.',
+                                      ),
+                                    ),
                                   );
                                 } catch (e) {
                                   if (!context.mounted) return;
+
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text('Loi ket ban: $e')),
+                                    SnackBar(
+                                      content: Text('Lỗi kết bạn: $e'),
+                                    ),
                                   );
                                 }
                               },
                             ),
                             IconButton(
-                              tooltip: 'Nhan tin',
-                              icon: const Icon(Icons.chat_bubble_outline),
+                              tooltip: 'Nhắn tin',
+                              icon: const Icon(
+                                Icons.chat_bubble_outline,
+                              ),
                               onPressed: () {
                                 setState(() {
                                   _selectedPeerId = pid;
                                   _selectedPeerName = name;
                                 });
+
                                 _tabController.animateTo(2);
                               },
                             ),
@@ -649,43 +1275,81 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
     );
   }
 
+  // ----------------------------------------------------------
+  // CHAT REALTIME
+  // ----------------------------------------------------------
+
   Widget _buildChatTab() {
     final uid = SupabaseSocialService.instance.currentUser?.id;
+
     if (uid == null) {
-      return const Center(child: Text('Vui long dang nhap de chat realtime.'));
+      return const Center(
+        child: Text('Vui lòng đăng nhập để chat realtime.'),
+      );
     }
+
     if (_selectedPeerId == null) {
-      return const Center(child: Text('Chon mot thanh vien o tab Ket ban de bat dau chat.'));
+      return const Center(
+        child: Text(
+          'Chọn một thành viên ở tab Kết bạn để bắt đầu chat.',
+        ),
+      );
     }
+
     return Column(
       children: [
         Container(
           padding: const EdgeInsets.all(10),
           color: Colors.grey.shade200,
           width: double.infinity,
-          child: Text('Dang chat voi: ${_selectedPeerName ?? _selectedPeerId}'),
+          child: Text(
+            'Đang chat với: ${_selectedPeerName ?? _selectedPeerId}',
+          ),
         ),
         Expanded(
           child: StreamBuilder<List<Map<String, dynamic>>>(
-            stream: SupabaseSocialService.instance.watchMessagesWith(_selectedPeerId!),
-            builder: (context, snap) {
-              final msgs = snap.data ?? const [];
+            stream: SupabaseSocialService.instance
+                .watchMessagesWith(_selectedPeerId!),
+            builder: (context, snapshot) {
+              final messages = snapshot.data ?? const [];
+
+              if (snapshot.hasError) {
+                return const Center(
+                  child: Text('Không tải được tin nhắn.'),
+                );
+              }
+
+              if (messages.isEmpty) {
+                return const Center(
+                  child: Text('Chưa có tin nhắn. Hãy gửi lời chào nhé!'),
+                );
+              }
+
               return ListView.builder(
                 padding: const EdgeInsets.all(10),
-                itemCount: msgs.length,
-                itemBuilder: (context, i) {
-                  final m = msgs[i];
-                  final mine = m['sender_id']?.toString() == uid;
+                itemCount: messages.length,
+                itemBuilder: (context, index) {
+                  final message = messages[index];
+
+                  final mine = message['sender_id']?.toString() == uid;
+
                   return Align(
-                    alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+                    alignment:
+                        mine ? Alignment.centerRight : Alignment.centerLeft,
                     child: Container(
                       margin: const EdgeInsets.symmetric(vertical: 4),
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
-                        color: mine ? Colors.blue.shade100 : Colors.grey.shade200,
+                        color:
+                            mine ? Colors.blue.shade100 : Colors.grey.shade200,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Text((m['content'] ?? '').toString()),
+                      child: Text(
+                        (message['content'] ?? '').toString(),
+                      ),
                     ),
                   );
                 },
@@ -700,24 +1364,142 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
               Expanded(
                 child: TextField(
                   controller: _chatCtrl,
-                  decoration: const InputDecoration(hintText: 'Nhap tin nhan...'),
+                  decoration: const InputDecoration(
+                    hintText: 'Nhập tin nhắn...',
+                    border: OutlineInputBorder(),
+                  ),
                 ),
               ),
+              const SizedBox(width: 6),
               IconButton(
                 icon: const Icon(Icons.send),
                 onPressed: () async {
-                  if (_chatCtrl.text.trim().isEmpty) return;
-                  await SupabaseSocialService.instance.sendMessage(
-                    receiverId: _selectedPeerId!,
-                    content: _chatCtrl.text.trim(),
-                  );
-                  _chatCtrl.clear();
+                  final content = _chatCtrl.text.trim();
+
+                  if (content.isEmpty) return;
+
+                  try {
+                    await SupabaseSocialService.instance.sendMessage(
+                      receiverId: _selectedPeerId!,
+                      content: content,
+                    );
+
+                    _chatCtrl.clear();
+                  } catch (e) {
+                    if (!mounted) return;
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Không gửi được tin nhắn: $e'),
+                      ),
+                    );
+                  }
                 },
               ),
             ],
           ),
         ),
       ],
+    );
+  }
+}
+
+class SocialVideoPreview extends StatefulWidget {
+  const SocialVideoPreview({
+    super.key,
+    required this.url,
+    required this.name,
+  });
+
+  final String url;
+  final String name;
+
+  @override
+  State<SocialVideoPreview> createState() => _SocialVideoPreviewState();
+}
+
+class _SocialVideoPreviewState extends State<SocialVideoPreview> {
+  late final VideoPlayerController _controller;
+  late final Future<void> _initialized;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.url));
+    _initialized = _controller.initialize();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(widget.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: FutureBuilder<void>(
+              future: _initialized,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState != ConnectionState.done) {
+                  return const SizedBox(
+                    height: 190,
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                }
+                if (snapshot.hasError) {
+                  return const SizedBox(
+                    height: 100,
+                    child: Center(child: Text('Không tải được video.')),
+                  );
+                }
+                return AspectRatio(
+                  aspectRatio: _controller.value.aspectRatio > 0
+                      ? _controller.value.aspectRatio
+                      : 16 / 9,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      VideoPlayer(_controller),
+                      IconButton.filled(
+                        onPressed: () {
+                          setState(() {
+                            _controller.value.isPlaying
+                                ? _controller.pause()
+                                : _controller.play();
+                          });
+                        },
+                        icon: Icon(
+                          _controller.value.isPlaying
+                              ? Icons.pause
+                              : Icons.play_arrow,
+                        ),
+                      ),
+                      Positioned(
+                        left: 8,
+                        right: 8,
+                        bottom: 4,
+                        child: VideoProgressIndicator(
+                          _controller,
+                          allowScrubbing: true,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

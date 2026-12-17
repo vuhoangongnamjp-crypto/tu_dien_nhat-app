@@ -30,7 +30,7 @@ class _BilingualReadSegment {
 class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
   static const String _rakutenUrl =
       'https://px.a8.net/svt/ejp?a8mat=4B3R35+54KEB6+5W58+5YZ75';
-    static const String _adminFacebookUrl =
+  static const String _adminFacebookUrl =
       'https://www.facebook.com/Vuhoangongnam/?locale=vi_VN';
   static const String _gasshukuUrl =
       'https://px.a8.net/svt/ejp?a8mat=45K45A+DXB04Y+2C9M+62ENL';
@@ -353,7 +353,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                         statusLabel: 'Đọc tiếng Nhật: ${item.jaText}',
                       ),
                       icon: const Icon(Icons.volume_up, size: 15),
-                      label: const Text('Đọc Nhật', style: TextStyle(fontSize: 12)),
+                      label: const Text('Đọc Nhật',
+                          style: TextStyle(fontSize: 12)),
                     ),
                     OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
@@ -366,7 +367,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                         statusLabel: 'Đọc tiếng Việt: ${item.viText}',
                       ),
                       icon: const Icon(Icons.record_voice_over, size: 15),
-                      label: const Text('Đọc Việt', style: TextStyle(fontSize: 12)),
+                      label: const Text('Đọc Việt',
+                          style: TextStyle(fontSize: 12)),
                     ),
                   ],
                 ),
@@ -417,7 +419,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
               CircleAvatar(
                 radius: 22,
                 backgroundColor: const Color(0xFFFEE2E2),
-                child: Icon(badgeIcon, color: const Color(0xFFDC2626), size: 22),
+                child:
+                    Icon(badgeIcon, color: const Color(0xFFDC2626), size: 22),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -426,12 +429,14 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                   children: [
                     Text(
                       title,
-                      style: const TextStyle(fontSize: 16.5, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                          fontSize: 16.5, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: const TextStyle(fontSize: 13.5, color: Color(0xFF374151)),
+                      style: const TextStyle(
+                          fontSize: 13.5, color: Color(0xFF374151)),
                     ),
                   ],
                 ),
@@ -464,7 +469,9 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                   size: 18,
                 ),
                 label: Text(
-                  _isReadingAll ? 'Dừng đọc toàn bộ' : 'Đọc toàn bộ (Nhật + Việt)',
+                  _isReadingAll
+                      ? 'Dừng đọc toàn bộ'
+                      : 'Đọc toàn bộ (Nhật + Việt)',
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),
@@ -503,7 +510,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 style: FilledButton.styleFrom(
                   backgroundColor: const Color(0xFFDC2626),
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
                 ),
                 onPressed: () => _openExternalUrl(context, url),
                 icon: const Icon(Icons.open_in_new, size: 18),
@@ -602,7 +610,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             badgeIcon: Icons.support_agent,
             assetPath: 'assets/life/sim_housing_vocab_jp.png',
             illustrationHeading: 'Hỏi đáp trực tiếp Admin • Vũ Hoàng Ông Nam',
-            illustrationSummary: 'Chưa rõ thủ tục SIM, nhà ở, bằng lái hay cách dùng app? Nhắn tin hỏi trực tiếp',
+            illustrationSummary:
+                'Chưa rõ thủ tục SIM, nhà ở, bằng lái hay cách dùng app? Nhắn tin hỏi trực tiếp',
             title: 'Nhắn tin hỏi trực tiếp Admin (Vũ Hoàng Ông Nam)',
             subtitle:
                 'Nếu trong quá trình đăng ký SIM, thuê nhà, học lái xe hoặc sử dụng từ điển có chỗ chưa hiểu, bấm nút bên dưới để mở trang cá nhân Facebook và nhắn tin hỏi trực tiếp.',
@@ -611,19 +620,22 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             prepItems: const [
               _BilingualReadSegment(
                 jaText: 'わからない点があれば、いつでも管理者に質問してください',
-                viText: 'Chuẩn bị câu hỏi cụ thể hoặc ảnh chụp màn hình chỗ bạn đang vướng mắc để trao đổi nhanh.',
+                viText:
+                    'Chuẩn bị câu hỏi cụ thể hoặc ảnh chụp màn hình chỗ bạn đang vướng mắc để trao đổi nhanh.',
               ),
             ],
             stepItems: const [
               _BilingualReadSegment(
                 jaText: '公式ページを開いて、メッセージを送信してください',
-                viText: 'Nhấn nút mở trang cá nhân Facebook của Admin rồi gửi tin nhắn nêu rõ mục bạn cần hỗ trợ.',
+                viText:
+                    'Nhấn nút mở trang cá nhân Facebook của Admin rồi gửi tin nhắn nêu rõ mục bạn cần hỗ trợ.',
               ),
             ],
             tipItems: const [
               _BilingualReadSegment(
                 jaText: '最新の手順や条件は必要に応じて直接ご確認ください',
-                viText: 'Lưu ý: thông tin chi tiết về hồ sơ, gói cước hoặc lịch khóa học có thể thay đổi theo thời điểm.',
+                viText:
+                    'Lưu ý: thông tin chi tiết về hồ sơ, gói cước hoặc lịch khóa học có thể thay đổi theo thời điểm.',
               ),
             ],
           ),
@@ -640,35 +652,42 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             prepItems: const [
               _BilingualReadSegment(
                 jaText: '新規契約（しんきけいやく）と MNP・のりかえ',
-                viText: 'Đăng ký hợp đồng số mới và chuyển mạng giữ số điện thoại cũ.',
+                viText:
+                    'Đăng ký hợp đồng số mới và chuyển mạng giữ số điện thoại cũ.',
               ),
               _BilingualReadSegment(
                 jaText: '本人確認書類（在留カード・運転免許証）',
-                viText: 'Giấy tờ xác thực danh tính còn hạn và khớp địa chỉ hiện tại.',
+                viText:
+                    'Giấy tờ xác thực danh tính còn hạn và khớp địa chỉ hiện tại.',
               ),
               _BilingualReadSegment(
                 jaText: 'プラン変更（ぷらんへんこう）と 解約（かいやく）',
-                viText: 'Đổi gói cước dịch vụ và hủy hợp đồng khi không còn nhu cầu.',
+                viText:
+                    'Đổi gói cước dịch vụ và hủy hợp đồng khi không còn nhu cầu.',
               ),
             ],
             stepItems: const [
               _BilingualReadSegment(
                 jaText: '賃貸契約（ちんたいけいやく）と 入居審査（にゅうきょしんさ）',
-                viText: 'Hợp đồng thuê nhà ở và bước xét duyệt hồ sơ đăng ký vào ở.',
+                viText:
+                    'Hợp đồng thuê nhà ở và bước xét duyệt hồ sơ đăng ký vào ở.',
               ),
               _BilingualReadSegment(
                 jaText: '敷金（しききん）と 礼金（れいきん）',
-                viText: 'Tiền đặt cọc và tiền cảm ơn chủ nhà khi thuê nhà tại Nhật.',
+                viText:
+                    'Tiền đặt cọc và tiền cảm ơn chủ nhà khi thuê nhà tại Nhật.',
               ),
               _BilingualReadSegment(
                 jaText: '転入届（てんにゅうとどけ）・転居届（てんきょとどけ）',
-                viText: 'Khai báo chuyển đến hoặc chuyển địa chỉ khi đổi nơi ở.',
+                viText:
+                    'Khai báo chuyển đến hoặc chuyển địa chỉ khi đổi nơi ở.',
               ),
             ],
             tipItems: const [
               _BilingualReadSegment(
                 jaText: '住所と氏名は本人確認書類と一致させてください',
-                viText: 'Họ tên và địa chỉ trên hồ sơ phải khớp giấy tờ tùy thân; kiểm tra kỹ phí ban đầu và điều khoản trước khi ký.',
+                viText:
+                    'Họ tên và địa chỉ trên hồ sơ phải khớp giấy tờ tùy thân; kiểm tra kỹ phí ban đầu và điều khoản trước khi ký.',
               ),
             ],
           ),
@@ -677,18 +696,21 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             badgeIcon: Icons.traffic,
             assetPath: 'assets/life/traffic_signs_jp.png',
             illustrationHeading: 'Minh họa biển báo & giao thông Nhật Bản',
-            illustrationSummary: '止まれ (Dừng hẳn) • 徐行 (Đi chậm) • 一方通行 • 踏切 • 駐車禁止',
+            illustrationSummary:
+                '止まれ (Dừng hẳn) • 徐行 (Đi chậm) • 一方通行 • 踏切 • 駐車禁止',
             title: 'Từ vựng biển báo & thuật ngữ giao thông Nhật Bản',
             subtitle:
                 'Tổng hợp biển báo và cụm từ giao thông thường gặp khi học lý thuyết, thực hành lái xe và đi lại tại Nhật.',
             prepItems: const [
               _BilingualReadSegment(
                 jaText: '止まれ（とまれ）・一時停止（いちじていし）',
-                viText: 'Dừng lại / dừng tạm thời — dừng hẳn xe hoàn toàn trước vạch dừng.',
+                viText:
+                    'Dừng lại / dừng tạm thời — dừng hẳn xe hoàn toàn trước vạch dừng.',
               ),
               _BilingualReadSegment(
                 jaText: '徐行（じょこう）・通行止め（つうこうどめ）',
-                viText: 'Đi chậm an toàn và cấm lưu thông qua đoạn đường đóng/cấm.',
+                viText:
+                    'Đi chậm an toàn và cấm lưu thông qua đoạn đường đóng/cấm.',
               ),
             ],
             stepItems: const [
@@ -698,13 +720,15 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
               ),
               _BilingualReadSegment(
                 jaText: '踏切（ふみきり）・優先道路（ゆうせんどうろ）',
-                viText: 'Đường ngang đường sắt phải dừng quan sát kỹ và đường ưu tiên.',
+                viText:
+                    'Đường ngang đường sắt phải dừng quan sát kỹ và đường ưu tiên.',
               ),
             ],
             tipItems: const [
               _BilingualReadSegment(
                 jaText: '安全確認を徹底し、飲酒運転やながら運転は厳禁です',
-                viText: 'Luôn tuân thủ biển báo, quan sát điểm mù và tuyệt đối không lái xe khi có rượu bia hoặc dùng điện thoại.',
+                viText:
+                    'Luôn tuân thủ biển báo, quan sát điểm mù và tuyệt đối không lái xe khi có rượu bia hoặc dùng điện thoại.',
               ),
             ],
           ),
@@ -723,23 +747,27 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             prepItems: const [
               _BilingualReadSegment(
                 jaText: '在留カードと視力確認・スケジュール準備',
-                viText: 'Chuẩn bị thẻ cư trú còn hạn & đúng địa chỉ, thị lực đạt chuẩn và quỹ thời gian học phù hợp.',
+                viText:
+                    'Chuẩn bị thẻ cư trú còn hạn & đúng địa chỉ, thị lực đạt chuẩn và quỹ thời gian học phù hợp.',
               ),
             ],
             stepItems: const [
               _BilingualReadSegment(
                 jaText: '第1段階の学科・所内技能と仮免許試験',
-                viText: 'Học lý thuyết/thực hành sa hình ở Giai đoạn 1 và thi bằng lái giả định (仮免許).',
+                viText:
+                    'Học lý thuyết/thực hành sa hình ở Giai đoạn 1 và thi bằng lái giả định (仮免許).',
               ),
               _BilingualReadSegment(
                 jaText: '第2段階の路上教習と本免許・運転免許証取得',
-                viText: 'Lái xe đường trường ở Giai đoạn 2, thi sát hạch và nhận bằng lái xe chính thức (運転免許証).',
+                viText:
+                    'Lái xe đường trường ở Giai đoạn 2, thi sát hạch và nhận bằng lái xe chính thức (運転免許証).',
               ),
             ],
             tipItems: const [
               _BilingualReadSegment(
                 jaText: '左側通行と死角確認・一時停止を守りましょう',
-                viText: 'Đi bên trái đường, bật xi-nhan sớm, quan sát điểm mù và kiểm tra điều kiện khóa học trực tiếp trên trang đăng ký.',
+                viText:
+                    'Đi bên trái đường, bật xi-nhan sớm, quan sát điểm mù và kiểm tra điều kiện khóa học trực tiếp trên trang đăng ký.',
               ),
             ],
           ),
@@ -748,7 +776,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             badgeIcon: Icons.sim_card,
             assetPath: 'assets/life/rakuten_sim_jp.png',
             illustrationHeading: 'Minh họa đăng ký SIM 楽天モバイル',
-            illustrationSummary: '新規 / MNP • SIMカード / eSIM • 本人確認 • Kích hoạt nhanh',
+            illustrationSummary:
+                '新規 / MNP • SIMカード / eSIM • 本人確認 • Kích hoạt nhanh',
             title: 'Đăng ký SIM 楽天モバイル (Rakuten Mobile) tại Nhật',
             subtitle:
                 'Hướng dẫn từng bước cho người ít hoặc chưa biết tiếng Nhật: bật dịch trang, chuẩn bị giấy tờ, đăng ký số mới/MNP và kích hoạt SIM/eSIM.',
@@ -757,23 +786,27 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             prepItems: const [
               _BilingualReadSegment(
                 jaText: '楽天アカウント・本人確認書類・お支払い方法の準備',
-                viText: 'Chuẩn bị tài khoản Rakuten, giấy tờ tùy thân hợp lệ, máy SIMフリー/eSIM và phương thức thanh toán.',
+                viText:
+                    'Chuẩn bị tài khoản Rakuten, giấy tờ tùy thân hợp lệ, máy SIMフリー/eSIM và phương thức thanh toán.',
               ),
             ],
             stepItems: const [
               _BilingualReadSegment(
                 jaText: '新規またはMNP・SIMカード/eSIMとプラン選択',
-                viText: 'Mở trang đăng ký, bật dịch nếu cần, chọn số mới hoặc MNP, chọn SIM/eSIM và gói cước.',
+                viText:
+                    'Mở trang đăng ký, bật dịch nếu cần, chọn số mới hoặc MNP, chọn SIM/eSIM và gói cước.',
               ),
               _BilingualReadSegment(
                 jaText: '本人確認書類のアップロードと開通手続き',
-                viText: 'Nhập đúng họ tên/địa chỉ, tải ảnh xác thực rõ nét, kiểm tra ưu đãi và kích hoạt SIM/eSIM.',
+                viText:
+                    'Nhập đúng họ tên/địa chỉ, tải ảnh xác thực rõ nét, kiểm tra ưu đãi và kích hoạt SIM/eSIM.',
               ),
             ],
             tipItems: const [
               _BilingualReadSegment(
                 jaText: '契約者情報と本人確認書類の内容を一致させてください',
-                viText: 'Thông tin đăng ký phải khớp giấy tờ; điều kiện điểm thưởng/ưu đãi kiểm tra trực tiếp trên trang đăng ký.',
+                viText:
+                    'Thông tin đăng ký phải khớp giấy tờ; điều kiện điểm thưởng/ưu đãi kiểm tra trực tiếp trên trang đăng ký.',
               ),
             ],
           ),

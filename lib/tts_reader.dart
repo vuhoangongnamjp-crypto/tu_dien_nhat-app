@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart' show ValueListenable, ValueNotifier, kIsWeb;
+import 'package:flutter/foundation.dart'
+    show ValueListenable, ValueNotifier, kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
@@ -310,12 +311,14 @@ class TtsControlsBar extends StatelessWidget {
               label: Text(isCombo ? 'Dừng song ngữ' : 'Đọc song ngữ (JP + VI)'),
             ),
             OutlinedButton.icon(
-              onPressed: () => TtsReader.speakJapanese(japaneseText, keyId: jaKey),
+              onPressed: () =>
+                  TtsReader.speakJapanese(japaneseText, keyId: jaKey),
               icon: Icon(isJa ? Icons.stop : Icons.volume_up, size: 18),
               label: const Text('Đọc Nhật (JP)'),
             ),
             OutlinedButton.icon(
-              onPressed: () => TtsReader.speakVietnamese(vietnameseText, keyId: viKey),
+              onPressed: () =>
+                  TtsReader.speakVietnamese(vietnameseText, keyId: viKey),
               icon: Icon(isVi ? Icons.stop : Icons.subtitles, size: 18),
               label: const Text('Đọc Việt (VI)'),
             ),
@@ -326,10 +329,11 @@ class TtsControlsBar extends StatelessWidget {
                 icon: Icon(isExJa ? Icons.stop : Icons.translate, size: 18),
                 label: const Text('Ví dụ (JP)'),
               ),
-            if (exampleVietnamese != null && exampleVietnamese!.trim().isNotEmpty)
+            if (exampleVietnamese != null &&
+                exampleVietnamese!.trim().isNotEmpty)
               OutlinedButton.icon(
-                onPressed: () =>
-                    TtsReader.speakVietnamese(exampleVietnamese!, keyId: exViKey),
+                onPressed: () => TtsReader.speakVietnamese(exampleVietnamese!,
+                    keyId: exViKey),
                 icon: Icon(isExVi ? Icons.stop : Icons.subtitles, size: 18),
                 label: const Text('Ví dụ (VI)'),
               ),
@@ -337,7 +341,8 @@ class TtsControlsBar extends StatelessWidget {
               IconButton(
                 tooltip: 'Dừng đọc',
                 onPressed: TtsReader.stop,
-                icon: const Icon(Icons.stop_circle_outlined, color: Colors.redAccent),
+                icon: const Icon(Icons.stop_circle_outlined,
+                    color: Colors.redAccent),
               ),
           ],
         );

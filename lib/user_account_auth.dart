@@ -141,7 +141,6 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
     super.dispose();
   }
 
-
   Future<void> _createProviderProfileLocally(String providerName) async {
     final typedHandle = _contactController.text.trim();
     final typedName = _nameController.text.trim();
@@ -180,11 +179,13 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
     final pass = _passwordController.text;
 
     if (contact.isEmpty) {
-      setState(() => _errorText = 'Vui lòng nhập email, số điện thoại hoặc tên tài khoản.');
+      setState(() => _errorText =
+          'Vui lòng nhập email, số điện thoại hoặc tên tài khoản.');
       return;
     }
     if (_isRegisterMode && name.isEmpty) {
-      setState(() => _errorText = 'Vui lòng nhập tên hiển thị để tạo tài khoản.');
+      setState(
+          () => _errorText = 'Vui lòng nhập tên hiển thị để tạo tài khoản.');
       return;
     }
     if (pass.isNotEmpty && pass.length < 4) {
@@ -192,9 +193,8 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
       return;
     }
 
-    final displayName = name.isNotEmpty
-        ? name
-        : contact.split('@').first.replaceAll('.', ' ');
+    final displayName =
+        name.isNotEmpty ? name : contact.split('@').first.replaceAll('.', ' ');
 
     final profile = UserAccountProfile(
       name: displayName,
@@ -214,9 +214,8 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
     final handle = typed.isNotEmpty
         ? typed
         : '${providerName.toLowerCase().replaceAll(' ', '')}_user@member.local';
-    final displayName = nameTyped.isNotEmpty
-        ? nameTyped
-        : 'Học viên $providerName';
+    final displayName =
+        nameTyped.isNotEmpty ? nameTyped : 'Học viên $providerName';
 
     final profile = UserAccountProfile(
       name: displayName,
@@ -233,7 +232,8 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(_isRegisterMode ? 'Tạo tài khoản mới' : 'Đăng nhập tài khoản'),
+      title:
+          Text(_isRegisterMode ? 'Tạo tài khoản mới' : 'Đăng nhập tài khoản'),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -301,22 +301,26 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
               runSpacing: 6,
               children: [
                 ActionChip(
-                  avatar: const Icon(Icons.facebook, size: 16, color: Color(0xFF1D4ED8)),
+                  avatar: const Icon(Icons.facebook,
+                      size: 16, color: Color(0xFF1D4ED8)),
                   label: const Text('Facebook', style: TextStyle(fontSize: 12)),
                   onPressed: () => _createProviderProfileLocally('Facebook'),
                 ),
                 ActionChip(
-                  avatar: const Icon(Icons.mail, size: 16, color: Color(0xFFDC2626)),
+                  avatar: const Icon(Icons.mail,
+                      size: 16, color: Color(0xFFDC2626)),
                   label: const Text('Gmail', style: TextStyle(fontSize: 12)),
                   onPressed: () => _createProviderProfileLocally('Gmail'),
                 ),
                 ActionChip(
-                  avatar: const Icon(Icons.music_note, size: 16, color: Color(0xFF111827)),
+                  avatar: const Icon(Icons.music_note,
+                      size: 16, color: Color(0xFF111827)),
                   label: const Text('TikTok', style: TextStyle(fontSize: 12)),
                   onPressed: () => _createProviderProfileLocally('TikTok'),
                 ),
                 ActionChip(
-                  avatar: const Icon(Icons.chat_bubble, size: 16, color: Color(0xFF16A34A)),
+                  avatar: const Icon(Icons.chat_bubble,
+                      size: 16, color: Color(0xFF16A34A)),
                   label: const Text('LINE', style: TextStyle(fontSize: 12)),
                   onPressed: () => _createProviderProfileLocally('LINE'),
                 ),

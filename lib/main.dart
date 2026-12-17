@@ -55,7 +55,15 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   bool _isKanjiGridMode = false;
   UserAccountProfile? _currentUser;
 
-  final List<String> _levels = ['Tất cả', 'N5', 'N4', 'N3', 'N2', 'N1', 'Cuộc sống Nhật Bản'];
+  final List<String> _levels = [
+    'Tất cả',
+    'N5',
+    'N4',
+    'N3',
+    'N2',
+    'N1',
+    'Cuộc sống Nhật Bản'
+  ];
 
   final List<WordItem> _categories = [
     {'value': 'kanji', 'label': 'Kanji'},
@@ -217,35 +225,35 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
       );
     }).toList();
 
-    final initLevel =
-        ['N5', 'N4', 'N3', 'N2', 'N1'].contains(_selectedLevel)
-            ? _selectedLevel
-            : 'ALL';
-    final initCategory =
-        (_selectedType == 'kanji' || _selectedType == 'vocab')
-            ? _selectedType
-            : 'all';
+    final initLevel = ['N5', 'N4', 'N3', 'N2', 'N1'].contains(_selectedLevel)
+        ? _selectedLevel
+        : 'ALL';
+    final initCategory = (_selectedType == 'kanji' || _selectedType == 'vocab')
+        ? _selectedType
+        : 'all';
 
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => Scaffold(
-          appBar: AppBar(
-            title: const Text('Đọc Song Ngữ Kanji & Từ vựng'),
-            backgroundColor: Colors.redAccent,
-            foregroundColor: Colors.white,
-          ),
-          body: Padding(
-            padding: const EdgeInsets.all(12),
-            child: BilingualDictionaryWidget(
-              entries: entries,
-              initialLevel: initLevel,
-              initialCategory: initCategory,
-              shrinkWrap: false,
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute(
+            builder: (_) => Scaffold(
+              appBar: AppBar(
+                title: const Text('Đọc Song Ngữ Kanji & Từ vựng'),
+                backgroundColor: Colors.redAccent,
+                foregroundColor: Colors.white,
+              ),
+              body: Padding(
+                padding: const EdgeInsets.all(12),
+                child: BilingualDictionaryWidget(
+                  entries: entries,
+                  initialLevel: initLevel,
+                  initialCategory: initCategory,
+                  shrinkWrap: false,
+                ),
+              ),
             ),
           ),
-        ),
-      ),
-    ).then((_) => TtsReader.stop());
+        )
+        .then((_) => TtsReader.stop());
   }
 
   void _showKanjiDetailDialog(WordItem item, int totalInFilter) {
@@ -255,10 +263,9 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     final kanjiText = item['kanji'] ?? '';
     final jaSpeech = _japaneseSpeechFor(item);
     final viSpeech = _vietnameseSpeechFor(item);
-    final exampleJa =
-        exampleText.isNotEmpty && _hasJapaneseChars(exampleText)
-            ? exampleText
-            : null;
+    final exampleJa = exampleText.isNotEmpty && _hasJapaneseChars(exampleText)
+        ? exampleText
+        : null;
 
     TtsReader.stop();
     showModalBottomSheet(

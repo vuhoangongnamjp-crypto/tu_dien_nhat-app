@@ -6,8 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class SupabaseSocialService {
   SupabaseSocialService._();
 
-  static final SupabaseSocialService instance =
-      SupabaseSocialService._();
+  static final SupabaseSocialService instance = SupabaseSocialService._();
 
   // ==========================================
   // 1. SUPABASE CONFIGURATION
@@ -22,6 +21,8 @@ class SupabaseSocialService {
     'SUPABASE_ANON_KEY',
     defaultValue: 'sb_publishable_SJxJ_RVc0iYLF4GhL9ylIA_wHeKoa0f',
   );
+
+  static const String storageBucket = 'community-media';
 
   static bool _initialized = false;
   static String? initializationError;
@@ -46,8 +47,7 @@ class SupabaseSocialService {
     if (_initialized) return;
 
     if (!isConfigured) {
-      initializationError =
-          'Supabase URL hoặc Publishable Key không hợp lệ.';
+      initializationError = 'Supabase URL hoặc Publishable Key không hợp lệ.';
       debugPrint(initializationError);
       return;
     }
@@ -63,10 +63,17 @@ class SupabaseSocialService {
 
       debugPrint('MINAMI SUPABASE CONNECTED');
     } catch (e, stack) {
-      initializationError = e.toString();
-
-      debugPrint('SUPABASE ERROR: $e');
-      debugPrintStack(stackTrace: stack);
+      // Hỗ trợ trường hợp Supabase đã được khởi tạo ở nơi khác.
+      try {
+        Supabase.instance.client;
+        _initialized = true;
+        initializationError = null;
+        return;
+      } catch (_) {
+        initializationError = e.toString();
+        debugPrint('SUPABASE ERROR: $e');
+        debugPrintStack(stackTrace: stack);
+      }
     }
   }
 
@@ -97,8 +104,7 @@ class SupabaseSocialService {
 
   bool get isLoggedIn => currentUser != null;
 
-  Stream<AuthState>? get authStateChanges =>
-      client?.auth.onAuthStateChange;
+  Stream<AuthState>? get authStateChanges => client?.auth.onAuthStateChange;
 
   // ==========================================
   // 4. EMAIL LOGIN
@@ -138,11 +144,14 @@ class SupabaseSocialService {
 
     final c = _requireClient;
 
+    final name =
+        displayName.trim().isEmpty ? 'Học viên JLPT' : displayName.trim();
+
     final response = await c.auth.signUp(
       email: email.trim(),
       password: password,
       data: {
-        'full_name': displayName.trim(),
+        'full_name': name,
         'jlpt_level': jlptLevel,
       },
     );
@@ -152,7 +161,7 @@ class SupabaseSocialService {
     if (user != null) {
       await c.from('profiles').upsert({
         'id': user.id,
-        'display_name': displayName.trim(),
+        'display_name': name,
         'jlpt_level': jlptLevel,
       });
     }
@@ -201,10 +210,45 @@ class SupabaseSocialService {
   }
 
   // ==========================================
-  // 9. UPLOAD FILE / IMAGE
+  // 9. FILE CONTENT TYPE
   // ==========================================
 
-  Future<String?> uploadFile({
+  static String _contentType(String fileName) {
+    final ext = fileName.split('.').last.toLowerCase();
+
+    const types = <String, String>{
+      'jpg': 'image/jpeg',
+      'jpeg': 'image/jpeg',
+      'png': 'image/png',
+      'webp': 'image/webp',
+      'gif': 'image/gif',
+      'mp4': 'video/mp4',
+      'mov': 'video/quicktime',
+      'm4v': 'video/x-m4v',
+      'webm': 'video/webm',
+      'pdf': 'application/pdf',
+      'doc': 'application/msword',
+      'docx':
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'xls': 'application/vnd.ms-excel',
+      'xlsx':
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'ppt': 'application/vnd.ms-powerpoint',
+      'pptx':
+          'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+      'txt': 'text/plain',
+      'csv': 'text/csv',
+      'zip': 'application/zip',
+    };
+
+    return types[ext] ?? 'application/octet-stream';
+  }
+
+  // ==========================================
+  // 10. UPLOAD IMAGE / VIDEO / DOCUMENT
+  // ==========================================
+
+  Future<String> uploadFile({
     required Uint8List bytes,
     required String fileName,
     required String folder,
@@ -213,40 +257,67 @@ class SupabaseSocialService {
     final uid = currentUser?.id;
 
     if (uid == null) {
-      throw Exception('Vui lòng đăng nhập trước.');
+      throw Exception('Vui lòng đăng nhập trước khi tải tệp.');
     }
 
-    final safeName = fileName.replaceAll(
-      RegExp(r'[^a-zA-Z0-9._-]'),
-      '_',
-    );
+    if (bytes.isEmpty) {
+      throw Exception('Tệp tải lên không có dữ liệu.');
+    }
+
+    if (fileName.trim().isEmpty) {
+      throw Exception('Tên tệp không hợp lệ.');
+    }
+
+    const maxBytes = 50 * 1024 * 1024;
+
+    if (bytes.length > maxBytes) {
+      throw Exception('Tệp vượt quá giới hạn 50 MB.');
+    }
+
+    final safeName = fileName
+        .replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_')
+        .replaceAll(RegExp(r'_+'), '_');
 
     final safeFolder = folder.replaceAll(
       RegExp(r'[^a-zA-Z0-9_-]'),
       '_',
     );
 
-    final path =
-        '$uid/$safeFolder/${DateTime.now().millisecondsSinceEpoch}_$safeName';
+    if (!const ['images', 'videos', 'documents'].contains(safeFolder)) {
+      throw Exception('Loại thư mục tải lên không hợp lệ.');
+    }
 
-    await c.storage
-        .from('community-media')
-        .uploadBinary(path, bytes);
+    final timestamp = DateTime.now().microsecondsSinceEpoch;
 
-    return c.storage
-        .from('community-media')
-        .getPublicUrl(path);
+    final path = '$uid/$safeFolder/${timestamp}_$safeName';
+
+    try {
+      await c.storage.from(storageBucket).uploadBinary(
+            path,
+            bytes,
+            fileOptions: FileOptions(
+              contentType: _contentType(fileName),
+              upsert: false,
+              cacheControl: '3600',
+            ),
+          );
+
+      return c.storage.from(storageBucket).getPublicUrl(path);
+    } catch (e) {
+      throw Exception('Tải tệp "$fileName" thất bại: $e');
+    }
   }
 
   // ==========================================
-  // 10. FETCH POSTS
+  // 11. FETCH POSTS
   // ==========================================
 
   Future<List<Map<String, dynamic>>> fetchPosts() async {
     final rows = await _requireClient
         .from('posts')
         .select(
-          'id, author_id, content, jlpt_tag, image_url, doc_url, doc_name, created_at',
+          'id, author_id, content, jlpt_tag, image_url, '
+          'doc_url, doc_name, attachments, created_at',
         )
         .order('created_at', ascending: false)
         .limit(50);
@@ -255,7 +326,7 @@ class SupabaseSocialService {
   }
 
   // ==========================================
-  // 11. FETCH PROFILES
+  // 12. FETCH PROFILES
   // ==========================================
 
   Future<List<Map<String, dynamic>>> fetchProfiles() async {
@@ -268,7 +339,7 @@ class SupabaseSocialService {
   }
 
   // ==========================================
-  // 12. CREATE POST
+  // 13. CREATE POST
   // ==========================================
 
   Future<void> createPost({
@@ -277,6 +348,7 @@ class SupabaseSocialService {
     String? imageUrl,
     String? docUrl,
     String? docName,
+    List<Map<String, dynamic>> attachments = const [],
   }) async {
     final uid = currentUser?.id;
 
@@ -284,13 +356,31 @@ class SupabaseSocialService {
       throw Exception('Vui lòng đăng nhập.');
     }
 
+    final cleanContent = content.trim();
+
+    if (cleanContent.isEmpty && attachments.isEmpty) {
+      throw Exception('Bài đăng phải có nội dung hoặc tệp đính kèm.');
+    }
+
+    final safeAttachments = attachments.map((item) {
+      return <String, dynamic>{
+        'type': item['type']?.toString() ?? 'document',
+        'url': item['url']?.toString() ?? '',
+        'name': item['name']?.toString() ?? 'Tệp đính kèm',
+        if (item['size'] != null) 'size': item['size'],
+      };
+    }).where((item) {
+      return (item['url'] as String).isNotEmpty;
+    }).toList();
+
     await _requireClient.from('posts').insert({
       'author_id': uid,
-      'content': content.trim(),
-      'jlpt_tag': jlptTag,
+      'content': cleanContent,
+      'jlpt_tag': jlptTag ?? 'N5',
       'image_url': _nullableText(imageUrl),
       'doc_url': _nullableText(docUrl),
       'doc_name': _nullableText(docName),
+      'attachments': safeAttachments,
     });
   }
 
@@ -300,7 +390,7 @@ class SupabaseSocialService {
   }
 
   // ==========================================
-  // 13. FRIEND REQUEST
+  // 14. FRIEND REQUEST
   // ==========================================
 
   Future<void> sendFriendRequest(String targetId) async {
@@ -320,7 +410,7 @@ class SupabaseSocialService {
   }
 
   // ==========================================
-  // 14. REALTIME MESSAGES
+  // 15. REALTIME MESSAGES
   // ==========================================
 
   Stream<List<Map<String, dynamic>>> watchMessagesWith(
@@ -338,18 +428,18 @@ class SupabaseSocialService {
         .stream(primaryKey: ['id'])
         .order('created_at', ascending: true)
         .map((rows) {
-      return rows.where((message) {
-        final sender = message['sender_id']?.toString();
-        final receiver = message['receiver_id']?.toString();
+          return rows.where((message) {
+            final sender = message['sender_id']?.toString();
+            final receiver = message['receiver_id']?.toString();
 
-        return (sender == uid && receiver == peerId) ||
-            (sender == peerId && receiver == uid);
-      }).toList();
-    });
+            return (sender == uid && receiver == peerId) ||
+                (sender == peerId && receiver == uid);
+          }).toList();
+        });
   }
 
   // ==========================================
-  // 15. SEND MESSAGE
+  // 16. SEND MESSAGE
   // ==========================================
 
   Future<void> sendMessage({

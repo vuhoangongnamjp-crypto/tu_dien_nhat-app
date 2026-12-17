@@ -1,15 +1,56 @@
-name: Build APK & Web
+name: Build MINAMI Web & Android
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: minami-deployment
+  cancel-in-progress: false
+
 jobs:
-  build:
+  # JOB 1: BUILD AND DEPLOY WEBSITE
+  web:
+    name: Build and Deploy Web
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Flutter Web
+        run: flutter build web --release --base-href "/"
+
+      - name: Verify website files
+        run: |
+          test -f build/web/index.html
+          test -f build/web/CNAME
+          echo "Website build OK"
+          cat build/web/CNAME
+
+      - name: Deploy Web to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web
+          publish_branch: gh-pages
+
+  # JOB 2: BUILD ANDROID APK INDEPENDENTLY
+  android:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -22,28 +63,44 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          cache: true
 
-      - name: Flutter dependencies
+      - name: Install dependencies
         run: flutter pub get
 
-      - name: Build Android APK
-        run: flutter build apk --release
+      - name: Build APK with retry
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            echo "APK build attempt $attempt of 3"
 
-      - name: Build Flutter Web
-        run: flutter build web --release --base-href "/"
+            if flutter build apk --release; then
+              echo "APK build successful"
+              exit 0
+            fi
+
+            if [ "$attempt" -lt 3 ]; then
+              WAIT=$((attempt * 45))
+              echo "Build failed. Waiting ${WAIT}s before retry..."
+              sleep "$WAIT"
+            fi
+          done
+
+          echo "APK build failed after 3 attempts"
+          exit 1
 
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: TuDienNhat-APK
+          name: MINAMI-Android-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-
-      - name: Deploy Web to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build/web
+          if-no-files-found: error
+          retention-days: 14

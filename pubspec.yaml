@@ -29,6 +29,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/images/
     - assets/life/
     - assets/dictionary.json
     - assets/n3_dokkai_clean.json

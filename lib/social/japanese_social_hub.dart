@@ -254,7 +254,7 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   String _tag = 'N5';
 
   late final TabController _tabController =
-      TabController(length: 3, vsync: this);
+      TabController(length: 5, vsync: this);
 
   final _postCtrl = TextEditingController();
   final _imgUrlCtrl = TextEditingController();
@@ -678,67 +678,189 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
       builder: (context, snapshot) {
         final user = SupabaseSocialService.instance.currentUser;
 
-        final bodyContent = Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 12,
-                vertical: 8,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      user != null
-                          ? 'Cộng đồng học tiếng Nhật (${user.email ?? 'Đã đăng nhập'})'
-                          : 'Cộng đồng học tiếng Nhật (Chưa đăng nhập)',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
+        final bodyContent = Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surface,
+          ),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0xFF963D43),
+                        Color(0xFFC75B60),
+                        Color(0xFFD9867F),
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF963D43).withValues(alpha: 0.18),
+                        blurRadius: 18,
+                        offset: const Offset(0, 7),
                       ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 52,
+                        height: 52,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.18),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.35),
+                          ),
+                        ),
+                        child: Image.asset(
+                          'assets/images/nhatnguminami_logo.webp',
+                          fit: BoxFit.contain,
+                          errorBuilder: (context, error, stackTrace) {
+                            return const Icon(
+                              Icons.language_rounded,
+                              color: Colors.white,
+                              size: 29,
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'MINAMI',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 23,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 2.2,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Kết nối · Chia sẻ · Cùng học tiếng Nhật',
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.9),
+                                fontSize: 12,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              user != null
+                                  ? 'Xin chào ${user.email ?? 'thành viên MINAMI'}'
+                                  : 'Cộng đồng học tiếng Nhật dành cho bạn',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: Colors.white.withValues(alpha: 0.85),
+                                fontSize: 11,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      IconButton(
+                        tooltip: user != null ? 'Tài khoản' : 'Đăng nhập',
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.white.withValues(alpha: 0.18),
+                          foregroundColor: Colors.white,
+                        ),
+                        onPressed: () async {
+                          await showDialog<bool>(
+                            context: context,
+                            builder: (_) => const SocialAuthDialog(),
+                          );
+                          if (!mounted) return;
+                          setState(() {});
+                          await _reloadAll();
+                        },
+                        icon: Icon(
+                          user != null
+                              ? Icons.person_rounded
+                              : Icons.login_rounded,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                child: Container(
+                  padding: const EdgeInsets.all(5),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainerLow,
+                    borderRadius: BorderRadius.circular(17),
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.outlineVariant,
                     ),
                   ),
-                  ElevatedButton.icon(
-                    onPressed: () async {
-                      await showDialog<bool>(
-                        context: context,
-                        builder: (_) => const SocialAuthDialog(),
-                      );
-
-                      if (!mounted) return;
-
-                      setState(() {});
-                      await _reloadAll();
-                    },
-                    icon: Icon(
-                      user != null ? Icons.person : Icons.login,
-                    ),
-                    label: Text(
-                      user != null ? 'Tài khoản' : 'Đăng nhập',
-                    ),
-                  ),
-                ],
+                  child: TabBar(
+                      controller: _tabController,
+                      isScrollable: true,
+                      tabAlignment: TabAlignment.start,
+                      indicatorSize: TabBarIndicatorSize.tab,
+                      dividerColor: Colors.transparent,
+                      indicator: BoxDecoration(
+                        color: Theme.of(context).colorScheme.primary,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      labelColor: Colors.white,
+                      unselectedLabelColor:
+                          Theme.of(context).colorScheme.onSurfaceVariant,
+                      labelStyle: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                      tabs: const [
+                        Tab(
+                          icon: Icon(Icons.dynamic_feed_rounded, size: 19),
+                          text: 'Bảng tin',
+                        ),
+                        Tab(
+                          icon: Icon(Icons.people_alt_rounded, size: 19),
+                          text: 'Thành viên',
+                        ),
+                        Tab(
+                          icon: Icon(Icons.location_on_rounded, size: 19),
+                          text: 'Tìm quanh đây',
+                        ),
+                        Tab(
+                          icon: Icon(Icons.people_alt_outlined, size: 19),
+                          text: 'Bạn bè',
+                        ),
+                        Tab(
+                          icon: Icon(Icons.chat_bubble_rounded, size: 19),
+                          text: 'Tin nhắn',
+                        ),
+                      ]),
+                ),
               ),
-            ),
-            TabBar(
-              controller: _tabController,
-              isScrollable: true,
-              tabs: const [
-                Tab(text: 'Bài đăng & Tài liệu'),
-                Tab(text: 'Kết bạn'),
-                Tab(text: 'Chat'),
-              ],
-            ),
-            Expanded(
-              child: TabBarView(
-                controller: _tabController,
-                children: [
-                  _buildFeedTab(),
-                  _buildFriendsTab(),
-                  _buildChatTab(),
-                ],
+              Expanded(
+                child: TabBarView(
+                  controller: _tabController,
+                  children: [
+                    _buildFeedTab(),
+                    _buildMembersTab(),
+                    _buildNearbyTab(),
+                    _buildFriendsTab(),
+                    _buildChatTab(),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
 
         final hasScaffold = Scaffold.maybeOf(context) != null;
@@ -1272,7 +1394,47 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   // KẾT BẠN
   // ----------------------------------------------------------
 
-  Widget _buildFriendsTab() {
+  Widget _buildMembersTab() => _buildPeopleTab(friendsOnly: false);
+
+  Widget _buildFriendsTab() => _buildPeopleTab(friendsOnly: true);
+
+  Widget _buildNearbyTab() {
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.location_on_rounded, size: 38),
+                const SizedBox(height: 12),
+                const Text(
+                  'Tìm học viên MINAMI quanh bạn',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Bạn sẽ chủ động bật chia sẻ vị trí. MINAMI không theo dõi vị trí nền và không công khai tọa độ chính xác.',
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Tính năng tìm quanh đây đang được chuẩn bị. Hiện chưa có dữ liệu vị trí.',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPeopleTab({required bool friendsOnly}) {
     final uid = SupabaseSocialService.instance.currentUser?.id;
 
     if (uid == null) {
@@ -1288,13 +1450,16 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                 _levelFilter.toUpperCase();
           }).toList();
 
-    final others = filteredProfiles
+    var others = filteredProfiles
         .where((profile) => profile['id']?.toString() != uid)
         .toList();
 
-    final incoming = _friendships.where((f) {
-      return f['addressee_id']?.toString() == uid && f['status'] == 'pending';
-    }).toList();
+    final incoming = friendsOnly
+        ? _friendships.where((f) {
+            return f['addressee_id']?.toString() == uid &&
+                f['status'] == 'pending';
+          }).toList()
+        : <Map<String, dynamic>>[];
 
     Map<String, dynamic>? relationWith(String peerId) {
       for (final f in _friendships) {
@@ -1305,6 +1470,13 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
         }
       }
       return null;
+    }
+
+    if (friendsOnly) {
+      others = others.where((profile) {
+        final relation = relationWith(profile['id'].toString());
+        return relation?['status'] == 'accepted';
+      }).toList();
     }
 
     Future<void> refresh() async {
@@ -1416,10 +1588,10 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                   );
                 }),
               if (incoming.isNotEmpty) const Divider(height: 24),
-              const Padding(
-                padding: EdgeInsets.fromLTRB(12, 8, 12, 4),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
                 child: Text(
-                  'THÀNH VIÊN MINAMI',
+                  friendsOnly ? 'BẠN BÈ MINAMI' : 'THÀNH VIÊN MINAMI',
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
@@ -1491,7 +1663,7 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                                 _selectedPeerId = pid;
                                 _selectedPeerName = name;
                               });
-                              _tabController.animateTo(2);
+                              _tabController.animateTo(4);
                             },
                           ),
                         ],

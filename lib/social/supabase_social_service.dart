@@ -172,9 +172,14 @@ class SupabaseSocialService {
   // ==========================================
 
   Future<void> signInWithOAuth(OAuthProvider provider) async {
+    final redirectUri = kIsWeb
+        ? Uri.parse(Uri.base.origin)
+            .replace(queryParameters: {'minami_social': '1'}).toString()
+        : null;
+
     await _requireClient.auth.signInWithOAuth(
       provider,
-      redirectTo: kIsWeb ? Uri.base.origin : null,
+      redirectTo: redirectUri,
     );
   }
 

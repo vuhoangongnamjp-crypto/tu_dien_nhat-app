@@ -77,6 +77,23 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   @override
   void initState() {
     super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final uri = Uri.base;
+
+      if (!mounted ||
+          uri.queryParameters['minami_social'] != '1' ||
+          !SupabaseSocialService.instance.isLoggedIn) {
+        return;
+      }
+
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => const JapaneseSocialHub(),
+        ),
+      );
+    });
+
     _loadDictionaryData();
     AccountStore.loadProfile().then((p) {
       if (mounted && p != null) setState(() => _currentUser = p);

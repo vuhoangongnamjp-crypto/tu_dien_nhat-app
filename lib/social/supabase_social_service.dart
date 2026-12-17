@@ -411,20 +411,90 @@ class SupabaseSocialService {
   // 14. FRIEND REQUEST
   // ==========================================
 
+  Future<List<Map<String, dynamic>>> fetchFriendships() async {
+    final uid = currentUser?.id;
+    if (uid == null) throw Exception('Vui lòng đăng nhập.');
+
+    final rows = await _requireClient
+        .from('friendships')
+        .select()
+        .or('requester_id.eq.$uid,addressee_id.eq.$uid');
+
+    return List<Map<String, dynamic>>.from(rows);
+  }
+
   Future<void> sendFriendRequest(String targetId) async {
     final uid = currentUser?.id;
-
-    if (uid == null) {
-      throw Exception('Vui lòng đăng nhập.');
+    if (uid == null) throw Exception('Vui lòng đăng nhập.');
+    if (uid == targetId) {
+      throw Exception('Không thể kết bạn với chính mình.');
     }
 
-    if (uid == targetId) return;
+    final existing = await _requireClient
+        .from('friendships')
+        .select('id,status,requester_id,addressee_id')
+        .or(
+          'and(requester_id.eq.$uid,addressee_id.eq.$targetId),'
+          'and(requester_id.eq.$targetId,addressee_id.eq.$uid)',
+        );
 
-    await _requireClient.from('friendships').upsert({
+    if (existing.isNotEmpty) {
+      final row = Map<String, dynamic>.from(existing.first);
+      final status = row['status'];
+
+      if (status == 'accepted') {
+        throw Exception('Hai bạn đã là bạn bè.');
+      }
+
+      if (row['requester_id'] == targetId &&
+          row['addressee_id'] == uid &&
+          status == 'pending') {
+        await acceptFriendRequest(row['id']);
+        return;
+      }
+
+      if (status == 'pending') {
+        throw Exception('Lời mời kết bạn đã được gửi trước đó.');
+      }
+
+      await _requireClient.from('friendships').delete().eq('id', row['id']);
+    }
+
+    await _requireClient.from('friendships').insert({
       'requester_id': uid,
       'addressee_id': targetId,
       'status': 'pending',
     });
+  }
+
+  Future<void> acceptFriendRequest(dynamic requestId) async {
+    final uid = currentUser?.id;
+    if (uid == null) throw Exception('Vui lòng đăng nhập.');
+
+    await _requireClient
+        .from('friendships')
+        .update({
+          'status': 'accepted',
+          'updated_at': DateTime.now().toUtc().toIso8601String(),
+        })
+        .eq('id', requestId)
+        .eq('addressee_id', uid)
+        .eq('status', 'pending');
+  }
+
+  Future<void> rejectFriendRequest(dynamic requestId) async {
+    final uid = currentUser?.id;
+    if (uid == null) throw Exception('Vui lòng đăng nhập.');
+
+    await _requireClient
+        .from('friendships')
+        .update({
+          'status': 'rejected',
+          'updated_at': DateTime.now().toUtc().toIso8601String(),
+        })
+        .eq('id', requestId)
+        .eq('addressee_id', uid)
+        .eq('status', 'pending');
   }
 
   // ==========================================

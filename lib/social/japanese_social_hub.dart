@@ -268,6 +268,7 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
 
   List<Map<String, dynamic>> _posts = [];
   List<Map<String, dynamic>> _profiles = [];
+  List<Map<String, dynamic>> _friendships = [];
 
   String? _selectedPeerId;
   String? _selectedPeerName;
@@ -305,10 +306,6 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
 
       setState(() {
         _localAccount = acc;
-
-        if (acc != null && _levelFilter == 'ALL') {
-          _levelFilter = acc.jlptGoal;
-        }
       });
     } catch (_) {}
   }
@@ -322,6 +319,7 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
       final results = await Future.wait([
         SupabaseSocialService.instance.fetchPosts(),
         SupabaseSocialService.instance.fetchProfiles(),
+        SupabaseSocialService.instance.fetchFriendships(),
       ]);
 
       if (!mounted) return;
@@ -329,6 +327,7 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
       setState(() {
         _posts = results[0];
         _profiles = results[1];
+        _friendships = results[2];
       });
     } catch (e) {
       if (mounted) {
@@ -1213,19 +1212,60 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   Widget _buildFriendsTab() {
     final uid = SupabaseSocialService.instance.currentUser?.id;
 
+    if (uid == null) {
+      return const Center(
+        child: Text('Vui lòng đăng nhập để sử dụng chức năng kết bạn.'),
+      );
+    }
+
     final filteredProfiles = _levelFilter == 'ALL'
         ? _profiles
-        : _profiles
-            .where(
-              (profile) =>
-                  (profile['jlpt_level'] ?? 'N5').toString().toUpperCase() ==
-                  _levelFilter.toUpperCase(),
-            )
-            .toList();
+        : _profiles.where((profile) {
+            return (profile['jlpt_level'] ?? 'N5').toString().toUpperCase() ==
+                _levelFilter.toUpperCase();
+          }).toList();
 
     final others = filteredProfiles
         .where((profile) => profile['id']?.toString() != uid)
         .toList();
+
+    final incoming = _friendships.where((f) {
+      return f['addressee_id']?.toString() == uid && f['status'] == 'pending';
+    }).toList();
+
+    Map<String, dynamic>? relationWith(String peerId) {
+      for (final f in _friendships) {
+        final a = f['requester_id']?.toString();
+        final b = f['addressee_id']?.toString();
+        if ((a == uid && b == peerId) || (a == peerId && b == uid)) {
+          return f;
+        }
+      }
+      return null;
+    }
+
+    Future<void> refresh() async {
+      await _reloadAll();
+    }
+
+    Future<void> handleRequest(
+      Future<void> Function() action,
+      String successMessage,
+    ) async {
+      try {
+        await action();
+        await refresh();
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(successMessage)),
+        );
+      } catch (e) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Thao tác thất bại: $e')),
+        );
+      }
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1239,9 +1279,7 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
               ChoiceChip(
                 label: const Text('Tất cả level'),
                 selected: _levelFilter == 'ALL',
-                onSelected: (_) {
-                  setState(() => _levelFilter = 'ALL');
-                },
+                onSelected: (_) => setState(() => _levelFilter = 'ALL'),
               ),
               for (final lv in ['N5', 'N4', 'N3', 'N2', 'N1'])
                 ChoiceChip(
@@ -1249,105 +1287,164 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                     _localAccount?.jlptGoal == lv ? '$lv (Của bạn)' : lv,
                   ),
                   selected: _levelFilter == lv,
-                  onSelected: (_) {
-                    setState(() => _levelFilter = lv);
-                  },
+                  onSelected: (_) => setState(() => _levelFilter = lv),
                 ),
             ],
           ),
         ),
-        if (_localAccount != null)
+        if (incoming.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
             child: Text(
-              'Tài khoản nhanh: ${_localAccount!.name} '
-              '(${_localAccount!.provider}) • '
-              'Mục tiêu: ${_localAccount!.jlptGoal}',
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
+              'LỜI MỜI KẾT BẠN (${incoming.length})',
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
         Expanded(
-          child: others.isEmpty
-              ? const Center(
-                  child: Text(
-                    'Chưa có thành viên khác trong danh sách.',
-                  ),
-                )
-              : ListView.builder(
-                  itemCount: others.length,
-                  itemBuilder: (context, index) {
-                    final profile = others[index];
+          child: ListView(
+            children: [
+              for (final request in incoming)
+                Builder(builder: (context) {
+                  final requesterId = request['requester_id']?.toString() ?? '';
+                  Map<String, dynamic>? profile;
+                  for (final item in _profiles) {
+                    if (item['id']?.toString() == requesterId) {
+                      profile = item;
+                      break;
+                    }
+                  }
+                  final name =
+                      (profile?['display_name'] ?? 'Học viên').toString();
+                  final requestId = request['id'];
 
-                    final pid = profile['id'].toString();
-                    final name =
-                        (profile['display_name'] ?? 'Học viên').toString();
-                    final level = (profile['jlpt_level'] ?? 'N5').toString();
-
-                    return Card(
-                      child: ListTile(
-                        leading: const CircleAvatar(
-                          child: Icon(Icons.person),
-                        ),
-                        title: Text('$name ($level)'),
-                        subtitle: Text(
-                          (profile['bio'] ?? '').toString(),
-                        ),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            IconButton(
-                              tooltip: 'Kết bạn',
-                              icon: const Icon(
-                                Icons.person_add_alt_1,
-                              ),
-                              onPressed: () async {
-                                try {
-                                  await SupabaseSocialService.instance
-                                      .sendFriendRequest(pid);
-
-                                  if (!context.mounted) return;
-
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                      content: Text(
-                                        'Đã gửi lời mời kết bạn.',
-                                      ),
-                                    ),
-                                  );
-                                } catch (e) {
-                                  if (!context.mounted) return;
-
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text('Lỗi kết bạn: $e'),
-                                    ),
-                                  );
-                                }
-                              },
+                  return Card(
+                    child: ListTile(
+                      leading: const CircleAvatar(
+                        child: Icon(Icons.person_add_alt_1),
+                      ),
+                      title: Text(name),
+                      subtitle: const Text('Muốn kết bạn với bạn'),
+                      trailing: Wrap(
+                        spacing: 2,
+                        children: [
+                          IconButton(
+                            tooltip: 'Chấp nhận',
+                            color: Colors.green,
+                            icon: const Icon(Icons.check_circle),
+                            onPressed: () => handleRequest(
+                              () => SupabaseSocialService.instance
+                                  .acceptFriendRequest(requestId),
+                              'Đã chấp nhận lời mời kết bạn.',
                             ),
-                            IconButton(
-                              tooltip: 'Nhắn tin',
-                              icon: const Icon(
-                                Icons.chat_bubble_outline,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  _selectedPeerId = pid;
-                                  _selectedPeerName = name;
-                                });
-
-                                _tabController.animateTo(2);
-                              },
+                          ),
+                          IconButton(
+                            tooltip: 'Từ chối',
+                            color: Colors.red,
+                            icon: const Icon(Icons.cancel_outlined),
+                            onPressed: () => handleRequest(
+                              () => SupabaseSocialService.instance
+                                  .rejectFriendRequest(requestId),
+                              'Đã từ chối lời mời kết bạn.',
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }),
+              if (incoming.isNotEmpty) const Divider(height: 24),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(12, 8, 12, 4),
+                child: Text(
+                  'THÀNH VIÊN MINAMI',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+              for (final profile in others)
+                Builder(builder: (context) {
+                  final pid = profile['id'].toString();
+                  final name =
+                      (profile['display_name'] ?? 'Học viên').toString();
+                  final level = (profile['jlpt_level'] ?? 'N5').toString();
+                  final relation = relationWith(pid);
+                  final status = relation?['status']?.toString();
+                  final isIncoming = status == 'pending' &&
+                      relation?['addressee_id']?.toString() == uid;
+                  final isOutgoing = status == 'pending' &&
+                      relation?['requester_id']?.toString() == uid;
+                  final isFriend = status == 'accepted';
+
+                  Widget action;
+                  if (isFriend) {
+                    action = const Chip(
+                      avatar: Icon(Icons.people, size: 18),
+                      label: Text('Bạn bè'),
+                    );
+                  } else if (isIncoming) {
+                    action = TextButton(
+                      onPressed: () => handleRequest(
+                        () => SupabaseSocialService.instance
+                            .acceptFriendRequest(relation!['id']),
+                        'Đã chấp nhận lời mời kết bạn.',
+                      ),
+                      child: const Text('Chấp nhận'),
+                    );
+                  } else if (isOutgoing) {
+                    action = const Chip(
+                      label: Text('Đã gửi lời mời'),
+                    );
+                  } else if (status == 'rejected') {
+                    action = const Chip(
+                      label: Text('Đã từ chối'),
+                    );
+                  } else {
+                    action = IconButton(
+                      tooltip: 'Kết bạn',
+                      icon: const Icon(Icons.person_add_alt_1),
+                      onPressed: () => handleRequest(
+                        () => SupabaseSocialService.instance
+                            .sendFriendRequest(pid),
+                        'Đã gửi lời mời kết bạn.',
                       ),
                     );
-                  },
+                  }
+
+                  return Card(
+                    child: ListTile(
+                      leading: const CircleAvatar(
+                        child: Icon(Icons.person),
+                      ),
+                      title: Text('$name ($level)'),
+                      subtitle: Text((profile['bio'] ?? '').toString()),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          action,
+                          IconButton(
+                            tooltip: 'Nhắn tin',
+                            icon: const Icon(Icons.chat_bubble_outline),
+                            onPressed: () {
+                              setState(() {
+                                _selectedPeerId = pid;
+                                _selectedPeerName = name;
+                              });
+                              _tabController.animateTo(2);
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }),
+              if (others.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Center(
+                    child: Text('Chưa có thành viên khác trong danh sách.'),
+                  ),
                 ),
+            ],
+          ),
         ),
       ],
     );

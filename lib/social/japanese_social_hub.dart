@@ -1087,6 +1087,45 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   // BÁO CÁO / CHẶN
   // ----------------------------------------------------------
 
+  Future<void> _deleteOwnPost(String postId) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Xóa bài viết?'),
+        content: const Text(
+          'Bài viết sẽ bị xóa vĩnh viễn. Bạn có chắc chắn không?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Hủy'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Xóa bài'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || !mounted) return;
+
+    try {
+      await SupabaseSocialService.instance.deletePost(postId);
+      await _reloadAll();
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Đã xóa bài viết.')),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Không xóa được bài viết: $e')),
+      );
+    }
+  }
+
   Future<void> _showReportBlockMenu(
     Map<String, dynamic> post,
   ) async {
@@ -1102,6 +1141,21 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (aid.isNotEmpty &&
+                  aid == SupabaseSocialService.instance.currentUser?.id)
+                ListTile(
+                  leading: const Icon(
+                    Icons.delete_outline,
+                    color: Colors.red,
+                  ),
+                  title: const Text('Xóa bài viết của tôi'),
+                  onTap: () async {
+                    Navigator.of(ctx).pop();
+                    if (pid.isNotEmpty) {
+                      await _deleteOwnPost(pid);
+                    }
+                  },
+                ),
               ListTile(
                 leading: const Icon(
                   Icons.flag_outlined,

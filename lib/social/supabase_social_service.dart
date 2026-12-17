@@ -384,6 +384,24 @@ class SupabaseSocialService {
     });
   }
 
+  Future<void> deletePost(String postId) async {
+    final uid = currentUser?.id;
+    if (uid == null) {
+      throw Exception('Vui lòng đăng nhập.');
+    }
+
+    final deleted = await _requireClient
+        .from('posts')
+        .delete()
+        .eq('id', postId)
+        .eq('author_id', uid)
+        .select('id');
+
+    if (deleted.isEmpty) {
+      throw Exception('Không thể xóa bài viết. Bạn chỉ xóa được bài của mình.');
+    }
+  }
+
   static String? _nullableText(String? value) {
     final result = value?.trim() ?? '';
     return result.isEmpty ? null : result;

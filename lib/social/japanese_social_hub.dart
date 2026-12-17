@@ -773,26 +773,50 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                 const Divider(),
 
                 // ĐÍNH KÈM NHIỀU LOẠI FILE TRONG CÙNG MỘT BÀI
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    OutlinedButton.icon(
-                      onPressed: _uploading ? null : _pickImages,
-                      icon: const Icon(Icons.photo_library_outlined),
-                      label: const Text('Ảnh'),
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.symmetric(vertical: 8),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color:
+                        Theme.of(context).colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.outline,
                     ),
-                    OutlinedButton.icon(
-                      onPressed: _uploading ? null : _pickVideos,
-                      icon: const Icon(Icons.video_library_outlined),
-                      label: const Text('Video'),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: _uploading ? null : _pickDocuments,
-                      icon: const Icon(Icons.attach_file),
-                      label: const Text('Tài liệu'),
-                    ),
-                  ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'ĐÍNH KÈM ẢNH, VIDEO HOẶC TÀI LIỆU',
+                        style: TextStyle(
+                            fontWeight: FontWeight.bold, fontSize: 14),
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: [
+                          ElevatedButton.icon(
+                            onPressed: _uploading ? null : _pickImages,
+                            icon: const Icon(Icons.add_photo_alternate),
+                            label: const Text('Chọn ảnh'),
+                          ),
+                          ElevatedButton.icon(
+                            onPressed: _uploading ? null : _pickVideos,
+                            icon: const Icon(Icons.video_library),
+                            label: const Text('Chọn video'),
+                          ),
+                          ElevatedButton.icon(
+                            onPressed: _uploading ? null : _pickDocuments,
+                            icon: const Icon(Icons.attach_file),
+                            label: const Text('Chọn tài liệu'),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
                 _buildSelectedFiles(),
 

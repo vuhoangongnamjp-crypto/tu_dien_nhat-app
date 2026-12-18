@@ -532,6 +532,40 @@ class SupabaseSocialService {
   }
 
   // ==========================================
+  // 16. UNREAD MESSAGES
+  // ==========================================
+
+  Stream<List<Map<String, dynamic>>> watchUnreadMessages() {
+    final c = client;
+    final uid = currentUser?.id;
+
+    if (c == null || uid == null) {
+      return const Stream.empty();
+    }
+
+    return c.from('messages').stream(primaryKey: ['id']).map((rows) {
+      return rows.where((message) {
+        return message['receiver_id']?.toString() == uid &&
+            message['read_at'] == null;
+      }).toList();
+    });
+  }
+
+  Future<int> markMessagesRead(String peerId) async {
+    if (currentUser == null) {
+      throw Exception('Vui lòng đăng nhập.');
+    }
+
+    final result = await _requireClient.rpc(
+      'mark_messages_read',
+      params: {'p_peer_id': peerId},
+    );
+
+    if (result is num) return result.toInt();
+    return int.tryParse(result.toString()) ?? 0;
+  }
+
+  // ==========================================
   // 16. SEND MESSAGE
   // ==========================================
 

@@ -271,7 +271,11 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   List<Map<String, dynamic>> _friendships = [];
 
   StreamSubscription<AuthState>? _authSubscription;
+  StreamSubscription<List<Map<String, dynamic>>>? _unreadSubscription;
+  final Set<String> _knownUnreadMessageIds = <String>{};
   String? _lastAuthUserId;
+  int _unreadCount = 0;
+  bool _hasUnreadInitialSnapshot = false;
   int _reloadRequestId = 0;
 
   String? _selectedPeerId;
@@ -297,15 +301,18 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
       if (nextUserId == _lastAuthUserId) return;
 
       _lastAuthUserId = nextUserId;
+      _startUnreadWatcher();
       _reloadAll();
     });
 
     _reloadAll();
+    _startUnreadWatcher();
   }
 
   @override
   void dispose() {
     _authSubscription?.cancel();
+    _unreadSubscription?.cancel();
     _tabController.dispose();
     _postCtrl.dispose();
     _imgUrlCtrl.dispose();
@@ -313,6 +320,100 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
     _docNameCtrl.dispose();
     _chatCtrl.dispose();
     super.dispose();
+  }
+
+  void _startUnreadWatcher() {
+    _unreadSubscription?.cancel();
+    _unreadSubscription = null;
+    _knownUnreadMessageIds.clear();
+    _hasUnreadInitialSnapshot = false;
+
+    final service = SupabaseSocialService.instance;
+
+    if (service.currentUser == null) {
+      if (mounted) setState(() => _unreadCount = 0);
+      return;
+    }
+
+    _unreadSubscription = service.watchUnreadMessages().listen(
+      (rows) {
+        if (!mounted) return;
+
+        final currentIds = rows
+            .map((row) => row['id']?.toString())
+            .whereType<String>()
+            .toSet();
+
+        if (!_hasUnreadInitialSnapshot) {
+          _hasUnreadInitialSnapshot = true;
+          _knownUnreadMessageIds.addAll(currentIds);
+
+          setState(() => _unreadCount = currentIds.length);
+          return;
+        }
+
+        final newMessages = rows.where((row) {
+          final id = row['id']?.toString();
+          return id != null && !_knownUnreadMessageIds.contains(id);
+        }).toList();
+
+        _knownUnreadMessageIds.addAll(currentIds);
+
+        if (_knownUnreadMessageIds.length > 5000) {
+          _knownUnreadMessageIds
+            ..clear()
+            ..addAll(currentIds);
+        }
+
+        setState(() => _unreadCount = currentIds.length);
+
+        for (final message in newMessages) {
+          final senderId = message['sender_id']?.toString();
+          if (senderId == null) continue;
+
+          final isCurrentChat =
+              _tabController.index == 4 && _selectedPeerId == senderId;
+
+          if (isCurrentChat) {
+            service.markMessagesRead(senderId).catchError((error) {
+              debugPrint('MINAMI mark read error: $error');
+              return 0;
+            });
+          } else {
+            final sender = _profiles.firstWhere(
+              (profile) => profile['id']?.toString() == senderId,
+              orElse: () => <String, dynamic>{},
+            );
+            final senderName =
+                (sender['display_name'] ?? 'Thành viên').toString();
+
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Tin nhắn mới từ $senderName'),
+                duration: const Duration(seconds: 4),
+                action: SnackBarAction(
+                  label: 'Xem',
+                  onPressed: () {
+                    setState(() {
+                      _selectedPeerId = senderId;
+                      _selectedPeerName = senderName;
+                    });
+                    _tabController.animateTo(4);
+                    service.markMessagesRead(senderId).catchError((error) {
+                      debugPrint('MINAMI mark read error: $error');
+                      return 0;
+                    });
+                  },
+                ),
+              ),
+            );
+          }
+        }
+      },
+      onError: (error) {
+        debugPrint('MINAMI unread stream error: $error');
+      },
+    );
   }
 
   Future<void> _loadLocalAccount() async {
@@ -823,25 +924,60 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
                       ),
-                      tabs: const [
-                        Tab(
+                      tabs: [
+                        const Tab(
                           icon: Icon(Icons.dynamic_feed_rounded, size: 19),
                           text: 'Bảng tin',
                         ),
-                        Tab(
+                        const Tab(
                           icon: Icon(Icons.people_alt_rounded, size: 19),
                           text: 'Thành viên',
                         ),
-                        Tab(
+                        const Tab(
                           icon: Icon(Icons.location_on_rounded, size: 19),
                           text: 'Tìm quanh đây',
                         ),
-                        Tab(
+                        const Tab(
                           icon: Icon(Icons.people_alt_outlined, size: 19),
                           text: 'Bạn bè',
                         ),
                         Tab(
-                          icon: Icon(Icons.chat_bubble_rounded, size: 19),
+                          icon: Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              const Icon(Icons.chat_bubble_rounded, size: 19),
+                              if (_unreadCount > 0)
+                                Positioned(
+                                  right: -11,
+                                  top: -8,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 5,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.red,
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                    constraints: const BoxConstraints(
+                                      minWidth: 17,
+                                      minHeight: 17,
+                                    ),
+                                    child: Text(
+                                      _unreadCount > 99
+                                          ? '99+'
+                                          : '$_unreadCount',
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
                           text: 'Tin nhắn',
                         ),
                       ]),
@@ -1664,6 +1800,15 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                                 _selectedPeerName = name;
                               });
                               _tabController.animateTo(4);
+
+                              SupabaseSocialService.instance
+                                  .markMessagesRead(pid)
+                                  .catchError((error) {
+                                debugPrint(
+                                  'MINAMI mark read error: $error',
+                                );
+                                return 0;
+                              });
                             },
                           ),
                         ],

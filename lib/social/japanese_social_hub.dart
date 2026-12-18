@@ -901,10 +901,10 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                 child: Container(
                   padding: const EdgeInsets.all(5),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainerLow,
+                    color: const Color(0xFFFFFDFC),
                     borderRadius: BorderRadius.circular(17),
                     border: Border.all(
-                      color: Theme.of(context).colorScheme.outlineVariant,
+                      color: const Color(0xFFE9E1DE),
                     ),
                   ),
                   child: TabBar(
@@ -1006,7 +1006,7 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
         return Scaffold(
           appBar: AppBar(
             title: const Text('Cộng đồng học tiếng Nhật'),
-            backgroundColor: Colors.redAccent,
+            backgroundColor: const Color(0xFF963D43),
             foregroundColor: Colors.white,
           ),
           body: bodyContent,
@@ -1032,8 +1032,15 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
       children: [
         _buildRulesBanner(),
         Card(
+          elevation: 1,
+          margin: const EdgeInsets.only(bottom: 4),
+          color: const Color(0xFFFFFDFC),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+            side: const BorderSide(color: Color(0xFFE9E1DE)),
+          ),
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -1050,10 +1057,31 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                 TextField(
                   controller: _postCtrl,
                   maxLines: 4,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     hintText:
                         'Chia sẻ ghi chép, Kanji, câu hỏi học tiếng Nhật...',
-                    border: OutlineInputBorder(),
+                    filled: true,
+                    fillColor: const Color(0xFFFFFDFC),
+                    contentPadding: const EdgeInsets.all(14),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(
+                        color: Color(0xFFE9E1DE),
+                      ),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(
+                        color: Color(0xFFE9E1DE),
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(
+                        color: Color(0xFF963D43),
+                        width: 1.5,
+                      ),
+                    ),
                   ),
                 ),
 
@@ -1098,11 +1126,10 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                   margin: const EdgeInsets.symmetric(vertical: 8),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color:
-                        Theme.of(context).colorScheme.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(12),
+                    color: const Color(0xFFFFF7F6),
+                    borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: Theme.of(context).colorScheme.outline,
+                      color: const Color(0xFFEBD2D1),
                     ),
                   ),
                   child: Column(
@@ -1269,15 +1296,23 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
     }
 
     return Card(
-      margin: const EdgeInsets.only(bottom: 10),
+      elevation: 1,
+      color: const Color(0xFFFFFDFC),
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0xFFE9E1DE)),
+      ),
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 const CircleAvatar(
+                  backgroundColor: Color(0xFFF7E8E7),
+                  foregroundColor: Color(0xFF963D43),
                   child: Icon(Icons.person),
                 ),
                 const SizedBox(width: 8),

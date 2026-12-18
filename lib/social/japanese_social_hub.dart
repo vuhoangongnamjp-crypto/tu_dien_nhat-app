@@ -1843,22 +1843,213 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
       );
     }
 
+    // Chưa chọn người chat: hiển thị hộp thư các người gửi tin chưa đọc.
     if (_selectedPeerId == null) {
-      return const Center(
-        child: Text(
-          'Chọn một thành viên ở tab Kết bạn để bắt đầu chat.',
-        ),
+      return StreamBuilder<List<Map<String, dynamic>>>(
+        stream: SupabaseSocialService.instance.watchUnreadMessages(),
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return const Center(
+              child: Text('Không tải được hộp thư. Vui lòng thử lại.'),
+            );
+          }
+
+          if (snapshot.connectionState == ConnectionState.waiting &&
+              !snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          final unreadMessages =
+              snapshot.data ?? const <Map<String, dynamic>>[];
+
+          final grouped = <String, List<Map<String, dynamic>>>{};
+
+          for (final message in unreadMessages) {
+            final senderId = message['sender_id']?.toString();
+            if (senderId == null || senderId.isEmpty) continue;
+
+            grouped.putIfAbsent(senderId, () => []).add(message);
+          }
+
+          final senderIds = grouped.keys.toList()
+            ..sort((a, b) {
+              final aMessages = grouped[a]!;
+              final bMessages = grouped[b]!;
+
+              aMessages
+                  .sort((x, y) => (y['created_at'] ?? '').toString().compareTo(
+                        (x['created_at'] ?? '').toString(),
+                      ));
+              bMessages
+                  .sort((x, y) => (y['created_at'] ?? '').toString().compareTo(
+                        (x['created_at'] ?? '').toString(),
+                      ));
+
+              return (bMessages.first['created_at'] ?? '').toString().compareTo(
+                    (aMessages.first['created_at'] ?? '').toString(),
+                  );
+            });
+
+          if (senderIds.isEmpty) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.mark_chat_read_outlined,
+                      size: 56,
+                      color: Colors.grey.shade500,
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Hộp thư của bạn đang trống',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      'Tin nhắn mới sẽ xuất hiện tại đây.',
+                      style: TextStyle(color: Colors.grey.shade600),
+                    ),
+                    const SizedBox(height: 16),
+                    OutlinedButton.icon(
+                      onPressed: () => _tabController.animateTo(1),
+                      icon: const Icon(Icons.people_outline),
+                      label: const Text('Tìm thành viên để nhắn tin'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+
+          return ListView(
+            padding: const EdgeInsets.all(12),
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 4, 4, 12),
+                child: Text(
+                  'TIN NHẮN CHƯA ĐỌC (${unreadMessages.length})',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+              for (final senderId in senderIds)
+                Builder(builder: (context) {
+                  final messages = grouped[senderId]!;
+                  messages.sort(
+                      (a, b) => (b['created_at'] ?? '').toString().compareTo(
+                            (a['created_at'] ?? '').toString(),
+                          ));
+
+                  final latest = messages.first;
+                  final profile = _profiles.firstWhere(
+                    (item) => item['id']?.toString() == senderId,
+                    orElse: () => <String, dynamic>{},
+                  );
+
+                  final name =
+                      (profile['display_name'] ?? 'Thành viên').toString();
+                  final preview =
+                      (latest['content'] ?? 'Tin nhắn mới').toString();
+
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
+                      ),
+                      leading: CircleAvatar(
+                        backgroundColor: Colors.redAccent.shade100,
+                        child: Text(
+                          name.isNotEmpty ? name[0].toUpperCase() : '?',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      title: Text(
+                        name,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.only(top: 5),
+                        child: Text(
+                          preview,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      trailing: CircleAvatar(
+                        radius: 14,
+                        backgroundColor: Colors.red,
+                        child: Text(
+                          messages.length > 99
+                              ? '99+'
+                              : messages.length.toString(),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      onTap: () {
+                        setState(() {
+                          _selectedPeerId = senderId;
+                          _selectedPeerName = name;
+                        });
+
+                        SupabaseSocialService.instance
+                            .markMessagesRead(senderId)
+                            .catchError((error) {
+                          debugPrint('MINAMI mark read error: $error');
+                          return 0;
+                        });
+                      },
+                    ),
+                  );
+                }),
+            ],
+          );
+        },
       );
     }
 
+    // Đã chọn người chat: giữ nguyên luồng hội thoại realtime.
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           color: Colors.grey.shade200,
           width: double.infinity,
-          child: Text(
-            'Đang chat với: ${_selectedPeerName ?? _selectedPeerId}',
+          child: Row(
+            children: [
+              IconButton(
+                tooltip: 'Quay lại hộp thư',
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () {
+                  setState(() {
+                    _selectedPeerId = null;
+                    _selectedPeerName = null;
+                  });
+                },
+              ),
+              Expanded(
+                child: Text(
+                  'Đang chat với: ${_selectedPeerName ?? _selectedPeerId}',
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
           ),
         ),
         Expanded(
@@ -1885,7 +2076,6 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                 itemCount: messages.length,
                 itemBuilder: (context, index) {
                   final message = messages[index];
-
                   final mine = message['sender_id']?.toString() == uid;
 
                   return Align(
@@ -1930,7 +2120,6 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                 icon: const Icon(Icons.send),
                 onPressed: () async {
                   final content = _chatCtrl.text.trim();
-
                   if (content.isEmpty) return;
 
                   try {
@@ -1938,11 +2127,9 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                       receiverId: _selectedPeerId!,
                       content: content,
                     );
-
                     _chatCtrl.clear();
                   } catch (e) {
                     if (!mounted) return;
-
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text('Không gửi được tin nhắn: $e'),

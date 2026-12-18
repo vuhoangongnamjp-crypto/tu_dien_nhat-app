@@ -27,7 +27,7 @@ class JapaneseDictionaryApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Từ Điển Tiếng Nhật N5 - N1',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.redAccent),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF963D43)),
         useMaterial3: true,
       ),
       home: const DictionaryHomeScreen(),
@@ -552,11 +552,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     final biKey = _itemKey(item, 'kanji_bi');
 
     return Card(
-      elevation: 2,
+      elevation: 1,
       margin: const EdgeInsets.symmetric(vertical: 6),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
         onTap: () => _showKanjiDetailDialog(item, totalCount),
         child: Padding(
           padding: const EdgeInsets.all(12.0),
@@ -568,9 +568,9 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                 height: 100,
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
                 decoration: BoxDecoration(
-                  color: Colors.purple.shade50,
+                  color: const Color(0xFFFFF7F6),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.purple.shade200),
+                  border: Border.all(color: const Color(0xFFEBD2D1)),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -580,7 +580,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        color: Colors.purple.shade700,
+                        color: const Color(0xFF963D43),
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -614,7 +614,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: Colors.redAccent,
+                            color: const Color(0xFF963D43),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
@@ -646,7 +646,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
-                          color: Colors.purple.shade800,
+                          color: const Color(0xFF963D43),
                         ),
                       ),
                     ],
@@ -680,7 +680,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                             OutlinedButton.icon(
                               style: OutlinedButton.styleFrom(
                                 visualDensity: VisualDensity.compact,
-                                foregroundColor: Colors.redAccent,
+                                foregroundColor: const Color(0xFF963D43),
                               ),
                               onPressed: () => TtsReader.speakBilingual(
                                 japaneseText: jaSpeech,
@@ -760,8 +760,12 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     final biKey = _itemKey(item, 'gen_bi');
 
     return Card(
-      elevation: 2,
+      elevation: 1,
       margin: const EdgeInsets.symmetric(vertical: 6),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0xFFE9E1DE)),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(14.0),
         child: Column(
@@ -773,7 +777,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
-                    color: Colors.redAccent,
+                    color: const Color(0xFF963D43),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
@@ -828,7 +832,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           ),
                           rubyStyle: const TextStyle(
                             fontSize: 13,
-                            color: Colors.redAccent,
+                            color: Color(0xFF963D43),
                           ),
                         ),
                 ),
@@ -840,7 +844,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                     return IconButton(
                       icon: Icon(
                         isJa ? Icons.stop_circle : Icons.volume_up,
-                        color: Colors.redAccent,
+                        color: const Color(0xFF963D43),
                         size: 28,
                       ),
                       tooltip: isJa ? 'Dừng đọc' : 'Nghe phát âm tiếng Nhật',
@@ -893,7 +897,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                       OutlinedButton.icon(
                         style: OutlinedButton.styleFrom(
                           visualDensity: VisualDensity.compact,
-                          foregroundColor: Colors.redAccent,
+                          foregroundColor: const Color(0xFF963D43),
                         ),
                         onPressed: () => TtsReader.speakBilingual(
                           japaneseText: jaSpeech,
@@ -972,7 +976,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           "Tiếng Nhật JLPT ($_selectedLevel)",
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        backgroundColor: Colors.redAccent,
+        backgroundColor: const Color(0xFF963D43),
         foregroundColor: Colors.white,
         actions: [
           if (isLifeSection)
@@ -1068,7 +1072,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                     ),
                   ),
                 )
-              : Padding(
+              : Container(
+                  color: const Color(0xFFFAF8F6),
                   padding: const EdgeInsets.all(12.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1082,7 +1087,12 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                         decoration: InputDecoration(
                           hintText:
                               'Tìm Kanji, âm Hán Việt, số thứ tự (1-400)...',
-                          prefixIcon: const Icon(Icons.search),
+                          filled: true,
+                          fillColor: Colors.white,
+                          prefixIcon: const Icon(
+                            Icons.search,
+                            color: Color(0xFF963D43),
+                          ),
                           suffixIcon: IconButton(
                             icon: const Icon(Icons.clear),
                             onPressed: () {
@@ -1092,7 +1102,21 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                             },
                           ),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide.none,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: const BorderSide(
+                              color: Color(0xFFE9E1DE),
+                            ),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: const BorderSide(
+                              color: Color(0xFF963D43),
+                              width: 1.5,
+                            ),
                           ),
                         ),
                       ),
@@ -1109,7 +1133,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                             return ChoiceChip(
                               label: Text(level),
                               selected: isSelected,
-                              selectedColor: Colors.redAccent,
+                              selectedColor: const Color(0xFF963D43),
                               labelStyle: TextStyle(
                                 color:
                                     isSelected ? Colors.white : Colors.black87,
@@ -1150,11 +1174,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                               label: Text("${cat['label']} ($count)"),
                               selected: isSelected,
                               selectedColor:
-                                  Colors.redAccent.withValues(alpha: 0.15),
-                              checkmarkColor: Colors.redAccent,
+                                  const Color(0xFF963D43).withValues(alpha: 0.12),
+                              checkmarkColor: const Color(0xFF963D43),
                               labelStyle: TextStyle(
                                 color: isSelected
-                                    ? Colors.redAccent
+                                    ? const Color(0xFF963D43)
                                     : Colors.black87,
                                 fontWeight: isSelected
                                     ? FontWeight.bold

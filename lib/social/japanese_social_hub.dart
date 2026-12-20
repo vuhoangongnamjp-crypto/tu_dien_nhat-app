@@ -14,7 +14,9 @@ import 'supabase_social_service.dart';
 // ============================================================
 
 class SocialAuthDialog extends StatefulWidget {
-  const SocialAuthDialog({super.key});
+  final bool startWithSignUp;
+
+  const SocialAuthDialog({super.key, this.startWithSignUp = false});
 
   @override
   State<SocialAuthDialog> createState() => _SocialAuthDialogState();
@@ -29,6 +31,12 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
   bool _isSignUp = false;
   bool _loading = false;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _isSignUp = widget.startWithSignUp;
+  }
 
   @override
   void dispose() {

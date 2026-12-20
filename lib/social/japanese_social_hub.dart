@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:file_picker/file_picker.dart' as fp;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -269,6 +270,8 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   List<Map<String, dynamic>> _posts = [];
   List<Map<String, dynamic>> _profiles = [];
   List<Map<String, dynamic>> _friendships = [];
+  List<Map<String, dynamic>> _nearbyProfiles = [];
+  bool _findingNearby = false;
 
   StreamSubscription<AuthState>? _authSubscription;
   StreamSubscription<List<Map<String, dynamic>>>? _unreadSubscription;
@@ -1569,7 +1572,40 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
 
   Widget _buildFriendsTab() => _buildPeopleTab(friendsOnly: true);
 
+  Future<void> _findNearbyLearners() async {
+    final service = SupabaseSocialService.instance;
+    if (service.currentUser == null) {
+      await showDialog<bool>(context: context, builder: (_) => const SocialAuthDialog());
+      if (!mounted || service.currentUser == null) return;
+    }
+    setState(() => _findingNearby = true);
+    try {
+      final enabled = await Geolocator.isLocationServiceEnabled();
+      if (!enabled) throw Exception('Hãy bật dịch vụ định vị trên thiết bị rồi thử lại.');
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
+        throw Exception('Bạn chưa cấp quyền vị trí. Có thể bật trong cài đặt trình duyệt.');
+      }
+      final position = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium, timeLimit: Duration(seconds: 20)),
+      );
+      await service.updateMyNearbyLocation(latitude: position.latitude, longitude: position.longitude);
+      final people = await service.findNearbyProfiles();
+      if (!mounted) return;
+      setState(() => _nearbyProfiles = people);
+      if (people.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Chưa tìm thấy học viên nào đang bật Tìm quanh đây.')));
+      }
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Không thể tìm quanh đây: $e')));
+    } finally {
+      if (mounted) setState(() => _findingNearby = false);
+    }
+  }
+
   Widget _buildNearbyTab() {
+    final signedIn = SupabaseSocialService.instance.currentUser != null;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -1579,28 +1615,70 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.location_on_rounded, size: 38),
+                const Icon(Icons.location_on_rounded, size: 38, color: Color(0xFF963D43)),
                 const SizedBox(height: 12),
-                const Text(
-                  'Tìm học viên MINAMI quanh bạn',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                const Text('Tìm học viên MINAMI quanh bạn', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 8),
+                const Text('Đăng nhập để tìm bạn học gần đây. MINAMI chỉ lấy vị trí khi bạn bấm nút bên dưới; không theo dõi nền và không hiển thị tọa độ hoặc địa chỉ chính xác cho người khác.'),
+                const SizedBox(height: 14),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: _findingNearby ? null : _findNearbyLearners,
+                    icon: _findingNearby
+                        ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                        : const Icon(Icons.my_location),
+                    label: Text(_findingNearby ? 'Đang tìm học viên...' : signedIn ? 'Bật định vị và tìm quanh đây' : 'Đăng nhập để tìm quanh đây'),
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Bạn sẽ chủ động bật chia sẻ vị trí. MINAMI không theo dõi vị trí nền và không công khai tọa độ chính xác.',
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Tính năng tìm quanh đây đang được chuẩn bị. Hiện chưa có dữ liệu vị trí.',
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
+                const Text('Bạn có thể tắt chia sẻ vị trí bất cứ lúc nào. Vị trí chỉ phục vụ tính khoảng cách gần đúng.', style: TextStyle(fontSize: 12, color: Colors.black54)),
+                if (signedIn) ...[
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: _findingNearby
+                          ? null
+                          : () async {
+                              try {
+                                await SupabaseSocialService.instance.disableNearbySharing();
+                                if (!mounted) return;
+                                setState(() => _nearbyProfiles = []);
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Đã tắt chia sẻ vị trí và xóa tọa độ đã lưu.')),
+                                );
+                              } catch (e) {
+                                if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text('Không thể tắt chia sẻ vị trí: $e')),
+                                );
+                              }
+                            },
+                      icon: const Icon(Icons.location_off_outlined, size: 18),
+                      label: const Text('Tắt chia sẻ vị trí'),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
         ),
+        if (_nearbyProfiles.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text('Học viên ở gần (' + _nearbyProfiles.length.toString() + ')', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 8),
+          ..._nearbyProfiles.map((person) {
+            final name = (person['display_name'] ?? 'Học viên MINAMI').toString();
+            final level = (person['jlpt_level'] ?? 'N5').toString();
+            final distance = (person['distance_km'] as num?)?.toDouble();
+            return Card(child: ListTile(
+              leading: const CircleAvatar(child: Icon(Icons.person_outline)),
+              title: Text(name),
+              subtitle: Text('Mục tiêu JLPT: $level'),
+              trailing: distance == null ? null : Text(distance.toStringAsFixed(1) + ' km'),
+            ));
+          }),
+        ],
       ],
     );
   }

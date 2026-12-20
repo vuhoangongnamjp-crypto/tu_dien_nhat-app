@@ -96,9 +96,32 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     });
 
     _loadDictionaryData();
-    AccountStore.loadProfile().then((p) {
-      if (mounted && p != null) setState(() => _currentUser = p);
-    });
+    _syncAuthenticatedProfile();
+  }
+
+  void _syncAuthenticatedProfile() {
+    final user = SupabaseSocialService.instance.currentUser;
+    if (user == null) {
+      if (mounted) setState(() => _currentUser = null);
+      return;
+    }
+    final metadata = user.userMetadata ?? <String, dynamic>{};
+    final name = (metadata['full_name'] ?? metadata['name'] ?? user.email ?? 'Học viên MINAMI').toString();
+    if (mounted) {
+      setState(() => _currentUser = UserAccountProfile(
+        name: name,
+        emailOrHandle: user.email ?? user.id,
+        provider: 'Supabase',
+      ));
+    }
+  }
+
+  Future<void> _openMainAccount() async {
+    await showDialog<bool>(
+      context: context,
+      builder: (_) => const SocialAuthDialog(),
+    );
+    if (mounted) _syncAuthenticatedProfile();
   }
 
   @override
@@ -980,47 +1003,32 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         backgroundColor: const Color(0xFF963D43),
         foregroundColor: Colors.white,
         actions: [
-          if (isLifeSection)
-            PopupMenuButton<String>(
-              tooltip: 'Tài khoản & Đăng nhập',
-              icon: Icon(
-                _currentUser == null
-                    ? Icons.account_circle_outlined
-                    : Icons.account_circle,
-              ),
-              onSelected: (value) async {
-                if (value == 'auth') {
-                  final res = await showDialog<UserAccountProfile>(
-                    context: context,
-                    builder: (_) =>
-                        AccountAuthDialog(currentProfile: _currentUser),
+          PopupMenuButton<String>(
+            tooltip: 'Tài khoản MINAMI',
+            icon: Icon(_currentUser == null ? Icons.account_circle_outlined : Icons.account_circle),
+            onSelected: (value) async {
+              if (value == 'auth') {
+                await _openMainAccount();
+              } else if (value == 'logout') {
+                try {
+                  await SupabaseSocialService.instance.signOut();
+                } catch (e) {
+                  if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Đăng xuất chưa thành công: $e')),
                   );
-                  if (res != null && mounted) {
-                    setState(() => _currentUser = res);
-                  }
-                } else if (value == 'logout') {
-                  await AccountStore.clearProfile();
-                  if (mounted) {
-                    setState(() => _currentUser = null);
-                  }
                 }
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem<String>(
-                  value: 'auth',
-                  child: Text(
-                    _currentUser == null
-                        ? 'Tạo tài khoản / Đăng nhập (Gmail, FB, TikTok, LINE)'
-                        : '${_currentUser!.name} (${_currentUser!.provider}) - Đổi/Sửa',
-                  ),
-                ),
-                if (_currentUser != null)
-                  const PopupMenuItem<String>(
-                    value: 'logout',
-                    child: Text('Đăng xuất'),
-                  ),
-              ],
-            ),
+                if (mounted) _syncAuthenticatedProfile();
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem<String>(
+                value: 'auth',
+                child: Text(_currentUser == null ? 'Đăng nhập / Tạo tài khoản' : 'Tài khoản: ${_currentUser!.name}'),
+              ),
+              if (_currentUser != null)
+                const PopupMenuItem<String>(value: 'logout', child: Text('Đăng xuất')),
+            ],
+          ),
           IconButton(
             icon: const Icon(Icons.forum),
             tooltip: 'Mạng xã hội học tiếng Nhật',

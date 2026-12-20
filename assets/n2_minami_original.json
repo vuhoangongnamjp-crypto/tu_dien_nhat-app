@@ -288,5 +288,585 @@
       3
     ],
     "notes_vi": "Từ vựng: 集中 (tập trung), 分散 (phân tán), 促す (thúc đẩy/khuyến khích)."
+  },
+  {
+    "id": 6,
+    "level": "N2",
+    "title": "お知らせ：図書館の利用時間",
+    "passage_jp": "市立中央図書館は、空調設備の更新工事に伴い、来月の第一月曜日から金曜日まで、二階の閲覧席を利用できなくなります。一階の資料室と貸出カウンターは通常どおり利用できますが、工事期間中は座席数が少なくなるため、長時間の学習を予定している方は、近隣の分館をご利用ください。なお、返却ポストは正面入口の外に設置しますので、閉館中でも返却できます。",
+    "translation_vi": "Thư viện trung tâm thành phố sẽ không thể sử dụng chỗ đọc ở tầng hai từ thứ Hai đến thứ Sáu của tuần đầu tháng tới do thi công nâng cấp điều hòa. Phòng tư liệu tầng một và quầy mượn trả vẫn hoạt động bình thường. Vì số chỗ ngồi giảm, người định học lâu nên sử dụng chi nhánh gần đó. Hộp trả sách được đặt bên ngoài cửa chính nên có thể trả sách cả khi thư viện đóng cửa.",
+    "questions": [
+      {
+        "question": "工事期間中に利用できるものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "二階の閲覧席"
+          },
+          {
+            "index": 2,
+            "text": "一階の貸出カウンター"
+          },
+          {
+            "index": 3,
+            "text": "すべての学習席"
+          },
+          {
+            "index": 4,
+            "text": "館内の空調設備"
+          }
+        ],
+        "explanation_vi": "Thông báo nói quầy mượn trả tầng một vẫn hoạt động như bình thường."
+      },
+      {
+        "question": "長時間学習したい人に勧めていることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "工事が終わるまで本を借りないこと"
+          },
+          {
+            "index": 2,
+            "text": "閉館後に返却すること"
+          },
+          {
+            "index": 3,
+            "text": "近くの分館を利用すること"
+          },
+          {
+            "index": 4,
+            "text": "一階で必ず勉強すること"
+          }
+        ],
+        "explanation_vi": "Do số ghế giảm nên thư viện khuyên người học lâu đến chi nhánh gần đó."
+      }
+    ],
+    "answer_key": [
+      2,
+      3
+    ],
+    "notes_vi": "Dạng thông báo công cộng: tìm thông tin được phép và lời khuyên."
+  },
+  {
+    "id": 7,
+    "level": "N2",
+    "title": "メール：会議資料の修正",
+    "passage_jp": "田中さん\n先ほど送っていただいた会議資料を確認しました。全体の構成は分かりやすいのですが、三ページ目の売上予測について、先月の数字が反映されていないようです。今日中に修正していただければ、明日の会議には間に合います。なお、修正後は私だけでなく、企画課の全員にも共有してください。私のほうでも、説明用の図を一つ追加しておきます。\n佐藤",
+    "translation_vi": "Anh/chị Tanaka, tôi đã xem tài liệu họp bạn gửi. Bố cục tổng thể dễ hiểu, nhưng dự báo doanh thu ở trang ba có vẻ chưa phản ánh số liệu tháng trước. Nếu sửa trong hôm nay thì vẫn kịp cuộc họp ngày mai. Sau khi sửa, hãy chia sẻ không chỉ với tôi mà cả toàn bộ phòng kế hoạch. Tôi sẽ bổ sung một hình minh họa để giải thích.",
+    "questions": [
+      {
+        "question": "佐藤さんが田中さんに求めていることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "資料全体を最初から作り直すこと"
+          },
+          {
+            "index": 2,
+            "text": "三ページ目を修正し、関係者に共有すること"
+          },
+          {
+            "index": 3,
+            "text": "会議の日程を変更すること"
+          },
+          {
+            "index": 4,
+            "text": "図を追加してから資料を送ること"
+          }
+        ],
+        "explanation_vi": "Cần cập nhật dự báo ở trang ba và chia sẻ với toàn bộ phòng kế hoạch."
+      },
+      {
+        "question": "佐藤さん自身がすることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "売上データを集める"
+          },
+          {
+            "index": 2,
+            "text": "会議を延期する"
+          },
+          {
+            "index": 3,
+            "text": "説明用の図を追加する"
+          },
+          {
+            "index": 4,
+            "text": "企画課全員に連絡する"
+          }
+        ],
+        "explanation_vi": "Cuối thư, Sato nói bản thân sẽ thêm một hình giải thích."
+      }
+    ],
+    "answer_key": [
+      2,
+      3
+    ],
+    "notes_vi": "Dạng email công việc: phân biệt việc người nhận và người gửi phải làm."
+  },
+  {
+    "id": 8,
+    "level": "N2",
+    "title": "意見：便利さと選択肢",
+    "passage_jp": "オンラインで手続きができるようになり、窓口に行く時間がない人にとっては大きな助けになっている。一方で、すべての手続きをオンラインに一本化すればよいとは思わない。操作に慣れていない人や、複雑な事情を直接説明したい人もいるからだ。重要なのは、新しい方法を導入すること自体ではなく、利用者が状況に応じて方法を選べるようにしておくことだろう。",
+    "translation_vi": "Việc có thể làm thủ tục trực tuyến là trợ giúp lớn với người không có thời gian đến quầy. Tuy nhiên, không nên gom tất cả thủ tục về một hình thức trực tuyến. Vẫn có người chưa quen thao tác hoặc muốn trực tiếp giải thích hoàn cảnh phức tạp. Điều quan trọng không phải bản thân việc áp dụng phương thức mới, mà là để người dùng lựa chọn cách phù hợp với tình huống.",
+    "questions": [
+      {
+        "question": "筆者の考えに最も近いものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "すべての手続きをオンラインにすべきだ"
+          },
+          {
+            "index": 2,
+            "text": "従来の窓口をすぐに廃止すべきだ"
+          },
+          {
+            "index": 3,
+            "text": "利用者が複数の方法から選べることが大切だ"
+          },
+          {
+            "index": 4,
+            "text": "オンライン手続きには利点がない"
+          }
+        ],
+        "explanation_vi": "Tác giả ủng hộ việc giữ nhiều phương thức để người dùng tự chọn."
+      },
+      {
+        "question": "筆者がオンライン化だけでは不十分だと考える理由は何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "費用が必ず高くなるから"
+          },
+          {
+            "index": 2,
+            "text": "直接相談したい人などもいるから"
+          },
+          {
+            "index": 3,
+            "text": "窓口のほうがいつも速いから"
+          },
+          {
+            "index": 4,
+            "text": "新しい技術が使えないから"
+          }
+        ],
+        "explanation_vi": "Có người chưa quen thao tác hoặc cần giải thích trực tiếp."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Dạng nêu quan điểm: xác định luận điểm và lý do."
+  },
+  {
+    "id": 9,
+    "level": "N2",
+    "title": "二つの講座の比較",
+    "passage_jp": "市民センターでは、春から二つの日本語講座を開く。A講座は火曜日と木曜日の午後六時から七時半までで、会話練習を中心に行う。受講料は月四千円で、定員は二十名。B講座は土曜日の午前十時から正午までで、文法と読解を中心に学ぶ。受講料は月三千円、定員は十五名である。どちらも初級者向けだが、申し込みは先着順で、定員に達した時点で締め切る。",
+    "translation_vi": "Trung tâm cộng đồng mở hai khóa tiếng Nhật từ mùa xuân. Khóa A học thứ Ba và thứ Năm từ 18:00 đến 19:30, tập trung luyện hội thoại; học phí 4.000 yên/tháng, tối đa 20 người. Khóa B học thứ Bảy từ 10:00 đến 12:00, tập trung ngữ pháp và đọc hiểu; học phí 3.000 yên/tháng, tối đa 15 người. Cả hai dành cho người sơ cấp, đăng ký theo thứ tự trước sau.",
+    "questions": [
+      {
+        "question": "読解を中心に学びたい人に適しているのはどちらか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "A講座"
+          },
+          {
+            "index": 2,
+            "text": "B講座"
+          },
+          {
+            "index": 3,
+            "text": "どちらも同じ"
+          },
+          {
+            "index": 4,
+            "text": "どちらでもない"
+          }
+        ],
+        "explanation_vi": "B khóa tập trung vào ngữ pháp và đọc hiểu."
+      },
+      {
+        "question": "土曜日に参加でき、月額をできるだけ抑えたい人はどちらを選ぶとよいか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "A講座"
+          },
+          {
+            "index": 2,
+            "text": "B講座"
+          },
+          {
+            "index": 3,
+            "text": "両方申し込む"
+          },
+          {
+            "index": 4,
+            "text": "曜日に関係なく選べる"
+          }
+        ],
+        "explanation_vi": "B học thứ Bảy và phí 3.000 yên, thấp hơn A."
+      }
+    ],
+    "answer_key": [
+      2,
+      2
+    ],
+    "notes_vi": "Dạng so sánh thông tin: đọc lịch, nội dung, phí và điều kiện."
+  },
+  {
+    "id": 10,
+    "level": "N2",
+    "title": "地域の清掃活動",
+    "passage_jp": "町内会では、毎月最終日曜日に川沿いの清掃活動を行っている。以前は参加者が少なく、同じ人に負担が集中していた。そこで今年から、活動時間を二時間から一時間に短縮し、参加できる月だけ登録する方式に変えた。また、清掃用具は町内会が用意するため、参加者が持参する必要はない。担当者は、人数を増やすことよりも、無理なく続けられる仕組みにすることを重視している。",
+    "translation_vi": "Hội dân cư tổ chức dọn vệ sinh ven sông vào Chủ nhật cuối cùng mỗi tháng. Trước đây ít người tham gia nên gánh nặng dồn vào một số người. Từ năm nay, thời gian được rút từ hai giờ xuống một giờ và chuyển sang cách đăng ký những tháng có thể tham gia. Hội chuẩn bị dụng cụ nên người tham gia không cần mang theo. Người phụ trách coi trọng việc tạo cơ chế có thể duy trì thoải mái hơn là chỉ tăng số người.",
+    "questions": [
+      {
+        "question": "今年から変わったことは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "毎週活動するようになった"
+          },
+          {
+            "index": 2,
+            "text": "参加者が道具を買うことになった"
+          },
+          {
+            "index": 3,
+            "text": "参加できる月だけ登録できるようになった"
+          },
+          {
+            "index": 4,
+            "text": "活動時間が二時間に延びた"
+          }
+        ],
+        "explanation_vi": "Thay đổi chính là có thể đăng ký theo từng tháng có thể tham gia."
+      },
+      {
+        "question": "担当者が最も重視していることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "一度に大勢を集めること"
+          },
+          {
+            "index": 2,
+            "text": "活動を無理なく継続できること"
+          },
+          {
+            "index": 3,
+            "text": "清掃範囲を広げること"
+          },
+          {
+            "index": 4,
+            "text": "参加者に道具を持たせること"
+          }
+        ],
+        "explanation_vi": "Đoạn cuối nêu ưu tiên là duy trì hoạt động một cách không quá sức."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Dạng tìm thay đổi và mục tiêu của người tổ chức."
+  },
+  {
+    "id": 11,
+    "level": "N2",
+    "title": "説明文：睡眠と記憶",
+    "passage_jp": "睡眠中、脳は休んでいるだけではない。日中に得た情報を整理し、必要な記憶を定着させる働きがあると考えられている。そのため、試験前に夜遅くまで勉強し続けるより、学習した内容を確認して十分に眠るほうが効果的な場合がある。ただし、睡眠時間を長くすれば必ず記憶力が高まるわけではない。毎日ほぼ同じ時間に寝起きするなど、生活のリズムを整えることも重要だ。",
+    "translation_vi": "Khi ngủ, não không chỉ nghỉ ngơi. Người ta cho rằng não sắp xếp thông tin thu nhận ban ngày và củng cố những ký ức cần thiết. Vì vậy, trước kỳ thi, trong một số trường hợp, ôn lại nội dung đã học rồi ngủ đủ sẽ hiệu quả hơn học đến khuya. Tuy nhiên, ngủ càng lâu không có nghĩa trí nhớ chắc chắn càng tốt. Điều quan trọng nữa là điều chỉnh nhịp sinh hoạt, chẳng hạn ngủ và thức gần như cùng giờ mỗi ngày.",
+    "questions": [
+      {
+        "question": "筆者が試験前に勧めていることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "一晩中勉強すること"
+          },
+          {
+            "index": 2,
+            "text": "学習内容を確認して十分に眠ること"
+          },
+          {
+            "index": 3,
+            "text": "睡眠時間をできるだけ長くすること"
+          },
+          {
+            "index": 4,
+            "text": "毎日違う時間に寝ること"
+          }
+        ],
+        "explanation_vi": "Tác giả khuyên ôn lại nội dung rồi ngủ đủ thay vì thức khuya liên tục."
+      },
+      {
+        "question": "本文によると、記憶のために重要なことは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "睡眠時間だけを増やすこと"
+          },
+          {
+            "index": 2,
+            "text": "生活のリズムを整えること"
+          },
+          {
+            "index": 3,
+            "text": "昼間は情報を得ないこと"
+          },
+          {
+            "index": 4,
+            "text": "試験直前に新しい内容だけ学ぶこと"
+          }
+        ],
+        "explanation_vi": "Đoạn cuối nhấn mạnh nhịp sinh hoạt đều đặn, không chỉ kéo dài thời gian ngủ."
+      }
+    ],
+    "answer_key": [
+      2,
+      2
+    ],
+    "notes_vi": "Dạng giải thích hiện tượng: phân biệt điều kiện cần và kết luận quá mức."
+  },
+  {
+    "id": 12,
+    "level": "N2",
+    "title": "アルバイトの応募条件",
+    "passage_jp": "カフェ青空では、土日を含む週三日以上勤務できるスタッフを募集しています。勤務時間は午前八時から午後一時、または午後一時から午後六時までの二交代制です。飲食店での経験は問いませんが、採用後の研修に三日間参加していただきます。応募はウェブサイトのフォームから行い、電話での申し込みは受け付けていません。面接日は応募者にメールで連絡します。",
+    "translation_vi": "Quán cà phê Aozora tuyển nhân viên có thể làm ít nhất ba ngày mỗi tuần, bao gồm thứ Bảy và Chủ nhật. Ca làm chia thành 8:00–13:00 hoặc 13:00–18:00. Không yêu cầu kinh nghiệm nhà hàng, nhưng sau khi được tuyển phải tham gia đào tạo ba ngày. Ứng tuyển qua biểu mẫu website, không nhận đăng ký qua điện thoại. Ngày phỏng vấn sẽ được thông báo qua email.",
+    "questions": [
+      {
+        "question": "応募方法として正しいものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "電話で申し込む"
+          },
+          {
+            "index": 2,
+            "text": "店に直接行って申し込む"
+          },
+          {
+            "index": 3,
+            "text": "ウェブサイトのフォームを使う"
+          },
+          {
+            "index": 4,
+            "text": "面接日に履歴書を送る"
+          }
+        ],
+        "explanation_vi": "Thông báo chỉ nhận đơn qua biểu mẫu trên website."
+      },
+      {
+        "question": "応募する人に必要な条件は何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "飲食店で一年以上働いた経験"
+          },
+          {
+            "index": 2,
+            "text": "土日を含む週三日以上働けること"
+          },
+          {
+            "index": 3,
+            "text": "毎日八時間働けること"
+          },
+          {
+            "index": 4,
+            "text": "研修を受けずに働けること"
+          }
+        ],
+        "explanation_vi": "Điều kiện bắt buộc là làm ít nhất ba ngày mỗi tuần, có cả cuối tuần."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Dạng tuyển dụng: xác định điều kiện bắt buộc và phương thức đăng ký."
+  },
+  {
+    "id": 13,
+    "level": "N2",
+    "title": "予約変更の案内",
+    "passage_jp": "料理教室にお申し込みいただきありがとうございます。ご予約の日に参加できなくなった場合、開催日の三日前までであれば、空席のある別の日程へ一度だけ変更できます。二日前以降の変更およびキャンセルには、材料費の半額をお支払いいただきます。なお、参加者本人の代わりにご家族が参加することは可能ですが、その場合も前日までに事務局へご連絡ください。",
+    "translation_vi": "Cảm ơn bạn đã đăng ký lớp học nấu ăn. Nếu không thể tham gia ngày đã đặt, bạn có thể đổi sang ngày khác còn chỗ một lần duy nhất nếu báo trước ít nhất ba ngày. Đổi hoặc hủy từ hai ngày trước buổi học sẽ phải trả một nửa chi phí nguyên liệu. Người nhà có thể tham gia thay, nhưng cần báo ban tổ chức trước một ngày.",
+    "questions": [
+      {
+        "question": "無料で日程を変更できるのはいつまでか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "開催日の前日"
+          },
+          {
+            "index": 2,
+            "text": "開催日の二日前"
+          },
+          {
+            "index": 3,
+            "text": "開催日の三日前まで"
+          },
+          {
+            "index": 4,
+            "text": "開催日当日"
+          }
+        ],
+        "explanation_vi": "Đổi lịch miễn phí được phép đến trước ngày tổ chức ba ngày."
+      },
+      {
+        "question": "本人が参加できない場合、家族が代わりに参加するにはどうすればよいか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "当日に受付で伝える"
+          },
+          {
+            "index": 2,
+            "text": "前日までに事務局へ連絡する"
+          },
+          {
+            "index": 3,
+            "text": "材料費を全額払う"
+          },
+          {
+            "index": 4,
+            "text": "予約を必ず取り消す"
+          }
+        ],
+        "explanation_vi": "Dù người nhà tham gia thay, vẫn phải liên hệ ban tổ chức trước một ngày."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Dạng quy định: chú ý mốc thời gian và ngoại lệ."
+  },
+  {
+    "id": 14,
+    "level": "N2",
+    "title": "筆者の提案：会議の進め方",
+    "passage_jp": "会議が長引く原因は、参加者が多いことだけではない。何を決める場なのかが共有されていないと、各自が別の問題について話し始め、結論にたどり着けなくなる。事前に議題と決定したい事項を示し、資料も必要な部分に絞って配布すれば、参加者は準備をして臨める。会議の時間を短くすること自体を目標にするより、会議で決めるべきことを明確にするほうが先決だ。",
+    "translation_vi": "Nguyên nhân khiến cuộc họp kéo dài không chỉ là có nhiều người tham gia. Nếu không thống nhất cuộc họp nhằm quyết định điều gì, mỗi người sẽ bắt đầu nói về một vấn đề khác nhau và không thể đi đến kết luận. Nếu thông báo trước chương trình nghị sự và nội dung cần quyết định, đồng thời chỉ phát tài liệu cần thiết, người tham gia có thể chuẩn bị. Ưu tiên trước tiên là làm rõ điều cần quyết định, thay vì chỉ đặt mục tiêu rút ngắn thời gian họp.",
+    "questions": [
+      {
+        "question": "筆者が最も先に行うべきだと考えていることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "参加者を半分に減らすこと"
+          },
+          {
+            "index": 2,
+            "text": "会議の時間を必ず三十分以内にすること"
+          },
+          {
+            "index": 3,
+            "text": "会議で決める内容を明確にすること"
+          },
+          {
+            "index": 4,
+            "text": "資料を一切配らないこと"
+          }
+        ],
+        "explanation_vi": "Tác giả nói việc đầu tiên là xác định rõ điều cần quyết định."
+      },
+      {
+        "question": "会議が長引く理由として挙げられているものは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "参加者が全員準備していること"
+          },
+          {
+            "index": 2,
+            "text": "議題が共有されず話題がばらばらになること"
+          },
+          {
+            "index": 3,
+            "text": "資料が短すぎること"
+          },
+          {
+            "index": 4,
+            "text": "結論を先に決めていること"
+          }
+        ],
+        "explanation_vi": "Khi mục tiêu không được chia sẻ, mỗi người bàn vấn đề khác nhau."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Dạng ý chính và quan hệ nguyên nhân–giải pháp."
+  },
+  {
+    "id": 15,
+    "level": "N2",
+    "title": "中古品を選ぶ理由",
+    "passage_jp": "最近、若い世代を中心に中古品を購入する人が増えている。価格の安さだけでなく、すでに生産されていない品を見つけられることや、まだ使える物を長く利用できることも理由だ。一方、中古品は状態に個体差があり、保証が短い場合もある。そのため、購入前に傷や動作を確認し、返品条件を理解しておく必要がある。中古品を選ぶことは環境に配慮した行動になり得るが、何でも中古ならよいというわけではない。",
+    "translation_vi": "Gần đây, số người mua đồ đã qua sử dụng tăng, đặc biệt trong giới trẻ. Lý do không chỉ là giá rẻ mà còn có thể tìm thấy món đồ không còn sản xuất và kéo dài thời gian sử dụng những vật vẫn còn tốt. Mặt khác, tình trạng mỗi món khác nhau và bảo hành có thể ngắn. Vì vậy cần kiểm tra vết xước, hoạt động và hiểu điều kiện trả hàng trước khi mua. Chọn đồ cũ có thể là hành động quan tâm môi trường, nhưng không phải món đồ cũ nào cũng đáng mua.",
+    "questions": [
+      {
+        "question": "筆者が中古品の購入前に必要だと述べていることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "価格だけを比較する"
+          },
+          {
+            "index": 2,
+            "text": "状態や返品条件を確認する"
+          },
+          {
+            "index": 3,
+            "text": "保証がない商品を選ぶ"
+          },
+          {
+            "index": 4,
+            "text": "生産終了品だけを買う"
+          }
+        ],
+        "explanation_vi": "Tác giả khuyên kiểm tra tình trạng và điều kiện đổi trả."
+      },
+      {
+        "question": "筆者の中古品に対する考え方はどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "中古品なら必ず環境に良い"
+          },
+          {
+            "index": 2,
+            "text": "中古品は新品より常に安全だ"
+          },
+          {
+            "index": 3,
+            "text": "利点はあるが、商品ごとに確認が必要だ"
+          },
+          {
+            "index": 4,
+            "text": "中古品を買うべきではない"
+          }
+        ],
+        "explanation_vi": "Quan điểm cân bằng: có lợi ích nhưng không phải món cũ nào cũng phù hợp."
+      }
+    ],
+    "answer_key": [
+      2,
+      3
+    ],
+    "notes_vi": "Dạng quan điểm có nhượng bộ: nhận diện mặt lợi và giới hạn."
   }
 ]

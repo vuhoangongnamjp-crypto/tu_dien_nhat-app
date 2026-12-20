@@ -4,6 +4,8 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'tts_reader.dart';
 import 'user_account_auth.dart';
+import 'social/japanese_social_hub.dart';
+import 'social/supabase_social_service.dart';
 
 class CuocSongNhatBanSection extends StatefulWidget {
   final bool initiallyExpanded;
@@ -47,14 +49,22 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     super.initState();
     _isExpanded = widget.initiallyExpanded;
     _userProfile = widget.currentUser;
-    if (_userProfile == null) {
-      AccountStore.loadProfile().then((p) {
-        if (mounted && p != null && _userProfile == null) {
-          setState(() => _userProfile = p);
-        }
-      });
-    }
+    _syncSocialProfile();
     _initTts();
+  }
+
+  void _syncSocialProfile() {
+    final user = SupabaseSocialService.instance.currentUser;
+    if (user == null) {
+      _userProfile = null;
+      return;
+    }
+    final metadata = user.userMetadata ?? <String, dynamic>{};
+    _userProfile = UserAccountProfile(
+      name: (metadata['full_name'] ?? metadata['name'] ?? user.email ?? 'Học viên MINAMI').toString(),
+      emailOrHandle: user.email ?? user.id,
+      provider: 'Supabase',
+    );
   }
 
   @override
@@ -540,18 +550,23 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
   }
 
   Future<void> _openAccountDialog() async {
-    final res = await showDialog<UserAccountProfile>(
+    await showDialog<bool>(
       context: context,
-      builder: (_) => AccountAuthDialog(currentProfile: _userProfile),
+      builder: (_) => const SocialAuthDialog(),
     );
-    if (res != null && mounted) {
-      setState(() => _userProfile = res);
-      widget.onUserChanged?.call(res);
-    }
+    if (!mounted) return;
+    setState(_syncSocialProfile);
+    widget.onUserChanged?.call(_userProfile);
   }
 
   Future<void> _logoutAccount() async {
-    await AccountStore.clearProfile();
+    try {
+      await SupabaseSocialService.instance.signOut();
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Đăng xuất chưa thành công: $e')),
+      );
+    }
     if (mounted) {
       setState(() => _userProfile = null);
       widget.onUserChanged?.call(null);

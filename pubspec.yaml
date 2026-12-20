@@ -33,3 +33,4 @@ flutter:
     - assets/life/
     - assets/dictionary.json
     - assets/n3_dokkai_clean.json
+    - assets/jlpt_quiz.json

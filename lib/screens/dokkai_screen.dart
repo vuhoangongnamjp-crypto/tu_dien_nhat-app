@@ -15,6 +15,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
   int _selectedIndex = 0;
   bool _showTranslation = false;
   final Map<int, int> _selectedAnswers = {};
+  bool _isSubmitted = false;
 
   @override
   void initState() {
@@ -25,6 +26,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
   void _refresh({bool syncFromGithub = true}) {
     setState(() {
       _selectedAnswers.clear();
+      _isSubmitted = false;
       _futureItems = _loader.loadItems(syncFromGithub: syncFromGithub);
     });
   }
@@ -34,6 +36,44 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
       _selectedIndex = newIndex;
       _showTranslation = false;
       _selectedAnswers.clear();
+      _isSubmitted = false;
+    });
+  }
+
+  bool _hasValidAnswerKey(DokkaiCleanItem item) {
+    if (item.questions.isEmpty || item.answerKey.length != item.questions.length) {
+      return false;
+    }
+    for (var i = 0; i < item.questions.length; i++) {
+      final validIndexes = item.questions[i].options.map((option) => option.index).toSet();
+      if (!validIndexes.contains(item.answerKey[i])) return false;
+    }
+    return true;
+  }
+
+  int _scoreFor(DokkaiCleanItem item) {
+    var score = 0;
+    for (var i = 0; i < item.questions.length; i++) {
+      if (_selectedAnswers[i] == item.answerKey[i]) score++;
+    }
+    return score;
+  }
+
+  void _submitAnswers(DokkaiCleanItem item) {
+    if (_selectedAnswers.length != item.questions.length) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Bạn hãy trả lời tất cả câu hỏi trước khi nộp bài.')),
+      );
+      return;
+    }
+    if (!_hasValidAnswerKey(item)) return;
+    setState(() => _isSubmitted = true);
+  }
+
+  void _resetAnswers() {
+    setState(() {
+      _selectedAnswers.clear();
+      _isSubmitted = false;
     });
   }
 
@@ -169,7 +209,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                           child: RadioGroup<int>(
                             groupValue: picked,
                             onChanged: (val) {
-                              if (val != null) {
+                              if (val != null && !_isSubmitted) {
                                 setState(() => _selectedAnswers[qIdx] = val);
                               }
                             },
@@ -186,20 +226,25 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                                 const SizedBox(height: 8),
                                 ...q.options.map((opt) {
                                   final isPicked = picked == opt.index;
+                                  final isCorrectOption = _isSubmitted &&
+                                      current.answerKey.length == current.questions.length &&
+                                      current.answerKey[qIdx] == opt.index;
+                                  final isWrongPick = _isSubmitted && isPicked && !isCorrectOption;
                                   return ListTile(
                                     dense: true,
                                     contentPadding: EdgeInsets.zero,
                                     leading: Radio<int>(value: opt.index),
                                     title: Text('${opt.index}. ${opt.text}'),
-                                    tileColor: isPicked
-                                        ? Theme.of(context)
-                                            .colorScheme
-                                            .primaryContainer
-                                            .withValues(alpha: 0.35)
-                                        : null,
-                                    onTap: () => setState(
-                                      () => _selectedAnswers[qIdx] = opt.index,
-                                    ),
+                                    tileColor: isCorrectOption
+                                        ? Colors.green.withValues(alpha: 0.12)
+                                        : isWrongPick
+                                            ? Colors.red.withValues(alpha: 0.12)
+                                            : isPicked
+                                                ? Theme.of(context).colorScheme.primaryContainer.withValues(alpha: 0.35)
+                                                : null,
+                                    onTap: _isSubmitted
+                                        ? null
+                                        : () => setState(() => _selectedAnswers[qIdx] = opt.index),
                                   );
                                 }),
                               ],
@@ -208,6 +253,70 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                         ),
                       );
                     }),
+                    if (current.questions.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      if (!_hasValidAnswerKey(current))
+                        Card(
+                          child: const Padding(
+                            padding: EdgeInsets.all(14),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(Icons.info_outline, color: Colors.orange),
+                                SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    'Đáp án chuẩn của bài này đang được kiểm tra. Bạn vẫn có thể luyện đọc và chọn đáp án, nhưng chức năng chấm điểm sẽ mở khi dữ liệu được xác minh.',
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      else ...[
+                        if (_isSubmitted)
+                          Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Kết quả: ${_scoreFor(current)}/${current.questions.length} câu đúng',
+                                    style: Theme.of(context).textTheme.titleMedium,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    'Tỷ lệ đúng: ${(_scoreFor(current) * 100 / current.questions.length).round()}%',
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: ElevatedButton.icon(
+                                onPressed: _isSubmitted ||
+                                        _selectedAnswers.length != current.questions.length
+                                    ? null
+                                    : () => _submitAnswers(current),
+                                icon: const Icon(Icons.check_circle_outline),
+                                label: const Text('Nộp bài và chấm điểm'),
+                              ),
+                            ),
+                            if (_isSubmitted) ...[
+                              const SizedBox(width: 8),
+                              IconButton(
+                                tooltip: 'Làm lại bài',
+                                onPressed: _resetAnswers,
+                                icon: const Icon(Icons.refresh),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ],
+                    ],
                   ],
                 ),
               ),

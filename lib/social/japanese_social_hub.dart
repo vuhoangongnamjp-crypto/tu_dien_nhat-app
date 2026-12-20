@@ -1633,6 +1633,32 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                 ),
                 const SizedBox(height: 8),
                 const Text('Bạn có thể tắt chia sẻ vị trí bất cứ lúc nào. Vị trí chỉ phục vụ tính khoảng cách gần đúng.', style: TextStyle(fontSize: 12, color: Colors.black54)),
+                if (signedIn) ...[
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: _findingNearby
+                          ? null
+                          : () async {
+                              try {
+                                await SupabaseSocialService.instance.disableNearbySharing();
+                                if (!mounted) return;
+                                setState(() => _nearbyProfiles = []);
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Đã tắt chia sẻ vị trí và xóa tọa độ đã lưu.')),
+                                );
+                              } catch (e) {
+                                if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text('Không thể tắt chia sẻ vị trí: $e')),
+                                );
+                              }
+                            },
+                      icon: const Icon(Icons.location_off_outlined, size: 18),
+                      label: const Text('Tắt chia sẻ vị trí'),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

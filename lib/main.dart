@@ -1290,11 +1290,17 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                               onSelected: (_) {
                                 TtsReader.stop();
                                 if (value == 'reading') {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                      builder: (_) => const DokkaiScreen(),
-                                    ),
-                                  );
+                                  if (['N1', 'N2', 'N3'].contains(_selectedLevel)) {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => DokkaiScreen(level: _selectedLevel),
+                                      ),
+                                    );
+                                  } else {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(content: Text('Bài luyện đọc hiểu hiện có cho N1, N2 và N3.')),
+                                    );
+                                  }
                                   return;
                                 }
                                 setState(() {

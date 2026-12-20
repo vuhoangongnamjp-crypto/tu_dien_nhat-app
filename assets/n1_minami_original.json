@@ -1,0 +1,292 @@
+[
+  {
+    "id": 1,
+    "level": "N1",
+    "title": "評価制度の再設計",
+    "passage_jp": "成果を数値で測る評価制度は、組織の目標を共有しやすいという利点がある一方、数値化しにくい貢献が見落とされるという問題も抱えている。例えば、他部署との調整や後輩の育成は、短期的な売上には表れにくい。ある企業では、こうした働きを評価に反映させるため、目標達成度に加えて、協働の過程や知識の共有も評価項目に加えた。ただし、評価項目を増やせば公平になるとは限らない。基準が曖昧なままでは、評価者の主観が入り込む余地がかえって広がるため、運用前に具体例を共有することが不可欠だという。",
+    "translation_vi": "Chế độ đánh giá đo lường thành quả bằng con số có ưu điểm là giúp chia sẻ mục tiêu tổ chức dễ dàng, nhưng cũng có vấn đề là bỏ sót những đóng góp khó lượng hóa. Chẳng hạn, điều phối với bộ phận khác hay đào tạo đàn em khó thể hiện qua doanh thu ngắn hạn. Một công ty đã bổ sung quá trình hợp tác và chia sẻ kiến thức vào tiêu chí đánh giá bên cạnh mức độ đạt mục tiêu. Tuy nhiên, tăng số tiêu chí không đồng nghĩa với công bằng hơn. Nếu tiêu chuẩn vẫn mơ hồ, khoảng trống cho tính chủ quan của người đánh giá còn lớn hơn, vì vậy cần chia sẻ ví dụ cụ thể trước khi vận hành.",
+    "questions": [
+      {
+        "question": "筆者が評価制度について最も問題視していることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "数値目標そのものが存在しないこと"
+          },
+          {
+            "index": 2,
+            "text": "評価項目を増やすと必ず費用がかかること"
+          },
+          {
+            "index": 3,
+            "text": "基準が曖昧だと評価者の主観が強く反映されること"
+          },
+          {
+            "index": 4,
+            "text": "部署間の協力が売上に直結すること"
+          }
+        ],
+        "explanation_vi": "Tác giả cảnh báo tiêu chí mơ hồ làm tăng ảnh hưởng của chủ quan người đánh giá."
+      },
+      {
+        "question": "企業が評価項目を追加した意図として最も適切なものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "短期的な売上だけを重視するため"
+          },
+          {
+            "index": 2,
+            "text": "数値に表れにくい貢献も評価するため"
+          },
+          {
+            "index": 3,
+            "text": "評価者の人数を減らすため"
+          },
+          {
+            "index": 4,
+            "text": "目標達成度を評価対象から外すため"
+          }
+        ],
+        "explanation_vi": "Công ty bổ sung hợp tác và chia sẻ kiến thức để ghi nhận đóng góp khó thể hiện bằng doanh thu."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Từ vựng: 見落とす (bỏ sót), 曖昧 (mơ hồ), 余地 (dư địa/khoảng trống)."
+  },
+  {
+    "id": 2,
+    "level": "N1",
+    "title": "研究成果の公開をめぐって",
+    "passage_jp": "研究成果を広く公開すれば、他の研究者による検証が進み、知識の発展にもつながる。しかし、公開を急ぐあまり、データの整理や再現性の確認が不十分なまま発表すれば、誤った結論が広まるおそれがある。近年は研究の透明性を高めるため、論文だけでなく分析手順や使用データも公開する動きが強まっているが、個人情報や共同研究先との契約など、公開に際して配慮すべき点も少なくない。公開するか否かを二者択一で考えるのではなく、何をどの範囲で共有できるかを慎重に見極める姿勢が求められる。",
+    "translation_vi": "Công bố rộng rãi kết quả nghiên cứu giúp các nhà nghiên cứu khác kiểm chứng và thúc đẩy tri thức phát triển. Tuy nhiên, nếu vội công bố khi chưa sắp xếp dữ liệu và xác nhận khả năng tái lập đầy đủ, kết luận sai có thể lan rộng. Gần đây, để tăng tính minh bạch, xu hướng công bố cả quy trình phân tích và dữ liệu sử dụng bên cạnh bài báo ngày càng mạnh. Dẫu vậy vẫn có nhiều điểm cần cân nhắc như thông tin cá nhân và hợp đồng với đối tác nghiên cứu. Thay vì xem việc công bố hay không như lựa chọn nhị phân, cần thận trọng xác định nội dung và phạm vi có thể chia sẻ.",
+    "questions": [
+      {
+        "question": "筆者の考えに最も近いものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "研究成果は例外なくすべて公開すべきだ。"
+          },
+          {
+            "index": 2,
+            "text": "公開は研究の透明性を損なうため避けるべきだ。"
+          },
+          {
+            "index": 3,
+            "text": "公開の是非だけでなく、共有する内容と範囲を検討すべきだ。"
+          },
+          {
+            "index": 4,
+            "text": "データの再現性は公開後に考えればよい。"
+          }
+        ],
+        "explanation_vi": "Tác giả đề xuất cân nhắc cụ thể nội dung và phạm vi chia sẻ thay vì lựa chọn có/không tuyệt đối."
+      },
+      {
+        "question": "研究成果を急いで公開することの問題として、本文で述べられているものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "他の研究者が検証できなくなること"
+          },
+          {
+            "index": 2,
+            "text": "不十分な確認のまま誤った結論が広まること"
+          },
+          {
+            "index": 3,
+            "text": "研究費が必ず増えること"
+          },
+          {
+            "index": 4,
+            "text": "共同研究が自動的に終了すること"
+          }
+        ],
+        "explanation_vi": "Nếu dữ liệu và tính tái lập chưa được xác nhận đầy đủ, kết luận sai có thể lan truyền."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Từ vựng: 再現性 (khả năng tái lập), 二者択一 (lựa chọn một trong hai), 見極める (nhìn nhận/xác định thấu đáo)."
+  },
+  {
+    "id": 3,
+    "level": "N1",
+    "title": "地方都市の文化施設",
+    "passage_jp": "地方都市で文化施設を維持するには、建物の老朽化に伴う改修費だけでなく、運営を担う人材の確保も課題となる。利用者数が減った施設を単純に閉鎖すれば、財政負担は軽くなるかもしれないが、地域の交流や学習の機会まで失われかねない。ある自治体は、施設ごとに独立していた管理部門を統合し、空き時間には学校や市民団体に場所を貸し出す仕組みを導入した。これにより運営費を抑えつつ利用の幅を広げられたという。施設の価値を来館者数だけで測らず、地域にもたらす効果を含めて捉える必要がある。",
+    "translation_vi": "Để duy trì cơ sở văn hóa ở các thành phố địa phương, vấn đề không chỉ là chi phí sửa chữa do công trình xuống cấp mà còn là bảo đảm nhân lực vận hành. Đóng cửa đơn giản những cơ sở giảm người sử dụng có thể giảm gánh nặng tài chính, nhưng cũng có nguy cơ làm mất cơ hội giao lưu và học tập của cộng đồng. Một chính quyền đã hợp nhất bộ phận quản lý vốn độc lập ở từng cơ sở và cho trường học, nhóm dân cư thuê địa điểm vào thời gian trống. Nhờ đó có thể giảm chi phí và mở rộng cách sử dụng. Cần đánh giá giá trị cơ sở không chỉ bằng số lượt khách mà cả tác động đối với địa phương.",
+    "questions": [
+      {
+        "question": "筆者が文化施設の価値を評価する際に重視すべきだと考えるものは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "建物の新しさ"
+          },
+          {
+            "index": 2,
+            "text": "年間の来館者数だけ"
+          },
+          {
+            "index": 3,
+            "text": "地域にもたらす多面的な効果"
+          },
+          {
+            "index": 4,
+            "text": "管理部門の数"
+          }
+        ],
+        "explanation_vi": "Đoạn cuối nhấn mạnh cần tính đến tác động mà cơ sở đem lại cho cộng đồng, không chỉ lượt khách."
+      },
+      {
+        "question": "自治体の取り組みによって可能になったことは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "すべての施設を閉鎖すること"
+          },
+          {
+            "index": 2,
+            "text": "運営費を抑えながら利用方法を広げること"
+          },
+          {
+            "index": 3,
+            "text": "文化施設を民間企業に売却すること"
+          },
+          {
+            "index": 4,
+            "text": "職員を増員せずに開館時間をなくすこと"
+          }
+        ],
+        "explanation_vi": "Việc hợp nhất quản lý và cho thuê thời gian trống giúp giảm chi phí đồng thời đa dạng hóa sử dụng."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Từ vựng: 老朽化 (xuống cấp), 財政負担 (gánh nặng tài chính), 多面的 (đa chiều)."
+  },
+  {
+    "id": 4,
+    "level": "N1",
+    "title": "情報発信と信頼",
+    "passage_jp": "情報を発信する側にとって、速さは重要な競争力の一つである。だが、速報性を優先するあまり、根拠が十分でない情報を断定的に伝えれば、短期的には注目を集めても、長期的には信頼を損なう。特に、情報が不確かな段階では、確認できた事実と推測を明確に区別し、未確認の点をそのまま示すことが必要だ。訂正を避けることが信頼を守るのではない。誤りが判明した際に、どの部分がなぜ誤っていたのかを説明し、速やかに修正する姿勢こそが、発信者の責任を示す。",
+    "translation_vi": "Đối với bên truyền tải thông tin, tốc độ là một lợi thế cạnh tranh quan trọng. Tuy nhiên, nếu quá ưu tiên tin nhanh và khẳng định thông tin chưa đủ căn cứ, dù thu hút chú ý trong ngắn hạn, về lâu dài sẽ làm mất lòng tin. Đặc biệt khi thông tin còn chưa chắc chắn, cần phân biệt rõ sự thật đã xác minh với suy đoán và trình bày thẳng những điểm chưa được xác nhận. Tránh đính chính không phải cách bảo vệ niềm tin. Khi phát hiện sai sót, thái độ giải thích phần nào sai và vì sao, rồi nhanh chóng sửa chữa mới thể hiện trách nhiệm của người truyền tin.",
+    "questions": [
+      {
+        "question": "筆者が信頼を守るうえで最も重要だと述べていることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "誤りを認めずに発信を続けること"
+          },
+          {
+            "index": 2,
+            "text": "速報を他社より早く出すこと"
+          },
+          {
+            "index": 3,
+            "text": "確認済みの事実と推測を区別し、誤りは説明して訂正すること"
+          },
+          {
+            "index": 4,
+            "text": "不確かな情報をすべて削除すること"
+          }
+        ],
+        "explanation_vi": "Tác giả nhấn mạnh phân biệt sự thật và suy đoán, đồng thời giải thích và sửa sai kịp thời."
+      },
+      {
+        "question": "「訂正を避けることが信頼を守るのではない」とあるが、なぜか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "訂正すると情報が必ず古くなるから"
+          },
+          {
+            "index": 2,
+            "text": "誤りへの適切な対応こそ発信者の責任を示すから"
+          },
+          {
+            "index": 3,
+            "text": "読者は訂正を読むことができないから"
+          },
+          {
+            "index": 4,
+            "text": "情報の速さが不要になるから"
+          }
+        ],
+        "explanation_vi": "Sửa lỗi minh bạch cho thấy trách nhiệm, do đó đáng tin hơn việc che giấu sai sót."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Từ vựng: 速報性 (tính cập nhật tức thời), 断定的 (mang tính khẳng định), 推測 (suy đoán)."
+  },
+  {
+    "id": 5,
+    "level": "N1",
+    "title": "働き方と専門性",
+    "passage_jp": "専門性を高めるには、特定の分野に長く携わることが有効だと考えられがちである。確かに、経験を積むことで判断の精度は上がる。しかし、同じ環境にとどまり続けると、自分の方法を当然のものとして受け止め、別の視点を取り入れにくくなることもある。そこで、専門分野を持ちながら、一定期間ごとに異なる部署や職種の人と協働する機会を設ける企業が出てきた。これは専門性を薄めるためではなく、自分の知識がどのような場面で役立ち、どこに限界があるのかを相対化するための試みである。",
+    "translation_vi": "Người ta thường cho rằng để nâng cao chuyên môn thì việc gắn bó lâu dài với một lĩnh vực cụ thể là hiệu quả. Quả thật, tích lũy kinh nghiệm giúp nâng cao độ chính xác trong phán đoán. Tuy nhiên, nếu mãi ở cùng môi trường, ta có thể xem phương pháp của mình là đương nhiên và khó tiếp nhận góc nhìn khác. Vì vậy, một số công ty tạo cơ hội để nhân viên có chuyên môn hợp tác với người ở bộ phận hoặc nghề nghiệp khác theo từng giai đoạn. Đây không phải nhằm làm loãng chuyên môn, mà là nỗ lực nhìn nhận tương đối xem kiến thức của mình hữu ích trong hoàn cảnh nào và có giới hạn ở đâu.",
+    "questions": [
+      {
+        "question": "異なる部署の人と協働する目的は何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "専門分野を捨てさせるため"
+          },
+          {
+            "index": 2,
+            "text": "経験年数を短く見せるため"
+          },
+          {
+            "index": 3,
+            "text": "自分の知識の有効性と限界を別の視点から捉えるため"
+          },
+          {
+            "index": 4,
+            "text": "すべての社員を同じ職種にするため"
+          }
+        ],
+        "explanation_vi": "Bài viết nói rõ mục đích là nhận thức phạm vi hữu ích và giới hạn của kiến thức từ góc nhìn khác."
+      },
+      {
+        "question": "筆者の専門性に対する考え方として適切なものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "一つの環境にとどまるほど必ず高まる"
+          },
+          {
+            "index": 2,
+            "text": "経験に加え、異なる視点に触れることも重要だ"
+          },
+          {
+            "index": 3,
+            "text": "専門性は協働によって失われる"
+          },
+          {
+            "index": 4,
+            "text": "知識の限界を考える必要はない"
+          }
+        ],
+        "explanation_vi": "Tác giả công nhận giá trị kinh nghiệm nhưng cho rằng tiếp xúc quan điểm khác cũng quan trọng."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Từ vựng: 携わる (tham gia/gắn bó), 相対化する (đặt trong tương quan), 精度 (độ chính xác)."
+  }
+]

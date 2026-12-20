@@ -1,0 +1,292 @@
+[
+  {
+    "id": 1,
+    "level": "N2",
+    "title": "在宅勤務の見直し",
+    "passage_jp": "当社では、感染症対策として導入した在宅勤務制度を、今後も継続することにした。ただし、全員が自由に自宅で働けるわけではない。部署ごとに業務内容を確認し、出社が必要な仕事と、場所を選ばずにできる仕事を整理したうえで、週に二日まで在宅勤務を認める。新制度は来月から始まり、希望者は毎月二十日までに翌月の勤務予定を上司に提出しなければならない。なお、新入社員は仕事に慣れるまで、原則として入社後三か月間は対象外とする。",
+    "translation_vi": "本 công ty quyết định tiếp tục chế độ làm việc tại nhà vốn được áp dụng để phòng chống dịch. Tuy nhiên, không phải ai cũng được tự do làm ở nhà. Sau khi từng phòng ban xem xét nội dung công việc, công ty cho phép làm tại nhà tối đa hai ngày mỗi tuần. Chế độ mới bắt đầu từ tháng sau; người có nguyện vọng phải nộp lịch làm việc tháng tiếp theo cho cấp trên trước ngày 20 hằng tháng. Nhân viên mới về nguyên tắc chưa thuộc đối tượng áp dụng trong ba tháng đầu.",
+    "questions": [
+      {
+        "question": "新しい在宅勤務制度について、正しいものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "希望すれば毎日自宅で働ける。"
+          },
+          {
+            "index": 2,
+            "text": "部署の仕事に応じて週二日まで認められる。"
+          },
+          {
+            "index": 3,
+            "text": "新入社員も入社直後から利用できる。"
+          },
+          {
+            "index": 4,
+            "text": "勤務予定は当日の朝に提出する。"
+          }
+        ],
+        "explanation_vi": "Bài viết nêu rõ từng phòng ban phân loại công việc và cho phép làm tại nhà tối đa hai ngày mỗi tuần."
+      },
+      {
+        "question": "在宅勤務を希望する社員は、何をする必要があるか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "毎月二十日までに翌月の予定を提出する。"
+          },
+          {
+            "index": 2,
+            "text": "三か月ごとに人事部で面接を受ける。"
+          },
+          {
+            "index": 3,
+            "text": "同僚全員の許可を得る。"
+          },
+          {
+            "index": 4,
+            "text": "毎週月曜日に申請する。"
+          }
+        ],
+        "explanation_vi": "Đoạn văn quy định lịch làm việc tháng sau phải được nộp cho cấp trên trước ngày 20."
+      }
+    ],
+    "answer_key": [
+      2,
+      1
+    ],
+    "notes_vi": "Từ vựng: 継続する (tiếp tục), 原則として (về nguyên tắc), 対象外 (ngoài đối tượng áp dụng)."
+  },
+  {
+    "id": 2,
+    "level": "N2",
+    "title": "地域交通の実証実験",
+    "passage_jp": "市は、高齢者や運転免許を返納した人の移動を支援するため、予約制の小型バスを試験的に運行する。利用者は専用アプリまたは電話で、乗車したい時刻の一時間前までに予約する。バスは決められた停留所だけでなく、利用者の自宅近くにも立ち寄るが、道路の幅などによって対応できない場所もある。実験期間は半年間で、利用状況や住民の意見を調べたうえで、本格的に導入するかどうかを判断する。",
+    "translation_vi": "Thành phố thử nghiệm xe buýt cỡ nhỏ đặt trước nhằm hỗ trợ việc đi lại của người cao tuổi và người đã trả bằng lái. Người dùng đặt qua ứng dụng hoặc điện thoại trước giờ lên xe ít nhất một tiếng. Xe không chỉ dừng ở các trạm cố định mà còn ghé gần nhà người sử dụng, tuy nhiên có nơi không thể phục vụ do độ rộng đường. Thử nghiệm kéo dài nửa năm; sau đó thành phố sẽ dựa trên tình hình sử dụng và ý kiến cư dân để quyết định có triển khai chính thức hay không.",
+    "questions": [
+      {
+        "question": "このバスの特徴として、本文に合うものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "予約なしで自由に乗れる。"
+          },
+          {
+            "index": 2,
+            "text": "必ず自宅の玄関前まで来る。"
+          },
+          {
+            "index": 3,
+            "text": "利用者の近くまで行く場合がある。"
+          },
+          {
+            "index": 4,
+            "text": "運転免許を持つ人だけが利用できる。"
+          }
+        ],
+        "explanation_vi": "Xe có thể ghé gần nhà người dùng, nhưng không phải mọi địa điểm đều có thể tiếp cận."
+      },
+      {
+        "question": "市は実験終了後、何をもとに導入を判断するか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "運転手の希望だけ"
+          },
+          {
+            "index": 2,
+            "text": "利用状況と住民の意見"
+          },
+          {
+            "index": 3,
+            "text": "車両の色と大きさ"
+          },
+          {
+            "index": 4,
+            "text": "近隣市の人口"
+          }
+        ],
+        "explanation_vi": "Bài viết nói rõ sẽ xem xét tình hình sử dụng và ý kiến cư dân."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Từ vựng: 返納する (trả lại/nộp lại), 実証実験 (thử nghiệm thực chứng), 本格的 (chính thức/quy mô đầy đủ)."
+  },
+  {
+    "id": 3,
+    "level": "N2",
+    "title": "食品ロスを減らす取り組み",
+    "passage_jp": "あるスーパーでは、閉店前に値引きする商品の量を、これまで担当者の経験で決めていた。しかし、売れ残りが多い日と、値引きしても商品が足りなくなる日があり、判断の難しさが課題となっていた。そこで、過去の販売データや天候、曜日などを分析し、値引きの時刻と割合を提案するシステムを導入した。導入後、廃棄する食品は減ったが、店側は数字だけに頼らず、地域の行事など特別な事情も考慮する必要があるとしている。",
+    "translation_vi": "Một siêu thị trước đây quyết định lượng hàng giảm giá trước giờ đóng cửa dựa vào kinh nghiệm nhân viên phụ trách. Tuy nhiên có ngày hàng tồn nhiều, có ngày giảm giá rồi vẫn không đủ hàng. Vì vậy siêu thị đưa vào hệ thống phân tích dữ liệu bán hàng trước đây, thời tiết và thứ trong tuần để đề xuất thời điểm, mức giảm giá. Sau khi áp dụng, lượng thực phẩm phải bỏ đi giảm, nhưng cửa hàng cho rằng không nên chỉ dựa vào con số mà còn cần tính đến các sự kiện đặc biệt trong khu vực.",
+    "questions": [
+      {
+        "question": "システムを導入した主な目的は何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "商品の値段を毎日上げるため"
+          },
+          {
+            "index": 2,
+            "text": "担当者を減らすため"
+          },
+          {
+            "index": 3,
+            "text": "値引きの判断をより適切にするため"
+          },
+          {
+            "index": 4,
+            "text": "営業時間を短くするため"
+          }
+        ],
+        "explanation_vi": "Hệ thống được đưa vào để hỗ trợ quyết định thời điểm và tỷ lệ giảm giá dựa trên dữ liệu."
+      },
+      {
+        "question": "店側が今後も必要だと考えていることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "データを一切使わないこと"
+          },
+          {
+            "index": 2,
+            "text": "地域の特別な事情も判断に加えること"
+          },
+          {
+            "index": 3,
+            "text": "すべての商品を同じ割合で値引きすること"
+          },
+          {
+            "index": 4,
+            "text": "閉店前の販売をやめること"
+          }
+        ],
+        "explanation_vi": "Đoạn cuối nhấn mạnh cần cân nhắc cả các hoàn cảnh đặc biệt như sự kiện địa phương, không chỉ số liệu."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Từ vựng: 売れ残り (hàng bán không hết), 廃棄 (thải bỏ), 考慮する (cân nhắc)."
+  },
+  {
+    "id": 4,
+    "level": "N2",
+    "title": "研修制度の変更",
+    "passage_jp": "これまで当社の研修は、入社後すぐに必要な知識をまとめて学ぶ形式だった。しかし、受講者からは、実際に仕事を始めてからでないと内容を理解しにくいという声が出ていた。そこで今年から、基礎研修を短くし、配属後に現場で経験を積みながら学ぶ機会を増やすことにした。また、研修担当者との面談を月に一度設け、困っている点を早めに確認する。知識を教えるだけでなく、学んだことを仕事で使えるようにするのが新制度の狙いだ。",
+    "translation_vi": "Trước đây chương trình đào tạo của công ty tập trung dạy toàn bộ kiến thức cần thiết ngay sau khi nhân viên vào làm. Tuy nhiên, học viên phản ánh rằng có những nội dung chỉ có thể hiểu sau khi bắt đầu công việc thực tế. Từ năm nay, công ty rút ngắn đào tạo cơ bản và tăng cơ hội học thông qua trải nghiệm tại nơi làm việc sau khi được phân công. Ngoài ra, mỗi tháng sẽ có buổi trao đổi với người phụ trách đào tạo để sớm nắm bắt khó khăn. Mục tiêu là giúp nhân viên vận dụng kiến thức vào công việc, chứ không chỉ truyền đạt kiến thức.",
+    "questions": [
+      {
+        "question": "研修制度を変更した理由は何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "研修に使う教室が足りないから"
+          },
+          {
+            "index": 2,
+            "text": "仕事を始めてから学ぶほうが理解しやすい内容があるから"
+          },
+          {
+            "index": 3,
+            "text": "社員が研修を受けたくないから"
+          },
+          {
+            "index": 4,
+            "text": "基礎知識が不要になったから"
+          }
+        ],
+        "explanation_vi": "Phản hồi cho thấy một số nội dung khó hiểu nếu chưa bắt tay vào công việc thực tế."
+      },
+      {
+        "question": "新制度で重視していることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "知識を暗記する速さ"
+          },
+          {
+            "index": 2,
+            "text": "研修期間を長くすること"
+          },
+          {
+            "index": 3,
+            "text": "学んだ知識を実務で活用すること"
+          },
+          {
+            "index": 4,
+            "text": "面談を年に一度にすること"
+          }
+        ],
+        "explanation_vi": "Mục tiêu được nêu trực tiếp ở cuối bài: sử dụng được điều đã học trong công việc."
+      }
+    ],
+    "answer_key": [
+      2,
+      3
+    ],
+    "notes_vi": "Từ vựng: 配属 (phân công công tác), 現場 (hiện trường/nơi làm việc), 狙い (mục đích)."
+  },
+  {
+    "id": 5,
+    "level": "N2",
+    "title": "観光地の混雑対策",
+    "passage_jp": "人気観光地では、休日に観光客が集中し、住民の生活にも影響が出ている。市は入場者数を制限する案も検討したが、観光に関わる事業者から反対意見が多く出た。そこで、混雑する時間帯や場所をウェブサイトで公開し、訪問者に別の時間や周辺地域を選んでもらう方法を試すことにした。さらに、公共交通機関の利用を促すため、駅から観光地までの臨時バスも運行する。市は、観光客を減らすのではなく、訪問の集中を分散させることを目指している。",
+    "translation_vi": "Tại điểm du lịch nổi tiếng, khách tập trung đông vào ngày nghỉ và ảnh hưởng đến đời sống cư dân. Thành phố từng xem xét phương án giới hạn số người vào cửa nhưng vấp phải nhiều ý kiến phản đối từ các doanh nghiệp du lịch. Vì vậy, thành phố thử công bố thời gian và địa điểm đông đúc trên website để khách chọn thời điểm khác hoặc khu vực lân cận. Thành phố cũng chạy xe buýt tạm thời từ ga đến điểm du lịch để khuyến khích dùng giao thông công cộng. Mục tiêu không phải giảm số khách mà là phân tán lượng khách tập trung.",
+    "questions": [
+      {
+        "question": "市が最も目指していることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "観光地を閉鎖すること"
+          },
+          {
+            "index": 2,
+            "text": "観光客の訪問時期や場所を分散させること"
+          },
+          {
+            "index": 3,
+            "text": "入場料を大幅に上げること"
+          },
+          {
+            "index": 4,
+            "text": "住民だけが観光地を利用すること"
+          }
+        ],
+        "explanation_vi": "Kết luận bài viết nói rõ mục tiêu là phân tán sự tập trung của khách, không phải giảm khách."
+      },
+      {
+        "question": "入場者数を制限する案を採用しなかったのはなぜか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "法律で禁止されていたから"
+          },
+          {
+            "index": 2,
+            "text": "観光客が少なすぎたから"
+          },
+          {
+            "index": 3,
+            "text": "観光関連事業者から反対が多かったから"
+          },
+          {
+            "index": 4,
+            "text": "駅から遠すぎたから"
+          }
+        ],
+        "explanation_vi": "Bài viết nêu phương án giới hạn số người nhận nhiều ý kiến phản đối từ doanh nghiệp liên quan."
+      }
+    ],
+    "answer_key": [
+      2,
+      3
+    ],
+    "notes_vi": "Từ vựng: 集中 (tập trung), 分散 (phân tán), 促す (thúc đẩy/khuyến khích)."
+  }
+]

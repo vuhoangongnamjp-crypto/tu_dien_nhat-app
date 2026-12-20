@@ -3,7 +3,9 @@ import '../models/dokkai_clean_item.dart';
 import '../services/dokkai_loader.dart';
 
 class DokkaiScreen extends StatefulWidget {
-  const DokkaiScreen({super.key});
+  const DokkaiScreen({super.key, this.level = 'N3'});
+
+  final String level;
 
   @override
   State<DokkaiScreen> createState() => _DokkaiScreenState();
@@ -20,14 +22,14 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
   @override
   void initState() {
     super.initState();
-    _futureItems = _loader.loadItems(syncFromGithub: false);
+    _futureItems = _loader.loadItems(level: widget.level, syncFromGithub: false);
   }
 
   void _refresh({bool syncFromGithub = true}) {
     setState(() {
       _selectedAnswers.clear();
       _isSubmitted = false;
-      _futureItems = _loader.loadItems(syncFromGithub: syncFromGithub);
+      _futureItems = _loader.loadItems(level: widget.level, syncFromGithub: syncFromGithub);
     });
   }
 
@@ -81,7 +83,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Đọc hiểu N3 (Dokkai)'),
+        title: Text('Đọc hiểu ${widget.level} (Dokkai)'),
         actions: [
           IconButton(
             tooltip: 'Bật/tắt bản dịch tiếng Việt',

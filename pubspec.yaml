@@ -30,6 +30,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/n1_minami_original.json
+    - assets/n2_minami_original.json
     - assets/images/
     - assets/life/
     - assets/dictionary.json

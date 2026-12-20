@@ -1289,14 +1289,6 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                               ),
                               onSelected: (_) {
                                 TtsReader.stop();
-                                if (value == 'reading') {
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                      builder: (_) => const DokkaiScreen(),
-                                    ),
-                                  );
-                                  return;
-                                }
                                 setState(() {
                                   _selectedType = value;
                                 });

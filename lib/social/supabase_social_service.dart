@@ -344,6 +344,28 @@ class SupabaseSocialService {
   }
 
   // ==========================================
+  // VỊ TRÍ TÌM HỌC VIÊN GẦN ĐÂY
+  // ==========================================
+
+  Future<void> updateMyNearbyLocation({required double latitude, required double longitude}) async {
+    if (currentUser == null) throw Exception('Vui lòng đăng nhập.');
+    await _requireClient.rpc('update_my_nearby_location', params: {
+      'p_latitude': latitude, 'p_longitude': longitude,
+    });
+  }
+
+  Future<List<Map<String, dynamic>>> findNearbyProfiles() async {
+    if (currentUser == null) throw Exception('Vui lòng đăng nhập.');
+    final rows = await _requireClient.rpc('find_nearby_profiles');
+    return List<Map<String, dynamic>>.from(rows as List);
+  }
+
+  Future<void> disableNearbySharing() async {
+    if (currentUser == null) throw Exception('Vui lòng đăng nhập.');
+    await _requireClient.rpc('disable_my_nearby_sharing');
+  }
+
+  // ==========================================
   // 13. CREATE POST
   // ==========================================
 

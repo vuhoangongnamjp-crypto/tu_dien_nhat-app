@@ -24,10 +24,12 @@ class DokkaiCleanOption {
 class DokkaiCleanQuestion {
   final String question;
   final List<DokkaiCleanOption> options;
+  final String explanationVi;
 
   const DokkaiCleanQuestion({
     required this.question,
     required this.options,
+    this.explanationVi = '',
   });
 
   factory DokkaiCleanQuestion.fromJson(Map<String, dynamic> json) {
@@ -50,6 +52,7 @@ class DokkaiCleanQuestion {
     return DokkaiCleanQuestion(
       question: json['question']?.toString() ?? '',
       options: options,
+      explanationVi: json['explanation_vi']?.toString() ?? '',
     );
   }
 }

@@ -55,6 +55,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   String _selectedType = 'kanji';
   bool _isKanjiGridMode = false;
   UserAccountProfile? _currentUser;
+  bool _googleLoginLoading = false;
 
   final List<String> _levels = [
     'Tất cả',
@@ -122,6 +123,22 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
       builder: (_) => SocialAuthDialog(startWithSignUp: startWithSignUp),
     );
     if (mounted) _syncAuthenticatedProfile();
+  }
+
+
+  Future<void> _continueWithGoogle() async {
+    if (_googleLoginLoading) return;
+    setState(() => _googleLoginLoading = true);
+    try {
+      await SupabaseSocialService.instance.signInWithGoogle();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Không thể kết nối Google: $e')),
+      );
+    } finally {
+      if (mounted) setState(() => _googleLoginLoading = false);
+    }
   }
 
   @override
@@ -1136,34 +1153,27 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                   ],
                                 ),
                                 const SizedBox(height: 12),
-                                Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  children: [
-                                    FilledButton.icon(
-                                      style: FilledButton.styleFrom(
-                                        backgroundColor: const Color(0xFF963D43),
-                                        foregroundColor: Colors.white,
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: FilledButton.icon(
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: const Color(0xFF963D43),
+                                      foregroundColor: Colors.white,
+                                      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18),
+                                      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(14),
                                       ),
-                                      onPressed: () => _openMainAccount(startWithSignUp: true),
-                                      icon: const Icon(Icons.person_add_alt_1),
-                                      label: const Text('Đăng ký miễn phí'),
                                     ),
-                                    OutlinedButton.icon(
-                                      style: OutlinedButton.styleFrom(
-                                        foregroundColor: const Color(0xFF963D43),
-                                        side: const BorderSide(color: Color(0xFF963D43)),
-                                      ),
-                                      onPressed: () => _openMainAccount(),
-                                      icon: const Icon(Icons.login),
-                                      label: const Text('Đã có tài khoản? Đăng nhập'),
-                                    ),
-                                  ],
+                                    onPressed: _googleLoginLoading ? null : _continueWithGoogle,
+                                    icon: const Icon(Icons.g_mobiledata, size: 30),
+                                    label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Tiếp tục với Google'),
+                                  ),
                                 ),
-                                const SizedBox(height: 4),
+                                const SizedBox(height: 6),
                                 const Text(
-                                  'Chỉ cần email và mật khẩu. Bạn có thể học từ vựng, đọc hiểu và luyện đề ngay cả khi chưa đăng ký.',
-                                  style: TextStyle(fontSize: 11, color: Color(0xFF80696A)),
+                                  'Không cần tạo mật khẩu hay điền biểu mẫu. Dùng tài khoản Google để tham gia cộng đồng MINAMI.',
+                                  style: TextStyle(fontSize: 12, color: Color(0xFF80696A)),
                                 ),
                               ],
                             ),

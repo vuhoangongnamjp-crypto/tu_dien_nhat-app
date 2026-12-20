@@ -213,10 +213,6 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
                 label: const Text('Đăng nhập bằng Facebook'),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'TikTok Login cần cấu hình TikTok Developer OAuth trên Supabase.',
-                style: TextStyle(fontSize: 11, color: Colors.grey),
-              ),
             ],
             if (_error != null) ...[
               const SizedBox(height: 8),

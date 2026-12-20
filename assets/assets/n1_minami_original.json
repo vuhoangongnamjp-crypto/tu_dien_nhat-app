@@ -288,5 +288,701 @@
       2
     ],
     "notes_vi": "Từ vựng: 携わる (tham gia/gắn bó), 相対化する (đặt trong tương quan), 精度 (độ chính xác)."
+  },
+  {
+    "id": 6,
+    "level": "N1",
+    "title": "政策評価における数値の限界",
+    "passage_jp": "行政施策の効果を説明する際、数値は説得力を持つ。利用者数や費用の推移を示せば、成果を共有しやすいからだ。しかし、数値として把握しやすいものだけを成果と見なすと、制度によって安心を得た人や、問題が起きずに済んだ事例のように、表面化しにくい効果が評価からこぼれ落ちる。数値を捨てる必要はないが、それが何を測り、何を測れていないのかを併せて示さなければ、評価は実態を映すどころか、政策の方向を誤らせかねない。",
+    "translation_vi": "Khi giải thích hiệu quả chính sách hành chính, số liệu có sức thuyết phục vì giúp chia sẻ kết quả qua số người sử dụng hay biến động chi phí. Tuy nhiên, nếu chỉ coi những gì dễ đo bằng số là thành quả, những tác động khó hiện ra như cảm giác an tâm hoặc sự cố đã không xảy ra sẽ bị bỏ sót. Không cần loại bỏ số liệu, nhưng phải cho biết nó đo được gì và không đo được gì; nếu không, đánh giá có thể khiến định hướng chính sách sai lệch.",
+    "questions": [
+      {
+        "question": "筆者が数値による評価について最も警戒していることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "数値を集めるのに時間がかかること"
+          },
+          {
+            "index": 2,
+            "text": "測定しやすい成果だけが重視され、実態を見誤ること"
+          },
+          {
+            "index": 3,
+            "text": "利用者数が必ず減少すること"
+          },
+          {
+            "index": 4,
+            "text": "政策の費用が公開されること"
+          }
+        ],
+        "explanation_vi": "Tác giả cảnh báo chỉ nhìn vào thứ dễ đo sẽ bỏ sót tác động khó lượng hóa và làm sai nhận định."
+      },
+      {
+        "question": "筆者の主張に合う評価のあり方はどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "数値を全面的に廃止する"
+          },
+          {
+            "index": 2,
+            "text": "数値が示す範囲と示さない範囲を明らかにする"
+          },
+          {
+            "index": 3,
+            "text": "目に見える成果だけを採用する"
+          },
+          {
+            "index": 4,
+            "text": "評価を担当者の印象に任せる"
+          }
+        ],
+        "explanation_vi": "Tác giả không phủ nhận số liệu mà yêu cầu nêu rõ giới hạn của nó."
+      }
+    ],
+    "answer_key": [
+      2,
+      2
+    ],
+    "notes_vi": "N1 dạng lập luận trừu tượng: giới hạn của phương pháp đo lường."
+  },
+  {
+    "id": 7,
+    "level": "N1",
+    "title": "専門家の説明責任",
+    "passage_jp": "専門家が複雑な事柄を一般の人に説明するとき、正確さを損なわずに分かりやすく伝えることは容易ではない。細部を省けば誤解を招き、すべてを説明すれば要点が埋もれてしまうからである。そこで必要なのは、情報を単純化することそのものではなく、相手が判断するうえで不可欠な前提と、不確実な部分とを区別して示す姿勢だ。専門用語を避けるだけでは説明責任を果たしたことにはならない。聞き手が何を理解し、何をまだ判断できないのかを確かめてこそ、説明は一方的な発信から対話へと変わる。",
+    "translation_vi": "Khi chuyên gia giải thích vấn đề phức tạp cho công chúng, truyền đạt dễ hiểu mà không làm mất tính chính xác không hề dễ. Lược bỏ chi tiết có thể gây hiểu lầm, còn giải thích tất cả khiến điểm chính bị chìm. Điều cần thiết không phải đơn giản hóa thông tin bằng mọi giá, mà là phân biệt tiền đề thiết yếu để người nghe đưa ra quyết định với phần còn chưa chắc chắn. Chỉ tránh thuật ngữ chuyên môn chưa đủ để hoàn thành trách nhiệm giải thích. Cần xác nhận người nghe hiểu gì và chưa thể kết luận điều gì để biến truyền đạt một chiều thành đối thoại.",
+    "questions": [
+      {
+        "question": "筆者が説明責任を果たすために重要だと考えることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "専門用語をすべて別の言葉に置き換えること"
+          },
+          {
+            "index": 2,
+            "text": "情報を可能な限り短くすること"
+          },
+          {
+            "index": 3,
+            "text": "判断に必要な前提と不確実な点を区別し、理解を確かめること"
+          },
+          {
+            "index": 4,
+            "text": "専門家の結論をそのまま受け入れてもらうこと"
+          }
+        ],
+        "explanation_vi": "Tác giả nhấn mạnh phân biệt tiền đề và điều chưa chắc chắn, đồng thời kiểm tra mức độ hiểu."
+      },
+      {
+        "question": "「一方的な発信から対話へ」とあるのはなぜか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "聞き手の理解や疑問を確認する必要があるから"
+          },
+          {
+            "index": 2,
+            "text": "説明する情報を減らせばよいから"
+          },
+          {
+            "index": 3,
+            "text": "専門家が判断を避けるべきだから"
+          },
+          {
+            "index": 4,
+            "text": "聞き手に専門知識を要求するから"
+          }
+        ],
+        "explanation_vi": "Khi kiểm tra người nghe hiểu và chưa hiểu gì, việc giải thích mới trở thành đối thoại."
+      }
+    ],
+    "answer_key": [
+      3,
+      1
+    ],
+    "notes_vi": "N1 dạng ý nghĩa ẩn dụ và lập luận về giao tiếp."
+  },
+  {
+    "id": 8,
+    "level": "N1",
+    "title": "短期的な効率と長期的な損失",
+    "passage_jp": "業務の効率化を進める際、手順を減らし、確認作業を省くことは、短期的には処理件数を増やす。しかし、その過程で例外的な案件を拾い上げる機会まで失われれば、小さな誤りが後に大きな損失へとつながる可能性がある。効率とは、単位時間当たりの作業量だけで定義できるものではない。やり直しや事故を防ぎ、組織全体として投入した資源を無駄にしないことも含めて考えるべきだ。むしろ、何を省いてよく、何を省いてはならないかを見極めることこそ、効率化の核心である。",
+    "translation_vi": "Khi thúc đẩy hiệu quả công việc, giảm quy trình và bỏ khâu kiểm tra có thể tăng số lượng xử lý trong ngắn hạn. Nhưng nếu đồng thời mất cơ hội phát hiện trường hợp ngoại lệ, sai sót nhỏ có thể dẫn đến tổn thất lớn về sau. Hiệu quả không thể chỉ được định nghĩa bằng lượng việc trong một đơn vị thời gian. Cần tính cả việc ngăn ngừa làm lại, tai nạn và lãng phí nguồn lực của toàn tổ chức. Cốt lõi của cải tiến hiệu quả là xác định điều gì có thể lược bỏ và điều gì không được phép lược bỏ.",
+    "questions": [
+      {
+        "question": "筆者が効率化の核心だと述べていることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "すべての確認作業をなくすこと"
+          },
+          {
+            "index": 2,
+            "text": "処理件数を最大にすること"
+          },
+          {
+            "index": 3,
+            "text": "省略できる作業と省略すべきでない作業を見極めること"
+          },
+          {
+            "index": 4,
+            "text": "例外的な案件を扱わないこと"
+          }
+        ],
+        "explanation_vi": "Kết luận cuối bài xác định cốt lõi là phân biệt phần có thể và không thể lược bỏ."
+      },
+      {
+        "question": "筆者が問題視している効率化はどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "長期的な損失も考慮する方法"
+          },
+          {
+            "index": 2,
+            "text": "例外を見落とし、後の損失を招く方法"
+          },
+          {
+            "index": 3,
+            "text": "再発防止を重視する方法"
+          },
+          {
+            "index": 4,
+            "text": "組織全体の資源を考える方法"
+          }
+        ],
+        "explanation_vi": "Bỏ kiểm tra đến mức không phát hiện trường hợp ngoại lệ có thể gây thiệt hại lớn."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "N1 dạng suy luận nhân quả và diễn giải khái niệm."
+  },
+  {
+    "id": 9,
+    "level": "N1",
+    "title": "文化財の保存と公開",
+    "passage_jp": "文化財を保存する目的は、過去の姿をそのまま固定することに尽きない。人々がそれに触れ、背景にある歴史や技術を理解する機会を保つことも重要である。ところが、公開の機会を増やせば、光や湿度、人の移動によって資料が傷む危険も高まる。保存と公開を対立する目標として扱うのではなく、展示方法や複製技術、公開期間を工夫し、何を次の世代に伝えるべきかという観点から両者の折り合いを探る必要がある。",
+    "translation_vi": "Mục đích bảo tồn di sản văn hóa không chỉ là cố định nguyên trạng quá khứ. Việc giữ cơ hội để mọi người tiếp xúc và hiểu lịch sử, kỹ thuật phía sau cũng quan trọng. Tuy nhiên, tăng cơ hội trưng bày làm tăng nguy cơ tư liệu hư hại do ánh sáng, độ ẩm và sự di chuyển của người xem. Thay vì xem bảo tồn và công khai là hai mục tiêu đối lập, cần tìm cách dung hòa qua phương thức trưng bày, kỹ thuật bản sao và thời gian mở cửa, từ góc nhìn điều gì cần truyền lại cho thế hệ sau.",
+    "questions": [
+      {
+        "question": "筆者の考えに最も近いものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "文化財は公開せず保管だけすべきだ"
+          },
+          {
+            "index": 2,
+            "text": "公開を優先し、劣化は避けられないものと考えるべきだ"
+          },
+          {
+            "index": 3,
+            "text": "保存と公開の両立を工夫し、次世代への継承を考えるべきだ"
+          },
+          {
+            "index": 4,
+            "text": "複製技術を使えば原資料の保存は不要だ"
+          }
+        ],
+        "explanation_vi": "Tác giả tìm cách dung hòa bảo tồn và công khai để truyền lại cho thế hệ sau."
+      },
+      {
+        "question": "公開によって生じる問題として述べられているものは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "歴史的価値が必ず失われること"
+          },
+          {
+            "index": 2,
+            "text": "資料が環境や人の移動で傷む危険"
+          },
+          {
+            "index": 3,
+            "text": "展示を見たい人がいなくなること"
+          },
+          {
+            "index": 4,
+            "text": "複製を作る費用がなくなること"
+          }
+        ],
+        "explanation_vi": "Ánh sáng, độ ẩm và người xem có thể làm tư liệu xuống cấp."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "N1 dạng quan điểm cân bằng và quan hệ đối lập."
+  },
+  {
+    "id": 10,
+    "level": "N1",
+    "title": "調査結果の読み取り",
+    "passage_jp": "ある調査では、社員の七割が「会議の回数を減らしたい」と回答した。一方、同じ調査で「必要な情報共有が不足している」と答えた人も半数を超えていた。この二つの結果は、一見すると矛盾しているように見える。しかし、回答者が減らしたいのは会議そのものではなく、目的が曖昧なまま開かれる会議なのかもしれない。調査結果をそのまま施策に結び付ける前に、回答の背景にある不満を確かめなければ、回数を減らした結果、情報共有まで損なうことになりかねない。",
+    "translation_vi": "Trong một khảo sát, 70% nhân viên trả lời muốn giảm số cuộc họp. Mặt khác, hơn một nửa cũng cho biết thiếu chia sẻ thông tin cần thiết. Hai kết quả thoạt nhìn có vẻ mâu thuẫn. Tuy nhiên, điều họ muốn giảm có lẽ không phải bản thân cuộc họp mà là những cuộc họp có mục đích mơ hồ. Trước khi biến kết quả khảo sát thành chính sách, cần xác nhận sự bất mãn phía sau câu trả lời; nếu không, giảm số cuộc họp có thể làm tổn hại cả việc chia sẻ thông tin.",
+    "questions": [
+      {
+        "question": "筆者が調査結果を施策に反映する前に必要だと考えることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "回答者を増やして同じ質問をすること"
+          },
+          {
+            "index": 2,
+            "text": "会議の回数を直ちに半分にすること"
+          },
+          {
+            "index": 3,
+            "text": "回答の背景にある不満や意図を確認すること"
+          },
+          {
+            "index": 4,
+            "text": "情報共有をすべて文書に置き換えること"
+          }
+        ],
+        "explanation_vi": "Tác giả yêu cầu tìm hiểu nguyên nhân và ý định đằng sau câu trả lời."
+      },
+      {
+        "question": "二つの調査結果が必ずしも矛盾しないと考えられるのはなぜか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "会議を増やしたい人が七割だから"
+          },
+          {
+            "index": 2,
+            "text": "目的の曖昧な会議を減らしたい可能性があるから"
+          },
+          {
+            "index": 3,
+            "text": "情報共有は会議と無関係だから"
+          },
+          {
+            "index": 4,
+            "text": "調査の対象者が異なるから"
+          }
+        ],
+        "explanation_vi": "Người trả lời có thể chỉ muốn giảm các cuộc họp thiếu mục đích, không phải cuộc họp hữu ích."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "N1 dạng đọc số liệu bằng văn bản và suy luận điều ẩn sau kết quả."
+  },
+  {
+    "id": 11,
+    "level": "N1",
+    "title": "書評：便利さの再考",
+    "passage_jp": "本書は、技術が生活を便利にしたという一般的な説明に疑問を投げかける。著者は、便利さが増すほど、人が自分で判断したり、他者と調整したりする機会が減る場合があると指摘する。ただし、技術を否定しているわけではない。むしろ、何を機械に任せ、何を人間の判断として残すのかを意識的に選ぶ必要があるという。議論の展開にはやや飛躍も見られるが、便利さを無条件に善とみなす姿勢を見直すきっかけとしては有益な一冊だ。",
+    "translation_vi": "Cuốn sách đặt câu hỏi với cách giải thích phổ biến rằng công nghệ đã làm cuộc sống tiện lợi hơn. Tác giả chỉ ra rằng khi tiện lợi tăng, cơ hội để con người tự phán đoán hoặc điều chỉnh với người khác đôi khi giảm đi. Tuy nhiên, sách không phủ nhận công nghệ; thay vào đó, cần chủ động lựa chọn việc gì giao cho máy móc và việc gì giữ lại cho phán đoán của con người. Lập luận đôi chỗ hơi nhảy cóc, nhưng đây là cuốn sách hữu ích để xem xét lại thái độ coi tiện lợi là điều tốt vô điều kiện.",
+    "questions": [
+      {
+        "question": "評者はこの本をどのように評価しているか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "技術を全面的に否定する点が優れている"
+          },
+          {
+            "index": 2,
+            "text": "論理に問題があるため読む価値がない"
+          },
+          {
+            "index": 3,
+            "text": "議論に飛躍はあるが、便利さを考え直す契機になる"
+          },
+          {
+            "index": 4,
+            "text": "便利さの重要性を証明した決定版だ"
+          }
+        ],
+        "explanation_vi": "Người bình luận chỉ ra điểm yếu nhưng đánh giá sách hữu ích để suy nghĩ lại về tiện lợi."
+      },
+      {
+        "question": "著者の主張として正しいものはどれか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "機械にすべての判断を任せるべきだ"
+          },
+          {
+            "index": 2,
+            "text": "技術を使わない生活に戻るべきだ"
+          },
+          {
+            "index": 3,
+            "text": "機械に任せることと人が判断することを選び分けるべきだ"
+          },
+          {
+            "index": 4,
+            "text": "便利さは必ず人間関係を壊す"
+          }
+        ],
+        "explanation_vi": "Tác giả không phủ nhận công nghệ mà đề nghị lựa chọn có ý thức việc giao cho máy và người."
+      }
+    ],
+    "answer_key": [
+      3,
+      3
+    ],
+    "notes_vi": "N1 dạng đánh giá sách: tách quan điểm tác giả và nhận xét người viết."
+  },
+  {
+    "id": 12,
+    "level": "N1",
+    "title": "制度変更をめぐる議論",
+    "passage_jp": "新制度への反対意見を、単なる変化への抵抗として片付けるのは適切ではない。制度の目的に賛成していても、実施の順序や負担の配分に懸念を持つ人はいる。そうした声を無視すれば、導入後に予想外の問題が表面化し、かえって制度への信頼を損ねることになる。反対をすべて受け入れる必要はないが、何に対する反対なのかを分解し、修正できる点と譲れない点を区別することが、合意形成の出発点となる。",
+    "translation_vi": "Không thích hợp khi gạt ý kiến phản đối chế độ mới thành sự chống đối thay đổi đơn thuần. Dù đồng ý mục tiêu, có người vẫn lo ngại về trình tự thực hiện hoặc phân bổ gánh nặng. Nếu bỏ qua tiếng nói đó, vấn đề bất ngờ có thể xuất hiện sau khi áp dụng và làm suy giảm niềm tin. Không cần chấp nhận mọi phản đối, nhưng cần phân tích họ phản đối điều gì và phân biệt điểm có thể sửa với điểm không thể nhượng bộ; đó là điểm khởi đầu của việc hình thành đồng thuận.",
+    "questions": [
+      {
+        "question": "筆者が合意形成の出発点だと考えることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "反対意見をすべて退けること"
+          },
+          {
+            "index": 2,
+            "text": "制度の目的を変更すること"
+          },
+          {
+            "index": 3,
+            "text": "反対の内容を分け、調整可能な点を見極めること"
+          },
+          {
+            "index": 4,
+            "text": "導入後に問題が起きるまで待つこと"
+          }
+        ],
+        "explanation_vi": "Cần phân tích nội dung phản đối và xác định phần có thể điều chỉnh."
+      },
+      {
+        "question": "反対意見を無視した場合、何が起こり得るか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "制度への信頼が必ず高まる"
+          },
+          {
+            "index": 2,
+            "text": "予想外の問題が生じ、信頼を損ねる"
+          },
+          {
+            "index": 3,
+            "text": "制度の目的が自動的に達成される"
+          },
+          {
+            "index": 4,
+            "text": "負担の配分が公平になる"
+          }
+        ],
+        "explanation_vi": "Bỏ qua lo ngại có thể khiến vấn đề xuất hiện sau này và làm mất niềm tin."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "N1 dạng lập luận chính sách: phân biệt mục tiêu và cách triển khai."
+  },
+  {
+    "id": 13,
+    "level": "N1",
+    "title": "研究者の協働",
+    "passage_jp": "異なる専門分野の研究者が協働すれば、新たな発想が生まれると期待される。しかし、専門用語や研究上の前提が異なるため、同じ言葉を使っていても意味が一致していないことがある。議論がかみ合わないとき、知識不足を相手の責任にするのではなく、用語の定義や問題設定をすり合わせる作業が欠かせない。協働の価値は、異なる知識を単に並べることではなく、それぞれの前提を問い直し、単独では見えなかった問いを共有できる点にある。",
+    "translation_vi": "Hợp tác giữa các nhà nghiên cứu thuộc lĩnh vực khác nhau được kỳ vọng tạo ra ý tưởng mới. Tuy nhiên, do thuật ngữ và tiền đề nghiên cứu khác nhau, dù dùng cùng một từ nhưng ý nghĩa có thể không trùng nhau. Khi thảo luận không ăn khớp, thay vì đổ lỗi thiếu kiến thức cho đối phương, cần thống nhất định nghĩa thuật ngữ và cách đặt vấn đề. Giá trị của hợp tác không chỉ là xếp cạnh tri thức khác nhau, mà là chất vấn tiền đề của mỗi bên và chia sẻ câu hỏi mà riêng lẻ không thể nhìn thấy.",
+    "questions": [
+      {
+        "question": "筆者が異分野の協働で欠かせないと考える作業は何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "専門用語を一つの分野に統一すること"
+          },
+          {
+            "index": 2,
+            "text": "相手の知識不足を指摘すること"
+          },
+          {
+            "index": 3,
+            "text": "用語の定義や問題設定をすり合わせること"
+          },
+          {
+            "index": 4,
+            "text": "議論を避けて各自で研究すること"
+          }
+        ],
+        "explanation_vi": "Cần điều chỉnh định nghĩa thuật ngữ và cách đặt vấn đề giữa các lĩnh vực."
+      },
+      {
+        "question": "協働の価値について、筆者はどう述べているか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "異なる知識を並べるだけで十分だ"
+          },
+          {
+            "index": 2,
+            "text": "単独では見えない問いを共有できることにある"
+          },
+          {
+            "index": 3,
+            "text": "専門分野の違いをなくすことにある"
+          },
+          {
+            "index": 4,
+            "text": "研究の前提を変えないことにある"
+          }
+        ],
+        "explanation_vi": "Hợp tác có giá trị khi tạo ra câu hỏi mới mà mỗi lĩnh vực riêng lẻ không thấy."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "N1 dạng quan hệ khái niệm và diễn giải cụm trừu tượng."
+  },
+  {
+    "id": 14,
+    "level": "N1",
+    "title": "地域再生と外部人材",
+    "passage_jp": "人口減少に直面する地域では、外部から人材を招く取り組みが注目されている。外部の視点は、地域の人々が当然視してきた資源を新たな価値として捉え直す契機になる。一方、外部人材に企画を任せきりにすれば、活動が本人の任期とともに終わり、地域に知識や関係が残らない恐れがある。重要なのは、外部の人を地域の代わりに問題を解決する存在と見るのではなく、地域の人々が自ら動けるよう、知識や役割を共有する相手として位置付けることだ。",
+    "translation_vi": "Ở các địa phương đối mặt với suy giảm dân số, hoạt động mời nhân lực từ bên ngoài đang được chú ý. Góc nhìn bên ngoài có thể giúp nhìn lại tài nguyên vốn bị người địa phương xem là hiển nhiên và nhận ra giá trị mới. Mặt khác, nếu giao toàn bộ kế hoạch cho người ngoài, hoạt động có thể kết thúc khi nhiệm kỳ của họ chấm dứt, không để lại kiến thức hay quan hệ tại địa phương. Điều quan trọng là không xem người ngoài như người giải quyết thay địa phương, mà là đối tác chia sẻ kiến thức và vai trò để cư dân tự hành động.",
+    "questions": [
+      {
+        "question": "筆者が外部人材に期待する役割は何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "地域の判断をすべて代行すること"
+          },
+          {
+            "index": 2,
+            "text": "任期中に成果だけを出すこと"
+          },
+          {
+            "index": 3,
+            "text": "地域の人々が自ら活動できるよう知識や役割を共有すること"
+          },
+          {
+            "index": 4,
+            "text": "地域の既存の資源を否定すること"
+          }
+        ],
+        "explanation_vi": "Người ngoài nên chia sẻ tri thức và vai trò để người dân địa phương tự chủ."
+      },
+      {
+        "question": "外部人材に企画を任せきりにする問題は何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "地域の資源が増えすぎること"
+          },
+          {
+            "index": 2,
+            "text": "任期終了後に知識や関係が地域に残らない恐れ"
+          },
+          {
+            "index": 3,
+            "text": "住民が必ず反対すること"
+          },
+          {
+            "index": 4,
+            "text": "外部の視点が失われること"
+          }
+        ],
+        "explanation_vi": "Nếu phụ thuộc một cá nhân, hoạt động và tri thức có thể biến mất khi họ hết nhiệm kỳ."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "N1 dạng suy luận về vai trò, điều kiện bền vững."
+  },
+  {
+    "id": 15,
+    "level": "N1",
+    "title": "文章の構成：結論の位置",
+    "passage_jp": "文章を読む際、結論が最後に置かれているとは限らない。冒頭で主張を示し、その後に理由や具体例を積み重ねる文章もあれば、複数の見方を紹介したうえで、最後に筆者の立場を明らかにする文章もある。接続表現だけを手掛かりに結論を探すと、例外や補足を主張と取り違えることがある。段落ごとの役割を確かめ、どの記述が他の記述を支え、どの記述が全体をまとめているのかを追うことが、正確な読解につながる。",
+    "translation_vi": "Khi đọc văn bản, kết luận không phải lúc nào cũng nằm cuối bài. Có bài nêu luận điểm ngay đầu rồi bổ sung lý do và ví dụ; có bài giới thiệu nhiều góc nhìn trước rồi cuối cùng mới làm rõ lập trường tác giả. Nếu chỉ dựa vào từ nối để tìm kết luận, ta có thể nhầm ngoại lệ hoặc phần bổ sung thành luận điểm. Cần xác định vai trò từng đoạn, theo dõi phần nào hỗ trợ phần nào và phần nào tổng kết toàn bài để đọc chính xác.",
+    "questions": [
+      {
+        "question": "筆者が正確な読解のために勧めていることは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "最後の段落だけを読むこと"
+          },
+          {
+            "index": 2,
+            "text": "接続表現だけで結論を判断すること"
+          },
+          {
+            "index": 3,
+            "text": "各段落の役割と記述同士の関係を確かめること"
+          },
+          {
+            "index": 4,
+            "text": "具体例をすべて読み飛ばすこと"
+          }
+        ],
+        "explanation_vi": "Tác giả khuyên kiểm tra vai trò từng đoạn và quan hệ giữa các ý."
+      },
+      {
+        "question": "接続表現だけを手掛かりにすると、どのような問題が起こるか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "文章の長さが分からなくなる"
+          },
+          {
+            "index": 2,
+            "text": "例外や補足を主張と誤解する"
+          },
+          {
+            "index": 3,
+            "text": "筆者の立場が必ず明確になる"
+          },
+          {
+            "index": 4,
+            "text": "具体例が増える"
+          }
+        ],
+        "explanation_vi": "Chỉ dựa từ nối có thể hiểu nhầm ngoại lệ hoặc bổ sung là luận điểm."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "N1 dạng phương pháp đọc: xác định chức năng đoạn và cấu trúc lập luận."
+  },
+  {
+    "id": 16,
+    "level": "N1",
+    "title": "技術導入の判断基準",
+    "passage_jp": "新技術を導入するかどうかを判断する際、導入によって何が可能になるかに注目しがちである。しかし、技術が実現できることと、組織が実際に必要としていることは必ずしも一致しない。導入後の保守や教育にかかる負担、既存の仕組みとの相性まで考慮しなければ、目新しさがかえって現場の混乱を招くこともある。技術を評価するとは、性能を比較するだけでなく、それを使う環境や目的との適合性を問うことにほかならない。",
+    "translation_vi": "Khi quyết định có đưa công nghệ mới vào hay không, người ta thường chú ý nó có thể làm được gì. Nhưng điều công nghệ thực hiện được không nhất thiết trùng với điều tổ chức thực sự cần. Nếu không tính đến gánh nặng bảo trì, đào tạo sau khi triển khai và mức độ tương thích với hệ thống hiện có, sự mới mẻ có thể gây hỗn loạn tại nơi làm việc. Đánh giá công nghệ không chỉ là so sánh hiệu năng, mà chính là xem xét mức độ phù hợp với môi trường và mục đích sử dụng.",
+    "questions": [
+      {
+        "question": "筆者によれば、技術を評価する際に必要な視点は何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "性能の高さだけを比べること"
+          },
+          {
+            "index": 2,
+            "text": "新しさを最優先すること"
+          },
+          {
+            "index": 3,
+            "text": "利用環境や目的との適合性を検討すること"
+          },
+          {
+            "index": 4,
+            "text": "導入後の教育を省くこと"
+          }
+        ],
+        "explanation_vi": "Tác giả nhấn mạnh sự phù hợp với môi trường và mục đích, không chỉ hiệu năng."
+      },
+      {
+        "question": "新技術の導入が混乱を招く可能性があるのはなぜか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "既存の仕組みや運用負担を考慮しない場合があるから"
+          },
+          {
+            "index": 2,
+            "text": "技術の性能が必ず低いから"
+          },
+          {
+            "index": 3,
+            "text": "利用者が新しいものを好むから"
+          },
+          {
+            "index": 4,
+            "text": "保守が不要になるから"
+          }
+        ],
+        "explanation_vi": "Không cân nhắc bảo trì, đào tạo và tương thích có thể gây rối loạn."
+      }
+    ],
+    "answer_key": [
+      3,
+      1
+    ],
+    "notes_vi": "N1 dạng định nghĩa và điều kiện đánh giá."
+  },
+  {
+    "id": 17,
+    "level": "N1",
+    "title": "沈黙の意味",
+    "passage_jp": "会話の中で沈黙が生じると、気まずさを感じてすぐに言葉を補おうとする人は少なくない。しかし、沈黙は必ずしも会話の失敗を意味しない。相手が考えを整理している場合もあれば、すぐに答えを出さずに受け止めようとしている場合もある。沈黙を埋めることだけを優先すると、相手が考える時間を奪い、かえって対話を浅くしてしまう。沈黙をどう扱うかは、相手との関係や場面によって異なるが、待つことも意思疎通の一部だと認識しておきたい。",
+    "translation_vi": "Khi xuất hiện im lặng trong cuộc trò chuyện, nhiều người cảm thấy ngượng và lập tức muốn nói thêm. Tuy nhiên, im lặng không nhất thiết có nghĩa cuộc trò chuyện thất bại. Có thể đối phương đang sắp xếp suy nghĩ hoặc muốn tiếp nhận điều vừa nghe mà chưa trả lời ngay. Nếu chỉ ưu tiên lấp đầy khoảng lặng, ta có thể lấy mất thời gian suy nghĩ của người kia và khiến đối thoại trở nên nông hơn. Cách xử lý im lặng tùy quan hệ và hoàn cảnh, nhưng cần nhận thức rằng chờ đợi cũng là một phần của giao tiếp.",
+    "questions": [
+      {
+        "question": "筆者が沈黙について伝えたいことは何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "沈黙は会話を失敗させるので避けるべきだ"
+          },
+          {
+            "index": 2,
+            "text": "沈黙には相手が考えるための意味もあり、待つことも対話の一部だ"
+          },
+          {
+            "index": 3,
+            "text": "沈黙した相手にはすぐ質問を重ねるべきだ"
+          },
+          {
+            "index": 4,
+            "text": "会話では常に話し続ける必要がある"
+          }
+        ],
+        "explanation_vi": "Tác giả xem im lặng là khoảng thời gian có ý nghĩa và việc chờ đợi cũng thuộc giao tiếp."
+      },
+      {
+        "question": "沈黙をすぐに埋めようとすることの問題は何か。",
+        "options": [
+          {
+            "index": 1,
+            "text": "相手の考える時間を奪うこと"
+          },
+          {
+            "index": 2,
+            "text": "会話の時間が長くなること"
+          },
+          {
+            "index": 3,
+            "text": "話題が増えすぎること"
+          },
+          {
+            "index": 4,
+            "text": "相手の意見が必ず変わること"
+          }
+        ],
+        "explanation_vi": "Lấp đầy im lặng quá nhanh có thể tước thời gian suy nghĩ của đối phương."
+      }
+    ],
+    "answer_key": [
+      2,
+      1
+    ],
+    "notes_vi": "N1 dạng suy luận hàm ý và thái độ tác giả."
   }
 ]

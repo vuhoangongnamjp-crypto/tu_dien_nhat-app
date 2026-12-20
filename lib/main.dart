@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:ruby_text/ruby_text.dart';
 import 'bilingual_dictionary_widget.dart';
 import 'screens/dokkai_screen.dart';
+import 'screens/jlpt_practice_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
 import 'social/japanese_social_hub.dart';
@@ -1033,6 +1034,16 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
             icon: const Icon(Icons.translate),
             tooltip: 'Đọc song ngữ Kanji & Từ vựng (N5 - N1)',
             onPressed: _openBilingualDictionaryScreen,
+          ),
+          IconButton(
+            icon: const Icon(Icons.quiz_outlined),
+            tooltip: 'Luyện đề JLPT N5 - N1',
+            onPressed: () {
+              TtsReader.stop();
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const JlptPracticeScreen()),
+              );
+            },
           ),
           IconButton(
             icon: const Icon(Icons.menu_book),

@@ -1045,16 +1045,6 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               );
             },
           ),
-          IconButton(
-            icon: const Icon(Icons.menu_book),
-            tooltip: 'Luyện đọc hiểu N3',
-            onPressed: () {
-              TtsReader.stop();
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const DokkaiScreen()),
-              );
-            },
-          ),
           if (_selectedType == 'kanji')
             IconButton(
               icon: Icon(_isKanjiGridMode ? Icons.view_list : Icons.grid_view),
@@ -1197,6 +1187,14 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                               ),
                               onSelected: (_) {
                                 TtsReader.stop();
+                                if (value == 'reading') {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (_) => const DokkaiScreen(),
+                                    ),
+                                  );
+                                  return;
+                                }
                                 setState(() {
                                   _selectedType = value;
                                 });

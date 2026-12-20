@@ -26,6 +26,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
   void _refresh({bool syncFromGithub = true}) {
     setState(() {
       _selectedAnswers.clear();
+      _isSubmitted = false;
       _futureItems = _loader.loadItems(syncFromGithub: syncFromGithub);
     });
   }

@@ -1,0 +1,350 @@
+[
+  {
+    "id": 1,
+    "level": "N3",
+    "title": "図書館の使い方",
+    "passage_jp": "市の図書館では、これまで本を借りるときに利用カードを見せる必要がありました。しかし、来月からはスマートフォンの画面に表示したカードでも本を借りられるようになります。利用する人は、図書館のウェブサイトで自分の会員番号を登録してください。なお、初めて利用する人は、最初にカウンターで本人確認をする必要があります。\\n\\nまた、返す日を忘れないように、返却日の前日に知らせるメールを受け取ることもできます。このサービスを希望する人は、登録のときにメールアドレスを入力してください。",
+    "translation_vi": "Tại thư viện thành phố, trước đây khi mượn sách bạn cần xuất trình thẻ thư viện. Tuy nhiên, từ tháng sau, bạn cũng có thể mượn sách bằng thẻ hiển thị trên màn hình điện thoại thông minh. Người sử dụng hãy đăng ký mã hội viên của mình trên trang web của thư viện. Người lần đầu sử dụng vẫn cần đến quầy để xác nhận danh tính trước.\\n\\nNgoài ra, để không quên ngày trả sách, bạn có thể nhận email nhắc vào ngày trước hạn trả. Người muốn dùng dịch vụ này hãy nhập địa chỉ email khi đăng ký.",
+    "questions": [
+      {
+        "question": "来月から、本を借りるときに何ができるようになりますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "スマートフォンに表示したカードを使える。"
+          },
+          {
+            "index": 2,
+            "text": "会員番号を言うだけで借りられる。"
+          },
+          {
+            "index": 3,
+            "text": "本人確認をしなくても初めて利用できる。"
+          },
+          {
+            "index": 4,
+            "text": "図書館のウェブサイトで本を受け取れる。"
+          }
+        ],
+        "explanation_vi": "Đoạn đầu nêu rõ từ tháng sau có thể dùng thẻ hiển thị trên điện thoại để mượn sách."
+      },
+      {
+        "question": "返却日の知らせを受け取りたい人は、何をすればいいですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "本を借りるたびにカウンターへ行く。"
+          },
+          {
+            "index": 2,
+            "text": "返却日の当日に電話する。"
+          },
+          {
+            "index": 3,
+            "text": "登録するときにメールアドレスを入力する。"
+          },
+          {
+            "index": 4,
+            "text": "図書館の職員に会員番号を送る。"
+          }
+        ],
+        "explanation_vi": "Đoạn cuối yêu cầu nhập địa chỉ email khi đăng ký để nhận thư nhắc trước ngày trả."
+      }
+    ],
+    "answer_key": [
+      1,
+      3
+    ],
+    "notes_vi": "Từ vựng: 利用カード (thẻ sử dụng), 本人確認 (xác nhận danh tính), 返却日 (ngày trả)."
+  },
+  {
+    "id": 2,
+    "level": "N3",
+    "title": "会社の昼休み",
+    "passage_jp": "私の会社では、昼休みは１２時から１時までと決まっています。以前は、社員の多くが近くの店へ昼ご飯を食べに行っていましたが、最近は会社に弁当を持ってくる人が増えました。理由を聞くと、外で食べるよりお金がかからないし、店が混んでいて待つこともないからだそうです。\\n\\n一方で、昼休みに外を歩くことを楽しみにしている人もいます。そのため、会社は休憩室に電子レンジを二台置き、外で食べたい人のために昼休みの時間を変えることも検討しています。",
+    "translation_vi": "Ở công ty tôi, giờ nghỉ trưa được quy định từ 12 giờ đến 1 giờ. Trước đây, nhiều nhân viên thường đến các quán gần công ty ăn trưa, nhưng gần đây số người mang cơm hộp đến công ty tăng lên. Khi hỏi lý do, họ nói rằng như vậy ít tốn tiền hơn ăn ngoài và cũng không phải chờ vì quán đông.\\n\\nMặt khác, cũng có người thích đi dạo bên ngoài trong giờ nghỉ trưa. Vì thế, công ty đã đặt hai lò vi sóng trong phòng nghỉ và đang xem xét thay đổi giờ nghỉ trưa để đáp ứng những người muốn ra ngoài ăn.",
+    "questions": [
+      {
+        "question": "最近、会社に弁当を持ってくる人が増えたのはなぜですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "会社の食堂がなくなったから。"
+          },
+          {
+            "index": 2,
+            "text": "外で食べるより安く、待たなくてもいいから。"
+          },
+          {
+            "index": 3,
+            "text": "昼休みが短くなったから。"
+          },
+          {
+            "index": 4,
+            "text": "会社が弁当を無料で配っているから。"
+          }
+        ],
+        "explanation_vi": "Nhân viên mang cơm vì tiết kiệm hơn và không phải chờ ở quán đông."
+      },
+      {
+        "question": "会社はこれから何をしようとしていますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "昼休みをなくす。"
+          },
+          {
+            "index": 2,
+            "text": "社員全員に弁当を配る。"
+          },
+          {
+            "index": 3,
+            "text": "近くの店を会社の中に作る。"
+          },
+          {
+            "index": 4,
+            "text": "昼休みの時間を変えることを考える。"
+          }
+        ],
+        "explanation_vi": "Bài đọc nói công ty đang cân nhắc thay đổi giờ nghỉ trưa. Lựa chọn 4 là đáp án."
+      }
+    ],
+    "answer_key": [
+      2,
+      4
+    ],
+    "notes_vi": "Cấu trúc: ～より (so với), ～ために (để), ～ことも検討しています (cũng đang xem xét)."
+  },
+  {
+    "id": 3,
+    "level": "N3",
+    "title": "駅前の新しい自転車置き場",
+    "passage_jp": "駅の前には、以前から自転車を置く場所がありましたが、いつもいっぱいで、歩道に自転車を止める人もいました。そこで市は、駅から少し離れた場所に新しい自転車置き場を作りました。駅までは歩いて五分ほどかかりますが、料金は今までの場所より安くなっています。\\n\\n新しい場所を使う人を増やすため、市は最初の一か月を無料にしました。利用した人からは「少し遠いが、広くて安心して止められる」という意見が出ています。",
+    "translation_vi": "Trước nhà ga vốn đã có chỗ để xe đạp, nhưng lúc nào cũng kín chỗ và có người còn dựng xe trên vỉa hè. Vì vậy, thành phố đã xây một bãi để xe đạp mới ở nơi cách nhà ga một chút. Đi bộ từ đó đến ga mất khoảng 5 phút, nhưng phí rẻ hơn bãi cũ.\\n\\nĐể tăng số người sử dụng địa điểm mới, thành phố miễn phí trong tháng đầu tiên. Người đã sử dụng nhận xét rằng tuy hơi xa nhưng bãi rộng và có thể yên tâm gửi xe.",
+    "questions": [
+      {
+        "question": "市が新しい自転車置き場を作ったのはなぜですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "駅の前の場所がいつも混んでいたから。"
+          },
+          {
+            "index": 2,
+            "text": "自転車を売る店が必要だったから。"
+          },
+          {
+            "index": 3,
+            "text": "駅まで歩く人を増やしたかったから。"
+          },
+          {
+            "index": 4,
+            "text": "古い自転車置き場が遠すぎたから。"
+          }
+        ],
+        "explanation_vi": "Bãi cũ thường xuyên đầy, có người phải để xe trên vỉa hè nên thành phố xây bãi mới."
+      },
+      {
+        "question": "新しい自転車置き場について、正しいものはどれですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "駅のすぐ前にある。"
+          },
+          {
+            "index": 2,
+            "text": "最初の一年間は無料である。"
+          },
+          {
+            "index": 3,
+            "text": "前の場所より料金が安い。"
+          },
+          {
+            "index": 4,
+            "text": "利用者は駅まで十分以上歩く。"
+          }
+        ],
+        "explanation_vi": "Bài đọc nói bãi mới cách ga khoảng 5 phút đi bộ và phí rẻ hơn bãi cũ."
+      }
+    ],
+    "answer_key": [
+      1,
+      3
+    ],
+    "notes_vi": "Từ vựng: 歩道 (vỉa hè), 料金 (phí), 利用者 (người sử dụng)."
+  },
+  {
+    "id": 4,
+    "level": "N3",
+    "title": "料理教室のお知らせ",
+    "passage_jp": "来週の土曜日に、地域センターで外国料理の教室を開きます。今回はベトナム料理の春巻きを作ります。料理が初めての人でも参加できますが、申し込みが必要です。参加したい人は、今週の金曜日までに地域センターへ電話してください。\\n\\n材料はこちらで用意しますので、エプロンだけ持ってきてください。参加費は一人五百円です。小学生は保護者と一緒に参加してください。",
+    "translation_vi": "Thứ Bảy tuần sau, trung tâm cộng đồng sẽ tổ chức lớp học nấu món ăn nước ngoài. Lần này mọi người sẽ làm món nem cuốn Việt Nam. Người chưa từng nấu ăn cũng có thể tham gia, nhưng cần đăng ký. Ai muốn tham gia hãy gọi điện đến trung tâm cộng đồng trước thứ Sáu tuần này.\\n\\nNguyên liệu sẽ được chuẩn bị sẵn, vì vậy chỉ cần mang tạp dề. Phí tham gia là 500 yên mỗi người. Học sinh tiểu học hãy tham gia cùng người giám hộ.",
+    "questions": [
+      {
+        "question": "料理教室に参加したい人は、いつまでに何をしますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "来週の土曜日にセンターへ行く。"
+          },
+          {
+            "index": 2,
+            "text": "今週の金曜日までに電話で申し込む。"
+          },
+          {
+            "index": 3,
+            "text": "材料を買ってセンターに送る。"
+          },
+          {
+            "index": 4,
+            "text": "金曜日までに参加費を銀行へ払う。"
+          }
+        ],
+        "explanation_vi": "Người tham gia cần gọi điện đăng ký trước thứ Sáu tuần này."
+      },
+      {
+        "question": "参加する人が持っていくものは何ですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "春巻きの材料。"
+          },
+          {
+            "index": 2,
+            "text": "料理の本。"
+          },
+          {
+            "index": 3,
+            "text": "参加費五百円だけ。"
+          },
+          {
+            "index": 4,
+            "text": "エプロン。"
+          }
+        ],
+        "explanation_vi": "Nguyên liệu đã được chuẩn bị, người tham gia chỉ cần mang tạp dề."
+      }
+    ],
+    "answer_key": [
+      2,
+      4
+    ],
+    "notes_vi": "Ngữ pháp: ～ても (dù), ～だけ (chỉ), ～と一緒に (cùng với)."
+  },
+  {
+    "id": 5,
+    "level": "N3",
+    "title": "忘れ物を減らすために",
+    "passage_jp": "私はよく家に物を忘れてしまいます。特に、急いで出かけるときは、傘や財布を忘れることがあります。そこで、寝る前に次の日に必要な物をかばんに入れておくことにしました。また、玄関のドアに小さな紙を貼り、そこに「鍵、財布、携帯電話」と書いています。\\n\\nこの方法を始めてから、忘れ物が少なくなりました。準備に少し時間はかかりますが、朝になって慌てることがなくなったので、続けていこうと思います。",
+    "translation_vi": "Tôi thường quên đồ ở nhà. Đặc biệt, khi ra ngoài vội vàng, tôi có thể quên ô hoặc ví. Vì vậy, tôi quyết định cho những đồ cần dùng vào túi từ tối hôm trước. Ngoài ra, tôi dán một mảnh giấy nhỏ lên cửa ra vào và viết lên đó: chìa khóa, ví, điện thoại.\\n\\nTừ khi bắt đầu cách này, số lần quên đồ đã giảm. Việc chuẩn bị mất một chút thời gian, nhưng vì buổi sáng không còn phải cuống cuồng nữa nên tôi định tiếp tục làm như vậy.",
+    "questions": [
+      {
+        "question": "筆者は忘れ物を減らすために、何をしていますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "朝早く起きて買い物をする。"
+          },
+          {
+            "index": 2,
+            "text": "家を出る前に友達に電話する。"
+          },
+          {
+            "index": 3,
+            "text": "前の晩に必要な物を準備し、紙にも書く。"
+          },
+          {
+            "index": 4,
+            "text": "傘や財布を玄関に置かないようにする。"
+          }
+        ],
+        "explanation_vi": "Tác giả chuẩn bị đồ vào túi từ tối hôm trước và viết danh sách lên giấy dán ở cửa."
+      },
+      {
+        "question": "この方法を始めてから、どうなりましたか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "忘れ物が少なくなり、朝も慌てなくなった。"
+          },
+          {
+            "index": 2,
+            "text": "朝の準備に時間がかからなくなった。"
+          },
+          {
+            "index": 3,
+            "text": "かばんを持たずに出かけられるようになった。"
+          },
+          {
+            "index": 4,
+            "text": "必要な物を買うことが増えた。"
+          }
+        ],
+        "explanation_vi": "Tác giả nói số lần quên đồ giảm và buổi sáng không còn cuống cuồng."
+      }
+    ],
+    "answer_key": [
+      3,
+      1
+    ],
+    "notes_vi": "Cấu trúc: ～ておく (làm sẵn), ～ことにしました (đã quyết định), ～てから (kể từ khi)."
+  },
+  {
+    "id": 6,
+    "level": "N3",
+    "title": "公園の清掃活動",
+    "passage_jp": "日曜日の朝、私たちの町では公園をきれいにする活動を行っています。参加する人は、朝九時に公園の入り口に集まり、ごみを拾ったり、落ちた葉を集めたりします。道具は町が用意するので、特別な物を持ってくる必要はありません。\\n\\n先月は雨のため中止になりましたが、今月は予定どおり行うことになりました。子どもも大人も参加できます。活動の後には、参加者に飲み物が配られます。",
+    "translation_vi": "Sáng Chủ nhật, thị trấn chúng tôi tổ chức hoạt động làm sạch công viên. Người tham gia tập trung ở lối vào công viên lúc 9 giờ sáng, nhặt rác và gom lá rụng. Thị trấn chuẩn bị dụng cụ nên không cần mang theo đồ đặc biệt.\\n\\nTháng trước hoạt động bị hủy vì trời mưa, nhưng tháng này sẽ được tổ chức theo đúng kế hoạch. Trẻ em và người lớn đều có thể tham gia. Sau hoạt động, người tham gia sẽ được phát đồ uống.",
+    "questions": [
+      {
+        "question": "公園の清掃活動に参加する人は、何時にどこへ行きますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "日曜日の朝九時に公園の入り口へ行く。"
+          },
+          {
+            "index": 2,
+            "text": "土曜日の朝九時に町の役所へ行く。"
+          },
+          {
+            "index": 3,
+            "text": "日曜日の午後に公園の中へ行く。"
+          },
+          {
+            "index": 4,
+            "text": "雨の日の朝に公園の入り口へ行く。"
+          }
+        ],
+        "explanation_vi": "Thông báo ghi rõ tập trung ở lối vào công viên lúc 9 giờ sáng Chủ nhật."
+      },
+      {
+        "question": "活動に参加するとき、正しいものはどれですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "自分で掃除道具を全部用意する。"
+          },
+          {
+            "index": 2,
+            "text": "大人だけが参加できる。"
+          },
+          {
+            "index": 3,
+            "text": "活動の前に飲み物を買わなければならない。"
+          },
+          {
+            "index": 4,
+            "text": "特別な道具を持っていく必要はない。"
+          }
+        ],
+        "explanation_vi": "Dụng cụ do thị trấn chuẩn bị, người tham gia không cần mang đồ đặc biệt."
+      }
+    ],
+    "answer_key": [
+      1,
+      4
+    ],
+    "notes_vi": "Từ vựng: 清掃活動 (hoạt động vệ sinh), 落ちた葉 (lá rụng), 中止 (hủy bỏ)."
+  }
+]

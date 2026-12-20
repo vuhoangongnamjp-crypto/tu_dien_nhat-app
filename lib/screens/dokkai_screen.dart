@@ -247,6 +247,18 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                                         : () => setState(() => _selectedAnswers[qIdx] = opt.index),
                                   );
                                 }),
+                                if (_isSubmitted && q.explanationVi.isNotEmpty) ...[
+                                  const SizedBox(height: 8),
+                                  Container(
+                                    width: double.infinity,
+                                    padding: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Text('Giải thích: ${q.explanationVi}'),
+                                  ),
+                                ],
                               ],
                             ),
                           ),

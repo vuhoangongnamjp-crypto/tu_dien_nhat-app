@@ -116,10 +116,10 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     }
   }
 
-  Future<void> _openMainAccount() async {
+  Future<void> _openMainAccount({bool startWithSignUp = false}) async {
     await showDialog<bool>(
       context: context,
-      builder: (_) => const SocialAuthDialog(),
+      builder: (_) => SocialAuthDialog(startWithSignUp: startWithSignUp),
     );
     if (mounted) _syncAuthenticatedProfile();
   }
@@ -1087,6 +1087,90 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      if (_currentUser == null) ...[
+                        Card(
+                          elevation: 0,
+                          color: const Color(0xFFFFF0EE),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            side: const BorderSide(color: Color(0xFFF0D2CE)),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    const Icon(
+                                      Icons.waving_hand_rounded,
+                                      color: Color(0xFF963D43),
+                                      size: 28,
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: const [
+                                          Text(
+                                            'Chào mừng bạn đến MINAMI!',
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold,
+                                              color: Color(0xFF713238),
+                                            ),
+                                          ),
+                                          SizedBox(height: 4),
+                                          Text(
+                                            'Tạo tài khoản miễn phí để kết nối bạn học, nhắn tin và tìm người học tiếng Nhật quanh bạn.',
+                                            style: TextStyle(
+                                              fontSize: 13,
+                                              height: 1.4,
+                                              color: Color(0xFF68494B),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    FilledButton.icon(
+                                      style: FilledButton.styleFrom(
+                                        backgroundColor: const Color(0xFF963D43),
+                                        foregroundColor: Colors.white,
+                                      ),
+                                      onPressed: () => _openMainAccount(startWithSignUp: true),
+                                      icon: const Icon(Icons.person_add_alt_1),
+                                      label: const Text('Đăng ký miễn phí'),
+                                    ),
+                                    OutlinedButton.icon(
+                                      style: OutlinedButton.styleFrom(
+                                        foregroundColor: const Color(0xFF963D43),
+                                        side: const BorderSide(color: Color(0xFF963D43)),
+                                      ),
+                                      onPressed: () => _openMainAccount(),
+                                      icon: const Icon(Icons.login),
+                                      label: const Text('Đã có tài khoản? Đăng nhập'),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                const Text(
+                                  'Chỉ cần email và mật khẩu. Bạn có thể học từ vựng, đọc hiểu và luyện đề ngay cả khi chưa đăng ký.',
+                                  style: TextStyle(fontSize: 11, color: Color(0xFF80696A)),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                      ],
                       TextField(
                         controller: _searchController,
                         onChanged: (_) {

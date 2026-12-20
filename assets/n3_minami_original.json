@@ -3,8 +3,8 @@
     "id": 1,
     "level": "N3",
     "title": "図書館の使い方",
-    "passage_jp": "市の図書館では、これまで本を借りるときに利用カードを見せる必要がありました。しかし、来月からはスマートフォンの画面に表示したカードでも本を借りられるようになります。利用する人は、図書館のウェブサイトで自分の会員番号を登録してください。なお、初めて利用する人は、最初にカウンターで本人確認をする必要があります。\\n\\nまた、返す日を忘れないように、返却日の前日に知らせるメールを受け取ることもできます。このサービスを希望する人は、登録のときにメールアドレスを入力してください。",
-    "translation_vi": "Tại thư viện thành phố, trước đây khi mượn sách bạn cần xuất trình thẻ thư viện. Tuy nhiên, từ tháng sau, bạn cũng có thể mượn sách bằng thẻ hiển thị trên màn hình điện thoại thông minh. Người sử dụng hãy đăng ký mã hội viên của mình trên trang web của thư viện. Người lần đầu sử dụng vẫn cần đến quầy để xác nhận danh tính trước.\\n\\nNgoài ra, để không quên ngày trả sách, bạn có thể nhận email nhắc vào ngày trước hạn trả. Người muốn dùng dịch vụ này hãy nhập địa chỉ email khi đăng ký.",
+    "passage_jp": "市の図書館では、これまで本を借りるときに利用カードを見せる必要がありました。しかし、来月からはスマートフォンの画面に表示したカードでも本を借りられるようになります。利用する人は、図書館のウェブサイトで自分の会員番号を登録してください。なお、初めて利用する人は、最初にカウンターで本人確認をする必要があります。\n\nまた、返す日を忘れないように、返却日の前日に知らせるメールを受け取ることもできます。このサービスを希望する人は、登録のときにメールアドレスを入力してください。",
+    "translation_vi": "Tại thư viện thành phố, trước đây khi mượn sách bạn cần xuất trình thẻ thư viện. Tuy nhiên, từ tháng sau, bạn cũng có thể mượn sách bằng thẻ hiển thị trên màn hình điện thoại thông minh. Người sử dụng hãy đăng ký mã hội viên của mình trên trang web của thư viện. Người lần đầu sử dụng vẫn cần đến quầy để xác nhận danh tính trước.\n\nNgoài ra, để không quên ngày trả sách, bạn có thể nhận email nhắc vào ngày trước hạn trả. Người muốn dùng dịch vụ này hãy nhập địa chỉ email khi đăng ký.",
     "questions": [
       {
         "question": "来月から、本を借りるときに何ができるようになりますか。",
@@ -61,8 +61,8 @@
     "id": 2,
     "level": "N3",
     "title": "会社の昼休み",
-    "passage_jp": "私の会社では、昼休みは１２時から１時までと決まっています。以前は、社員の多くが近くの店へ昼ご飯を食べに行っていましたが、最近は会社に弁当を持ってくる人が増えました。理由を聞くと、外で食べるよりお金がかからないし、店が混んでいて待つこともないからだそうです。\\n\\n一方で、昼休みに外を歩くことを楽しみにしている人もいます。そのため、会社は休憩室に電子レンジを二台置き、外で食べたい人のために昼休みの時間を変えることも検討しています。",
-    "translation_vi": "Ở công ty tôi, giờ nghỉ trưa được quy định từ 12 giờ đến 1 giờ. Trước đây, nhiều nhân viên thường đến các quán gần công ty ăn trưa, nhưng gần đây số người mang cơm hộp đến công ty tăng lên. Khi hỏi lý do, họ nói rằng như vậy ít tốn tiền hơn ăn ngoài và cũng không phải chờ vì quán đông.\\n\\nMặt khác, cũng có người thích đi dạo bên ngoài trong giờ nghỉ trưa. Vì thế, công ty đã đặt hai lò vi sóng trong phòng nghỉ và đang xem xét thay đổi giờ nghỉ trưa để đáp ứng những người muốn ra ngoài ăn.",
+    "passage_jp": "私の会社では、昼休みは１２時から１時までと決まっています。以前は、社員の多くが近くの店へ昼ご飯を食べに行っていましたが、最近は会社に弁当を持ってくる人が増えました。理由を聞くと、外で食べるよりお金がかからないし、店が混んでいて待つこともないからだそうです。\n\n一方で、昼休みに外を歩くことを楽しみにしている人もいます。そのため、会社は休憩室に電子レンジを二台置き、外で食べたい人のために昼休みの時間を変えることも検討しています。",
+    "translation_vi": "Ở công ty tôi, giờ nghỉ trưa được quy định từ 12 giờ đến 1 giờ. Trước đây, nhiều nhân viên thường đến các quán gần công ty ăn trưa, nhưng gần đây số người mang cơm hộp đến công ty tăng lên. Khi hỏi lý do, họ nói rằng như vậy ít tốn tiền hơn ăn ngoài và cũng không phải chờ vì quán đông.\n\nMặt khác, cũng có người thích đi dạo bên ngoài trong giờ nghỉ trưa. Vì thế, công ty đã đặt hai lò vi sóng trong phòng nghỉ và đang xem xét thay đổi giờ nghỉ trưa để đáp ứng những người muốn ra ngoài ăn.",
     "questions": [
       {
         "question": "最近、会社に弁当を持ってくる人が増えたのはなぜですか。",
@@ -119,8 +119,8 @@
     "id": 3,
     "level": "N3",
     "title": "駅前の新しい自転車置き場",
-    "passage_jp": "駅の前には、以前から自転車を置く場所がありましたが、いつもいっぱいで、歩道に自転車を止める人もいました。そこで市は、駅から少し離れた場所に新しい自転車置き場を作りました。駅までは歩いて五分ほどかかりますが、料金は今までの場所より安くなっています。\\n\\n新しい場所を使う人を増やすため、市は最初の一か月を無料にしました。利用した人からは「少し遠いが、広くて安心して止められる」という意見が出ています。",
-    "translation_vi": "Trước nhà ga vốn đã có chỗ để xe đạp, nhưng lúc nào cũng kín chỗ và có người còn dựng xe trên vỉa hè. Vì vậy, thành phố đã xây một bãi để xe đạp mới ở nơi cách nhà ga một chút. Đi bộ từ đó đến ga mất khoảng 5 phút, nhưng phí rẻ hơn bãi cũ.\\n\\nĐể tăng số người sử dụng địa điểm mới, thành phố miễn phí trong tháng đầu tiên. Người đã sử dụng nhận xét rằng tuy hơi xa nhưng bãi rộng và có thể yên tâm gửi xe.",
+    "passage_jp": "駅の前には、以前から自転車を置く場所がありましたが、いつもいっぱいで、歩道に自転車を止める人もいました。そこで市は、駅から少し離れた場所に新しい自転車置き場を作りました。駅までは歩いて五分ほどかかりますが、料金は今までの場所より安くなっています。\n\n新しい場所を使う人を増やすため、市は最初の一か月を無料にしました。利用した人からは「少し遠いが、広くて安心して止められる」という意見が出ています。",
+    "translation_vi": "Trước nhà ga vốn đã có chỗ để xe đạp, nhưng lúc nào cũng kín chỗ và có người còn dựng xe trên vỉa hè. Vì vậy, thành phố đã xây một bãi để xe đạp mới ở nơi cách nhà ga một chút. Đi bộ từ đó đến ga mất khoảng 5 phút, nhưng phí rẻ hơn bãi cũ.\n\nĐể tăng số người sử dụng địa điểm mới, thành phố miễn phí trong tháng đầu tiên. Người đã sử dụng nhận xét rằng tuy hơi xa nhưng bãi rộng và có thể yên tâm gửi xe.",
     "questions": [
       {
         "question": "市が新しい自転車置き場を作ったのはなぜですか。",
@@ -177,8 +177,8 @@
     "id": 4,
     "level": "N3",
     "title": "料理教室のお知らせ",
-    "passage_jp": "来週の土曜日に、地域センターで外国料理の教室を開きます。今回はベトナム料理の春巻きを作ります。料理が初めての人でも参加できますが、申し込みが必要です。参加したい人は、今週の金曜日までに地域センターへ電話してください。\\n\\n材料はこちらで用意しますので、エプロンだけ持ってきてください。参加費は一人五百円です。小学生は保護者と一緒に参加してください。",
-    "translation_vi": "Thứ Bảy tuần sau, trung tâm cộng đồng sẽ tổ chức lớp học nấu món ăn nước ngoài. Lần này mọi người sẽ làm món nem cuốn Việt Nam. Người chưa từng nấu ăn cũng có thể tham gia, nhưng cần đăng ký. Ai muốn tham gia hãy gọi điện đến trung tâm cộng đồng trước thứ Sáu tuần này.\\n\\nNguyên liệu sẽ được chuẩn bị sẵn, vì vậy chỉ cần mang tạp dề. Phí tham gia là 500 yên mỗi người. Học sinh tiểu học hãy tham gia cùng người giám hộ.",
+    "passage_jp": "来週の土曜日に、地域センターで外国料理の教室を開きます。今回はベトナム料理の春巻きを作ります。料理が初めての人でも参加できますが、申し込みが必要です。参加したい人は、今週の金曜日までに地域センターへ電話してください。\n\n材料はこちらで用意しますので、エプロンだけ持ってきてください。参加費は一人五百円です。小学生は保護者と一緒に参加してください。",
+    "translation_vi": "Thứ Bảy tuần sau, trung tâm cộng đồng sẽ tổ chức lớp học nấu món ăn nước ngoài. Lần này mọi người sẽ làm món nem cuốn Việt Nam. Người chưa từng nấu ăn cũng có thể tham gia, nhưng cần đăng ký. Ai muốn tham gia hãy gọi điện đến trung tâm cộng đồng trước thứ Sáu tuần này.\n\nNguyên liệu sẽ được chuẩn bị sẵn, vì vậy chỉ cần mang tạp dề. Phí tham gia là 500 yên mỗi người. Học sinh tiểu học hãy tham gia cùng người giám hộ.",
     "questions": [
       {
         "question": "料理教室に参加したい人は、いつまでに何をしますか。",
@@ -235,8 +235,8 @@
     "id": 5,
     "level": "N3",
     "title": "忘れ物を減らすために",
-    "passage_jp": "私はよく家に物を忘れてしまいます。特に、急いで出かけるときは、傘や財布を忘れることがあります。そこで、寝る前に次の日に必要な物をかばんに入れておくことにしました。また、玄関のドアに小さな紙を貼り、そこに「鍵、財布、携帯電話」と書いています。\\n\\nこの方法を始めてから、忘れ物が少なくなりました。準備に少し時間はかかりますが、朝になって慌てることがなくなったので、続けていこうと思います。",
-    "translation_vi": "Tôi thường quên đồ ở nhà. Đặc biệt, khi ra ngoài vội vàng, tôi có thể quên ô hoặc ví. Vì vậy, tôi quyết định cho những đồ cần dùng vào túi từ tối hôm trước. Ngoài ra, tôi dán một mảnh giấy nhỏ lên cửa ra vào và viết lên đó: chìa khóa, ví, điện thoại.\\n\\nTừ khi bắt đầu cách này, số lần quên đồ đã giảm. Việc chuẩn bị mất một chút thời gian, nhưng vì buổi sáng không còn phải cuống cuồng nữa nên tôi định tiếp tục làm như vậy.",
+    "passage_jp": "私はよく家に物を忘れてしまいます。特に、急いで出かけるときは、傘や財布を忘れることがあります。そこで、寝る前に次の日に必要な物をかばんに入れておくことにしました。また、玄関のドアに小さな紙を貼り、そこに「鍵、財布、携帯電話」と書いています。\n\nこの方法を始めてから、忘れ物が少なくなりました。準備に少し時間はかかりますが、朝になって慌てることがなくなったので、続けていこうと思います。",
+    "translation_vi": "Tôi thường quên đồ ở nhà. Đặc biệt, khi ra ngoài vội vàng, tôi có thể quên ô hoặc ví. Vì vậy, tôi quyết định cho những đồ cần dùng vào túi từ tối hôm trước. Ngoài ra, tôi dán một mảnh giấy nhỏ lên cửa ra vào và viết lên đó: chìa khóa, ví, điện thoại.\n\nTừ khi bắt đầu cách này, số lần quên đồ đã giảm. Việc chuẩn bị mất một chút thời gian, nhưng vì buổi sáng không còn phải cuống cuồng nữa nên tôi định tiếp tục làm như vậy.",
     "questions": [
       {
         "question": "筆者は忘れ物を減らすために、何をしていますか。",
@@ -293,8 +293,8 @@
     "id": 6,
     "level": "N3",
     "title": "公園の清掃活動",
-    "passage_jp": "日曜日の朝、私たちの町では公園をきれいにする活動を行っています。参加する人は、朝九時に公園の入り口に集まり、ごみを拾ったり、落ちた葉を集めたりします。道具は町が用意するので、特別な物を持ってくる必要はありません。\\n\\n先月は雨のため中止になりましたが、今月は予定どおり行うことになりました。子どもも大人も参加できます。活動の後には、参加者に飲み物が配られます。",
-    "translation_vi": "Sáng Chủ nhật, thị trấn chúng tôi tổ chức hoạt động làm sạch công viên. Người tham gia tập trung ở lối vào công viên lúc 9 giờ sáng, nhặt rác và gom lá rụng. Thị trấn chuẩn bị dụng cụ nên không cần mang theo đồ đặc biệt.\\n\\nTháng trước hoạt động bị hủy vì trời mưa, nhưng tháng này sẽ được tổ chức theo đúng kế hoạch. Trẻ em và người lớn đều có thể tham gia. Sau hoạt động, người tham gia sẽ được phát đồ uống.",
+    "passage_jp": "日曜日の朝、私たちの町では公園をきれいにする活動を行っています。参加する人は、朝九時に公園の入り口に集まり、ごみを拾ったり、落ちた葉を集めたりします。道具は町が用意するので、特別な物を持ってくる必要はありません。\n\n先月は雨のため中止になりましたが、今月は予定どおり行うことになりました。子どもも大人も参加できます。活動の後には、参加者に飲み物が配られます。",
+    "translation_vi": "Sáng Chủ nhật, thị trấn chúng tôi tổ chức hoạt động làm sạch công viên. Người tham gia tập trung ở lối vào công viên lúc 9 giờ sáng, nhặt rác và gom lá rụng. Thị trấn chuẩn bị dụng cụ nên không cần mang theo đồ đặc biệt.\n\nTháng trước hoạt động bị hủy vì trời mưa, nhưng tháng này sẽ được tổ chức theo đúng kế hoạch. Trẻ em và người lớn đều có thể tham gia. Sau hoạt động, người tham gia sẽ được phát đồ uống.",
     "questions": [
       {
         "question": "公園の清掃活動に参加する人は、何時にどこへ行きますか。",
@@ -346,5 +346,875 @@
       4
     ],
     "notes_vi": "Từ vựng: 清掃活動 (hoạt động vệ sinh), 落ちた葉 (lá rụng), 中止 (hủy bỏ)."
+  },
+  {
+    "id": 7,
+    "level": "N3",
+    "title": "新しい仕事の研修",
+    "passage_jp": "新入社員の研修は、今まで本社で三日間行っていました。しかし、今年からは仕事の内容に合わせて、最初の二日間を本社で勉強し、三日目はそれぞれの職場で先輩と一緒に仕事をすることになりました。研修で学んだことをすぐに実際の仕事で試せるようにするためです。研修の日程は、入社する人にメールで知らせます。都合が悪い場合は、メールを受け取ってから一週間以内に人事部へ連絡してください。",
+    "translation_vi": "Chương trình đào tạo nhân viên mới trước đây diễn ra ba ngày tại trụ sở chính. Từ năm nay, hai ngày đầu học tại trụ sở, ngày thứ ba thực hành cùng người đi trước tại nơi làm việc. Mục đích là áp dụng ngay điều đã học. Lịch sẽ được gửi qua email; nếu không thuận tiện, hãy liên hệ phòng nhân sự trong vòng một tuần sau khi nhận thư.",
+    "questions": [
+      {
+        "question": "今年の研修は、どのように変わりましたか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "三日間すべて職場で行う。"
+          },
+          {
+            "index": 2,
+            "text": "二日間本社で学び、三日目は職場で実習する。"
+          },
+          {
+            "index": 3,
+            "text": "先輩が本社に来て教える。"
+          },
+          {
+            "index": 4,
+            "text": "研修を受ける必要がなくなった。"
+          }
+        ],
+        "explanation_vi": "Năm nay hai ngày đầu học ở trụ sở, ngày thứ ba thực hành tại nơi làm việc."
+      },
+      {
+        "question": "研修の日程は、どうやって知らされますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "電話で知らせる。"
+          },
+          {
+            "index": 2,
+            "text": "会社の掲示板だけに出す。"
+          },
+          {
+            "index": 3,
+            "text": "入社後に自分で調べる。"
+          },
+          {
+            "index": 4,
+            "text": "メールで知らせる。"
+          }
+        ],
+        "explanation_vi": "Lịch đào tạo được thông báo bằng email."
+      }
+    ],
+    "answer_key": [
+      2,
+      4
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 8,
+    "level": "N3",
+    "title": "雨の日のバス",
+    "passage_jp": "この町では、雨の日になるとバスを利用する人が増え、いつもより道が混雑します。そのため、バスが予定より遅れることがあります。バス会社は、遅れを少なくするため、来月から朝の時間帯に二台のバスを増やすことにしました。また、バスの現在地をスマートフォンで確認できるサービスも始めます。利用するには、専用のアプリを入れる必要があります。",
+    "translation_vi": "Ở thị trấn này, ngày mưa có nhiều người đi xe buýt hơn nên đường đông và xe có thể trễ. Để giảm chậm trễ, từ tháng sau công ty xe buýt tăng thêm hai xe vào buổi sáng. Họ cũng bắt đầu dịch vụ xem vị trí xe buýt trên điện thoại; cần cài ứng dụng riêng để sử dụng.",
+    "questions": [
+      {
+        "question": "雨の日にバスが遅れることがあるのはなぜですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "運転手が少ないから。"
+          },
+          {
+            "index": 2,
+            "text": "バスの料金が高いから。"
+          },
+          {
+            "index": 3,
+            "text": "利用者が増えて道が混むから。"
+          },
+          {
+            "index": 4,
+            "text": "バス停が遠いから。"
+          }
+        ],
+        "explanation_vi": "Ngày mưa nhiều người đi xe buýt, khiến đường đông nên xe có thể trễ."
+      },
+      {
+        "question": "新しいサービスを使うには、何が必要ですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "専用のアプリを入れる。"
+          },
+          {
+            "index": 2,
+            "text": "会社に電話する。"
+          },
+          {
+            "index": 3,
+            "text": "新しいバスカードを買う。"
+          },
+          {
+            "index": 4,
+            "text": "市役所で申し込む。"
+          }
+        ],
+        "explanation_vi": "Muốn xem vị trí xe buýt phải cài ứng dụng chuyên dụng."
+      }
+    ],
+    "answer_key": [
+      3,
+      1
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 9,
+    "level": "N3",
+    "title": "アルバイトの連絡",
+    "passage_jp": "アルバイト先の店長から、来週のシフトについて連絡がありました。私は水曜日に働く予定でしたが、その日は大学の試験があるため、別の日に変えてもらえないか相談しました。店長は、木曜日なら人が足りないので助かると言いました。私は木曜日の午後なら働けると伝え、シフトを変更してもらいました。変更した内容は、店の連絡ノートにも書いておくことになっています。",
+    "translation_vi": "Quản lý cửa hàng liên hệ về ca làm tuần sau. Tôi dự định làm thứ Tư nhưng hôm đó có kỳ thi ở trường nên hỏi có thể đổi ngày không. Quản lý nói thứ Năm đang thiếu người. Tôi báo có thể làm chiều thứ Năm và được đổi ca. Nội dung thay đổi cũng phải ghi vào sổ liên lạc của cửa hàng.",
+    "questions": [
+      {
+        "question": "筆者は、なぜシフトを変えてもらいましたか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "店長に頼まれたから。"
+          },
+          {
+            "index": 2,
+            "text": "水曜日に大学の試験があるから。"
+          },
+          {
+            "index": 3,
+            "text": "木曜日に予定ができたから。"
+          },
+          {
+            "index": 4,
+            "text": "店が休みになるから。"
+          }
+        ],
+        "explanation_vi": "Tác giả xin đổi ca vì thứ Tư có kỳ thi ở trường."
+      },
+      {
+        "question": "変更したシフトについて、何をする必要がありますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "大学に電話する。"
+          },
+          {
+            "index": 2,
+            "text": "新しい人を探す。"
+          },
+          {
+            "index": 3,
+            "text": "店の連絡ノートに書く。"
+          },
+          {
+            "index": 4,
+            "text": "給料を先に受け取る。"
+          }
+        ],
+        "explanation_vi": "Ca làm mới cần được ghi vào sổ liên lạc của cửa hàng."
+      }
+    ],
+    "answer_key": [
+      2,
+      3
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 10,
+    "level": "N3",
+    "title": "健康診断のお知らせ",
+    "passage_jp": "会社では、毎年六月に健康診断を行っています。今年は検査を受ける人が多いため、二日間に分けて実施します。自分の検査日を確認し、当日は朝食を食べずに来てください。水は飲んでもかまいません。仕事の都合で指定された日に来られない人は、今月二十日までに総務課へ申し出てください。",
+    "translation_vi": "Công ty tổ chức khám sức khỏe định kỳ vào tháng Sáu hằng năm. Năm nay số người khám đông nên chia thành hai ngày. Hãy kiểm tra ngày khám của mình và đến mà không ăn sáng. Có thể uống nước. Ai không thể đến ngày được chỉ định vì công việc thì báo phòng hành chính trước ngày 20 tháng này.",
+    "questions": [
+      {
+        "question": "健康診断の日、朝はどうすればいいですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "朝食を食べず、水は飲んでもよい。"
+          },
+          {
+            "index": 2,
+            "text": "水も食べ物も取ってはいけない。"
+          },
+          {
+            "index": 3,
+            "text": "いつもどおり朝食を食べる。"
+          },
+          {
+            "index": 4,
+            "text": "昼食を食べてから来る。"
+          }
+        ],
+        "explanation_vi": "Ngày khám không ăn sáng nhưng được uống nước."
+      },
+      {
+        "question": "指定された日に来られない人は、どうしますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "来月まで待つ。"
+          },
+          {
+            "index": 2,
+            "text": "同僚に代わりに受けてもらう。"
+          },
+          {
+            "index": 3,
+            "text": "当日に電話する。"
+          },
+          {
+            "index": 4,
+            "text": "二十日までに総務課へ連絡する。"
+          }
+        ],
+        "explanation_vi": "Nếu không đến được ngày đã định, phải báo phòng hành chính trước ngày 20."
+      }
+    ],
+    "answer_key": [
+      1,
+      4
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 11,
+    "level": "N3",
+    "title": "町のイベント",
+    "passage_jp": "駅前の広場で、今度の日曜日に小さな音楽イベントが開かれます。入場は無料ですが、席の数に限りがあるため、座って聞きたい人は事前にウェブサイトから申し込んでください。申し込みをしなくても立って聞くことはできます。雨の場合は、駅の近くにある市民ホールで行います。場所が変わるときは、当日の朝にウェブサイトで知らせます。",
+    "translation_vi": "Chủ nhật tới có sự kiện âm nhạc nhỏ tại quảng trường trước ga. Vào cửa miễn phí nhưng số ghế có hạn, ai muốn ngồi nghe cần đăng ký trước trên website. Không đăng ký vẫn có thể đứng nghe. Nếu mưa, sự kiện chuyển vào hội trường công dân gần ga. Nếu đổi địa điểm, thông báo trên website vào sáng hôm đó.",
+    "questions": [
+      {
+        "question": "座ってイベントを聞きたい人は、どうすればいいですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "当日、駅前で席を探す。"
+          },
+          {
+            "index": 2,
+            "text": "ウェブサイトから前もって申し込む。"
+          },
+          {
+            "index": 3,
+            "text": "市民ホールに電話する。"
+          },
+          {
+            "index": 4,
+            "text": "料金を払って席を買う。"
+          }
+        ],
+        "explanation_vi": "Muốn có chỗ ngồi cần đăng ký trước qua website."
+      },
+      {
+        "question": "雨が降った場合、どこで行いますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "駅のホーム。"
+          },
+          {
+            "index": 2,
+            "text": "公園の中。"
+          },
+          {
+            "index": 3,
+            "text": "駅近くの市民ホール。"
+          },
+          {
+            "index": 4,
+            "text": "主催者の会社。"
+          }
+        ],
+        "explanation_vi": "Nếu trời mưa, sự kiện tổ chức tại hội trường công dân gần ga."
+      }
+    ],
+    "answer_key": [
+      2,
+      3
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 12,
+    "level": "N3",
+    "title": "忘れた傘",
+    "passage_jp": "駅の忘れ物センターには、毎日たくさんの傘が届けられます。傘を探している人は、色や形だけでなく、持ち手の特徴も伝えると見つかりやすくなります。忘れ物は三か月間保管されますが、食べ物など一部の物はその日のうちに処分されます。傘を受け取るときは、本人確認ができるものを持ってセンターへ来てください。",
+    "translation_vi": "Mỗi ngày có nhiều ô được chuyển đến quầy đồ thất lạc ở nhà ga. Người tìm ô nên mô tả không chỉ màu sắc, hình dáng mà cả đặc điểm tay cầm để dễ tìm. Đồ thất lạc được giữ trong ba tháng, nhưng một số thứ như thức ăn sẽ bị xử lý ngay trong ngày. Khi nhận ô, hãy mang theo giấy tờ xác minh danh tính.",
+    "questions": [
+      {
+        "question": "傘を探すとき、何を伝えるとよいですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "買った店の名前だけ。"
+          },
+          {
+            "index": 2,
+            "text": "忘れた時間だけ。"
+          },
+          {
+            "index": 3,
+            "text": "駅を利用した回数。"
+          },
+          {
+            "index": 4,
+            "text": "色や形、持ち手の特徴。"
+          }
+        ],
+        "explanation_vi": "Nên mô tả màu, hình dáng và đặc điểm tay cầm của ô."
+      },
+      {
+        "question": "傘を受け取るとき、何が必要ですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "本人確認ができるもの。"
+          },
+          {
+            "index": 2,
+            "text": "傘を買ったときのレシート。"
+          },
+          {
+            "index": 3,
+            "text": "友達からの手紙。"
+          },
+          {
+            "index": 4,
+            "text": "駅の定期券だけ。"
+          }
+        ],
+        "explanation_vi": "Khi nhận lại ô cần giấy tờ xác minh danh tính."
+      }
+    ],
+    "answer_key": [
+      4,
+      1
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 13,
+    "level": "N3",
+    "title": "料理の写真",
+    "passage_jp": "料理が好きな友人は、作った料理の写真を毎日インターネットに載せています。最初は自分の記録のためでしたが、見た人から作り方を質問されるようになり、説明も書くようになりました。最近では、写真を見て実際に料理を作ったというメッセージも届きます。友人は、写真をきれいに撮ることより、誰でも作れるように材料や手順を分かりやすく伝えることが大切だと考えています。",
+    "translation_vi": "Người bạn thích nấu ăn đăng ảnh món mình làm lên mạng mỗi ngày. Ban đầu chỉ để lưu lại, nhưng sau khi được hỏi cách nấu, bạn ấy bắt đầu viết thêm hướng dẫn. Gần đây còn nhận được tin nhắn từ người đã xem ảnh và nấu thử. Bạn ấy cho rằng quan trọng hơn ảnh đẹp là giải thích nguyên liệu và các bước dễ hiểu để ai cũng làm được.",
+    "questions": [
+      {
+        "question": "友人が料理の説明を書くようになったのはなぜですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "写真を撮る仕事を始めたから。"
+          },
+          {
+            "index": 2,
+            "text": "見た人から作り方を聞かれたから。"
+          },
+          {
+            "index": 3,
+            "text": "料理の材料が高くなったから。"
+          },
+          {
+            "index": 4,
+            "text": "毎日違う店へ行くから。"
+          }
+        ],
+        "explanation_vi": "Bạn viết hướng dẫn vì người xem hỏi cách làm món ăn."
+      },
+      {
+        "question": "友人が一番大切だと考えていることは何ですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "高い材料を使うこと。"
+          },
+          {
+            "index": 2,
+            "text": "写真を専門家のように撮ること。"
+          },
+          {
+            "index": 3,
+            "text": "作り方を誰にでも分かりやすく伝えること。"
+          },
+          {
+            "index": 4,
+            "text": "短い文章だけを書くこと。"
+          }
+        ],
+        "explanation_vi": "Bạn coi trọng việc truyền đạt nguyên liệu và cách làm dễ hiểu."
+      }
+    ],
+    "answer_key": [
+      2,
+      3
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 14,
+    "level": "N3",
+    "title": "図書館の改修",
+    "passage_jp": "中央図書館は、利用する人を増やすため、来月から一階の一部を改修します。工事中も二階と三階は通常どおり利用できますが、一階の新聞コーナーと子ども向けの部屋は使えません。新聞は二階の臨時コーナーで読むことができます。工事は約三週間で終わる予定です。",
+    "translation_vi": "Thư viện trung tâm sẽ cải tạo một phần tầng một từ tháng sau để thu hút thêm người dùng. Trong thời gian thi công, tầng hai và ba vẫn hoạt động bình thường, nhưng khu báo và phòng trẻ em ở tầng một không sử dụng được. Báo có thể đọc tại khu tạm thời ở tầng hai. Công trình dự kiến hoàn thành trong khoảng ba tuần.",
+    "questions": [
+      {
+        "question": "工事中、使えない場所はどこですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "二階と三階。"
+          },
+          {
+            "index": 2,
+            "text": "図書館の入り口。"
+          },
+          {
+            "index": 3,
+            "text": "一階の新聞コーナーと子ども向けの部屋。"
+          },
+          {
+            "index": 4,
+            "text": "すべての階。"
+          }
+        ],
+        "explanation_vi": "Trong lúc sửa chữa, khu báo và phòng trẻ em ở tầng một bị đóng."
+      },
+      {
+        "question": "新聞を読みたい人は、どこへ行けばいいですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "二階の臨時コーナー。"
+          },
+          {
+            "index": 2,
+            "text": "三階の会議室。"
+          },
+          {
+            "index": 3,
+            "text": "近くの学校。"
+          },
+          {
+            "index": 4,
+            "text": "一階の受付。"
+          }
+        ],
+        "explanation_vi": "Muốn đọc báo hãy đến khu tạm thời ở tầng hai."
+      }
+    ],
+    "answer_key": [
+      3,
+      1
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 15,
+    "level": "N3",
+    "title": "新しい勉強方法",
+    "passage_jp": "日本語を勉強している私は、以前、単語を何度もノートに書いて覚えていました。しかし、書くだけでは、時間がたつと忘れてしまうことが多くありました。そこで、最近は覚えた単語を使って短い文を作り、次の日にもう一度見直すようにしています。少し時間はかかりますが、単語の使い方も分かるようになり、前より覚えやすくなりました。",
+    "translation_vi": "Trước đây tôi học tiếng Nhật bằng cách viết từ mới nhiều lần vào vở. Tuy nhiên, chỉ viết thôi thì sau một thời gian thường quên. Gần đây tôi dùng từ đã học để đặt câu ngắn rồi xem lại vào ngày hôm sau. Cách này tốn thêm chút thời gian nhưng giúp hiểu cách dùng từ và nhớ dễ hơn trước.",
+    "questions": [
+      {
+        "question": "筆者は最近、どのように単語を勉強していますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "単語を一度だけ読む。"
+          },
+          {
+            "index": 2,
+            "text": "覚えた単語で文を作り、次の日に見直す。"
+          },
+          {
+            "index": 3,
+            "text": "毎日同じ単語を百回書く。"
+          },
+          {
+            "index": 4,
+            "text": "友達に全部覚えてもらう。"
+          }
+        ],
+        "explanation_vi": "Tác giả đặt câu bằng từ mới rồi ôn lại vào ngày hôm sau."
+      },
+      {
+        "question": "新しい方法を使って、どうなりましたか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "勉強する時間がなくなった。"
+          },
+          {
+            "index": 2,
+            "text": "漢字を書かなくなった。"
+          },
+          {
+            "index": 3,
+            "text": "単語の意味を忘れやすくなった。"
+          },
+          {
+            "index": 4,
+            "text": "使い方が分かり、前より覚えやすくなった。"
+          }
+        ],
+        "explanation_vi": "Nhờ đó hiểu cách dùng và nhớ từ dễ hơn."
+      }
+    ],
+    "answer_key": [
+      2,
+      4
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 16,
+    "level": "N3",
+    "title": "電車のマナー",
+    "passage_jp": "電車の中で携帯電話を使うことについて、会社では新しい案内を出しました。通話は周りの人の迷惑になるため、これまでどおり控えてください。一方、メッセージを読んだり送ったりすることは禁止しませんが、音が出ない設定にし、画面の明るさにも気をつけてほしいと書かれています。みんなが気持ちよく利用できるよう、周囲への配慮を忘れないことが大切です。",
+    "translation_vi": "Công ty đường sắt đưa ra hướng dẫn mới về việc dùng điện thoại trên tàu. Vì gọi điện làm phiền người xung quanh nên vẫn cần hạn chế như trước. Mặt khác, đọc và gửi tin nhắn không bị cấm, nhưng cần tắt âm và chú ý độ sáng màn hình. Điều quan trọng là quan tâm đến người xung quanh để mọi người cùng sử dụng thoải mái.",
+    "questions": [
+      {
+        "question": "電車の中で通話について、どうするように言っていますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "大きな声で話す。"
+          },
+          {
+            "index": 2,
+            "text": "短い通話なら何度でもよい。"
+          },
+          {
+            "index": 3,
+            "text": "これまでどおり控える。"
+          },
+          {
+            "index": 4,
+            "text": "駅に着いてからも話し続ける。"
+          }
+        ],
+        "explanation_vi": "Vẫn cần hạn chế gọi điện trên tàu."
+      },
+      {
+        "question": "メッセージを使うとき、何に気をつけますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "音を出さず、画面の明るさにも注意する。"
+          },
+          {
+            "index": 2,
+            "text": "必ず電話で返事をする。"
+          },
+          {
+            "index": 3,
+            "text": "画面を一番明るくする。"
+          },
+          {
+            "index": 4,
+            "text": "周りの人に見せる。"
+          }
+        ],
+        "explanation_vi": "Khi nhắn tin cần tắt âm và chú ý độ sáng màn hình."
+      }
+    ],
+    "answer_key": [
+      3,
+      1
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 17,
+    "level": "N3",
+    "title": "花を育てる",
+    "passage_jp": "マンションのベランダで花を育て始めてから、朝起きるのが楽しみになりました。以前は、仕事が忙しいと休日も家で過ごすことが多かったのですが、今は花に水をやるために毎朝ベランダへ出ます。植物の変化を見ていると、小さなことにも気づくようになりました。花を育てることは、部屋をきれいにするだけでなく、生活のリズムを整えるきっかけにもなっています。",
+    "translation_vi": "Từ khi bắt đầu trồng hoa ở ban công căn hộ, tôi thấy vui khi thức dậy vào buổi sáng. Trước đây, khi bận việc tôi thường ở nhà cả ngày nghỉ, nhưng giờ sáng nào cũng ra ban công tưới hoa. Quan sát sự thay đổi của cây khiến tôi chú ý hơn đến những điều nhỏ bé. Trồng hoa không chỉ làm căn phòng đẹp hơn mà còn giúp điều chỉnh nhịp sinh hoạt.",
+    "questions": [
+      {
+        "question": "花を育て始めてから、筆者の生活はどう変わりましたか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "毎朝ベランダに出るようになった。"
+          },
+          {
+            "index": 2,
+            "text": "仕事を辞めた。"
+          },
+          {
+            "index": 3,
+            "text": "休日に旅行するようになった。"
+          },
+          {
+            "index": 4,
+            "text": "花を売る仕事を始めた。"
+          }
+        ],
+        "explanation_vi": "Tác giả bắt đầu ra ban công mỗi sáng để tưới hoa."
+      },
+      {
+        "question": "筆者は花を育てることにどんな意味があると考えていますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "お金をかせぐ方法。"
+          },
+          {
+            "index": 2,
+            "text": "部屋を広くする方法だけ。"
+          },
+          {
+            "index": 3,
+            "text": "忙しくなる原因。"
+          },
+          {
+            "index": 4,
+            "text": "生活のリズムを整えるきっかけ。"
+          }
+        ],
+        "explanation_vi": "Trồng hoa giúp điều chỉnh nhịp sinh hoạt, không chỉ làm đẹp phòng."
+      }
+    ],
+    "answer_key": [
+      1,
+      4
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 18,
+    "level": "N3",
+    "title": "会議の資料",
+    "passage_jp": "明日の会議で使う資料は、今日の午後三時までに共有フォルダーへ入れてください。紙で配る必要はありません。会議に参加する人は、自分のパソコンやタブレットで資料を確認してください。資料を修正した場合は、ファイル名の最後に更新した日付を付けることになっています。分からないことがあれば、会議の担当者に連絡してください。",
+    "translation_vi": "Tài liệu dùng trong cuộc họp ngày mai hãy đưa vào thư mục chia sẻ trước 3 giờ chiều nay. Không cần phát bản giấy. Người tham gia hãy xem tài liệu trên máy tính hoặc máy tính bảng của mình. Nếu chỉnh sửa tài liệu, cần thêm ngày cập nhật vào cuối tên tệp. Nếu có điều chưa rõ, hãy liên hệ người phụ trách cuộc họp.",
+    "questions": [
+      {
+        "question": "資料はいつまでにどこへ入れますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "明日の朝、会議室へ持っていく。"
+          },
+          {
+            "index": 2,
+            "text": "今日の午後三時までに共有フォルダーへ入れる。"
+          },
+          {
+            "index": 3,
+            "text": "今日の夜、担当者に郵送する。"
+          },
+          {
+            "index": 4,
+            "text": "会議の後で印刷する。"
+          }
+        ],
+        "explanation_vi": "Tài liệu phải được đưa vào thư mục chia sẻ trước 3 giờ chiều nay."
+      },
+      {
+        "question": "資料を修正したとき、何をしますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "ファイルを削除する。"
+          },
+          {
+            "index": 2,
+            "text": "紙に印刷して配る。"
+          },
+          {
+            "index": 3,
+            "text": "ファイル名の最後に更新日を付ける。"
+          },
+          {
+            "index": 4,
+            "text": "別のフォルダーに移す。"
+          }
+        ],
+        "explanation_vi": "Khi sửa cần thêm ngày cập nhật vào cuối tên tệp."
+      }
+    ],
+    "answer_key": [
+      2,
+      3
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 19,
+    "level": "N3",
+    "title": "地域の日本語教室",
+    "passage_jp": "地域センターでは、外国から来た人のために日本語教室を開いています。授業は毎週火曜日の夜に行われ、参加費は無料です。初めて参加する人は、授業が始まる十五分前に受付へ来てください。教科書は必要ありませんが、筆記用具を持ってくるようにしてください。子どもを連れて参加することもできます。",
+    "translation_vi": "Trung tâm cộng đồng mở lớp tiếng Nhật cho người đến từ nước ngoài. Lớp học diễn ra tối thứ Ba hằng tuần và miễn phí. Người tham gia lần đầu hãy đến quầy tiếp nhận trước giờ học 15 phút. Không cần sách giáo khoa nhưng hãy mang dụng cụ viết. Có thể đưa trẻ em đi cùng.",
+    "questions": [
+      {
+        "question": "日本語教室について、正しいものはどれですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "毎週土曜日の朝に行われる。"
+          },
+          {
+            "index": 2,
+            "text": "参加費を払う必要がある。"
+          },
+          {
+            "index": 3,
+            "text": "教科書を必ず買う。"
+          },
+          {
+            "index": 4,
+            "text": "子どもを連れて行ってもよい。"
+          }
+        ],
+        "explanation_vi": "Có thể đưa trẻ em đến cùng khi tham gia lớp."
+      },
+      {
+        "question": "初めて参加する人は、どうすればいいですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "授業の十五分前に受付へ行く。"
+          },
+          {
+            "index": 2,
+            "text": "前の日に電話で試験を受ける。"
+          },
+          {
+            "index": 3,
+            "text": "教科書を借りに行く。"
+          },
+          {
+            "index": 4,
+            "text": "授業の後に申し込む。"
+          }
+        ],
+        "explanation_vi": "Người lần đầu cần đến quầy trước giờ học 15 phút."
+      }
+    ],
+    "answer_key": [
+      4,
+      1
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 20,
+    "level": "N3",
+    "title": "買い物の工夫",
+    "passage_jp": "最近、私は買い物に行く前に、冷蔵庫の中を確認してから必要な物をメモするようにしています。以前は、安いからという理由で同じ物を買ってしまい、使い切れないことがありました。メモを作るようになってから、無駄な買い物が減り、食べ物を捨てることも少なくなりました。買い物の時間も短くなったので、この習慣を続けたいと思います。",
+    "translation_vi": "Gần đây trước khi đi mua sắm, tôi kiểm tra tủ lạnh rồi ghi lại những thứ cần mua. Trước kia vì thấy rẻ nên tôi mua trùng đồ và có khi không dùng hết. Từ khi lập danh sách, việc mua sắm lãng phí giảm và cũng ít phải bỏ thức ăn hơn. Thời gian mua sắm ngắn lại nên tôi muốn duy trì thói quen này.",
+    "questions": [
+      {
+        "question": "筆者は買い物の前に何をしていますか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "店の広告を全部読む。"
+          },
+          {
+            "index": 2,
+            "text": "友達に買う物を決めてもらう。"
+          },
+          {
+            "index": 3,
+            "text": "冷蔵庫を確認して必要な物を書く。"
+          },
+          {
+            "index": 4,
+            "text": "安い物を先に買う。"
+          }
+        ],
+        "explanation_vi": "Tác giả kiểm tra tủ lạnh và ghi danh sách đồ cần mua trước khi đi."
+      },
+      {
+        "question": "メモを作るようになって、どうなりましたか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "買い物に時間がかかるようになった。"
+          },
+          {
+            "index": 2,
+            "text": "無駄な買い物や食品を捨てることが減った。"
+          },
+          {
+            "index": 3,
+            "text": "冷蔵庫を使わなくなった。"
+          },
+          {
+            "index": 4,
+            "text": "食べ物を多く買うようになった。"
+          }
+        ],
+        "explanation_vi": "Mua sắm lãng phí và việc bỏ thức ăn giảm đi."
+      }
+    ],
+    "answer_key": [
+      3,
+      2
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
+  },
+  {
+    "id": 21,
+    "level": "N3",
+    "title": "公園のベンチ",
+    "passage_jp": "公園に新しいベンチが設置されました。以前のベンチは古くなり、座るところが壊れているものもあったためです。新しいベンチは、子どもからお年寄りまで使いやすい高さにしてあります。また、雨が降ってもぬれにくいように、屋根のある場所に置かれました。市は、ベンチの近くにごみ箱も設置する予定です。",
+    "translation_vi": "Công viên đã lắp ghế băng mới vì ghế cũ xuống cấp, có chiếc bị hỏng chỗ ngồi. Ghế mới có chiều cao dễ sử dụng cho cả trẻ em và người cao tuổi. Chúng được đặt ở nơi có mái che để ít bị ướt khi mưa. Thành phố dự định đặt thêm thùng rác gần ghế.",
+    "questions": [
+      {
+        "question": "新しいベンチを置いたのはなぜですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "公園を広くするため。"
+          },
+          {
+            "index": 2,
+            "text": "古いベンチが壊れていたから。"
+          },
+          {
+            "index": 3,
+            "text": "子どもが遊べなくなったから。"
+          },
+          {
+            "index": 4,
+            "text": "木を全部切ったから。"
+          }
+        ],
+        "explanation_vi": "Ghế cũ đã xuống cấp và có chiếc bị hỏng nên được thay mới."
+      },
+      {
+        "question": "新しいベンチについて、正しいものはどれですか。",
+        "options": [
+          {
+            "index": 1,
+            "text": "雨にぬれにくい場所に置かれている。"
+          },
+          {
+            "index": 2,
+            "text": "大人しか使えない高さである。"
+          },
+          {
+            "index": 3,
+            "text": "ごみ箱の中に置かれている。"
+          },
+          {
+            "index": 4,
+            "text": "公園の外に移された。"
+          }
+        ],
+        "explanation_vi": "Ghế mới đặt dưới mái che để ít bị mưa ướt."
+      }
+    ],
+    "answer_key": [
+      2,
+      1
+    ],
+    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI."
   }
 ]

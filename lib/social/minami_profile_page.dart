@@ -31,8 +31,8 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
       final file = await FilePicker.pickFile(type: FileType.image);
       if (file == null) return;
       final bytes = await file.readAsBytes();
-      if (bytes.isEmpty || bytes.length > 10 * 1024 * 1024) {
-        throw Exception('Chọn ảnh hợp lệ, tối đa 10 MB.');
+      if (bytes.isEmpty || bytes.length > 50 * 1024 * 1024) {
+        throw Exception('Chọn ảnh hợp lệ, tối đa 50 MB.');
       }
       if (!mounted) return;
       setState(() { busy = true; error = null; });

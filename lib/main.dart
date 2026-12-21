@@ -479,6 +479,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   Widget _buildKanjiGridView() {
     final totalCount = _countByTypeInCurrentLevel('kanji');
     return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       itemCount: _foundWords.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3,
@@ -1476,22 +1478,10 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                       ),
                       if (_foundWords.isNotEmpty)
                         if (_selectedType == 'kanji' && _isKanjiGridMode)
-                          SliverPadding(
-                            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
-                            sliver: SliverGrid(
-                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 3,
-                                crossAxisSpacing: 8,
-                                mainAxisSpacing: 8,
-                                childAspectRatio: 0.92,
-                              ),
-                              delegate: SliverChildBuilderDelegate(
-                                (context, index) {
-                                  final item = _foundWords[index];
-                                  return _buildKanjiGridCard(item);
-                                },
-                                childCount: _foundWords.length,
-                              ),
+                          SliverToBoxAdapter(
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+                              child: _buildKanjiGridView(),
                             ),
                           )
                         else

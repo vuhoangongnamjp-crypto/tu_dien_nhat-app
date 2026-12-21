@@ -89,15 +89,15 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
       ]),
       body: ListView(children: [
         if (busy) const LinearProgressIndicator(),
-        Stack(clipBehavior: Clip.none, children: [
-          SizedBox(height: 180, width: double.infinity, child: photo(profile['cover_url']?.toString())),
-          Positioned(right: 12, bottom: 12, child: FilledButton.tonalIcon(onPressed: busy ? null : () => changePhoto('cover_url'), icon: const Icon(Icons.camera_alt), label: const Text('Ảnh bìa'))),
-          Positioned(left: 20, bottom: -44, child: Stack(children: [
+        Stack(children: [
+          SizedBox(height: 224, width: double.infinity, child: Align(alignment: Alignment.topCenter, child: SizedBox(height: 180, width: double.infinity, child: photo(profile['cover_url']?.toString())))),
+          Positioned(right: 12, top: 128, child: FilledButton.tonalIcon(onPressed: busy ? null : () => changePhoto('cover_url'), icon: const Icon(Icons.camera_alt), label: const Text('Ảnh bìa'))),
+          Positioned(left: 20, top: 136, child: Stack(children: [
             Container(width: 96, height: 96, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 4)), child: ClipOval(child: photo(profile['avatar_url']?.toString(), avatar: true))),
             Positioned(right: 0, bottom: 0, child: IconButton.filled(onPressed: busy ? null : () => changePhoto('avatar_url'), icon: const Icon(Icons.camera_alt, size: 18))),
           ])),
         ]),
-        Padding(padding: const EdgeInsets.fromLTRB(20, 54, 20, 20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(padding: const EdgeInsets.fromLTRB(20, 10, 20, 20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
           Text('JLPT: ${profile['jlpt_level'] ?? 'N5'}'),
           const SizedBox(height: 16),

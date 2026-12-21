@@ -175,8 +175,37 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    try {
+      return _buildDictionary(context);
+    } catch (error, stack) {
+      debugPrint('MINAMI dictionary build error: $error\n$stack');
+      return Scaffold(
+        appBar: AppBar(title: const Text('Từ điển MINAMI')),
+        body: Center(child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const Text('Không thể hiển thị từ điển. Vui lòng thử lại.'),
+            const SizedBox(height: 12),
+            ElevatedButton(onPressed: () => setState(() {}), child: const Text('Thử lại')),
+            TextButton(onPressed: () => Navigator.of(context).maybePop(), child: const Text('Quay lại')),
+          ]),
+        )),
+      );
+    }
+  }
+
+  Widget _buildDictionary(BuildContext context) {
     final results = _results;
-    final recent = _history.map(_byId).whereType<DictionaryRecord>().take(8).toList();
+    final recent = <DictionaryRecord>[];
+    if (_history.isNotEmpty) {
+      final wanted = _history.take(8).toSet();
+      final byId = <String, DictionaryRecord>{};
+      for (final entry in widget.entries) {
+        final id = _id(entry);
+        if (wanted.contains(id)) byId[id] = entry;
+      }
+      recent.addAll(_history.take(8).map((id) => byId[id]).whereType<DictionaryRecord>());
+    }
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
       appBar: AppBar(

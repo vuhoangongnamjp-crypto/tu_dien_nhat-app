@@ -1232,6 +1232,107 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                         ),
                         const SizedBox(height: 10),
                       ],
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final cardWidth = constraints.maxWidth > 720
+                              ? (constraints.maxWidth - 12) / 2
+                              : constraints.maxWidth;
+                          return Wrap(
+                            spacing: 12,
+                            runSpacing: 10,
+                            children: [
+                              SizedBox(
+                                width: cardWidth,
+                                child: Card(
+                                  margin: EdgeInsets.zero,
+                                  clipBehavior: Clip.antiAlias,
+                                  child: InkWell(
+                                    onTap: () => Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => const Minami3DStudioScreen(),
+                                      ),
+                                    ),
+                                    child: Ink(
+                                      decoration: const BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: [Color(0xFF963D43), Color(0xFF592D35)],
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                        ),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(16),
+                                        child: Row(
+                                          children: [
+                                            const Icon(Icons.view_in_ar_rounded, color: Colors.white, size: 38),
+                                            const SizedBox(width: 12),
+                                            const Expanded(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text('MINAMI 3D STUDIO', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                                                  SizedBox(height: 4),
+                                                  Text('Biến ảnh kỷ niệm thành mô hình 3D • Sắp ra mắt', style: TextStyle(color: Colors.white, fontSize: 12.5, height: 1.35)),
+                                                ],
+                                              ),
+                                            ),
+                                            const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 16),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: cardWidth,
+                                child: Card(
+                                  margin: EdgeInsets.zero,
+                                  clipBehavior: Clip.antiAlias,
+                                  child: InkWell(
+                                    onTap: () {
+                                      TtsReader.stop();
+                                      setState(() {
+                                        _selectedLevel = 'Cuộc sống Nhật Bản';
+                                        _selectedType = 'life';
+                                      });
+                                      _applyFilters();
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.all(16),
+                                      decoration: const BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: [Color(0xFFFFF1E8), Color(0xFFFFE4D6)],
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                        ),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          const Icon(Icons.travel_explore_rounded, color: Color(0xFF9A3412), size: 38),
+                                          const SizedBox(width: 12),
+                                          const Expanded(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text('CUỘC SỐNG NHẬT BẢN', style: TextStyle(color: Color(0xFF7C2D12), fontWeight: FontWeight.bold, fontSize: 16)),
+                                                SizedBox(height: 4),
+                                                Text('SIM, nhà ở, giao thông, bằng lái và kinh nghiệm thực tế', style: TextStyle(color: Color(0xFF7C2D12), fontSize: 12.5, height: 1.35)),
+                                              ],
+                                            ),
+                                          ),
+                                          const Icon(Icons.arrow_forward_ios, color: Color(0xFF9A3412), size: 16),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 10),
                       TextField(
                         controller: _searchController,
                         onChanged: (_) {

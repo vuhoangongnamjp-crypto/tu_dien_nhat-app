@@ -126275,7 +126275,7 @@ if(m==null){s=1
 break}s=8
 return A.n(m.oB(),$async$o2)
 case 8:l=c
-if(J.bm(l)===0||J.bm(l)>10485760){h=A.bE("Ch\u1ecdn \u1ea3nh h\u1ee3p l\u1ec7, t\u1ed1i \u0111a 10 MB.")
+if(J.bm(l)===0||J.bm(l)>52428800){h=A.bE("Ch\u1ecdn \u1ea3nh h\u1ee3p l\u1ec7, t\u1ed1i \u0111a 50 MB.")
 throw A.f(h)}if(n.c==null){s=1
 break}n.L(new A.aQy(n))
 h=n.d

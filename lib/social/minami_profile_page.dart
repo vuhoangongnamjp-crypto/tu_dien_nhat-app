@@ -1,0 +1,104 @@
+import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
+import 'supabase_social_service.dart';
+
+class MinamiProfilePage extends StatefulWidget {
+  const MinamiProfilePage({super.key});
+  @override
+  State<MinamiProfilePage> createState() => _MinamiProfilePageState();
+}
+
+class _MinamiProfilePageState extends State<MinamiProfilePage> {
+  final service = SupabaseSocialService.instance;
+  Map<String, dynamic> profile = {};
+  bool busy = true;
+  String? error;
+  @override
+  void initState() { super.initState(); load(); }
+  Future<void> load() async {
+    try {
+      final uid = service.currentUser?.id;
+      if (uid == null) throw Exception('Vui lòng đăng nhập.');
+      final row = await service.client!.from('profiles').select().eq('id', uid).maybeSingle();
+      if (mounted) setState(() { profile = row ?? {}; busy = false; error = null; });
+    } catch (e) {
+      if (mounted) setState(() { busy = false; error = e.toString(); });
+    }
+  }
+  Future<void> changePhoto(String field) async {
+    if (busy) return;
+    try {
+      final result = await FilePicker.platform.pickFiles(type: FileType.image, withData: true);
+      if (result == null) return;
+      final file = result.files.single;
+      final bytes = file.bytes;
+      if (bytes == null || bytes.isEmpty || bytes.length > 10 * 1024 * 1024) {
+        throw Exception('Chọn ảnh hợp lệ, tối đa 10 MB.');
+      }
+      if (!mounted) return;
+      setState(() { busy = true; error = null; });
+      final uid = service.currentUser?.id;
+      if (uid == null) throw Exception('Vui lòng đăng nhập.');
+      final url = await service.uploadFile(bytes: bytes, fileName: file.name, folder: 'images');
+      await service.client!.from('profiles').update({field: url}).eq('id', uid);
+      await load();
+    } catch (e) {
+      if (mounted) setState(() { busy = false; error = 'Không lưu được ảnh: $e'; });
+    }
+  }
+  Future<void> editBio() async {
+    final ctrl = TextEditingController(text: profile['bio']?.toString() ?? '');
+    final value = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
+      title: const Text('Giới thiệu bản thân'),
+      content: TextField(controller: ctrl, maxLines: 3, maxLength: 300),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Hủy')),
+        TextButton(onPressed: () => Navigator.pop(ctx, ctrl.text.trim()), child: const Text('Lưu')),
+      ],
+    ));
+    ctrl.dispose();
+    if (value == null || !mounted) return;
+    setState(() => busy = true);
+    try {
+      final uid = service.currentUser?.id;
+      if (uid == null) throw Exception('Vui lòng đăng nhập.');
+      await service.client!.from('profiles').update({'bio': value}).eq('id', uid);
+      await load();
+    } catch (e) {
+      if (mounted) setState(() { busy = false; error = e.toString(); });
+    }
+  }
+  Widget photo(String? url, {bool avatar = false}) {
+    final fallback = ColoredBox(color: const Color(0xFFE7D7D7), child: Center(child: Icon(avatar ? Icons.person : Icons.landscape, size: avatar ? 48 : 64, color: const Color(0xFF963D43))));
+    if (url == null || url.isEmpty) return fallback;
+    return Image.network(url, fit: BoxFit.cover, errorBuilder: (_, __, ___) => fallback);
+  }
+  @override
+  Widget build(BuildContext context) {
+    final user = service.currentUser;
+    final name = profile['display_name']?.toString() ?? user?.userMetadata?['full_name']?.toString() ?? 'Học viên MINAMI';
+    return Scaffold(
+      appBar: AppBar(title: const Text('Trang cá nhân')),
+      body: ListView(children: [
+        if (busy) const LinearProgressIndicator(),
+        Stack(clipBehavior: Clip.none, children: [
+          SizedBox(height: 180, width: double.infinity, child: photo(profile['cover_url']?.toString())),
+          Positioned(right: 12, bottom: 12, child: FilledButton.tonalIcon(onPressed: busy ? null : () => changePhoto('cover_url'), icon: const Icon(Icons.camera_alt), label: const Text('Ảnh bìa'))),
+          Positioned(left: 20, bottom: -44, child: Stack(children: [
+            Container(width: 96, height: 96, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 4)), child: ClipOval(child: photo(profile['avatar_url']?.toString(), avatar: true))),
+            Positioned(right: 0, bottom: 0, child: IconButton.filled(onPressed: busy ? null : () => changePhoto('avatar_url'), icon: const Icon(Icons.camera_alt, size: 18))),
+          ])),
+        ]),
+        Padding(padding: const EdgeInsets.fromLTRB(20, 54, 20, 20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
+          Text('JLPT: ${profile['jlpt_level'] ?? 'N5'}'),
+          const SizedBox(height: 16),
+          Text(profile['bio']?.toString().isNotEmpty == true ? profile['bio'].toString() : 'Chưa có giới thiệu.'),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(onPressed: busy ? null : editBio, icon: const Icon(Icons.edit), label: const Text('Sửa giới thiệu')),
+          if (error != null) ...[Text(error!, style: const TextStyle(color: Colors.red)), TextButton(onPressed: busy ? null : load, child: const Text('Tải lại'))],
+        ])),
+      ]),
+    );
+  }
+}

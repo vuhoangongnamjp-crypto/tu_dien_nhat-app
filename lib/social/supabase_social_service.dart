@@ -337,7 +337,7 @@ class SupabaseSocialService {
   Future<List<Map<String, dynamic>>> fetchProfiles() async {
     final rows = await _requireClient
         .from('profiles')
-        .select('id, display_name, jlpt_level, bio')
+        .select('id, display_name, jlpt_level, bio, avatar_url')
         .order('display_name');
 
     return List<Map<String, dynamic>>.from(rows);

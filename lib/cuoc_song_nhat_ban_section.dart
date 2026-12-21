@@ -619,6 +619,29 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (_isExpanded) ...[
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 14),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFF7ED),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFFF3D5B5)),
+            ),
+            child: const Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.info_outline_rounded, color: Color(0xFF9A3412), size: 20),
+                SizedBox(width: 9),
+                Expanded(
+                  child: Text(
+                    'Một số bài hướng dẫn có chứa liên kết tiếp thị liên kết (affiliate). MINAMI có thể nhận hoa hồng nếu bạn đăng ký qua liên kết, không làm tăng chi phí của bạn. Hãy tự kiểm tra điều kiện và giá mới nhất trên trang nhà cung cấp.',
+                    style: TextStyle(fontSize: 12.5, height: 1.45, color: Color(0xFF7C2D12)),
+                  ),
+                ),
+              ],
+            ),
+          ),
           _buildLifeSupportActionsBar(context),
           _buildGuideCard(
             context: context,

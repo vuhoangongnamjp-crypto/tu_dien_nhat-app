@@ -1021,6 +1021,19 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         backgroundColor: const Color(0xFF963D43),
         foregroundColor: Colors.white,
         actions: [
+          if (_currentUser == null)
+            TextButton.icon(
+              onPressed: _googleLoginLoading ? null : _continueWithGoogle,
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+              ),
+              icon: const Icon(Icons.g_mobiledata, size: 27),
+              label: Text(
+                _googleLoginLoading ? 'Đang vào...' : 'Google',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
           PopupMenuButton<String>(
             tooltip: 'Tài khoản MINAMI',
             icon: Icon(_currentUser == null ? Icons.account_circle_outlined : Icons.account_circle),
@@ -1153,7 +1166,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                           ),
                                           SizedBox(height: 4),
                                           Text(
-                                            'Tạo tài khoản miễn phí để kết nối bạn học, nhắn tin và tìm người học tiếng Nhật quanh bạn.',
+                                            'Đăng nhập hoặc tạo tài khoản miễn phí bằng Google để lưu tiến độ, kết nối bạn học và tìm người học tiếng Nhật quanh bạn.',
                                             style: TextStyle(
                                               fontSize: 13,
                                               height: 1.4,
@@ -1180,12 +1193,12 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                     ),
                                     onPressed: _googleLoginLoading ? null : _continueWithGoogle,
                                     icon: const Icon(Icons.g_mobiledata, size: 30),
-                                    label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Tiếp tục với Google'),
+                                    label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Đăng nhập / đăng ký bằng Google'),
                                   ),
                                 ),
                                 const SizedBox(height: 6),
                                 const Text(
-                                  'Không cần tạo mật khẩu hay điền biểu mẫu. Dùng tài khoản Google để tham gia cộng đồng MINAMI.',
+                                  'Chỉ một lần nhấn với tài khoản Google. Từ điển và luyện JLPT vẫn sử dụng miễn phí kể cả khi chưa đăng nhập.',
                                   style: TextStyle(fontSize: 12, color: Color(0xFF80696A)),
                                 ),
                               ],

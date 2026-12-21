@@ -1151,10 +1151,14 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                 )
               : Container(
                   color: const Color(0xFFFAF8F6),
-                  padding: const EdgeInsets.all(12.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverPadding(
+                        padding: const EdgeInsets.all(12.0),
+                        sliver: SliverToBoxAdapter(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
                       if (_currentUser == null) ...[
                         Card(
                           elevation: 0,
@@ -1465,41 +1469,72 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Expanded(
-                        child: _foundWords.isNotEmpty
-                            ? (_selectedType == 'kanji' && _isKanjiGridMode)
-                                ? _buildKanjiGridView()
-                                : ListView.builder(
-                                    itemCount: _foundWords.length,
-                                    itemBuilder: (context, index) {
-                                      final item = _foundWords[index];
-                                      if (item['type'] == 'kanji') {
-                                        return _buildKanjiCard(
-                                            item, totalKanjiInLevel);
-                                      }
-                                      return _buildGeneralCard(item);
-                                    },
-                                  )
-                            : (_selectedType == 'life'
-                                ? SingleChildScrollView(
-                                    padding: const EdgeInsets.all(12),
-                                    child: CuocSongNhatBanSection(
-                                      initiallyExpanded: true,
-                                      currentUser: _currentUser,
-                                      onUserChanged: (user) {
-                                        if (mounted) {
-                                          setState(() => _currentUser = user);
-                                        }
-                                      },
-                                    ),
-                                  )
-                                : Center(
-                                    child: Text(
-                                      "Chưa có dữ liệu cho mục này ở cấp $_selectedLevel",
-                                      style: const TextStyle(fontSize: 16),
-                                    ),
-                                  )),
+
+                            ],
+                          ),
+                        ),
                       ),
+                      if (_foundWords.isNotEmpty)
+                        if (_selectedType == 'kanji' && _isKanjiGridMode)
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+                            sliver: SliverGrid(
+                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                crossAxisSpacing: 8,
+                                mainAxisSpacing: 8,
+                                childAspectRatio: 0.92,
+                              ),
+                              delegate: SliverChildBuilderDelegate(
+                                (context, index) {
+                                  final item = _foundWords[index];
+                                  return _buildKanjiGridCard(item);
+                                },
+                                childCount: _foundWords.length,
+                              ),
+                            ),
+                          )
+                        else
+                          SliverPadding(
+                            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+                            sliver: SliverList(
+                              delegate: SliverChildBuilderDelegate(
+                                (context, index) {
+                                  final item = _foundWords[index];
+                                  if (item['type'] == 'kanji') {
+                                    return _buildKanjiCard(item, totalKanjiInLevel);
+                                  }
+                                  return _buildGeneralCard(item);
+                                },
+                                childCount: _foundWords.length,
+                              ),
+                            ),
+                          )
+                      else if (_selectedType == 'life')
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+                            child: CuocSongNhatBanSection(
+                              initiallyExpanded: true,
+                              currentUser: _currentUser,
+                              onUserChanged: (user) {
+                                if (mounted) {
+                                  setState(() => _currentUser = user);
+                                }
+                              },
+                            ),
+                          ),
+                        )
+                      else
+                        SliverFillRemaining(
+                          hasScrollBody: false,
+                          child: Center(
+                            child: Text(
+                              "Chưa có dữ liệu cho mục này ở cấp $_selectedLevel",
+                              style: const TextStyle(fontSize: 16),
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),

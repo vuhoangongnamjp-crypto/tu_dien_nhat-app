@@ -28,7 +28,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
   Future<void> changePhoto(String field) async {
     if (busy) return;
     try {
-      final result = await FilePicker.platform.pickFiles(type: FileType.image, withData: true);
+      final result = await FilePicker.pickFiles(type: FileType.image, withData: true);
       if (result == null) return;
       final file = result.files.single;
       final bytes = file.bytes;

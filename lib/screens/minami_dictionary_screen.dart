@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,10 +26,12 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   List<DictionaryRecord> _generalResults = [];
   int _generalSearchToken = 0;
   static const _historyKey = 'minami_dictionary_history_v1';
+  static const _generalHistoryKey = 'minami_dictionary_general_history_v1';
   final _search = TextEditingController();
   String _level = 'Tất cả', _type = 'Tất cả', _view = 'Tất cả';
   Set<String> _favorites = {};
   List<String> _history = [];
+  Map<String, DictionaryRecord> _generalHistoryRecords = {};
   bool _ready = true; // Render the dictionary immediately; preferences load in the background.
   static const _levels = ['Tất cả', 'N5', 'N4', 'N3', 'N2', 'N1', 'Phổ thông'];
   static const _types = ['Tất cả', 'Kanji', 'Từ vựng', 'Ngữ pháp', 'Đọc hiểu'];
@@ -47,6 +50,11 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       setState(() {
         _favorites = (p.getStringList(_favoriteKey) ?? []).toSet();
         _history = p.getStringList(_historyKey) ?? [];
+        final savedGeneral = p.getString(_generalHistoryKey);
+        if (savedGeneral != null) {
+          final decoded = jsonDecode(savedGeneral) as Map<String, dynamic>;
+          _generalHistoryRecords = decoded.map((key, value) => MapEntry(key, Map<String, String>.from(value as Map)));
+        }
       });
     } catch (_) {
       // Search and dictionary browsing must remain available even if browser
@@ -165,6 +173,10 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     if (_history.length > 60) _history = _history.take(60).toList();
     final p = await SharedPreferences.getInstance();
     await p.setStringList(_historyKey, _history);
+    if (e['level'] == 'Phổ thông') {
+      _generalHistoryRecords[id] = Map<String, String>.from(e);
+      await p.setString(_generalHistoryKey, jsonEncode(_generalHistoryRecords));
+    }
     if (mounted) setState(() {});
   }
 
@@ -310,6 +322,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         final id = _id(entry);
         if (wanted.contains(id)) byId[id] = entry;
       }
+      byId.addAll(_generalHistoryRecords);
       recent.addAll(_history.take(8).map((id) => byId[id]).whereType<DictionaryRecord>());
     }
     return Scaffold(

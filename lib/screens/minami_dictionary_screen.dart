@@ -1,4 +1,8 @@
+import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../tts_reader.dart';
 
@@ -14,13 +18,23 @@ class MinamiDictionaryScreen extends StatefulWidget {
 class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   static const _brand = Color(0xFF963D43);
   static const _favoriteKey = 'minami_dictionary_favorites_v1';
+  static const _generalDictionaryUrl = 'https://raw.githubusercontent.com/bunchaway/tu-dien-nhat-viet/main/final.csv';
+  static String? _generalCsvCache;
+  Timer? _generalSearchTimer;
+  bool _generalLoading = false;
+  bool _generalLoaded = false;
+  String? _generalError;
+  List<DictionaryRecord> _generalResults = [];
+  int _generalSearchToken = 0;
   static const _historyKey = 'minami_dictionary_history_v1';
+  static const _generalHistoryKey = 'minami_dictionary_general_history_v1';
   final _search = TextEditingController();
   String _level = 'Tất cả', _type = 'Tất cả', _view = 'Tất cả';
   Set<String> _favorites = {};
   List<String> _history = [];
+  Map<String, DictionaryRecord> _generalHistoryRecords = {};
   bool _ready = true; // Render the dictionary immediately; preferences load in the background.
-  static const _levels = ['Tất cả', 'N5', 'N4', 'N3', 'N2', 'N1'];
+  static const _levels = ['Tất cả', 'N5', 'N4', 'N3', 'N2', 'N1', 'Phổ thông'];
   static const _types = ['Tất cả', 'Kanji', 'Từ vựng', 'Ngữ pháp', 'Đọc hiểu'];
 
   String _v(DictionaryRecord e, String k) => (e[k] ?? '').trim();
@@ -37,6 +51,11 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       setState(() {
         _favorites = (p.getStringList(_favoriteKey) ?? []).toSet();
         _history = p.getStringList(_historyKey) ?? [];
+        final savedGeneral = p.getString(_generalHistoryKey);
+        if (savedGeneral != null) {
+          final decoded = jsonDecode(savedGeneral) as Map<String, dynamic>;
+          _generalHistoryRecords = decoded.map((key, value) => MapEntry(key, Map<String, String>.from(value as Map)));
+        }
       });
     } catch (_) {
       // Search and dictionary browsing must remain available even if browser
@@ -45,7 +64,103 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   }
 
   @override
-  void dispose() { _search.dispose(); TtsReader.stop(); super.dispose(); }
+  void dispose() { _generalSearchTimer?.cancel(); _search.dispose(); TtsReader.stop(); super.dispose(); }
+
+  void _selectLevel(String value) {
+    setState(() {
+      _level = value;
+      _view = 'Tất cả';
+      if (value == 'Phổ thông') _type = 'Tất cả';
+      _generalResults = [];
+    });
+    if (value == 'Phổ thông') _loadGeneralDictionary();
+  }
+
+  void _onSearchChanged(String _) {
+    setState(() => _view = 'Tất cả');
+    if (_level == 'Phổ thông' && _generalLoaded) {
+      _generalSearchTimer?.cancel();
+      _generalSearchTimer = Timer(const Duration(milliseconds: 300), _runGeneralSearch);
+    }
+  }
+
+  Future<void> _loadGeneralDictionary() async {
+    if (_generalLoaded || _generalLoading) return;
+    if (_generalCsvCache != null) {
+      setState(() { _generalLoaded = true; _generalError = null; });
+      _runGeneralSearch();
+      return;
+    }
+    setState(() { _generalLoading = true; _generalError = null; });
+    try {
+      final response = await http.get(Uri.parse(_generalDictionaryUrl));
+      if (response.statusCode != 200) {
+        throw Exception('Máy chủ dữ liệu trả về mã ${response.statusCode}');
+      }
+      _generalCsvCache = response.body;
+      if (!mounted) return;
+      setState(() { _generalLoaded = true; _generalLoading = false; });
+      _runGeneralSearch();
+    } catch (error) {
+      if (!mounted) return;
+      setState(() { _generalLoading = false; _generalError = error.toString(); });
+    }
+  }
+
+  Future<void> _runGeneralSearch() async {
+    final csv = _generalCsvCache;
+    final query = _search.text.trim().toLowerCase();
+    final token = ++_generalSearchToken;
+    if (csv == null || query.isEmpty) {
+      if (mounted) setState(() => _generalResults = []);
+      return;
+    }
+    final found = <DictionaryRecord>[];
+    final fields = <String>[];
+    var field = StringBuffer();
+    var quoted = false;
+    var i = 0;
+    void finishRow() {
+      fields.add(field.toString());
+      field = StringBuffer();
+      if (fields.length >= 2) {
+        final word = fields[0].trim();
+        final meaning = fields[1].trim();
+        if (word.isNotEmpty && (word.toLowerCase().contains(query) || meaning.toLowerCase().contains(query))) {
+          found.add(<String, String>{
+            'level': 'Phổ thông', 'type': 'vocab', 'kanji': word,
+            'hiragana': '', 'romaji': '', 'meaning': meaning, 'example': '',
+          });
+        }
+      }
+      fields.clear();
+    }
+    while (i < csv.length && found.length < 100) {
+      final ch = csv[i];
+      if (quoted) {
+        if (ch == '"') {
+          if (i + 1 < csv.length && csv[i + 1] == '"') { field.write('"'); i++; }
+          else { quoted = false; }
+        } else { field.write(ch); }
+      } else if (ch == '"' && field.isEmpty) {
+        quoted = true;
+      } else if (ch == ',') {
+        fields.add(field.toString()); field = StringBuffer();
+      } else if (ch == '\n') {
+        finishRow();
+      } else if (ch != '\r') {
+        field.write(ch);
+      }
+      i++;
+      if (i % 100000 == 0) {
+        await Future<void>.delayed(Duration.zero);
+        if (!mounted || token != _generalSearchToken) return;
+      }
+    }
+    if (i >= csv.length && found.length < 100 && (field.isNotEmpty || fields.isNotEmpty)) finishRow();
+    if (!mounted || token != _generalSearchToken) return;
+    setState(() => _generalResults = found);
+  }
 
   Future<void> _toggleFavorite(DictionaryRecord e) async {
     final id = _id(e);
@@ -60,6 +175,10 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     if (_history.length > 60) _history = _history.take(60).toList();
     final p = await SharedPreferences.getInstance();
     await p.setStringList(_historyKey, _history);
+    if (e['level'] == 'Phổ thông') {
+      _generalHistoryRecords[id] = Map<String, String>.from(e);
+      await p.setString(_generalHistoryKey, jsonEncode(_generalHistoryRecords));
+    }
     if (mounted) setState(() {});
   }
 
@@ -73,6 +192,10 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   }
 
   List<DictionaryRecord> get _results {
+    if (_level == 'Phổ thông') {
+      if (_view == 'Yêu thích') return _generalHistoryRecords.values.where((e) => _favorites.contains(_id(e))).toList();
+      return _generalResults;
+    }
     final q = _search.text.trim().toLowerCase();
     return widget.entries.where((e) {
       final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
@@ -204,6 +327,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         final id = _id(entry);
         if (wanted.contains(id)) byId[id] = entry;
       }
+      byId.addAll(_generalHistoryRecords);
       recent.addAll(_history.take(8).map((id) => byId[id]).whereType<DictionaryRecord>());
     }
     return Scaffold(
@@ -220,7 +344,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         Padding(
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
           child: TextField(
-            controller: _search, onChanged: (_) => setState(() => _view = 'Tất cả'),
+            controller: _search, onChanged: _onSearchChanged,
             decoration: InputDecoration(
               hintText: 'Nhập Kanji, Hiragana, Romaji hoặc nghĩa tiếng Việt...',
               prefixIcon: const Icon(Icons.search, color: _brand),
@@ -233,20 +357,41 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
           ),
         ),
         SizedBox(height: 42, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12),
-          children: _levels.map((v) => Padding(padding: const EdgeInsets.only(right: 7), child: ChoiceChip(label: Text(v), selected: _level == v, onSelected: (_) => setState(() => _level = v)))).toList())),
+          children: _levels.map((v) => Padding(padding: const EdgeInsets.only(right: 7), child: ChoiceChip(label: Text(v), selected: _level == v, onSelected: (_) => _selectLevel(v)))).toList())),
+        if (_level == 'Phổ thông') Padding(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+          child: Row(children: [
+            if (_generalLoading) ...[
+              const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+              const SizedBox(width: 8),
+              const Expanded(child: Text('Đang tải kho từ điển phổ thông…', style: TextStyle(fontSize: 12))),
+            ] else if (_generalError != null) ...[
+              const Icon(Icons.cloud_off, size: 17, color: Colors.redAccent),
+              const SizedBox(width: 6),
+              Expanded(child: Text('Không tải được dữ liệu: $_generalError', style: const TextStyle(fontSize: 11))),
+              TextButton(onPressed: _loadGeneralDictionary, child: const Text('Thử lại')),
+            ] else if (!_generalLoaded) ...[
+              const Expanded(child: Text('Kho từ điển Nhật–Việt phổ thông', style: TextStyle(fontSize: 12))),
+              TextButton(onPressed: _loadGeneralDictionary, child: const Text('Tải dữ liệu')),
+            ] else ...[
+              const Expanded(child: Text('Dữ liệu Bunchaway · CC BY-SA 4.0 · Nhập từ khóa để tra', style: TextStyle(fontSize: 11))),
+              TextButton(onPressed: () => launchUrl(Uri.parse('https://github.com/bunchaway/tu-dien-nhat-viet'), mode: LaunchMode.externalApplication), child: const Text('Nguồn')),
+            ],
+          ]),
+        ),
         SizedBox(height: 42, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12),
           children: _types.map((v) => Padding(padding: const EdgeInsets.only(right: 7), child: ChoiceChip(label: Text(v), selected: _type == v, onSelected: (_) => setState(() => _type = v)))).toList())),
         Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 8), child: Row(children: [
           Expanded(child: Text(
             _view == 'Yêu thích' ? 'TỪ ĐÃ LƯU (${_favorites.length})' :
-            _view == 'Lịch sử' ? 'TRA CỨU GẦN ĐÂY' : 'KẾT QUẢ (${results.length}${results.length == 300 ? '+' : ''})',
+            _view == 'Lịch sử' ? 'TRA CỨU GẦN ĐÂY' : _level == 'Phổ thông' ? 'KẾT QUẢ PHỔ THÔNG (${results.length}${results.length == 100 ? '+' : ''})' : 'KẾT QUẢ (${results.length}${results.length == 300 ? '+' : ''})',
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: _brand))),
           if (_view != 'Tất cả') TextButton(onPressed: () => setState(() => _view = 'Tất cả'), child: const Text('Xóa bộ lọc')),
         ])),
         Expanded(child: _view == 'Lịch sử'
           ? recent.isEmpty ? const Center(child: Text('Chưa có lịch sử tra cứu.'))
             : ListView(padding: const EdgeInsets.fromLTRB(12, 0, 12, 16), children: recent.map(_entryCard).toList())
-          : results.isEmpty ? const Center(child: Text('Không tìm thấy kết quả phù hợp. Thử từ khóa khác nhé!'))
+          : results.isEmpty ? Center(child: Text(_level == 'Phổ thông' && _search.text.trim().isEmpty ? 'Nhập từ khóa tiếng Nhật hoặc tiếng Việt để tra cứu.' : 'Không tìm thấy kết quả phù hợp. Thử từ khóa khác nhé!'))
             : ListView.builder(padding: const EdgeInsets.fromLTRB(12, 0, 12, 16), itemCount: results.length, itemBuilder: (_, i) => _entryCard(results[i]))),
         if (_view == 'Tất cả' && _search.text.trim().isEmpty && recent.isNotEmpty)
           Padding(padding: const EdgeInsets.fromLTRB(14, 0, 14, 10), child: Align(alignment: Alignment.centerLeft,

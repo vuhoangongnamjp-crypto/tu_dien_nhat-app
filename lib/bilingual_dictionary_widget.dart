@@ -6,6 +6,7 @@ class BilingualEntry {
   final String category; // 'kanji' | 'vocab'
   final String japanese;
   final String reading;
+  final String romaji;
   final String vietnamese;
   final String? exampleJa;
   final String? exampleVi;
@@ -15,6 +16,7 @@ class BilingualEntry {
     this.category = 'vocab',
     required this.japanese,
     required this.reading,
+    this.romaji = '',
     required this.vietnamese,
     this.exampleJa,
     this.exampleVi,
@@ -45,6 +47,8 @@ class BilingualDictionaryWidget extends StatefulWidget {
 class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
   String _selectedLevel = 'ALL';
   String _selectedCategory = 'all'; // 'all' | 'kanji' | 'vocab'
+  final TextEditingController _searchController = TextEditingController();
+  String _searchQuery = '';
 
   static const List<String> _levels = ['ALL', 'N5', 'N4', 'N3', 'N2', 'N1'];
 
@@ -64,6 +68,7 @@ class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
 
   @override
   void dispose() {
+    _searchController.dispose();
     TtsReader.stop();
     super.dispose();
   }
@@ -74,7 +79,15 @@ class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
           _selectedLevel == 'ALL' || e.level.toUpperCase() == _selectedLevel;
       final matchCat = _selectedCategory == 'all' ||
           e.category.toLowerCase() == _selectedCategory;
-      return matchLevel && matchCat;
+      final keyword = _searchQuery.trim().toLowerCase();
+      final matchSearch = keyword.isEmpty ||
+          e.japanese.toLowerCase().contains(keyword) ||
+          e.reading.toLowerCase().contains(keyword) ||
+          e.romaji.toLowerCase().contains(keyword) ||
+          e.vietnamese.toLowerCase().contains(keyword) ||
+          (e.exampleJa ?? '').toLowerCase().contains(keyword) ||
+          (e.exampleVi ?? '').toLowerCase().contains(keyword);
+      return matchLevel && matchCat && matchSearch;
     }).toList();
   }
 
@@ -110,6 +123,8 @@ class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
         final jaSpeech = _japaneseSpeechFor(item);
 
         return Card(
+          color: Colors.white,
+          surfaceTintColor: Colors.transparent,
           elevation: 1,
           child: Padding(
             padding: const EdgeInsets.all(12),
@@ -213,7 +228,7 @@ class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
                     width: double.infinity,
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest,
+                      color: const Color(0xFFF3F5F8),
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Column(
@@ -276,7 +291,57 @@ class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
                   ),
               ],
             ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _searchController,
+              onChanged: (value) {
+                TtsReader.stop();
+                setState(() => _searchQuery = value);
+              },
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: 'Tìm Kanji, Hiragana, Romaji hoặc nghĩa tiếng Việt...',
+                hintStyle: const TextStyle(color: Color(0xFF858B96), fontSize: 14),
+                prefixIcon: const Icon(Icons.search, color: Color(0xFF963D43)),
+                suffixIcon: _searchQuery.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Xóa tìm kiếm',
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() => _searchQuery = '');
+                        },
+                        icon: const Icon(Icons.close),
+                      ),
+                filled: true,
+                fillColor: Colors.white,
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: Color(0xFFE2E5EA)),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: Color(0xFFE2E5EA)),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: Color(0xFF963D43), width: 1.6),
+                ),
+              ),
+            ),
             const SizedBox(height: 8),
+            Text(
+              'Tìm thấy ${items.length} / ${widget.entries.length} mục',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: const Color(0xFF667085),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 10),
             Wrap(
               spacing: 6,
               runSpacing: 6,

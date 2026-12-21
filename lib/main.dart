@@ -279,6 +279,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         category: w['type'] ?? 'vocab',
         japanese: w['kanji'] ?? '',
         reading: w['hiragana'] ?? '',
+        romaji: w['romaji'] ?? '',
         vietnamese: w['meaning'] ?? '',
         exampleJa: ex.isNotEmpty && _hasJapaneseChars(ex) ? ex : null,
       );
@@ -300,7 +301,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                 backgroundColor: Colors.redAccent,
                 foregroundColor: Colors.white,
               ),
-              body: Padding(
+              body: Container(
+                color: const Color(0xFFF7F7F5),
                 padding: const EdgeInsets.all(12),
                 child: BilingualDictionaryWidget(
                   entries: entries,

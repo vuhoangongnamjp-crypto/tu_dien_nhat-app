@@ -15,9 +15,11 @@ import 'social/supabase_social_service.dart';
 
 typedef WordItem = Map<String, String>;
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await SupabaseSocialService.initialize();
+
+  // Render the dictionary immediately. A slow or unavailable Supabase
+  // initialization must never leave the Flutter web page on a blank screen.
   runApp(const JapaneseDictionaryApp());
 }
 
@@ -99,7 +101,12 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     });
 
     _loadDictionaryData();
-    _syncAuthenticatedProfile();
+
+    // Initialize account services after the UI is already visible.
+    // Keep the dictionary usable even if the network service is slow.
+    SupabaseSocialService.initialize().then((_) {
+      if (mounted) _syncAuthenticatedProfile();
+    });
   }
 
   void _syncAuthenticatedProfile() {

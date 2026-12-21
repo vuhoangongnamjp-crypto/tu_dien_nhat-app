@@ -779,33 +779,53 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 'Giai đoạn 1 (第1段階) • 仮免許 • Giai đoạn 2 (第2段階) • 本免許 / 運転免許証',
             title: 'Lộ trình học & thi bằng lái xe 合宿免許 tại Nhật',
             subtitle:
-                'Chi tiết các bước từ chuẩn bị giấy tờ, học lý thuyết/thực hành, thi bằng giả định (仮免許) tới bằng chính thức (本免許) và đăng ký 合宿免許.',
+                'Bài hướng dẫn dành cho người Việt muốn học bằng lái theo hình thức 合宿免許: hiểu cách học tập trung, chuẩn bị giấy tờ, chọn trường, dự trù chi phí và các bước từ 仮免許 đến bằng chính thức.',
             buttonLabel: 'Mở trang đăng ký 合宿免許 ngay',
             url: _gasshukuUrl,
             prepItems: const [
               _BilingualReadSegment(
-                jaText: '在留カードと視力確認・スケジュール準備',
-                viText:
-                    'Chuẩn bị thẻ cư trú còn hạn & đúng địa chỉ, thị lực đạt chuẩn và quỹ thời gian học phù hợp.',
+                jaText: '合宿免許とは？短期間で教習所に通い、宿泊しながら免許取得を目指すプランです。',
+                viText: '合宿免許 là hình thức học lái xe tập trung: học viên ở tại hoặc gần trường dạy lái, học lý thuyết và thực hành theo lịch dày trong một khoảng thời gian liên tục. Đây là lựa chọn đáng cân nhắc nếu bạn có thể nghỉ làm/nghỉ học trong thời gian khóa học.',
+              ),
+              _BilingualReadSegment(
+                jaText: '申込み前に在留カード・本人確認書類・住所・滞在可能期間を確認しましょう。',
+                viText: 'Trước khi đăng ký, hãy kiểm tra tư cách lưu trú, giấy tờ tùy thân, địa chỉ hiện tại và khoảng thời gian bạn có thể ở lại địa điểm học.',
+              ),
+              _BilingualReadSegment(
+                jaText: '料金には教習費・宿泊費・食事代などが含まれる場合があります。',
+                viText: 'Một số gói có thể bao gồm học phí, chỗ ở và bữa ăn; phạm vi bao gồm, phí phát sinh và điều kiện hoàn tiền tùy từng trường.',
               ),
             ],
             stepItems: const [
               _BilingualReadSegment(
-                jaText: '第1段階の学科・所内技能と仮免許試験',
-                viText:
-                    'Học lý thuyết/thực hành sa hình ở Giai đoạn 1 và thi bằng lái giả định (仮免許).',
+                jaText: '希望地域・入校日・部屋タイプ・予算を選びます。',
+                viText: 'Chọn khu vực, ngày nhập học, loại phòng và ngân sách. Nếu chưa tự tin tiếng Nhật, hãy hỏi trước trường về khả năng hỗ trợ học viên nước ngoài.',
               ),
               _BilingualReadSegment(
-                jaText: '第2段階の路上教習と本免許・運転免許証取得',
-                viText:
-                    'Lái xe đường trường ở Giai đoạn 2, thi sát hạch và nhận bằng lái xe chính thức (運転免許証).',
+                jaText: '申込条件・追加料金・キャンセル規定を確認して予約します。',
+                viText: 'Đọc kỹ điều kiện đăng ký, phí bổ sung, quy định hủy/đổi lịch và giấy tờ cần nộp trước khi xác nhận đặt chỗ.',
+              ),
+              _BilingualReadSegment(
+                jaText: '第1段階で学科・所内技能を学び、仮免許試験を受けます。',
+                viText: 'Giai đoạn 1 học luật giao thông và thực hành trong sân tập, sau đó tham gia kỳ thi lấy bằng tạm thời (仮免許).',
+              ),
+              _BilingualReadSegment(
+                jaText: '第2段階で路上教習を行い、卒業検定・本免許手続きへ進みます。',
+                viText: 'Giai đoạn 2 thực hành ngoài đường, thi tốt nghiệp tại trường rồi hoàn tất thủ tục thi/nhận bằng chính thức theo quy định.',
               ),
             ],
             tipItems: const [
               _BilingualReadSegment(
-                jaText: '左側通行と死角確認・一時停止を守りましょう',
-                viText:
-                    'Đi bên trái đường, bật xi-nhan sớm, quan sát điểm mù và kiểm tra điều kiện khóa học trực tiếp trên trang đăng ký.',
+                jaText: '最短日数は目安です。試験結果や延長条件によって変わることがあります。',
+                viText: 'Thời gian quảng cáo là dự kiến; có thể kéo dài nếu trượt bài thi, cần học bổ sung hoặc phát sinh ngày nghỉ.',
+              ),
+              _BilingualReadSegment(
+                jaText: '外国語サポート・教材の言語・試験言語を事前に確認してください。',
+                viText: 'Hỏi rõ ngôn ngữ giáo trình, ngôn ngữ thi, hỗ trợ tiếng Việt và yêu cầu trình độ tiếng Nhật. Không phải trường nào cũng có hỗ trợ giống nhau.',
+              ),
+              _BilingualReadSegment(
+                jaText: '最新の料金・空室・入校条件は申込先の公式情報で確認しましょう。',
+                viText: 'Giá, lịch còn chỗ, điều kiện độ tuổi/cư trú và chính sách hoàn tiền thay đổi theo trường và thời điểm. Hãy xác nhận trực tiếp trước khi thanh toán.',
               ),
             ],
           ),
@@ -818,33 +838,53 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 '新規 / MNP • SIMカード / eSIM • 本人確認 • Kích hoạt nhanh',
             title: 'Đăng ký SIM 楽天モバイル (Rakuten Mobile) tại Nhật',
             subtitle:
-                'Hướng dẫn từng bước cho người ít hoặc chưa biết tiếng Nhật: bật dịch trang, chuẩn bị giấy tờ, đăng ký số mới/MNP và kích hoạt SIM/eSIM.',
+                'Bài giới thiệu dành cho người Việt đang sống tại Nhật: tìm hiểu Rakuten Mobile, phân biệt SIM và eSIM, chuẩn bị giấy tờ, đăng ký số mới hoặc MNP và tự kiểm tra điều kiện trước khi ký hợp đồng.',
             buttonLabel: 'Mở trang đăng ký SIM 楽天モバイル ngay',
             url: _rakutenUrl,
             prepItems: const [
               _BilingualReadSegment(
-                jaText: '楽天アカウント・本人確認書類・お支払い方法の準備',
-                viText:
-                    'Chuẩn bị tài khoản Rakuten, giấy tờ tùy thân hợp lệ, máy SIMフリー/eSIM và phương thức thanh toán.',
+                jaText: '楽天モバイルは、スマートフォン向けの携帯電話サービスです。',
+                viText: 'Rakuten Mobile là nhà mạng di động tại Nhật. Người dùng có thể tìm hiểu gói cước, vùng phủ sóng, SIM vật lý và eSIM trên trang chính thức trước khi quyết định.',
+              ),
+              _BilingualReadSegment(
+                jaText: '在留カード・本人確認書類・支払い方法・対応端末を準備します。',
+                viText: 'Chuẩn bị thẻ cư trú/giấy tờ xác minh hợp lệ, phương thức thanh toán và kiểm tra điện thoại có hỗ trợ băng tần, SIM hoặc eSIM tương ứng.',
+              ),
+              _BilingualReadSegment(
+                jaText: '新しい電話番号を取得するか、MNPで現在の番号を引き継ぐか決めます。',
+                viText: 'Xác định bạn muốn đăng ký số mới hay chuyển mạng giữ số (MNP). Nếu chuyển mạng, hãy kiểm tra thông tin thuê bao hiện tại phải trùng khớp giấy tờ.',
               ),
             ],
             stepItems: const [
               _BilingualReadSegment(
-                jaText: '新規またはMNP・SIMカード/eSIMとプラン選択',
-                viText:
-                    'Mở trang đăng ký, bật dịch nếu cần, chọn số mới hoặc MNP, chọn SIM/eSIM và gói cước.',
+                jaText: '公式ページで料金プラン・通信エリア・注意事項を確認します。',
+                viText: 'Đọc kỹ giá cước, khu vực phủ sóng, điều kiện sử dụng và các khoản phí có thể phát sinh tại trang chính thức.',
               ),
               _BilingualReadSegment(
-                jaText: '本人確認書類のアップロードと開通手続き',
-                viText:
-                    'Nhập đúng họ tên/địa chỉ, tải ảnh xác thực rõ nét, kiểm tra ưu đãi và kích hoạt SIM/eSIM.',
+                jaText: 'SIMカードまたはeSIMを選び、契約者情報を入力します。',
+                viText: 'Chọn SIM vật lý hoặc eSIM, nhập họ tên, ngày sinh, địa chỉ và thông tin liên hệ chính xác theo giấy tờ.',
+              ),
+              _BilingualReadSegment(
+                jaText: '本人確認を完了し、申込み内容を送信します。',
+                viText: 'Hoàn tất xác minh danh tính, kiểm tra lại gói cước và toàn bộ thông tin trước khi gửi đơn đăng ký.',
+              ),
+              _BilingualReadSegment(
+                jaText: 'SIM到着またはeSIM開通後、案内に従って初期設定を行います。',
+                viText: 'Khi SIM được giao hoặc eSIM sẵn sàng, làm theo hướng dẫn kích hoạt, cài đặt APN nếu cần và thử gọi/nhắn tin/dữ liệu di động.',
               ),
             ],
             tipItems: const [
               _BilingualReadSegment(
-                jaText: '契約者情報と本人確認書類の内容を一致させてください',
-                viText:
-                    'Thông tin đăng ký phải khớp giấy tờ; điều kiện điểm thưởng/ưu đãi kiểm tra trực tiếp trên trang đăng ký.',
+                jaText: '通信エリアや速度は場所・建物・時間帯・端末によって異なります。',
+                viText: 'Chất lượng sóng và tốc độ có thể khác nhau theo địa điểm, trong nhà/ngoài trời, thời điểm và thiết bị. Hãy kiểm tra khu vực bạn thường sinh sống và làm việc.',
+              ),
+              _BilingualReadSegment(
+                jaText: 'キャンペーンには適用条件・期間・対象者の制限があります。',
+                viText: 'Khuyến mãi/điểm thưởng có thể có thời hạn, điều kiện áp dụng và yêu cầu đăng ký riêng. Không mặc định mọi khách hàng đều nhận được ưu đãi.',
+              ),
+              _BilingualReadSegment(
+                jaText: '最新の料金・対応端末・本人確認条件は公式サイトで確認してください。',
+                viText: 'Thông tin giá, thiết bị tương thích, giấy tờ và quy trình có thể thay đổi. Hãy xem thông tin mới nhất từ Rakuten trước khi đăng ký; MINAMI không đảm bảo điều kiện của nhà mạng.',
               ),
             ],
           ),

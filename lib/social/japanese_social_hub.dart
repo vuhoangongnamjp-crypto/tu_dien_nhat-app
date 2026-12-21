@@ -1904,10 +1904,17 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                     );
                   }
 
+                  final avatarUrl = profile['avatar_url']?.toString();
                   return Card(
                     child: ListTile(
-                      leading: const CircleAvatar(
-                        child: Icon(Icons.person),
+                      leading: CircleAvatar(
+                        backgroundColor: const Color(0xFFE7D7D7),
+                        backgroundImage: avatarUrl != null && avatarUrl.isNotEmpty
+                            ? NetworkImage(avatarUrl)
+                            : null,
+                        child: avatarUrl == null || avatarUrl.isEmpty
+                            ? const Icon(Icons.person, color: Color(0xFF963D43))
+                            : null,
                       ),
                       title: Text('$name ($level)'),
                       subtitle: Text((profile['bio'] ?? '').toString()),

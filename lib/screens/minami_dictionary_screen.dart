@@ -19,7 +19,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   String _level = 'Tất cả', _type = 'Tất cả', _view = 'Tất cả';
   Set<String> _favorites = {};
   List<String> _history = [];
-  bool _ready = false;
+  bool _ready = true; // Render the dictionary immediately; preferences load in the background.
   static const _levels = ['Tất cả', 'N5', 'N4', 'N3', 'N2', 'N1'];
   static const _types = ['Tất cả', 'Kanji', 'Từ vựng', 'Ngữ pháp', 'Đọc hiểu'];
 
@@ -31,13 +31,17 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   void initState() { super.initState(); _loadPersonalData(); }
 
   Future<void> _loadPersonalData() async {
-    final p = await SharedPreferences.getInstance();
-    if (!mounted) return;
-    setState(() {
-      _favorites = (p.getStringList(_favoriteKey) ?? []).toSet();
-      _history = p.getStringList(_historyKey) ?? [];
-      _ready = true;
-    });
+    try {
+      final p = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      setState(() {
+        _favorites = (p.getStringList(_favoriteKey) ?? []).toSet();
+        _history = p.getStringList(_historyKey) ?? [];
+      });
+    } catch (_) {
+      // Search and dictionary browsing must remain available even if browser
+      // storage is blocked or unavailable; only personal history/favorites degrade.
+    }
   }
 
   @override
@@ -183,7 +187,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
           IconButton(tooltip: 'Từ yêu thích', onPressed: () => setState(() => _view = _view == 'Yêu thích' ? 'Tất cả' : 'Yêu thích'), icon: const Icon(Icons.bookmark_outline)),
         ],
       ),
-      body: !_ready ? const Center(child: CircularProgressIndicator()) : Column(children: [
+      body: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
           child: TextField(
@@ -193,6 +197,8 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
               prefixIcon: const Icon(Icons.search, color: _brand),
               suffixIcon: IconButton(icon: const Icon(Icons.close), onPressed: () { _search.clear(); setState(() => _view = 'Tất cả'); }),
               filled: true, fillColor: Colors.white,
+              hintStyle: const TextStyle(color: Colors.black54),
+              contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
             ),
           ),

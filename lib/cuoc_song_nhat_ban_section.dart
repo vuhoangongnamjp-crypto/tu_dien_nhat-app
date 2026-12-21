@@ -581,6 +581,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     );
     if (!mounted) return;
     setState(_syncSocialProfile);
+    _checkLifeAdmin();
     widget.onUserChanged?.call(_userProfile);
   }
 
@@ -593,7 +594,10 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
       );
     }
     if (mounted) {
-      setState(() => _userProfile = null);
+      setState(() {
+        _userProfile = null;
+        _isLifeAdmin = false;
+      });
       widget.onUserChanged?.call(null);
     }
   }

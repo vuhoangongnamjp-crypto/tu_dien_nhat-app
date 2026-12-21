@@ -74,7 +74,7 @@ class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
   }
 
   String _normalizeSearchText(String value) =>
-      value.toLowerCase().replaceAll(RegExp(r'\\s+'), ' ').trim();
+      value.toLowerCase().replaceAll(RegExp(r'\s+'), ' ').trim();
 
   List<BilingualEntry> get _filteredEntries {
     final keywords = _normalizeSearchText(_searchQuery)

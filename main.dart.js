@@ -126589,7 +126589,7 @@ GC(){var s=0,r=A.t(t.b5),q,p=this,o
 var $async$GC=A.o(function(a,b){if(a===1)return A.p(b,r)
 for(;;)switch(s){case 0:o=A
 s=3
-return A.n(p.gfR().fX("profiles").tW("id, display_name, jlpt_level, bio").aM7("display_name"),$async$GC)
+return A.n(p.gfR().fX("profiles").tW("id, display_name, jlpt_level, bio, avatar_url").aM7("display_name"),$async$GC)
 case 3:q=o.e8(b,!0,t.a)
 s=1
 break

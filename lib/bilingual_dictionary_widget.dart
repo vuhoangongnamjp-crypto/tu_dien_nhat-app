@@ -73,20 +73,34 @@ class _BilingualDictionaryWidgetState extends State<BilingualDictionaryWidget> {
     super.dispose();
   }
 
+  String _normalizeSearchText(String value) =>
+      value.toLowerCase().replaceAll(RegExp(r'\\s+'), ' ').trim();
+
   List<BilingualEntry> get _filteredEntries {
+    final keywords = _normalizeSearchText(_searchQuery)
+        .split(' ')
+        .where((word) => word.isNotEmpty)
+        .toList();
+
     return widget.entries.where((e) {
       final matchLevel =
           _selectedLevel == 'ALL' || e.level.toUpperCase() == _selectedLevel;
       final matchCat = _selectedCategory == 'all' ||
           e.category.toLowerCase() == _selectedCategory;
-      final keyword = _searchQuery.trim().toLowerCase();
-      final matchSearch = keyword.isEmpty ||
-          e.japanese.toLowerCase().contains(keyword) ||
-          e.reading.toLowerCase().contains(keyword) ||
-          e.romaji.toLowerCase().contains(keyword) ||
-          e.vietnamese.toLowerCase().contains(keyword) ||
-          (e.exampleJa ?? '').toLowerCase().contains(keyword) ||
-          (e.exampleVi ?? '').toLowerCase().contains(keyword);
+
+      // Search every field together so a multi-word query can match across
+      // Japanese, kana, romaji, Vietnamese meaning, and example sentences.
+      final searchableText = _normalizeSearchText([
+        e.japanese,
+        e.reading,
+        e.romaji,
+        e.vietnamese,
+        e.exampleJa ?? '',
+        e.exampleVi ?? '',
+      ].join(' '));
+      final matchSearch = keywords.isEmpty ||
+          keywords.every(searchableText.contains);
+
       return matchLevel && matchCat && matchSearch;
     }).toList();
   }

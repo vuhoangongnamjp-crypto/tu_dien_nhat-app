@@ -78,7 +78,16 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
     final user = service.currentUser;
     final name = profile['display_name']?.toString() ?? user?.userMetadata?['full_name']?.toString() ?? 'Học viên MINAMI';
     return Scaffold(
-      appBar: AppBar(title: const Text('Trang cá nhân')),
+      appBar: AppBar(title: const Text('Trang cá nhân'), actions: [
+        IconButton(tooltip: 'Đăng xuất', icon: const Icon(Icons.logout), onPressed: () async {
+          try {
+            await service.signOut();
+            if (context.mounted) Navigator.of(context).pop();
+          } catch (e) {
+            if (mounted) setState(() => error = e.toString());
+          }
+        }),
+      ]),
       body: ListView(children: [
         if (busy) const LinearProgressIndicator(),
         Stack(clipBehavior: Clip.none, children: [

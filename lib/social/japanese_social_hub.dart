@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../user_account_auth.dart';
 import 'supabase_social_service.dart';
+import 'minami_profile_page.dart';
 
 // ============================================================
 // ĐĂNG NHẬP / ĐĂNG KÝ CỘNG ĐỒNG
@@ -885,10 +886,16 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
                           foregroundColor: Colors.white,
                         ),
                         onPressed: () async {
-                          await showDialog<bool>(
-                            context: context,
-                            builder: (_) => const SocialAuthDialog(),
-                          );
+                          if (user != null) {
+                            await Navigator.of(context).push(MaterialPageRoute(
+                              builder: (_) => const MinamiProfilePage(),
+                            ));
+                          } else {
+                            await showDialog<bool>(
+                              context: context,
+                              builder: (_) => const SocialAuthDialog(),
+                            );
+                          }
                           if (!mounted) return;
                           setState(() {});
                           await _reloadAll();

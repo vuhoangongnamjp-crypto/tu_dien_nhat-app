@@ -7,6 +7,7 @@ import 'bilingual_dictionary_widget.dart';
 import 'screens/dokkai_screen.dart';
 import 'screens/jlpt_practice_screen.dart';
 import 'screens/minami_dictionary_screen.dart';
+import 'screens/minami_3d_studio_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
 import 'social/japanese_social_hub.dart';
@@ -1072,6 +1073,17 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               if (_currentUser != null)
                 const PopupMenuItem<String>(value: 'logout', child: Text('Đăng xuất')),
             ],
+          ),
+          IconButton(
+            icon: const Icon(Icons.view_in_ar_rounded),
+            tooltip: 'MINAMI 3D STUDIO – Sắp ra mắt',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const Minami3DStudioScreen(),
+                ),
+              );
+            },
           ),
           IconButton(
             icon: const Icon(Icons.forum),

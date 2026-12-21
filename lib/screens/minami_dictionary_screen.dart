@@ -25,7 +25,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
 
   String _v(DictionaryRecord e, String k) => (e[k] ?? '').trim();
   String _id(DictionaryRecord e) =>
-      '\${_v(e, 'level')}|\${_v(e, 'type')}|\${_v(e, 'kanji')}|\${_v(e, 'hiragana')}';
+      '${_v(e, 'level')}|${_v(e, 'type')}|${_v(e, 'kanji')}|${_v(e, 'hiragana')}';
 
   @override
   void initState() { super.initState(); _loadPersonalData(); }
@@ -116,7 +116,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
               Text(_v(e, 'meaning'), style: const TextStyle(fontSize: 18, height: 1.5)),
               if (_v(e, 'romaji').isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text('Thông tin / âm Hán Việt: \${_v(e, 'romaji')}', style: const TextStyle(fontSize: 14)),
+                Text('Thông tin / âm Hán Việt: ${_v(e, 'romaji')}', style: const TextStyle(fontSize: 14)),
               ],
               if (example.isNotEmpty) ...[
                 const Divider(height: 28),
@@ -203,8 +203,8 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
           children: _types.map((v) => Padding(padding: const EdgeInsets.only(right: 7), child: ChoiceChip(label: Text(v), selected: _type == v, onSelected: (_) => setState(() => _type = v)))).toList())),
         Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 8), child: Row(children: [
           Expanded(child: Text(
-            _view == 'Yêu thích' ? 'TỪ ĐÃ LƯU (\${_favorites.length})' :
-            _view == 'Lịch sử' ? 'TRA CỨU GẦN ĐÂY' : 'KẾT QUẢ (\${results.length}\${results.length == 300 ? '+' : ''})',
+            _view == 'Yêu thích' ? 'TỪ ĐÃ LƯU (${_favorites.length})' :
+            _view == 'Lịch sử' ? 'TRA CỨU GẦN ĐÂY' : 'KẾT QUẢ (${results.length}${results.length == 300 ? '+' : ''})',
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: _brand))),
           if (_view != 'Tất cả') TextButton(onPressed: () => setState(() => _view = 'Tất cả'), child: const Text('Xóa bộ lọc')),
         ])),
@@ -215,7 +215,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
             : ListView.builder(padding: const EdgeInsets.fromLTRB(12, 0, 12, 16), itemCount: results.length, itemBuilder: (_, i) => _entryCard(results[i]))),
         if (_view == 'Tất cả' && _search.text.trim().isEmpty && recent.isNotEmpty)
           Padding(padding: const EdgeInsets.fromLTRB(14, 0, 14, 10), child: Align(alignment: Alignment.centerLeft,
-            child: Text('Đã tra gần đây: \${recent.take(3).map((e) => _v(e, 'kanji')).join(' · ')}', style: const TextStyle(fontSize: 11, color: Colors.black45)))),
+            child: Text('Đã tra gần đây: ${recent.take(3).map((e) => _v(e, 'kanji')).join(' · ')}', style: const TextStyle(fontSize: 11, color: Colors.black45)))),
       ]),
     );
   }

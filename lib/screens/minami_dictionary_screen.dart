@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../tts_reader.dart';
 
@@ -373,7 +374,8 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
               const Expanded(child: Text('Kho từ điển Nhật–Việt phổ thông', style: TextStyle(fontSize: 12))),
               TextButton(onPressed: _loadGeneralDictionary, child: const Text('Tải dữ liệu')),
             ] else ...[
-              const Expanded(child: Text('Nguồn: Bunchaway (GitHub) · CC BY-SA 4.0 · Nhập từ khóa để tra', style: TextStyle(fontSize: 11))),
+              const Expanded(child: Text('Dữ liệu Bunchaway · CC BY-SA 4.0 · Nhập từ khóa để tra', style: TextStyle(fontSize: 11))),
+              TextButton(onPressed: () => launchUrl(Uri.parse('https://github.com/bunchaway/tu-dien-nhat-viet'), mode: LaunchMode.externalApplication), child: const Text('Nguồn')),
             ],
           ]),
         ),

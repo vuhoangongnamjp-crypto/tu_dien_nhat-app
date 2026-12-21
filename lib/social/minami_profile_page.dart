@@ -28,11 +28,10 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
   Future<void> changePhoto(String field) async {
     if (busy) return;
     try {
-      final result = await FilePicker.pickFiles(type: FileType.image, withData: true);
-      if (result == null) return;
-      final file = result.files.single;
-      final bytes = file.bytes;
-      if (bytes == null || bytes.isEmpty || bytes.length > 10 * 1024 * 1024) {
+      final file = await FilePicker.pickFile(type: FileType.image);
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      if (bytes.isEmpty || bytes.length > 10 * 1024 * 1024) {
         throw Exception('Chọn ảnh hợp lệ, tối đa 10 MB.');
       }
       if (!mounted) return;

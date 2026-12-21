@@ -68,6 +68,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   void _selectLevel(String value) {
     setState(() {
       _level = value;
+      _view = 'Tất cả';
       if (value == 'Phổ thông') _type = 'Tất cả';
       _generalResults = [];
     });
@@ -190,7 +191,10 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   }
 
   List<DictionaryRecord> get _results {
-    if (_level == 'Phổ thông') return _generalResults;
+    if (_level == 'Phổ thông') {
+      if (_view == 'Yêu thích') return _generalHistoryRecords.values.where((e) => _favorites.contains(_id(e))).toList();
+      return _generalResults;
+    }
     final q = _search.text.trim().toLowerCase();
     return widget.entries.where((e) {
       final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
@@ -369,7 +373,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
               const Expanded(child: Text('Kho từ điển Nhật–Việt phổ thông', style: TextStyle(fontSize: 12))),
               TextButton(onPressed: _loadGeneralDictionary, child: const Text('Tải dữ liệu')),
             ] else ...[
-              const Expanded(child: Text('Nguồn: Bunchaway · CC BY-SA 4.0 · Nhập từ khóa để tra', style: TextStyle(fontSize: 11))),
+              const Expanded(child: Text('Nguồn: Bunchaway (GitHub) · CC BY-SA 4.0 · Nhập từ khóa để tra', style: TextStyle(fontSize: 11))),
             ],
           ]),
         ),

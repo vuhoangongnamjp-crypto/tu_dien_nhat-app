@@ -6,6 +6,7 @@ import 'package:ruby_text/ruby_text.dart';
 import 'bilingual_dictionary_widget.dart';
 import 'screens/dokkai_screen.dart';
 import 'screens/jlpt_practice_screen.dart';
+import 'screens/minami_dictionary_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
 import 'social/japanese_social_hub.dart';
@@ -1052,6 +1053,18 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const JapaneseSocialHub()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.menu_book_rounded),
+            tooltip: 'Từ điển MINAMI tổng hợp',
+            onPressed: () {
+              TtsReader.stop();
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => MinamiDictionaryScreen(entries: _allWords),
+                ),
               );
             },
           ),

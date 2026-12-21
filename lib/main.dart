@@ -10,6 +10,7 @@ import 'screens/minami_dictionary_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
 import 'social/japanese_social_hub.dart';
+import 'social/minami_profile_page.dart';
 import 'social/supabase_social_service.dart';
 
 typedef WordItem = Map<String, String>;
@@ -1040,7 +1041,10 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
             tooltip: 'Tài khoản MINAMI',
             icon: Icon(_currentUser == null ? Icons.account_circle_outlined : Icons.account_circle),
             onSelected: (value) async {
-              if (value == 'auth') {
+              if (value == 'profile') {
+                await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MinamiProfilePage()));
+                if (mounted) _syncAuthenticatedProfile();
+              } else if (value == 'auth') {
                 await _openMainAccount();
               } else if (value == 'logout') {
                 try {
@@ -1055,8 +1059,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
             },
             itemBuilder: (context) => [
               PopupMenuItem<String>(
-                value: 'auth',
-                child: Text(_currentUser == null ? 'Đăng nhập / Tạo tài khoản' : 'Tài khoản: ${_currentUser!.name}'),
+                value: _currentUser == null ? 'auth' : 'profile',
+                child: Text(_currentUser == null ? 'Đăng nhập / Tạo tài khoản' : 'Trang cá nhân: ${_currentUser!.name}'),
               ),
               if (_currentUser != null)
                 const PopupMenuItem<String>(value: 'logout', child: Text('Đăng xuất')),

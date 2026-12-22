@@ -1,22 +1,32 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
-import 'package:url_launcher/url_launcher.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../services/minami_translation_service.dart';
 import '../tts_reader.dart';
+import 'minami_voice_translate_screen.dart';
 
 typedef DictionaryRecord = Map<String, String>;
 
 class MinamiDictionaryScreen extends StatefulWidget {
   final List<DictionaryRecord> entries;
   final String initialQuery;
+  final http.Client? httpClient;
 
   const MinamiDictionaryScreen({
     super.key,
     required this.entries,
     this.initialQuery = '',
+    this.httpClient,
   });
+
+  @visibleForTesting
+  static void clearCacheForTesting() {
+    _MinamiDictionaryScreenState._generalCsvCache = null;
+  }
 
   @override
   State<MinamiDictionaryScreen> createState() => _MinamiDictionaryScreenState();
@@ -147,12 +157,14 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       _generalLoading = true;
       _generalError = null;
     });
+    final client = widget.httpClient ?? http.Client();
+    final ownsClient = widget.httpClient == null;
     try {
-      final response = await http
+      final response = await client
           .get(Uri.parse(_generalDictionaryUrl))
           .timeout(const Duration(seconds: 45));
       if (response.statusCode != 200) {
-        throw Exception('Máy chủ dữ liệu trả về mã ${response.statusCode}.');
+        throw Exception('Máy chủ dữ liệu trả về mã HTTP ${response.statusCode}.');
       }
       final body = utf8.decode(response.bodyBytes, allowMalformed: true);
       if (body.trim().isEmpty) {
@@ -166,20 +178,19 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         _generalError = null;
       });
       await _runGeneralSearch();
-    } on TimeoutException {
+    } catch (error) {
       if (!mounted) return;
+      final detail = MinamiTranslationService.describeNetworkError(
+        error,
+        targetName: 'kho từ điển phổ thông',
+      );
       setState(() {
         _generalLoading = false;
         _generalError =
-            'Tải dữ liệu quá thời gian chờ. Bạn vẫn có thể tra kho JLPT N1–N3 offline hoặc thử lại.';
+            '$detail Kho JLPT N1–N5 vẫn tra cứu bình thường.';
       });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _generalLoading = false;
-        _generalError =
-            'Không tải được kho phổ thông (có thể do mạng hoặc nguồn chưa sẵn sàng). Kho JLPT N1–N3 vẫn tra cứu bình thường.';
-      });
+    } finally {
+      if (ownsClient) client.close();
     }
   }
 
@@ -352,6 +363,17 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         .toList();
   }
 
+  void _openVoiceInterpreter() {
+    TtsReader.stop();
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => const MinamiVoiceTranslateScreen(
+          initialPair: VoiceInterpreterPair.viJa,
+        ),
+      ),
+    );
+  }
+
   void _openEntry(DictionaryRecord e) {
     _recordHistory(e);
     TtsReader.stop();
@@ -366,109 +388,114 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         final jp =
             _v(e, 'hiragana').isNotEmpty ? _v(e, 'hiragana') : _v(e, 'kanji');
         final example = _v(e, 'example');
-        return DraggableScrollableSheet(
-          expand: false,
-          initialChildSize: 0.72,
-          maxChildSize: 0.94,
-          builder: (ctx, scroll) => ListView(
-            controller: scroll,
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
-            children: [
-              Center(
-                child: Container(
-                  width: 42,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: Colors.black26,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 18),
-              Row(
+        return StatefulBuilder(
+          builder: (ctx, setSheetState) {
+            final isFav = _favorites.contains(_id(e));
+            return DraggableScrollableSheet(
+              expand: false,
+              initialChildSize: 0.72,
+              maxChildSize: 0.94,
+              builder: (ctx, scroll) => ListView(
+                controller: scroll,
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
                 children: [
-                  Chip(label: Text(_v(e, 'level'))),
-                  const SizedBox(width: 8),
-                  Chip(label: Text(_category(_v(e, 'type')))),
-                  const Spacer(),
-                  IconButton(
-                    tooltip: _favorites.contains(_id(e))
-                        ? 'Bỏ yêu thích'
-                        : 'Lưu yêu thích',
-                    onPressed: () {
-                      _toggleFavorite(e);
-                      Navigator.pop(ctx);
-                    },
-                    icon: Icon(
-                      _favorites.contains(_id(e))
-                          ? Icons.bookmark
-                          : Icons.bookmark_border,
+                  Center(
+                    child: Container(
+                      width: 42,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: Colors.black26,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      Chip(label: Text(_v(e, 'level'))),
+                      const SizedBox(width: 8),
+                      Chip(label: Text(_category(_v(e, 'type')))),
+                      const Spacer(),
+                      IconButton(
+                        tooltip: isFav ? 'Bỏ yêu thích' : 'Lưu yêu thích',
+                        onPressed: () {
+                          _toggleFavorite(e);
+                          setSheetState(() {});
+                        },
+                        icon: Icon(
+                          isFav ? Icons.bookmark : Icons.bookmark_border,
+                          color: _brand,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _v(e, 'kanji').isNotEmpty ? _v(e, 'kanji') : jp,
+                    style: const TextStyle(
+                      fontSize: 36,
+                      fontWeight: FontWeight.bold,
                       color: _brand,
                     ),
                   ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                _v(e, 'kanji'),
-                style: const TextStyle(
-                  fontSize: 36,
-                  fontWeight: FontWeight.bold,
-                  color: _brand,
-                ),
-              ),
-              if (_v(e, 'hiragana').isNotEmpty)
-                Text(
-                  _v(e, 'hiragana'),
-                  style: const TextStyle(fontSize: 20, color: Colors.black54),
-                ),
-              const SizedBox(height: 14),
-              Text(
-                _v(e, 'meaning'),
-                style: const TextStyle(fontSize: 18, height: 1.5),
-              ),
-              if (_v(e, 'romaji').isNotEmpty) ...[
-                const SizedBox(height: 8),
-                Text(
-                  'Thông tin / âm Hán Việt: ${_v(e, 'romaji')}',
-                  style: const TextStyle(fontSize: 14),
-                ),
-              ],
-              if (example.isNotEmpty) ...[
-                const Divider(height: 28),
-                const Text(
-                  'Ví dụ / nội dung',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: _brand),
-                ),
-                const SizedBox(height: 8),
-                SelectableText(
-                  example,
-                  style: const TextStyle(fontSize: 15, height: 1.6),
-                ),
-              ],
-              const Divider(height: 28),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  OutlinedButton.icon(
-                    onPressed: () =>
-                        TtsReader.speakJapanese(jp, keyId: 'minami_detail_ja'),
-                    icon: const Icon(Icons.volume_up),
-                    label: const Text('Nghe tiếng Nhật'),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () => TtsReader.speakVietnamese(
-                      _v(e, 'meaning'),
-                      keyId: 'minami_detail_vi',
+                  if (_v(e, 'hiragana').isNotEmpty)
+                    Text(
+                      _v(e, 'hiragana'),
+                      style:
+                          const TextStyle(fontSize: 20, color: Colors.black54),
                     ),
-                    icon: const Icon(Icons.record_voice_over),
-                    label: const Text('Nghe tiếng Việt'),
+                  const SizedBox(height: 14),
+                  Text(
+                    _v(e, 'meaning'),
+                    style: const TextStyle(fontSize: 18, height: 1.5),
+                  ),
+                  if (_v(e, 'romaji').isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      'Thông tin / âm Hán Việt: ${_v(e, 'romaji')}',
+                      style: const TextStyle(fontSize: 14),
+                    ),
+                  ],
+                  if (example.isNotEmpty) ...[
+                    const Divider(height: 28),
+                    const Text(
+                      'Ví dụ / nội dung',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: _brand,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SelectableText(
+                      example,
+                      style: const TextStyle(fontSize: 15, height: 1.6),
+                    ),
+                  ],
+                  const Divider(height: 28),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: () => TtsReader.speakJapanese(jp,
+                            keyId: 'minami_detail_ja'),
+                        icon: const Icon(Icons.volume_up),
+                        label: const Text('Nghe tiếng Nhật'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => TtsReader.speakVietnamese(
+                          _v(e, 'meaning'),
+                          keyId: 'minami_detail_vi',
+                        ),
+                        icon: const Icon(Icons.record_voice_over),
+                        label: const Text('Nghe tiếng Việt'),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
+            );
+          },
         );
       },
     ).whenComplete(TtsReader.stop);
@@ -500,17 +527,21 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
                   color: const Color(0xFFFFF1EF),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    _v(e, 'kanji'),
-                    style: const TextStyle(
-                      fontSize: 27,
-                      fontWeight: FontWeight.bold,
-                      color: _brand,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      _v(e, 'kanji').isNotEmpty
+                          ? _v(e, 'kanji')
+                          : (_v(e, 'hiragana').isNotEmpty
+                              ? _v(e, 'hiragana')
+                              : '?'),
+                      style: const TextStyle(
+                        fontSize: 27,
+                        fontWeight: FontWeight.bold,
+                        color: _brand,
+                      ),
                     ),
                   ),
-                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -675,6 +706,88 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     );
   }
 
+  Widget _buildSearchBarRow() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+          child: TextField(
+            controller: _search,
+            onChanged: _onSearchChanged,
+            textInputAction: TextInputAction.search,
+            onSubmitted: (_) => _triggerSearch(),
+            decoration: InputDecoration(
+              hintText: 'Nhập Kanji, Hiragana, Romaji hoặc nghĩa tiếng Việt...',
+              prefixIcon: const Icon(Icons.search, color: _brand),
+              suffixIcon: IconButton(
+                tooltip: 'Xóa',
+                icon: const Icon(Icons.close),
+                onPressed: () {
+                  _generalSearchTimer?.cancel();
+                  _search.clear();
+                  setState(() {
+                    _view = 'Tất cả';
+                    _generalResults = [];
+                    _generalSearching = false;
+                  });
+                },
+              ),
+              filled: true,
+              fillColor: Colors.white,
+              hintStyle: const TextStyle(color: Colors.black54),
+              contentPadding:
+                  const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+          child: Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: _generalLoading ? null : _triggerSearch,
+                  icon: _generalLoading || _generalSearching
+                      ? const SizedBox(
+                          width: 17,
+                          height: 17,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Icon(Icons.search),
+                  label: Text(
+                    _generalLoading || _generalSearching
+                        ? 'Đang tra cứu…'
+                        : 'Tra từ điển',
+                  ),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: _brand,
+                    foregroundColor: Colors.white,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton.icon(
+                onPressed: _openVoiceInterpreter,
+                icon: const Icon(Icons.mic_rounded, size: 18),
+                label: const Text('Phiên dịch'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: _brand,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     try {
@@ -682,25 +795,50 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     } catch (error, stack) {
       debugPrint('MINAMI dictionary build error: $error\n$stack');
       return Scaffold(
-        appBar: AppBar(title: const Text('Từ điển Nhật – Việt')),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('Không thể hiển thị từ điển. Vui lòng thử lại.'),
-                const SizedBox(height: 12),
-                ElevatedButton(
-                  onPressed: () => setState(() {}),
-                  child: const Text('Thử lại'),
-                ),
-                TextButton(
+        backgroundColor: const Color(0xFFFAF8F6),
+        appBar: AppBar(
+          leading: Navigator.canPop(context)
+              ? IconButton(
+                  tooltip: 'Quay lại',
+                  icon: const Icon(Icons.arrow_back),
                   onPressed: () => Navigator.of(context).maybePop(),
-                  child: const Text('Quay lại'),
+                )
+              : null,
+          title: const Text('Từ điển Nhật – Việt'),
+          backgroundColor: _brand,
+          foregroundColor: Colors.white,
+        ),
+        body: SafeArea(
+          child: Column(
+            children: [
+              _buildSearchBarRow(),
+              const Divider(height: 1),
+              Expanded(
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Text(
+                          'Không thể hiển thị từ điển. Vui lòng thử lại.',
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 12),
+                        FilledButton(
+                          onPressed: () => setState(() {}),
+                          child: const Text('Thử lại'),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.of(context).maybePop(),
+                          child: const Text('Quay lại'),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       );
@@ -726,6 +864,13 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
       appBar: AppBar(
+        leading: Navigator.canPop(context)
+            ? IconButton(
+                tooltip: 'Quay lại',
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () => Navigator.of(context).maybePop(),
+              )
+            : null,
         title: const Text(
           'Từ điển Nhật – Việt',
           style: TextStyle(fontWeight: FontWeight.bold),
@@ -733,6 +878,11 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         backgroundColor: _brand,
         foregroundColor: Colors.white,
         actions: [
+          IconButton(
+            tooltip: 'Máy phiên dịch Việt ⇄ Nhật',
+            onPressed: _openVoiceInterpreter,
+            icon: const Icon(Icons.interpreter_mode_rounded),
+          ),
           IconButton(
             tooltip: 'Lịch sử tra cứu',
             onPressed: () => setState(
@@ -749,68 +899,10 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
-            child: TextField(
-              controller: _search,
-              onChanged: _onSearchChanged,
-              textInputAction: TextInputAction.search,
-              onSubmitted: (_) => _triggerSearch(),
-              decoration: InputDecoration(
-                hintText: 'Nhập Kanji, Hiragana, Romaji hoặc nghĩa tiếng Việt...',
-                prefixIcon: const Icon(Icons.search, color: _brand),
-                suffixIcon: IconButton(
-                  tooltip: 'Xóa',
-                  icon: const Icon(Icons.close),
-                  onPressed: () {
-                    _generalSearchTimer?.cancel();
-                    _search.clear();
-                    setState(() {
-                      _view = 'Tất cả';
-                      _generalResults = [];
-                      _generalSearching = false;
-                    });
-                  },
-                ),
-                filled: true,
-                fillColor: Colors.white,
-                hintStyle: const TextStyle(color: Colors.black54),
-                contentPadding:
-                    const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: BorderSide.none,
-                ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-            child: SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: _generalLoading ? null : _triggerSearch,
-                icon: _generalLoading || _generalSearching
-                    ? const SizedBox(
-                        width: 17,
-                        height: 17,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.search),
-                label: Text(
-                  _generalLoading || _generalSearching
-                      ? 'Đang tra cứu…'
-                      : 'Tra từ điển',
-                ),
-                style: FilledButton.styleFrom(
-                  backgroundColor: _brand,
-                  foregroundColor: Colors.white,
-                ),
-              ),
-            ),
-          ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildSearchBarRow(),
           SizedBox(
             height: 42,
             child: ListView(
@@ -969,6 +1061,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
               ),
             ),
         ],
+      ),
       ),
     );
   }

@@ -7,6 +7,7 @@ import 'bilingual_dictionary_widget.dart';
 import 'screens/dokkai_screen.dart';
 import 'screens/jlpt_practice_screen.dart';
 import 'screens/minami_dictionary_screen.dart';
+import 'screens/minami_voice_translate_screen.dart';
 import 'screens/minami_3d_studio_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
@@ -1104,6 +1105,18 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => MinamiDictionaryScreen(entries: _allWords),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.mic_none_rounded),
+            tooltip: 'Dịch trực tiếp bằng giọng nói Nhật / Trung',
+            onPressed: () {
+              TtsReader.stop();
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const MinamiVoiceTranslateScreen(),
                 ),
               );
             },

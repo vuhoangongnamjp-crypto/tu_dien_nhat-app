@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "lib/**"
+      - "test/**"
       - "assets/**"
       - "web/**"
       - "pubspec.yaml"

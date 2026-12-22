@@ -79,7 +79,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default="vn_ja_dictionary.db")
     ap.add_argument("--jmdict", default="JMdict.gz")
-    ap.add_argument("--out", default="minami_japanese_normalized_v2")
+    ap.add_argument("--out", default="minami_japanese_normalized_v3")
     args = ap.parse_args()
 
     db_path, jm_path, out = Path(args.db), Path(args.jmdict), Path(args.out)
@@ -105,8 +105,29 @@ def main():
         by_word[word].append(raw or "")
 
     candidates, review = [], []
-    matched_words = unmatched_words = english_blocks_quarantined = 0
+    matched_words = unmatched_words = 0
+    ambiguous_labels = english_label_mismatches = 0
     seen = set()
+
+    def add_candidate(word, entry, source_label, meaning, match_type):
+        key = (entry["jmdict_seq"], meaning.casefold())
+        if key in seen:
+            return
+        seen.add(key)
+        candidates.append({
+            "headword": word,
+            "kanji": entry["kanji"],
+            "readings": entry["readings"],
+            "jmdict_seq": entry["jmdict_seq"],
+            "matched_source_label": source_label,
+            "match_type": match_type,
+            "meaning_vi_candidate": meaning,
+            "status": "needs_review",
+            "source": "NhatViet",
+        })
+
+    def vi_fragments(text):
+        return [p for p in split_candidates(text) if has_vietnamese_diacritics(p)]
 
     for word, raw_values in by_word.items():
         entries = list(index.get(word, {}).values())
@@ -122,73 +143,102 @@ def main():
         matched_words += 1
 
         for raw in raw_values:
-            for label, tail in parse_meaning_blocks(raw):
-                if not has_japanese(label):
-                    english_blocks_quarantined += 1
+            # Format A: @Japanese-kanji-or-reading followed by direct Vietnamese text.
+            at_marks = list(re.finditer(r"(?m)^\s*@([^\r\n]+)\s*", raw))
+            for i, mark in enumerate(at_marks):
+                label = mark.group(1).strip()
+                stop = at_marks[i + 1].start() if i + 1 < len(at_marks) else len(raw)
+                next_brace = BRACE.search(raw, mark.end(), stop)
+                if next_brace:
+                    stop = next_brace.start()
+                tail = raw[mark.end():stop].strip()
+                matched = [
+                    e for e in entries
+                    if label in e["kanji"] or label in e["readings"]
+                ]
+                if len(matched) == 1:
+                    vi = vi_fragments(tail)
+                    if vi:
+                        for meaning in vi:
+                            add_candidate(word, matched[0], label, meaning, "exact_at_kanji_or_reading_label")
+                    else:
+                        review.append({
+                            "source_word": word, "label": label,
+                            "jmdict_seq": matched[0]["jmdict_seq"],
+                            "reason": "at_label_matched_but_no_vietnamese_candidate",
+                            "source_text": tail, "status": "needs_review"
+                        })
+                else:
+                    ambiguous_labels += 1
                     review.append({
-                        "source_word": word,
-                        "label": label,
-                        "reason": "english_gloss_tail_not_safe_for_automatic_vietnamese_mapping",
-                        "source_text": tail,
-                        "status": "needs_review",
+                        "source_word": word, "label": label,
+                        "candidate_jmdict_sequences": [e["jmdict_seq"] for e in matched],
+                        "reason": "at_label_not_unique_or_not_found",
+                        "source_text": tail, "status": "needs_review"
+                    })
+
+            # Format B: {Japanese label} then {English gloss} then Vietnamese tail.
+            marks = list(BRACE.finditer(raw))
+            current_entry = None
+            current_jp_label = None
+            for i, mark in enumerate(marks):
+                label = mark.group(1).strip()
+                tail_end = marks[i + 1].start() if i + 1 < len(marks) else len(raw)
+                tail = raw[mark.end():tail_end].strip()
+
+                if has_japanese(label):
+                    matches = [
+                        e for e in entries
+                        if label in e["kanji"] or label in e["readings"]
+                    ]
+                    if len(matches) == 1:
+                        current_entry = matches[0]
+                        current_jp_label = label
+                    else:
+                        current_entry = None
+                        current_jp_label = label
+                        ambiguous_labels += 1
+                        review.append({
+                            "source_word": word, "label": label,
+                            "candidate_jmdict_sequences": [e["jmdict_seq"] for e in matches],
+                            "reason": "japanese_label_not_unique_or_not_found",
+                            "source_text": tail, "status": "needs_review"
+                        })
+                    continue
+
+                if current_entry is None:
+                    review.append({
+                        "source_word": word, "label": label,
+                        "reason": "english_gloss_without_unique_japanese_anchor",
+                        "source_text": tail, "status": "needs_review"
                     })
                     continue
 
-                # A Japanese label must identify exactly one JMdict entry for
-                # this source key. Ambiguous readings are never fanned out.
-                matches = [e for e in entries if label in e["kanji"]]
-                if len(matches) != 1:
+                glosses = {norm(g) for g in current_entry["glosses"]}
+                if norm(label) not in glosses:
+                    english_label_mismatches += 1
                     review.append({
-                        "source_word": word,
-                        "label": label,
-                        "reason": "japanese_label_not_unique_for_source_key",
-                        "candidate_jmdict_sequences": [e["jmdict_seq"] for e in matches],
-                        "source_text": tail,
-                        "status": "needs_review",
+                        "source_word": word, "japanese_label": current_jp_label,
+                        "jmdict_seq": current_entry["jmdict_seq"], "label": label,
+                        "reason": "english_label_not_in_anchored_jmdict_entry",
+                        "source_text": tail, "status": "needs_review"
                     })
                     continue
 
-                entry = matches[0]
-                pieces = split_candidates(tail)
-                vi = [p for p in pieces if has_vietnamese_diacritics(p)]
+                vi = vi_fragments(tail)
                 if not vi:
                     review.append({
-                        "source_word": word,
-                        "jmdict_seq": entry["jmdict_seq"],
-                        "label": label,
-                        "reason": "kanji_label_matched_but_no_vietnamese_candidate",
-                        "source_text": tail,
-                        "status": "needs_review",
+                        "source_word": word, "japanese_label": current_jp_label,
+                        "jmdict_seq": current_entry["jmdict_seq"], "label": label,
+                        "reason": "anchored_gloss_has_no_vietnamese_candidate",
+                        "source_text": tail, "status": "needs_review"
                     })
                     continue
-
                 for meaning in vi:
-                    key = (entry["jmdict_seq"], meaning.casefold())
-                    if key in seen:
-                        continue
-                    seen.add(key)
-                    candidates.append({
-                        "headword": word,
-                        "kanji": entry["kanji"],
-                        "readings": entry["readings"],
-                        "jmdict_seq": entry["jmdict_seq"],
-                        "matched_source_label": label,
-                        "match_type": "exact_japanese_kanji_label",
-                        "meaning_vi_candidate": meaning,
-                        "status": "needs_review",
-                        "source": "NhatViet",
-                    })
-
-                unaccented = [p for p in pieces if not has_vietnamese_diacritics(p)]
-                if unaccented:
-                    review.append({
-                        "source_word": word,
-                        "jmdict_seq": entry["jmdict_seq"],
-                        "label": label,
-                        "reason": "unaccented_or_non_vietnamese_fragments",
-                        "fragments": unaccented,
-                        "status": "needs_review",
-                    })
+                    add_candidate(
+                        word, current_entry, current_jp_label,
+                        meaning, "japanese_anchor_plus_exact_jmdict_gloss"
+                    )
 
     def write_jsonl(path, records):
         with path.open("w", encoding="utf-8") as f:
@@ -199,30 +249,31 @@ def main():
     write_jsonl(out / "japanese_review_queue.jsonl", review)
 
     audit = {
-        "normalizer_version": 2,
+        "normalizer_version": 3,
         "jmdict_entries": jmdict_count,
         "source_unique_words": len(by_word),
         "source_rows": len(rows),
         "words_matched_to_jmdict": matched_words,
         "words_not_found_in_jmdict": unmatched_words,
         "candidate_meanings": len(candidates),
-        "english_gloss_blocks_quarantined": english_blocks_quarantined,
+        "ambiguous_japanese_labels": ambiguous_labels,
+        "english_labels_not_matching_anchored_jmdict_entry": english_label_mismatches,
         "review_items": len(review),
-        "status": "high_precision_candidates_only_not_verified",
+        "status": "anchored_candidates_only_not_verified",
         "original_database_modified": False,
         "redistribution_license_review_required": True,
         "notes": [
-            "Only exact Japanese kanji-label blocks can produce candidates.",
-            "Vietnamese tails after English gloss labels are quarantined for manual review.",
-            "Ambiguous reading-to-entry mappings are not automatically fanned out.",
-            "All candidates remain needs_review and are not production-ready.",
+            "Japanese kanji/reading labels anchor the source gloss group to a unique JMdict entry.",
+            "English labels are accepted only when they match a gloss of that anchored entry.",
+            "The Vietnamese tail can still contain broad or irrelevant translations and remains needs_review.",
+            "Ambiguous Japanese labels are quarantined rather than assigned to multiple entries.",
+            "All candidates require semantic review and are not production-ready.",
             "This report does not establish source license compatibility or redistribution permission."
         ]
     }
     (out / "audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(audit, ensure_ascii=False, indent=2))
     print(f"\nĐã tạo kết quả riêng tại: {out.resolve()}")
-
 
 if __name__ == "__main__":
     main()

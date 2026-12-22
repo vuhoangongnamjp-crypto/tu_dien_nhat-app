@@ -13,12 +13,12 @@ String formatChinesePinyin(String input) {
     'ü': ['ǖ', 'ǘ', 'ǚ', 'ǜ'],
   };
 
-  final parts = input.split(RegExp(r'(\\s+)'));
+  final parts = input.split(RegExp(r'(\s+)'));
   return parts.map((part) {
     final match = RegExp(r'^([A-Za-züÜ:]+)([1-5])$').firstMatch(part);
     if (match == null) return part;
 
-    var syllable = match.group(1)!.replaceAll(':', '̈').replaceAll('ü', 'ü');
+    final syllable = match.group(1)!.replaceAll('u:', 'ü');
     final tone = int.parse(match.group(2)!);
     if (tone == 5) return syllable;
 

@@ -13,7 +13,7 @@ import 'package:tu_dien_nhat/services/minami_translation_service.dart';
 const _sampleCedictJsonl = '''
 {"traditional":"你好","simplified":"你好","pinyin":"ni3 hao3","meaning_en_raw":"hello; hi","glosses_en":["hello","hi"],"meaning_vi":[]}
 {"traditional":"謝謝","simplified":"谢谢","pinyin":"xie4 xie5","meaning_en_raw":"to thank; thanks","glosses_en":["to thank","thanks"],"meaning_vi":[]}
-{"traditional":"學習","simplified":"学习","pinyin":"xue2 xi2","meaning_en_raw":"to learn; to study","glosses_en":["to learn","to study"],"meaning_vi":[]}
+{"traditional":"學習","simplified":"学习","pinyin":"xue2 xi2","meaning_en_raw":"to learn; to study","glosses_en":["to learn","to study"],"meaning_vi":[]}\n{"traditional":"3D打印机","simplified":"3D打印机","pinyin":"3D da3 yin4 ji1","meaning_en_raw":"3D printer","glosses_en":["3D printer"],"meaning_vi":[]}
 ''';
 
 const _sampleGeneralCsv = '''
@@ -71,7 +71,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('你好'), findsOneWidget);
-    expect(find.textContaining('ni3 hao3'), findsOneWidget);
+    expect(find.textContaining('Pinyin: nǐ hǎo'), findsOneWidget);
     expect(find.textContaining('xin chào'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
@@ -82,6 +82,16 @@ void main() {
 
     expect(find.text('谢谢'), findsOneWidget);
     expect(find.textContaining('Phồn thể: 謝謝'), findsOneWidget);
+    expect(find.textContaining('Pinyin: xiè xie'), findsOneWidget);
+
+    // Numeric prefixes are preserved while numbered Pinyin is tone-marked.
+    await tester.enterText(find.byType(TextField), '3D打印机');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Pinyin: 3D dǎ yìn jī'), findsOneWidget);
+    await tester.tap(find.text('3D打印机').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Pinyin: 3D dǎ yìn jī'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

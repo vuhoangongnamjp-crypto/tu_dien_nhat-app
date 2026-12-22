@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import '../tts_reader.dart';
 
@@ -53,6 +55,52 @@ class _MinamiChineseLearningScreenState
     ChineseStudyEntry(hanzi: '吗', pinyin: 'ma', meaning: 'trợ từ nghi vấn', example: '你是学生吗？', exampleVi: 'Bạn là học sinh phải không?'),
   ];
 
+  final Map<int, List<ChineseStudyEntry>> _levels = {};
+  final Set<int> _loading = {};
+  final Set<int> _failed = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLevel(1);
+  }
+
+  Future<void> _loadLevel(int level) async {
+    if (_levels.containsKey(level) || _loading.contains(level)) return;
+    setState(() { _loading.add(level); _failed.remove(level); });
+    try {
+      final raw = await rootBundle.loadString(
+        'assets/chinese_learning/hsk20_level_$level.json');
+      final data = jsonDecode(raw) as Map<String, dynamic>;
+      final entries = <ChineseStudyEntry>[];
+      for (final item in data['items'] as List) {
+        final word = item as Map<String, dynamic>;
+        for (final rawSense in word['senses'] as List) {
+          final sense = rawSense as Map<String, dynamic>;
+          final meaning = sense['meaning_vi'] as String? ?? '';
+          final hanzi = word['word'] as String;
+          final pinyin = sense['pinyin'] as String? ?? '';
+          ChineseStudyEntry? starter;
+          for (final e in _starterHsk20) {
+            if (e.hanzi == hanzi && e.pinyin == pinyin) {
+              starter = e;
+              break;
+            }
+          }
+          entries.add(ChineseStudyEntry(
+            hanzi: hanzi, pinyin: pinyin,
+            meaning: meaning.isEmpty ? 'Chưa có nghĩa tiếng Việt — cần rà soát' : meaning,
+            example: starter?.example ?? '',
+            exampleVi: starter?.exampleVi ?? '',
+          ));
+        }
+      }
+      if (mounted) setState(() { _levels[level] = entries; _loading.remove(level); });
+    } catch (_) {
+      if (mounted) setState(() { _loading.remove(level); _failed.add(level); });
+    }
+  }
+
   String _version = 'HSK 2.0';
   int _level = 1;
   int _index = 0;
@@ -61,10 +109,11 @@ class _MinamiChineseLearningScreenState
   final TextEditingController _search = TextEditingController();
 
   List<ChineseStudyEntry> get _entries {
-    if (_version == 'HSK 3.0' || _level != 1) return const [];
+    if (_version == 'HSK 3.0') return const [];
+    final source = _levels[_level] ?? const <ChineseStudyEntry>[];
     final query = _search.text.trim().toLowerCase();
-    if (query.isEmpty) return _starterHsk20;
-    return _starterHsk20.where((entry) =>
+    if (query.isEmpty) return source;
+    return source.where((entry) =>
       entry.hanzi.contains(query) ||
       entry.pinyin.toLowerCase().contains(query) ||
       entry.meaning.toLowerCase().contains(query) ||
@@ -87,6 +136,7 @@ class _MinamiChineseLearningScreenState
       _index = 0;
       _showAnswer = false;
     });
+    if (version == 'HSK 2.0') _loadLevel(_level);
   }
 
   void _next() {
@@ -142,11 +192,13 @@ class _MinamiChineseLearningScreenState
                 labelText: 'Cấp độ HSK', border: OutlineInputBorder()),
               items: List.generate(6, (i) => DropdownMenuItem(
                 value: i + 1, child: Text('HSK ${i + 1}'))),
-              onChanged: (value) => setState(() {
+              onChanged: (value) { setState(() {
                 _level = value ?? 1;
                 _index = 0;
                 _showAnswer = false;
-              }),
+              });
+                if (_version == 'HSK 2.0') _loadLevel(_level);
+              },
             ),
             const SizedBox(height: 12),
             TextField(
@@ -193,12 +245,16 @@ class _MinamiChineseLearningScreenState
                   ]),
                 ),
               )
+            else if (_loading.contains(_level))
+              const Center(child: CircularProgressIndicator())
+            else if (_failed.contains(_level))
+              OutlinedButton(onPressed: () => _loadLevel(_level), child: const Text('Tải lại dữ liệu'))
             else if (entry == null)
               Card(child: Padding(
                 padding: const EdgeInsets.all(24),
                 child: Text(_search.text.trim().isNotEmpty
                   ? 'Không tìm thấy từ phù hợp.'
-                  : 'Dữ liệu HSK $_level đang được chuẩn bị. Bộ từ khởi đầu hiện có HSK 1.',
+                  : 'Chưa có từ trong bộ này.',
                   textAlign: TextAlign.center),
               ))
             else
@@ -224,6 +280,7 @@ class _MinamiChineseLearningScreenState
                     if (_showAnswer) ...[
                       Text(entry.meaning, style: const TextStyle(
                         fontSize: 22, fontWeight: FontWeight.bold)),
+                      if (entry.example.isNotEmpty) ...[
                       const Divider(height: 28),
                       Align(alignment: Alignment.centerLeft,
                         child: Text('Ví dụ: ${entry.example}',
@@ -232,6 +289,7 @@ class _MinamiChineseLearningScreenState
                       Align(alignment: Alignment.centerLeft,
                         child: Text(entry.exampleVi,
                           style: const TextStyle(color: Colors.black54))),
+                      ],
                     ] else
                       const Text('Hãy thử nhớ nghĩa tiếng Việt trước khi mở đáp án.',
                         textAlign: TextAlign.center,
@@ -269,7 +327,7 @@ class _MinamiChineseLearningScreenState
               ),
             ],
             const SizedBox(height: 12),
-            const Text('Ghi chú: Đây là bộ từ khởi đầu để hoàn thiện giao diện và luồng học. Danh sách HSK đầy đủ, bài học ngữ pháp và bài tập sẽ được bổ sung sau khi nhập và kiểm tra dữ liệu nguồn.',
+            const Text('Dữ liệu HSK 2.0: nghĩa tiếng Việt được ghép tự động từ CVDICT, cần rà soát; một số từ chưa có nghĩa. Ví dụ chỉ có ở một số từ. Nguồn và giấy phép: assets/chinese_learning/ATTRIBUTION.md.',
               style: TextStyle(fontSize: 12, color: Colors.black54, height: 1.4)),
           ],
         ),

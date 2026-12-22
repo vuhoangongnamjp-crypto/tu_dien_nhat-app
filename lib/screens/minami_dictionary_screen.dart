@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,7 +10,14 @@ typedef DictionaryRecord = Map<String, String>;
 
 class MinamiDictionaryScreen extends StatefulWidget {
   final List<DictionaryRecord> entries;
-  const MinamiDictionaryScreen({super.key, required this.entries});
+  final String initialQuery;
+
+  const MinamiDictionaryScreen({
+    super.key,
+    required this.entries,
+    this.initialQuery = '',
+  });
+
   @override
   State<MinamiDictionaryScreen> createState() => _MinamiDictionaryScreenState();
 }
@@ -18,22 +25,26 @@ class MinamiDictionaryScreen extends StatefulWidget {
 class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   static const _brand = Color(0xFF963D43);
   static const _favoriteKey = 'minami_dictionary_favorites_v1';
-  static const _generalDictionaryUrl = 'https://raw.githubusercontent.com/bunchaway/tu-dien-nhat-viet/main/final.csv';
+  static const _generalDictionaryUrl =
+      'https://raw.githubusercontent.com/bunchaway/tu-dien-nhat-viet/main/final.csv';
+  static const _historyKey = 'minami_dictionary_history_v1';
+  static const _generalHistoryKey = 'minami_dictionary_general_history_v1';
   static String? _generalCsvCache;
+
   Timer? _generalSearchTimer;
   bool _generalLoading = false;
   bool _generalLoaded = false;
+  bool _generalSearching = false;
   String? _generalError;
   List<DictionaryRecord> _generalResults = [];
   int _generalSearchToken = 0;
-  static const _historyKey = 'minami_dictionary_history_v1';
-  static const _generalHistoryKey = 'minami_dictionary_general_history_v1';
-  final _search = TextEditingController();
+
+  late final TextEditingController _search;
   String _level = 'Tất cả', _type = 'Tất cả', _view = 'Tất cả';
   Set<String> _favorites = {};
   List<String> _history = [];
   Map<String, DictionaryRecord> _generalHistoryRecords = {};
-  bool _ready = true; // Render the dictionary immediately; preferences load in the background.
+
   static const _levels = ['Tất cả', 'N5', 'N4', 'N3', 'N2', 'N1', 'Phổ thông'];
   static const _types = ['Tất cả', 'Kanji', 'Từ vựng', 'Ngữ pháp', 'Đọc hiểu'];
 
@@ -42,20 +53,34 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       '${_v(e, 'level')}|${_v(e, 'type')}|${_v(e, 'kanji')}|${_v(e, 'hiragana')}';
 
   @override
-  void initState() { super.initState(); _loadPersonalData(); }
+  void initState() {
+    super.initState();
+    _search = TextEditingController(text: widget.initialQuery.trim());
+    _loadPersonalData();
+  }
 
   Future<void> _loadPersonalData() async {
     try {
       final p = await SharedPreferences.getInstance();
       if (!mounted) return;
+      final savedGeneral = p.getString(_generalHistoryKey);
+      final parsedGeneral = <String, DictionaryRecord>{};
+      if (savedGeneral != null && savedGeneral.isNotEmpty) {
+        final decoded = jsonDecode(savedGeneral);
+        if (decoded is Map) {
+          decoded.forEach((key, value) {
+            if (value is Map) {
+              parsedGeneral[key.toString()] = value.map(
+                (k, v) => MapEntry(k.toString(), v?.toString() ?? ''),
+              );
+            }
+          });
+        }
+      }
       setState(() {
         _favorites = (p.getStringList(_favoriteKey) ?? []).toSet();
         _history = p.getStringList(_historyKey) ?? [];
-        final savedGeneral = p.getString(_generalHistoryKey);
-        if (savedGeneral != null) {
-          final decoded = jsonDecode(savedGeneral) as Map<String, dynamic>;
-          _generalHistoryRecords = decoded.map((key, value) => MapEntry(key, Map<String, String>.from(value as Map)));
-        }
+        _generalHistoryRecords = parsedGeneral;
       });
     } catch (_) {
       // Search and dictionary browsing must remain available even if browser
@@ -64,14 +89,21 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   }
 
   @override
-  void dispose() { _generalSearchTimer?.cancel(); _search.dispose(); TtsReader.stop(); super.dispose(); }
+  void dispose() {
+    _generalSearchTimer?.cancel();
+    _search.dispose();
+    TtsReader.stop();
+    super.dispose();
+  }
 
   void _selectLevel(String value) {
+    _generalSearchTimer?.cancel();
     setState(() {
       _level = value;
       _view = 'Tất cả';
       if (value == 'Phổ thông') _type = 'Tất cả';
       _generalResults = [];
+      _generalSearching = false;
     });
     if (value == 'Phổ thông') _loadGeneralDictionary();
   }
@@ -80,30 +112,74 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     setState(() => _view = 'Tất cả');
     if (_level == 'Phổ thông' && _generalLoaded) {
       _generalSearchTimer?.cancel();
-      _generalSearchTimer = Timer(const Duration(milliseconds: 300), _runGeneralSearch);
+      _generalSearchTimer =
+          Timer(const Duration(milliseconds: 300), _runGeneralSearch);
     }
+  }
+
+  Future<void> _triggerSearch() async {
+    FocusScope.of(context).unfocus();
+    _generalSearchTimer?.cancel();
+    setState(() => _view = 'Tất cả');
+    if (_level == 'Phổ thông') {
+      if (!_generalLoaded && !_generalLoading) {
+        await _loadGeneralDictionary();
+      } else if (_generalLoaded) {
+        await _runGeneralSearch();
+      }
+      return;
+    }
+    // Re-filter local JLPT entries immediately.
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadGeneralDictionary() async {
     if (_generalLoaded || _generalLoading) return;
     if (_generalCsvCache != null) {
-      setState(() { _generalLoaded = true; _generalError = null; });
-      _runGeneralSearch();
+      setState(() {
+        _generalLoaded = true;
+        _generalError = null;
+      });
+      await _runGeneralSearch();
       return;
     }
-    setState(() { _generalLoading = true; _generalError = null; });
+    setState(() {
+      _generalLoading = true;
+      _generalError = null;
+    });
     try {
-      final response = await http.get(Uri.parse(_generalDictionaryUrl));
+      final response = await http
+          .get(Uri.parse(_generalDictionaryUrl))
+          .timeout(const Duration(seconds: 45));
       if (response.statusCode != 200) {
-        throw Exception('Máy chủ dữ liệu trả về mã ${response.statusCode}');
+        throw Exception('Máy chủ dữ liệu trả về mã ${response.statusCode}.');
       }
-      _generalCsvCache = response.body;
+      final body = utf8.decode(response.bodyBytes, allowMalformed: true);
+      if (body.trim().isEmpty) {
+        throw const FormatException('Dữ liệu tải về trống.');
+      }
+      _generalCsvCache = body;
       if (!mounted) return;
-      setState(() { _generalLoaded = true; _generalLoading = false; });
-      _runGeneralSearch();
-    } catch (error) {
+      setState(() {
+        _generalLoaded = true;
+        _generalLoading = false;
+        _generalError = null;
+      });
+      await _runGeneralSearch();
+    } on TimeoutException {
       if (!mounted) return;
-      setState(() { _generalLoading = false; _generalError = error.toString(); });
+      setState(() {
+        _generalLoading = false;
+        _generalError =
+            'Tải dữ liệu quá thời gian chờ. Bạn vẫn có thể tra kho JLPT N1–N3 offline hoặc thử lại.';
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _generalLoading = false;
+        _generalError =
+            'Không tải được kho phổ thông (có thể do mạng hoặc nguồn chưa sẵn sàng). Kho JLPT N1–N3 vẫn tra cứu bình thường.';
+      });
     }
   }
 
@@ -112,8 +188,16 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     final query = _search.text.trim().toLowerCase();
     final token = ++_generalSearchToken;
     if (csv == null || query.isEmpty) {
-      if (mounted) setState(() => _generalResults = []);
+      if (mounted) {
+        setState(() {
+          _generalResults = [];
+          _generalSearching = false;
+        });
+      }
       return;
+    }
+    if (mounted) {
+      setState(() => _generalSearching = true);
     }
     final found = <DictionaryRecord>[];
     final fields = <String>[];
@@ -126,136 +210,263 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       if (fields.length >= 2) {
         final word = fields[0].trim();
         final meaning = fields[1].trim();
-        if (word.isNotEmpty && (word.toLowerCase().contains(query) || meaning.toLowerCase().contains(query))) {
+        if (word.isNotEmpty &&
+            (word.toLowerCase().contains(query) ||
+                meaning.toLowerCase().contains(query))) {
           found.add(<String, String>{
-            'level': 'Phổ thông', 'type': 'vocab', 'kanji': word,
-            'hiragana': '', 'romaji': '', 'meaning': meaning, 'example': '',
+            'level': 'Phổ thông',
+            'type': 'vocab',
+            'kanji': word,
+            'hiragana': '',
+            'romaji': '',
+            'meaning': meaning,
+            'example': '',
           });
         }
       }
       fields.clear();
     }
+
     while (i < csv.length && found.length < 100) {
       final ch = csv[i];
       if (quoted) {
         if (ch == '"') {
-          if (i + 1 < csv.length && csv[i + 1] == '"') { field.write('"'); i++; }
-          else { quoted = false; }
-        } else { field.write(ch); }
+          if (i + 1 < csv.length && csv[i + 1] == '"') {
+            field.write('"');
+            i++;
+          } else {
+            quoted = false;
+          }
+        } else {
+          field.write(ch);
+        }
       } else if (ch == '"' && field.isEmpty) {
         quoted = true;
       } else if (ch == ',') {
-        fields.add(field.toString()); field = StringBuffer();
+        fields.add(field.toString());
+        field = StringBuffer();
       } else if (ch == '\n') {
         finishRow();
       } else if (ch != '\r') {
         field.write(ch);
       }
       i++;
-      if (i % 100000 == 0) {
+      if (i % 50000 == 0) {
         await Future<void>.delayed(Duration.zero);
         if (!mounted || token != _generalSearchToken) return;
       }
     }
-    if (i >= csv.length && found.length < 100 && (field.isNotEmpty || fields.isNotEmpty)) finishRow();
+    if (i >= csv.length &&
+        found.length < 100 &&
+        (field.isNotEmpty || fields.isNotEmpty)) {
+      finishRow();
+    }
     if (!mounted || token != _generalSearchToken) return;
-    setState(() => _generalResults = found);
+    setState(() {
+      _generalResults = found;
+      _generalSearching = false;
+    });
   }
 
   Future<void> _toggleFavorite(DictionaryRecord e) async {
     final id = _id(e);
-    setState(() { if (!_favorites.add(id)) _favorites.remove(id); });
-    final p = await SharedPreferences.getInstance();
-    await p.setStringList(_favoriteKey, _favorites.toList());
+    setState(() {
+      if (!_favorites.add(id)) _favorites.remove(id);
+    });
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setStringList(_favoriteKey, _favorites.toList());
+    } catch (_) {
+      // Keep in-memory state if browser storage is unavailable.
+    }
   }
 
   Future<void> _recordHistory(DictionaryRecord e) async {
     final id = _id(e);
-    _history.remove(id); _history.insert(0, id);
+    _history.remove(id);
+    _history.insert(0, id);
     if (_history.length > 60) _history = _history.take(60).toList();
-    final p = await SharedPreferences.getInstance();
-    await p.setStringList(_historyKey, _history);
     if (e['level'] == 'Phổ thông') {
       _generalHistoryRecords[id] = Map<String, String>.from(e);
-      await p.setString(_generalHistoryKey, jsonEncode(_generalHistoryRecords));
     }
     if (mounted) setState(() {});
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setStringList(_historyKey, _history);
+      if (e['level'] == 'Phổ thông') {
+        await p.setString(_generalHistoryKey, jsonEncode(_generalHistoryRecords));
+      }
+    } catch (_) {
+      // Keep in-memory history if browser storage is unavailable.
+    }
+  }
+
+  Future<void> _openSourceUrl() async {
+    try {
+      await launchUrl(
+        Uri.parse('https://github.com/bunchaway/tu-dien-nhat-viet'),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Không thể mở liên kết nguồn dữ liệu.')),
+      );
+    }
   }
 
   String _category(String raw) {
     switch (raw.toLowerCase()) {
-      case 'kanji': return 'Kanji';
-      case 'grammar': return 'Ngữ pháp';
-      case 'reading': return 'Đọc hiểu';
-      default: return 'Từ vựng';
+      case 'kanji':
+        return 'Kanji';
+      case 'grammar':
+        return 'Ngữ pháp';
+      case 'reading':
+        return 'Đọc hiểu';
+      default:
+        return 'Từ vựng';
     }
   }
 
   List<DictionaryRecord> get _results {
     if (_level == 'Phổ thông') {
-      if (_view == 'Yêu thích') return _generalHistoryRecords.values.where((e) => _favorites.contains(_id(e))).toList();
+      if (_view == 'Yêu thích') {
+        return _generalHistoryRecords.values
+            .where((e) => _favorites.contains(_id(e)))
+            .toList();
+      }
       return _generalResults;
     }
     final q = _search.text.trim().toLowerCase();
-    return widget.entries.where((e) {
-      final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
-      final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
-      final queryOK = q.isEmpty || ['kanji','hiragana','romaji','meaning','example']
-          .any((k) => _v(e, k).toLowerCase().contains(q));
-      final viewOK = _view != 'Yêu thích' || _favorites.contains(_id(e));
-      return levelOK && typeOK && queryOK && viewOK;
-    }).take(300).toList();
-  }
-
-  DictionaryRecord? _byId(String id) {
-    for (final e in widget.entries) { if (_id(e) == id) return e; }
-    return null;
+    return widget.entries
+        .where((e) {
+          final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
+          final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
+          final queryOK = q.isEmpty ||
+              ['kanji', 'hiragana', 'romaji', 'meaning', 'example']
+                  .any((k) => _v(e, k).toLowerCase().contains(q));
+          final viewOK = _view != 'Yêu thích' || _favorites.contains(_id(e));
+          return levelOK && typeOK && queryOK && viewOK;
+        })
+        .take(300)
+        .toList();
   }
 
   void _openEntry(DictionaryRecord e) {
-    _recordHistory(e); TtsReader.stop();
+    _recordHistory(e);
+    TtsReader.stop();
     showModalBottomSheet(
-      context: context, isScrollControlled: true,
+      context: context,
+      isScrollControlled: true,
       backgroundColor: const Color(0xFFFAF8F6),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
       builder: (ctx) {
-        final jp = _v(e, 'hiragana').isNotEmpty ? _v(e, 'hiragana') : _v(e, 'kanji');
+        final jp =
+            _v(e, 'hiragana').isNotEmpty ? _v(e, 'hiragana') : _v(e, 'kanji');
         final example = _v(e, 'example');
         return DraggableScrollableSheet(
-          expand: false, initialChildSize: 0.72, maxChildSize: 0.94,
+          expand: false,
+          initialChildSize: 0.72,
+          maxChildSize: 0.94,
           builder: (ctx, scroll) => ListView(
-            controller: scroll, padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
+            controller: scroll,
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
             children: [
-              Center(child: Container(width: 42, height: 4, decoration: BoxDecoration(color: Colors.black26, borderRadius: BorderRadius.circular(4)))),
+              Center(
+                child: Container(
+                  width: 42,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: Colors.black26,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+              ),
               const SizedBox(height: 18),
-              Row(children: [
-                Chip(label: Text(_v(e, 'level'))), const SizedBox(width: 8),
-                Chip(label: Text(_category(_v(e, 'type')))), const Spacer(),
-                IconButton(
-                  tooltip: _favorites.contains(_id(e)) ? 'Bỏ yêu thích' : 'Lưu yêu thích',
-                  onPressed: () { _toggleFavorite(e); Navigator.pop(ctx); },
-                  icon: Icon(_favorites.contains(_id(e)) ? Icons.bookmark : Icons.bookmark_border, color: _brand)),
-              ]),
+              Row(
+                children: [
+                  Chip(label: Text(_v(e, 'level'))),
+                  const SizedBox(width: 8),
+                  Chip(label: Text(_category(_v(e, 'type')))),
+                  const Spacer(),
+                  IconButton(
+                    tooltip: _favorites.contains(_id(e))
+                        ? 'Bỏ yêu thích'
+                        : 'Lưu yêu thích',
+                    onPressed: () {
+                      _toggleFavorite(e);
+                      Navigator.pop(ctx);
+                    },
+                    icon: Icon(
+                      _favorites.contains(_id(e))
+                          ? Icons.bookmark
+                          : Icons.bookmark_border,
+                      color: _brand,
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 8),
-              Text(_v(e, 'kanji'), style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: _brand)),
-              if (_v(e, 'hiragana').isNotEmpty) Text(_v(e, 'hiragana'), style: const TextStyle(fontSize: 20, color: Colors.black54)),
+              Text(
+                _v(e, 'kanji'),
+                style: const TextStyle(
+                  fontSize: 36,
+                  fontWeight: FontWeight.bold,
+                  color: _brand,
+                ),
+              ),
+              if (_v(e, 'hiragana').isNotEmpty)
+                Text(
+                  _v(e, 'hiragana'),
+                  style: const TextStyle(fontSize: 20, color: Colors.black54),
+                ),
               const SizedBox(height: 14),
-              Text(_v(e, 'meaning'), style: const TextStyle(fontSize: 18, height: 1.5)),
+              Text(
+                _v(e, 'meaning'),
+                style: const TextStyle(fontSize: 18, height: 1.5),
+              ),
               if (_v(e, 'romaji').isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Text('Thông tin / âm Hán Việt: ${_v(e, 'romaji')}', style: const TextStyle(fontSize: 14)),
+                Text(
+                  'Thông tin / âm Hán Việt: ${_v(e, 'romaji')}',
+                  style: const TextStyle(fontSize: 14),
+                ),
               ],
               if (example.isNotEmpty) ...[
                 const Divider(height: 28),
-                const Text('Ví dụ / nội dung', style: TextStyle(fontWeight: FontWeight.bold, color: _brand)),
+                const Text(
+                  'Ví dụ / nội dung',
+                  style: TextStyle(fontWeight: FontWeight.bold, color: _brand),
+                ),
                 const SizedBox(height: 8),
-                SelectableText(example, style: const TextStyle(fontSize: 15, height: 1.6)),
+                SelectableText(
+                  example,
+                  style: const TextStyle(fontSize: 15, height: 1.6),
+                ),
               ],
               const Divider(height: 28),
-              Wrap(spacing: 8, runSpacing: 8, children: [
-                OutlinedButton.icon(onPressed: () => TtsReader.speakJapanese(jp, keyId: 'minami_detail_ja'), icon: const Icon(Icons.volume_up), label: const Text('Nghe tiếng Nhật')),
-                OutlinedButton.icon(onPressed: () => TtsReader.speakVietnamese(_v(e, 'meaning'), keyId: 'minami_detail_vi'), icon: const Icon(Icons.record_voice_over), label: const Text('Nghe tiếng Việt')),
-              ]),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () =>
+                        TtsReader.speakJapanese(jp, keyId: 'minami_detail_ja'),
+                    icon: const Icon(Icons.volume_up),
+                    label: const Text('Nghe tiếng Nhật'),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: () => TtsReader.speakVietnamese(
+                      _v(e, 'meaning'),
+                      keyId: 'minami_detail_vi',
+                    ),
+                    icon: const Icon(Icons.record_voice_over),
+                    label: const Text('Nghe tiếng Việt'),
+                  ),
+                ],
+              ),
             ],
           ),
         );
@@ -266,31 +477,199 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   Widget _entryCard(DictionaryRecord e) {
     final fav = _favorites.contains(_id(e));
     return Card(
-      margin: const EdgeInsets.only(bottom: 9), elevation: 0, color: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFFECE4E1))),
+      margin: const EdgeInsets.only(bottom: 9),
+      elevation: 0,
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0xFFECE4E1)),
+      ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(16), onTap: () => _openEntry(e),
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => _openEntry(e),
         child: Padding(
           padding: const EdgeInsets.all(14),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: 58, height: 58, alignment: Alignment.center,
-              decoration: BoxDecoration(color: const Color(0xFFFFF1EF), borderRadius: BorderRadius.circular(12)),
-              child: FittedBox(fit: BoxFit.scaleDown, child: Text(_v(e, 'kanji'), style: const TextStyle(fontSize: 27, fontWeight: FontWeight.bold, color: _brand)))),
-            const SizedBox(width: 12),
-            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Text(_v(e, 'level'), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: _brand)),
-                const SizedBox(width: 8),
-                Text(_category(_v(e, 'type')), style: const TextStyle(fontSize: 11, color: Colors.black54)),
-              ]),
-              if (_v(e, 'hiragana').isNotEmpty) Padding(padding: const EdgeInsets.only(top: 3), child: Text(_v(e, 'hiragana'), style: const TextStyle(fontSize: 13, color: _brand))),
-              const SizedBox(height: 4),
-              Text(_v(e, 'meaning'), maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14, height: 1.35)),
-            ])),
-            IconButton(visualDensity: VisualDensity.compact, tooltip: fav ? 'Bỏ lưu' : 'Lưu từ',
-              onPressed: () => _toggleFavorite(e),
-              icon: Icon(fav ? Icons.bookmark : Icons.bookmark_border, color: fav ? _brand : Colors.black38)),
-          ]),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 58,
+                height: 58,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF1EF),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    _v(e, 'kanji'),
+                    style: const TextStyle(
+                      fontSize: 27,
+                      fontWeight: FontWeight.bold,
+                      color: _brand,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          _v(e, 'level'),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: _brand,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          _category(_v(e, 'type')),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Colors.black54,
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (_v(e, 'hiragana').isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 3),
+                        child: Text(
+                          _v(e, 'hiragana'),
+                          style: const TextStyle(fontSize: 13, color: _brand),
+                        ),
+                      ),
+                    const SizedBox(height: 4),
+                    Text(
+                      _v(e, 'meaning'),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 14, height: 1.35),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                tooltip: fav ? 'Bỏ lưu' : 'Lưu từ',
+                onPressed: () => _toggleFavorite(e),
+                icon: Icon(
+                  fav ? Icons.bookmark : Icons.bookmark_border,
+                  color: fav ? _brand : Colors.black38,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmptyState() {
+    if (_level == 'Phổ thông') {
+      if (_generalLoading || _generalSearching) {
+        return const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CircularProgressIndicator(),
+                SizedBox(height: 12),
+                Text(
+                  'Đang tải / tìm trong kho từ điển phổ thông…',
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+      if (_generalError != null) {
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.cloud_off, size: 36, color: Colors.redAccent),
+                const SizedBox(height: 10),
+                Text(
+                  _generalError!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.black87),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: _loadGeneralDictionary,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Thử lại'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: _brand,
+                        foregroundColor: Colors.white,
+                      ),
+                    ),
+                    OutlinedButton(
+                      onPressed: () => _selectLevel('Tất cả'),
+                      child: const Text('Dùng kho JLPT offline'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      }
+      if (_search.text.trim().isEmpty) {
+        return const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'Nhập từ khóa tiếng Nhật hoặc tiếng Việt rồi bấm "Tra từ điển".',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.black54),
+            ),
+          ),
+        );
+      }
+    }
+
+    final query = _search.text.trim();
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Không tìm thấy kết quả phù hợp. Thử từ khóa khác nhé!',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.black54),
+            ),
+            if (_level != 'Phổ thông' && query.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: () => _selectLevel('Phổ thông'),
+                icon: const Icon(Icons.travel_explore_rounded),
+                label: const Text('Tìm trong kho phổ thông'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: _brand,
+                  foregroundColor: Colors.white,
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );
@@ -303,16 +682,27 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     } catch (error, stack) {
       debugPrint('MINAMI dictionary build error: $error\n$stack');
       return Scaffold(
-        appBar: AppBar(title: const Text('Từ điển MINAMI')),
-        body: Center(child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Text('Không thể hiển thị từ điển. Vui lòng thử lại.'),
-            const SizedBox(height: 12),
-            ElevatedButton(onPressed: () => setState(() {}), child: const Text('Thử lại')),
-            TextButton(onPressed: () => Navigator.of(context).maybePop(), child: const Text('Quay lại')),
-          ]),
-        )),
+        appBar: AppBar(title: const Text('Từ điển Nhật – Việt')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('Không thể hiển thị từ điển. Vui lòng thử lại.'),
+                const SizedBox(height: 12),
+                ElevatedButton(
+                  onPressed: () => setState(() {}),
+                  child: const Text('Thử lại'),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  child: const Text('Quay lại'),
+                ),
+              ],
+            ),
+          ),
+        ),
       );
     }
   }
@@ -328,75 +718,258 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         if (wanted.contains(id)) byId[id] = entry;
       }
       byId.addAll(_generalHistoryRecords);
-      recent.addAll(_history.take(8).map((id) => byId[id]).whereType<DictionaryRecord>());
+      recent.addAll(
+        _history.take(8).map((id) => byId[id]).whereType<DictionaryRecord>(),
+      );
     }
+
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
       appBar: AppBar(
-        title: const Text('MINAMI Japanese Dictionary', style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: _brand, foregroundColor: Colors.white,
+        title: const Text(
+          'Từ điển Nhật – Việt',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: _brand,
+        foregroundColor: Colors.white,
         actions: [
-          IconButton(tooltip: 'Lịch sử tra cứu', onPressed: () => setState(() => _view = _view == 'Lịch sử' ? 'Tất cả' : 'Lịch sử'), icon: const Icon(Icons.history)),
-          IconButton(tooltip: 'Từ yêu thích', onPressed: () => setState(() => _view = _view == 'Yêu thích' ? 'Tất cả' : 'Yêu thích'), icon: const Icon(Icons.bookmark_outline)),
+          IconButton(
+            tooltip: 'Lịch sử tra cứu',
+            onPressed: () => setState(
+              () => _view = _view == 'Lịch sử' ? 'Tất cả' : 'Lịch sử',
+            ),
+            icon: const Icon(Icons.history),
+          ),
+          IconButton(
+            tooltip: 'Từ yêu thích',
+            onPressed: () => setState(
+              () => _view = _view == 'Yêu thích' ? 'Tất cả' : 'Yêu thích',
+            ),
+            icon: const Icon(Icons.bookmark_outline),
+          ),
         ],
       ),
-      body: Column(children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
-          child: TextField(
-            controller: _search, onChanged: _onSearchChanged,
-            decoration: InputDecoration(
-              hintText: 'Nhập Kanji, Hiragana, Romaji hoặc nghĩa tiếng Việt...',
-              prefixIcon: const Icon(Icons.search, color: _brand),
-              suffixIcon: IconButton(icon: const Icon(Icons.close), onPressed: () { _search.clear(); setState(() => _view = 'Tất cả'); }),
-              filled: true, fillColor: Colors.white,
-              hintStyle: const TextStyle(color: Colors.black54),
-              contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+            child: TextField(
+              controller: _search,
+              onChanged: _onSearchChanged,
+              textInputAction: TextInputAction.search,
+              onSubmitted: (_) => _triggerSearch(),
+              decoration: InputDecoration(
+                hintText: 'Nhập Kanji, Hiragana, Romaji hoặc nghĩa tiếng Việt...',
+                prefixIcon: const Icon(Icons.search, color: _brand),
+                suffixIcon: IconButton(
+                  tooltip: 'Xóa',
+                  icon: const Icon(Icons.close),
+                  onPressed: () {
+                    _generalSearchTimer?.cancel();
+                    _search.clear();
+                    setState(() {
+                      _view = 'Tất cả';
+                      _generalResults = [];
+                      _generalSearching = false;
+                    });
+                  },
+                ),
+                filled: true,
+                fillColor: Colors.white,
+                hintStyle: const TextStyle(color: Colors.black54),
+                contentPadding:
+                    const EdgeInsets.symmetric(vertical: 16, horizontal: 14),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide.none,
+                ),
+              ),
             ),
           ),
-        ),
-        SizedBox(height: 42, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12),
-          children: _levels.map((v) => Padding(padding: const EdgeInsets.only(right: 7), child: ChoiceChip(label: Text(v), selected: _level == v, onSelected: (_) => _selectLevel(v)))).toList())),
-        if (_level == 'Phổ thông') Padding(
-          padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
-          child: Row(children: [
-            if (_generalLoading) ...[
-              const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
-              const SizedBox(width: 8),
-              const Expanded(child: Text('Đang tải kho từ điển phổ thông…', style: TextStyle(fontSize: 12))),
-            ] else if (_generalError != null) ...[
-              const Icon(Icons.cloud_off, size: 17, color: Colors.redAccent),
-              const SizedBox(width: 6),
-              Expanded(child: Text('Không tải được dữ liệu: $_generalError', style: const TextStyle(fontSize: 11))),
-              TextButton(onPressed: _loadGeneralDictionary, child: const Text('Thử lại')),
-            ] else if (!_generalLoaded) ...[
-              const Expanded(child: Text('Kho từ điển Nhật–Việt phổ thông', style: TextStyle(fontSize: 12))),
-              TextButton(onPressed: _loadGeneralDictionary, child: const Text('Tải dữ liệu')),
-            ] else ...[
-              const Expanded(child: Text('Dữ liệu Bunchaway · CC BY-SA 4.0 · Nhập từ khóa để tra', style: TextStyle(fontSize: 11))),
-              TextButton(onPressed: () => launchUrl(Uri.parse('https://github.com/bunchaway/tu-dien-nhat-viet'), mode: LaunchMode.externalApplication), child: const Text('Nguồn')),
-            ],
-          ]),
-        ),
-        SizedBox(height: 42, child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12),
-          children: _types.map((v) => Padding(padding: const EdgeInsets.only(right: 7), child: ChoiceChip(label: Text(v), selected: _type == v, onSelected: (_) => setState(() => _type = v)))).toList())),
-        Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 8), child: Row(children: [
-          Expanded(child: Text(
-            _view == 'Yêu thích' ? 'TỪ ĐÃ LƯU (${_favorites.length})' :
-            _view == 'Lịch sử' ? 'TRA CỨU GẦN ĐÂY' : _level == 'Phổ thông' ? 'KẾT QUẢ PHỔ THÔNG (${results.length}${results.length == 100 ? '+' : ''})' : 'KẾT QUẢ (${results.length}${results.length == 300 ? '+' : ''})',
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: _brand))),
-          if (_view != 'Tất cả') TextButton(onPressed: () => setState(() => _view = 'Tất cả'), child: const Text('Xóa bộ lọc')),
-        ])),
-        Expanded(child: _view == 'Lịch sử'
-          ? recent.isEmpty ? const Center(child: Text('Chưa có lịch sử tra cứu.'))
-            : ListView(padding: const EdgeInsets.fromLTRB(12, 0, 12, 16), children: recent.map(_entryCard).toList())
-          : results.isEmpty ? Center(child: Text(_level == 'Phổ thông' && _search.text.trim().isEmpty ? 'Nhập từ khóa tiếng Nhật hoặc tiếng Việt để tra cứu.' : 'Không tìm thấy kết quả phù hợp. Thử từ khóa khác nhé!'))
-            : ListView.builder(padding: const EdgeInsets.fromLTRB(12, 0, 12, 16), itemCount: results.length, itemBuilder: (_, i) => _entryCard(results[i]))),
-        if (_view == 'Tất cả' && _search.text.trim().isEmpty && recent.isNotEmpty)
-          Padding(padding: const EdgeInsets.fromLTRB(14, 0, 14, 10), child: Align(alignment: Alignment.centerLeft,
-            child: Text('Đã tra gần đây: ${recent.take(3).map((e) => _v(e, 'kanji')).join(' · ')}', style: const TextStyle(fontSize: 11, color: Colors.black45)))),
-      ]),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _generalLoading ? null : _triggerSearch,
+                icon: _generalLoading || _generalSearching
+                    ? const SizedBox(
+                        width: 17,
+                        height: 17,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.search),
+                label: Text(
+                  _generalLoading || _generalSearching
+                      ? 'Đang tra cứu…'
+                      : 'Tra từ điển',
+                ),
+                style: FilledButton.styleFrom(
+                  backgroundColor: _brand,
+                  foregroundColor: Colors.white,
+                ),
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 42,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              children: _levels
+                  .map(
+                    (v) => Padding(
+                      padding: const EdgeInsets.only(right: 7),
+                      child: ChoiceChip(
+                        label: Text(v),
+                        selected: _level == v,
+                        onSelected: (_) => _selectLevel(v),
+                      ),
+                    ),
+                  )
+                  .toList(),
+            ),
+          ),
+          if (_level == 'Phổ thông')
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+              child: Row(
+                children: [
+                  if (_generalLoading) ...[
+                    const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Text(
+                        'Đang tải kho từ điển phổ thông…',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  ] else if (_generalError != null) ...[
+                    const Icon(
+                      Icons.cloud_off,
+                      size: 17,
+                      color: Colors.redAccent,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        _generalError!,
+                        style: const TextStyle(fontSize: 11),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _loadGeneralDictionary,
+                      child: const Text('Thử lại'),
+                    ),
+                  ] else if (!_generalLoaded) ...[
+                    const Expanded(
+                      child: Text(
+                        'Kho từ điển Nhật–Việt phổ thông',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _loadGeneralDictionary,
+                      child: const Text('Tải dữ liệu'),
+                    ),
+                  ] else ...[
+                    const Expanded(
+                      child: Text(
+                        'Dữ liệu Bunchaway · CC BY-SA 4.0 · Nhập từ khóa để tra',
+                        style: TextStyle(fontSize: 11),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _openSourceUrl,
+                      child: const Text('Nguồn'),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          if (_level != 'Phổ thông')
+            SizedBox(
+              height: 42,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                children: _types
+                    .map(
+                      (v) => Padding(
+                        padding: const EdgeInsets.only(right: 7),
+                        child: ChoiceChip(
+                          label: Text(v),
+                          selected: _type == v,
+                          onSelected: (_) => setState(() => _type = v),
+                        ),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _view == 'Yêu thích'
+                        ? 'TỪ ĐÃ LƯU (${_favorites.length})'
+                        : _view == 'Lịch sử'
+                            ? 'TRA CỨU GẦN ĐÂY'
+                            : _level == 'Phổ thông'
+                                ? 'KẾT QUẢ PHỔ THÔNG (${results.length}${results.length == 100 ? '+' : ''})'
+                                : 'KẾT QUẢ JLPT (${results.length}${results.length == 300 ? '+' : ''})',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: _brand,
+                    ),
+                  ),
+                ),
+                if (_view != 'Tất cả')
+                  TextButton(
+                    onPressed: () => setState(() => _view = 'Tất cả'),
+                    child: const Text('Xóa bộ lọc'),
+                  ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: _view == 'Lịch sử'
+                ? recent.isEmpty
+                    ? const Center(child: Text('Chưa có lịch sử tra cứu.'))
+                    : ListView(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+                        children: recent.map(_entryCard).toList(),
+                      )
+                : results.isEmpty
+                    ? _buildEmptyState()
+                    : ListView.builder(
+                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+                        itemCount: results.length,
+                        itemBuilder: (_, i) => _entryCard(results[i]),
+                      ),
+          ),
+          if (_view == 'Tất cả' &&
+              _search.text.trim().isEmpty &&
+              recent.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Đã tra gần đây: ${recent.take(3).map((e) => _v(e, 'kanji')).join(' · ')}',
+                  style: const TextStyle(fontSize: 11, color: Colors.black45),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

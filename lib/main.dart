@@ -53,6 +53,8 @@ class DictionaryHomeScreen extends StatefulWidget {
 
 class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   final TextEditingController _searchController = TextEditingController();
+  final TextEditingController _quickDictionaryController =
+      TextEditingController();
 
   List<WordItem> _allWords = [];
   List<WordItem> _foundWords = [];
@@ -157,6 +159,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   @override
   void dispose() {
     _searchController.dispose();
+    _quickDictionaryController.dispose();
     TtsReader.stop();
     super.dispose();
   }
@@ -1177,32 +1180,107 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                       Card(
+                        elevation: 0,
+                        color: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          side: const BorderSide(color: Color(0xFFECE4E1)),
+                        ),
                         child: Padding(
-                          padding: const EdgeInsets.all(12),
+                          padding: const EdgeInsets.all(14),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('Tra từ điển MINAMI', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                              const Text(
+                                'Tra từ điển MINAMI',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF963D43),
+                                ),
+                              ),
                               const SizedBox(height: 8),
+                              TextField(
+                                controller: _quickDictionaryController,
+                                textInputAction: TextInputAction.search,
+                                onSubmitted: (value) {
+                                  TtsReader.stop();
+                                  final query = value.trim();
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute(
+                                      builder: (_) => MinamiDictionaryScreen(
+                                        entries: _allWords,
+                                        initialQuery: query,
+                                      ),
+                                    ),
+                                  );
+                                },
+                                decoration: InputDecoration(
+                                  hintText:
+                                      'Nhập từ tiếng Nhật, Hán tự, Pinyin hoặc nghĩa tiếng Việt…',
+                                  prefixIcon: const Icon(
+                                    Icons.search,
+                                    color: Color(0xFF963D43),
+                                  ),
+                                  suffixIcon: IconButton(
+                                    tooltip: 'Xóa',
+                                    icon: const Icon(Icons.close),
+                                    onPressed: _quickDictionaryController.clear,
+                                  ),
+                                  filled: true,
+                                  fillColor: const Color(0xFFFAF8F6),
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 12,
+                                    horizontal: 12,
+                                  ),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    borderSide: BorderSide.none,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
                               Wrap(spacing: 8, runSpacing: 8, children: [
                                 FilledButton.icon(
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: const Color(0xFF963D43),
+                                    foregroundColor: Colors.white,
+                                  ),
                                   icon: const Icon(Icons.menu_book_rounded),
                                   label: const Text('Nhật – Việt'),
                                   onPressed: () {
                                     TtsReader.stop();
-                                    Navigator.of(context).push(MaterialPageRoute(
-                                      builder: (_) => MinamiDictionaryScreen(entries: _allWords),
-                                    ));
+                                    final query =
+                                        _quickDictionaryController.text.trim();
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => MinamiDictionaryScreen(
+                                          entries: _allWords,
+                                          initialQuery: query,
+                                        ),
+                                      ),
+                                    );
                                   },
                                 ),
                                 FilledButton.icon(
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: const Color(0xFF1E5A78),
+                                    foregroundColor: Colors.white,
+                                  ),
                                   icon: const Icon(Icons.language_rounded),
                                   label: const Text('Trung – Việt'),
                                   onPressed: () {
                                     TtsReader.stop();
-                                    Navigator.of(context).push(MaterialPageRoute(
-                                      builder: (_) => const MinamiChineseDictionaryScreen(),
-                                    ));
+                                    final query =
+                                        _quickDictionaryController.text.trim();
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            MinamiChineseDictionaryScreen(
+                                          initialQuery: query,
+                                        ),
+                                      ),
+                                    );
                                   },
                                 ),
                               ]),
@@ -1210,6 +1288,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           ),
                         ),
                       ),
+                      const SizedBox(height: 10),
                       if (_currentUser == null) ...[
                         Card(
                           elevation: 0,

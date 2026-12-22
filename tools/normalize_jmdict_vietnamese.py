@@ -18,17 +18,17 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
-BRACE = re.compile(r"\\{([^{}]+)\\}")
-VI_DIACRITICS = set("ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừữựýỳỷỹỵ")
+BRACE = re.compile(r"\{([^{}]+)\}")
+VI_DIACRITICS = set("ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừữựýỳỹỵ")
 
 
 def norm(s: str) -> str:
     s = unicodedata.normalize("NFKC", s or "").casefold().strip()
-    return re.sub(r"[^\\w]+", " ", s, flags=re.UNICODE).strip()
+    return re.sub(r"[^\w]+", " ", s, flags=re.UNICODE).strip()
 
 
 def has_japanese(s: str) -> bool:
-    return any("\\u3040" <= c <= "\\u30ff" or "\\u4e00" <= c <= "\\u9fff" for c in s)
+    return any("\u3040" <= c <= "\u30ff" or "\u4e00" <= c <= "\u9fff" for c in s)
 
 
 def has_vietnamese_diacritics(s: str) -> bool:
@@ -71,8 +71,8 @@ def parse_jmdict(path: Path):
 
 
 def split_candidates(text: str):
-    chunks = re.split(r"[;；\\n\\r]+", text or "")
-    return [x.strip(" \\t,，。") for x in chunks if x.strip(" \\t,，。")]
+    chunks = re.split(r"[;；\n\r]+", text or "")
+    return [x.strip(" \t,，。") for x in chunks if x.strip(" \t,，。")]
 
 
 def main():
@@ -193,7 +193,7 @@ def main():
     def write_jsonl(path, records):
         with path.open("w", encoding="utf-8") as f:
             for rec in records:
-                f.write(json.dumps(rec, ensure_ascii=False) + "\\n")
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
     write_jsonl(out / "japanese_candidates_needs_review.jsonl", candidates)
     write_jsonl(out / "japanese_review_queue.jsonl", review)
@@ -221,7 +221,7 @@ def main():
     }
     (out / "audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(audit, ensure_ascii=False, indent=2))
-    print(f"\\nĐã tạo kết quả riêng tại: {out.resolve()}")
+    print(f"\nĐã tạo kết quả riêng tại: {out.resolve()}")
 
 
 if __name__ == "__main__":

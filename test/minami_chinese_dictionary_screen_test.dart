@@ -8,6 +8,6 @@ void main() {
     expect(find.text('Từ điển Trung – Việt'), findsOneWidget);
     expect(find.text('Tra từ điển'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
-    expect(find.textContaining('CC-CEDICT'), findsOneWidget);
+    expect(find.textContaining('CC-CEDICT'), findsNWidgets(2));
   });
 }

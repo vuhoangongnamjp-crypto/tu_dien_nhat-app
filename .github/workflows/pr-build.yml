@@ -23,4 +23,6 @@ jobs:
       - run: flutter pub get
       - name: Test Chinese-Vietnamese reader
         run: flutter test test/chinese_vietnamese_reader_test.dart
+      - name: Test Chinese dictionary screen
+        run: flutter test test/minami_chinese_dictionary_screen_test.dart
       - run: flutter build web --release --base-href "/"

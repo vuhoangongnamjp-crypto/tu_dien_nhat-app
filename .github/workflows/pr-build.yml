@@ -21,4 +21,6 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Test Chinese-Vietnamese reader
+        run: flutter test test/chinese_vietnamese_reader_test.dart
       - run: flutter build web --release --base-href "/"

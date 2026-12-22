@@ -22,6 +22,7 @@ dependencies:
   material_ui: any
   file_picker: ^13.6.3
   video_player: ^2.9.2
+  speech_to_text: ^7.3.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

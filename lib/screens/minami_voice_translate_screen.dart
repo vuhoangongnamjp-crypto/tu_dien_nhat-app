@@ -24,6 +24,7 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
   String _status = 'Đang chuẩn bị micro...';
   String? _error;
   bool _available = false, _listening = false, _translating = false;
+  bool _autoSpeak = true;
   String _lastTranslatedText = '';
 
   @override
@@ -111,6 +112,7 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
       if (translated.isEmpty) throw Exception('Chưa nhận được bản dịch. Hãy thử nói lại.');
       if (!mounted) return;
       setState(() { _translation = translated; _status = _listening ? 'Đã dịch. Bạn có thể tiếp tục nói.' : 'Dịch hoàn tất.'; });
+      if (_autoSpeak) await _speakTranslation();
     } catch (error) {
       if (!mounted) return;
       setState(() { _error = error.toString().replaceFirst('Exception: ', ''); _status = 'Chưa dịch được. Kiểm tra kết nối rồi thử lại.'; });
@@ -188,7 +190,14 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
                 ]),
                 const SizedBox(height: 8),
                 const Text('Có thể dịch Nhật ⇄ Việt, Trung ⇄ Việt và Nhật ⇄ Trung.', style: TextStyle(fontSize: 12, color: Colors.black54)),
-                const SizedBox(height: 18),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Tự động đọc bản dịch', style: TextStyle(fontSize: 14)),
+                  value: _autoSpeak,
+                  activeColor: _brand,
+                  onChanged: (value) => setState(() => _autoSpeak = value),
+                ),
+                const SizedBox(height: 8),
                 Center(child: Column(children: [
                   GestureDetector(
                     onTap: _available ? (_listening ? _stopListening : _startListening) : _initializeSpeech,

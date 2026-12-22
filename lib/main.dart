@@ -7,6 +7,7 @@ import 'bilingual_dictionary_widget.dart';
 import 'screens/dokkai_screen.dart';
 import 'screens/jlpt_practice_screen.dart';
 import 'screens/minami_dictionary_screen.dart';
+import 'screens/chinese_vietnamese_reader_screen.dart';
 import 'screens/minami_3d_studio_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
@@ -1329,6 +1330,52 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                           ),
                                           const Icon(Icons.arrow_forward_ios, color: Color(0xFF9A3412), size: 16),
                                         ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: cardWidth,
+                                child: Card(
+                                  margin: EdgeInsets.zero,
+                                  clipBehavior: Clip.antiAlias,
+                                  child: InkWell(
+                                    onTap: () {
+                                      TtsReader.stop();
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) => const ChineseVietnameseReaderScreen(),
+                                        ),
+                                      );
+                                    },
+                                    child: Ink(
+                                      decoration: const BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: [Color(0xFF1E5A78), Color(0xFF173B59)],
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                        ),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(16),
+                                        child: Row(
+                                          children: [
+                                            const Icon(Icons.record_voice_over_rounded, color: Colors.white, size: 38),
+                                            const SizedBox(width: 12),
+                                            const Expanded(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text('TRÌNH ĐỌC SONG NGỮ TRUNG – VIỆT', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                                                  SizedBox(height: 4),
+                                                  Text('Nghe tiếng Trung phổ thông và bản dịch tiếng Việt theo từng đoạn', style: TextStyle(color: Colors.white, fontSize: 12.5, height: 1.35)),
+                                                ],
+                                              ),
+                                            ),
+                                            const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 16),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),

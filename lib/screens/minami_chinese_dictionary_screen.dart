@@ -24,6 +24,7 @@ class _MinamiChineseDictionaryScreenState
       'https://raw.githubusercontent.com/vuhoangongnamjp-crypto/tu_dien_nhat-app/feature/minami-dictionary-data-upload/assets/dictionaries/chinese/cedict_normalized.jsonl';
   static String? _cachedJsonl;
   static final Map<String, String> _translationCache = {};
+  Future<String>? _dataFuture;
 
   late final TextEditingController _search;
   Timer? _searchDebounce;
@@ -57,11 +58,29 @@ class _MinamiChineseDictionaryScreenState
 
   Future<String> _loadData() async {
     if (_cachedJsonl != null) return _cachedJsonl!;
-    setState(() {
-      _loading = true;
-      _error = null;
-      _status = 'Đang tải dữ liệu từ điển lần đầu…';
-    });
+
+    // Share the first network request between overlapping searches. This
+    // prevents rapid typing from downloading the 52 MB dictionary repeatedly.
+    final pending = _dataFuture;
+    if (pending != null) return pending;
+
+    final request = _fetchData();
+    _dataFuture = request;
+    try {
+      return await request;
+    } finally {
+      if (identical(_dataFuture, request)) _dataFuture = null;
+    }
+  }
+
+  Future<String> _fetchData() async {
+    if (mounted) {
+      setState(() {
+        _loading = true;
+        _error = null;
+        _status = 'Đang tải dữ liệu từ điển lần đầu…';
+      });
+    }
     try {
       final response = await http
           .get(Uri.parse(_dataUrl))
@@ -145,7 +164,8 @@ class _MinamiChineseDictionaryScreenState
       });
       return;
     }
-    if (_searching) return;
+    // A newer query supersedes the previous one. Do not reject it just
+    // because an older search is still awaiting the shared data request.
     final token = ++_searchToken;
     setState(() {
       _searching = true;

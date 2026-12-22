@@ -8,6 +8,7 @@ import 'screens/dokkai_screen.dart';
 import 'screens/jlpt_practice_screen.dart';
 import 'screens/minami_dictionary_screen.dart';
 import 'screens/chinese_vietnamese_reader_screen.dart';
+// The Chinese dictionary lookup is separate from the existing bilingual reader.
 import 'screens/minami_chinese_dictionary_screen.dart';
 import 'screens/minami_3d_studio_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';

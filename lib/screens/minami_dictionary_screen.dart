@@ -123,10 +123,8 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     ++_generalSearchToken;
     setState(() {
       _view = 'Tất cả';
-      if (value.trim().isEmpty) {
-        _generalResults = [];
-        _generalSearching = false;
-      }
+      _generalResults = [];
+      _generalSearching = false;
     });
     if (value.trim().isEmpty) return;
 

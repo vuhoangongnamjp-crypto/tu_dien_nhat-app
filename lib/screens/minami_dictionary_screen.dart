@@ -118,13 +118,25 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     if (value == 'Phổ thông') _loadGeneralDictionary();
   }
 
-  void _onSearchChanged(String _) {
-    setState(() => _view = 'Tất cả');
-    if (_level == 'Phổ thông' && _generalLoaded) {
-      _generalSearchTimer?.cancel();
-      _generalSearchTimer =
-          Timer(const Duration(milliseconds: 300), _runGeneralSearch);
-    }
+  void _onSearchChanged(String value) {
+    _generalSearchTimer?.cancel();
+    ++_generalSearchToken;
+    setState(() {
+      _view = 'Tất cả';
+      _generalResults = [];
+      _generalSearching = false;
+    });
+    if (value.trim().isEmpty) return;
+
+    _generalSearchTimer = Timer(const Duration(milliseconds: 350), () async {
+      if (!_generalLoaded && !_generalLoading) {
+        await _loadGeneralDictionary();
+      } else if (_generalLoaded) {
+        await _runGeneralSearch();
+      }
+      // If the first download is already in progress, _loadGeneralDictionary
+      // will search using the latest text when that shared request completes.
+    });
   }
 
   Future<void> _triggerSearch() async {
@@ -349,7 +361,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       return _generalResults;
     }
     final q = _search.text.trim().toLowerCase();
-    return widget.entries
+    final localResults = widget.entries
         .where((e) {
           final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
           final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
@@ -361,6 +373,17 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         })
         .take(300)
         .toList();
+
+    // In "Tất cả", combine local JLPT matches with the general dictionary.
+    // Keep JLPT level/type filters and the existing "Phổ thông" view intact.
+    if (_level == 'Tất cả' &&
+        _view == 'Tất cả' &&
+        q.isNotEmpty &&
+        (_type == 'Tất cả' || _type == 'Từ vựng') &&
+        _generalResults.isNotEmpty) {
+      return [...localResults, ..._generalResults];
+    }
+    return localResults;
   }
 
   void _openVoiceInterpreter() {

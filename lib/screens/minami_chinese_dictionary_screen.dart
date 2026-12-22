@@ -33,8 +33,10 @@ class _MinamiChineseDictionaryScreenState
   static const _dataUrl =
       'https://raw.githubusercontent.com/vuhoangongnamjp-crypto/tu_dien_nhat-app/feature/minami-dictionary-data-upload/assets/dictionaries/chinese/cedict_normalized.jsonl';
   static String? _cachedJsonl;
+  Future<String>? _dataFuture;
 
   late final TextEditingController _search;
+  Timer? _searchDebounce;
   bool _loading = false, _searching = false, _translating = false;
   int _searchToken = 0;
   String _status =
@@ -58,6 +60,7 @@ class _MinamiChineseDictionaryScreenState
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _searchToken++;
     _search.dispose();
     TtsReader.stop();
@@ -80,11 +83,26 @@ class _MinamiChineseDictionaryScreenState
 
   Future<String> _loadData() async {
     if (_cachedJsonl != null) return _cachedJsonl!;
-    setState(() {
-      _loading = true;
-      _error = null;
-      _status = 'Đang tải dữ liệu từ điển Trung – Việt lần đầu…';
-    });
+    final pending = _dataFuture;
+    if (pending != null) return pending;
+
+    final request = _fetchData();
+    _dataFuture = request;
+    try {
+      return await request;
+    } finally {
+      if (identical(_dataFuture, request)) _dataFuture = null;
+    }
+  }
+
+  Future<String> _fetchData() async {
+    if (mounted) {
+      setState(() {
+        _loading = true;
+        _error = null;
+        _status = 'Đang tải dữ liệu từ điển Trung – Việt lần đầu…';
+      });
+    }
     final client = widget.httpClient ?? http.Client();
     final ownsClient = widget.httpClient == null;
     try {
@@ -187,8 +205,35 @@ class _MinamiChineseDictionaryScreenState
     return [...exactMatches, ...partialMatches];
   }
 
-  Future<void> _runSearch() async {
-    FocusScope.of(context).unfocus();
+  void _onSearchChanged(String value) {
+    _searchDebounce?.cancel();
+    ++_searchToken;
+    if (value.trim().isEmpty) {
+      setState(() {
+        _results = [];
+        _searching = false;
+        _translating = false;
+        _error = null;
+        _translationNotice = null;
+        _status = 'Tra cứu chữ giản thể, phồn thể, Pinyin hoặc nghĩa tiếng Việt.';
+      });
+      return;
+    }
+    setState(() {
+      _searching = false;
+      _translating = false;
+      _error = null;
+      _translationNotice = null;
+      _status = 'Đang tìm kiếm…';
+    });
+    _searchDebounce = Timer(const Duration(milliseconds: 400), () {
+      _runSearch(unfocus: false);
+    });
+  }
+
+  Future<void> _runSearch({bool unfocus = true}) async {
+    _searchDebounce?.cancel();
+    if (unfocus) FocusScope.of(context).unfocus();
     final query = _search.text.trim();
     if (query.isEmpty) {
       setState(() {
@@ -199,7 +244,8 @@ class _MinamiChineseDictionaryScreenState
       });
       return;
     }
-    if (_searching) return;
+    // Newer input supersedes an in-flight lookup; shared data loading avoids
+    // downloading the large dictionary more than once.
     final token = ++_searchToken;
     setState(() {
       _searching = true;
@@ -298,6 +344,7 @@ class _MinamiChineseDictionaryScreenState
   }
 
   void _clearSearch() {
+    _searchDebounce?.cancel();
     _searchToken++;
     _search.clear();
     setState(() {
@@ -437,6 +484,7 @@ class _MinamiChineseDictionaryScreenState
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
           child: TextField(
             controller: _search,
+            onChanged: _onSearchChanged,
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => _runSearch(),
             decoration: InputDecoration(

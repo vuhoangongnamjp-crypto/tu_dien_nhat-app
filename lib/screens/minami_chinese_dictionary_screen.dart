@@ -68,39 +68,44 @@ class _MinamiChineseDictionaryScreenState extends State<MinamiChineseDictionaryS
     try {
       final raw = await _loadData();
       final chinese = _hasChinese;
-      final needle = chinese ? query.toLowerCase() : (await _translate(query, 'vi', 'en')).toLowerCase();
-      final found = <_ChineseEntry>[];
-      for (final line in const LineSplitter().convert(raw)) {
-        if (line.isEmpty || !line.toLowerCase().contains(needle)) continue;
-        try {
-          final entry = _ChineseEntry.fromJson(jsonDecode(line) as Map<String, dynamic>);
-          if (entry.simplified.isNotEmpty || entry.traditional.isNotEmpty) found.add(entry);
-          if (found.length >= 40) break;
-        } catch (_) {}
-      }
-      if (found.isEmpty && !chinese && needle != query.toLowerCase()) {
+      List<_ChineseEntry> scan(String needle) {
+        final found = <_ChineseEntry>[];
         for (final line in const LineSplitter().convert(raw)) {
-          if (line.isEmpty || !line.toLowerCase().contains(query.toLowerCase())) continue;
-          try { found.add(_ChineseEntry.fromJson(jsonDecode(line) as Map<String, dynamic>)); } catch (_) {}
-          if (found.length >= 40) break;
+          if (line.isEmpty || !line.toLowerCase().contains(needle)) continue;
+          try {
+            final entry = _ChineseEntry.fromJson(jsonDecode(line) as Map<String, dynamic>);
+            if (entry.simplified.isNotEmpty || entry.traditional.isNotEmpty) found.add(entry);
+            if (found.length >= 40) break;
+          } catch (_) {}
         }
+        return found;
+      }
+
+      var found = scan(query.toLowerCase());
+      // Vietnamese queries are translated only if the literal lookup (including
+      // Pinyin and English glosses) has no matches.
+      if (found.isEmpty && !chinese) {
+        final translatedQuery = (await _translate(query, 'vi', 'en')).toLowerCase();
+        if (translatedQuery != query.toLowerCase()) found = scan(translatedQuery);
       }
       if (!mounted) return;
       setState(() {
         _results = found;
-        _searching = false;
-        _status = found.isEmpty ? 'Chưa tìm thấy. Thử chữ giản thể, phồn thể, Pinyin hoặc nghĩa tiếng Việt khác.' : 'Tìm thấy ' + found.length.toString() + (found.length == 40 ? '+' : '') + ' kết quả.';
+        _status = found.isEmpty
+            ? 'Chưa tìm thấy. Thử chữ giản thể, phồn thể, Pinyin hoặc nghĩa tiếng Việt khác.'
+            : 'Tìm thấy ' + found.length.toString() + (found.length == 40 ? '+' : '') + ' kết quả.';
       });
       if (found.isNotEmpty) {
         setState(() => _translating = true);
         final translated = await Future.wait(found.take(12).map((entry) {
+          if (entry.meaningVi.isNotEmpty) return Future.value(entry.meaningVi);
           final gloss = entry.glosses.isEmpty ? entry.english : entry.glosses.join('; ');
           return _translate(gloss, 'en', 'vi');
         }));
         if (!mounted) return;
         for (var i = 0; i < translated.length; i++) { found[i].meaningVi = translated[i]; }
-        setState(() => _translating = false);
       }
+      if (mounted) setState(() { _translating = false; _searching = false; });
     } catch (error) {
       if (!mounted) return;
       setState(() { _error = 'Không tải hoặc đọc được dữ liệu: ' + error.toString(); _status = 'Bạn có thể thử lại.'; _searching = false; _loading = false; _translating = false; });

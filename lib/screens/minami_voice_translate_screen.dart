@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 class MinamiVoiceTranslateScreen extends StatefulWidget {
@@ -11,10 +12,14 @@ class MinamiVoiceTranslateScreen extends StatefulWidget {
 
 class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen> {
   final stt.SpeechToText _speech = stt.SpeechToText();
+  final FlutterTts _tts = FlutterTts();
   final TextEditingController _recognizedController = TextEditingController();
   static const _brand = Color(0xFF963D43);
-  static const _languages = <String, String>{'ja_JP': 'Tiếng Nhật', 'zh_CN': '中文（普通话）'};
-  String _localeId = 'ja_JP';
+  static const _languages = <String, String>{'ja_JP': '🇯🇵 Tiếng Nhật', 'zh_CN': '🇨🇳 Tiếng Trung', 'vi_VN': '🇻🇳 Tiếng Việt'};
+  String _sourceLocale = 'ja_JP';
+  String _targetLocale = 'vi_VN';
+  String get _sourceCode => _sourceLocale.substring(0, 2);
+  String get _targetCode => _targetLocale.substring(0, 2);
   String _translation = '';
   String _status = 'Đang chuẩn bị micro...';
   String? _error;
@@ -69,7 +74,7 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
             _translate(text);
           }
         },
-        localeId: _localeId,
+        localeId: _sourceLocale,
         listenFor: const Duration(minutes: 1),
         pauseFor: const Duration(seconds: 4),
         partialResults: true,
@@ -91,9 +96,10 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
   Future<void> _translate(String sourceText) async {
     setState(() { _translating = true; _error = null; _status = 'Đang dịch sang tiếng Việt...'; });
     try {
-      final sourceLanguage = _localeId == 'ja_JP' ? 'ja' : 'zh-CN';
+      final sourceLanguage = _sourceCode == 'zh' ? 'zh-CN' : _sourceCode;
+      final targetLanguage = _targetCode == 'zh' ? 'zh-CN' : _targetCode;
       final uri = Uri.https('translate.googleapis.com', '/translate_a/single', <String, String>{
-        'client': 'gtx', 'sl': sourceLanguage, 'tl': 'vi', 'dt': 't', 'q': sourceText,
+        'client': 'gtx', 'sl': sourceLanguage, 'tl': targetLanguage, 'dt': 't', 'q': sourceText,
       });
       final result = await http.get(uri).timeout(const Duration(seconds: 20));
       if (result.statusCode != 200) throw Exception('Dịch vụ dịch trả về mã ' + result.statusCode.toString() + '.');
@@ -113,19 +119,43 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
     }
   }
 
+  Future<void> _speakTranslation() async {
+    if (_translation.isEmpty) return;
+    try {
+      await _tts.setLanguage(_targetLocale);
+      await _tts.setSpeechRate(0.46);
+      await _tts.speak(_translation);
+    } catch (error) {
+      if (mounted) setState(() => _error = 'Không phát được giọng đọc: $error');
+    }
+  }
+
+  void _swapLanguages() {
+    if (_listening) _stopListening();
+    setState(() {
+      final previousSource = _sourceLocale;
+      _sourceLocale = _targetLocale;
+      _targetLocale = previousSource;
+      _translation = '';
+      _lastTranslatedText = '';
+      _error = null;
+      _status = 'Đã đổi chiều phiên dịch. Nhấn micro để nói.';
+    });
+  }
+
   void _clear() {
     _recognizedController.clear();
     setState(() { _translation = ''; _lastTranslatedText = ''; _error = null; _status = 'Đã xóa nội dung. Nhấn micro để nói tiếp.'; });
   }
 
   @override
-  void dispose() { _speech.cancel(); _recognizedController.dispose(); super.dispose(); }
+  void dispose() { _speech.cancel(); _tts.stop(); _recognizedController.dispose(); super.dispose(); }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
-      appBar: AppBar(title: const Text('MINAMI Dịch bằng giọng nói'), backgroundColor: _brand, foregroundColor: Colors.white),
+      appBar: AppBar(title: const Text('MINAMI Phiên dịch trực tiếp'), backgroundColor: _brand, foregroundColor: Colors.white),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -135,16 +165,29 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Ngôn ngữ người nói', style: TextStyle(fontWeight: FontWeight.bold)),
+                const Text('Chiều phiên dịch', style: TextStyle(fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                DropdownButtonFormField<String>(
-                  value: _localeId,
-                  decoration: const InputDecoration(border: OutlineInputBorder(), prefixIcon: Icon(Icons.language)),
-                  items: _languages.entries.map((entry) => DropdownMenuItem(value: entry.key, child: Text(entry.value))).toList(),
-                  onChanged: _listening ? null : (value) {
-                    if (value != null) setState(() { _localeId = value; _lastTranslatedText = ''; _translation = ''; });
-                  },
-                ),
+                Row(children: [
+                  Expanded(child: DropdownButtonFormField<String>(
+                    value: _sourceLocale, isExpanded: true,
+                    decoration: const InputDecoration(labelText: 'Người nói', border: OutlineInputBorder()),
+                    items: _languages.entries.map((entry) => DropdownMenuItem(value: entry.key, child: Text(entry.value, overflow: TextOverflow.ellipsis))).toList(),
+                    onChanged: _listening ? null : (value) {
+                      if (value != null && value != _targetLocale) setState(() { _sourceLocale = value; _lastTranslatedText = ''; _translation = ''; });
+                    },
+                  )),
+                  IconButton(tooltip: 'Đổi chiều phiên dịch', onPressed: _listening ? null : _swapLanguages, icon: const Icon(Icons.swap_horiz_rounded, color: _brand, size: 30)),
+                  Expanded(child: DropdownButtonFormField<String>(
+                    value: _targetLocale, isExpanded: true,
+                    decoration: const InputDecoration(labelText: 'Dịch sang', border: OutlineInputBorder()),
+                    items: _languages.entries.map((entry) => DropdownMenuItem(value: entry.key, child: Text(entry.value, overflow: TextOverflow.ellipsis))).toList(),
+                    onChanged: _listening ? null : (value) {
+                      if (value != null && value != _sourceLocale) setState(() { _targetLocale = value; _lastTranslatedText = ''; _translation = ''; });
+                    },
+                  )),
+                ]),
+                const SizedBox(height: 8),
+                const Text('Có thể dịch Nhật ⇄ Việt, Trung ⇄ Việt và Nhật ⇄ Trung.', style: TextStyle(fontSize: 12, color: Colors.black54))
                 const SizedBox(height: 18),
                 Center(child: Column(children: [
                   GestureDetector(
@@ -176,8 +219,9 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
           ),
           const SizedBox(height: 14),
           Row(children: [
-            Expanded(child: _sectionTitle('BẢN DỊCH TIẾNG VIỆT')),
+            Expanded(child: _sectionTitle('BẢN DỊCH ' + _languages[_targetLocale]!.toUpperCase())),
             if (_translating) const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),
+            IconButton(tooltip: 'Nghe bản dịch', onPressed: _translation.isEmpty ? null : _speakTranslation, icon: const Icon(Icons.volume_up_rounded, color: _brand)),
             IconButton(tooltip: 'Xóa nội dung', onPressed: _clear, icon: const Icon(Icons.delete_outline)),
           ]),
           Container(
@@ -191,7 +235,7 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
             Text(_error!, style: const TextStyle(color: Colors.red, fontSize: 13)),
           ],
           const SizedBox(height: 14),
-          const Text('Lưu ý: Nhận diện giọng nói phụ thuộc vào trình duyệt và ngôn ngữ đã chọn. Văn bản nhận diện được gửi tới dịch vụ dịch trực tuyến để chuyển sang tiếng Việt; không nói thông tin nhạy cảm.', style: TextStyle(fontSize: 12, color: Colors.black54, height: 1.4)),
+          const Text('Lưu ý: Nhận diện giọng nói phụ thuộc vào trình duyệt và ngôn ngữ đã chọn. Văn bản nhận diện được gửi tới dịch vụ dịch trực tuyến để chuyển sang ngôn ngữ đích đã chọn; không nói thông tin nhạy cảm.', style: TextStyle(fontSize: 12, color: Colors.black54, height: 1.4)),
         ],
       ),
     );

@@ -108,13 +108,23 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     if (value == 'Phổ thông') _loadGeneralDictionary();
   }
 
-  void _onSearchChanged(String _) {
+  void _onSearchChanged(String value) {
     setState(() => _view = 'Tất cả');
-    if (_level == 'Phổ thông' && _generalLoaded) {
-      _generalSearchTimer?.cancel();
-      _generalSearchTimer =
-          Timer(const Duration(milliseconds: 300), _runGeneralSearch);
+    _generalSearchTimer?.cancel();
+    if (value.trim().isEmpty) {
+      setState(() {
+        _generalResults = [];
+        _generalSearching = false;
+      });
+      return;
     }
+    _generalSearchTimer = Timer(const Duration(milliseconds: 350), () async {
+      if (!_generalLoaded && !_generalLoading) {
+        await _loadGeneralDictionary();
+      } else if (_generalLoaded) {
+        await _runGeneralSearch();
+      }
+    });
   }
 
   Future<void> _triggerSearch() async {
@@ -338,7 +348,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       return _generalResults;
     }
     final q = _search.text.trim().toLowerCase();
-    return widget.entries
+    final localResults = widget.entries
         .where((e) {
           final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
           final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
@@ -350,6 +360,10 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         })
         .take(300)
         .toList();
+    if (_view == 'Tất cả' && q.isNotEmpty && _generalResults.isNotEmpty) {
+      return [...localResults, ..._generalResults];
+    }
+    return localResults;
   }
 
   void _openEntry(DictionaryRecord e) {
@@ -636,7 +650,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
           child: Padding(
             padding: EdgeInsets.all(24),
             child: Text(
-              'Nhập từ khóa tiếng Nhật hoặc tiếng Việt rồi bấm "Tra từ điển".',
+              'Nhập tiếng Nhật hoặc tiếng Việt để xem kết quả tự động.',
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.black54),
             ),
@@ -657,17 +671,9 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.black54),
             ),
-            if (_level != 'Phổ thông' && query.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              FilledButton.icon(
-                onPressed: () => _selectLevel('Phổ thông'),
-                icon: const Icon(Icons.travel_explore_rounded),
-                label: const Text('Tìm trong kho phổ thông'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: _brand,
-                  foregroundColor: Colors.white,
-                ),
-              ),
+            if (_generalLoading || _generalSearching) ...[
+              const SizedBox(height: 10),
+              const CircularProgressIndicator(),
             ],
           ],
         ),
@@ -786,31 +792,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
-            child: SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: _generalLoading ? null : _triggerSearch,
-                icon: _generalLoading || _generalSearching
-                    ? const SizedBox(
-                        width: 17,
-                        height: 17,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.search),
-                label: Text(
-                  _generalLoading || _generalSearching
-                      ? 'Đang tra cứu…'
-                      : 'Tra từ điển',
-                ),
-                style: FilledButton.styleFrom(
-                  backgroundColor: _brand,
-                  foregroundColor: Colors.white,
-                ),
-              ),
-            ),
-          ),
+          const SizedBox(height: 4),
           SizedBox(
             height: 42,
             child: ListView(
@@ -923,7 +905,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
                             ? 'TRA CỨU GẦN ĐÂY'
                             : _level == 'Phổ thông'
                                 ? 'KẾT QUẢ PHỔ THÔNG (${results.length}${results.length == 100 ? '+' : ''})'
-                                : 'KẾT QUẢ JLPT (${results.length}${results.length == 300 ? '+' : ''})',
+                                : 'KẾT QUẢ TỪ ĐIỂN (${results.length}${results.length >= 300 ? '+' : ''})',
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,

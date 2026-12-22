@@ -1176,6 +1176,40 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text('Tra từ điển MINAMI', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                              const SizedBox(height: 8),
+                              Wrap(spacing: 8, runSpacing: 8, children: [
+                                FilledButton.icon(
+                                  icon: const Icon(Icons.menu_book_rounded),
+                                  label: const Text('Nhật – Việt'),
+                                  onPressed: () {
+                                    TtsReader.stop();
+                                    Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (_) => MinamiDictionaryScreen(entries: _allWords),
+                                    ));
+                                  },
+                                ),
+                                FilledButton.icon(
+                                  icon: const Icon(Icons.language_rounded),
+                                  label: const Text('Trung – Việt'),
+                                  onPressed: () {
+                                    TtsReader.stop();
+                                    Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (_) => const MinamiChineseDictionaryScreen(),
+                                    ));
+                                  },
+                                ),
+                              ]),
+                            ],
+                          ),
+                        ),
+                      ),
                       if (_currentUser == null) ...[
                         Card(
                           elevation: 0,

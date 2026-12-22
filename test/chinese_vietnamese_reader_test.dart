@@ -12,7 +12,8 @@ void main() {
     expect(find.text('Trình đọc song ngữ Trung – Việt'), findsOneWidget);
     expect(find.text('Tiếng Trung (普通话)'), findsOneWidget);
     expect(find.text('Tiếng Việt'), findsOneWidget);
-    expect(find.text('Đọc song ngữ Trung → Việt'), findsOneWidget);
+    expect(find.byType(FilledButton), findsOneWidget);
+    expect(find.byType(OutlinedButton), findsNWidgets(2));
     expect(find.byType(TextField), findsNWidgets(2));
   });
 }

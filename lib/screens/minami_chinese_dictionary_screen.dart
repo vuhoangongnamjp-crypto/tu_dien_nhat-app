@@ -26,6 +26,7 @@ class _MinamiChineseDictionaryScreenState
   static final Map<String, String> _translationCache = {};
 
   late final TextEditingController _search;
+  Timer? _searchDebounce;
   bool _loading = false, _searching = false, _translating = false;
   int _searchToken = 0;
   String _status =
@@ -48,6 +49,7 @@ class _MinamiChineseDictionaryScreenState
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _search.dispose();
     TtsReader.stop();
     super.dispose();
@@ -109,8 +111,32 @@ class _MinamiChineseDictionaryScreenState
     return from == 'en' && to == 'vi' ? '' : value;
   }
 
-  Future<void> _runSearch() async {
-    FocusScope.of(context).unfocus();
+  void _onSearchChanged(String value) {
+    _searchDebounce?.cancel();
+    ++_searchToken;
+    if (value.trim().isEmpty) {
+      setState(() {
+        _results = [];
+        _searching = false;
+        _translating = false;
+        _error = null;
+        _status = 'Tra cứu chữ giản thể, phồn thể, Pinyin hoặc nghĩa tiếng Việt.';
+      });
+      return;
+    }
+    setState(() {
+      _searching = false;
+      _translating = false;
+      _error = null;
+      _status = 'Đang tìm kiếm…';
+    });
+    _searchDebounce = Timer(const Duration(milliseconds: 400), () {
+      _runSearch(unfocus: false);
+    });
+  }
+
+  Future<void> _runSearch({bool unfocus = true}) async {
+    if (unfocus) FocusScope.of(context).unfocus();
     final query = _search.text.trim();
     if (query.isEmpty) {
       setState(() {
@@ -352,6 +378,7 @@ class _MinamiChineseDictionaryScreenState
               padding: const EdgeInsets.fromLTRB(14, 16, 14, 8),
               child: TextField(
                 controller: _search,
+                onChanged: _onSearchChanged,
                 textInputAction: TextInputAction.search,
                 onSubmitted: (_) => _runSearch(),
                 decoration: InputDecoration(
@@ -371,29 +398,7 @@ class _MinamiChineseDictionaryScreenState
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: _loading || _searching ? null : _runSearch,
-                  icon: _loading || _searching
-                      ? const SizedBox(
-                          width: 17,
-                          height: 17,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.search),
-                  label: Text(
-                    _loading || _searching ? 'Đang tra cứu…' : 'Tra từ điển',
-                  ),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: _brand,
-                    foregroundColor: Colors.white,
-                  ),
-                ),
-              ),
-            ),
+            const SizedBox(height: 4),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
               child: Row(

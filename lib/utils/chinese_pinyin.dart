@@ -13,7 +13,7 @@ String formatChinesePinyin(String input) {
     'ü': ['ǖ', 'ǘ', 'ǚ', 'ǜ'],
   };
 
-  final parts = input.split(RegExp(r'(\s+)'));
+  final parts = RegExp(r'\S+|\s+').allMatches(input).map((m) => m.group(0)!);
   return parts.map((part) {
     final match = RegExp(r'^([A-Za-züÜ:]+)([1-5])$').firstMatch(part);
     if (match == null) return part;

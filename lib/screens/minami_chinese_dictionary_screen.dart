@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import '../services/minami_translation_service.dart';
+import '../utils/chinese_pinyin.dart';
 import '../tts_reader.dart';
 import 'minami_voice_translate_screen.dart';
 
@@ -406,7 +407,7 @@ class _MinamiChineseDictionaryScreenState
                   ),
                 const SizedBox(height: 8),
                 Text(
-                  'Pinyin: ${entry.pinyin}',
+                  'Pinyin: ${formatChinesePinyin(entry.pinyin)}',
                   style: const TextStyle(fontSize: 16, color: Colors.black54),
                 ),
                 const Divider(height: 26),
@@ -758,7 +759,7 @@ class _MinamiChineseDictionaryScreenState
                                   if (entry.traditional.isNotEmpty &&
                                       entry.traditional != entry.simplified)
                                     Text('Phồn thể: ${entry.traditional}'),
-                                  Text('Pinyin: ${entry.pinyin}'),
+                                  Text('Pinyin: ${formatChinesePinyin(entry.pinyin)}'),
                                   const SizedBox(height: 3),
                                   Text(
                                     entry.meaningVi.isNotEmpty

@@ -58,7 +58,7 @@ class _MinamiChineseDictionaryScreenState extends State<MinamiChineseDictionaryS
         }
       }
     } catch (_) {}
-    return value;
+    return from == 'en' && to == 'vi' ? '' : value;
   }
 
   Future<void> _runSearch() async {
@@ -128,16 +128,11 @@ class _MinamiChineseDictionaryScreenState extends State<MinamiChineseDictionaryS
           const Divider(height: 26),
           const Text('Nghĩa tiếng Việt (dịch tự động)', style: TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 6),
-          Text(entry.meaningVi.isEmpty ? entry.english : entry.meaningVi, style: const TextStyle(fontSize: 18, height: 1.5)),
-          if (entry.english.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            const Text('Nghĩa gốc tham khảo (tiếng Anh)', style: TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 4), SelectableText(entry.english),
-          ],
+          Text(entry.meaningVi.isEmpty ? 'Chưa có nghĩa tiếng Việt. Bạn có thể thử lại sau.' : entry.meaningVi, style: const TextStyle(fontSize: 18, height: 1.5)),
           const SizedBox(height: 18),
           Wrap(spacing: 8, children: [
             OutlinedButton.icon(onPressed: () => TtsReader.speakChinese(entry.simplified, keyId: 'minami_chinese_detail'), icon: const Icon(Icons.volume_up), label: const Text('Nghe tiếng Trung')),
-            OutlinedButton.icon(onPressed: () => TtsReader.speakVietnamese(entry.meaningVi.isEmpty ? entry.english : entry.meaningVi, keyId: 'minami_chinese_vi_detail'), icon: const Icon(Icons.record_voice_over), label: const Text('Nghe tiếng Việt')),
+            OutlinedButton.icon(onPressed: entry.meaningVi.isEmpty ? null : () => TtsReader.speakVietnamese(entry.meaningVi, keyId: 'minami_chinese_vi_detail'), icon: const Icon(Icons.record_voice_over), label: const Text('Nghe tiếng Việt')),
           ]),
           const SizedBox(height: 12),
           const Text('Nguồn: CC-CEDICT / MDBG · CC BY-SA 4.0. Nghĩa tiếng Việt được dịch tự động, chưa phải bản biên tập.', style: TextStyle(fontSize: 11, color: Colors.black54)),
@@ -196,7 +191,7 @@ class _MinamiChineseDictionaryScreenState extends State<MinamiChineseDictionaryS
                   subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     if (entry.traditional != entry.simplified) Text('Phồn thể: ' + entry.traditional),
                     Text('Pinyin: ' + entry.pinyin), const SizedBox(height: 3),
-                    Text(entry.meaningVi.isEmpty ? entry.english : entry.meaningVi, maxLines: 3, overflow: TextOverflow.ellipsis),
+                    Text(entry.meaningVi.isEmpty ? 'Chưa có nghĩa tiếng Việt' : entry.meaningVi, maxLines: 3, overflow: TextOverflow.ellipsis),
                     if (entry.meaningVi.isNotEmpty) const Text('Dịch tự động', style: TextStyle(fontSize: 10, color: Colors.black45)),
                   ]),
                   trailing: const Icon(Icons.chevron_right),

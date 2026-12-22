@@ -1,16 +1,26 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
+
+import '../services/minami_translation_service.dart';
 import '../tts_reader.dart';
+import 'minami_voice_translate_screen.dart';
 
 class MinamiChineseDictionaryScreen extends StatefulWidget {
   final String initialQuery;
+  final http.Client? httpClient;
 
   const MinamiChineseDictionaryScreen({
     super.key,
     this.initialQuery = '',
+    this.httpClient,
   });
+
+  @visibleForTesting
+  static void clearCacheForTesting() {
+    _MinamiChineseDictionaryScreenState._cachedJsonl = null;
+  }
 
   @override
   State<MinamiChineseDictionaryScreen> createState() =>
@@ -23,7 +33,6 @@ class _MinamiChineseDictionaryScreenState
   static const _dataUrl =
       'https://raw.githubusercontent.com/vuhoangongnamjp-crypto/tu_dien_nhat-app/feature/minami-dictionary-data-upload/assets/dictionaries/chinese/cedict_normalized.jsonl';
   static String? _cachedJsonl;
-  static final Map<String, String> _translationCache = {};
 
   late final TextEditingController _search;
   bool _loading = false, _searching = false, _translating = false;
@@ -31,6 +40,7 @@ class _MinamiChineseDictionaryScreenState
   String _status =
       'Kho CC-CEDICT có khoảng 125.000 mục từ. Dữ liệu tải khi tra cứu lần đầu.';
   String? _error;
+  String? _translationNotice;
   List<_ChineseEntry> _results = [];
 
   bool get _hasChinese => RegExp(r'[\u3400-\u9FFF]').hasMatch(_search.text);
@@ -48,9 +58,24 @@ class _MinamiChineseDictionaryScreenState
 
   @override
   void dispose() {
+    _searchToken++;
     _search.dispose();
     TtsReader.stop();
     super.dispose();
+  }
+
+  String _normalizePinyin(String input) {
+    var s = input.toLowerCase();
+    const toneMap = <String, String>{
+      'ā': 'a', 'á': 'a', 'ǎ': 'a', 'à': 'a',
+      'ē': 'e', 'é': 'e', 'ě': 'e', 'è': 'e',
+      'ī': 'i', 'í': 'i', 'ǐ': 'i', 'ì': 'i',
+      'ō': 'o', 'ó': 'o', 'ǒ': 'o', 'ò': 'o',
+      'ū': 'u', 'ú': 'u', 'ǔ': 'u', 'ù': 'u',
+      'ǖ': 'v', 'ǘ': 'v', 'ǚ': 'v', 'ǜ': 'v', 'ü': 'v',
+    };
+    toneMap.forEach((k, v) => s = s.replaceAll(k, v));
+    return s.replaceAll(RegExp(r'[1-5\s·\-]+'), '');
   }
 
   Future<String> _loadData() async {
@@ -58,55 +83,108 @@ class _MinamiChineseDictionaryScreenState
     setState(() {
       _loading = true;
       _error = null;
-      _status = 'Đang tải dữ liệu từ điển lần đầu…';
+      _status = 'Đang tải dữ liệu từ điển Trung – Việt lần đầu…';
     });
+    final client = widget.httpClient ?? http.Client();
+    final ownsClient = widget.httpClient == null;
     try {
-      final response = await http
+      final response = await client
           .get(Uri.parse(_dataUrl))
           .timeout(const Duration(seconds: 60));
       if (response.statusCode != 200) {
-        throw Exception('Máy chủ trả về mã ${response.statusCode}.');
+        throw Exception('Máy chủ dữ liệu trả về mã HTTP ${response.statusCode}.');
       }
       final decoded = utf8.decode(response.bodyBytes, allowMalformed: true);
       if (decoded.trim().isEmpty) {
-        throw const FormatException('Dữ liệu tải về trống.');
+        throw const FormatException('Dữ liệu từ điển tải về trống.');
       }
       _cachedJsonl = decoded;
       return decoded;
     } finally {
+      if (ownsClient) client.close();
       if (mounted) setState(() => _loading = false);
     }
   }
 
-  Future<String> _translate(String text, String from, String to) async {
-    final value = text.trim();
-    if (value.isEmpty) return '';
-    final key = '$from>$to:$value';
-    if (_translationCache.containsKey(key)) return _translationCache[key]!;
+  Future<MinamiTranslationResult?> _translateSafe(
+    String text,
+    String from,
+    String to,
+  ) async {
     try {
-      final uri = Uri.https('translate.googleapis.com', '/translate_a/single', {
-        'client': 'gtx',
-        'sl': from,
-        'tl': to,
-        'dt': 't',
-        'q': value,
-      });
-      final response = await http.get(uri).timeout(const Duration(seconds: 12));
-      if (response.statusCode == 200) {
-        final decoded = jsonDecode(response.body) as List<dynamic>;
-        final segments = decoded.first as List<dynamic>;
-        final translated = segments
-            .whereType<List<dynamic>>()
-            .map((part) => part.isNotEmpty ? part.first.toString() : '')
-            .join()
-            .trim();
-        if (translated.isNotEmpty) {
-          _translationCache[key] = translated;
-          return translated;
+      return await MinamiTranslationService.translate(
+        text,
+        from: from,
+        to: to,
+        client: widget.httpClient,
+        timeout: const Duration(seconds: 12),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<List<_ChineseEntry>> _scanDataset(
+    String raw,
+    String query,
+    int token,
+  ) async {
+    final lowerQuery = query.toLowerCase();
+    final normQuery = _normalizePinyin(query);
+    final exactMatches = <_ChineseEntry>[];
+    final partialMatches = <_ChineseEntry>[];
+    const maxResults = 40;
+
+    var start = 0;
+    var lineCount = 0;
+    final len = raw.length;
+
+    while (start < len) {
+      var end = raw.indexOf('\n', start);
+      if (end == -1) end = len;
+      final line = raw.substring(start, end).trim();
+      start = end + 1;
+
+      if (line.isNotEmpty) {
+        final lowerLine = line.toLowerCase();
+        var maybeMatch = lowerLine.contains(lowerQuery);
+        if (!maybeMatch && normQuery.length >= 2) {
+          // Handle tone-free pinyin like "ni hao" matching "ni3 hao3".
+          final normLine = _normalizePinyin(line);
+          maybeMatch = normLine.contains(normQuery);
+        }
+        if (maybeMatch) {
+          try {
+            final decoded = jsonDecode(line);
+            if (decoded is Map<String, dynamic>) {
+              final entry = _ChineseEntry.fromJson(decoded);
+              if (entry.simplified.isNotEmpty || entry.traditional.isNotEmpty) {
+                final isExact = entry.simplified == query ||
+                    entry.traditional == query ||
+                    (normQuery.isNotEmpty &&
+                        _normalizePinyin(entry.pinyin) == normQuery);
+                if (isExact) {
+                  exactMatches.add(entry);
+                } else {
+                  partialMatches.add(entry);
+                }
+                if (exactMatches.length + partialMatches.length >= maxResults) {
+                  break;
+                }
+              }
+            }
+          } catch (_) {}
         }
       }
-    } catch (_) {}
-    return from == 'en' && to == 'vi' ? '' : value;
+
+      lineCount++;
+      if (lineCount % 4000 == 0) {
+        await Future<void>.delayed(Duration.zero);
+        if (!mounted || token != _searchToken) return [];
+      }
+    }
+
+    return [...exactMatches, ...partialMatches];
   }
 
   Future<void> _runSearch() async {
@@ -115,7 +193,9 @@ class _MinamiChineseDictionaryScreenState
     if (query.isEmpty) {
       setState(() {
         _error = null;
-        _status = 'Vui lòng nhập chữ Hán, Pinyin hoặc nghĩa tiếng Việt trước khi tra.';
+        _translationNotice = null;
+        _status =
+            'Vui lòng nhập chữ Hán, Pinyin hoặc nghĩa tiếng Việt trước khi tra.';
       });
       return;
     }
@@ -126,6 +206,7 @@ class _MinamiChineseDictionaryScreenState
       _translating = false;
       _results = [];
       _error = null;
+      _translationNotice = null;
       _status = 'Đang tìm kiếm…';
     });
     try {
@@ -133,87 +214,81 @@ class _MinamiChineseDictionaryScreenState
       if (!mounted || token != _searchToken) return;
       final chinese = _hasChinese;
 
-      Future<List<_ChineseEntry>> scan(String needle) async {
-        final found = <_ChineseEntry>[];
-        final lines = const LineSplitter().convert(raw);
-        for (var i = 0; i < lines.length; i++) {
-          final line = lines[i];
-          if (line.isNotEmpty && line.toLowerCase().contains(needle)) {
-            try {
-              final entry = _ChineseEntry.fromJson(
-                jsonDecode(line) as Map<String, dynamic>,
-              );
-              if (entry.simplified.isNotEmpty || entry.traditional.isNotEmpty) {
-                found.add(entry);
-              }
-              if (found.length >= 40) break;
-            } catch (_) {}
-          }
-          if (i % 8000 == 0 && i > 0) {
-            await Future<void>.delayed(Duration.zero);
-            if (!mounted || token != _searchToken) return [];
-          }
-        }
-        return found;
-      }
-
-      var found = await scan(query.toLowerCase());
+      var found = await _scanDataset(raw, query, token);
       if (!mounted || token != _searchToken) return;
 
-      // Vietnamese queries are translated only if the literal lookup (including
-      // Pinyin and English glosses) has no matches.
+      String? notice;
+      // Vietnamese queries are translated only if literal lookup has no matches.
       if (found.isEmpty && !chinese) {
-        final translatedQuery =
-            (await _translate(query, 'vi', 'en')).toLowerCase();
+        final translated = await _translateSafe(query, 'vi', 'en');
         if (!mounted || token != _searchToken) return;
+        final translatedQuery = translated?.text.trim() ?? '';
         if (translatedQuery.isNotEmpty &&
-            translatedQuery != query.toLowerCase()) {
-          found = await scan(translatedQuery);
+            translatedQuery.toLowerCase() != query.toLowerCase()) {
+          found = await _scanDataset(raw, translatedQuery, token);
+          if (!mounted || token != _searchToken) return;
+          if (translated?.usedFallback == true) {
+            notice = 'Đã dùng dịch dự phòng để mở rộng tìm kiếm tiếng Việt.';
+          }
+        } else if (translated == null) {
+          notice =
+              'Không thể dịch từ khóa tiếng Việt sang tiếng Anh tự động (có thể do giới hạn 429/CORS/mạng). Hãy thử chữ Hán hoặc Pinyin.';
         }
       }
+
       if (!mounted || token != _searchToken) return;
       setState(() {
         _results = found;
+        _translationNotice = notice;
         _status = found.isEmpty
-            ? 'Chưa tìm thấy. Thử chữ giản thể, phồn thể, Pinyin hoặc nghĩa tiếng Việt khác.'
+            ? 'Chưa tìm thấy. Thử chữ giản thể, phồn thể, Pinyin (vd: ni hao) hoặc nghĩa tiếng Việt khác.'
             : 'Tìm thấy ${found.length}${found.length == 40 ? '+' : ''} kết quả.';
       });
+
       if (found.isNotEmpty) {
         setState(() => _translating = true);
+        var failedGlossCount = 0;
+        final targets = found.take(12).toList();
         final translated = await Future.wait(
-          found.take(12).map((entry) {
-            if (entry.meaningVi.isNotEmpty) return Future.value(entry.meaningVi);
+          targets.map((entry) async {
+            if (entry.meaningVi.isNotEmpty) return entry.meaningVi;
             final gloss =
                 entry.glosses.isEmpty ? entry.english : entry.glosses.join('; ');
-            return _translate(gloss, 'en', 'vi');
+            if (gloss.trim().isEmpty) return '';
+            final res = await _translateSafe(gloss, 'en', 'vi');
+            if (res == null || res.text.isEmpty) {
+              failedGlossCount++;
+              return '';
+            }
+            return res.text;
           }),
         );
         if (!mounted || token != _searchToken) return;
         for (var i = 0; i < translated.length; i++) {
-          found[i].meaningVi = translated[i];
+          if (translated[i].isNotEmpty) {
+            found[i].meaningVi = translated[i];
+          }
+        }
+        if (failedGlossCount > 0) {
+          notice =
+              'Dịch tự động tiếng Việt tạm thời gián đoạn (HTTP 429/CORS/mạng). Nghĩa gốc tiếng Anh CC-CEDICT vẫn hiển thị đầy đủ.';
         }
       }
+
       if (mounted && token == _searchToken) {
         setState(() {
+          _translationNotice = notice;
           _translating = false;
           _searching = false;
         });
       }
-    } on TimeoutException {
+    } catch (error) {
       if (!mounted || token != _searchToken) return;
       setState(() {
-        _error =
-            'Tải dữ liệu từ điển quá thời gian chờ. Vui lòng kiểm tra mạng và thử lại.';
-        _status = 'Bạn có thể thử lại.';
-        _searching = false;
-        _loading = false;
-        _translating = false;
-      });
-    } catch (_) {
-      if (!mounted || token != _searchToken) return;
-      setState(() {
-        _error =
-            'Không tải được kho từ điển Trung – Việt (có thể do mạng hoặc nguồn dữ liệu chưa sẵn sàng). Vui lòng thử lại sau.';
+        _error = MinamiTranslationService.describeNetworkError(
+          error,
+          targetName: 'kho từ điển Trung – Việt',
+        );
         _status = 'Bạn có thể thử lại.';
         _searching = false;
         _loading = false;
@@ -228,11 +303,23 @@ class _MinamiChineseDictionaryScreenState
     setState(() {
       _results = [];
       _error = null;
+      _translationNotice = null;
       _loading = false;
       _searching = false;
       _translating = false;
       _status = 'Nhập từ khóa để tra cứu.';
     });
+  }
+
+  void _openVoiceInterpreter() {
+    TtsReader.stop();
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => const MinamiVoiceTranslateScreen(
+          initialPair: VoiceInterpreterPair.viZh,
+        ),
+      ),
+    );
   }
 
   void _openEntry(_ChineseEntry entry) {
@@ -255,14 +342,17 @@ class _MinamiChineseDictionaryScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  entry.simplified,
+                  entry.simplified.isNotEmpty
+                      ? entry.simplified
+                      : entry.traditional,
                   style: const TextStyle(
                     fontSize: 38,
                     fontWeight: FontWeight.bold,
                     color: _brand,
                   ),
                 ),
-                if (entry.traditional != entry.simplified)
+                if (entry.traditional.isNotEmpty &&
+                    entry.traditional != entry.simplified)
                   Text(
                     'Phồn thể: ${entry.traditional}',
                     style: const TextStyle(fontSize: 18),
@@ -280,7 +370,7 @@ class _MinamiChineseDictionaryScreenState
                 const SizedBox(height: 6),
                 Text(
                   entry.meaningVi.isEmpty
-                      ? 'Chưa có bản dịch tiếng Việt tự động. Bạn có thể thử lại sau.'
+                      ? 'Chưa có bản dịch tiếng Việt tự động. Bạn có thể tham khảo nghĩa gốc tiếng Anh bên dưới hoặc thử lại sau.'
                       : entry.meaningVi,
                   style: const TextStyle(fontSize: 18, height: 1.5),
                 ),
@@ -307,7 +397,9 @@ class _MinamiChineseDictionaryScreenState
                   children: [
                     OutlinedButton.icon(
                       onPressed: () => TtsReader.speakChinese(
-                        entry.simplified,
+                        entry.simplified.isNotEmpty
+                            ? entry.simplified
+                            : entry.traditional,
                         keyId: 'minami_chinese_detail',
                       ),
                       icon: const Icon(Icons.volume_up),
@@ -338,50 +430,47 @@ class _MinamiChineseDictionaryScreenState
     ).whenComplete(TtsReader.stop);
   }
 
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        backgroundColor: const Color(0xFFFAF8F6),
-        appBar: AppBar(
-          title: const Text('Từ điển Trung – Việt'),
-          backgroundColor: _brand,
-          foregroundColor: Colors.white,
-        ),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(14, 16, 14, 8),
-              child: TextField(
-                controller: _search,
-                textInputAction: TextInputAction.search,
-                onSubmitted: (_) => _runSearch(),
-                decoration: InputDecoration(
-                  hintText: 'Nhập chữ Hán, Pinyin hoặc nghĩa tiếng Việt…',
-                  prefixIcon: const Icon(Icons.search, color: _brand),
-                  suffixIcon: IconButton(
-                    tooltip: 'Xóa',
-                    onPressed: _clearSearch,
-                    icon: const Icon(Icons.close),
-                  ),
-                  filled: true,
-                  fillColor: Colors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(15),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
+  Widget _buildSearchControls() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+          child: TextField(
+            controller: _search,
+            textInputAction: TextInputAction.search,
+            onSubmitted: (_) => _runSearch(),
+            decoration: InputDecoration(
+              hintText: 'Nhập chữ Hán, Pinyin hoặc nghĩa tiếng Việt…',
+              prefixIcon: const Icon(Icons.search, color: _brand),
+              suffixIcon: IconButton(
+                tooltip: 'Xóa',
+                onPressed: _clearSearch,
+                icon: const Icon(Icons.close),
+              ),
+              filled: true,
+              fillColor: Colors.white,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(15),
+                borderSide: BorderSide.none,
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              child: SizedBox(
-                width: double.infinity,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+          child: Row(
+            children: [
+              Expanded(
                 child: FilledButton.icon(
                   onPressed: _loading || _searching ? null : _runSearch,
                   icon: _loading || _searching
                       ? const SizedBox(
                           width: 17,
                           height: 17,
-                          child: CircularProgressIndicator(strokeWidth: 2),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
                         )
                       : const Icon(Icons.search),
                   label: Text(
@@ -393,128 +482,272 @@ class _MinamiChineseDictionaryScreenState
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
-              child: Row(
-                children: [
-                  const Icon(Icons.info_outline, size: 16, color: _brand),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      _translating ? 'Đang dịch nghĩa sang tiếng Việt…' : _status,
-                      style:
-                          const TextStyle(fontSize: 12, color: Colors.black54),
-                    ),
-                  ),
-                ],
+              const SizedBox(width: 8),
+              OutlinedButton.icon(
+                onPressed: _openVoiceInterpreter,
+                icon: const Icon(Icons.mic_rounded, size: 18),
+                label: const Text('Phiên dịch'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: const Color(0xFF1E5A78),
+                ),
               ),
-            ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildFallbackScaffold(BuildContext context, String message) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFFAF8F6),
+      appBar: AppBar(
+        leading: Navigator.canPop(context)
+            ? IconButton(
+                tooltip: 'Quay lại',
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () => Navigator.of(context).maybePop(),
+              )
+            : null,
+        title: const Text('Từ điển Trung – Việt'),
+        backgroundColor: _brand,
+        foregroundColor: Colors.white,
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildSearchControls(),
             const Divider(height: 1),
             Expanded(
-              child: _results.isEmpty
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: _error != null
-                            ? Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(
-                                    Icons.cloud_off,
-                                    size: 36,
-                                    color: Colors.redAccent,
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Text(
-                                    _error!,
-                                    textAlign: TextAlign.center,
-                                    style: const TextStyle(color: Colors.red),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  FilledButton.icon(
-                                    onPressed: _runSearch,
-                                    icon: const Icon(Icons.refresh),
-                                    label: const Text('Thử lại'),
-                                    style: FilledButton.styleFrom(
-                                      backgroundColor: _brand,
-                                      foregroundColor: Colors.white,
-                                    ),
-                                  ),
-                                ],
-                              )
-                            : const Text(
-                                'Tra cứu chữ giản thể, phồn thể, Pinyin hoặc nghĩa tiếng Việt.',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.black54),
-                              ),
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.error_outline,
+                          size: 40, color: _brand),
+                      const SizedBox(height: 10),
+                      Text(message, textAlign: TextAlign.center),
+                      const SizedBox(height: 12),
+                      FilledButton.icon(
+                        onPressed: () => setState(() => _error = null),
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Thử lại'),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: _brand,
+                          foregroundColor: Colors.white,
+                        ),
                       ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.all(12),
-                      itemCount: _results.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 8),
-                      itemBuilder: (context, index) {
-                        final entry = _results[index];
-                        final fallbackGloss = entry.glosses.isEmpty
-                            ? entry.english
-                            : entry.glosses.join('; ');
-                        return Card(
-                          margin: EdgeInsets.zero,
-                          color: Colors.white,
-                          elevation: 0,
-                          child: ListTile(
-                            onTap: () => _openEntry(entry),
-                            title: Text(
-                              entry.simplified,
-                              style: const TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: _brand,
-                              ),
-                            ),
-                            subtitle: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (entry.traditional != entry.simplified)
-                                  Text('Phồn thể: ${entry.traditional}'),
-                                Text('Pinyin: ${entry.pinyin}'),
-                                const SizedBox(height: 3),
-                                Text(
-                                  entry.meaningVi.isNotEmpty
-                                      ? entry.meaningVi
-                                      : (fallbackGloss.isNotEmpty
-                                          ? 'EN: $fallbackGloss'
-                                          : 'Chưa có nghĩa tiếng Việt'),
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                Text(
-                                  entry.meaningVi.isNotEmpty
-                                      ? 'Dịch tự động'
-                                      : 'Nghĩa gốc tiếng Anh (CC-CEDICT)',
-                                  style: const TextStyle(
-                                    fontSize: 10,
-                                    color: Colors.black45,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            trailing: const Icon(Icons.chevron_right),
-                          ),
-                        );
-                      },
-                    ),
-            ),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(14, 8, 14, 12),
-              child: Text(
-                'Dữ liệu CC-CEDICT / MDBG · CC BY-SA 4.0. Nghĩa tiếng Việt hiện được dịch tự động; cần biên tập để đạt độ chính xác cao.',
-                style: TextStyle(fontSize: 10, color: Colors.black54),
-                textAlign: TextAlign.center,
+                    ],
+                  ),
+                ),
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    try {
+      return _buildDictionary(context);
+    } catch (error, stack) {
+      debugPrint('MINAMI Chinese dictionary build error: $error\n$stack');
+      return _buildFallbackScaffold(
+        context,
+        'Không thể hiển thị từ điển Trung – Việt lúc này. Bạn vẫn có thể thử lại hoặc quay lại.',
+      );
+    }
+  }
+
+  Widget _buildDictionary(BuildContext context) => Scaffold(
+        backgroundColor: const Color(0xFFFAF8F6),
+        appBar: AppBar(
+          leading: Navigator.canPop(context)
+              ? IconButton(
+                  tooltip: 'Quay lại',
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: () => Navigator.of(context).maybePop(),
+                )
+              : null,
+          title: const Text('Từ điển Trung – Việt'),
+          backgroundColor: _brand,
+          foregroundColor: Colors.white,
+          actions: [
+            IconButton(
+              tooltip: 'Máy phiên dịch Việt ⇄ Trung',
+              icon: const Icon(Icons.interpreter_mode_rounded),
+              onPressed: _openVoiceInterpreter,
+            ),
+          ],
+        ),
+        body: SafeArea(
+          child: Column(
+            children: [
+              _buildSearchControls(),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
+                child: Row(
+                  children: [
+                    const Icon(Icons.info_outline, size: 16, color: _brand),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        _translating
+                            ? 'Đang dịch nghĩa sang tiếng Việt…'
+                            : _status,
+                        style: const TextStyle(
+                            fontSize: 12, color: Colors.black54),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (_translationNotice != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF4E5),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xFFF5D0A9)),
+                    ),
+                    child: Text(
+                      _translationNotice!,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        color: Color(0xFF7C2D12),
+                      ),
+                    ),
+                  ),
+                ),
+              const Divider(height: 1),
+              Expanded(
+                child: _results.isEmpty
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: _loading || _searching
+                              ? const Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    CircularProgressIndicator(),
+                                    SizedBox(height: 12),
+                                    Text(
+                                      'Đang tải / tra cứu dữ liệu CC-CEDICT…',
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                )
+                              : _error != null
+                                  ? Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        const Icon(
+                                          Icons.cloud_off,
+                                          size: 36,
+                                          color: Colors.redAccent,
+                                        ),
+                                        const SizedBox(height: 10),
+                                        Text(
+                                          _error!,
+                                          textAlign: TextAlign.center,
+                                          style: const TextStyle(
+                                              color: Colors.red),
+                                        ),
+                                        const SizedBox(height: 12),
+                                        FilledButton.icon(
+                                          onPressed: _runSearch,
+                                          icon: const Icon(Icons.refresh),
+                                          label: const Text('Thử lại'),
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor: _brand,
+                                            foregroundColor: Colors.white,
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  : const Text(
+                                      'Tra cứu chữ giản thể, phồn thể, Pinyin (vd: ni hao) hoặc nghĩa tiếng Việt.',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(color: Colors.black54),
+                                    ),
+                        ),
+                      )
+                    : ListView.separated(
+                        padding: const EdgeInsets.all(12),
+                        itemCount: _results.length,
+                        separatorBuilder: (_, __) => const SizedBox(height: 8),
+                        itemBuilder: (context, index) {
+                          final entry = _results[index];
+                          final fallbackGloss = entry.glosses.isEmpty
+                              ? entry.english
+                              : entry.glosses.join('; ');
+                          return Card(
+                            margin: EdgeInsets.zero,
+                            color: Colors.white,
+                            elevation: 0,
+                            child: ListTile(
+                              onTap: () => _openEntry(entry),
+                              title: Text(
+                                entry.simplified.isNotEmpty
+                                    ? entry.simplified
+                                    : entry.traditional,
+                                style: const TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold,
+                                  color: _brand,
+                                ),
+                              ),
+                              subtitle: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (entry.traditional.isNotEmpty &&
+                                      entry.traditional != entry.simplified)
+                                    Text('Phồn thể: ${entry.traditional}'),
+                                  Text('Pinyin: ${entry.pinyin}'),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    entry.meaningVi.isNotEmpty
+                                        ? entry.meaningVi
+                                        : (fallbackGloss.isNotEmpty
+                                            ? 'EN: $fallbackGloss'
+                                            : 'Chưa có nghĩa tiếng Việt'),
+                                    maxLines: 3,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  Text(
+                                    entry.meaningVi.isNotEmpty
+                                        ? 'Dịch tự động'
+                                        : 'Nghĩa gốc tiếng Anh (CC-CEDICT)',
+                                    style: const TextStyle(
+                                      fontSize: 10,
+                                      color: Colors.black45,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              trailing: const Icon(Icons.chevron_right),
+                            ),
+                          );
+                        },
+                      ),
+              ),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(14, 8, 14, 12),
+                child: Text(
+                  'Dữ liệu CC-CEDICT / MDBG · CC BY-SA 4.0 (tải từ nhánh data riêng). Nghĩa tiếng Việt hiện được dịch tự động; cần biên tập để đạt độ chính xác cao.',
+                  style: TextStyle(fontSize: 10, color: Colors.black54),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
         ),
       );
 }

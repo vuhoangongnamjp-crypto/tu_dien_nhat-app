@@ -1,0 +1,243 @@
+import 'dart:async';
+import 'dart:convert';
+import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:http/http.dart' as http;
+
+class MinamiTranslationResult {
+  final String text;
+  final String provider;
+  final bool usedFallback;
+
+  const MinamiTranslationResult({
+    required this.text,
+    required this.provider,
+    this.usedFallback = false,
+  });
+}
+
+class MinamiTranslationException implements Exception {
+  final String message;
+
+  const MinamiTranslationException(this.message);
+
+  @override
+  String toString() => message;
+}
+
+/// Shared online translation helper with safe fallback:
+/// 1) Primary: Google Translate single endpoint (`translate_a/single`)
+/// 2) Fallback: MyMemory API (CORS-friendly JSON endpoint)
+///
+/// Errors are classified into clear Vietnamese messages for timeout, HTTP
+/// status (e.g. 429 rate-limit), CORS/network failures, and invalid responses.
+class MinamiTranslationService {
+  static final Map<String, String> _cache = {};
+
+  @visibleForTesting
+  static void clearCacheForTesting() => _cache.clear();
+
+  static String normalizeLangCode(String code) {
+    final lower = code.trim().toLowerCase().replaceAll('_', '-');
+    if (lower == 'zh' || lower.startsWith('zh-')) return 'zh-CN';
+    if (lower.startsWith('ja')) return 'ja';
+    if (lower.startsWith('vi')) return 'vi';
+    if (lower.startsWith('en')) return 'en';
+    return code.trim();
+  }
+
+  static String describeNetworkError(
+    Object error, {
+    required String targetName,
+  }) {
+    if (error is MinamiTranslationException) {
+      return error.message;
+    }
+    if (error is TimeoutException) {
+      return 'Tải $targetName quá thời gian chờ (timeout). Vui lòng kiểm tra kết nối mạng và thử lại.';
+    }
+    if (error is http.ClientException) {
+      return 'Không kết nối được $targetName (có thể do mất mạng hoặc trình duyệt chặn CORS). Vui lòng thử lại.';
+    }
+    if (error is FormatException) {
+      return 'Dữ liệu nhận được từ $targetName không hợp lệ hoặc trống.';
+    }
+    final text = error.toString().replaceFirst('Exception: ', '').trim();
+    if (text.isEmpty) {
+      return 'Không thể tải $targetName lúc này. Vui lòng thử lại.';
+    }
+    return text;
+  }
+
+  static Future<MinamiTranslationResult> translate(
+    String text, {
+    required String from,
+    required String to,
+    http.Client? client,
+    Duration timeout = const Duration(seconds: 12),
+    bool useCache = true,
+  }) async {
+    final value = text.trim();
+    if (value.isEmpty) {
+      return const MinamiTranslationResult(text: '', provider: 'none');
+    }
+
+    final sl = normalizeLangCode(from);
+    final tl = normalizeLangCode(to);
+    if (sl == tl) {
+      return MinamiTranslationResult(text: value, provider: 'identity');
+    }
+
+    final cacheKey = '$sl>$tl:$value';
+    if (useCache && _cache.containsKey(cacheKey)) {
+      return MinamiTranslationResult(
+        text: _cache[cacheKey]!,
+        provider: 'cache',
+      );
+    }
+
+    final httpClient = client ?? http.Client();
+    final ownsClient = client == null;
+    String primaryError;
+
+    try {
+      try {
+        final primary = await _translateWithGoogle(
+          httpClient,
+          value,
+          sl,
+          tl,
+          timeout,
+        );
+        if (primary.isNotEmpty) {
+          if (useCache) _cache[cacheKey] = primary;
+          return MinamiTranslationResult(text: primary, provider: 'google');
+        }
+        primaryError = 'Dịch vụ dịch chính trả về nội dung trống.';
+      } on TimeoutException {
+        primaryError = 'Dịch vụ dịch chính quá thời gian chờ.';
+      } on http.ClientException {
+        primaryError = 'Lỗi mạng hoặc CORS khi gọi dịch vụ dịch chính.';
+      } on MinamiTranslationException catch (e) {
+        primaryError = e.message;
+      } catch (_) {
+        primaryError = 'Dịch vụ dịch chính tạm thời không khả dụng.';
+      }
+
+      try {
+        final fallback = await _translateWithMyMemory(
+          httpClient,
+          value,
+          sl,
+          tl,
+          timeout,
+        );
+        if (fallback.isNotEmpty) {
+          if (useCache) _cache[cacheKey] = fallback;
+          return MinamiTranslationResult(
+            text: fallback,
+            provider: 'mymemory',
+            usedFallback: true,
+          );
+        }
+      } on TimeoutException {
+        throw const MinamiTranslationException(
+          'Dịch vụ dịch quá thời gian chờ (timeout). Vui lòng kiểm tra mạng và thử lại.',
+        );
+      } on http.ClientException {
+        throw const MinamiTranslationException(
+          'Không kết nối được dịch vụ dịch (có thể do mất mạng hoặc trình duyệt chặn CORS).',
+        );
+      } on MinamiTranslationException {
+        rethrow;
+      } catch (_) {
+        // Fall through to combined error message below.
+      }
+
+      throw MinamiTranslationException(primaryError);
+    } finally {
+      if (ownsClient) {
+        httpClient.close();
+      }
+    }
+  }
+
+  static Future<String> _translateWithGoogle(
+    http.Client client,
+    String text,
+    String sl,
+    String tl,
+    Duration timeout,
+  ) async {
+    final uri = Uri.https('translate.googleapis.com', '/translate_a/single', {
+      'client': 'gtx',
+      'sl': sl,
+      'tl': tl,
+      'dt': 't',
+      'q': text,
+    });
+    final response = await client.get(uri).timeout(timeout);
+    if (response.statusCode == 429) {
+      throw const MinamiTranslationException(
+        'Dịch vụ dịch tạm giới hạn tốc độ (HTTP 429). Vui lòng thử lại sau ít phút.',
+      );
+    }
+    if (response.statusCode != 200) {
+      throw MinamiTranslationException(
+        'Dịch vụ dịch trả về mã HTTP ${response.statusCode}.',
+      );
+    }
+    final decoded = jsonDecode(utf8.decode(response.bodyBytes, allowMalformed: true));
+    if (decoded is! List || decoded.isEmpty || decoded.first is! List) {
+      throw const FormatException('Invalid Google Translate response shape');
+    }
+    final segments = decoded.first as List<dynamic>;
+    return segments
+        .whereType<List<dynamic>>()
+        .map((part) => part.isNotEmpty ? (part.first?.toString() ?? '') : '')
+        .join()
+        .trim();
+  }
+
+  static Future<String> _translateWithMyMemory(
+    http.Client client,
+    String text,
+    String sl,
+    String tl,
+    Duration timeout,
+  ) async {
+    final uri = Uri.https('api.mymemory.translated.net', '/get', {
+      'q': text,
+      'langpair': '$sl|$tl',
+    });
+    final response = await client.get(uri).timeout(timeout);
+    if (response.statusCode == 429) {
+      throw const MinamiTranslationException(
+        'Dịch vụ dịch dự phòng tạm giới hạn lượt dùng (HTTP 429).',
+      );
+    }
+    if (response.statusCode != 200) {
+      throw MinamiTranslationException(
+        'Dịch vụ dịch dự phòng trả về mã HTTP ${response.statusCode}.',
+      );
+    }
+    final decoded = jsonDecode(utf8.decode(response.bodyBytes, allowMalformed: true));
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('Invalid MyMemory response shape');
+    }
+    final status = decoded['responseStatus'];
+    if (status is num && status != 200) {
+      throw MinamiTranslationException(
+        'Dịch vụ dịch dự phòng chưa thể xử lý (mã $status).',
+      );
+    }
+    final data = decoded['responseData'];
+    if (data is Map<String, dynamic>) {
+      final translated = (data['translatedText'] ?? '').toString().trim();
+      if (translated.isNotEmpty &&
+          !translated.toUpperCase().startsWith('MYMEMORY WARNING')) {
+        return translated;
+      }
+    }
+    return '';
+  }
+}

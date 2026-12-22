@@ -1,5 +1,5 @@
-import 'user_account_auth.dart';
 import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:ruby_text/ruby_text.dart';
@@ -10,17 +10,125 @@ import 'screens/minami_dictionary_screen.dart';
 import 'screens/chinese_vietnamese_reader_screen.dart';
 // The Chinese dictionary lookup is separate from the existing bilingual reader.
 import 'screens/minami_chinese_dictionary_screen.dart';
+import 'screens/minami_voice_translate_screen.dart';
 import 'screens/minami_3d_studio_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
 import 'social/japanese_social_hub.dart';
 import 'social/minami_profile_page.dart';
 import 'social/supabase_social_service.dart';
+import 'user_account_auth.dart';
 
 typedef WordItem = Map<String, String>;
 
+final GlobalKey<NavigatorState> minamiNavigatorKey =
+    GlobalKey<NavigatorState>();
+
+/// Friendly release-mode fallback UI replacing Flutter's default grey box.
+class MinamiErrorFallbackWidget extends StatelessWidget {
+  final FlutterErrorDetails? details;
+  final String? message;
+
+  const MinamiErrorFallbackWidget({
+    super.key,
+    this.details,
+    this.message,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final text = message ??
+        'Đã xảy ra sự cố tạm thời khi hiển thị màn hình này. Bạn có thể quay lại hoặc về trang chủ để tiếp tục học.';
+    return Material(
+      color: const Color(0xFFFAF8F6),
+      child: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.warning_amber_rounded,
+                  size: 48,
+                  color: Color(0xFF963D43),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Không thể hiển thị màn hình',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF963D43),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  text,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 14, color: Colors.black87),
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        final nav = minamiNavigatorKey.currentState ??
+                            Navigator.maybeOf(context);
+                        if (nav != null && nav.canPop()) {
+                          nav.pop();
+                        }
+                      },
+                      icon: const Icon(Icons.arrow_back),
+                      label: const Text('Quay lại'),
+                    ),
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF963D43),
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () {
+                        final nav = minamiNavigatorKey.currentState ??
+                            Navigator.maybeOf(context);
+                        nav?.pushNamedAndRemoveUntil('/', (route) => false);
+                      },
+                      icon: const Icon(Icons.home_rounded),
+                      label: const Text('Trang chủ'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+void installMinamiErrorHandlers() {
+  FlutterError.onError = (FlutterErrorDetails details) {
+    FlutterError.presentError(details);
+    debugPrint('MINAMI FlutterError: ${details.exceptionAsString()}');
+  };
+
+  PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+    debugPrint('MINAMI Uncaught platform error: $error\n$stack');
+    return true;
+  };
+
+  ErrorWidget.builder = (FlutterErrorDetails details) {
+    return MinamiErrorFallbackWidget(details: details);
+  };
+}
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  installMinamiErrorHandlers();
 
   // Render the dictionary immediately. A slow or unavailable Supabase
   // initialization must never leave the Flutter web page on a blank screen.
@@ -28,24 +136,105 @@ void main() {
 }
 
 class JapaneseDictionaryApp extends StatelessWidget {
-  const JapaneseDictionaryApp({super.key});
+  final bool enableSocialAutoInit;
+
+  const JapaneseDictionaryApp({
+    super.key,
+    this.enableSocialAutoInit = true,
+  });
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: minamiNavigatorKey,
       debugShowCheckedModeBanner: false,
       title: 'Từ Điển Tiếng Nhật N5 - N1',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF963D43)),
         useMaterial3: true,
       ),
-      home: const DictionaryHomeScreen(),
+      home: DictionaryHomeScreen(
+        enableSocialAutoInit: enableSocialAutoInit,
+      ),
+      onGenerateRoute: (settings) {
+        final rawName = settings.name ?? '/';
+        final uri = Uri.tryParse(rawName);
+        final path = uri?.path ?? rawName;
+        final query = uri?.queryParameters ?? const <String, String>{};
+        final q = (query['q'] ?? '').trim();
+
+        switch (path) {
+          case '/dictionary-ja':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => MinamiDictionaryScreen(
+                entries: const [],
+                initialQuery: q,
+              ),
+            );
+          case '/dictionary-zh':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => MinamiChineseDictionaryScreen(
+                initialQuery: q,
+              ),
+            );
+          case '/interpreter':
+          case '/voice-translate':
+            final pair = query['pair'] == 'zh'
+                ? VoiceInterpreterPair.viZh
+                : VoiceInterpreterPair.viJa;
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => MinamiVoiceTranslateScreen(initialPair: pair),
+            );
+          case '/chinese-reader':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const ChineseVietnameseReaderScreen(),
+            );
+          case '/jlpt':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const JlptPracticeScreen(),
+            );
+          case '/social':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const JapaneseSocialHub(),
+            );
+          case '/studio-3d':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const Minami3DStudioScreen(),
+            );
+          case '/':
+          default:
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => DictionaryHomeScreen(
+                enableSocialAutoInit: enableSocialAutoInit,
+              ),
+            );
+        }
+      },
+      onUnknownRoute: (settings) => MaterialPageRoute(
+        settings: settings,
+        builder: (_) => DictionaryHomeScreen(
+          enableSocialAutoInit: enableSocialAutoInit,
+        ),
+      ),
     );
   }
 }
 
 class DictionaryHomeScreen extends StatefulWidget {
-  const DictionaryHomeScreen({super.key});
+  final bool enableSocialAutoInit;
+
+  const DictionaryHomeScreen({
+    super.key,
+    this.enableSocialAutoInit = true,
+  });
 
   @override
   State<DictionaryHomeScreen> createState() => _DictionaryHomeScreenState();
@@ -66,6 +255,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   bool _isKanjiGridMode = false;
   UserAccountProfile? _currentUser;
   bool _googleLoginLoading = false;
+  bool _handledSocialQuery = false;
 
   final List<String> _levels = [
     'Tất cả',
@@ -90,12 +280,40 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   void initState() {
     super.initState();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final uri = Uri.base;
+    _loadDictionaryData();
 
-      if (!mounted ||
-          uri.queryParameters['minami_social'] != '1' ||
-          !SupabaseSocialService.instance.isLoggedIn) {
+    if (widget.enableSocialAutoInit) {
+      // Initialize account services after the UI is already visible.
+      // Keep the dictionary usable even if the network service is slow.
+      SupabaseSocialService.initialize().then((_) {
+        if (!mounted) return;
+        _syncAuthenticatedProfile();
+        _maybeOpenSocialFromQuery();
+      }).catchError((Object e) {
+        debugPrint('MINAMI Supabase init warning: $e');
+      });
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _maybeOpenSocialFromQuery();
+      });
+    }
+  }
+
+  void _maybeOpenSocialFromQuery() {
+    if (_handledSocialQuery || !mounted) return;
+    _handledSocialQuery = true;
+    try {
+      final uri = Uri.base;
+      if (uri.queryParameters['minami_social'] != '1') return;
+
+      if (!SupabaseSocialService.instance.isLoggedIn) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Bạn có thể đăng nhập để truy cập đầy đủ cộng đồng MINAMI.',
+            ),
+          ),
+        );
         return;
       }
 
@@ -104,15 +322,9 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           builder: (_) => const JapaneseSocialHub(),
         ),
       );
-    });
-
-    _loadDictionaryData();
-
-    // Initialize account services after the UI is already visible.
-    // Keep the dictionary usable even if the network service is slow.
-    SupabaseSocialService.initialize().then((_) {
-      if (mounted) _syncAuthenticatedProfile();
-    });
+    } catch (e) {
+      debugPrint('MINAMI social query redirect skipped: $e');
+    }
   }
 
   void _syncAuthenticatedProfile() {
@@ -1029,7 +1241,6 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final totalKanjiInLevel = _countByTypeInCurrentLevel('kanji');
-    final isLifeSection = _selectedType == 'life';
 
     return Scaffold(
       appBar: AppBar(
@@ -1057,6 +1268,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
             tooltip: 'Tài khoản MINAMI',
             icon: Icon(_currentUser == null ? Icons.account_circle_outlined : Icons.account_circle),
             onSelected: (value) async {
+              final messenger = ScaffoldMessenger.of(context);
               if (value == 'profile') {
                 await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MinamiProfilePage()));
                 if (mounted) _syncAuthenticatedProfile();
@@ -1066,9 +1278,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                 try {
                   await SupabaseSocialService.instance.signOut();
                 } catch (e) {
-                  if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Đăng xuất chưa thành công: $e')),
-                  );
+                  if (mounted) {
+                    messenger.showSnackBar(
+                      SnackBar(content: Text('Đăng xuất chưa thành công: $e')),
+                    );
+                  }
                 }
                 if (mounted) _syncAuthenticatedProfile();
               }
@@ -1122,6 +1336,18 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => const MinamiChineseDictionaryScreen(),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.interpreter_mode_rounded),
+            tooltip: 'Máy phiên dịch 2 chiều (Việt ⇄ Nhật / Trung)',
+            onPressed: () {
+              TtsReader.stop();
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const MinamiVoiceTranslateScreen(),
                 ),
               );
             },
@@ -1279,6 +1505,23 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                             MinamiChineseDictionaryScreen(
                                           initialQuery: query,
                                         ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                                FilledButton.icon(
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: const Color(0xFF592D35),
+                                    foregroundColor: Colors.white,
+                                  ),
+                                  icon: const Icon(Icons.mic_rounded),
+                                  label: const Text('Phiên dịch 2 chiều'),
+                                  onPressed: () {
+                                    TtsReader.stop();
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            const MinamiVoiceTranslateScreen(),
                                       ),
                                     );
                                   },
@@ -1501,6 +1744,80 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                               ),
                                             ),
                                             const Icon(Icons.arrow_forward_ios, color: Colors.white, size: 16),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: cardWidth,
+                                child: Card(
+                                  margin: EdgeInsets.zero,
+                                  clipBehavior: Clip.antiAlias,
+                                  child: InkWell(
+                                    onTap: () {
+                                      TtsReader.stop();
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) =>
+                                              const MinamiVoiceTranslateScreen(),
+                                        ),
+                                      );
+                                    },
+                                    child: Ink(
+                                      decoration: const BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: [
+                                            Color(0xFF7B2D3E),
+                                            Color(0xFF1E5A78),
+                                          ],
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                        ),
+                                      ),
+                                      child: const Padding(
+                                        padding: EdgeInsets.all(16),
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              Icons.interpreter_mode_rounded,
+                                              color: Colors.white,
+                                              size: 38,
+                                            ),
+                                            SizedBox(width: 12),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    'MÁY PHIÊN DỊCH 2 CHIỀU',
+                                                    style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      fontSize: 16,
+                                                    ),
+                                                  ),
+                                                  SizedBox(height: 4),
+                                                  Text(
+                                                    'Hội thoại Việt ⇄ Nhật & Việt ⇄ Trung bằng giọng nói hoặc văn bản',
+                                                    style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontSize: 12.5,
+                                                      height: 1.35,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            Icon(
+                                              Icons.arrow_forward_ios,
+                                              color: Colors.white,
+                                              size: 16,
+                                            ),
                                           ],
                                         ),
                                       ),

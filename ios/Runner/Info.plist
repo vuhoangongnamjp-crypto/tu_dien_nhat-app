@@ -49,6 +49,10 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>MINAMI cần quyền micro để sử dụng máy phiên dịch giọng nói 2 chiều Việt - Nhật - Trung.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>MINAMI cần quyền nhận diện giọng nói để chuyển lời nói thành văn bản và phiên dịch 2 chiều.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

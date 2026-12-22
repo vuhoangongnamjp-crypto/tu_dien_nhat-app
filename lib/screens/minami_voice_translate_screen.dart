@@ -94,7 +94,7 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
   }
 
   Future<void> _translate(String sourceText) async {
-    setState(() { _translating = true; _error = null; _status = 'Đang dịch sang tiếng Việt...'; });
+    setState(() { _translating = true; _error = null; _status = 'Đang dịch sang ngôn ngữ đích...'; });
     try {
       final sourceLanguage = _sourceCode == 'zh' ? 'zh-CN' : _sourceCode;
       final targetLanguage = _targetCode == 'zh' ? 'zh-CN' : _targetCode;
@@ -122,7 +122,7 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
   Future<void> _speakTranslation() async {
     if (_translation.isEmpty) return;
     try {
-      await _tts.setLanguage(_targetLocale);
+      await _tts.setLanguage(_targetLocale.replaceAll('_', '-'));
       await _tts.setSpeechRate(0.46);
       await _tts.speak(_translation);
     } catch (error) {
@@ -187,7 +187,7 @@ class _MinamiVoiceTranslateScreenState extends State<MinamiVoiceTranslateScreen>
                   )),
                 ]),
                 const SizedBox(height: 8),
-                const Text('Có thể dịch Nhật ⇄ Việt, Trung ⇄ Việt và Nhật ⇄ Trung.', style: TextStyle(fontSize: 12, color: Colors.black54))
+                const Text('Có thể dịch Nhật ⇄ Việt, Trung ⇄ Việt và Nhật ⇄ Trung.', style: TextStyle(fontSize: 12, color: Colors.black54)),
                 const SizedBox(height: 18),
                 Center(child: Column(children: [
                   GestureDetector(

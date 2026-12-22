@@ -1,6 +1,8 @@
 name: Validate MINAMI Web
 
 on:
+  push:
+    branches: [feature/minami-japanese-chinese-dictionary]
   pull_request:
     branches: [main]
     paths:

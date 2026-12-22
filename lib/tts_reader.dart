@@ -196,6 +196,72 @@ class TtsReader {
   static Future<void> speakVietnamese(String text, {String? keyId}) =>
       speak(text, langCode: 'vi-VN', keyId: keyId);
 
+  static Future<void> speakChinese(String text, {String? keyId}) =>
+      speak(text, langCode: 'zh-CN', keyId: keyId);
+
+  /// Reads Mandarin first, then its Vietnamese translation in one session.
+  static Future<void> speakChineseVietnamese({
+    required String chineseText,
+    required String vietnameseText,
+    String? keyId,
+  }) async {
+    final zh = cleanTextForSpeech(chineseText);
+    final vi = cleanTextForSpeech(vietnameseText);
+    if (zh.isEmpty && vi.isEmpty) return;
+
+    final current = _stateNotifier.value;
+    if (keyId != null && current.isSpeaking && current.activeKey == keyId) {
+      await stop();
+      return;
+    }
+
+    final session = ++_sessionId;
+    _completeActiveWaiter();
+    _stateNotifier.value = TtsPlaybackState(
+      isSpeaking: true,
+      activeKey: keyId,
+      langCode: zh.isNotEmpty ? 'zh-CN' : 'vi-VN',
+    );
+
+    try {
+      await _safeNativeStop();
+      if (session != _sessionId) return;
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+      if (session != _sessionId) return;
+
+      if (zh.isNotEmpty) {
+        await _speakSegment(
+          text: zh,
+          langCode: 'zh-CN',
+          session: session,
+        );
+      }
+
+      if (session != _sessionId) return;
+
+      if (vi.isNotEmpty) {
+        if (zh.isNotEmpty) {
+          await Future<void>.delayed(const Duration(milliseconds: 180));
+          if (session != _sessionId) return;
+        }
+        _stateNotifier.value = TtsPlaybackState(
+          isSpeaking: true,
+          activeKey: keyId,
+          langCode: 'vi-VN',
+        );
+        await _speakSegment(
+          text: vi,
+          langCode: 'vi-VN',
+          session: session,
+        );
+      }
+    } finally {
+      if (session == _sessionId) {
+        _stateNotifier.value = const TtsPlaybackState.idle();
+      }
+    }
+  }
+
   static Future<void> speakBilingual({
     required String japaneseText,
     required String vietnameseText,

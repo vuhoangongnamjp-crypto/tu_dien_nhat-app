@@ -61,7 +61,7 @@ class _MinamiChineseLearningScreenState
   final TextEditingController _search = TextEditingController();
 
   List<ChineseStudyEntry> get _entries {
-    if (_version == 'HSK 3.0') return const [];
+    if (_version == 'HSK 3.0' || _level != 1) return const [];
     final query = _search.text.trim().toLowerCase();
     if (query.isEmpty) return _starterHsk20;
     return _starterHsk20.where((entry) =>
@@ -194,9 +194,11 @@ class _MinamiChineseLearningScreenState
                 ),
               )
             else if (entry == null)
-              const Card(child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text('Không tìm thấy từ phù hợp.',
+              Card(child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(_search.text.trim().isNotEmpty
+                  ? 'Không tìm thấy từ phù hợp.'
+                  : 'Dữ liệu HSK $_level đang được chuẩn bị. Bộ từ khởi đầu hiện có HSK 1.',
                   textAlign: TextAlign.center),
               ))
             else

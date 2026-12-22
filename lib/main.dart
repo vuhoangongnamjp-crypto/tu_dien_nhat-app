@@ -10,6 +10,7 @@ import 'screens/minami_dictionary_screen.dart';
 import 'screens/chinese_vietnamese_reader_screen.dart';
 // The Chinese dictionary lookup is separate from the existing bilingual reader.
 import 'screens/minami_chinese_dictionary_screen.dart';
+import 'screens/minami_chinese_learning_screen.dart';
 import 'screens/minami_voice_translate_screen.dart';
 import 'screens/minami_3d_studio_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
@@ -1700,6 +1701,52 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                           ),
                                           const Icon(Icons.arrow_forward_ios, color: Color(0xFF9A3412), size: 16),
                                         ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(
+                                width: cardWidth,
+                                child: Card(
+                                  margin: EdgeInsets.zero,
+                                  clipBehavior: Clip.antiAlias,
+                                  child: InkWell(
+                                    onTap: () {
+                                      TtsReader.stop();
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) => const MinamiChineseLearningScreen(),
+                                        ),
+                                      );
+                                    },
+                                    child: Ink(
+                                      decoration: const BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: [Color(0xFF0F766E), Color(0xFF164E63)],
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                        ),
+                                      ),
+                                      child: const Padding(
+                                        padding: EdgeInsets.all(16),
+                                        child: Row(
+                                          children: [
+                                            Icon(Icons.school_rounded, color: Colors.white, size: 38),
+                                            SizedBox(width: 12),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  Text('HỌC TIẾNG TRUNG', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                                                  SizedBox(height: 4),
+                                                  Text('Từ vựng HSK, pinyin, nghĩa tiếng Việt và luyện phát âm', style: TextStyle(color: Colors.white, fontSize: 12.5, height: 1.35)),
+                                                ],
+                                              ),
+                                            ),
+                                            Icon(Icons.arrow_forward_ios, color: Colors.white, size: 16),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),

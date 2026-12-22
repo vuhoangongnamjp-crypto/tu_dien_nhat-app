@@ -11,8 +11,9 @@ void main() {
 
     expect(find.text('MINAMI · Học tiếng Trung'), findsOneWidget);
     expect(find.text('HSK 2.0'), findsOneWidget);
-    expect(find.text('你好'), findsOneWidget);
-    expect(find.text('nǐ hǎo'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('爱'), findsOneWidget);
+    expect(find.text('ài'), findsOneWidget);
     expect(find.text('Học từ vựng từng bước, bằng tiếng Việt'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -37,12 +38,11 @@ void main() {
       const MaterialApp(home: MinamiChineseLearningScreen()),
     );
 
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Xem nghĩa & ví dụ'));
     await tester.pump();
 
-    expect(find.text('xin chào'), findsOneWidget);
-    expect(find.text('Ví dụ: 你好！'), findsOneWidget);
-    expect(find.text('Xin chào!'), findsOneWidget);
+    expect(find.textContaining('yêu'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }

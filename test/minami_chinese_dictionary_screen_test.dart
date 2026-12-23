@@ -14,6 +14,7 @@ const _sampleCedictJsonl = '''
 {"traditional":"你好","simplified":"你好","pinyin":"ni3 hao3","meaning_en_raw":"hello; hi","glosses_en":["hello","hi"],"meaning_vi":[]}
 {"traditional":"謝謝","simplified":"谢谢","pinyin":"xie4 xie5","meaning_en_raw":"to thank; thanks","glosses_en":["to thank","thanks"],"meaning_vi":[]}
 {"traditional":"學習","simplified":"学习","pinyin":"xue2 xi2","meaning_en_raw":"to learn; to study","glosses_en":["to learn","to study"],"meaning_vi":[]}
+{"traditional":"打印机","simplified":"打印机","pinyin":"da3 yin4 ji1","meaning_en_raw":"printer; 3D printer","glosses_en":["printer","3D printer"],"meaning_vi":[]}
 ''';
 
 const _sampleGeneralCsv = '''

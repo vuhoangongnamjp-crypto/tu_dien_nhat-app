@@ -7,6 +7,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../services/minami_translation_service.dart';
 import '../tts_reader.dart';
+import '../utils/browser_environment.dart';
 
 /// Web Speech API expects BCP-47 locale tags (for example, vi-VN).
 /// Native speech recognizers keep their platform-specific locale identifiers.
@@ -234,6 +235,8 @@ class _MinamiVoiceTranslateScreenState
   String _manualSourceLocale = _viLocale;
   String? _activeMicLocale; // 'vi-VN' or partner locale ('ja-JP' / 'zh-CN')
 
+  final bool _facebookEmbeddedBrowser = isFacebookInAppBrowser;
+
   bool _speechInitializing = true;
   bool _speechAvailable = false;
   bool _listening = false;
@@ -315,6 +318,16 @@ class _MinamiVoiceTranslateScreenState
   }
 
   Future<void> _initSpeech({bool userTriggered = false}) async {
+    if (_facebookEmbeddedBrowser) {
+      if (!mounted) return;
+      setState(() {
+        _speechInitializing = false;
+        _speechAvailable = false;
+        _speechNotice = 'Trình duyệt mở bên trong Facebook trên điện thoại không cung cấp nhận diện giọng nói cho trang web. Hãy mở menu của Facebook (⋯) và chọn “Mở bằng Safari”. Bạn vẫn có thể nhập chữ để dịch và nghe phát âm ngay tại đây.';
+        _status = 'Hãy mở MINAMI bằng Safari để dùng micro.';
+      });
+      return;
+    }
     if (mounted) {
       setState(() {
         _speechInitializing = true;
@@ -430,6 +443,12 @@ class _MinamiVoiceTranslateScreenState
   }
 
   Future<void> _toggleMic(String sourceLocale) async {
+    if (_facebookEmbeddedBrowser) {
+      setState(() {
+        _error = 'Micro chưa dùng được trong trình duyệt Facebook. Hãy mở menu ⋯ → “Mở bằng Safari”; chức năng nhập chữ và dịch vẫn hoạt động.';
+      });
+      return;
+    }
     if (_listening && _activeMicLocale == sourceLocale) {
       await _stopListening();
       return;
@@ -831,10 +850,11 @@ class _MinamiVoiceTranslateScreenState
                               ),
                             ),
                           ),
-                          TextButton(
-                            onPressed: () => _initSpeech(userTriggered: true),
-                            child: const Text('Thử lại'),
-                          ),
+                          if (!_facebookEmbeddedBrowser)
+                            TextButton(
+                              onPressed: () => _initSpeech(userTriggered: true),
+                              child: const Text('Thử lại'),
+                            ),
                         ],
                       ),
                     ),
@@ -1147,7 +1167,7 @@ class _MinamiVoiceTranslateScreenState
                           label: viListening ? 'Đang nghe Việt…' : 'Nói tiếng Việt',
                           sublabel: '→ ${_pair.partnerShortLabel}',
                           active: viListening,
-                          enabled: !_translating,
+                          enabled: !_translating && !_facebookEmbeddedBrowser,
                           color: const Color(0xFF963D43),
                           onPressed: () => _toggleMic(_viLocale),
                         ),

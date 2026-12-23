@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -47,6 +48,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   bool _generalSearching = false;
   String? _generalError;
   List<DictionaryRecord> _generalResults = [];
+  List<DictionaryRecord> _localEntries = [];
   int _generalSearchToken = 0;
 
   late final TextEditingController _search;
@@ -67,10 +69,38 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     super.initState();
     _search = TextEditingController(text: widget.initialQuery.trim());
     _loadPersonalData();
+    _loadLocalDictionaryData();
     if (_search.text.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _loadGeneralDictionary();
       });
+    }
+  }
+
+  Future<void> _loadLocalDictionaryData() async {
+    try {
+      final raw = await rootBundle.loadString('assets/dictionary.json');
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return;
+      final entries = decoded.whereType<Map>().map((item) {
+        return <String, String>{
+          'order': (item['order'] ?? '').toString(),
+          'type': (item['type'] ?? 'vocab').toString().trim().toLowerCase(),
+          'level': (item['level'] ?? '').toString().trim(),
+          'kanji': (item['kanji'] ?? '').toString().trim(),
+          'hiragana': (item['hiragana'] ?? '').toString().trim(),
+          'romaji': (item['romaji'] ?? '').toString().trim(),
+          'meaning': (item['meaning'] ?? '').toString().trim(),
+          'example': (item['example'] ?? '').toString().trim(),
+        };
+      }).where((e) =>
+          e['kanji']!.isNotEmpty ||
+          e['hiragana']!.isNotEmpty ||
+          e['meaning']!.isNotEmpty).toList();
+      if (!mounted) return;
+      setState(() => _localEntries = entries);
+    } catch (error) {
+      debugPrint('MINAMI local Japanese dictionary load warning: $error');
     }
   }
 
@@ -235,7 +265,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     if (mounted) {
       setState(() => _generalSearching = true);
     }
-    final found = <DictionaryRecord>[];
+    final ranked = <Map<String, dynamic>>[];
     final fields = <String>[];
     var field = StringBuffer();
     var quoted = false;
@@ -246,24 +276,47 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       if (fields.length >= 2) {
         final word = fields[0].trim();
         final meaning = fields[1].trim();
-        if (word.isNotEmpty &&
-            (word.toLowerCase().contains(query) ||
-                meaning.toLowerCase().contains(query))) {
-          found.add(<String, String>{
-            'level': 'Phổ thông',
-            'type': 'vocab',
-            'kanji': word,
-            'hiragana': '',
-            'romaji': '',
-            'meaning': meaning,
-            'example': '',
+        final lowerWord = word.toLowerCase();
+        final lowerMeaning = meaning.toLowerCase();
+        var score = 0;
+        if (lowerWord == query) {
+          score = 1000;
+        } else if (lowerWord.startsWith(query)) {
+          score = 800;
+        } else if (lowerWord.contains(query)) {
+          score = 600;
+        } else if (lowerMeaning == query) {
+          score = 500;
+        } else if (lowerMeaning.startsWith(query)) {
+          score = 400;
+        } else if (lowerMeaning.contains(query)) {
+          score = 200;
+        }
+        if (score > 0) {
+          ranked.add({
+            'score': score,
+            'entry': <String, String>{
+              'level': 'Phổ thông',
+              'type': 'vocab',
+              'kanji': word,
+              'hiragana': '',
+              'romaji': '',
+              'meaning': meaning,
+              'example': '',
+            },
           });
+          // Bound memory while retaining the strongest candidates seen so far.
+          if (ranked.length > 2000) {
+            ranked.sort((a, b) =>
+                (b['score'] as int).compareTo(a['score'] as int));
+            ranked.removeRange(1000, ranked.length);
+          }
         }
       }
       fields.clear();
     }
 
-    while (i < csv.length && found.length < 100) {
+    while (i < csv.length) {
       final ch = csv[i];
       if (quoted) {
         if (ch == '"') {
@@ -293,13 +346,18 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       }
     }
     if (i >= csv.length &&
-        found.length < 100 &&
+        true &&
         (field.isNotEmpty || fields.isNotEmpty)) {
       finishRow();
     }
     if (!mounted || token != _generalSearchToken) return;
+    ranked.sort((a, b) =>
+        (b['score'] as int).compareTo(a['score'] as int));
+    final best = ranked.take(100)
+        .map((item) => item['entry'] as DictionaryRecord)
+        .toList();
     setState(() {
-      _generalResults = found;
+      _generalResults = best;
       _generalSearching = false;
     });
   }
@@ -374,7 +432,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       return _generalResults;
     }
     final q = _search.text.trim().toLowerCase();
-    final localResults = widget.entries
+    final localResults = [...widget.entries, ..._localEntries]
         .where((e) {
           final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
           final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;

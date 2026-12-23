@@ -416,6 +416,13 @@ class _MinamiVoiceTranslateScreenState
       return;
     }
 
+    // If the other language button is tapped during an active session, stop
+    // the old session first and ask for a fresh tap. Do not overlap recognizers.
+    if (_listening || _speech.isListening) {
+      await _stopListening();
+      return;
+    }
+
     // On mobile Safari and embedded iOS browsers, starting Web Speech must
     // happen directly inside the user's tap. Any await (stopping TTS/STT or a
     // delay) can consume the transient user activation and cause "not-allowed".

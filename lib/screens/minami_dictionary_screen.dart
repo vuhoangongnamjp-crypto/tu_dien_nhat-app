@@ -67,6 +67,11 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     super.initState();
     _search = TextEditingController(text: widget.initialQuery.trim());
     _loadPersonalData();
+    if (_search.text.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _loadGeneralDictionary();
+      });
+    }
   }
 
   Future<void> _loadPersonalData() async {
@@ -108,6 +113,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
 
   void _selectLevel(String value) {
     _generalSearchTimer?.cancel();
+    ++_generalSearchToken;
     setState(() {
       _level = value;
       _view = 'Tất cả';
@@ -747,6 +753,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
                 icon: const Icon(Icons.close),
                 onPressed: () {
                   _generalSearchTimer?.cancel();
+                  ++_generalSearchToken;
                   _search.clear();
                   setState(() {
                     _view = 'Tất cả';

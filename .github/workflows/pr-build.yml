@@ -15,6 +15,18 @@ on:
       - ".github/workflows/pr-build.yml"
 
 jobs:
+  mobile-voice-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Test mobile voice interpreter independently
+        run: flutter test test/minami_voice_translate_screen_test.dart
+
   web-build:
     runs-on: ubuntu-latest
     steps:
@@ -28,4 +40,6 @@ jobs:
         run: flutter test test/chinese_vietnamese_reader_test.dart
       - name: Test Chinese dictionary screen
         run: flutter test test/minami_chinese_dictionary_screen_test.dart
+      - name: Test mobile voice interpreter
+        run: flutter test test/minami_voice_translate_screen_test.dart
       - run: flutter build web --release --base-href "/"

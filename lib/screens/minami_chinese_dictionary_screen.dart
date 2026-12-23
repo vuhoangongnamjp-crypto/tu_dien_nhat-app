@@ -157,7 +157,7 @@ class _MinamiChineseDictionaryScreenState
     var lineCount = 0;
 
     while (start < raw.length) {
-      var end = raw.indexOf('\\n', start);
+      var end = raw.indexOf('\n', start);
       if (end == -1) end = raw.length;
       final line = raw.substring(start, end).trim();
       start = end + 1;

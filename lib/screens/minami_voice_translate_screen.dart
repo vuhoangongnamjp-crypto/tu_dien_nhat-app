@@ -59,6 +59,10 @@ abstract class InterpreterSpeechController {
 class _DeviceSpeechController implements InterpreterSpeechController {
   final stt.SpeechToText _speech = stt.SpeechToText();
 
+  // Use the identifiers actually exposed by the device/browser. Safari and
+  // native platforms do not necessarily use the same separator or casing.
+  final Map<String, String> _availableLocales = {};
+
   @override
   bool get isListening => _speech.isListening;
 
@@ -68,27 +72,50 @@ class _DeviceSpeechController implements InterpreterSpeechController {
     required void Function(String message) onError,
   }) async {
     try {
-      return await _speech
+      final available = await _speech
           .initialize(
             onStatus: onStatus,
             onError: (err) => onError(err.errorMsg),
             debugLogging: false,
           )
-          .timeout(const Duration(seconds: 8), onTimeout: () => false);
+          .timeout(const Duration(seconds: 15), onTimeout: () => false);
+      if (available) {
+        try {
+          final locales = await _speech.locales()
+              .timeout(const Duration(seconds: 5));
+          _availableLocales.clear();
+          for (final locale in locales) {
+            _availableLocales[_localeKey(locale.localeId)] = locale.localeId;
+          }
+        } catch (_) {
+          // Some browsers cannot enumerate locales; retain the requested ID.
+        }
+      }
+      return available;
     } catch (_) {
       return false;
     }
   }
+
+  static String _localeKey(String id) => id.toLowerCase().replaceAll('_', '-');
 
   @override
   Future<void> listen({
     required String localeId,
     required void Function(String recognizedText, bool isFinal) onResult,
   }) async {
+    final key = _localeKey(localeId);
+    final language = key.split('-').first;
+    final resolved = _availableLocales[key] ??
+        _availableLocales[language] ??
+        _availableLocales.entries
+            .where((e) => e.key.split('-').first == language)
+            .map((e) => e.value)
+            .firstOrNull ?? localeId;
     await _speech.listen(
       onResult: (res) => onResult(res.recognizedWords, res.finalResult),
       listenOptions: stt.SpeechListenOptions(
-        localeId: localeId,
+        localeId: resolved,
         listenFor: const Duration(minutes: 1),
         pauseFor: const Duration(seconds: 3),
         partialResults: true,

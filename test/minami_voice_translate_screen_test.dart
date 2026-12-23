@@ -59,6 +59,25 @@ class _FakeSpeechController implements InterpreterSpeechController {
 }
 
 void main() {
+  test('normalizes speech locales to BCP-47 only for web', () {
+    expect(
+      normalizeInterpreterSpeechLocale('vi_VN', forWeb: true),
+      'vi-VN',
+    );
+    expect(
+      normalizeInterpreterSpeechLocale('ja_JP', forWeb: true),
+      'ja-JP',
+    );
+    expect(
+      normalizeInterpreterSpeechLocale('zh_CN', forWeb: true),
+      'zh-CN',
+    );
+    expect(
+      normalizeInterpreterSpeechLocale('ja_JP', forWeb: false),
+      'ja_JP',
+    );
+  });
+
   setUp(() {
     MinamiTranslationService.clearCacheForTesting();
   });

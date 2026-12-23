@@ -184,9 +184,11 @@ void main() {
 
     // Start partner mic (zh-CN)
     await tester.tap(find.byKey(const Key('interpreter_mic_partner')));
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump();
+    // The recognizer must start immediately from the tap, without waiting for
+    // asynchronous TTS/STT shutdown that can lose iOS browser user activation.
     expect(fakeSpeech.lastLocaleId, 'zh_CN');
-    expect(events, contains('stopSpeak'));
+    expect(fakeSpeech.isListening, isTrue);
 
     // Emit final recognized Chinese text
     fakeSpeech.emitResult('你好', isFinal: true);

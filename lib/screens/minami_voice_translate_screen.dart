@@ -8,6 +8,16 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../services/minami_translation_service.dart';
 import '../tts_reader.dart';
 
+/// Web Speech API expects BCP-47 locale tags (for example, vi-VN).
+/// Native speech recognizers keep their platform-specific locale identifiers.
+@visibleForTesting
+String normalizeInterpreterSpeechLocale(
+  String localeId, {
+  bool forWeb = kIsWeb,
+}) {
+  return forWeb ? localeId.replaceAll('_', '-') : localeId;
+}
+
 enum VoiceInterpreterPair {
   viJa,
   viZh,
@@ -104,18 +114,23 @@ class _DeviceSpeechController implements InterpreterSpeechController {
     required String localeId,
     required void Function(String recognizedText, bool isFinal) onResult,
   }) async {
-    final key = _localeKey(localeId);
+    // Browser SpeechRecognition.lang follows BCP-47 (hyphens), while the
+    // app's native locale constants use underscores. Normalize even when the
+    // browser cannot enumerate its supported locales and we use the fallback.
+    final requestedLocale =
+        normalizeInterpreterSpeechLocale(localeId);
+    final key = _localeKey(requestedLocale);
     final language = key.split('-').first;
     final resolved = _availableLocales[key] ??
         _availableLocales[language] ??
         _availableLocales.entries
             .where((e) => e.key.split('-').first == language)
             .map((e) => e.value)
-            .firstOrNull ?? localeId;
+            .firstOrNull ?? requestedLocale;
     await _speech.listen(
       onResult: (res) => onResult(res.recognizedWords, res.finalResult),
       listenOptions: stt.SpeechListenOptions(
-        localeId: resolved,
+        localeId: normalizeInterpreterSpeechLocale(resolved),
         listenFor: const Duration(minutes: 1),
         pauseFor: const Duration(seconds: 3),
         partialResults: true,
@@ -368,6 +383,10 @@ class _MinamiVoiceTranslateScreenState
       friendly = 'Chưa nghe rõ lời nói. Bạn hãy nói lại gần micro hơn.';
     } else if (normalized.contains('network')) {
       friendly = 'Nhận diện giọng nói gặp lỗi mạng. Vui lòng kiểm tra kết nối.';
+    } else if (normalized == 'aborted' ||
+        normalized.contains('aborted')) {
+      friendly =
+          'Trình duyệt đã tự hủy phiên nghe. Hãy tải lại trang rồi thử bấm micro lại; nếu vẫn gặp lỗi, hãy mở trang trực tiếp bằng Safari thay vì trình duyệt bên trong ứng dụng.';
     } else {
       friendly =
           'Không nhận diện được giọng nói ($errorMsg). Bạn vẫn có thể gõ văn bản bên dưới.';

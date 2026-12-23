@@ -162,7 +162,14 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   }
 
   Future<void> _loadGeneralDictionary() async {
-    if (_generalLoaded || _generalLoading) return;
+    // The initial query may preload the CSV while the JLPT view is active.
+    // Switching to the general dictionary clears visible results, so always
+    // re-run the current query when the data is already loaded.
+    if (_generalLoaded) {
+      await _runGeneralSearch();
+      return;
+    }
+    if (_generalLoading) return;
     if (_generalCsvCache != null) {
       setState(() {
         _generalLoaded = true;

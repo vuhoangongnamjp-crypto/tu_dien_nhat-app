@@ -68,7 +68,7 @@ class _MinamiChineseDictionaryScreenState
   }
 
   String _normalizePinyin(String input) {
-    var s = input.toLowerCase();
+    var s = input.toLowerCase().replaceAll('u:', 'v');
     const toneMap = <String, String>{
       'ā': 'a', 'á': 'a', 'ǎ': 'a', 'à': 'a',
       'ē': 'e', 'é': 'e', 'ě': 'e', 'è': 'e',
@@ -78,7 +78,36 @@ class _MinamiChineseDictionaryScreenState
       'ǖ': 'v', 'ǘ': 'v', 'ǚ': 'v', 'ǜ': 'v', 'ü': 'v',
     };
     toneMap.forEach((k, v) => s = s.replaceAll(k, v));
-    return s.replaceAll(RegExp(r'[1-5\s·\-]+'), '');
+    return s.replaceAll(RegExp(r'[^a-zv]'), '');
+  }
+
+  String _displayPinyin(String input) {
+    const marks = <String, List<String>>{
+      'a': ['ā', 'á', 'ǎ', 'à'],
+      'e': ['ē', 'é', 'ě', 'è'],
+      'i': ['ī', 'í', 'ǐ', 'ì'],
+      'o': ['ō', 'ó', 'ǒ', 'ò'],
+      'u': ['ū', 'ú', 'ǔ', 'ù'],
+      'v': ['ǖ', 'ǘ', 'ǚ', 'ǜ'],
+    };
+    return input.replaceAllMapped(RegExp(r'[a-züv:]+[1-5]?'), (match) {
+      final part = match.group(0)!;
+      final toneMatch = RegExp(r'^(.*?)([1-5])$').firstMatch(part);
+      if (toneMatch == null) return part.replaceAll('v', 'ü');
+      final syllable = toneMatch.group(1)!.replaceAll('u:', 'v');
+      final tone = int.parse(toneMatch.group(2)!) - 1;
+      if (tone == 4) return syllable.replaceAll('v', 'ü');
+      var index = syllable.indexOf('a');
+      if (index < 0) index = syllable.indexOf('e');
+      if (index < 0) {
+        final ou = syllable.indexOf('ou');
+        index = ou >= 0 ? ou : syllable.lastIndexOf(RegExp(r'[iouv]'));
+      }
+      if (index < 0) return syllable.replaceAll('v', 'ü');
+      final marked = marks[syllable[index]]?[tone];
+      if (marked == null) return syllable.replaceAll('v', 'ü');
+      return syllable.replaceRange(index, index + 1, marked).replaceAll('v', 'ü');
+    });
   }
 
   Future<String> _loadData() async {
@@ -163,41 +192,34 @@ class _MinamiChineseDictionaryScreenState
       start = end + 1;
 
       if (line.isNotEmpty) {
-        // Chinese input must match a headword, never a gloss, metadata,
-        // or a tone-normalized JSON line. Keep exact matches ahead of
-        // partial matches even when they occur later in the dataset.
-        final lowerLine = line.toLowerCase();
-        final candidate = lowerLine.contains(lowerQuery) ||
-            (!chineseQuery && normQuery.length >= 2 &&
-                _normalizePinyin(lowerLine).contains(normQuery));
-        if (candidate) {
-          try {
-            final decoded = jsonDecode(line);
-            if (decoded is Map<String, dynamic>) {
-              final entry = _ChineseEntry.fromJson(decoded);
-              final headwordExact = entry.simplified == query ||
-                  entry.traditional == query;
-              final headwordPartial = entry.simplified.contains(query) ||
-                  entry.traditional.contains(query);
-              final pinyinExact = normQuery.isNotEmpty &&
-                  _normalizePinyin(entry.pinyin) == normQuery;
-              final pinyinPartial = normQuery.length >= 2 &&
-                  _normalizePinyin(entry.pinyin).contains(normQuery);
-              final meaningMatch = !chineseQuery &&
-                  (entry.meaningVi.toLowerCase().contains(lowerQuery) ||
-                   entry.english.toLowerCase().contains(lowerQuery) ||
-                   entry.glosses.any((g) => g.toLowerCase().contains(lowerQuery)));
-              if (headwordExact || pinyinExact) {
-                if (exactMatches.length < maxResults) exactMatches.add(entry);
-              } else if ((headwordPartial ||
-                  (!chineseQuery && (pinyinPartial || meaningMatch))) &&
-                  partialMatches.length < maxResults) {
-                partialMatches.add(entry);
-              }
-              if (exactMatches.length >= maxResults) break;
+        // Match only actual dictionary fields, never serialized JSON metadata.
+        try {
+          final decoded = jsonDecode(line);
+          if (decoded is Map<String, dynamic>) {
+            final entry = _ChineseEntry.fromJson(decoded);
+            final headwordExact = entry.simplified == query ||
+                entry.traditional == query;
+            final headwordPartial = entry.simplified.contains(query) ||
+                entry.traditional.contains(query);
+            final normalizedEntryPinyin = _normalizePinyin(entry.pinyin);
+            final pinyinExact = normQuery.isNotEmpty &&
+                normalizedEntryPinyin == normQuery;
+            final pinyinPartial = normQuery.length >= 2 &&
+                normalizedEntryPinyin.contains(normQuery);
+            final meaningMatch = !chineseQuery &&
+                (entry.meaningVi.toLowerCase().contains(lowerQuery) ||
+                 entry.english.toLowerCase().contains(lowerQuery) ||
+                 entry.glosses.any((g) => g.toLowerCase().contains(lowerQuery)));
+            if (headwordExact || pinyinExact) {
+              if (exactMatches.length < maxResults) exactMatches.add(entry);
+            } else if ((headwordPartial ||
+                (!chineseQuery && (pinyinPartial || meaningMatch))) &&
+                partialMatches.length < maxResults) {
+              partialMatches.add(entry);
             }
-          } catch (_) {}
-        }
+            if (exactMatches.length >= maxResults) break;
+          }
+        } catch (_) {}
       }
       lineCount++;
       if (lineCount % 2000 == 0) {
@@ -409,7 +431,7 @@ class _MinamiChineseDictionaryScreenState
                   ),
                 const SizedBox(height: 8),
                 Text(
-                  'Pinyin: ${entry.pinyin}',
+                  'Pinyin: ${_displayPinyin(entry.pinyin)}',
                   style: const TextStyle(fontSize: 16, color: Colors.black54),
                 ),
                 const Divider(height: 26),
@@ -761,7 +783,7 @@ class _MinamiChineseDictionaryScreenState
                                   if (entry.traditional.isNotEmpty &&
                                       entry.traditional != entry.simplified)
                                     Text('Phồn thể: ${entry.traditional}'),
-                                  Text('Pinyin: ${entry.pinyin}'),
+                                  Text('Pinyin: ${_displayPinyin(entry.pinyin)}'),
                                   const SizedBox(height: 3),
                                   Text(
                                     entry.meaningVi.isNotEmpty

@@ -90,12 +90,12 @@ class _MinamiChineseDictionaryScreenState
       'u': ['ū', 'ú', 'ǔ', 'ù'],
       'v': ['ǖ', 'ǘ', 'ǚ', 'ǜ'],
     };
-    return input.split(RegExp(r'(\s+|·)')).map((part) {
-      if (part.isEmpty || RegExp(r'^(\s+|·)$').hasMatch(part)) return part;
-      final match = RegExp(r'^(.*?)([1-5])$').firstMatch(part);
-      if (match == null) return part.replaceAll('v', 'ü');
-      final syllable = match.group(1)!.replaceAll('u:', 'v');
-      final tone = int.parse(match.group(2)!) - 1;
+    return input.replaceAllMapped(RegExp(r'[a-züv:]+[1-5]?'), (match) {
+      final part = match.group(0)!;
+      final toneMatch = RegExp(r'^(.*?)([1-5])$').firstMatch(part);
+      if (toneMatch == null) return part.replaceAll('v', 'ü');
+      final syllable = toneMatch.group(1)!.replaceAll('u:', 'v');
+      final tone = int.parse(toneMatch.group(2)!) - 1;
       if (tone == 4) return syllable.replaceAll('v', 'ü');
       var index = syllable.indexOf('a');
       if (index < 0) index = syllable.indexOf('e');
@@ -107,7 +107,7 @@ class _MinamiChineseDictionaryScreenState
       final marked = marks[syllable[index]]?[tone];
       if (marked == null) return syllable.replaceAll('v', 'ü');
       return syllable.replaceRange(index, index + 1, marked).replaceAll('v', 'ü');
-    }).join();
+    });
   }
 
   Future<String> _loadData() async {

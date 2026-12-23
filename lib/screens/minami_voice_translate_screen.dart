@@ -416,18 +416,31 @@ class _MinamiVoiceTranslateScreenState
       return;
     }
 
-    if (!_speechAvailable) {
-      await _initSpeech(userTriggered: true);
-      if (!_speechAvailable) return;
+    // On mobile Safari and embedded iOS browsers, starting Web Speech must
+    // happen directly inside the user's tap. Any await (stopping TTS/STT or a
+    // delay) can consume the transient user activation and cause "not-allowed".
+    if (_speaking) {
+      await _stopSpeakingSafely();
+      if (!mounted) return;
+      setState(() {
+        _speaking = false;
+        _status = 'Đã dừng đọc. Nhấn micro thêm lần nữa để bắt đầu nghe.';
+      });
+      return;
     }
 
-    // Stop any active TTS and previous STT session first to avoid echo/TTS loop.
-    final token = ++_sessionToken;
-    await _stopSpeakingSafely();
-    await _speech.stop();
-    await Future<void>.delayed(const Duration(milliseconds: 120));
-    if (!mounted || token != _sessionToken) return;
+    if (!_speechAvailable) {
+      // Initialization can itself require browser permission and is async.
+      // Retry it on this tap, then ask for a fresh tap to start recognition.
+      await _initSpeech(userTriggered: true);
+      if (!mounted || !_speechAvailable) return;
+      setState(() {
+        _status = 'Đã sẵn sàng micro. Nhấn micro thêm lần nữa để bắt đầu nghe.';
+      });
+      return;
+    }
 
+    final token = ++_sessionToken;
     final sttLocale =
         sourceLocale == _viLocale ? _viSttLocale : _pair.partnerSttLocale;
     final label =
@@ -435,50 +448,51 @@ class _MinamiVoiceTranslateScreenState
 
     setState(() {
       _error = null;
-      _speaking = false;
       _manualSourceLocale = sourceLocale;
       _activeMicLocale = sourceLocale;
       _listening = true;
-      _status = 'Đang nghe $label… Hãy nói rõ ràng.';
+      _status = 'Đang khởi động micro $label…';
     });
 
-    try {
-      await _speech.listen(
-        localeId: sttLocale,
-        onResult: (recognizedText, isFinal) {
-          if (!mounted || token != _sessionToken) return;
-          final cleaned = recognizedText.trim();
-          setState(() {
-            _inputController.text = cleaned;
-            _inputController.selection =
-                TextSelection.collapsed(offset: cleaned.length);
-          });
-          if (isFinal && cleaned.isNotEmpty) {
-            final now = DateTime.now();
-            final isDuplicate = cleaned == _lastProcessedUtterance &&
-                _lastProcessedAt != null &&
-                now.difference(_lastProcessedAt!) < const Duration(seconds: 2);
-            if (!isDuplicate) {
-              _lastProcessedUtterance = cleaned;
-              _lastProcessedAt = now;
-              _translateAndSpeak(
-                cleaned,
-                explicitSourceLocale: sourceLocale,
-              );
-            }
+    // Do not await anything before this call. The web implementation reaches
+    // SpeechRecognition.start() synchronously, while the tap is still active.
+    final listenFuture = _speech.listen(
+      localeId: sttLocale,
+      onResult: (recognizedText, isFinal) {
+        if (!mounted || token != _sessionToken) return;
+        final cleaned = recognizedText.trim();
+        setState(() {
+          _inputController.text = cleaned;
+          _inputController.selection =
+              TextSelection.collapsed(offset: cleaned.length);
+        });
+        if (isFinal && cleaned.isNotEmpty) {
+          final now = DateTime.now();
+          final isDuplicate = cleaned == _lastProcessedUtterance &&
+              _lastProcessedAt != null &&
+              now.difference(_lastProcessedAt!) < const Duration(seconds: 2);
+          if (!isDuplicate) {
+            _lastProcessedUtterance = cleaned;
+            _lastProcessedAt = now;
+            _translateAndSpeak(
+              cleaned,
+              explicitSourceLocale: sourceLocale,
+            );
           }
-        },
-      );
-    } catch (e) {
+        }
+      },
+    );
+
+    unawaited(listenFuture.catchError((Object error) {
       if (!mounted || token != _sessionToken) return;
       setState(() {
         _listening = false;
         _activeMicLocale = null;
         _error =
-            'Không bật được micro. Vui lòng kiểm tra quyền truy cập hoặc nhập văn bản bên dưới.';
+            'Không bật được micro. Hãy kiểm tra quyền micro của trình duyệt; nếu đang mở trong Facebook, thử cấp quyền micro cho Facebook rồi mở lại trang.';
         _status = 'Chưa bật được micro.';
       });
-    }
+    }));
   }
 
   Future<void> _stopListening() async {

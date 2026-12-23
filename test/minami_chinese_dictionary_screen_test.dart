@@ -75,6 +75,19 @@ void main() {
     expect(find.textContaining('xin chào'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
+    // Numeric-tone Pinyin and diacritic Pinyin must find the same headword.
+    await tester.enterText(find.byType(TextField), 'Da3 yin4');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('打印机'), findsOneWidget);
+    expect(find.textContaining('dǎ yìn jī'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'dǎ yìn');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('打印机'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
     // Search traditional Chinese
     await tester.enterText(find.byType(TextField), '謝謝');
     await tester.tap(find.text('Tra từ điển'));

@@ -514,13 +514,16 @@ class _MinamiVoiceTranslateScreenState
       return;
     }
 
+    // Invalidate earlier requests before awaiting audio shutdown, so a slow
+    // previous request cannot overwrite a newer translation or pair switch.
+    final token = ++_sessionToken;
     // Stop listening before translating/speaking to prevent any TTS feedback loop.
     if (_listening || _speech.isListening) {
       await _speech.stop();
     }
     await _stopSpeakingSafely();
 
-    final token = ++_sessionToken;
+    if (!mounted || token != _sessionToken) return;
     final sourceLocale = explicitSourceLocale ??
         (_autoDetectDirection
             ? detectInterpreterSourceLocale(

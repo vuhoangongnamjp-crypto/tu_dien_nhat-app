@@ -148,61 +148,64 @@ class _MinamiChineseDictionaryScreenState
     int token,
   ) async {
     final lowerQuery = query.toLowerCase();
-    final normQuery = _normalizePinyin(query);
+    final chineseQuery = RegExp(r'[\u3400-\u9FFF]').hasMatch(query);
+    final normQuery = chineseQuery ? '' : _normalizePinyin(query);
     final exactMatches = <_ChineseEntry>[];
     final partialMatches = <_ChineseEntry>[];
     const maxResults = 40;
-
     var start = 0;
     var lineCount = 0;
-    final len = raw.length;
 
-    while (start < len) {
-      var end = raw.indexOf('\n', start);
-      if (end == -1) end = len;
+    while (start < raw.length) {
+      var end = raw.indexOf('\\n', start);
+      if (end == -1) end = raw.length;
       final line = raw.substring(start, end).trim();
       start = end + 1;
 
       if (line.isNotEmpty) {
+        // Chinese input must match a headword, never a gloss, metadata,
+        // or a tone-normalized JSON line. Keep exact matches ahead of
+        // partial matches even when they occur later in the dataset.
         final lowerLine = line.toLowerCase();
-        var maybeMatch = lowerLine.contains(lowerQuery);
-        if (!maybeMatch && normQuery.length >= 2) {
-          // Handle tone-free pinyin like "ni hao" matching "ni3 hao3".
-          final normLine = _normalizePinyin(line);
-          maybeMatch = normLine.contains(normQuery);
-        }
-        if (maybeMatch) {
+        final candidate = lowerLine.contains(lowerQuery) ||
+            (!chineseQuery && normQuery.length >= 2 &&
+                _normalizePinyin(lowerLine).contains(normQuery));
+        if (candidate) {
           try {
             final decoded = jsonDecode(line);
             if (decoded is Map<String, dynamic>) {
               final entry = _ChineseEntry.fromJson(decoded);
-              if (entry.simplified.isNotEmpty || entry.traditional.isNotEmpty) {
-                final isExact = entry.simplified == query ||
-                    entry.traditional == query ||
-                    (normQuery.isNotEmpty &&
-                        _normalizePinyin(entry.pinyin) == normQuery);
-                if (isExact) {
-                  exactMatches.add(entry);
-                } else {
-                  partialMatches.add(entry);
-                }
-                if (exactMatches.length + partialMatches.length >= maxResults) {
-                  break;
-                }
+              final headwordExact = entry.simplified == query ||
+                  entry.traditional == query;
+              final headwordPartial = entry.simplified.contains(query) ||
+                  entry.traditional.contains(query);
+              final pinyinExact = normQuery.isNotEmpty &&
+                  _normalizePinyin(entry.pinyin) == normQuery;
+              final pinyinPartial = normQuery.length >= 2 &&
+                  _normalizePinyin(entry.pinyin).contains(normQuery);
+              final meaningMatch = !chineseQuery &&
+                  (entry.meaningVi.toLowerCase().contains(lowerQuery) ||
+                   entry.english.toLowerCase().contains(lowerQuery) ||
+                   entry.glosses.any((g) => g.toLowerCase().contains(lowerQuery)));
+              if (headwordExact || pinyinExact) {
+                if (exactMatches.length < maxResults) exactMatches.add(entry);
+              } else if ((headwordPartial ||
+                  (!chineseQuery && (pinyinPartial || meaningMatch))) &&
+                  partialMatches.length < maxResults) {
+                partialMatches.add(entry);
               }
+              if (exactMatches.length >= maxResults) break;
             }
           } catch (_) {}
         }
       }
-
       lineCount++;
-      if (lineCount % 4000 == 0) {
+      if (lineCount % 2000 == 0) {
         await Future<void>.delayed(Duration.zero);
         if (!mounted || token != _searchToken) return [];
       }
     }
-
-    return [...exactMatches, ...partialMatches];
+    return [...exactMatches, ...partialMatches.take(maxResults - exactMatches.length)];
   }
 
   void _onSearchChanged(String value) {

@@ -51,6 +51,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   int _generalSearchToken = 0;
 
   late final TextEditingController _search;
+  late final List<DictionaryRecord> _indexedEntries;
   String _level = 'Tất cả', _type = 'Tất cả', _view = 'Tất cả';
   Set<String> _favorites = {};
   List<String> _history = [];
@@ -67,6 +68,9 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   void initState() {
     super.initState();
     _search = TextEditingController(text: widget.initialQuery.trim());
+    _indexedEntries = widget.entries
+        .map(JapaneseSearchRanker.prepare)
+        .toList(growable: false);
     _loadPersonalData();
     if (_search.text.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -373,7 +377,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       return _generalResults;
     }
     final q = _search.text.trim();
-    final filtered = widget.entries.where((e) {
+    final filtered = _indexedEntries.where((e) {
       final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
       final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
       final queryOK = q.isEmpty || JapaneseSearchRanker.score(e, q) > 0;

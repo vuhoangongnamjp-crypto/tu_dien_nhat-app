@@ -31,10 +31,17 @@ class TtsReader {
   static bool _initialized = false;
   static bool _voiceListKnown = false;
   static final Set<String> _voiceLocales = <String>{};
-  static bool get hasVoiceWarning =>
-      _voiceListKnown &&
-      (!_voiceLocales.any((v) => v.startsWith('zh')) ||
-          !_voiceLocales.any((v) => v.startsWith('vi')));
+  static bool get hasVoiceWarning {
+    if (!_voiceListKnown) return false;
+    final hasChinese = _voiceLocales.any((v) =>
+        v == 'zh-cn' || v.startsWith('zh-cn-') ||
+        v == 'zh-tw' || v.startsWith('zh-tw-') ||
+        v == 'zh-hans' || v.startsWith('zh-hans-') ||
+        v == 'zh-hant' || v.startsWith('zh-hant-'));
+    final hasVietnamese = _voiceLocales.any(
+        (v) => v == 'vi-vn' || v.startsWith('vi-vn-'));
+    return !hasChinese || !hasVietnamese;
+  }
   static int _sessionId = 0;
   static Completer<void>? _activeWaiter;
 

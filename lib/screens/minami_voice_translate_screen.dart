@@ -412,6 +412,8 @@ class _MinamiVoiceTranslateScreenState
     if (!mounted) return;
     final lower = status.toLowerCase();
     if (lower == 'listening') {
+      if (_userStopped || _recognitionSuspended) return;
+      _recognitionRetryCount = 0;
       setState(() {
         _listening = true;
         final label = _activeMicLocale == _viLocale
@@ -492,7 +494,7 @@ class _MinamiVoiceTranslateScreenState
 
   void _queueRecognitionRestart(int sessionId, String locale) {
     if (!mounted || _userStopped || _isSpeakingTts ||
-        _recognitionSuspended || _recognitionBlocked ||
+        _recognitionSuspended || _recognitionBlocked || _translating ||
         sessionId != _recognitionSessionId || _isStarting) return;
     if (_recognitionRetryCount >= _recognitionRetryDelays.length) {
       setState(() {
@@ -511,7 +513,7 @@ class _MinamiVoiceTranslateScreenState
 
   Future<void> _startRecognition(int sessionId, String sourceLocale) async {
     if (!mounted || _userStopped || _isSpeakingTts ||
-        _recognitionSuspended || _recognitionBlocked ||
+        _recognitionSuspended || _recognitionBlocked || _translating ||
         sessionId != _recognitionSessionId || _isStarting ||
         _speech.isListening) return;
     _recognitionRestartTimer?.cancel();
@@ -525,6 +527,7 @@ class _MinamiVoiceTranslateScreenState
           if (!mounted || _userStopped ||
               sessionId != _recognitionSessionId) return;
           final cleaned = recognizedText.trim();
+          if (cleaned.isNotEmpty) _recognitionRetryCount = 0;
           setState(() {
             _listening = true;
             _inputController.text = cleaned;
@@ -547,9 +550,6 @@ class _MinamiVoiceTranslateScreenState
           }
         },
       );
-      if (sessionId == _recognitionSessionId && mounted) {
-        _recognitionRetryCount = 0;
-      }
     } catch (error) {
       if (mounted && sessionId == _recognitionSessionId &&
           !_userStopped && !_isSpeakingTts) {
@@ -562,6 +562,9 @@ class _MinamiVoiceTranslateScreenState
 
   void _switchPair(VoiceInterpreterPair nextPair) {
     if (_pair == nextPair) return;
+    _recognitionRestartTimer?.cancel();
+    _ttsResumeTimer?.cancel();
+    _recognitionSessionId++;
     _sessionToken++;
     _speech.stop();
     _stopSpeakingSafely();
@@ -777,6 +780,8 @@ class _MinamiVoiceTranslateScreenState
           turn.targetLocale,
           'interp_${turn.id}',
         );
+      } else {
+        _resumeLocaleAfterTts = null;
       }
     } catch (e) {
       if (!mounted || token != _sessionToken) return;

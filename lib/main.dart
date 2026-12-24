@@ -1398,6 +1398,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               : Container(
                   color: const Color(0xFFFAF8F6),
                   child: CustomScrollView(
+                    // Keep the main page scrollable in both directions on iOS Safari.
+                    physics: const BouncingScrollPhysics(
+                      parent: AlwaysScrollableScrollPhysics(),
+                    ),
+                    keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
                     slivers: [
                       SliverPadding(
                         padding: const EdgeInsets.all(12.0),

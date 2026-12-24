@@ -119,7 +119,9 @@ void main() {
     await tester.enterText(find.byType(TextField), '你好');
     await tester.tap(find.text('Tra từ điển'));
     await tester.pumpAndSettle();
-    expect(find.text('你好'), findsOneWidget);
+    // The query is also visible in the text field, so expect the result in
+    // addition to the input rather than exactly one matching Text widget.
+    expect(find.text('你好'), findsAtLeastNWidgets(2));
     expect(tester.takeException(), isNull);
   });
 

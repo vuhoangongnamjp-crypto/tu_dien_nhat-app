@@ -128,7 +128,12 @@ void main() {
   testWidgets('New search supersedes an older pending dataset request',
       (tester) async {
     final pendingResponse = Completer<http.Response>();
-    final mockClient = MockClient((request) => pendingResponse.future);
+    final mockClient = MockClient((request) {
+      if (request.url.host.contains('raw.githubusercontent.com')) {
+        return pendingResponse.future;
+      }
+      return Future.value(http.Response('translation unavailable', 503));
+    });
 
     await tester.pumpWidget(
       MaterialApp(

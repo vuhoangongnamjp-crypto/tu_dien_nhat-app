@@ -155,7 +155,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('谢谢'), findsOneWidget);
-    expect(find.textContaining('Pinyin: xiè xiè'), findsOneWidget);
+    expect(find.textContaining('Pinyin: xiè xie'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

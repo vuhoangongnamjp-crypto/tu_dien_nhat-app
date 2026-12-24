@@ -173,9 +173,15 @@ class _MinamiChineseDictionaryScreenState
         // or a tone-normalized JSON line. Keep exact matches ahead of
         // partial matches even when they occur later in the dataset.
         final lowerLine = line.toLowerCase();
+        final hasPrecomputedPinyin =
+            lowerLine.contains('"pinyinplain"') ||
+            lowerLine.contains('"pinyin_plain"');
         final candidate = lowerLine.contains(lowerQuery) ||
-            (!chineseQuery && normQuery.length >= 2 &&
-                _normalizePinyin(lowerLine).contains(normQuery));
+            (!chineseQuery &&
+                normQuery.length >= 2 &&
+                (lowerLine.contains(normQuery) ||
+                    (!hasPrecomputedPinyin &&
+                        _normalizePinyin(lowerLine).contains(normQuery))));
         if (candidate) {
           try {
             final decoded = jsonDecode(line);

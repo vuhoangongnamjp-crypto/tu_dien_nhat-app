@@ -10,6 +10,7 @@ import 'screens/minami_dictionary_screen.dart';
 import 'screens/chinese_vietnamese_reader_screen.dart';
 // The Chinese dictionary lookup is separate from the existing bilingual reader.
 import 'screens/minami_chinese_dictionary_screen.dart';
+import 'screens/minami_chinese_lessons_screen.dart';
 import 'screens/minami_voice_translate_screen.dart';
 import 'screens/minami_3d_studio_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
@@ -187,6 +188,11 @@ class JapaneseDictionaryApp extends StatelessWidget {
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => MinamiVoiceTranslateScreen(initialPair: pair),
+            );
+          case '/chinese-lessons':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const MinamiChineseLessonsScreen(),
             );
           case '/chinese-reader':
             return MaterialPageRoute(
@@ -1336,6 +1342,18 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => const MinamiChineseDictionaryScreen(),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.school_rounded),
+            tooltip: 'Bài học tiếng Trung',
+            onPressed: () {
+              TtsReader.stop();
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const MinamiChineseLessonsScreen(),
                 ),
               );
             },

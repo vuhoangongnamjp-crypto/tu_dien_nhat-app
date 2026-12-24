@@ -229,6 +229,12 @@ void main() {
     expect(events, contains('speak:vi-VN:Xin chào bạn'));
     expect(fakeSpeech.stopCalls, greaterThanOrEqualTo(1));
 
+    // TTS completion hands the same listening direction back after a short
+    // guard interval instead of leaving the opposite speaker's mic stopped.
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump();
+    expect(fakeSpeech.isListening, isTrue);
+
     // Clear history
     await tester.tap(find.byTooltip('Xóa lịch sử'));
     await tester.pumpAndSettle();

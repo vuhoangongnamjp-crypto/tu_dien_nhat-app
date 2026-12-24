@@ -12,9 +12,9 @@ on:
       - "tools/**"
       - "assets/**"
       - "web/**"
+      - ".github/workflows/**"
       - "pubspec.yaml"
       - "pubspec.lock"
-      - ".github/workflows/pr-build.yml"
 
 jobs:
   mobile-voice-test:

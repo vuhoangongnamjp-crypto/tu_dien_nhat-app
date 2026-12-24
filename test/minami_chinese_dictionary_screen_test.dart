@@ -125,6 +125,33 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('New search supersedes an older pending dataset request',
+      (tester) async {
+    final pendingResponse = Completer<http.Response>();
+    final mockClient = MockClient((request) => pendingResponse.future);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MinamiChineseDictionaryScreen(httpClient: mockClient),
+      ),
+    );
+
+    await tester.enterText(find.byType(TextField), 'nihao');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pump();
+
+    await tester.enterText(find.byType(TextField), '謝謝');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pump();
+
+    pendingResponse.complete(_utf8Response(_sampleCedictJsonl, 200));
+    await tester.pumpAndSettle();
+
+    expect(find.text('谢谢'), findsOneWidget);
+    expect(find.textContaining('Pinyin: xiè xiè'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Chinese dictionary handles translation 429 and still shows EN glosses',
       (tester) async {
     final mockClient = MockClient((request) async {

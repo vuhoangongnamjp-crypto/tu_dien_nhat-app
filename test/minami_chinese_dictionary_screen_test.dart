@@ -110,6 +110,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('你好'), findsOneWidget);
     expect(find.textContaining('Pinyin: nǐ hǎo'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'ni3 hao3');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('你好'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), '你好');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('你好'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

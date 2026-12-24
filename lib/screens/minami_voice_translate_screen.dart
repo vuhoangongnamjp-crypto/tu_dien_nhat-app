@@ -413,7 +413,6 @@ class _MinamiVoiceTranslateScreenState
     final lower = status.toLowerCase();
     if (lower == 'listening') {
       if (_userStopped || _recognitionSuspended) return;
-      _recognitionRetryCount = 0;
       setState(() {
         _listening = true;
         final label = _activeMicLocale == _viLocale

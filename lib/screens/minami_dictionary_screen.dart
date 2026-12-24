@@ -247,24 +247,23 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       if (fields.length >= 2) {
         final word = fields[0].trim();
         final meaning = fields[1].trim();
-        if (word.isNotEmpty &&
-            (word.toLowerCase().contains(query) ||
-                meaning.toLowerCase().contains(query))) {
-          found.add(<String, String>{
-            'level': 'Phổ thông',
-            'type': 'vocab',
-            'kanji': word,
-            'hiragana': '',
-            'romaji': '',
-            'meaning': meaning,
-            'example': '',
-          });
+        final record = <String, String>{
+          'level': 'Phổ thông',
+          'type': 'vocab',
+          'kanji': word,
+          'hiragana': '',
+          'romaji': '',
+          'meaning': meaning,
+          'example': '',
+        };
+        if (word.isNotEmpty && JapaneseSearchRanker.score(record, query) > 0) {
+          found.add(record);
         }
       }
       fields.clear();
     }
 
-    while (i < csv.length && found.length < 100) {
+    while (i < csv.length) {
       final ch = csv[i];
       if (quoted) {
         if (ch == '"') {
@@ -294,13 +293,12 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       }
     }
     if (i >= csv.length &&
-        found.length < 100 &&
         (field.isNotEmpty || fields.isNotEmpty)) {
       finishRow();
     }
     if (!mounted || token != _generalSearchToken) return;
     setState(() {
-      _generalResults = found;
+      _generalResults = JapaneseSearchRanker.rank(found, query).take(100).toList();
       _generalSearching = false;
     });
   }

@@ -71,7 +71,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('你好'), findsOneWidget);
-    expect(find.textContaining('ni3 hao3'), findsOneWidget);
+    expect(find.textContaining('Pinyin: nǐ hǎo'), findsOneWidget);
     expect(find.textContaining('xin chào'), findsOneWidget);
     expect(tester.takeException(), isNull);
 

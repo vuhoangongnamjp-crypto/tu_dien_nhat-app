@@ -146,8 +146,10 @@ void main() {
     await tester.pump();
 
     await tester.enterText(find.byType(TextField), '謝謝');
-    await tester.tap(find.text('Tra từ điển'));
-    await tester.pump();
+    // Typing the second query invalidates the first token immediately; the
+    // debounce starts the replacement lookup without relying on a disabled
+    // "Tra từ điển" button while the first download is still pending.
+    await tester.pump(const Duration(milliseconds: 200));
 
     pendingResponse.complete(_utf8Response(_sampleCedictJsonl, 200));
     await tester.pumpAndSettle();

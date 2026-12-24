@@ -31,6 +31,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/chinese_learning/
     - assets/n1_minami_original.json
     - assets/n2_minami_original.json
     - assets/images/

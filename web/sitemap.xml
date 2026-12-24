@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://tudien.nhatnguminami.online/</loc>
-  </url>
-  <url>
-    <loc>https://tudien.nhatnguminami.online/cuoc-song-nhat-ban/</loc>
-  </url>
+  <url><loc>https://tudien.nhatnguminami.online/</loc></url>
+  <url><loc>https://tudien.nhatnguminami.online/jlpt/</loc></url>
+  <url><loc>https://tudien.nhatnguminami.online/tu-vung-n5/</loc></url>
+  <url><loc>https://tudien.nhatnguminami.online/tu-vung-n4/</loc></url>
+  <url><loc>https://tudien.nhatnguminami.online/tu-vung-n3/</loc></url>
+  <url><loc>https://tudien.nhatnguminami.online/tu-vung-n2/</loc></url>
+  <url><loc>https://tudien.nhatnguminami.online/tu-vung-n1/</loc></url>
+  <url><loc>https://tudien.nhatnguminami.online/bang-chu-cai-tieng-nhat/</loc></url>
+  <url><loc>https://tudien.nhatnguminami.online/kanji-co-ban/</loc></url>
+  <url><loc>https://tudien.nhatnguminami.online/cuoc-song-nhat-ban/</loc></url>
 </urlset>

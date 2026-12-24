@@ -52,6 +52,9 @@ class _MinamiChineseDictionaryScreenState
   void initState() {
     super.initState();
     _search = TextEditingController(text: widget.initialQuery.trim());
+    unawaited(TtsReader.checkVoiceAvailability().then((warning) {
+      if (mounted && warning) setState(() => _voiceWarning = true);
+    }));
     if (_search.text.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _runSearch();

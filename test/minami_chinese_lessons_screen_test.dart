@@ -36,6 +36,11 @@ void main() {
     expect(find.text('你好'), findsOneWidget);
     expect(find.textContaining('nǐ hǎo'), findsOneWidget);
     expect(find.textContaining('xin chào'), findsAtLeastNWidgets(1));
+
+    // The lesson is intentionally scrollable; reveal the exercise section
+    // before asserting it exists in the lazily built ListView.
+    await tester.scrollUntilVisible(find.text('LUYỆN TẬP'), 250);
+    await tester.pumpAndSettle();
     expect(find.text('LUYỆN TẬP'), findsOneWidget);
     expect(find.text('你好 có nghĩa là gì?'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -50,22 +55,26 @@ void main() {
     await tester.tap(find.text('Bài 1 · Chào hỏi'));
     await tester.pumpAndSettle();
 
-    // First question: 你好 = Xin chào (option 2).
-    await tester.ensureVisible(find.text('Xin chào').first);
+    // Reveal each question in the scrollable lesson before selecting answers.
+    await tester.scrollUntilVisible(
+        find.text('你好 có nghĩa là gì?'), 250);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Xin chào').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Câu tiếp theo'));
     await tester.pumpAndSettle();
 
-    // Second question: 谢谢 = xiè xie (option 1).
-    await tester.ensureVisible(find.text('xiè xie').first);
+    await tester.scrollUntilVisible(
+        find.text('Pinyin nào đúng với 谢谢?'), 250);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('xiè xie').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Câu tiếp theo'));
     await tester.pumpAndSettle();
 
-    // Third question: 再见 = Tạm biệt (option 3).
-    await tester.ensureVisible(find.text('Tạm biệt').first);
+    await tester.scrollUntilVisible(
+        find.text('再见 có nghĩa là gì?'), 250);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Tạm biệt').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Xem kết quả'));

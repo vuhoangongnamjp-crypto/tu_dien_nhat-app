@@ -5,7 +5,6 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:ruby_text/ruby_text.dart';
 import 'bilingual_dictionary_widget.dart';
 import 'screens/dokkai_screen.dart';
-import 'screens/jlpt_practice_screen.dart';
 import 'screens/minami_dictionary_screen.dart';
 import 'screens/chinese_vietnamese_reader_screen.dart';
 // The Chinese dictionary lookup is separate from the existing bilingual reader.
@@ -192,11 +191,6 @@ class JapaneseDictionaryApp extends StatelessWidget {
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => const ChineseVietnameseReaderScreen(),
-            );
-          case '/jlpt':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => const JlptPracticeScreen(),
             );
           case '/social':
             return MaterialPageRoute(
@@ -1357,16 +1351,6 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
             tooltip: 'Đọc song ngữ Kanji & Từ vựng (N5 - N1)',
             onPressed: _openBilingualDictionaryScreen,
           ),
-          IconButton(
-            icon: const Icon(Icons.quiz_outlined),
-            tooltip: 'Luyện đề JLPT N5 - N1',
-            onPressed: () {
-              TtsReader.stop();
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const JlptPracticeScreen()),
-              );
-            },
-          ),
           if (_selectedType == 'kanji')
             IconButton(
               icon: Icon(_isKanjiGridMode ? Icons.view_list : Icons.grid_view),
@@ -1600,7 +1584,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                 ),
                                 const SizedBox(height: 6),
                                 const Text(
-                                  'Chỉ một lần nhấn với tài khoản Google. Từ điển và luyện JLPT vẫn sử dụng miễn phí kể cả khi chưa đăng nhập.',
+                                  'Chỉ một lần nhấn với tài khoản Google. Từ điển vẫn sử dụng miễn phí kể cả khi chưa đăng nhập.',
                                   style: TextStyle(fontSize: 12, color: Color(0xFF80696A)),
                                 ),
                               ],

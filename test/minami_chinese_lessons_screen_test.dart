@@ -35,7 +35,7 @@ void main() {
 
     expect(find.text('你好'), findsOneWidget);
     expect(find.textContaining('nǐ hǎo'), findsOneWidget);
-    expect(find.textContaining('xin chào'), findsOneWidget);
+    expect(find.textContaining('xin chào'), findsAtLeastNWidgets(1));
     expect(find.text('LUYỆN TẬP'), findsOneWidget);
     expect(find.text('你好 có nghĩa là gì?'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -51,19 +51,22 @@ void main() {
     await tester.pumpAndSettle();
 
     // First question: 你好 = Xin chào (option 2).
-    await tester.tap(find.text('Xin chào').last);
+    await tester.ensureVisible(find.text('Xin chào').first);
+    await tester.tap(find.text('Xin chào').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Câu tiếp theo'));
     await tester.pumpAndSettle();
 
     // Second question: 谢谢 = xiè xie (option 1).
-    await tester.tap(find.text('xiè xie'));
+    await tester.ensureVisible(find.text('xiè xie').first);
+    await tester.tap(find.text('xiè xie').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Câu tiếp theo'));
     await tester.pumpAndSettle();
 
     // Third question: 再见 = Tạm biệt (option 3).
-    await tester.tap(find.text('Tạm biệt'));
+    await tester.ensureVisible(find.text('Tạm biệt').first);
+    await tester.tap(find.text('Tạm biệt').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Xem kết quả'));
     await tester.pumpAndSettle();

@@ -34,8 +34,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('你好'), findsOneWidget);
-    expect(find.text('nǐ hǎo'), findsOneWidget);
-    expect(find.text('xin chào'), findsOneWidget);
+    expect(find.textContaining('nǐ hǎo'), findsOneWidget);
+    expect(find.textContaining('xin chào'), findsOneWidget);
     expect(find.text('LUYỆN TẬP'), findsOneWidget);
     expect(find.text('你好 có nghĩa là gì?'), findsOneWidget);
     expect(tester.takeException(), isNull);

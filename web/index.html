@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path that you are serving from.
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-  -->
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
@@ -48,9 +42,8 @@
         function cleanUrl() {
           var url = new URL(window.location.href);
           Array.from(url.searchParams.keys()).forEach(function (key) {
-            if (key.toLowerCase() === 'fbclid' || key.toLowerCase().indexOf('utm_') === 0) {
-              url.searchParams.delete(key);
-            }
+            var lower = key.toLowerCase();
+            if (lower === 'fbclid' || lower.indexOf('utm_') === 0) url.searchParams.delete(key);
           });
           return url.toString();
         }
@@ -80,12 +73,10 @@
           catch (_) { window.location.href = value; }
         });
       } catch (_) {
-        // In-app browser quirks must never prevent Flutter from booting.
+        // Embedded-browser quirks must never prevent Flutter from booting.
       }
     })();
   </script>
-</head>
-<body>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

@@ -6,6 +6,7 @@ import 'tts_reader.dart';
 import 'user_account_auth.dart';
 import 'social/japanese_social_hub.dart';
 import 'social/supabase_social_service.dart';
+import 'life_article_cms.dart';
 
 class CuocSongNhatBanSection extends StatefulWidget {
   final bool initiallyExpanded;
@@ -43,6 +44,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
   String? _activeStatusLabel;
   int _readSessionId = 0;
   UserAccountProfile? _userProfile;
+  bool _isLifeAdmin = false;
 
   @override
   void initState() {
@@ -50,7 +52,30 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     _isExpanded = widget.initiallyExpanded;
     _userProfile = widget.currentUser;
     _syncSocialProfile();
+    _checkLifeAdmin();
     _initTts();
+  }
+
+  Future<void> _checkLifeAdmin() async {
+    final client = SupabaseSocialService.instance.client;
+    final user = client?.auth.currentUser;
+    if (client == null || user == null) return;
+    try {
+      final grant = await client
+          .from('life_article_admins')
+          .select('user_id')
+          .eq('user_id', user.id)
+          .maybeSingle();
+      if (mounted) setState(() => _isLifeAdmin = grant != null);
+    } catch (_) {
+      if (mounted) setState(() => _isLifeAdmin = false);
+    }
+  }
+
+  void _openLifeArticleAdmin() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const LifeArticleAdminScreen()),
+    );
   }
 
   void _syncSocialProfile() {
@@ -556,6 +581,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     );
     if (!mounted) return;
     setState(_syncSocialProfile);
+    _checkLifeAdmin();
     widget.onUserChanged?.call(_userProfile);
   }
 
@@ -568,7 +594,10 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
       );
     }
     if (mounted) {
-      setState(() => _userProfile = null);
+      setState(() {
+        _userProfile = null;
+        _isLifeAdmin = false;
+      });
       widget.onUserChanged?.call(null);
     }
   }
@@ -643,6 +672,18 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             ),
           ),
           _buildLifeSupportActionsBar(context),
+          if (_isLifeAdmin) ...[
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _openLifeArticleAdmin,
+                icon: const Icon(Icons.admin_panel_settings),
+                label: const Text('Quản trị bài viết MINAMI'),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+          const PublishedLifeArticles(),
           _buildGuideCard(
             context: context,
             badgeIcon: Icons.support_agent,

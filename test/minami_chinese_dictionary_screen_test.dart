@@ -85,6 +85,34 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Chinese dictionary matches untoned and accented Pinyin on first search',
+      (tester) async {
+    final mockClient = MockClient((request) async {
+      if (request.url.host.contains('raw.githubusercontent.com')) {
+        return _utf8Response(_sampleCedictJsonl, 200);
+      }
+      return http.Response('translation unavailable', 503);
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MinamiChineseDictionaryScreen(httpClient: mockClient),
+      ),
+    );
+
+    await tester.enterText(find.byType(TextField), 'nihao');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('你好'), findsOneWidget);
+    expect(find.textContaining('Pinyin: nǐ hǎo'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'nǐ hǎo');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('你好'), findsOneWidget);
+    expect(find.textContaining('Pinyin: nǐ hǎo'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Chinese dictionary handles translation 429 and still shows EN glosses',
       (tester) async {
     final mockClient = MockClient((request) async {

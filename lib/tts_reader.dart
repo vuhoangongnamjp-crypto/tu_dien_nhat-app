@@ -161,7 +161,9 @@ class TtsReader {
         Duration(milliseconds: timeoutMs),
         onTimeout: () {},
       );
-      return session == _sessionId;
+      // A timeout is not a completed utterance: report failure so Mandarin
+      // playback can try the zh-TW voice rather than silently skipping it.
+      return waiter.isCompleted && session == _sessionId;
     } catch (_) {
       return false;
     } finally {

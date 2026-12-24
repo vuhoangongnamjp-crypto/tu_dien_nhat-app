@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../services/minami_translation_service.dart';
+import '../services/japanese_search_ranker.dart';
 import '../tts_reader.dart';
 import 'minami_voice_translate_screen.dart';
 
@@ -373,19 +374,17 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       }
       return _generalResults;
     }
-    final q = _search.text.trim().toLowerCase();
-    final localResults = widget.entries
-        .where((e) {
-          final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
-          final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
-          final queryOK = q.isEmpty ||
-              ['kanji', 'hiragana', 'romaji', 'meaning', 'example']
-                  .any((k) => _v(e, k).toLowerCase().contains(q));
-          final viewOK = _view != 'Yêu thích' || _favorites.contains(_id(e));
-          return levelOK && typeOK && queryOK && viewOK;
-        })
-        .take(300)
-        .toList();
+    final q = _search.text.trim();
+    final filtered = widget.entries.where((e) {
+      final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
+      final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
+      final queryOK = q.isEmpty || JapaneseSearchRanker.score(e, q) > 0;
+      final viewOK = _view != 'Yêu thích' || _favorites.contains(_id(e));
+      return levelOK && typeOK && queryOK && viewOK;
+    });
+    final localResults = q.isEmpty
+        ? filtered.take(300).toList()
+        : JapaneseSearchRanker.rank(filtered, q).take(300).toList();
 
     // In "Tất cả", combine local JLPT matches with the general dictionary.
     // Keep JLPT level/type filters and the existing "Phổ thông" view intact.

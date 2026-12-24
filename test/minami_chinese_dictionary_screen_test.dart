@@ -11,7 +11,7 @@ import 'package:tu_dien_nhat/screens/minami_voice_translate_screen.dart';
 import 'package:tu_dien_nhat/services/minami_translation_service.dart';
 
 const _sampleCedictJsonl = '''
-{"traditional":"你好","simplified":"你好","pinyin":"ni3 hao3","meaning_en_raw":"hello; hi","glosses_en":["hello","hi"],"meaning_vi":[]}
+{"traditional":"你好","simplified":"你好","pinyin":"nǐ hǎo","pinyinPlain":"nihao","meaning_en_raw":"hello; hi","glosses_en":["hello","hi"],"meaning_vi":[]}
 {"traditional":"謝謝","simplified":"谢谢","pinyin":"xie4 xie5","meaning_en_raw":"to thank; thanks","glosses_en":["to thank","thanks"],"meaning_vi":[]}
 {"traditional":"學習","simplified":"学习","pinyin":"xue2 xi2","meaning_en_raw":"to learn; to study","glosses_en":["to learn","to study"],"meaning_vi":[]}
 ''';
@@ -122,6 +122,12 @@ void main() {
     // The query is also visible in the text field, so expect the result in
     // addition to the input rather than exactly one matching Text widget.
     expect(find.text('你好'), findsAtLeastNWidgets(2));
+
+    // Legacy records without pinyinPlain still use the safe runtime fallback.
+    await tester.enterText(find.byType(TextField), 'xiexie');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('谢谢'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

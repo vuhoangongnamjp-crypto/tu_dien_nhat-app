@@ -11,6 +11,8 @@ class _FakeSpeechController implements InterpreterSpeechController {
   bool listening = false;
   int stopCalls = 0;
   int cancelCalls = 0;
+  int listenCalls = 0;
+  void Function(String message)? _onError;
   String? lastLocaleId;
   void Function(String text, bool isFinal)? _onResult;
   void Function(String status)? _onStatus;
@@ -26,6 +28,7 @@ class _FakeSpeechController implements InterpreterSpeechController {
     required void Function(String message) onError,
   }) async {
     _onStatus = onStatus;
+    _onError = onError;
     return available;
   }
 
@@ -34,6 +37,7 @@ class _FakeSpeechController implements InterpreterSpeechController {
     required String localeId,
     required void Function(String recognizedText, bool isFinal) onResult,
   }) async {
+    listenCalls++;
     lastLocaleId = localeId;
     listening = true;
     _onResult = onResult;
@@ -42,6 +46,11 @@ class _FakeSpeechController implements InterpreterSpeechController {
 
   void emitResult(String text, {bool isFinal = true}) {
     _onResult?.call(text, isFinal);
+  }
+
+  void emitError(String message) {
+    listening = false;
+    _onError?.call(message);
   }
 
   @override
@@ -224,6 +233,53 @@ void main() {
     await tester.tap(find.byTooltip('Xóa lịch sử'));
     await tester.pumpAndSettle();
     expect(find.text('Xin chào bạn'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Retries transient speech errors with backoff and no double start',
+      (tester) async {
+    final fakeSpeech = _FakeSpeechController(available: true);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MinamiVoiceTranslateScreen(
+          speechController: fakeSpeech,
+          speakHandler: (_, __, ___) async {},
+          stopSpeakHandler: () async {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('interpreter_mic_vi')));
+    await tester.pump();
+    expect(fakeSpeech.listenCalls, 1);
+
+    fakeSpeech.emitError('no-speech');
+    await tester.pump();
+    expect(fakeSpeech.listenCalls, 1);
+    await tester.pump(const Duration(milliseconds: 399));
+    expect(fakeSpeech.listenCalls, 1);
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pump();
+    expect(fakeSpeech.listenCalls, 2);
+
+    // A second transient error uses the longer backoff, not an immediate
+    // recursive start. The start lock prevents overlapping recognizers.
+    fakeSpeech.emitError('network');
+    await tester.pump();
+    expect(fakeSpeech.listenCalls, 2);
+    await tester.pump(const Duration(milliseconds: 999));
+    expect(fakeSpeech.listenCalls, 2);
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pump();
+    expect(fakeSpeech.listenCalls, 3);
+
+    // Explicit user cancellation invalidates the session and stops retries.
+    await tester.tap(find.byKey(const Key('interpreter_mic_vi')));
+    await tester.pumpAndSettle();
+    expect(fakeSpeech.isListening, isFalse);
+    await tester.pump(const Duration(seconds: 3));
+    expect(fakeSpeech.listenCalls, 3);
     expect(tester.takeException(), isNull);
   });
 

@@ -74,7 +74,7 @@ class JapaneseSearchRanker {
   static Map<String, String> prepare(Map<String, String> entry) {
     final copy = Map<String, String>.from(entry);
     final kana = (entry['hiragana'] ?? '').trim();
-    final romaji = entry['romajiNorm'] ?? kanaToRomaji(kana);
+    final romaji = kanaToRomaji(kana);
     final meaning = (entry['meaningVi'] ?? entry['meaning'] ?? '').trim();
     copy['kanjiNorm'] = (entry['kanji'] ?? '').trim().toLowerCase();
     copy['kanaNorm'] = kana.toLowerCase();
@@ -96,7 +96,7 @@ class JapaneseSearchRanker {
     final kana = entry['kanaNorm'] ?? (entry['hiragana'] ?? '').trim().toLowerCase();
     final kanaPlain = kana.replaceAll(' ', '');
     final qKana = query.replaceAll(' ', '');
-    final romaji = kanaToRomaji(kana);
+    final romaji = entry['romajiNorm'] ?? kanaToRomaji(kana);
     final qRomaji = normalizeRomaji(query);
     final meaning = (entry['meaningVi'] ?? entry['meaning'] ?? '').toLowerCase();
     final meaningPlain = entry['meaningViPlain'] ?? normalizeVietnamese(meaning);

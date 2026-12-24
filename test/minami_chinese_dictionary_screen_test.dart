@@ -11,7 +11,7 @@ import 'package:tu_dien_nhat/screens/minami_voice_translate_screen.dart';
 import 'package:tu_dien_nhat/services/minami_translation_service.dart';
 
 const _sampleCedictJsonl = '''
-{"traditional":"你好","simplified":"你好","pinyin":"ni3 hao3","meaning_en_raw":"hello; hi","glosses_en":["hello","hi"],"meaning_vi":[]}
+{"traditional":"你好","simplified":"你好","pinyin":"nǐ hǎo","pinyinPlain":"nihao","meaning_en_raw":"hello; hi","glosses_en":["hello","hi"],"meaning_vi":[]}
 {"traditional":"謝謝","simplified":"谢谢","pinyin":"xie4 xie5","meaning_en_raw":"to thank; thanks","glosses_en":["to thank","thanks"],"meaning_vi":[]}
 {"traditional":"學習","simplified":"学习","pinyin":"xue2 xi2","meaning_en_raw":"to learn; to study","glosses_en":["to learn","to study"],"meaning_vi":[]}
 ''';
@@ -71,7 +71,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('你好'), findsOneWidget);
-    expect(find.textContaining('ni3 hao3'), findsOneWidget);
+    expect(find.textContaining('Pinyin: nǐ hǎo'), findsOneWidget);
     expect(find.textContaining('xin chào'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
@@ -82,6 +82,86 @@ void main() {
 
     expect(find.text('谢谢'), findsOneWidget);
     expect(find.textContaining('Phồn thể: 謝謝'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Chinese dictionary matches untoned and accented Pinyin on first search',
+      (tester) async {
+    final mockClient = MockClient((request) async {
+      if (request.url.host.contains('raw.githubusercontent.com')) {
+        return _utf8Response(_sampleCedictJsonl, 200);
+      }
+      return http.Response('translation unavailable', 503);
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MinamiChineseDictionaryScreen(httpClient: mockClient),
+      ),
+    );
+
+    await tester.enterText(find.byType(TextField), 'nihao');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('你好'), findsOneWidget);
+    expect(find.textContaining('Pinyin: nǐ hǎo'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'nǐ hǎo');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('你好'), findsOneWidget);
+    expect(find.textContaining('Pinyin: nǐ hǎo'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'ni3 hao3');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('你好'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), '你好');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    // The query is also visible in the text field, so expect the result in
+    // addition to the input rather than exactly one matching Text widget.
+    expect(find.text('你好'), findsAtLeastNWidgets(2));
+
+    // Legacy records without pinyinPlain still use the safe runtime fallback.
+    await tester.enterText(find.byType(TextField), 'xiexie');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('谢谢'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('New search supersedes an older pending dataset request',
+      (tester) async {
+    final pendingResponse = Completer<http.Response>();
+    final mockClient = MockClient((request) {
+      if (request.url.host.contains('raw.githubusercontent.com')) {
+        return pendingResponse.future;
+      }
+      return Future.value(http.Response('translation unavailable', 503));
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MinamiChineseDictionaryScreen(httpClient: mockClient),
+      ),
+    );
+
+    await tester.enterText(find.byType(TextField), 'nihao');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pump();
+
+    await tester.enterText(find.byType(TextField), '謝謝');
+    // Typing the second query invalidates the first token immediately; the
+    // debounce starts the replacement lookup without relying on a disabled
+    // "Tra từ điển" button while the first download is still pending.
+    await tester.pump(const Duration(milliseconds: 200));
+
+    pendingResponse.complete(_utf8Response(_sampleCedictJsonl, 200));
+    await tester.pumpAndSettle();
+
+    expect(find.text('谢谢'), findsOneWidget);
+    expect(find.textContaining('Pinyin: xiè xie'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

@@ -8,6 +8,8 @@ on:
     paths:
       - "lib/**"
       - "test/**"
+      - "tests/**"
+      - "tools/**"
       - "assets/**"
       - "web/**"
       - "pubspec.yaml"
@@ -36,6 +38,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Test Pinyin build script
+        run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Test Chinese-Vietnamese reader
         run: flutter test test/chinese_vietnamese_reader_test.dart
       - name: Test Chinese dictionary screen

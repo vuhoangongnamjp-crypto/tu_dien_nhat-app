@@ -38,6 +38,7 @@ class _MinamiChineseDictionaryScreenState
   late final TextEditingController _search;
   Timer? _searchDebounce;
   bool _loading = false, _searching = false, _translating = false;
+  bool _voiceWarning = false;
   int _searchToken = 0;
   String _status =
       'Kho CC-CEDICT có khoảng 125.000 mục từ. Dữ liệu tải khi tra cứu lần đầu.';
@@ -51,6 +52,9 @@ class _MinamiChineseDictionaryScreenState
   void initState() {
     super.initState();
     _search = TextEditingController(text: widget.initialQuery.trim());
+    unawaited(TtsReader.checkVoiceAvailability().then((warning) {
+      if (mounted && warning) setState(() => _voiceWarning = true);
+    }));
     if (_search.text.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _runSearch();
@@ -68,8 +72,7 @@ class _MinamiChineseDictionaryScreenState
   }
 
   String _normalizePinyin(String input) {
-    var s = input.toLowerCase();
-    const toneMap = <String, String>{
+    const tones = <String, String>{
       'ā': 'a', 'á': 'a', 'ǎ': 'a', 'à': 'a',
       'ē': 'e', 'é': 'e', 'ě': 'e', 'è': 'e',
       'ī': 'i', 'í': 'i', 'ǐ': 'i', 'ì': 'i',
@@ -77,8 +80,11 @@ class _MinamiChineseDictionaryScreenState
       'ū': 'u', 'ú': 'u', 'ǔ': 'u', 'ù': 'u',
       'ǖ': 'v', 'ǘ': 'v', 'ǚ': 'v', 'ǜ': 'v', 'ü': 'v',
     };
-    toneMap.forEach((k, v) => s = s.replaceAll(k, v));
-    return s.replaceAll(RegExp(r'[1-5\s·\-]+'), '');
+    var value = input.toLowerCase();
+    tones.forEach((key, replacement) {
+      value = value.replaceAll(key, replacement);
+    });
+    return value.replaceAll(RegExp(r'[1-5\s·\-]+'), '');
   }
 
   Future<String> _loadData() async {
@@ -167,9 +173,15 @@ class _MinamiChineseDictionaryScreenState
         // or a tone-normalized JSON line. Keep exact matches ahead of
         // partial matches even when they occur later in the dataset.
         final lowerLine = line.toLowerCase();
+        final hasPrecomputedPinyin =
+            lowerLine.contains('"pinyinplain"') ||
+            lowerLine.contains('"pinyin_plain"');
         final candidate = lowerLine.contains(lowerQuery) ||
-            (!chineseQuery && normQuery.length >= 2 &&
-                _normalizePinyin(lowerLine).contains(normQuery));
+            (!chineseQuery &&
+                normQuery.length >= 2 &&
+                (lowerLine.contains(normQuery) ||
+                    (!hasPrecomputedPinyin &&
+                        _normalizePinyin(lowerLine).contains(normQuery))));
         if (candidate) {
           try {
             final decoded = jsonDecode(line);
@@ -180,9 +192,9 @@ class _MinamiChineseDictionaryScreenState
               final headwordPartial = entry.simplified.contains(query) ||
                   entry.traditional.contains(query);
               final pinyinExact = normQuery.isNotEmpty &&
-                  _normalizePinyin(entry.pinyin) == normQuery;
+                  entry.pinyinPlain == normQuery;
               final pinyinPartial = normQuery.length >= 2 &&
-                  _normalizePinyin(entry.pinyin).contains(normQuery);
+                  entry.pinyinPlain.contains(normQuery);
               final meaningMatch = !chineseQuery &&
                   (entry.meaningVi.toLowerCase().contains(lowerQuery) ||
                    entry.english.toLowerCase().contains(lowerQuery) ||
@@ -229,7 +241,7 @@ class _MinamiChineseDictionaryScreenState
       _translationNotice = null;
       _status = 'Đang tìm kiếm…';
     });
-    _searchDebounce = Timer(const Duration(milliseconds: 400), () {
+    _searchDebounce = Timer(const Duration(milliseconds: 160), () {
       _runSearch(unfocus: false);
     });
   }
@@ -370,6 +382,30 @@ class _MinamiChineseDictionaryScreenState
         ),
       ),
     );
+  }
+
+  Future<void> _speakBilingual(_ChineseEntry entry) async {
+    final chinese = entry.simplified.isNotEmpty
+        ? entry.simplified
+        : entry.traditional;
+    if (chinese.isEmpty || entry.meaningVi.trim().isEmpty) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Mục từ này chưa có nghĩa tiếng Việt để đọc song ngữ.'),
+          ),
+        );
+      }
+      return;
+    }
+    await TtsReader.speakChineseVietnamese(
+      chineseText: chinese,
+      vietnameseText: entry.meaningVi,
+      keyId: 'minami_chinese_bilingual_${entry.simplified}_${entry.traditional}',
+    );
+    if (mounted) {
+      setState(() => _voiceWarning = TtsReader.hasVoiceWarning);
+    }
   }
 
   void _openEntry(_ChineseEntry entry) {
@@ -513,7 +549,7 @@ class _MinamiChineseDictionaryScreenState
             children: [
               Expanded(
                 child: FilledButton.icon(
-                  onPressed: _loading || _searching ? null : _runSearch,
+                  onPressed: _loading ? null : _runSearch,
                   icon: _loading || _searching
                       ? const SizedBox(
                           width: 17,
@@ -657,6 +693,14 @@ class _MinamiChineseDictionaryScreenState
                   ],
                 ),
               ),
+              if (_voiceWarning)
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(14, 0, 14, 6),
+                  child: Text(
+                    'Thiết bị có thể thiếu giọng Trung hoặc Việt. MINAMI vẫn giữ nguyên Hán tự, Pinyin và nghĩa để bạn tra cứu.',
+                    style: TextStyle(fontSize: 11, color: Colors.black54),
+                  ),
+                ),
               if (_translationNotice != null)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
@@ -781,6 +825,19 @@ class _MinamiChineseDictionaryScreenState
                                       color: Colors.black45,
                                     ),
                                   ),
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: TextButton.icon(
+                                      onPressed: entry.meaningVi.trim().isEmpty
+                                          ? null
+                                          : () => _speakBilingual(entry),
+                                      icon: const Icon(
+                                        Icons.record_voice_over_rounded,
+                                        size: 17,
+                                      ),
+                                      label: const Text('Đọc song ngữ'),
+                                    ),
+                                  ),
                                 ],
                               ),
                               trailing: const Icon(Icons.chevron_right),
@@ -803,17 +860,74 @@ class _MinamiChineseDictionaryScreenState
       );
 }
 
+String _normalizePinyinValue(String input) {
+  const tones = <String, String>{
+    'ā': 'a', 'á': 'a', 'ǎ': 'a', 'à': 'a',
+    'ē': 'e', 'é': 'e', 'ě': 'e', 'è': 'e',
+    'ī': 'i', 'í': 'i', 'ǐ': 'i', 'ì': 'i',
+    'ō': 'o', 'ó': 'o', 'ǒ': 'o', 'ò': 'o',
+    'ū': 'u', 'ú': 'u', 'ǔ': 'u', 'ù': 'u',
+    'ǖ': 'v', 'ǘ': 'v', 'ǚ': 'v', 'ǜ': 'v', 'ü': 'v',
+  };
+  var value = input.toLowerCase();
+  tones.forEach((key, replacement) {
+    value = value.replaceAll(key, replacement);
+  });
+  return value.replaceAll(RegExp(r'[1-5\s·\-]+'), '');
+}
+
+String _formatPinyinValue(String raw) {
+  const marks = <String, List<String>>{
+    'a': ['ā', 'á', 'ǎ', 'à'],
+    'e': ['ē', 'é', 'ě', 'è'],
+    'i': ['ī', 'í', 'ǐ', 'ì'],
+    'o': ['ō', 'ó', 'ǒ', 'ò'],
+    'u': ['ū', 'ú', 'ǔ', 'ù'],
+    'ü': ['ǖ', 'ǘ', 'ǚ', 'ǜ'],
+  };
+  return raw.trim().split(RegExp(r'\s+')).map((syllable) {
+    final match = RegExp(r'^(.*?)([1-5])$').firstMatch(syllable);
+    if (match == null) return syllable;
+    var base = match.group(1)!;
+    final tone = int.parse(match.group(2)!);
+    if (tone < 1 || tone > 4) return base;
+    final lower = base.toLowerCase();
+    var vowel = '';
+    if (lower.contains('a')) {
+      vowel = 'a';
+    } else if (lower.contains('e')) {
+      vowel = 'e';
+    } else if (lower.contains('ou')) {
+      vowel = 'o';
+    } else {
+      var lastIndex = -1;
+      for (final candidate in ['a', 'e', 'i', 'o', 'u', 'ü']) {
+        final candidateIndex = lower.lastIndexOf(candidate);
+        if (candidateIndex > lastIndex) {
+          lastIndex = candidateIndex;
+          vowel = candidate;
+        }
+      }
+    }
+    if (vowel.isEmpty) return base;
+    final index = lower.lastIndexOf(vowel);
+    if (index < 0) return base;
+    return base.replaceRange(index, index + vowel.length, marks[vowel]![tone - 1]);
+  }).join(' ');
+}
+
 class _ChineseEntry {
   _ChineseEntry({
     required this.traditional,
     required this.simplified,
     required this.pinyin,
+    required this.pinyinPlain,
     required this.english,
     required this.glosses,
     this.meaningVi = '',
   });
 
-  final String traditional, simplified, pinyin, english;
+  final String traditional, simplified, pinyin, pinyinPlain, english;
   final List<String> glosses;
   String meaningVi;
 
@@ -821,10 +935,19 @@ class _ChineseEntry {
     final glosses = (json['glosses_en'] as List<dynamic>? ?? const [])
         .map((v) => v.toString())
         .toList();
+    final rawPinyin = (json['pinyin_display'] ??
+            json['pinyin_tone'] ?? json['pinyin'] ?? '')
+        .toString();
+    final displayPinyin = _formatPinyinValue(rawPinyin);
+    final suppliedPlain = (json['pinyinPlain'] ?? json['pinyin_plain'] ?? '')
+        .toString();
     return _ChineseEntry(
       traditional: (json['traditional'] ?? '').toString(),
       simplified: (json['simplified'] ?? '').toString(),
-      pinyin: (json['pinyin'] ?? '').toString(),
+      pinyin: displayPinyin,
+      pinyinPlain: suppliedPlain.isNotEmpty
+          ? _normalizePinyinValue(suppliedPlain)
+          : _normalizePinyinValue(displayPinyin),
       english: (json['meaning_en_raw'] ?? '').toString(),
       glosses: glosses,
       meaningVi: ((json['meaning_vi'] as List<dynamic>?) ?? const [])

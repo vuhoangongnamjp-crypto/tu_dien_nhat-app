@@ -877,47 +877,7 @@ String _formatPinyinValue(String raw) {
     'ü': ['ǖ', 'ǘ', 'ǚ', 'ǜ'],
   };
   return raw.trim().split(RegExp(r'\s+')).map((syllable) {
-    final match = RegExp(r'^(.*?)([1-5])
-  _ChineseEntry({
-    required this.traditional,
-    required this.simplified,
-    required this.pinyin,
-    required this.pinyinPlain,
-    required this.english,
-    required this.glosses,
-    this.meaningVi = '',
-  });
-
-  final String traditional, simplified, pinyin, pinyinPlain, english;
-  final List<String> glosses;
-  String meaningVi;
-
-  factory _ChineseEntry.fromJson(Map<String, dynamic> json) {
-    final glosses = (json['glosses_en'] as List<dynamic>? ?? const [])
-        .map((v) => v.toString())
-        .toList();
-    final rawPinyin = (json['pinyin_display'] ??
-            json['pinyin_tone'] ?? json['pinyin'] ?? '')
-        .toString();
-    final displayPinyin = _formatPinyinValue(rawPinyin);
-    final suppliedPlain = (json['pinyinPlain'] ?? json['pinyin_plain'] ?? '')
-        .toString();
-    return _ChineseEntry(
-      traditional: (json['traditional'] ?? '').toString(),
-      simplified: (json['simplified'] ?? '').toString(),
-      pinyin: displayPinyin,
-      pinyinPlain: suppliedPlain.isNotEmpty
-          ? _normalizePinyinValue(suppliedPlain)
-          : _normalizePinyinValue(displayPinyin),
-      english: (json['meaning_en_raw'] ?? '').toString(),
-      glosses: glosses,
-      meaningVi: ((json['meaning_vi'] as List<dynamic>?) ?? const [])
-          .map((v) => v.toString())
-          .join('; '),
-    );
-  }
-}
-).firstMatch(syllable);
+    final match = RegExp(r'^(.*?)([1-5])$').firstMatch(syllable);
     if (match == null) return syllable;
     var base = match.group(1)!;
     final tone = int.parse(match.group(2)!);

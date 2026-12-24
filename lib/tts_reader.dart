@@ -29,6 +29,12 @@ class TtsReader {
   static ValueListenable<TtsPlaybackState> get state => _stateNotifier;
 
   static bool _initialized = false;
+  static bool _voiceListKnown = false;
+  static final Set<String> _voiceLocales = <String>{};
+  static bool get hasVoiceWarning =>
+      _voiceListKnown &&
+      (!_voiceLocales.any((v) => v.startsWith('zh')) ||
+          !_voiceLocales.any((v) => v.startsWith('vi')));
   static int _sessionId = 0;
   static Completer<void>? _activeWaiter;
 
@@ -51,10 +57,23 @@ class TtsReader {
       _tts.setCancelHandler(_completeActiveWaiter);
       _tts.setErrorHandler((_) => _completeActiveWaiter());
 
-      if (kIsWeb) {
-        try {
-          await _tts.getVoices;
-        } catch (_) {}
+      try {
+        final voices = await _tts.getVoices;
+        if (voices is List) {
+          for (final voice in voices) {
+            if (voice is Map) {
+              final locale = (voice['locale'] ?? voice['language'] ?? '')
+                  .toString()
+                  .toLowerCase()
+                  .replaceAll('_', '-');
+              if (locale.isNotEmpty) _voiceLocales.add(locale);
+            }
+          }
+          _voiceListKnown = true;
+        }
+      } catch (_) {
+        // Some browser engines do not expose their voice list. Playback still
+        // gets a chance with the platform's language fallback below.
       }
     } catch (_) {}
   }
@@ -91,17 +110,17 @@ class TtsReader {
     return langCode.startsWith('ja') ? 0.48 : 0.52;
   }
 
-  static Future<void> _speakSegment({
+  static Future<bool> _speakSegment({
     required String text,
     required String langCode,
     required int session,
     double? rate,
   }) async {
     final cleaned = cleanTextForSpeech(text);
-    if (cleaned.isEmpty || session != _sessionId) return;
+    if (cleaned.isEmpty || session != _sessionId) return false;
 
     await _ensureInit();
-    if (session != _sessionId) return;
+    if (session != _sessionId) return false;
 
     _completeActiveWaiter();
     final waiter = Completer<void>();
@@ -137,7 +156,9 @@ class TtsReader {
         Duration(milliseconds: timeoutMs),
         onTimeout: () {},
       );
+      return session == _sessionId;
     } catch (_) {
+      return false;
     } finally {
       if (identical(_activeWaiter, waiter)) {
         _activeWaiter = null;
@@ -229,12 +250,30 @@ class TtsReader {
       await Future<void>.delayed(const Duration(milliseconds: 40));
       if (session != _sessionId) return;
 
+      await _ensureInit();
+      final hasSimplifiedVoice = _voiceLocales.any((v) =>
+          v == 'zh-cn' || v.startsWith('zh-cn-') ||
+          v == 'zh-hans' || v.startsWith('zh-hans-'));
+      final hasTraditionalVoice = _voiceLocales.any((v) =>
+          v == 'zh-tw' || v.startsWith('zh-tw-') ||
+          v == 'zh-hant' || v.startsWith('zh-hant-'));
+      var chineseLocale = hasSimplifiedVoice
+          ? 'zh-CN'
+          : (hasTraditionalVoice ? 'zh-TW' : 'zh-CN');
       if (zh.isNotEmpty) {
-        await _speakSegment(
+        var spoken = await _speakSegment(
           text: zh,
-          langCode: 'zh-CN',
+          langCode: chineseLocale,
           session: session,
         );
+        if (!spoken && session == _sessionId && chineseLocale == 'zh-CN') {
+          chineseLocale = 'zh-TW';
+          spoken = await _speakSegment(
+            text: zh,
+            langCode: chineseLocale,
+            session: session,
+          );
+        }
       }
 
       if (session != _sessionId) return;

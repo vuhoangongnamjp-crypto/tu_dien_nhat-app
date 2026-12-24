@@ -377,6 +377,30 @@ class _MinamiChineseDictionaryScreenState
     );
   }
 
+  Future<void> _speakBilingual(_ChineseEntry entry) async {
+    final chinese = entry.simplified.isNotEmpty
+        ? entry.simplified
+        : entry.traditional;
+    if (chinese.isEmpty || entry.meaningVi.trim().isEmpty) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Mục từ này chưa có nghĩa tiếng Việt để đọc song ngữ.'),
+          ),
+        );
+      }
+      return;
+    }
+    await TtsReader.speakChineseVietnamese(
+      chineseText: chinese,
+      vietnameseText: entry.meaningVi,
+      keyId: 'minami_chinese_bilingual_${entry.simplified}_${entry.traditional}',
+    );
+    if (mounted) {
+      setState(() => _voiceWarning = TtsReader.hasVoiceWarning);
+    }
+  }
+
   void _openEntry(_ChineseEntry entry) {
     TtsReader.stop();
     final fallbackGloss =
@@ -662,6 +686,14 @@ class _MinamiChineseDictionaryScreenState
                   ],
                 ),
               ),
+              if (_voiceWarning)
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(14, 0, 14, 6),
+                  child: Text(
+                    'Thiết bị có thể thiếu giọng Trung hoặc Việt. MINAMI vẫn giữ nguyên Hán tự, Pinyin và nghĩa để bạn tra cứu.',
+                    style: TextStyle(fontSize: 11, color: Colors.black54),
+                  ),
+                ),
               if (_translationNotice != null)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
@@ -784,6 +816,19 @@ class _MinamiChineseDictionaryScreenState
                                     style: const TextStyle(
                                       fontSize: 10,
                                       color: Colors.black45,
+                                    ),
+                                  ),
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: TextButton.icon(
+                                      onPressed: entry.meaningVi.trim().isEmpty
+                                          ? null
+                                          : () => _speakBilingual(entry),
+                                      icon: const Icon(
+                                        Icons.record_voice_over_rounded,
+                                        size: 17,
+                                      ),
+                                      label: const Text('Đọc song ngữ'),
                                     ),
                                   ),
                                 ],

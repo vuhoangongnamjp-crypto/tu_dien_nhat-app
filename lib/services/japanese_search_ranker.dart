@@ -70,20 +70,36 @@ class JapaneseSearchRanker {
     return normalizeRomaji(out.toString());
   }
 
+  /// Build reusable normalized fields once when dictionary assets are loaded.
+  static Map<String, String> prepare(Map<String, String> entry) {
+    final copy = Map<String, String>.from(entry);
+    final kana = (entry['hiragana'] ?? '').trim();
+    final romaji = entry['romajiNorm'] ?? kanaToRomaji(kana);
+    final meaning = (entry['meaningVi'] ?? entry['meaning'] ?? '').trim();
+    copy['kanjiNorm'] = (entry['kanji'] ?? '').trim().toLowerCase();
+    copy['kanaNorm'] = kana.toLowerCase();
+    copy['romajiNorm'] = romaji;
+    copy['moraCount'] = kana.runes.length.toString();
+    copy['tokenLen'] = romaji.length.toString();
+    copy['meaningVi'] = meaning;
+    copy['meaningViPlain'] = normalizeVietnamese(meaning);
+    return copy;
+  }
+
   /// Exact headword/readings outrank romaji, then prefix, then contains.
   /// Vietnamese primary meanings outrank examples; accent-sensitive matches
   /// receive a bonus over accent-insensitive fallback matches.
   static int score(Map<String, String> entry, String rawQuery) {
     final query = rawQuery.trim().toLowerCase();
     if (query.isEmpty) return 0;
-    final kanji = (entry['kanji'] ?? '').trim().toLowerCase();
-    final kana = (entry['hiragana'] ?? '').trim().toLowerCase();
+    final kanji = entry['kanjiNorm'] ?? (entry['kanji'] ?? '').trim().toLowerCase();
+    final kana = entry['kanaNorm'] ?? (entry['hiragana'] ?? '').trim().toLowerCase();
     final kanaPlain = kana.replaceAll(' ', '');
     final qKana = query.replaceAll(' ', '');
     final romaji = kanaToRomaji(kana);
     final qRomaji = normalizeRomaji(query);
-    final meaning = (entry['meaning'] ?? '').toLowerCase();
-    final meaningPlain = normalizeVietnamese(meaning);
+    final meaning = (entry['meaningVi'] ?? entry['meaning'] ?? '').toLowerCase();
+    final meaningPlain = entry['meaningViPlain'] ?? normalizeVietnamese(meaning);
     final qPlain = normalizeVietnamese(query);
     final example = (entry['example'] ?? '').toLowerCase();
     final examplePlain = normalizeVietnamese(example);

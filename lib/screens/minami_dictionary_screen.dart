@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../services/minami_translation_service.dart';
+import '../services/japanese_search_ranker.dart';
 import '../tts_reader.dart';
 import 'minami_voice_translate_screen.dart';
 
@@ -50,6 +51,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   int _generalSearchToken = 0;
 
   late final TextEditingController _search;
+  late final List<DictionaryRecord> _indexedEntries;
   String _level = 'Tất cả', _type = 'Tất cả', _view = 'Tất cả';
   Set<String> _favorites = {};
   List<String> _history = [];
@@ -66,6 +68,9 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   void initState() {
     super.initState();
     _search = TextEditingController(text: widget.initialQuery.trim());
+    _indexedEntries = widget.entries
+        .map(JapaneseSearchRanker.prepare)
+        .toList(growable: false);
     _loadPersonalData();
     if (_search.text.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -246,24 +251,23 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       if (fields.length >= 2) {
         final word = fields[0].trim();
         final meaning = fields[1].trim();
-        if (word.isNotEmpty &&
-            (word.toLowerCase().contains(query) ||
-                meaning.toLowerCase().contains(query))) {
-          found.add(<String, String>{
-            'level': 'Phổ thông',
-            'type': 'vocab',
-            'kanji': word,
-            'hiragana': '',
-            'romaji': '',
-            'meaning': meaning,
-            'example': '',
-          });
+        final record = <String, String>{
+          'level': 'Phổ thông',
+          'type': 'vocab',
+          'kanji': word,
+          'hiragana': '',
+          'romaji': '',
+          'meaning': meaning,
+          'example': '',
+        };
+        if (word.isNotEmpty && JapaneseSearchRanker.score(record, query) > 0) {
+          found.add(record);
         }
       }
       fields.clear();
     }
 
-    while (i < csv.length && found.length < 100) {
+    while (i < csv.length) {
       final ch = csv[i];
       if (quoted) {
         if (ch == '"') {
@@ -293,13 +297,12 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       }
     }
     if (i >= csv.length &&
-        found.length < 100 &&
         (field.isNotEmpty || fields.isNotEmpty)) {
       finishRow();
     }
     if (!mounted || token != _generalSearchToken) return;
     setState(() {
-      _generalResults = found;
+      _generalResults = JapaneseSearchRanker.rank(found, query).take(100).toList();
       _generalSearching = false;
     });
   }
@@ -373,19 +376,17 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       }
       return _generalResults;
     }
-    final q = _search.text.trim().toLowerCase();
-    final localResults = widget.entries
-        .where((e) {
-          final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
-          final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
-          final queryOK = q.isEmpty ||
-              ['kanji', 'hiragana', 'romaji', 'meaning', 'example']
-                  .any((k) => _v(e, k).toLowerCase().contains(q));
-          final viewOK = _view != 'Yêu thích' || _favorites.contains(_id(e));
-          return levelOK && typeOK && queryOK && viewOK;
-        })
-        .take(300)
-        .toList();
+    final q = _search.text.trim();
+    final filtered = _indexedEntries.where((e) {
+      final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
+      final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
+      final queryOK = q.isEmpty || JapaneseSearchRanker.score(e, q) > 0;
+      final viewOK = _view != 'Yêu thích' || _favorites.contains(_id(e));
+      return levelOK && typeOK && queryOK && viewOK;
+    });
+    final localResults = q.isEmpty
+        ? filtered.take(300).toList()
+        : JapaneseSearchRanker.rank(filtered, q).take(300).toList();
 
     // In "Tất cả", combine local JLPT matches with the general dictionary.
     // Keep JLPT level/type filters and the existing "Phổ thông" view intact.

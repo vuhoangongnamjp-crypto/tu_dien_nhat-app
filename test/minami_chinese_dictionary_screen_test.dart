@@ -99,6 +99,16 @@ void main() {
       ),
     );
 
+    await tester.enterText(find.byType(TextField), 'ni');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('你好'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'nǐ');
+    await tester.tap(find.text('Tra từ điển'));
+    await tester.pumpAndSettle();
+    expect(find.text('你好'), findsOneWidget);
+
     await tester.enterText(find.byType(TextField), 'nihao');
     await tester.tap(find.text('Tra từ điển'));
     await tester.pumpAndSettle();

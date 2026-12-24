@@ -3,57 +3,89 @@
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
+    href value below to reflect the base path that you are serving from.
     The path provided below has to start and end with a slash "/" in order for
     it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
   -->
   <base href="$FLUTTER_BASE_HREF">
-
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="nhatnguminami">
-
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
-
-  <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="nhatnguminami">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
-
   <title>nhatnguminami</title>
   <link rel="manifest" href="manifest.json">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9649582740635812" crossorigin="anonymous"></script>
+  <style>
+    #minami-inapp-banner{display:none;position:relative;z-index:99999;padding:10px 44px 10px 14px;background:#fff4df;color:#513b19;font:14px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;border-bottom:1px solid #ead6ad}
+    #minami-inapp-banner button{font:inherit;border:0;border-radius:7px;padding:6px 9px;margin:5px 5px 0 0;background:#963d43;color:white}
+    #minami-inapp-banner .dismiss{position:absolute;right:8px;top:8px;background:transparent;color:#513b19;font-size:20px;padding:2px 8px}
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <aside id="minami-inapp-banner" role="status" aria-live="polite">
+    Facebook/Instagram có thể hạn chế micro. Bạn vẫn tra từ và nghe đọc bình thường; hãy mở bằng Safari/Chrome để dùng micro.
+    <div>
+      <button type="button" id="minami-open-browser">Mở bằng trình duyệt</button>
+      <button type="button" id="minami-copy-clean">Sao chép link sạch</button>
+    </div>
+    <button type="button" class="dismiss" id="minami-dismiss-banner" aria-label="Đóng thông báo">×</button>
+  </aside>
+  <script>
+    (function () {
+      try {
+        var ua = String(navigator.userAgent || '');
+        if (!/(FBAN|FBAV|Instagram)/i.test(ua)) return;
+        var banner = document.getElementById('minami-inapp-banner');
+        if (!banner) return;
+        banner.style.display = 'block';
+        document.getElementById('minami-dismiss-banner').addEventListener('click', function () {
+          banner.style.display = 'none';
+        });
+        function cleanUrl() {
+          var url = new URL(window.location.href);
+          Array.from(url.searchParams.keys()).forEach(function (key) {
+            if (key.toLowerCase() === 'fbclid' || key.toLowerCase().indexOf('utm_') === 0) {
+              url.searchParams.delete(key);
+            }
+          });
+          return url.toString();
+        }
+        document.getElementById('minami-copy-clean').addEventListener('click', async function () {
+          var value = cleanUrl();
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(value);
+            } else {
+              var field = document.createElement('textarea');
+              field.value = value;
+              field.style.position = 'fixed';
+              field.style.opacity = '0';
+              document.body.appendChild(field);
+              field.select();
+              document.execCommand('copy');
+              field.remove();
+            }
+            this.textContent = 'Đã sao chép link';
+          } catch (_) {
+            window.prompt('Sao chép link sạch:', value);
+          }
+        });
+        document.getElementById('minami-open-browser').addEventListener('click', function () {
+          var value = cleanUrl();
+          try { window.open(value, '_blank', 'noopener'); }
+          catch (_) { window.location.href = value; }
+        });
+      } catch (_) {
+        // In-app browser quirks must never prevent Flutter from booting.
+      }
+    })();
+  </script>
+</head>
+<body>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

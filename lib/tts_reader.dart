@@ -78,6 +78,11 @@ class TtsReader {
     } catch (_) {}
   }
 
+  static Future<bool> checkVoiceAvailability() async {
+    await _ensureInit();
+    return hasVoiceWarning;
+  }
+
   static Future<void> _safeNativeStop() async {
     try {
       await _tts.stop();

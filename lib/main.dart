@@ -9,6 +9,7 @@ import 'screens/minami_dictionary_screen.dart';
 import 'screens/chinese_vietnamese_reader_screen.dart';
 // The Chinese dictionary lookup is separate from the existing bilingual reader.
 import 'screens/minami_chinese_dictionary_screen.dart';
+import 'screens/minami_chinese_lessons_screen.dart';
 import 'screens/minami_voice_translate_screen.dart';
 import 'screens/minami_3d_studio_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
@@ -186,6 +187,11 @@ class JapaneseDictionaryApp extends StatelessWidget {
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => MinamiVoiceTranslateScreen(initialPair: pair),
+            );
+          case '/chinese-lessons':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const MinamiChineseLessonsScreen(),
             );
           case '/chinese-reader':
             return MaterialPageRoute(
@@ -1259,11 +1265,18 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               ),
             ),
           PopupMenuButton<String>(
-            tooltip: 'Tài khoản MINAMI',
+            tooltip: 'Tùy chọn MINAMI',
             icon: Icon(_currentUser == null ? Icons.account_circle_outlined : Icons.account_circle),
             onSelected: (value) async {
               final messenger = ScaffoldMessenger.of(context);
-              if (value == 'profile') {
+              if (value == 'chinese-lessons') {
+                TtsReader.stop();
+                await Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const MinamiChineseLessonsScreen(),
+                  ),
+                );
+              } else if (value == 'profile') {
                 await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MinamiProfilePage()));
                 if (mounted) _syncAuthenticatedProfile();
               } else if (value == 'auth') {
@@ -1282,6 +1295,10 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               }
             },
             itemBuilder: (context) => [
+              const PopupMenuItem<String>(
+                value: 'chinese-lessons',
+                child: Text('Bài học tiếng Trung'),
+              ),
               PopupMenuItem<String>(
                 value: _currentUser == null ? 'auth' : 'profile',
                 child: Text(_currentUser == null ? 'Đăng nhập / Tạo tài khoản' : 'Trang cá nhân: ${_currentUser!.name}'),

@@ -84,8 +84,6 @@ class _MinamiChineseDictionaryScreenState
     return value.replaceAll(RegExp(r'[1-5\s·\-]+'), '');
   }
 
-  String _displayPinyin(String raw) => _formatPinyinValue(raw);
-
   Future<String> _loadData() async {
     if (_cachedJsonl != null) return _cachedJsonl!;
     final pending = _dataFuture;

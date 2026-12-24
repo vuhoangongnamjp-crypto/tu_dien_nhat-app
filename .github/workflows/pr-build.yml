@@ -42,6 +42,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Test Chinese-Vietnamese reader
         run: flutter test test/chinese_vietnamese_reader_test.dart
+      - name: Test Japanese and Vietnamese search ranking
+        run: flutter test test/japanese_search_ranker_test.dart
       - name: Test Chinese dictionary screen
         run: flutter test test/minami_chinese_dictionary_screen_test.dart
       - name: Test mobile voice interpreter

@@ -891,8 +891,13 @@ String _formatPinyinValue(String raw) {
     } else if (lower.contains('ou')) {
       vowel = 'o';
     } else {
+      var lastIndex = -1;
       for (final candidate in ['a', 'e', 'i', 'o', 'u', 'ü']) {
-        if (lower.contains(candidate)) vowel = candidate;
+        final candidateIndex = lower.lastIndexOf(candidate);
+        if (candidateIndex > lastIndex) {
+          lastIndex = candidateIndex;
+          vowel = candidate;
+        }
       }
     }
     if (vowel.isEmpty) return base;

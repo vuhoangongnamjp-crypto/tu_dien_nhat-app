@@ -46,8 +46,11 @@ def numbered_syllable_to_tone(syllable: str) -> str:
     elif "ui" in lower:
         vowel = "i"
     else:
-        vowel = next((v for v in ("a", "e", "i", "o", "u", "ü")
-                      if v in lower), "")
+        vowel = max(("a", "e", "i", "o", "u", "ü"),
+                    key=lambda candidate: lower.rfind(candidate),
+                    default="")
+        if lower.rfind(vowel) < 0:
+            vowel = ""
     if not vowel:
         return base
     index = lower.rfind(vowel)

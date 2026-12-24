@@ -222,7 +222,8 @@ class MinamiVoiceTranslateScreen extends StatefulWidget {
 }
 
 class _MinamiVoiceTranslateScreenState
-    extends State<MinamiVoiceTranslateScreen> {
+    extends State<MinamiVoiceTranslateScreen>
+    with WidgetsBindingObserver {
   static const _viLocale = 'vi-VN';
   static const _viSttLocale = 'vi_VN';
 
@@ -243,6 +244,22 @@ class _MinamiVoiceTranslateScreenState
   bool _autoSpeak = true;
 
   int _sessionToken = 0;
+  bool _userStopped = true;
+  bool _isSpeakingTts = false;
+  bool _isStarting = false;
+  bool _recognitionSuspended = false;
+  bool _recognitionBlocked = false;
+  int _recognitionSessionId = 0;
+  int _recognitionRetryCount = 0;
+  Timer? _recognitionRestartTimer;
+  Timer? _ttsResumeTimer;
+  String? _resumeLocaleAfterTts;
+  static const _recognitionRetryDelays = <Duration>[
+    Duration(milliseconds: 400),
+    Duration(milliseconds: 1000),
+    Duration(milliseconds: 2000),
+  ];
+
   String _lastProcessedUtterance = '';
   DateTime? _lastProcessedAt;
 
@@ -255,6 +272,7 @@ class _MinamiVoiceTranslateScreenState
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _pair = widget.initialPair;
     _speech = widget.speechController ?? _DeviceSpeechController();
     _initSpeech();
@@ -262,12 +280,44 @@ class _MinamiVoiceTranslateScreenState
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _sessionToken++;
+    _recognitionRestartTimer?.cancel();
+    _ttsResumeTimer?.cancel();
+    _userStopped = true;
+    _recognitionSessionId++;
     _inputController.dispose();
     _historyScroll.dispose();
     _speech.cancel();
     _stopSpeakingSafely();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final paused = state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden;
+    if (paused) {
+      _recognitionSuspended = true;
+      _recognitionRestartTimer?.cancel();
+      if (_listening || _speech.isListening) unawaited(_speech.stop());
+      if (mounted) {
+        setState(() {
+          _listening = false;
+          _activeMicLocale = null;
+          if (!_translating && !_speaking) {
+            _status = 'Micro đã tạm dừng khi ứng dụng ở chế độ nền. Nhấn micro để nghe lại.';
+          }
+        });
+      }
+    } else if (state == AppLifecycleState.resumed) {
+      _recognitionSuspended = false;
+      if (mounted && !_userStopped) {
+        setState(() => _status =
+            'Ứng dụng đã hoạt động lại. Nhấn micro để tiếp tục nghe.');
+      }
+    }
   }
 
   Future<void> _stopSpeakingSafely() async {
@@ -282,7 +332,11 @@ class _MinamiVoiceTranslateScreenState
 
   Future<void> _speakSafely(String text, String langCode, String keyId) async {
     if (text.trim().isEmpty) return;
-    // Always stop STT before TTS playback to prevent microphone feedback loops.
+    _resumeLocaleAfterTts ??= _activeMicLocale;
+    _isSpeakingTts = true;
+    _ttsResumeTimer?.cancel();
+    _recognitionRestartTimer?.cancel();
+    // Stop recognition before TTS to prevent microphone echo.
     if (_listening || _speech.isListening) {
       await _speech.stop();
       if (mounted) {
@@ -308,8 +362,16 @@ class _MinamiVoiceTranslateScreenState
         });
       }
     } finally {
-      if (mounted) {
-        setState(() => _speaking = false);
+      _isSpeakingTts = false;
+      final resumeLocale = _resumeLocaleAfterTts;
+      _resumeLocaleAfterTts = null;
+      if (mounted) setState(() => _speaking = false);
+      if (resumeLocale != null && !_userStopped &&
+          !_recognitionSuspended && !_recognitionBlocked) {
+        final id = _recognitionSessionId;
+        _ttsResumeTimer = Timer(const Duration(milliseconds: 300), () {
+          _startRecognition(id, resumeLocale);
+        });
       }
     }
   }
@@ -358,13 +420,18 @@ class _MinamiVoiceTranslateScreenState
         _status = 'Đang nghe $label… Nói xong sẽ tự động dịch.';
       });
     } else if (lower == 'notlistening' || lower == 'done') {
-      setState(() {
-        _listening = false;
-        _activeMicLocale = null;
-        if (!_translating && !_speaking) {
-          _status = 'Đã dừng nghe. Nhấn micro để nói lượt tiếp theo.';
-        }
-      });
+      if (mounted) {
+        setState(() {
+          _listening = false;
+          if (!_translating && !_speaking && !_isSpeakingTts) {
+            _status = 'Đang khôi phục kết nối micro…';
+          }
+        });
+      }
+      if (!_userStopped && !_isSpeakingTts && !_recognitionSuspended &&
+          !_translating && !_recognitionBlocked && _activeMicLocale != null) {
+        _queueRecognitionRestart(_recognitionSessionId, _activeMicLocale!);
+      }
     }
   }
 

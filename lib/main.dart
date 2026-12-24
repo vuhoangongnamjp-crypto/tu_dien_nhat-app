@@ -1271,11 +1271,18 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               ),
             ),
           PopupMenuButton<String>(
-            tooltip: 'Tài khoản MINAMI',
+            tooltip: 'Tùy chọn MINAMI',
             icon: Icon(_currentUser == null ? Icons.account_circle_outlined : Icons.account_circle),
             onSelected: (value) async {
               final messenger = ScaffoldMessenger.of(context);
-              if (value == 'profile') {
+              if (value == 'chinese-lessons') {
+                TtsReader.stop();
+                await Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const MinamiChineseLessonsScreen(),
+                  ),
+                );
+              } else if (value == 'profile') {
                 await Navigator.of(context).push(MaterialPageRoute(builder: (_) => const MinamiProfilePage()));
                 if (mounted) _syncAuthenticatedProfile();
               } else if (value == 'auth') {
@@ -1294,6 +1301,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               }
             },
             itemBuilder: (context) => [
+              const PopupMenuItem<String>(
+                value: 'chinese-lessons',
+                child: Text('Bài học tiếng Trung'),
+              ),
+              const PopupMenuDivider<String>(),
               PopupMenuItem<String>(
                 value: _currentUser == null ? 'auth' : 'profile',
                 child: Text(_currentUser == null ? 'Đăng nhập / Tạo tài khoản' : 'Trang cá nhân: ${_currentUser!.name}'),
@@ -1342,18 +1354,6 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (_) => const MinamiChineseDictionaryScreen(),
-                ),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.school_rounded),
-            tooltip: 'Bài học tiếng Trung',
-            onPressed: () {
-              TtsReader.stop();
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => const MinamiChineseLessonsScreen(),
                 ),
               );
             },

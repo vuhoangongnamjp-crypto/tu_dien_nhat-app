@@ -129,11 +129,11 @@ class TtsReader {
 
     try {
       await _tts.setLanguage(langCode);
-      if (session != _sessionId) return;
+      if (session != _sessionId) return false;
       await _tts.setSpeechRate(rate ?? _defaultRateFor(langCode));
-      if (session != _sessionId) return;
+      if (session != _sessionId) return false;
       await _tts.setPitch(1.0);
-      if (session != _sessionId) return;
+      if (session != _sessionId) return false;
 
       unawaited(
         _tts.speak(cleaned).then((res) {

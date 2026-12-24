@@ -38,4 +38,3 @@ flutter:
     - assets/dictionary.json
     - assets/n3_dokkai_clean.json
     - assets/n3_minami_original.json
-    - assets/jlpt_quiz.json

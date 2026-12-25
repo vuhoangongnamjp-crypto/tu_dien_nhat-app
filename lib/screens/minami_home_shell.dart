@@ -164,11 +164,24 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
       const SizedBox(height: 6),
       const Text('Chọn mục tiêu phù hợp. MINAMI sẽ tiếp tục mở rộng bài học và theo dõi tiến bộ theo kỹ năng.'),
       const SizedBox(height: 18),
-      _featureCard(icon: Icons.flag_rounded, title: 'JLPT N5–N1', subtitle: 'Từ vựng, Kanji, ngữ pháp và đọc hiểu', color: const Color(0xFF963D43), onTap: () => _open(const MinamiDictionaryScreen(entries: []))),
+      _featureCard(icon: Icons.flag_rounded, title: 'JLPT N5–N1', subtitle: 'Từ vựng, Kanji, ngữ pháp và đọc hiểu', color: const Color(0xFF963D43), onTap: _openDictionary),
       _featureCard(icon: Icons.business_center_rounded, title: 'BJT – tiếng Nhật công việc', subtitle: 'Định hướng mô-đun công sở; nội dung chuyên biệt đang phát triển', color: const Color(0xFF76506C), onTap: _openDictionary),
       _featureCard(icon: Icons.chat_rounded, title: 'Giao tiếp tiếng Nhật', subtitle: 'Luyện tình huống thực tế tại Nhật', color: const Color(0xFFB56B35), onTap: () => _open(const MinamiVoiceTranslateScreen())),
       _featureCard(icon: Icons.school_rounded, title: 'HSK 1–6', subtitle: 'Lộ trình tiếng Trung theo cấp độ', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseLessonsScreen())),
       _featureCard(icon: Icons.record_voice_over_rounded, title: 'Từ điển Trung – Việt', subtitle: 'Tra cứu và nghe phát âm', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
+    ],
+  );
+
+  Widget _dictionary() => ListView(
+    padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
+    children: [
+      const Text('Từ điển MINAMI', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 6),
+      const Text('Tra cứu, nghe phát âm và học qua ngữ cảnh.'),
+      const SizedBox(height: 18),
+      _featureCard(icon: Icons.menu_book_rounded, title: 'Từ điển Nhật – Việt', subtitle: 'Kanji, từ vựng, ngữ pháp và JLPT', color: const Color(0xFF963D43), onTap: _openDictionary),
+      _featureCard(icon: Icons.language_rounded, title: 'Từ điển Trung – Việt', subtitle: 'Chữ Hán, Pinyin và nghĩa tiếng Việt', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
+      _featureCard(icon: Icons.record_voice_over_rounded, title: 'Phiên dịch hai chiều', subtitle: 'Việt ⇄ Nhật và Việt ⇄ Trung', color: const Color(0xFF76506C), onTap: () => _open(const MinamiVoiceTranslateScreen())),
     ],
   );
 
@@ -186,8 +199,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [_home(), _learning(), const _MinamiLifePage(), _personal()];
-    final titles = ['Trang chủ', 'Học tập', 'Cuộc sống', 'Cá nhân'];
+    final pages = [_home(), _learning(), _dictionary(), const _MinamiLifePage(), _personal()];
+    final titles = ['Trang chủ', 'Học tập', 'Từ điển', 'Cuộc sống', 'Cá nhân'];
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
       appBar: AppBar(
@@ -198,17 +211,18 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           IconButton(
             tooltip: 'Tìm kiếm từ điển',
             icon: const Icon(Icons.search_rounded),
-            onPressed: _openDictionary,
+            onPressed: () => setState(() => _selectedIndex = 2),
           ),
         ],
       ),
-      body: SafeArea(child: pages[_selectedIndex]),
+      body: SafeArea(child: IndexedStack(index: _selectedIndex, children: pages)),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) => setState(() => _selectedIndex = index),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_rounded), label: 'Trang chủ'),
           NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school_rounded), label: 'Học tập'),
+          NavigationDestination(icon: Icon(Icons.search_outlined), selectedIcon: Icon(Icons.search_rounded), label: 'Từ điển'),
           NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore_rounded), label: 'Cuộc sống'),
           NavigationDestination(icon: Icon(Icons.person_outline_rounded), selectedIcon: Icon(Icons.person_rounded), label: 'Cá nhân'),
         ],

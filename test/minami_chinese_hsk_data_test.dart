@@ -20,7 +20,9 @@ void main() {
       expect(record['grammarNotes'], isNotEmpty);
       expect(record['vocabulary'], isNotEmpty);
       expect(record['examples'], isNotEmpty);
-      expect(record['exercises'], isNotEmpty);
+      expect((record['vocabulary'] as List).length, greaterThanOrEqualTo(4));
+      expect((record['examples'] as List).length, greaterThanOrEqualTo(2));
+      expect((record['exercises'] as List).length, greaterThanOrEqualTo(5));
     }
   });
 

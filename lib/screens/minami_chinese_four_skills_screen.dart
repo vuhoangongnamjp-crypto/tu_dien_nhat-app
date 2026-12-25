@@ -70,6 +70,7 @@ class _MinamiChineseFourSkillsScreenState
       if (mounted) setState(() => _listening = false);
       return;
     }
+    await TtsReader.stop();
     setState(() {
       _activeTarget = target;
       _recognized = '';
@@ -132,10 +133,16 @@ class _MinamiChineseFourSkillsScreenState
                 trailing: IconButton(
                   tooltip: 'Nghe câu mẫu',
                   icon: const Icon(Icons.volume_up_rounded),
-                  onPressed: () => TtsReader.speakChinese(
-                    examples[i]['hanzi'] ?? '',
-                    keyId: 'four_skills_listen_$i',
-                  ),
+                  onPressed: () async {
+                    if (_listening) {
+                      await _speech.stop();
+                      if (mounted) setState(() => _listening = false);
+                    }
+                    await TtsReader.speakChinese(
+                      examples[i]['hanzi'] ?? '',
+                      keyId: 'four_skills_listen_$i',
+                    );
+                  },
                 ),
               ),
             ),

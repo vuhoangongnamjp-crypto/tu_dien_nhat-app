@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../cuoc_song_nhat_ban_section.dart';
 import '../social/japanese_social_hub.dart';
 import '../social/minami_profile_page.dart';
+import '../social/supabase_social_service.dart';
 import '../tts_reader.dart';
 import 'dokkai_screen.dart';
 import 'minami_chinese_dictionary_screen.dart';
@@ -20,9 +21,28 @@ class MinamiHomeShell extends StatefulWidget {
 
 class _MinamiHomeShellState extends State<MinamiHomeShell> {
   int _selectedIndex = 0;
+  bool _googleLoginLoading = false;
 
-  void _openRegistration() {
-    Navigator.of(context).pushNamed('/register');
+  Future<void> _continueWithGoogle() async {
+    if (_googleLoginLoading) return;
+    final social = SupabaseSocialService.instance;
+    if (social.isLoggedIn) {
+      _open(const MinamiProfilePage());
+      return;
+    }
+    setState(() => _googleLoginLoading = true);
+    try {
+      await social.initialize();
+      await social.signInWithGoogle();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Không thể kết nối Google: $e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _googleLoginLoading = false);
+    }
   }
 
   void _openDictionary() {
@@ -109,15 +129,15 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: FilledButton.icon(
-                  onPressed: _openRegistration,
+                  onPressed: _googleLoginLoading ? null : _continueWithGoogle,
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: Color(0xFF762F39),
                     padding: EdgeInsets.symmetric(horizontal: 18, vertical: 13),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
                   ),
-                  icon: Icon(Icons.person_add_alt_1_rounded),
-                  label: Text('Đăng nhập / Đăng ký', style: TextStyle(fontWeight: FontWeight.w800)),
+                  icon: Icon(Icons.g_mobiledata_rounded, size: 28),
+                  label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Đăng nhập bằng Google', style: TextStyle(fontWeight: FontWeight.w800)),
                 ),
               ),
             ],

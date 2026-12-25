@@ -207,6 +207,14 @@ class JapaneseDictionaryApp extends StatelessWidget {
               settings: settings,
               builder: (_) => const Minami3DStudioScreen(),
             );
+          case '/register':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => DictionaryHomeScreen(
+                enableSocialAutoInit: enableSocialAutoInit,
+                openAuthOnStart: true,
+              ),
+            );
           case '/dictionary':
             return MaterialPageRoute(
               settings: settings,
@@ -232,10 +240,12 @@ class JapaneseDictionaryApp extends StatelessWidget {
 
 class DictionaryHomeScreen extends StatefulWidget {
   final bool enableSocialAutoInit;
+  final bool openAuthOnStart;
 
   const DictionaryHomeScreen({
     super.key,
     this.enableSocialAutoInit = true,
+    this.openAuthOnStart = false,
   });
 
   @override
@@ -283,6 +293,12 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     super.initState();
 
     _loadDictionaryData();
+
+    if (widget.openAuthOnStart) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openMainAccount(startWithSignUp: true);
+      });
+    }
 
     if (widget.enableSocialAutoInit) {
       // Initialize account services after the UI is already visible.

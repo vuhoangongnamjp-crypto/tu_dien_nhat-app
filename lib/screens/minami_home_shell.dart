@@ -104,11 +104,15 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   }
 
   Widget _home() {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final horizontalPadding = screenWidth < 360 ? 14.0 : 18.0;
+    final heroPadding = screenWidth < 360 ? 18.0 : 22.0;
+    final heroTitleSize = screenWidth < 360 ? 24.0 : 27.0;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
+      padding: EdgeInsets.fromLTRB(horizontalPadding, 12, horizontalPadding, 28),
       children: [
         Container(
-          padding: const EdgeInsets.all(22),
+          padding: EdgeInsets.all(heroPadding),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24),
             gradient: const LinearGradient(
@@ -122,14 +126,16 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
             children: [
               Text('MINAMI', style: TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2)),
               SizedBox(height: 10),
-              Text('Học ngôn ngữ,\nmở rộng tương lai.', style: TextStyle(color: Colors.white, fontSize: 27, height: 1.15, fontWeight: FontWeight.w800)),
+              Text('Học ngôn ngữ,\nmở rộng tương lai.', style: TextStyle(color: Colors.white, fontSize: heroTitleSize, height: 1.15, fontWeight: FontWeight.w800)),
               SizedBox(height: 10),
               Text('Tiếng Nhật · Tiếng Trung · Cuộc sống tại Nhật', style: TextStyle(color: Colors.white, fontSize: 13)),
               SizedBox(height: 18),
               Align(
                 alignment: Alignment.centerLeft,
-                child: FilledButton.icon(
-                  onPressed: _googleLoginLoading ? null : _continueWithGoogle,
+                child: SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: _googleLoginLoading ? null : _continueWithGoogle,
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: Color(0xFF762F39),
@@ -137,7 +143,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
                   ),
                   icon: Icon(Icons.g_mobiledata_rounded, size: 28),
-                  label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Đăng nhập bằng Google', style: TextStyle(fontWeight: FontWeight.w800)),
+                    label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Đăng nhập bằng Google', style: TextStyle(fontWeight: FontWeight.w800)),
+                  ),
                 ),
               ),
             ],

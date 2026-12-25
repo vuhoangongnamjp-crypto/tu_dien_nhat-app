@@ -28,7 +28,7 @@ class _MinamiChineseLessonsScreenState
   void initState() {
     super.initState();
     _loadProgress();
-    _loadHsk1Asset();
+    _loadLevelAsset(1);
   }
 
   Future<void> _loadProgress() async {
@@ -44,21 +44,32 @@ class _MinamiChineseLessonsScreenState
       if (mounted) setState(() => _progressReady = true);
     }
   }
-
-
-  Future<void> _loadHsk1Asset() async {
+  Future<void> _loadLevelAsset(int level) async {
     try {
-      final records = await MinamiChineseHskLoader.loadLevel(1);
+      final records = await MinamiChineseHskLoader.loadLevel(level);
       final additions = records.map(_ChineseLesson.fromJson).toList();
-      if (!mounted) return;
+      if (!mounted || _selectedLevel != level) return;
       setState(() {
-        _lessons = [..._legacyLessons, ...additions];
+        _lessons = level == 1 ? [..._legacyLessons, ...additions] : additions;
         _curriculumReady = true;
       });
     } catch (_) {
-      if (mounted) setState(() => _curriculumReady = true);
+      if (mounted && _selectedLevel == level) {
+        setState(() => _curriculumReady = true);
+      }
     }
   }
+
+  void _selectLevel(int level) {
+    if (level == _selectedLevel) return;
+    setState(() {
+      _selectedLevel = level;
+      _lessons = level == 1 ? _legacyLessons : <_ChineseLesson>[];
+      _curriculumReady = false;
+    });
+    _loadLevelAsset(level);
+  }
+}
 
   Future<void> _markCompleted(String id) async {
     final updated = {..._completed, id};
@@ -101,20 +112,23 @@ class _MinamiChineseLessonsScreenState
               const SizedBox(height: 14),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (var level = 1; level <= 6; level++)
-                  ChoiceChip(label: Text('HSK ' + level.toString()), selected: _selectedLevel == level, onSelected: (_) => setState(() => _selectedLevel = level)),
+                  ChoiceChip(label: Text('HSK ' + level.toString()), selected: _selectedLevel == level, onSelected: (_) => _selectLevel(level)),
               ]),
               const SizedBox(height: 14),
-              if (_selectedLevel == 1) ...[
-                if (!_curriculumReady) const Text('Đang tải nội dung HSK 1…'),
+              if (!_curriculumReady)
+                Text('Đang tải nội dung HSK ' + _selectedLevel.toString() + '…')
+              else if (_lessons.isNotEmpty) ...[
                 LinearProgressIndicator(value: progress, minHeight: 8),
                 const SizedBox(height: 8),
-                Text(_progressReady ? 'HSK 1: đã hoàn thành ' + completedInLevel.toString() + '/20 bài' : 'Đang tải tiến độ học…'),
+                Text(_progressReady
+                    ? 'HSK ' + _selectedLevel.toString() + ': đã hoàn thành ' + completedInLevel.toString() + '/' + _hskRoadmap[_selectedLevel]!.length.toString() + ' bài'
+                    : 'Đang tải tiến độ học…'),
               ] else
                 Text('HSK ' + _selectedLevel.toString() + ': 20 bài trong khung chương trình. Nội dung sẽ được triển khai ở đợt tiếp theo.', style: const TextStyle(color: Colors.black54)),
             ]),
           )),
           const SizedBox(height: 12),
-          if (_selectedLevel == 1)
+          if (lessons.isNotEmpty)
             for (final lesson in lessons)
               Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 10), child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -127,14 +141,22 @@ class _MinamiChineseLessonsScreenState
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _openLesson(lesson),
               ))
-          else if (_selectedLevel != 1)
+          else if (_selectedLevel != 1 && _curriculumReady)
             for (var index = 0; index < _hskRoadmap[_selectedLevel]!.length; index++)
               Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 8), child: ListTile(
                 leading: CircleAvatar(backgroundColor: const Color(0xFFE8F0F5), child: Text((index + 1).toString(), style: const TextStyle(color: _brand))),
                 title: Text('Bài ' + (index + 1).toString() + ' · ' + _hskRoadmap[_selectedLevel]![index]),
                 subtitle: const Text('Đang trong kế hoạch phát triển'),
                 trailing: const Icon(Icons.lock_outline, color: Colors.black38),
-              )),
+              ))
+          if (_selectedLevel > 1 && _curriculumReady && lessons.length < _hskRoadmap[_selectedLevel]!.length)
+            for (var index = lessons.length; index < _hskRoadmap[_selectedLevel]!.length; index++)
+              Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 8), child: ListTile(
+                leading: CircleAvatar(backgroundColor: const Color(0xFFE8F0F5), child: Text((index + 1).toString(), style: const TextStyle(color: _brand))),
+                title: Text('Bài ' + (index + 1).toString() + ' · ' + _hskRoadmap[_selectedLevel]![index]),
+                subtitle: const Text('Nội dung đang biên soạn'),
+                trailing: const Icon(Icons.lock_outline, color: Colors.black38),
+              ))
           const SizedBox(height: 8),
           const Text('Bốn bài nền tảng ban đầu được giữ nguyên; tiến độ cũ tiếp tục dùng khóa lưu trữ hiện tại.', style: TextStyle(color: Colors.black54, fontSize: 12)),
         ],
@@ -361,7 +383,7 @@ class _ChineseLesson {
   factory _ChineseLesson.fromJson(Map<String, dynamic> json) {
     return _ChineseLesson(
       id: json['id'] as String,
-      level: 'CƠ BẢN · HSK 1',
+      level: 'CƠ BẢN · HSK ' + (json['level'] as int).toString(),
       titleVi: 'Bài ' + (int.parse((json['id'] as String).split('-').last)).toString() + ' · ' + (json['titleVi'] as String),
       introduction: (json['introduction'] as String) + '\\n' + (json['grammarNotes'] as List).join('\\n'),
       vocabulary: (json['vocabulary'] as List).map((item) => _ChineseWord(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),

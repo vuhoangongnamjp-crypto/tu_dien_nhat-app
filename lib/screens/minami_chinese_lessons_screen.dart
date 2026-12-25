@@ -69,7 +69,6 @@ class _MinamiChineseLessonsScreenState
     });
     _loadLevelAsset(level);
   }
-}
 
   Future<void> _markCompleted(String id) async {
     final updated = {..._completed, id};

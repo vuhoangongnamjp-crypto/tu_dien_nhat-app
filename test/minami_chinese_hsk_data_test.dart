@@ -7,6 +7,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tu_dien_nhat/screens/minami_chinese_lessons_screen.dart';
 import 'package:tu_dien_nhat/data/minami_chinese_hsk_loader.dart';
 
+Future<void> _pumpUntilLevelReady(WidgetTester tester, int level) async {
+  final loading = find.text('Đang tải nội dung HSK ' + level.toString() + '…');
+  for (var attempt = 0; attempt < 100; attempt++) {
+    if (loading.evaluate().isEmpty) return;
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+  }
+  expect(loading, findsNothing,
+      reason: 'HSK $level asset loading did not finish within 2 seconds');
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -45,7 +58,8 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await _pumpUntilLevelReady(tester, 3);
     expect(find.textContaining('Nội dung sẽ được triển khai'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('minami_chinese_lessons_completed_v1'), isNull);

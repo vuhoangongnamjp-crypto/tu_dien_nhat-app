@@ -24,21 +24,39 @@ void main() {
     }
   });
 
-  test('HSK 2-6 empty assets report no authored lessons', () async {
-    for (var level = 2; level <= 6; level++) {
+  test('HSK 2 asset has twenty authored lessons with complete learning data', () async {
+    final records = await MinamiChineseHskLoader.loadLevel(2);
+    expect(records, hasLength(20));
+    expect(records.map((e) => e['id']).toSet(), hasLength(20));
+    for (final record in records) {
+      expect(record['script'], 'Hans');
+      expect(record['level'], 2);
+      expect((record['vocabulary'] as List).length, greaterThanOrEqualTo(6));
+      expect((record['examples'] as List).length, greaterThanOrEqualTo(2));
+      expect((record['exercises'] as List).length, greaterThanOrEqualTo(5));
+      expect(record['grammarNotes'], isNotEmpty);
+    }
+  });
+
+  test('HSK 3-6 remain safely empty until their content is authored', () async {
+    for (var level = 3; level <= 6; level++) {
       expect(await MinamiChineseHskLoader.loadLevel(level), isEmpty);
     }
   });
 
-  testWidgets('empty HSK level cannot mark lessons completed', (tester) async {
+  testWidgets('HSK 2 lessons are visible and open with vocabulary and exercises', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 2'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Nội dung sẽ được triển khai'), findsOneWidget);
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getStringList('minami_chinese_lessons_completed_v1'), isNull);
+    expect(find.text('Bài 1 · Sinh hoạt hằng ngày'), findsOneWidget);
+    await tester.tap(find.text('Bài 1 · Sinh hoạt hằng ngày'));
+    await tester.pumpAndSettle();
+    expect(find.text('TỪ VỰNG'), findsOneWidget);
+    expect(find.text('MẪU CÂU'), findsOneWidget);
+    expect(find.text('LUYỆN TẬP'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   test('loader rejects mismatched metadata', () async {

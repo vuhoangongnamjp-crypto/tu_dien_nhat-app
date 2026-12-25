@@ -105,7 +105,7 @@ class _MinamiChineseLessonsScreenState
               ]),
               const SizedBox(height: 14),
               if (_selectedLevel == 1) ...[
-                if (!_curriculumReady) const LinearProgressIndicator(),
+                if (!_curriculumReady) const Text('Đang tải nội dung HSK 1…'),
                 LinearProgressIndicator(value: progress, minHeight: 8),
                 const SizedBox(height: 8),
                 Text(_progressReady ? 'HSK 1: đã hoàn thành ' + completedInLevel.toString() + '/20 bài' : 'Đang tải tiến độ học…'),

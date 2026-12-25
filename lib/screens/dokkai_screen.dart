@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/dokkai_clean_item.dart';
 import '../services/dokkai_loader.dart';
+import '../tts_reader.dart';
 
 class DokkaiScreen extends StatefulWidget {
   const DokkaiScreen({super.key, this.level = 'N3'});
@@ -77,6 +78,76 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
       _selectedAnswers.clear();
       _isSubmitted = false;
     });
+  }
+
+
+  Widget _buildSpeakingPractice(DokkaiCleanItem item) {
+    final practice = item.speakingPractice!;
+    return Card(
+      elevation: 0,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              children: [
+                Icon(Icons.record_voice_over_rounded),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Luyện giao tiếp N3 · Tình huống thực tế',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(practice.scenarioVi, style: const TextStyle(height: 1.5)),
+            const SizedBox(height: 12),
+            const Text('Hội thoại mẫu', style: TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 6),
+            SelectableText(
+              practice.dialogueJp,
+              style: const TextStyle(fontSize: 16, height: 1.8),
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: () => TtsReader.speakJapanese(
+                  practice.dialogueJp,
+                  keyId: 'n3_speaking_${item.id}',
+                ),
+                icon: const Icon(Icons.volume_up_rounded),
+                label: const Text('Nghe hội thoại'),
+              ),
+            ),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: const Text('Xem bản dịch và cụm từ hữu ích'),
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(practice.dialogueVi, style: const TextStyle(height: 1.6)),
+                ),
+                const SizedBox(height: 10),
+                for (final phrase in practice.keyPhrases)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(phrase.japanese, style: const TextStyle(fontWeight: FontWeight.w600)),
+                    subtitle: Text('${phrase.reading}
+${phrase.meaningVi}'),
+                  ),
+              ],
+            ),
+            const Divider(),
+            const Text('Đến lượt bạn', style: TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 4),
+            Text(practice.challengeVi, style: const TextStyle(height: 1.5)),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -199,6 +270,11 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                           ),
                         ),
                       ),
+                    ],
+                    const SizedBox(height: 16),
+                    if (current.speakingPractice != null) ...[
+                      const SizedBox(height: 16),
+                      _buildSpeakingPractice(current),
                     ],
                     const SizedBox(height: 16),
                     ...List.generate(current.questions.length, (qIdx) {

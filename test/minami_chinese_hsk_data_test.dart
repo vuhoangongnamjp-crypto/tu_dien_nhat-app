@@ -24,8 +24,13 @@ void main() {
     }
   });
 
-  test('HSK 2-6 empty assets report no authored lessons', () async {
-    for (var level = 2; level <= 6; level++) {
+  test('HSK 2 has four authored lessons and HSK 3-6 remain empty', () async {
+    final hsk2 = await MinamiChineseHskLoader.loadLevel(2);
+    expect(hsk2, hasLength(4));
+    expect(hsk2.map((e) => e['id']).toList(), [
+      'zh-hsk2-01', 'zh-hsk2-02', 'zh-hsk2-03', 'zh-hsk2-04',
+    ]);
+    for (var level = 3; level <= 6; level++) {
       expect(await MinamiChineseHskLoader.loadLevel(level), isEmpty);
     }
   });

@@ -48,6 +48,7 @@ class _MinamiChineseLessonsScreenState
 
 
   Future<void> _loadHskLevel(int level) async {
+    debugPrint('Loading HSK level $level');
     final request = ++_loadRequest;
     setState(() {
       _selectedLevel = level;

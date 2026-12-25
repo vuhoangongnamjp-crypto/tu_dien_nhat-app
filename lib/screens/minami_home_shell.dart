@@ -23,6 +23,42 @@ class MinamiHomeShell extends StatefulWidget {
 class _MinamiHomeShellState extends State<MinamiHomeShell> {
   int _selectedIndex = 0;
   bool _googleLoginLoading = false;
+  bool _socialInitializationComplete = false;
+  bool _oauthReturnHandled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _prepareSocialAuth();
+  }
+
+  // Initialize Supabase before the visitor taps Google. On mobile in-app
+  // browsers, awaiting initialization inside the tap handler can consume the
+  // browser's temporary user activation and cause the OAuth popup to be blocked.
+  Future<void> _prepareSocialAuth() async {
+    await SupabaseSocialService.initialize();
+    if (!mounted) return;
+    setState(() => _socialInitializationComplete = true);
+    _handleOAuthReturn();
+  }
+
+  void _handleOAuthReturn() {
+    if (_oauthReturnHandled || !mounted) return;
+    final uri = Uri.base;
+    if (uri.queryParameters['minami_social'] != '1') return;
+    _oauthReturnHandled = true;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (SupabaseSocialService.instance.isLoggedIn) {
+        _open(const JapaneseSocialHub());
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Bạn có thể đăng nhập để truy cập cộng đồng MINAMI.')),
+        );
+      }
+    });
+  }
 
   Future<void> _continueWithGoogle() async {
     if (_googleLoginLoading) return;
@@ -33,7 +69,11 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     }
     setState(() => _googleLoginLoading = true);
     try {
-      await SupabaseSocialService.initialize();
+      if (!_socialInitializationComplete || social.client == null) {
+        throw Exception('MINAMI đang chuẩn bị đăng nhập. Vui lòng thử lại sau giây lát.');
+      }
+      // Keep this call directly in the original tap flow; do not await any
+      // setup/network work before Supabase starts the OAuth navigation.
       await social.signInWithGoogle();
     } catch (e) {
       if (mounted) {
@@ -136,7 +176,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                 child: SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
-                    onPressed: _googleLoginLoading ? null : _continueWithGoogle,
+                    onPressed: (_googleLoginLoading || !_socialInitializationComplete) ? null : _continueWithGoogle,
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: Color(0xFF762F39),
@@ -144,7 +184,12 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
                   ),
                   icon: Icon(Icons.g_mobiledata_rounded, size: 28),
-                    label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Đăng nhập bằng Google', style: TextStyle(fontWeight: FontWeight.w800)),
+                    label: Text(
+                      _googleLoginLoading
+                          ? 'Đang kết nối Google...'
+                          : (_socialInitializationComplete ? 'Đăng nhập bằng Google' : 'Đang chuẩn bị đăng nhập...'),
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
                   ),
                 ),
               ),

@@ -1,7 +1,9 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../tts_reader.dart';
+import '../data/minami_chinese_hsk_loader.dart';
 
 part 'minami_chinese_hsk_curriculum.dart';
 
@@ -19,12 +21,15 @@ class _MinamiChineseLessonsScreenState
   static const _progressKey = 'minami_chinese_lessons_completed_v1';
   Set<String> _completed = <String>{};
   bool _progressReady = false;
+  bool _curriculumReady = false;
   int _selectedLevel = 1;
+  List<_ChineseLesson> _lessons = _legacyLessons;
 
   @override
   void initState() {
     super.initState();
     _loadProgress();
+    _loadHsk1Asset();
   }
 
   Future<void> _loadProgress() async {
@@ -38,6 +43,21 @@ class _MinamiChineseLessonsScreenState
       });
     } catch (_) {
       if (mounted) setState(() => _progressReady = true);
+    }
+  }
+
+
+  Future<void> _loadHsk1Asset() async {
+    try {
+      final records = await MinamiChineseHskLoader.loadLevel(1);
+      final additions = records.map(_ChineseLesson.fromJson).toList();
+      if (!mounted) return;
+      setState(() {
+        _lessons = [..._legacyLessons, ...additions];
+        _curriculumReady = true;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _curriculumReady = true);
     }
   }
 
@@ -337,6 +357,19 @@ class _ChineseLesson {
   final List<_ChineseExample> examples;
   final List<_ChineseExercise> exercises;
 
+
+  factory _ChineseLesson.fromJson(Map<String, dynamic> json) {
+    return _ChineseLesson(
+      id: json['id'] as String,
+      level: 'CƠ BẢN · HSK 1',
+      titleVi: 'Bài ' + (int.parse((json['id'] as String).split('-').last)).toString() + ' · ' + (json['titleVi'] as String),
+      introduction: (json['introduction'] as String) + '\\n' + (json['grammarNotes'] as List).join('\\n'),
+      vocabulary: (json['vocabulary'] as List).map((item) => _ChineseWord(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
+      examples: (json['examples'] as List).map((item) => _ChineseExample(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
+      exercises: (json['exercises'] as List).map((item) => _ChineseExercise(item['prompt'] as String, List<String>.from(item['options'] as List), item['answerIndex'] as int)).toList(),
+    );
+  }
+
   const _ChineseLesson({
     required this.id,
     required this.level,
@@ -365,7 +398,7 @@ class _ChineseExercise {
   const _ChineseExercise(this.prompt, this.options, this.answerIndex);
 }
 
-final _lessons = <_ChineseLesson>[
+final _legacyLessons = <_ChineseLesson>[
   _ChineseLesson(
     id: 'zh-basic-01',
     level: 'CƠ BẢN · HSK 1',
@@ -455,5 +488,4 @@ final _lessons = <_ChineseLesson>[
       _ChineseExercise('爸爸 có nghĩa là gì?', ['Anh trai', 'Mẹ', 'Bố'], 2),
     ],
   ),
-  ..._hsk1AdditionalLessons,
 ];

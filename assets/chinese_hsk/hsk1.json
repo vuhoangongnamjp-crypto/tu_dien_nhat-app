@@ -1,0 +1,1175 @@
+{
+  "level": 1,
+  "script": "Hans",
+  "locale": "zh-CN",
+  "lessons": [
+    {
+      "id": "zh-hsk1-05",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Quốc tịch và ngôn ngữ",
+      "introduction": "Nói về quê quán, quốc tịch và ngôn ngữ sử dụng.",
+      "grammarNotes": [
+        "Dùng mẫu 我是…人 để nói quốc tịch; 会 + động từ diễn đạt khả năng."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "中国",
+          "pinyin": "Zhōngguó",
+          "meaningVi": "Trung Quốc"
+        },
+        {
+          "hanzi": "越南",
+          "pinyin": "Yuènán",
+          "meaningVi": "Việt Nam"
+        },
+        {
+          "hanzi": "汉语",
+          "pinyin": "Hànyǔ",
+          "meaningVi": "tiếng Trung"
+        },
+        {
+          "hanzi": "人",
+          "pinyin": "rén",
+          "meaningVi": "người"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我是越南人。",
+          "pinyin": "Wǒ shì Yuènán rén.",
+          "meaningVi": "Tôi là người Việt Nam."
+        },
+        {
+          "hanzi": "我会说汉语。",
+          "pinyin": "Wǒ huì shuō Hànyǔ.",
+          "meaningVi": "Tôi biết nói tiếng Trung."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "中国 có nghĩa là gì?",
+          "options": [
+            "Trung Quốc",
+            "Việt Nam",
+            "tiếng Trung"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 越南?",
+          "options": [
+            "Yuènán",
+            "Zhōngguó",
+            "Hànyǔ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "汉语 có nghĩa là gì?",
+          "options": [
+            "tiếng Trung",
+            "Trung Quốc",
+            "Việt Nam"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-06",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Nghề nghiệp",
+      "introduction": "Hỏi và trả lời về nghề nghiệp bằng câu đơn.",
+      "grammarNotes": [
+        "Mẫu 是 nối chủ ngữ với danh từ chỉ nghề nghiệp."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "学生",
+          "pinyin": "xuésheng",
+          "meaningVi": "học sinh / sinh viên"
+        },
+        {
+          "hanzi": "老师",
+          "pinyin": "lǎoshī",
+          "meaningVi": "giáo viên"
+        },
+        {
+          "hanzi": "医生",
+          "pinyin": "yīshēng",
+          "meaningVi": "bác sĩ"
+        },
+        {
+          "hanzi": "工作",
+          "pinyin": "gōngzuò",
+          "meaningVi": "công việc / làm việc"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我是学生。",
+          "pinyin": "Wǒ shì xuésheng.",
+          "meaningVi": "Tôi là sinh viên."
+        },
+        {
+          "hanzi": "她是老师。",
+          "pinyin": "Tā shì lǎoshī.",
+          "meaningVi": "Cô ấy là giáo viên."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "学生 có nghĩa là gì?",
+          "options": [
+            "học sinh / sinh viên",
+            "giáo viên",
+            "bác sĩ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 老师?",
+          "options": [
+            "lǎoshī",
+            "xuésheng",
+            "yīshēng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "医生 có nghĩa là gì?",
+          "options": [
+            "bác sĩ",
+            "học sinh / sinh viên",
+            "giáo viên"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-07",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Đồ ăn và thức uống",
+      "introduction": "Gọi tên món ăn và đồ uống quen thuộc.",
+      "grammarNotes": [
+        "Động từ đứng trước tân ngữ; 喜欢 có thể đứng trước động từ."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "meaningVi": "nước"
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "meaningVi": "trà"
+        },
+        {
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn",
+          "meaningVi": "cơm"
+        },
+        {
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ",
+          "meaningVi": "táo"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我喝水。",
+          "pinyin": "Wǒ hē shuǐ.",
+          "meaningVi": "Tôi uống nước."
+        },
+        {
+          "hanzi": "我喜欢吃苹果。",
+          "pinyin": "Wǒ xǐhuan chī píngguǒ.",
+          "meaningVi": "Tôi thích ăn táo."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "水 có nghĩa là gì?",
+          "options": [
+            "nước",
+            "trà",
+            "cơm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 茶?",
+          "options": [
+            "chá",
+            "shuǐ",
+            "mǐfàn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "米饭 có nghĩa là gì?",
+          "options": [
+            "cơm",
+            "nước",
+            "trà"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-08",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Ngày tháng và thời gian",
+      "introduction": "Nói về hôm qua, hôm nay, ngày mai và hỏi giờ.",
+      "grammarNotes": [
+        "Từ chỉ thời gian thường đứng trước vị ngữ để xác định thời điểm."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "今天",
+          "pinyin": "jīntiān",
+          "meaningVi": "hôm nay"
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaningVi": "ngày mai"
+        },
+        {
+          "hanzi": "昨天",
+          "pinyin": "zuótiān",
+          "meaningVi": "hôm qua"
+        },
+        {
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "meaningVi": "bây giờ"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "今天星期一。",
+          "pinyin": "Jīntiān xīngqī yī.",
+          "meaningVi": "Hôm nay là thứ Hai."
+        },
+        {
+          "hanzi": "现在几点？",
+          "pinyin": "Xiànzài jǐ diǎn?",
+          "meaningVi": "Bây giờ là mấy giờ?"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "今天 có nghĩa là gì?",
+          "options": [
+            "hôm nay",
+            "ngày mai",
+            "hôm qua"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 明天?",
+          "options": [
+            "míngtiān",
+            "jīntiān",
+            "zuótiān"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "昨天 có nghĩa là gì?",
+          "options": [
+            "hôm qua",
+            "hôm nay",
+            "ngày mai"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-09",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Các ngày trong tuần",
+      "introduction": "Hỏi và nói thứ trong tuần.",
+      "grammarNotes": [
+        "星期 + số dùng để gọi thứ; 星期天 cũng có nghĩa là Chủ nhật."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "星期",
+          "pinyin": "xīngqī",
+          "meaningVi": "tuần / thứ"
+        },
+        {
+          "hanzi": "星期一",
+          "pinyin": "xīngqī yī",
+          "meaningVi": "thứ Hai"
+        },
+        {
+          "hanzi": "星期六",
+          "pinyin": "xīngqī liù",
+          "meaningVi": "thứ Bảy"
+        },
+        {
+          "hanzi": "星期天",
+          "pinyin": "xīngqī tiān",
+          "meaningVi": "Chủ nhật"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "今天星期几？",
+          "pinyin": "Jīntiān xīngqī jǐ?",
+          "meaningVi": "Hôm nay là thứ mấy?"
+        },
+        {
+          "hanzi": "我星期六休息。",
+          "pinyin": "Wǒ xīngqī liù xiūxi.",
+          "meaningVi": "Thứ Bảy tôi nghỉ."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "星期 có nghĩa là gì?",
+          "options": [
+            "tuần / thứ",
+            "thứ Hai",
+            "thứ Bảy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 星期一?",
+          "options": [
+            "xīngqī yī",
+            "xīngqī",
+            "xīngqī liù"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "星期六 có nghĩa là gì?",
+          "options": [
+            "thứ Bảy",
+            "tuần / thứ",
+            "thứ Hai"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-10",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Trường học",
+      "introduction": "Làm quen từ vựng trường lớp và học tập.",
+      "grammarNotes": [
+        "在 + địa điểm diễn đạt nơi diễn ra hành động; 本 là lượng từ cho sách."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "学校",
+          "pinyin": "xuéxiào",
+          "meaningVi": "trường học"
+        },
+        {
+          "hanzi": "书",
+          "pinyin": "shū",
+          "meaningVi": "sách"
+        },
+        {
+          "hanzi": "汉字",
+          "pinyin": "Hànzì",
+          "meaningVi": "chữ Hán"
+        },
+        {
+          "hanzi": "学习",
+          "pinyin": "xuéxí",
+          "meaningVi": "học tập"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我在学校学习。",
+          "pinyin": "Wǒ zài xuéxiào xuéxí.",
+          "meaningVi": "Tôi học ở trường."
+        },
+        {
+          "hanzi": "这是一本书。",
+          "pinyin": "Zhè shì yì běn shū.",
+          "meaningVi": "Đây là một quyển sách."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "学校 có nghĩa là gì?",
+          "options": [
+            "trường học",
+            "sách",
+            "chữ Hán"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 书?",
+          "options": [
+            "shū",
+            "xuéxiào",
+            "Hànzì"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "汉字 có nghĩa là gì?",
+          "options": [
+            "chữ Hán",
+            "trường học",
+            "sách"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-11",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Hoạt động thường ngày",
+      "introduction": "Diễn đạt một số hoạt động đơn giản.",
+      "grammarNotes": [
+        "Cấu trúc cơ bản: chủ ngữ + động từ + tân ngữ."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "吃",
+          "pinyin": "chī",
+          "meaningVi": "ăn"
+        },
+        {
+          "hanzi": "喝",
+          "pinyin": "hē",
+          "meaningVi": "uống"
+        },
+        {
+          "hanzi": "看",
+          "pinyin": "kàn",
+          "meaningVi": "xem / đọc"
+        },
+        {
+          "hanzi": "去",
+          "pinyin": "qù",
+          "meaningVi": "đi"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我去学校。",
+          "pinyin": "Wǒ qù xuéxiào.",
+          "meaningVi": "Tôi đi đến trường."
+        },
+        {
+          "hanzi": "他看书。",
+          "pinyin": "Tā kàn shū.",
+          "meaningVi": "Anh ấy đọc sách."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "吃 có nghĩa là gì?",
+          "options": [
+            "ăn",
+            "uống",
+            "xem / đọc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 喝?",
+          "options": [
+            "hē",
+            "chī",
+            "kàn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "看 có nghĩa là gì?",
+          "options": [
+            "xem / đọc",
+            "ăn",
+            "uống"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-12",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Sở thích",
+      "introduction": "Nói về điều mình thích.",
+      "grammarNotes": [
+        "喜欢 + danh từ hoặc cụm động từ để nói sở thích."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "喜欢",
+          "pinyin": "xǐhuan",
+          "meaningVi": "thích"
+        },
+        {
+          "hanzi": "爱",
+          "pinyin": "ài",
+          "meaningVi": "yêu / thích"
+        },
+        {
+          "hanzi": "音乐",
+          "pinyin": "yīnyuè",
+          "meaningVi": "âm nhạc"
+        },
+        {
+          "hanzi": "电影",
+          "pinyin": "diànyǐng",
+          "meaningVi": "phim"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我喜欢音乐。",
+          "pinyin": "Wǒ xǐhuan yīnyuè.",
+          "meaningVi": "Tôi thích âm nhạc."
+        },
+        {
+          "hanzi": "他爱看电影。",
+          "pinyin": "Tā ài kàn diànyǐng.",
+          "meaningVi": "Anh ấy thích xem phim."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "喜欢 có nghĩa là gì?",
+          "options": [
+            "thích",
+            "yêu / thích",
+            "âm nhạc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 爱?",
+          "options": [
+            "ài",
+            "xǐhuan",
+            "yīnyuè"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "音乐 có nghĩa là gì?",
+          "options": [
+            "âm nhạc",
+            "thích",
+            "yêu / thích"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-13",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Mua sắm và giá cả",
+      "introduction": "Hỏi giá và nói số lượng khi mua đồ.",
+      "grammarNotes": [
+        "多少 đứng trước danh từ để hỏi số lượng; 多少钱 dùng để hỏi giá."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "钱",
+          "pinyin": "qián",
+          "meaningVi": "tiền"
+        },
+        {
+          "hanzi": "多少",
+          "pinyin": "duōshao",
+          "meaningVi": "bao nhiêu"
+        },
+        {
+          "hanzi": "买",
+          "pinyin": "mǎi",
+          "meaningVi": "mua"
+        },
+        {
+          "hanzi": "块",
+          "pinyin": "kuài",
+          "meaningVi": "đồng (khẩu ngữ)"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "这个多少钱？",
+          "pinyin": "Zhège duōshao qián?",
+          "meaningVi": "Cái này bao nhiêu tiền?"
+        },
+        {
+          "hanzi": "我买一个。",
+          "pinyin": "Wǒ mǎi yí ge.",
+          "meaningVi": "Tôi mua một cái."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "钱 có nghĩa là gì?",
+          "options": [
+            "tiền",
+            "bao nhiêu",
+            "mua"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 多少?",
+          "options": [
+            "duōshao",
+            "qián",
+            "mǎi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "买 có nghĩa là gì?",
+          "options": [
+            "mua",
+            "tiền",
+            "bao nhiêu"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-14",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Phương tiện đi lại",
+      "introduction": "Nói cách di chuyển và hỏi người khác đi đâu.",
+      "grammarNotes": [
+        "坐 + phương tiện diễn đạt đi bằng phương tiện đó."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "车",
+          "pinyin": "chē",
+          "meaningVi": "xe"
+        },
+        {
+          "hanzi": "出租车",
+          "pinyin": "chūzūchē",
+          "meaningVi": "taxi"
+        },
+        {
+          "hanzi": "坐",
+          "pinyin": "zuò",
+          "meaningVi": "ngồi / đi bằng"
+        },
+        {
+          "hanzi": "来",
+          "pinyin": "lái",
+          "meaningVi": "đến"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我坐出租车。",
+          "pinyin": "Wǒ zuò chūzūchē.",
+          "meaningVi": "Tôi đi taxi."
+        },
+        {
+          "hanzi": "你来学校吗？",
+          "pinyin": "Nǐ lái xuéxiào ma?",
+          "meaningVi": "Bạn đến trường không?"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "车 có nghĩa là gì?",
+          "options": [
+            "xe",
+            "taxi",
+            "ngồi / đi bằng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 出租车?",
+          "options": [
+            "chūzūchē",
+            "chē",
+            "zuò"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "坐 có nghĩa là gì?",
+          "options": [
+            "ngồi / đi bằng",
+            "xe",
+            "taxi"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-15",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Thời tiết",
+      "introduction": "Dùng từ đơn giản để mô tả thời tiết.",
+      "grammarNotes": [
+        "很 thường dùng làm dấu hiệu nối chủ ngữ với tính từ trong câu miêu tả."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "天气",
+          "pinyin": "tiānqì",
+          "meaningVi": "thời tiết"
+        },
+        {
+          "hanzi": "热",
+          "pinyin": "rè",
+          "meaningVi": "nóng"
+        },
+        {
+          "hanzi": "冷",
+          "pinyin": "lěng",
+          "meaningVi": "lạnh"
+        },
+        {
+          "hanzi": "下雨",
+          "pinyin": "xiàyǔ",
+          "meaningVi": "mưa"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "今天天气很好。",
+          "pinyin": "Jīntiān tiānqì hěn hǎo.",
+          "meaningVi": "Hôm nay thời tiết rất đẹp."
+        },
+        {
+          "hanzi": "今天很热。",
+          "pinyin": "Jīntiān hěn rè.",
+          "meaningVi": "Hôm nay rất nóng."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "天气 có nghĩa là gì?",
+          "options": [
+            "thời tiết",
+            "nóng",
+            "lạnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 热?",
+          "options": [
+            "rè",
+            "tiānqì",
+            "lěng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "冷 có nghĩa là gì?",
+          "options": [
+            "lạnh",
+            "thời tiết",
+            "nóng"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-16",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Địa điểm và vị trí",
+      "introduction": "Hỏi một đồ vật hoặc địa điểm ở đâu.",
+      "grammarNotes": [
+        "在 + địa điểm diễn đạt vị trí hoặc nơi tồn tại."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "这里",
+          "pinyin": "zhèlǐ",
+          "meaningVi": "ở đây"
+        },
+        {
+          "hanzi": "那里",
+          "pinyin": "nàlǐ",
+          "meaningVi": "ở kia"
+        },
+        {
+          "hanzi": "哪儿",
+          "pinyin": "nǎr",
+          "meaningVi": "ở đâu"
+        },
+        {
+          "hanzi": "里",
+          "pinyin": "lǐ",
+          "meaningVi": "bên trong"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "你在哪儿？",
+          "pinyin": "Nǐ zài nǎr?",
+          "meaningVi": "Bạn đang ở đâu?"
+        },
+        {
+          "hanzi": "书在这里。",
+          "pinyin": "Shū zài zhèlǐ.",
+          "meaningVi": "Sách ở đây."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "这里 có nghĩa là gì?",
+          "options": [
+            "ở đây",
+            "ở kia",
+            "ở đâu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 那里?",
+          "options": [
+            "nàlǐ",
+            "zhèlǐ",
+            "nǎr"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "哪儿 có nghĩa là gì?",
+          "options": [
+            "ở đâu",
+            "ở đây",
+            "ở kia"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-17",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Hỏi đường đơn giản",
+      "introduction": "Hỏi vị trí và xác nhận nơi cần đến.",
+      "grammarNotes": [
+        "哪儿 dùng để hỏi địa điểm; 这儿 và 那儿 chỉ nơi gần và xa."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "在",
+          "pinyin": "zài",
+          "meaningVi": "ở / tại"
+        },
+        {
+          "hanzi": "这",
+          "pinyin": "zhè",
+          "meaningVi": "đây / này"
+        },
+        {
+          "hanzi": "那",
+          "pinyin": "nà",
+          "meaningVi": "kia / đó"
+        },
+        {
+          "hanzi": "哪",
+          "pinyin": "nǎ",
+          "meaningVi": "nào"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "学校在哪儿？",
+          "pinyin": "Xuéxiào zài nǎr?",
+          "meaningVi": "Trường học ở đâu?"
+        },
+        {
+          "hanzi": "在那儿。",
+          "pinyin": "Zài nàr.",
+          "meaningVi": "Ở đằng kia."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "在 có nghĩa là gì?",
+          "options": [
+            "ở / tại",
+            "đây / này",
+            "kia / đó"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 这?",
+          "options": [
+            "zhè",
+            "zài",
+            "nà"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "那 có nghĩa là gì?",
+          "options": [
+            "kia / đó",
+            "ở / tại",
+            "đây / này"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-18",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Sức khỏe cơ bản",
+      "introduction": "Hỏi thăm sức khỏe và diễn đạt tình trạng.",
+      "grammarNotes": [
+        "怎么样 đặt sau chủ đề để hỏi tình trạng hoặc đặc điểm."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "身体",
+          "pinyin": "shēntǐ",
+          "meaningVi": "cơ thể / sức khỏe"
+        },
+        {
+          "hanzi": "病",
+          "pinyin": "bìng",
+          "meaningVi": "bệnh"
+        },
+        {
+          "hanzi": "怎么样",
+          "pinyin": "zěnmeyàng",
+          "meaningVi": "thế nào"
+        },
+        {
+          "hanzi": "好",
+          "pinyin": "hǎo",
+          "meaningVi": "tốt / khỏe"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "你身体怎么样？",
+          "pinyin": "Nǐ shēntǐ zěnmeyàng?",
+          "meaningVi": "Sức khỏe bạn thế nào?"
+        },
+        {
+          "hanzi": "我很好。",
+          "pinyin": "Wǒ hěn hǎo.",
+          "meaningVi": "Tôi rất khỏe."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "身体 có nghĩa là gì?",
+          "options": [
+            "cơ thể / sức khỏe",
+            "bệnh",
+            "thế nào"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 病?",
+          "options": [
+            "bìng",
+            "shēntǐ",
+            "zěnmeyàng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "怎么样 có nghĩa là gì?",
+          "options": [
+            "thế nào",
+            "cơ thể / sức khỏe",
+            "bệnh"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-19",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Kế hoạch và lời mời",
+      "introduction": "Rủ bạn cùng làm việc và nói dự định.",
+      "grammarNotes": [
+        "想 + động từ diễn đạt mong muốn; 吧 làm lời đề nghị nhẹ nhàng."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaningVi": "muốn / nghĩ"
+        },
+        {
+          "hanzi": "去",
+          "pinyin": "qù",
+          "meaningVi": "đi"
+        },
+        {
+          "hanzi": "一起",
+          "pinyin": "yìqǐ",
+          "meaningVi": "cùng nhau"
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaningVi": "ngày mai"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "明天一起去吧。",
+          "pinyin": "Míngtiān yìqǐ qù ba.",
+          "meaningVi": "Ngày mai cùng đi nhé."
+        },
+        {
+          "hanzi": "我想喝茶。",
+          "pinyin": "Wǒ xiǎng hē chá.",
+          "meaningVi": "Tôi muốn uống trà."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "想 có nghĩa là gì?",
+          "options": [
+            "muốn / nghĩ",
+            "đi",
+            "cùng nhau"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 去?",
+          "options": [
+            "qù",
+            "xiǎng",
+            "yìqǐ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "一起 có nghĩa là gì?",
+          "options": [
+            "cùng nhau",
+            "muốn / nghĩ",
+            "đi"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk1-20",
+      "level": 1,
+      "script": "Hans",
+      "titleVi": "Ôn tập giao tiếp HSK 1",
+      "introduction": "Kết nối lời chào, giới thiệu, thời gian và nhu cầu.",
+      "grammarNotes": [
+        "请 dùng để mở đầu lời nhờ lịch sự; 没关系 đáp lại lời xin lỗi."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "请",
+          "pinyin": "qǐng",
+          "meaningVi": "mời / xin"
+        },
+        {
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaningVi": "xin lỗi"
+        },
+        {
+          "hanzi": "没关系",
+          "pinyin": "méi guānxi",
+          "meaningVi": "không sao"
+        },
+        {
+          "hanzi": "再",
+          "pinyin": "zài",
+          "meaningVi": "lại / lần nữa"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "对不起！",
+          "pinyin": "Duìbuqǐ!",
+          "meaningVi": "Xin lỗi!"
+        },
+        {
+          "hanzi": "没关系。",
+          "pinyin": "Méi guānxi.",
+          "meaningVi": "Không sao."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "请 có nghĩa là gì?",
+          "options": [
+            "mời / xin",
+            "xin lỗi",
+            "không sao"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 对不起?",
+          "options": [
+            "duìbuqǐ",
+            "qǐng",
+            "méi guānxi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "没关系 có nghĩa là gì?",
+          "options": [
+            "không sao",
+            "mời / xin",
+            "xin lỗi"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    }
+  ]
+}

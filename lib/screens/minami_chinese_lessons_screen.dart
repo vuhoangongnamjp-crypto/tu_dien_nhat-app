@@ -114,7 +114,7 @@ class _MinamiChineseLessonsScreenState
             ]),
           )),
           const SizedBox(height: 12),
-          if (_selectedLevel == 1 && _curriculumReady)
+          if (_selectedLevel == 1)
             for (final lesson in lessons)
               Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 10), child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

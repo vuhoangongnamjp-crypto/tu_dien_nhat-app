@@ -39,7 +39,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 2'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Nội dung sẽ được triển khai'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();

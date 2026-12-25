@@ -21,6 +21,7 @@ class _MinamiChineseLessonsScreenState
   Set<String> _completed = <String>{};
   bool _progressReady = false;
   bool _curriculumReady = false;
+  int _loadRequest = 0;
   int _selectedLevel = 1;
   List<_ChineseLesson> _lessons = _legacyLessons;
 
@@ -47,6 +48,7 @@ class _MinamiChineseLessonsScreenState
 
 
   Future<void> _loadHskLevel(int level) async {
+    final request = ++_loadRequest;
     setState(() {
       _selectedLevel = level;
       _curriculumReady = false;
@@ -57,13 +59,15 @@ class _MinamiChineseLessonsScreenState
       final additions = records
           .map((record) => _ChineseLesson.fromJson(record, level))
           .toList();
-      if (!mounted) return;
+      if (!mounted || request != _loadRequest) return;
       setState(() {
         _lessons = level == 1 ? [..._legacyLessons, ...additions] : additions;
         _curriculumReady = true;
       });
     } catch (_) {
-      if (mounted) setState(() => _curriculumReady = true);
+      if (mounted && request == _loadRequest) {
+        setState(() => _curriculumReady = true);
+      }
     }
   }
 

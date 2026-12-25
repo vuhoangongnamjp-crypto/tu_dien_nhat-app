@@ -5,11 +5,17 @@ import 'package:tu_dien_nhat/screens/minami_chinese_lessons_screen.dart';
 
 Future<void> _pumpUntilLegacyLessonsReady(WidgetTester tester) async {
   final firstLegacyLesson = find.text('Bài 1 · Chào hỏi');
+  // AssetBundle.loadString crosses the test platform channel. Give that real
+  // asynchronous work time to complete instead of relying only on fake pumps.
   for (var attempt = 0; attempt < 100; attempt++) {
     if (firstLegacyLesson.evaluate().isNotEmpty) return;
-    await tester.pump(const Duration(milliseconds: 20));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
   }
-  fail('HSK 1 curriculum did not become ready within 2 seconds');
+  expect(firstLegacyLesson, findsOneWidget,
+      reason: 'HSK 1 asset loading did not finish within 2 seconds');
 }
 
 void main() {

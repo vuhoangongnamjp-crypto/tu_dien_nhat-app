@@ -24,7 +24,23 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('HSK selector exposes twenty roadmap slots for later levels', (tester) async {
+  testWidgets('HSK 2 shows four lessons and keeps the remaining roadmap locked', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 2'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bài 1 · Thói quen hằng ngày'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Bài 4 · Mô tả ngoại hình'), 250);
+    await tester.pumpAndSettle();
+    expect(find.text('Bài 4 · Mô tả ngoại hình'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Bài 5 · Tính cách và cảm xúc'), 250);
+    await tester.pumpAndSettle();
+    expect(find.text('Bài 5 · Tính cách và cảm xúc'), findsOneWidget);
+    expect(find.text('Nội dung đang biên soạn'), findsAtLeastNWidgets(1));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('HSK 3-6 retain twenty roadmap slots without lesson content', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));

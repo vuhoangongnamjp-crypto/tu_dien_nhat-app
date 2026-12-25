@@ -1730,6 +1730,198 @@
           "answerIndex": 0
         }
       ]
+    },
+    {
+      "id": "zh-hsk6-19",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Phương pháp luận liên ngành",
+      "introduction": "Kết hợp góc nhìn nhiều lĩnh vực để phân tích vấn đề phức hợp.",
+      "grammarNotes": [
+        "从…维度切入 nêu phương diện tiếp cận; 不能简单地将…等同于… cảnh báo đánh đồng khái niệm."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "跨学科",
+          "pinyin": "kuà xuékē",
+          "meaningVi": "liên ngành"
+        },
+        {
+          "hanzi": "维度",
+          "pinyin": "wéidù",
+          "meaningVi": "chiều / phương diện"
+        },
+        {
+          "hanzi": "框架",
+          "pinyin": "kuàngjià",
+          "meaningVi": "khung lý thuyết"
+        },
+        {
+          "hanzi": "整合",
+          "pinyin": "zhěnghé",
+          "meaningVi": "tích hợp"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "跨学科研究有助于理解问题的复杂性。",
+          "pinyin": "Kuà xuékē yánjiū yǒuzhù yú lǐjiě wèntí de fùzáxìng.",
+          "meaningVi": "Nghiên cứu liên ngành giúp hiểu tính phức hợp của vấn đề."
+        },
+        {
+          "hanzi": "不能简单地将相关性等同于因果关系。",
+          "pinyin": "Bù néng jiǎndān de jiāng xiāngguānxìng děngtóng yú yīnguǒ guānxì.",
+          "meaningVi": "Không thể đơn giản đánh đồng tương quan với quan hệ nhân quả."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "跨学科 có nghĩa là gì?",
+          "options": [
+            "liên ngành",
+            "chiều / phương diện",
+            "khung lý thuyết"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 维度?",
+          "options": [
+            "wéidù",
+            "kuà xuékē",
+            "kuàngjià"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 框架.",
+          "options": [
+            "khung lý thuyết",
+            "liên ngành",
+            "chiều / phương diện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “跨学科研究有助于理解问题的复杂性。” có nghĩa là gì?",
+          "options": [
+            "Nghiên cứu liên ngành giúp hiểu tính phức hợp của vấn đề.",
+            "Không thể đơn giản đánh đồng tương quan với quan hệ nhân quả.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Ngữ pháp trọng tâm của bài “Phương pháp luận liên ngành” là gì?",
+          "options": [
+            "从…维度切入",
+            "Câu hỏi với 吗",
+            "Cấu trúc chỉ sở hữu 的"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-20",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Liêm chính và đạo đức nghiên cứu",
+      "introduction": "Thảo luận tính minh bạch, khả năng tái lập và trách nhiệm của nhà nghiên cứu.",
+      "grammarNotes": [
+        "凡是…都应… khái quát quy tắc; 宁可…也不… thể hiện nguyên tắc không thỏa hiệp."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "可重复性",
+          "pinyin": "kě chóngfùxìng",
+          "meaningVi": "khả năng tái lập"
+        },
+        {
+          "hanzi": "造假",
+          "pinyin": "zàojiǎ",
+          "meaningVi": "làm giả"
+        },
+        {
+          "hanzi": "署名",
+          "pinyin": "shǔmíng",
+          "meaningVi": "ghi tên tác giả"
+        },
+        {
+          "hanzi": "披露",
+          "pinyin": "pīlù",
+          "meaningVi": "công bố / tiết lộ"
+        },
+        {
+          "hanzi": "伦理审查",
+          "pinyin": "lúnlǐ shěnchá",
+          "meaningVi": "thẩm định đạo đức"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "研究人员应如实披露数据和研究过程。",
+          "pinyin": "Yánjiū rényuán yīng rúshí pīlù shùjù hé yánjiū guòchéng.",
+          "meaningVi": "Nhà nghiên cứu cần công bố trung thực dữ liệu và quá trình nghiên cứu."
+        },
+        {
+          "hanzi": "宁可延迟发表，也不能篡改实验结果。",
+          "pinyin": "Nìngkě yánchí fābiǎo, yě bù néng cuàngǎi shíyàn jiéguǒ.",
+          "meaningVi": "Thà trì hoãn công bố còn hơn sửa đổi kết quả thí nghiệm."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "可重复性 có nghĩa là gì?",
+          "options": [
+            "khả năng tái lập",
+            "làm giả",
+            "ghi tên tác giả"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 造假?",
+          "options": [
+            "zàojiǎ",
+            "kě chóngfùxìng",
+            "shǔmíng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 署名.",
+          "options": [
+            "ghi tên tác giả",
+            "khả năng tái lập",
+            "làm giả"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “研究人员应如实披露数据和研究过程。” có nghĩa là gì?",
+          "options": [
+            "Nhà nghiên cứu cần công bố trung thực dữ liệu và quá trình nghiên cứu.",
+            "Thà trì hoãn công bố còn hơn sửa đổi kết quả thí nghiệm.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Ngữ pháp trọng tâm của bài “Liêm chính và đạo đức nghiên cứu” là gì?",
+          "options": [
+            "凡是…都应…",
+            "Câu hỏi với 吗",
+            "Cấu trúc chỉ sở hữu 的"
+          ],
+          "answerIndex": 0
+        }
+      ]
     }
   ]
 }

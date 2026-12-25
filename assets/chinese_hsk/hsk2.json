@@ -2,5 +2,2026 @@
   "level": 2,
   "script": "Hans",
   "locale": "zh-CN",
-  "lessons": []
+  "lessons": [
+    {
+      "id": "zh-hsk2-01",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Sinh hoạt hằng ngày",
+      "introduction": "Kể lại lịch sinh hoạt, giờ thức dậy và các việc thường làm.",
+      "grammarNotes": [
+        "Dùng 先…然后… để kể thứ tự hành động; 每天 diễn tả thói quen lặp lại."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "起床",
+          "pinyin": "qǐchuáng",
+          "meaningVi": "thức dậy"
+        },
+        {
+          "hanzi": "早上",
+          "pinyin": "zǎoshang",
+          "meaningVi": "buổi sáng"
+        },
+        {
+          "hanzi": "晚上",
+          "pinyin": "wǎnshang",
+          "meaningVi": "buổi tối"
+        },
+        {
+          "hanzi": "睡觉",
+          "pinyin": "shuìjiào",
+          "meaningVi": "ngủ"
+        },
+        {
+          "hanzi": "洗澡",
+          "pinyin": "xǐzǎo",
+          "meaningVi": "tắm"
+        },
+        {
+          "hanzi": "每天",
+          "pinyin": "měitiān",
+          "meaningVi": "mỗi ngày"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我每天早上七点起床。",
+          "pinyin": "Wǒ měitiān zǎoshang qī diǎn qǐchuáng.",
+          "meaningVi": "Mỗi sáng tôi thức dậy lúc bảy giờ."
+        },
+        {
+          "hanzi": "我先洗澡，然后睡觉。",
+          "pinyin": "Wǒ xiān xǐzǎo, ránhòu shuìjiào.",
+          "meaningVi": "Tôi tắm trước, sau đó đi ngủ."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "起床 có nghĩa là gì?",
+          "options": [
+            "thức dậy",
+            "buổi sáng",
+            "buổi tối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 早上?",
+          "options": [
+            "zǎoshang",
+            "qǐchuáng",
+            "wǎnshang"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 晚上.",
+          "options": [
+            "buổi tối",
+            "thức dậy",
+            "buổi sáng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我每天早上七点起床。” có nghĩa là gì?",
+          "options": [
+            "Mỗi sáng tôi thức dậy lúc bảy giờ.",
+            "Tôi tắm trước, sau đó đi ngủ.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Sinh hoạt hằng ngày”?",
+          "options": [
+            "Dùng 先…然后… để kể thứ tự hành động",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-02",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Gia đình và người thân",
+      "introduction": "Giới thiệu thành viên gia đình và hỏi về tuổi tác.",
+      "grammarNotes": [
+        "Dùng 有 để nói có; 几岁 thường hỏi tuổi trẻ em, 多大 hỏi tuổi nói chung."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "父母",
+          "pinyin": "fùmǔ",
+          "meaningVi": "bố mẹ"
+        },
+        {
+          "hanzi": "哥哥",
+          "pinyin": "gēge",
+          "meaningVi": "anh trai"
+        },
+        {
+          "hanzi": "姐姐",
+          "pinyin": "jiějie",
+          "meaningVi": "chị gái"
+        },
+        {
+          "hanzi": "弟弟",
+          "pinyin": "dìdi",
+          "meaningVi": "em trai"
+        },
+        {
+          "hanzi": "妹妹",
+          "pinyin": "mèimei",
+          "meaningVi": "em gái"
+        },
+        {
+          "hanzi": "孩子",
+          "pinyin": "háizi",
+          "meaningVi": "con / trẻ em"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我家有四口人。",
+          "pinyin": "Wǒ jiā yǒu sì kǒu rén.",
+          "meaningVi": "Nhà tôi có bốn người."
+        },
+        {
+          "hanzi": "你姐姐多大了？",
+          "pinyin": "Nǐ jiějie duō dà le?",
+          "meaningVi": "Chị gái bạn bao nhiêu tuổi rồi?"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "父母 có nghĩa là gì?",
+          "options": [
+            "bố mẹ",
+            "anh trai",
+            "chị gái"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 哥哥?",
+          "options": [
+            "gēge",
+            "fùmǔ",
+            "jiějie"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 姐姐.",
+          "options": [
+            "chị gái",
+            "bố mẹ",
+            "anh trai"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我家有四口人。” có nghĩa là gì?",
+          "options": [
+            "Nhà tôi có bốn người.",
+            "Chị gái bạn bao nhiêu tuổi rồi?",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Gia đình và người thân”?",
+          "options": [
+            "Dùng 有 để nói có",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-03",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Thời tiết và mùa",
+      "introduction": "Miêu tả thời tiết, nhiệt độ và thay đổi theo mùa.",
+      "grammarNotes": [
+        "比 dùng để so sánh; 有点儿 + tính từ diễn tả mức độ hơi…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "春天",
+          "pinyin": "chūntiān",
+          "meaningVi": "mùa xuân"
+        },
+        {
+          "hanzi": "夏天",
+          "pinyin": "xiàtiān",
+          "meaningVi": "mùa hè"
+        },
+        {
+          "hanzi": "秋天",
+          "pinyin": "qiūtiān",
+          "meaningVi": "mùa thu"
+        },
+        {
+          "hanzi": "冬天",
+          "pinyin": "dōngtiān",
+          "meaningVi": "mùa đông"
+        },
+        {
+          "hanzi": "晴天",
+          "pinyin": "qíngtiān",
+          "meaningVi": "ngày nắng"
+        },
+        {
+          "hanzi": "阴天",
+          "pinyin": "yīntiān",
+          "meaningVi": "trời âm u"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "今天比昨天暖和。",
+          "pinyin": "Jīntiān bǐ zuótiān nuǎnhuo.",
+          "meaningVi": "Hôm nay ấm hơn hôm qua."
+        },
+        {
+          "hanzi": "外面有点儿冷。",
+          "pinyin": "Wàimian yǒudiǎnr lěng.",
+          "meaningVi": "Bên ngoài hơi lạnh."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "春天 có nghĩa là gì?",
+          "options": [
+            "mùa xuân",
+            "mùa hè",
+            "mùa thu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 夏天?",
+          "options": [
+            "xiàtiān",
+            "chūntiān",
+            "qiūtiān"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 秋天.",
+          "options": [
+            "mùa thu",
+            "mùa xuân",
+            "mùa hè"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “今天比昨天暖和。” có nghĩa là gì?",
+          "options": [
+            "Hôm nay ấm hơn hôm qua.",
+            "Bên ngoài hơi lạnh.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Thời tiết và mùa”?",
+          "options": [
+            "比 dùng để so sánh",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-04",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Mua sắm và mặc cả",
+      "introduction": "Hỏi giá, chọn kích cỡ và so sánh hàng hóa.",
+      "grammarNotes": [
+        "这/那 + lượng từ + danh từ; 太…了 diễn tả quá…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "便宜",
+          "pinyin": "piányi",
+          "meaningVi": "rẻ"
+        },
+        {
+          "hanzi": "贵",
+          "pinyin": "guì",
+          "meaningVi": "đắt"
+        },
+        {
+          "hanzi": "衣服",
+          "pinyin": "yīfu",
+          "meaningVi": "quần áo"
+        },
+        {
+          "hanzi": "颜色",
+          "pinyin": "yánsè",
+          "meaningVi": "màu sắc"
+        },
+        {
+          "hanzi": "件",
+          "pinyin": "jiàn",
+          "meaningVi": "lượng từ quần áo"
+        },
+        {
+          "hanzi": "试",
+          "pinyin": "shì",
+          "meaningVi": "thử"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "这件衣服多少钱？",
+          "pinyin": "Zhè jiàn yīfu duōshao qián?",
+          "meaningVi": "Bộ quần áo này bao nhiêu tiền?"
+        },
+        {
+          "hanzi": "这个颜色太漂亮了。",
+          "pinyin": "Zhège yánsè tài piàoliang le.",
+          "meaningVi": "Màu này đẹp quá."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "便宜 có nghĩa là gì?",
+          "options": [
+            "rẻ",
+            "đắt",
+            "quần áo"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 贵?",
+          "options": [
+            "guì",
+            "piányi",
+            "yīfu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 衣服.",
+          "options": [
+            "quần áo",
+            "rẻ",
+            "đắt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “这件衣服多少钱？” có nghĩa là gì?",
+          "options": [
+            "Bộ quần áo này bao nhiêu tiền?",
+            "Màu này đẹp quá.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Mua sắm và mặc cả”?",
+          "options": [
+            "这/那 + lượng từ + danh từ",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-05",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Ăn uống và gọi món",
+      "introduction": "Gọi món, nói khẩu vị và đề nghị thêm món ăn.",
+      "grammarNotes": [
+        "想 + động từ dùng để gọi món lịch sự; 还是 dùng trong câu hỏi lựa chọn."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "菜单",
+          "pinyin": "càidān",
+          "meaningVi": "thực đơn"
+        },
+        {
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn",
+          "meaningVi": "cơm"
+        },
+        {
+          "hanzi": "面条",
+          "pinyin": "miàntiáo",
+          "meaningVi": "mì sợi"
+        },
+        {
+          "hanzi": "鸡蛋",
+          "pinyin": "jīdàn",
+          "meaningVi": "trứng gà"
+        },
+        {
+          "hanzi": "好吃",
+          "pinyin": "hǎochī",
+          "meaningVi": "ngon"
+        },
+        {
+          "hanzi": "口味",
+          "pinyin": "kǒuwèi",
+          "meaningVi": "khẩu vị"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "请给我看一下菜单。",
+          "pinyin": "Qǐng gěi wǒ kàn yíxià càidān.",
+          "meaningVi": "Cho tôi xem thực đơn một chút."
+        },
+        {
+          "hanzi": "你想吃米饭还是面条？",
+          "pinyin": "Nǐ xiǎng chī mǐfàn háishi miàntiáo?",
+          "meaningVi": "Bạn muốn ăn cơm hay mì?"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "菜单 có nghĩa là gì?",
+          "options": [
+            "thực đơn",
+            "cơm",
+            "mì sợi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 米饭?",
+          "options": [
+            "mǐfàn",
+            "càidān",
+            "miàntiáo"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 面条.",
+          "options": [
+            "mì sợi",
+            "thực đơn",
+            "cơm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “请给我看一下菜单。” có nghĩa là gì?",
+          "options": [
+            "Cho tôi xem thực đơn một chút.",
+            "Bạn muốn ăn cơm hay mì?",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Ăn uống và gọi món”?",
+          "options": [
+            "想 + động từ dùng để gọi món lịch sự",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-06",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Nhà hàng và thanh toán",
+      "introduction": "Trao đổi với nhân viên, yêu cầu tính tiền và thanh toán.",
+      "grammarNotes": [
+        "请 + động từ để nhờ vả; 一共 hỏi hoặc nêu tổng cộng."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "服务员",
+          "pinyin": "fúwùyuán",
+          "meaningVi": "nhân viên phục vụ"
+        },
+        {
+          "hanzi": "点菜",
+          "pinyin": "diǎn cài",
+          "meaningVi": "gọi món"
+        },
+        {
+          "hanzi": "饮料",
+          "pinyin": "yǐnliào",
+          "meaningVi": "đồ uống"
+        },
+        {
+          "hanzi": "一共",
+          "pinyin": "yígòng",
+          "meaningVi": "tổng cộng"
+        },
+        {
+          "hanzi": "结账",
+          "pinyin": "jiézhàng",
+          "meaningVi": "thanh toán"
+        },
+        {
+          "hanzi": "现金",
+          "pinyin": "xiànjīn",
+          "meaningVi": "tiền mặt"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "服务员，请结账。",
+          "pinyin": "Fúwùyuán, qǐng jiézhàng.",
+          "meaningVi": "Nhân viên ơi, tính tiền giúp tôi."
+        },
+        {
+          "hanzi": "一共多少钱？",
+          "pinyin": "Yígòng duōshao qián?",
+          "meaningVi": "Tổng cộng bao nhiêu tiền?"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "服务员 có nghĩa là gì?",
+          "options": [
+            "nhân viên phục vụ",
+            "gọi món",
+            "đồ uống"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 点菜?",
+          "options": [
+            "diǎn cài",
+            "fúwùyuán",
+            "yǐnliào"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 饮料.",
+          "options": [
+            "đồ uống",
+            "nhân viên phục vụ",
+            "gọi món"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “服务员，请结账。” có nghĩa là gì?",
+          "options": [
+            "Nhân viên ơi, tính tiền giúp tôi.",
+            "Tổng cộng bao nhiêu tiền?",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Nhà hàng và thanh toán”?",
+          "options": [
+            "请 + động từ để nhờ vả",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-07",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Du lịch và khách sạn",
+      "introduction": "Đặt phòng, hỏi dịch vụ và trình bày kế hoạch du lịch.",
+      "grammarNotes": [
+        "想要 + danh từ/động từ diễn tả mong muốn; 从…到… chỉ điểm bắt đầu và kết thúc."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "旅行",
+          "pinyin": "lǚxíng",
+          "meaningVi": "du lịch"
+        },
+        {
+          "hanzi": "酒店",
+          "pinyin": "jiǔdiàn",
+          "meaningVi": "khách sạn"
+        },
+        {
+          "hanzi": "房间",
+          "pinyin": "fángjiān",
+          "meaningVi": "phòng"
+        },
+        {
+          "hanzi": "护照",
+          "pinyin": "hùzhào",
+          "meaningVi": "hộ chiếu"
+        },
+        {
+          "hanzi": "行李",
+          "pinyin": "xíngli",
+          "meaningVi": "hành lý"
+        },
+        {
+          "hanzi": "预订",
+          "pinyin": "yùdìng",
+          "meaningVi": "đặt trước"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我想预订一个房间。",
+          "pinyin": "Wǒ xiǎng yùdìng yí ge fángjiān.",
+          "meaningVi": "Tôi muốn đặt một phòng."
+        },
+        {
+          "hanzi": "我们从北京到上海旅行。",
+          "pinyin": "Wǒmen cóng Běijīng dào Shànghǎi lǚxíng.",
+          "meaningVi": "Chúng tôi đi du lịch từ Bắc Kinh đến Thượng Hải."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "旅行 có nghĩa là gì?",
+          "options": [
+            "du lịch",
+            "khách sạn",
+            "phòng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 酒店?",
+          "options": [
+            "jiǔdiàn",
+            "lǚxíng",
+            "fángjiān"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 房间.",
+          "options": [
+            "phòng",
+            "du lịch",
+            "khách sạn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我想预订一个房间。” có nghĩa là gì?",
+          "options": [
+            "Tôi muốn đặt một phòng.",
+            "Chúng tôi đi du lịch từ Bắc Kinh đến Thượng Hải.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Du lịch và khách sạn”?",
+          "options": [
+            "想要 + danh từ/động từ diễn tả mong muốn",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-08",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Hỏi đường và địa điểm",
+      "introduction": "Hỏi vị trí, khoảng cách và cách đi đến nơi cần đến.",
+      "grammarNotes": [
+        "离 + địa điểm + khoảng cách; 往 + phương hướng diễn tả đi về phía…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "旁边",
+          "pinyin": "pángbiān",
+          "meaningVi": "bên cạnh"
+        },
+        {
+          "hanzi": "前面",
+          "pinyin": "qiánmiàn",
+          "meaningVi": "phía trước"
+        },
+        {
+          "hanzi": "后面",
+          "pinyin": "hòumiàn",
+          "meaningVi": "phía sau"
+        },
+        {
+          "hanzi": "左边",
+          "pinyin": "zuǒbian",
+          "meaningVi": "bên trái"
+        },
+        {
+          "hanzi": "右边",
+          "pinyin": "yòubian",
+          "meaningVi": "bên phải"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "银行在超市旁边。",
+          "pinyin": "Yínháng zài chāoshì pángbiān.",
+          "meaningVi": "Ngân hàng ở bên cạnh siêu thị."
+        },
+        {
+          "hanzi": "学校离这里远不远？",
+          "pinyin": "Xuéxiào lí zhèlǐ yuǎn bu yuǎn?",
+          "meaningVi": "Trường học cách đây có xa không?"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "附近 có nghĩa là gì?",
+          "options": [
+            "gần đây",
+            "bên cạnh",
+            "phía trước"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 旁边?",
+          "options": [
+            "pángbiān",
+            "fùjìn",
+            "qiánmiàn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 前面.",
+          "options": [
+            "phía trước",
+            "gần đây",
+            "bên cạnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “银行在超市旁边。” có nghĩa là gì?",
+          "options": [
+            "Ngân hàng ở bên cạnh siêu thị.",
+            "Trường học cách đây có xa không?",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Hỏi đường và địa điểm”?",
+          "options": [
+            "离 + địa điểm + khoảng cách",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-09",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Phương tiện giao thông",
+      "introduction": "Nói phương tiện sử dụng, thời gian và lộ trình đi lại.",
+      "grammarNotes": [
+        "坐 + phương tiện; 要…分钟 diễn tả thời lượng cần thiết."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "地铁",
+          "pinyin": "dìtiě",
+          "meaningVi": "tàu điện ngầm"
+        },
+        {
+          "hanzi": "公共汽车",
+          "pinyin": "gōnggòng qìchē",
+          "meaningVi": "xe buýt"
+        },
+        {
+          "hanzi": "火车",
+          "pinyin": "huǒchē",
+          "meaningVi": "tàu hỏa"
+        },
+        {
+          "hanzi": "机场",
+          "pinyin": "jīchǎng",
+          "meaningVi": "sân bay"
+        },
+        {
+          "hanzi": "站",
+          "pinyin": "zhàn",
+          "meaningVi": "nhà ga / trạm"
+        },
+        {
+          "hanzi": "分钟",
+          "pinyin": "fēnzhōng",
+          "meaningVi": "phút"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我坐地铁去公司。",
+          "pinyin": "Wǒ zuò dìtiě qù gōngsī.",
+          "meaningVi": "Tôi đi tàu điện ngầm đến công ty."
+        },
+        {
+          "hanzi": "从这儿到机场要四十分钟。",
+          "pinyin": "Cóng zhèr dào jīchǎng yào sìshí fēnzhōng.",
+          "meaningVi": "Từ đây đến sân bay mất 40 phút."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "地铁 có nghĩa là gì?",
+          "options": [
+            "tàu điện ngầm",
+            "xe buýt",
+            "tàu hỏa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 公共汽车?",
+          "options": [
+            "gōnggòng qìchē",
+            "dìtiě",
+            "huǒchē"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 火车.",
+          "options": [
+            "tàu hỏa",
+            "tàu điện ngầm",
+            "xe buýt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我坐地铁去公司。” có nghĩa là gì?",
+          "options": [
+            "Tôi đi tàu điện ngầm đến công ty.",
+            "Từ đây đến sân bay mất 40 phút.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Phương tiện giao thông”?",
+          "options": [
+            "坐 + phương tiện",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-10",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Sức khỏe và khám bệnh",
+      "introduction": "Mô tả triệu chứng đơn giản và trao đổi khi đi khám.",
+      "grammarNotes": [
+        "身体不舒服 diễn tả không khỏe; 应该 + động từ đưa ra lời khuyên."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "感冒",
+          "pinyin": "gǎnmào",
+          "meaningVi": "cảm lạnh"
+        },
+        {
+          "hanzi": "发烧",
+          "pinyin": "fāshāo",
+          "meaningVi": "sốt"
+        },
+        {
+          "hanzi": "头疼",
+          "pinyin": "tóuténg",
+          "meaningVi": "đau đầu"
+        },
+        {
+          "hanzi": "医院",
+          "pinyin": "yīyuàn",
+          "meaningVi": "bệnh viện"
+        },
+        {
+          "hanzi": "医生",
+          "pinyin": "yīshēng",
+          "meaningVi": "bác sĩ"
+        },
+        {
+          "hanzi": "休息",
+          "pinyin": "xiūxi",
+          "meaningVi": "nghỉ ngơi"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我感冒了，今天不去上班。",
+          "pinyin": "Wǒ gǎnmào le, jīntiān bú qù shàngbān.",
+          "meaningVi": "Tôi bị cảm, hôm nay không đi làm."
+        },
+        {
+          "hanzi": "你应该多休息。",
+          "pinyin": "Nǐ yīnggāi duō xiūxi.",
+          "meaningVi": "Bạn nên nghỉ ngơi nhiều."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "感冒 có nghĩa là gì?",
+          "options": [
+            "cảm lạnh",
+            "sốt",
+            "đau đầu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 发烧?",
+          "options": [
+            "fāshāo",
+            "gǎnmào",
+            "tóuténg"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 头疼.",
+          "options": [
+            "đau đầu",
+            "cảm lạnh",
+            "sốt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我感冒了，今天不去上班。” có nghĩa là gì?",
+          "options": [
+            "Tôi bị cảm, hôm nay không đi làm.",
+            "Bạn nên nghỉ ngơi nhiều.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Sức khỏe và khám bệnh”?",
+          "options": [
+            "身体不舒服 diễn tả không khỏe",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-11",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Học tập và ngoại ngữ",
+      "introduction": "Nói về môn học, bài tập và khả năng sử dụng ngoại ngữ.",
+      "grammarNotes": [
+        "因为…所以… nêu nguyên nhân và kết quả; 还表示 thêm / vẫn còn."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "考试",
+          "pinyin": "kǎoshì",
+          "meaningVi": "kỳ thi"
+        },
+        {
+          "hanzi": "作业",
+          "pinyin": "zuòyè",
+          "meaningVi": "bài tập"
+        },
+        {
+          "hanzi": "问题",
+          "pinyin": "wèntí",
+          "meaningVi": "câu hỏi / vấn đề"
+        },
+        {
+          "hanzi": "回答",
+          "pinyin": "huídá",
+          "meaningVi": "trả lời"
+        },
+        {
+          "hanzi": "练习",
+          "pinyin": "liànxí",
+          "meaningVi": "luyện tập"
+        },
+        {
+          "hanzi": "容易",
+          "pinyin": "róngyì",
+          "meaningVi": "dễ"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "因为我每天练习，所以进步很快。",
+          "pinyin": "Yīnwèi wǒ měitiān liànxí, suǒyǐ jìnbù hěn kuài.",
+          "meaningVi": "Vì tôi luyện tập mỗi ngày nên tiến bộ rất nhanh."
+        },
+        {
+          "hanzi": "这个问题不太容易。",
+          "pinyin": "Zhège wèntí bú tài róngyì.",
+          "meaningVi": "Vấn đề này không dễ lắm."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "考试 có nghĩa là gì?",
+          "options": [
+            "kỳ thi",
+            "bài tập",
+            "câu hỏi / vấn đề"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 作业?",
+          "options": [
+            "zuòyè",
+            "kǎoshì",
+            "wèntí"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 问题.",
+          "options": [
+            "câu hỏi / vấn đề",
+            "kỳ thi",
+            "bài tập"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “因为我每天练习，所以进步很快。” có nghĩa là gì?",
+          "options": [
+            "Vì tôi luyện tập mỗi ngày nên tiến bộ rất nhanh.",
+            "Vấn đề này không dễ lắm.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Học tập và ngoại ngữ”?",
+          "options": [
+            "因为…所以… nêu nguyên nhân và kết quả",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-12",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Công việc và lịch hẹn",
+      "introduction": "Trao đổi về công việc, cuộc họp và thời gian rảnh.",
+      "grammarNotes": [
+        "正在 + động từ diễn tả hành động đang diễn ra; 有时间 hỏi có thời gian hay không."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "公司",
+          "pinyin": "gōngsī",
+          "meaningVi": "công ty"
+        },
+        {
+          "hanzi": "同事",
+          "pinyin": "tóngshì",
+          "meaningVi": "đồng nghiệp"
+        },
+        {
+          "hanzi": "开会",
+          "pinyin": "kāihuì",
+          "meaningVi": "họp"
+        },
+        {
+          "hanzi": "忙",
+          "pinyin": "máng",
+          "meaningVi": "bận"
+        },
+        {
+          "hanzi": "有空",
+          "pinyin": "yǒu kòng",
+          "meaningVi": "rảnh"
+        },
+        {
+          "hanzi": "事情",
+          "pinyin": "shìqing",
+          "meaningVi": "việc / chuyện"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我现在正在开会。",
+          "pinyin": "Wǒ xiànzài zhèngzài kāihuì.",
+          "meaningVi": "Bây giờ tôi đang họp."
+        },
+        {
+          "hanzi": "你明天下午有空吗？",
+          "pinyin": "Nǐ míngtiān xiàwǔ yǒu kòng ma?",
+          "meaningVi": "Chiều mai bạn có rảnh không?"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "公司 có nghĩa là gì?",
+          "options": [
+            "công ty",
+            "đồng nghiệp",
+            "họp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 同事?",
+          "options": [
+            "tóngshì",
+            "gōngsī",
+            "kāihuì"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 开会.",
+          "options": [
+            "họp",
+            "công ty",
+            "đồng nghiệp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我现在正在开会。” có nghĩa là gì?",
+          "options": [
+            "Bây giờ tôi đang họp.",
+            "Chiều mai bạn có rảnh không?",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Công việc và lịch hẹn”?",
+          "options": [
+            "正在 + động từ diễn tả hành động đang diễn ra",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-13",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Sở thích và hoạt động cuối tuần",
+      "introduction": "Kể sở thích, hoạt động thể thao và kế hoạch cuối tuần.",
+      "grammarNotes": [
+        "跟 + người + 一起 diễn tả làm cùng ai; 常常 chỉ tần suất thường xuyên."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "运动",
+          "pinyin": "yùndòng",
+          "meaningVi": "vận động / thể thao"
+        },
+        {
+          "hanzi": "游泳",
+          "pinyin": "yóuyǒng",
+          "meaningVi": "bơi"
+        },
+        {
+          "hanzi": "跑步",
+          "pinyin": "pǎobù",
+          "meaningVi": "chạy bộ"
+        },
+        {
+          "hanzi": "唱歌",
+          "pinyin": "chànggē",
+          "meaningVi": "hát"
+        },
+        {
+          "hanzi": "跳舞",
+          "pinyin": "tiàowǔ",
+          "meaningVi": "nhảy"
+        },
+        {
+          "hanzi": "周末",
+          "pinyin": "zhōumò",
+          "meaningVi": "cuối tuần"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "周末我常常跟朋友跑步。",
+          "pinyin": "Zhōumò wǒ chángcháng gēn péngyou pǎobù.",
+          "meaningVi": "Cuối tuần tôi thường chạy bộ cùng bạn."
+        },
+        {
+          "hanzi": "她会游泳，也会跳舞。",
+          "pinyin": "Tā huì yóuyǒng, yě huì tiàowǔ.",
+          "meaningVi": "Cô ấy biết bơi và cũng biết nhảy."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "运动 có nghĩa là gì?",
+          "options": [
+            "vận động / thể thao",
+            "bơi",
+            "chạy bộ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 游泳?",
+          "options": [
+            "yóuyǒng",
+            "yùndòng",
+            "pǎobù"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 跑步.",
+          "options": [
+            "chạy bộ",
+            "vận động / thể thao",
+            "bơi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “周末我常常跟朋友跑步。” có nghĩa là gì?",
+          "options": [
+            "Cuối tuần tôi thường chạy bộ cùng bạn.",
+            "Cô ấy biết bơi và cũng biết nhảy.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Sở thích và hoạt động cuối tuần”?",
+          "options": [
+            "跟 + người + 一起 diễn tả làm cùng ai",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-14",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Mời bạn và giao tiếp xã hội",
+      "introduction": "Mời, nhận lời hoặc từ chối một cách lịch sự.",
+      "grammarNotes": [
+        "要不要 + động từ là lời mời; 可以吗 dùng để xin phép."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "邀请",
+          "pinyin": "yāoqǐng",
+          "meaningVi": "mời"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
+        },
+        {
+          "hanzi": "见面",
+          "pinyin": "jiànmiàn",
+          "meaningVi": "gặp mặt"
+        },
+        {
+          "hanzi": "一起",
+          "pinyin": "yìqǐ",
+          "meaningVi": "cùng nhau"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaningVi": "tất nhiên"
+        },
+        {
+          "hanzi": "有意思",
+          "pinyin": "yǒu yìsi",
+          "meaningVi": "thú vị"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "你要不要一起去看电影？",
+          "pinyin": "Nǐ yào bu yào yìqǐ qù kàn diànyǐng?",
+          "meaningVi": "Bạn có muốn cùng đi xem phim không?"
+        },
+        {
+          "hanzi": "当然可以，我很有兴趣。",
+          "pinyin": "Dāngrán kěyǐ, wǒ hěn yǒu xìngqù.",
+          "meaningVi": "Tất nhiên được, tôi rất hứng thú."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "邀请 có nghĩa là gì?",
+          "options": [
+            "mời",
+            "tham gia",
+            "gặp mặt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 参加?",
+          "options": [
+            "cānjiā",
+            "yāoqǐng",
+            "jiànmiàn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 见面.",
+          "options": [
+            "gặp mặt",
+            "mời",
+            "tham gia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “你要不要一起去看电影？” có nghĩa là gì?",
+          "options": [
+            "Bạn có muốn cùng đi xem phim không?",
+            "Tất nhiên được, tôi rất hứng thú.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Mời bạn và giao tiếp xã hội”?",
+          "options": [
+            "要不要 + động từ là lời mời",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-15",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "So sánh và lựa chọn",
+      "introduction": "So sánh hai đồ vật, địa điểm hoặc thói quen.",
+      "grammarNotes": [
+        "A 比 B + tính từ; 没有 dùng để nói A không bằng B."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "比较",
+          "pinyin": "bǐjiào",
+          "meaningVi": "khá / tương đối; so sánh"
+        },
+        {
+          "hanzi": "更",
+          "pinyin": "gèng",
+          "meaningVi": "hơn nữa"
+        },
+        {
+          "hanzi": "最",
+          "pinyin": "zuì",
+          "meaningVi": "nhất"
+        },
+        {
+          "hanzi": "一样",
+          "pinyin": "yíyàng",
+          "meaningVi": "giống nhau"
+        },
+        {
+          "hanzi": "不同",
+          "pinyin": "bùtóng",
+          "meaningVi": "khác nhau"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "今天比昨天更热。",
+          "pinyin": "Jīntiān bǐ zuótiān gèng rè.",
+          "meaningVi": "Hôm nay nóng hơn hôm qua."
+        },
+        {
+          "hanzi": "我的手机没有你的贵。",
+          "pinyin": "Wǒ de shǒujī méiyǒu nǐ de guì.",
+          "meaningVi": "Điện thoại của tôi không đắt bằng của bạn."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "比较 có nghĩa là gì?",
+          "options": [
+            "khá / tương đối; so sánh",
+            "hơn nữa",
+            "nhất"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 更?",
+          "options": [
+            "gèng",
+            "bǐjiào",
+            "zuì"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 最.",
+          "options": [
+            "nhất",
+            "khá / tương đối; so sánh",
+            "hơn nữa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “今天比昨天更热。” có nghĩa là gì?",
+          "options": [
+            "Hôm nay nóng hơn hôm qua.",
+            "Điện thoại của tôi không đắt bằng của bạn.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “So sánh và lựa chọn”?",
+          "options": [
+            "A 比 B + tính từ",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-16",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Khả năng và xin phép",
+      "introduction": "Nói điều có thể làm, biết làm và xin phép người khác.",
+      "grammarNotes": [
+        "会 nói kỹ năng đã học; 能 nói điều kiện/khả năng; 可以 thường dùng để xin phép."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "会",
+          "pinyin": "huì",
+          "meaningVi": "biết (kỹ năng)"
+        },
+        {
+          "hanzi": "能",
+          "pinyin": "néng",
+          "meaningVi": "có thể"
+        },
+        {
+          "hanzi": "可以",
+          "pinyin": "kěyǐ",
+          "meaningVi": "có thể / được phép"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "使用",
+          "pinyin": "shǐyòng",
+          "meaningVi": "sử dụng"
+        },
+        {
+          "hanzi": "明白",
+          "pinyin": "míngbai",
+          "meaningVi": "hiểu"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我会说一点儿汉语。",
+          "pinyin": "Wǒ huì shuō yìdiǎnr Hànyǔ.",
+          "meaningVi": "Tôi biết nói một chút tiếng Trung."
+        },
+        {
+          "hanzi": "这里可以用手机吗？",
+          "pinyin": "Zhèlǐ kěyǐ yòng shǒujī ma?",
+          "meaningVi": "Ở đây có được dùng điện thoại không?"
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "会 có nghĩa là gì?",
+          "options": [
+            "biết (kỹ năng)",
+            "có thể",
+            "có thể / được phép"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 能?",
+          "options": [
+            "néng",
+            "huì",
+            "kěyǐ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可以.",
+          "options": [
+            "có thể / được phép",
+            "biết (kỹ năng)",
+            "có thể"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我会说一点儿汉语。” có nghĩa là gì?",
+          "options": [
+            "Tôi biết nói một chút tiếng Trung.",
+            "Ở đây có được dùng điện thoại không?",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Khả năng và xin phép”?",
+          "options": [
+            "会 nói kỹ năng đã học",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-17",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Trải nghiệm và sự thay đổi",
+      "introduction": "Kể trải nghiệm đã có và sự thay đổi theo thời gian.",
+      "grammarNotes": [
+        "Động từ + 过 diễn tả kinh nghiệm; 了 có thể đánh dấu tình huống mới."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
+        },
+        {
+          "hanzi": "还没",
+          "pinyin": "hái méi",
+          "meaningVi": "vẫn chưa"
+        },
+        {
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "meaningVi": "trước đây"
+        },
+        {
+          "hanzi": "以后",
+          "pinyin": "yǐhòu",
+          "meaningVi": "sau này"
+        },
+        {
+          "hanzi": "过",
+          "pinyin": "guo",
+          "meaningVi": "trợ từ trải nghiệm"
+        },
+        {
+          "hanzi": "变化",
+          "pinyin": "biànhuà",
+          "meaningVi": "thay đổi"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我去过中国两次。",
+          "pinyin": "Wǒ qùguo Zhōngguó liǎng cì.",
+          "meaningVi": "Tôi đã từng đến Trung Quốc hai lần."
+        },
+        {
+          "hanzi": "他已经吃过饭了。",
+          "pinyin": "Tā yǐjīng chīguo fàn le.",
+          "meaningVi": "Anh ấy đã ăn cơm rồi."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "已经 có nghĩa là gì?",
+          "options": [
+            "đã",
+            "vẫn chưa",
+            "trước đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 还没?",
+          "options": [
+            "hái méi",
+            "yǐjīng",
+            "yǐqián"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 以前.",
+          "options": [
+            "trước đây",
+            "đã",
+            "vẫn chưa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我去过中国两次。” có nghĩa là gì?",
+          "options": [
+            "Tôi đã từng đến Trung Quốc hai lần.",
+            "Anh ấy đã ăn cơm rồi.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Trải nghiệm và sự thay đổi”?",
+          "options": [
+            "Động từ + 过 diễn tả kinh nghiệm",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-18",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Thời lượng và tần suất",
+      "introduction": "Nói một hoạt động kéo dài bao lâu và diễn ra bao thường xuyên.",
+      "grammarNotes": [
+        "Động từ + thời lượng; 每…都… diễn tả hành động đều đặn."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "小时",
+          "pinyin": "xiǎoshí",
+          "meaningVi": "tiếng / giờ"
+        },
+        {
+          "hanzi": "半",
+          "pinyin": "bàn",
+          "meaningVi": "nửa"
+        },
+        {
+          "hanzi": "次",
+          "pinyin": "cì",
+          "meaningVi": "lần"
+        },
+        {
+          "hanzi": "一直",
+          "pinyin": "yìzhí",
+          "meaningVi": "liên tục"
+        },
+        {
+          "hanzi": "经常",
+          "pinyin": "jīngcháng",
+          "meaningVi": "thường xuyên"
+        },
+        {
+          "hanzi": "有时候",
+          "pinyin": "yǒushíhou",
+          "meaningVi": "đôi khi"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我每天学习两个小时。",
+          "pinyin": "Wǒ měitiān xuéxí liǎng ge xiǎoshí.",
+          "meaningVi": "Mỗi ngày tôi học hai tiếng."
+        },
+        {
+          "hanzi": "他有时候在家做饭。",
+          "pinyin": "Tā yǒushíhou zài jiā zuò fàn.",
+          "meaningVi": "Đôi khi anh ấy nấu ăn ở nhà."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "小时 có nghĩa là gì?",
+          "options": [
+            "tiếng / giờ",
+            "nửa",
+            "lần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 半?",
+          "options": [
+            "bàn",
+            "xiǎoshí",
+            "cì"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 次.",
+          "options": [
+            "lần",
+            "tiếng / giờ",
+            "nửa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我每天学习两个小时。” có nghĩa là gì?",
+          "options": [
+            "Mỗi ngày tôi học hai tiếng.",
+            "Đôi khi anh ấy nấu ăn ở nhà.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Thời lượng và tần suất”?",
+          "options": [
+            "Động từ + thời lượng",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-19",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Kế hoạch và dự định",
+      "introduction": "Trình bày dự định, thời điểm và việc cần chuẩn bị.",
+      "grammarNotes": [
+        "打算 + động từ diễn tả dự định; 先…再… sắp xếp các bước."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "打算",
+          "pinyin": "dǎsuàn",
+          "meaningVi": "dự định"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "后来",
+          "pinyin": "hòulái",
+          "meaningVi": "sau đó / về sau"
+        },
+        {
+          "hanzi": "马上",
+          "pinyin": "mǎshàng",
+          "meaningVi": "ngay lập tức"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我打算明年去中国学习。",
+          "pinyin": "Wǒ dǎsuàn míngnián qù Zhōngguó xuéxí.",
+          "meaningVi": "Tôi dự định năm sau sang Trung Quốc học."
+        },
+        {
+          "hanzi": "我们先买票，再去车站。",
+          "pinyin": "Wǒmen xiān mǎi piào, zài qù chēzhàn.",
+          "meaningVi": "Chúng ta mua vé trước rồi đến nhà ga."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "打算 có nghĩa là gì?",
+          "options": [
+            "dự định",
+            "chuẩn bị",
+            "kế hoạch"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 准备?",
+          "options": [
+            "zhǔnbèi",
+            "dǎsuàn",
+            "jìhuà"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 计划.",
+          "options": [
+            "kế hoạch",
+            "dự định",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我打算明年去中国学习。” có nghĩa là gì?",
+          "options": [
+            "Tôi dự định năm sau sang Trung Quốc học.",
+            "Chúng ta mua vé trước rồi đến nhà ga.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Kế hoạch và dự định”?",
+          "options": [
+            "打算 + động từ diễn tả dự định",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-20",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Ôn tập giao tiếp HSK 2",
+      "introduction": "Kết hợp thời gian, so sánh, trải nghiệm và lời mời trong hội thoại.",
+      "grammarNotes": [
+        "Ôn tập: 了/过, 比, 因为…所以…, 先…然后… và bổ ngữ thời lượng."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "复习",
+          "pinyin": "fùxí",
+          "meaningVi": "ôn tập"
+        },
+        {
+          "hanzi": "进步",
+          "pinyin": "jìnbù",
+          "meaningVi": "tiến bộ"
+        },
+        {
+          "hanzi": "清楚",
+          "pinyin": "qīngchu",
+          "meaningVi": "rõ ràng"
+        },
+        {
+          "hanzi": "认真",
+          "pinyin": "rènzhēn",
+          "meaningVi": "nghiêm túc"
+        },
+        {
+          "hanzi": "希望",
+          "pinyin": "xīwàng",
+          "meaningVi": "hy vọng"
+        },
+        {
+          "hanzi": "成功",
+          "pinyin": "chénggōng",
+          "meaningVi": "thành công"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我希望通过每天练习取得进步。",
+          "pinyin": "Wǒ xīwàng tōngguò měitiān liànxí qǔdé jìnbù.",
+          "meaningVi": "Tôi hy vọng tiến bộ nhờ luyện tập mỗi ngày."
+        },
+        {
+          "hanzi": "这次考试我准备得很认真。",
+          "pinyin": "Zhè cì kǎoshì wǒ zhǔnbèi de hěn rènzhēn.",
+          "meaningVi": "Lần thi này tôi đã chuẩn bị rất nghiêm túc."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "复习 có nghĩa là gì?",
+          "options": [
+            "ôn tập",
+            "tiến bộ",
+            "rõ ràng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 进步?",
+          "options": [
+            "jìnbù",
+            "fùxí",
+            "qīngchu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 清楚.",
+          "options": [
+            "rõ ràng",
+            "ôn tập",
+            "tiến bộ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我希望通过每天练习取得进步。” có nghĩa là gì?",
+          "options": [
+            "Tôi hy vọng tiến bộ nhờ luyện tập mỗi ngày.",
+            "Lần thi này tôi đã chuẩn bị rất nghiêm túc.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Mẫu câu nào xuất hiện trong bài “Ôn tập giao tiếp HSK 2”?",
+          "options": [
+            "Ôn tập: 了/过, 比, 因为…所以…, 先…然后… và bổ ngữ thời lượng.",
+            "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
+            "只 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    }
+  ]
 }

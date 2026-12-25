@@ -67,6 +67,7 @@ class _MinamiJapaneseFourSkillsScreenState
       if (mounted) setState(() => _listening = false);
       return;
     }
+    await TtsReader.stop();
     setState(() {
       _recognized = '';
       _notice = 'Hãy đọc đoạn tiếng Nhật thành tiếng.';
@@ -120,11 +121,17 @@ class _MinamiJapaneseFourSkillsScreenState
           const SizedBox(height: 8),
           const Text('Nghe toàn bài, chú ý ngữ điệu và cách ngắt câu.'),
           FilledButton.tonalIcon(
-            onPressed: () => TtsReader.speak(
-              widget.passage,
-              langCode: 'ja-JP',
-              keyId: 'ja_four_skills_${widget.level}_${widget.title}',
-            ),
+            onPressed: () async {
+              if (_listening) {
+                await _speech.stop();
+                if (mounted) setState(() => _listening = false);
+              }
+              await TtsReader.speak(
+                widget.passage,
+                langCode: 'ja-JP',
+                keyId: 'ja_four_skills_${widget.level}_${widget.title}',
+              );
+            },
             icon: const Icon(Icons.volume_up_rounded),
             label: const Text('Nghe bài đọc tiếng Nhật'),
           ),

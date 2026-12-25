@@ -115,7 +115,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
               alignment: Alignment.centerRight,
               child: TextButton.icon(
                 onPressed: () => TtsReader.speakJapanese(
-                  practice.dialogueJp,
+                  practice.dialogueJp.replaceAll(RegExp(r'[AB]：'), ''),
                   keyId: 'n3_speaking_${item.id}',
                 ),
                 icon: const Icon(Icons.volume_up_rounded),
@@ -271,6 +271,29 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                       ),
                     ],
                     const SizedBox(height: 16),
+                    if (current.notesVi.trim().isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      Card(
+                        elevation: 0,
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Từ vựng và ngữ pháp trọng tâm N3',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              const SizedBox(height: 8),
+                              SelectableText(
+                                current.notesVi.replaceAll('**', ''),
+                                style: const TextStyle(height: 1.65),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
                     if (current.speakingPractice != null) ...[
                       const SizedBox(height: 16),
                       _buildSpeakingPractice(current),

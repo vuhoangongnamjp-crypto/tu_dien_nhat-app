@@ -7,7 +7,6 @@ import '../tts_reader.dart';
 import 'dokkai_screen.dart';
 import 'minami_chinese_dictionary_screen.dart';
 import 'minami_chinese_lessons_screen.dart';
-import 'minami_dictionary_screen.dart';
 import 'minami_voice_translate_screen.dart';
 
 /// New, additive MINAMI information architecture. Existing feature screens

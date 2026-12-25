@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tu_dien_nhat/models/dokkai_clean_item.dart';
 
@@ -42,5 +45,26 @@ void main() {
     expect(withPractice.speakingPractice!.scenarioVi, 'Hỏi cách mượn sách.');
     expect(withPractice.speakingPractice!.keyPhrases.single.reading,
         'ほんをかりられますか');
+  });
+
+  test('all existing N3 readings include practical roleplay data', () async {
+    final source = await rootBundle.loadString('assets/n3_minami_original.json');
+    final records = jsonDecode(source) as List<dynamic>;
+    final items = records
+        .whereType<Map>()
+        .map((record) => DokkaiCleanItem.fromJson(
+              Map<String, dynamic>.from(record),
+            ))
+        .toList();
+
+    expect(items, hasLength(21));
+    expect(items.every((item) => item.speakingPractice != null), isTrue);
+    expect(
+      items.every((item) =>
+          item.speakingPractice!.dialogueJp.isNotEmpty &&
+          item.speakingPractice!.keyPhrases.length >= 2 &&
+          item.speakingPractice!.challengeVi.isNotEmpty),
+      isTrue,
+    );
   });
 }

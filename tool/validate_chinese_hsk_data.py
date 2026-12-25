@@ -10,7 +10,7 @@ ASSETS = ROOT / "assets" / "chinese_hsk"
 SCREEN = ROOT / "lib" / "screens" / "minami_chinese_lessons_screen.dart"
 PROGRESS_KEY = "minami_chinese_lessons_completed_v1"
 LEGACY_IDS = {"zh-basic-01", "zh-basic-02", "zh-basic-03", "zh-basic-04"}
-TRADITIONAL = set("國語漢語學習書這裡哪兒說話車買賣天氣醫師週會後來")
+TRADITIONAL = set("國語漢語學習書這裡兒說話車買賣氣醫師週會後來")
 
 def fail(message):
     raise ValueError(message)

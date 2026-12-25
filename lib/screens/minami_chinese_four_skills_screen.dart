@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
@@ -35,6 +36,7 @@ class _MinamiChineseFourSkillsScreenState
   String? _speechMessage;
 
   Future<void> _initializeSpeech() async {
+    _speechInitialized = true;
     try {
       final available = await _speech.initialize(
         onStatus: (status) {
@@ -49,7 +51,6 @@ class _MinamiChineseFourSkillsScreenState
           });
         },
       );
-      _speechInitialized = true;
       if (mounted) setState(() => _speechAvailable = available);
     } catch (_) {
       if (mounted) setState(() => _speechAvailable = false);
@@ -58,6 +59,7 @@ class _MinamiChineseFourSkillsScreenState
 
   Future<void> _toggleSpeakingPractice(String target) async {
     if (!_speechInitialized) await _initializeSpeech();
+    if (!mounted) return;
     if (!_speechAvailable) {
       setState(() => _speechMessage =
           'Thiết bị hoặc trình duyệt chưa hỗ trợ nhận diện giọng nói. Bạn vẫn có thể luyện nghe, đọc và viết.');
@@ -76,7 +78,7 @@ class _MinamiChineseFourSkillsScreenState
     });
     try {
       await _speech.listen(
-        localeId: 'zh_CN',
+        localeId: kIsWeb ? 'zh-CN' : 'zh_CN',
         listenFor: const Duration(seconds: 20),
         pauseFor: const Duration(seconds: 3),
         onResult: (result) {

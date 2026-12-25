@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../tts_reader.dart';
+import '../data/minami_chinese_hsk_loader.dart';
+
+part 'minami_chinese_hsk_curriculum.dart';
 
 class MinamiChineseLessonsScreen extends StatefulWidget {
   const MinamiChineseLessonsScreen({super.key});
@@ -17,11 +20,16 @@ class _MinamiChineseLessonsScreenState
   static const _progressKey = 'minami_chinese_lessons_completed_v1';
   Set<String> _completed = <String>{};
   bool _progressReady = false;
+  bool _curriculumReady = false;
+  int _loadRequest = 0;
+  int _selectedLevel = 1;
+  List<_ChineseLesson> _lessons = _legacyLessons;
 
   @override
   void initState() {
     super.initState();
     _loadProgress();
+    _loadHskLevel(1);
   }
 
   Future<void> _loadProgress() async {
@@ -35,6 +43,34 @@ class _MinamiChineseLessonsScreenState
       });
     } catch (_) {
       if (mounted) setState(() => _progressReady = true);
+    }
+  }
+
+
+  Future<void> _loadHskLevel(int level) async {
+    debugPrint('Loading HSK level $level');
+    final request = ++_loadRequest;
+    setState(() {
+      _selectedLevel = level;
+      _curriculumReady = false;
+      _lessons = level == 1 ? _legacyLessons : <_ChineseLesson>[];
+    });
+    try {
+      final records = await MinamiChineseHskLoader.loadLevel(level);
+      final additions = records
+          .map((record) => _ChineseLesson.fromJson(record, level))
+          .toList();
+      if (!mounted || request != _loadRequest) return;
+      setState(() {
+        _lessons = level == 1 ? [..._legacyLessons, ...additions] : additions;
+        _curriculumReady = true;
+      });
+    } catch (error, stackTrace) {
+      debugPrint('Failed to load HSK $level curriculum: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (mounted && request == _loadRequest) {
+        setState(() => _curriculumReady = true);
+      }
     }
   }
 
@@ -61,74 +97,65 @@ class _MinamiChineseLessonsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final total = _lessons.length;
-    final progress = total == 0 ? 0.0 : _completed.length / total;
+    final lessons = _lessons;
+    final completedInLevel = lessons.where((lesson) => _completed.contains(lesson.id)).length;
+    final progress = lessons.isEmpty ? 0.0 : completedInLevel / lessons.length;
     return Scaffold(
       backgroundColor: const Color(0xFFF6F8FA),
-      appBar: AppBar(
-        title: const Text('Học tiếng Trung'),
-        backgroundColor: _brand,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: const Text('Học tiếng Trung'), backgroundColor: _brand, foregroundColor: Colors.white),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
-            elevation: 0,
-            color: Colors.white,
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Lộ trình tiếng Trung cơ bản',
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 6),
-                  const Text('Học chữ Hán, Pinyin, nghĩa tiếng Việt và luyện tập từng bước.'),
-                  const SizedBox(height: 14),
-                  LinearProgressIndicator(value: progress, minHeight: 8),
-                  const SizedBox(height: 8),
-                  Text(_progressReady
-                      ? 'Đã hoàn thành ${_completed.length}/$total bài'
-                      : 'Đang tải tiến độ học…'),
-                ],
-              ),
-            ),
-          ),
+          Card(elevation: 0, color: Colors.white, child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('Lộ trình tiếng Trung cơ bản', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 6),
+              const Text('HSK 1–6 · 120 bài học · Chữ Hán giản thể · Giải thích tiếng Việt'),
+              const SizedBox(height: 14),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (var level = 1; level <= 6; level++)
+                  ChoiceChip(
+                    label: Text('HSK ' + level.toString()),
+                    selected: _selectedLevel == level,
+                    onSelected: (_) => _loadHskLevel(level),
+                  ),
+              ]),
+              const SizedBox(height: 14),
+              if (!_curriculumReady)
+                Text('Đang tải nội dung HSK ' + _selectedLevel.toString() + '…'),
+              if (_curriculumReady && lessons.isNotEmpty) ...[
+                LinearProgressIndicator(value: progress, minHeight: 8),
+                const SizedBox(height: 8),
+                Text(_progressReady
+                    ? 'HSK ' + _selectedLevel.toString() + ': đã hoàn thành ' +
+                        completedInLevel.toString() + '/' + lessons.length.toString() + ' bài'
+                    : 'Đang tải tiến độ học…'),
+              ],
+              if (_curriculumReady && lessons.isEmpty)
+                const Text('Nội dung cấp độ này đang được biên soạn.', style: TextStyle(color: Colors.black54)),
+            ]),
+          )),
           const SizedBox(height: 12),
-          for (final lesson in _lessons)
-            Card(
-              elevation: 0,
-              color: Colors.white,
-              margin: const EdgeInsets.only(bottom: 10),
-              child: ListTile(
+          if (_selectedLevel == 1 || _curriculumReady)
+            for (final lesson in lessons)
+              Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 10), child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 leading: CircleAvatar(
-                  backgroundColor: _completed.contains(lesson.id)
-                      ? Colors.green.shade100
-                      : const Color(0xFFE8F0F5),
-                  child: Icon(
-                    _completed.contains(lesson.id) ? Icons.check : Icons.menu_book_rounded,
-                    color: _completed.contains(lesson.id) ? Colors.green : _brand,
-                  ),
+                  backgroundColor: _completed.contains(lesson.id) ? Colors.green.shade100 : const Color(0xFFE8F0F5),
+                  child: Icon(_completed.contains(lesson.id) ? Icons.check : Icons.menu_book_rounded, color: _completed.contains(lesson.id) ? Colors.green : _brand),
                 ),
-                title: Text(lesson.titleVi,
-                    style: const TextStyle(fontWeight: FontWeight.bold)),
-                subtitle: Text('${lesson.level} · ${lesson.vocabulary.length} từ mới'),
+                title: Text(lesson.titleVi, style: const TextStyle(fontWeight: FontWeight.bold)),
+                subtitle: Text(lesson.level + ' · ' + lesson.vocabulary.length.toString() + ' từ mới'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _openLesson(lesson),
-              ),
-            ),
+              )),
           const SizedBox(height: 8),
-          const Text(
-            'Nội dung hiện tại là lộ trình nền tảng; các bài tiếp theo có thể mở rộng theo chủ đề giao tiếp và cấp độ HSK.',
-            style: TextStyle(color: Colors.black54, fontSize: 12),
-          ),
+          const Text('Bốn bài nền tảng ban đầu được giữ nguyên; tiến độ cũ tiếp tục dùng khóa lưu trữ hiện tại.', style: TextStyle(color: Colors.black54, fontSize: 12)),
         ],
       ),
     );
   }
-
   Future<void> _openLesson(_ChineseLesson lesson) async {
     TtsReader.stop();
     await Navigator.of(context).push(MaterialPageRoute(
@@ -345,6 +372,19 @@ class _ChineseLesson {
   final List<_ChineseExample> examples;
   final List<_ChineseExercise> exercises;
 
+
+  factory _ChineseLesson.fromJson(Map<String, dynamic> json, int levelNumber) {
+    return _ChineseLesson(
+      id: json['id'] as String,
+      level: 'HSK ' + levelNumber.toString(),
+      titleVi: 'Bài ' + (int.parse((json['id'] as String).split('-').last)).toString() + ' · ' + (json['titleVi'] as String),
+      introduction: (json['introduction'] as String) + '\n' + (json['grammarNotes'] as List).join('\n'),
+      vocabulary: (json['vocabulary'] as List).map((item) => _ChineseWord(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
+      examples: (json['examples'] as List).map((item) => _ChineseExample(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
+      exercises: (json['exercises'] as List).map((item) => _ChineseExercise(item['prompt'] as String, List<String>.from(item['options'] as List), item['answerIndex'] as int)).toList(),
+    );
+  }
+
   const _ChineseLesson({
     required this.id,
     required this.level,
@@ -373,7 +413,7 @@ class _ChineseExercise {
   const _ChineseExercise(this.prompt, this.options, this.answerIndex);
 }
 
-const _lessons = <_ChineseLesson>[
+final _legacyLessons = <_ChineseLesson>[
   _ChineseLesson(
     id: 'zh-basic-01',
     level: 'CƠ BẢN · HSK 1',

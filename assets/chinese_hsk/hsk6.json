@@ -1,0 +1,1927 @@
+{
+  "level": 6,
+  "script": "Hans",
+  "locale": "zh-CN",
+  "lessons": [
+    {
+      "id": "zh-hsk6-01",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Triết học và tư duy hệ thống",
+      "introduction": "Trình bày khái niệm trừu tượng, quan hệ nhân quả và góc nhìn hệ thống.",
+      "grammarNotes": [
+        "从本质上讲… nêu bản chất; 与其说…不如说… điều chỉnh cách diễn giải."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "本质",
+          "pinyin": "běnzhì",
+          "meaningVi": "bản chất"
+        },
+        {
+          "hanzi": "现象",
+          "pinyin": "xiànxiàng",
+          "meaningVi": "hiện tượng"
+        },
+        {
+          "hanzi": "逻辑",
+          "pinyin": "luójí",
+          "meaningVi": "logic"
+        },
+        {
+          "hanzi": "矛盾",
+          "pinyin": "máodùn",
+          "meaningVi": "mâu thuẫn"
+        },
+        {
+          "hanzi": "辩证",
+          "pinyin": "biànzhèng",
+          "meaningVi": "biện chứng"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "从本质上讲，这不仅是技术问题，也是社会问题。",
+          "pinyin": "Cóng běnzhì shàng jiǎng, zhè bùjǐn shì jìshù wèntí, yě shì shèhuì wèntí.",
+          "meaningVi": "Xét về bản chất, đây không chỉ là vấn đề kỹ thuật mà còn là vấn đề xã hội."
+        },
+        {
+          "hanzi": "与其说这是偶然现象，不如说它反映了深层矛盾。",
+          "pinyin": "Yǔqí shuō zhè shì ǒurán xiànxiàng, bùrú shuō tā fǎnyìng le shēncéng máodùn.",
+          "meaningVi": "Thay vì nói đây là hiện tượng ngẫu nhiên, chi bằng nói nó phản ánh mâu thuẫn sâu xa."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "本质 có nghĩa là gì?",
+          "options": [
+            "bản chất",
+            "hiện tượng",
+            "logic"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 现象?",
+          "options": [
+            "xiànxiàng",
+            "běnzhì",
+            "luójí"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 逻辑.",
+          "options": [
+            "logic",
+            "bản chất",
+            "hiện tượng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “从本质上讲，这不仅是技术问题，也是社会问题。” có nghĩa là gì?",
+          "options": [
+            "Xét về bản chất, đây không chỉ là vấn đề kỹ thuật mà còn là vấn đề xã hội.",
+            "Thay vì nói đây là hiện tượng ngẫu nhiên, chi bằng nói nó phản ánh mâu thuẫn sâu xa.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Triết học và tư duy hệ thống” là gì?",
+          "options": [
+            "从本质上讲… nêu bản chất",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-02",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Nghiên cứu học thuật chuyên sâu",
+      "introduction": "Xây dựng câu hỏi nghiên cứu, đánh giá tài liệu và trình bày phương pháp.",
+      "grammarNotes": [
+        "鉴于…有必要… nêu sự cần thiết; 通过对…的考察… giới thiệu phương pháp nghiên cứu."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "文献",
+          "pinyin": "wénxiàn",
+          "meaningVi": "tài liệu học thuật"
+        },
+        {
+          "hanzi": "方法论",
+          "pinyin": "fāngfǎlùn",
+          "meaningVi": "phương pháp luận"
+        },
+        {
+          "hanzi": "论证",
+          "pinyin": "lùnzhèng",
+          "meaningVi": "lập luận chứng minh"
+        },
+        {
+          "hanzi": "变量",
+          "pinyin": "biànliàng",
+          "meaningVi": "biến số"
+        },
+        {
+          "hanzi": "局限",
+          "pinyin": "júxiàn",
+          "meaningVi": "hạn chế"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "研究结论必须建立在严谨的论证基础之上。",
+          "pinyin": "Yánjiū jiélùn bìxū jiànlì zài yánjǐn de lùnzhèng jīchǔ zhī shàng.",
+          "meaningVi": "Kết luận nghiên cứu phải dựa trên lập luận chặt chẽ."
+        },
+        {
+          "hanzi": "本文也承认样本范围存在一定局限。",
+          "pinyin": "Běnwén yě chéngrèn yàngběn fànwéi cúnzài yídìng júxiàn.",
+          "meaningVi": "Bài viết này cũng thừa nhận phạm vi mẫu có một số hạn chế."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "文献 có nghĩa là gì?",
+          "options": [
+            "tài liệu học thuật",
+            "phương pháp luận",
+            "lập luận chứng minh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 方法论?",
+          "options": [
+            "fāngfǎlùn",
+            "wénxiàn",
+            "lùnzhèng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 论证.",
+          "options": [
+            "lập luận chứng minh",
+            "tài liệu học thuật",
+            "phương pháp luận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “研究结论必须建立在严谨的论证基础之上。” có nghĩa là gì?",
+          "options": [
+            "Kết luận nghiên cứu phải dựa trên lập luận chặt chẽ.",
+            "Bài viết này cũng thừa nhận phạm vi mẫu có một số hạn chế.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Nghiên cứu học thuật chuyên sâu” là gì?",
+          "options": [
+            "鉴于…有必要… nêu sự cần thiết",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-03",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Chính sách công và quản trị",
+      "introduction": "Phân tích chính sách, thực thi, giám sát và tác động xã hội.",
+      "grammarNotes": [
+        "就…而言 nêu phạm vi đánh giá; 既要…又要… cân bằng nhiều mục tiêu."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "治理",
+          "pinyin": "zhìlǐ",
+          "meaningVi": "quản trị"
+        },
+        {
+          "hanzi": "政策",
+          "pinyin": "zhèngcè",
+          "meaningVi": "chính sách"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "监督",
+          "pinyin": "jiāndū",
+          "meaningVi": "giám sát"
+        },
+        {
+          "hanzi": "问责",
+          "pinyin": "wènzé",
+          "meaningVi": "trách nhiệm giải trình"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "政策能否奏效，关键在于执行机制。",
+          "pinyin": "Zhèngcè néngfǒu zòuxiào, guānjiàn zàiyú zhíxíng jīzhì.",
+          "meaningVi": "Chính sách có hiệu quả hay không, mấu chốt nằm ở cơ chế thực thi."
+        },
+        {
+          "hanzi": "公共治理既要提高效率，又要保障公平。",
+          "pinyin": "Gōnggòng zhìlǐ jì yào tígāo xiàolǜ, yòu yào bǎozhàng gōngpíng.",
+          "meaningVi": "Quản trị công vừa phải nâng cao hiệu quả vừa phải bảo đảm công bằng."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "治理 có nghĩa là gì?",
+          "options": [
+            "quản trị",
+            "chính sách",
+            "thực thi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 政策?",
+          "options": [
+            "zhèngcè",
+            "zhìlǐ",
+            "zhíxíng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行.",
+          "options": [
+            "thực thi",
+            "quản trị",
+            "chính sách"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “政策能否奏效，关键在于执行机制。” có nghĩa là gì?",
+          "options": [
+            "Chính sách có hiệu quả hay không, mấu chốt nằm ở cơ chế thực thi.",
+            "Quản trị công vừa phải nâng cao hiệu quả vừa phải bảo đảm công bằng.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Chính sách công và quản trị” là gì?",
+          "options": [
+            "就…而言 nêu phạm vi đánh giá",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-04",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Kinh tế vĩ mô và chu kỳ",
+      "introduction": "Diễn giải lạm phát, năng suất, chu kỳ kinh tế và chính sách tài khóa.",
+      "grammarNotes": [
+        "在…背景下 nêu bối cảnh; 由此导致… nối hệ quả."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "宏观",
+          "pinyin": "hóngguān",
+          "meaningVi": "vĩ mô"
+        },
+        {
+          "hanzi": "通货膨胀",
+          "pinyin": "tōnghuò péngzhàng",
+          "meaningVi": "lạm phát"
+        },
+        {
+          "hanzi": "生产率",
+          "pinyin": "shēngchǎnlǜ",
+          "meaningVi": "năng suất"
+        },
+        {
+          "hanzi": "衰退",
+          "pinyin": "shuāituì",
+          "meaningVi": "suy thoái"
+        },
+        {
+          "hanzi": "财政",
+          "pinyin": "cáizhèng",
+          "meaningVi": "tài chính công"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "通货膨胀会削弱居民的实际购买力。",
+          "pinyin": "Tōnghuò péngzhàng huì xuēruò jūmín de shíjì gòumǎilì.",
+          "meaningVi": "Lạm phát làm suy giảm sức mua thực tế của người dân."
+        },
+        {
+          "hanzi": "生产率持续提高，有助于推动长期增长。",
+          "pinyin": "Shēngchǎnlǜ chíxù tígāo, yǒuzhù yú tuīdòng chángqī zēngzhǎng.",
+          "meaningVi": "Năng suất tăng liên tục giúp thúc đẩy tăng trưởng dài hạn."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "宏观 có nghĩa là gì?",
+          "options": [
+            "vĩ mô",
+            "lạm phát",
+            "năng suất"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 通货膨胀?",
+          "options": [
+            "tōnghuò péngzhàng",
+            "hóngguān",
+            "shēngchǎnlǜ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 生产率.",
+          "options": [
+            "năng suất",
+            "vĩ mô",
+            "lạm phát"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “通货膨胀会削弱居民的实际购买力。” có nghĩa là gì?",
+          "options": [
+            "Lạm phát làm suy giảm sức mua thực tế của người dân.",
+            "Năng suất tăng liên tục giúp thúc đẩy tăng trưởng dài hạn.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Kinh tế vĩ mô và chu kỳ” là gì?",
+          "options": [
+            "在…背景下 nêu bối cảnh",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-05",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Địa chính trị và ngoại giao",
+      "introduction": "Trình bày lợi ích quốc gia, đối thoại và hợp tác đa phương.",
+      "grammarNotes": [
+        "基于共同利益 nêu nền tảng; 在…框架内 giới hạn phạm vi hợp tác."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "地缘政治",
+          "pinyin": "dìyuán zhèngzhì",
+          "meaningVi": "địa chính trị"
+        },
+        {
+          "hanzi": "外交",
+          "pinyin": "wàijiāo",
+          "meaningVi": "ngoại giao"
+        },
+        {
+          "hanzi": "主权",
+          "pinyin": "zhǔquán",
+          "meaningVi": "chủ quyền"
+        },
+        {
+          "hanzi": "多边",
+          "pinyin": "duōbiān",
+          "meaningVi": "đa phương"
+        },
+        {
+          "hanzi": "协定",
+          "pinyin": "xiédìng",
+          "meaningVi": "hiệp định"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "多边对话有助于缓解地区紧张局势。",
+          "pinyin": "Duōbiān duìhuà yǒuzhù yú huǎnjiě dìqū jǐnzhāng júshì.",
+          "meaningVi": "Đối thoại đa phương giúp giảm căng thẳng khu vực."
+        },
+        {
+          "hanzi": "各方应在国际法框架内解决争端。",
+          "pinyin": "Gèfāng yīng zài guójì fǎ kuàngjià nèi jiějué zhēngduān.",
+          "meaningVi": "Các bên nên giải quyết tranh chấp trong khuôn khổ luật pháp quốc tế."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "地缘政治 có nghĩa là gì?",
+          "options": [
+            "địa chính trị",
+            "ngoại giao",
+            "chủ quyền"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 外交?",
+          "options": [
+            "wàijiāo",
+            "dìyuán zhèngzhì",
+            "zhǔquán"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 主权.",
+          "options": [
+            "chủ quyền",
+            "địa chính trị",
+            "ngoại giao"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “多边对话有助于缓解地区紧张局势。” có nghĩa là gì?",
+          "options": [
+            "Đối thoại đa phương giúp giảm căng thẳng khu vực.",
+            "Các bên nên giải quyết tranh chấp trong khuôn khổ luật pháp quốc tế.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Địa chính trị và ngoại giao” là gì?",
+          "options": [
+            "基于共同利益 nêu nền tảng",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-06",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Đạo đức công nghệ và trí tuệ nhân tạo",
+      "introduction": "Đánh giá thiên lệch thuật toán, trách nhiệm và quản trị công nghệ.",
+      "grammarNotes": [
+        "倘若…则… giả định trang trọng; 不容忽视的是… nhấn mạnh vấn đề."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "算法",
+          "pinyin": "suànfǎ",
+          "meaningVi": "thuật toán"
+        },
+        {
+          "hanzi": "偏见",
+          "pinyin": "piānjiàn",
+          "meaningVi": "thiên kiến"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "tính minh bạch"
+        },
+        {
+          "hanzi": "伦理",
+          "pinyin": "lúnlǐ",
+          "meaningVi": "đạo đức"
+        },
+        {
+          "hanzi": "责任归属",
+          "pinyin": "zérèn guīshǔ",
+          "meaningVi": "quy trách nhiệm"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "算法偏见可能加剧社会不平等。",
+          "pinyin": "Suànfǎ piānjiàn kěnéng jiājù shèhuì bù píngděng.",
+          "meaningVi": "Thiên kiến thuật toán có thể làm trầm trọng thêm bất bình đẳng xã hội."
+        },
+        {
+          "hanzi": "技术创新必须与伦理规范相协调。",
+          "pinyin": "Jìshù chuàngxīn bìxū yǔ lúnlǐ guīfàn xiāng xiétiáo.",
+          "meaningVi": "Đổi mới công nghệ phải hài hòa với chuẩn mực đạo đức."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "算法 có nghĩa là gì?",
+          "options": [
+            "thuật toán",
+            "thiên kiến",
+            "tính minh bạch"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 偏见?",
+          "options": [
+            "piānjiàn",
+            "suànfǎ",
+            "tòumíngdù"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "tính minh bạch",
+            "thuật toán",
+            "thiên kiến"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “算法偏见可能加剧社会不平等。” có nghĩa là gì?",
+          "options": [
+            "Thiên kiến thuật toán có thể làm trầm trọng thêm bất bình đẳng xã hội.",
+            "Đổi mới công nghệ phải hài hòa với chuẩn mực đạo đức.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Đạo đức công nghệ và trí tuệ nhân tạo” là gì?",
+          "options": [
+            "倘若…则… giả định trang trọng",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-07",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Biến đổi khí hậu và chuyển dịch năng lượng",
+      "introduction": "Phân tích giảm phát thải, thích ứng khí hậu và chuyển đổi năng lượng.",
+      "grammarNotes": [
+        "在…的推动下 nêu động lực; 归根结底… tổng kết nguyên nhân cốt lõi."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "碳中和",
+          "pinyin": "tàn zhōnghé",
+          "meaningVi": "trung hòa carbon"
+        },
+        {
+          "hanzi": "转型",
+          "pinyin": "zhuǎnxíng",
+          "meaningVi": "chuyển đổi"
+        },
+        {
+          "hanzi": "可再生",
+          "pinyin": "kě zàishēng",
+          "meaningVi": "tái tạo được"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích ứng"
+        },
+        {
+          "hanzi": "减排",
+          "pinyin": "jiǎnpái",
+          "meaningVi": "cắt giảm phát thải"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "能源转型离不开技术进步和制度支持。",
+          "pinyin": "Néngyuán zhuǎnxíng líbukāi jìshù jìnbù hé zhìdù zhīchí.",
+          "meaningVi": "Chuyển đổi năng lượng không thể thiếu tiến bộ công nghệ và hỗ trợ thể chế."
+        },
+        {
+          "hanzi": "实现碳中和需要长期而系统的努力。",
+          "pinyin": "Shíxiàn tàn zhōnghé xūyào chángqī ér xìtǒng de nǔlì.",
+          "meaningVi": "Đạt trung hòa carbon cần nỗ lực dài hạn và có hệ thống."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "碳中和 có nghĩa là gì?",
+          "options": [
+            "trung hòa carbon",
+            "chuyển đổi",
+            "tái tạo được"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 转型?",
+          "options": [
+            "zhuǎnxíng",
+            "tàn zhōnghé",
+            "kě zàishēng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可再生.",
+          "options": [
+            "tái tạo được",
+            "trung hòa carbon",
+            "chuyển đổi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “能源转型离不开技术进步和制度支持。” có nghĩa là gì?",
+          "options": [
+            "Chuyển đổi năng lượng không thể thiếu tiến bộ công nghệ và hỗ trợ thể chế.",
+            "Đạt trung hòa carbon cần nỗ lực dài hạn và có hệ thống.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Biến đổi khí hậu và chuyển dịch năng lượng” là gì?",
+          "options": [
+            "在…的推动下 nêu động lực",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-08",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Nhân khẩu học và già hóa dân số",
+      "introduction": "Bàn về cơ cấu dân số, già hóa, di cư và hệ thống an sinh.",
+      "grammarNotes": [
+        "随着…加剧 nêu xu hướng; 不仅取决于…还取决于… phân tích nhiều yếu tố."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "人口结构",
+          "pinyin": "rénkǒu jiégòu",
+          "meaningVi": "cơ cấu dân số"
+        },
+        {
+          "hanzi": "老龄化",
+          "pinyin": "lǎolínghuà",
+          "meaningVi": "già hóa"
+        },
+        {
+          "hanzi": "生育率",
+          "pinyin": "shēngyùlǜ",
+          "meaningVi": "tỷ suất sinh"
+        },
+        {
+          "hanzi": "迁徙",
+          "pinyin": "qiānxǐ",
+          "meaningVi": "di cư"
+        },
+        {
+          "hanzi": "社会保障",
+          "pinyin": "shèhuì bǎozhàng",
+          "meaningVi": "an sinh xã hội"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "人口老龄化给社会保障体系带来压力。",
+          "pinyin": "Rénkǒu lǎolínghuà gěi shèhuì bǎozhàng tǐxì dàilái yālì.",
+          "meaningVi": "Già hóa dân số tạo áp lực lên hệ thống an sinh xã hội."
+        },
+        {
+          "hanzi": "人口政策的效果不仅取决于经济条件，还取决于公共服务。",
+          "pinyin": "Rénkǒu zhèngcè de xiàoguǒ bùjǐn qǔjué yú jīngjì tiáojiàn, hái qǔjué yú gōnggòng fúwù.",
+          "meaningVi": "Hiệu quả chính sách dân số không chỉ phụ thuộc điều kiện kinh tế mà còn phụ thuộc dịch vụ công."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "人口结构 có nghĩa là gì?",
+          "options": [
+            "cơ cấu dân số",
+            "già hóa",
+            "tỷ suất sinh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 老龄化?",
+          "options": [
+            "lǎolínghuà",
+            "rénkǒu jiégòu",
+            "shēngyùlǜ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 生育率.",
+          "options": [
+            "tỷ suất sinh",
+            "cơ cấu dân số",
+            "già hóa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “人口老龄化给社会保障体系带来压力。” có nghĩa là gì?",
+          "options": [
+            "Già hóa dân số tạo áp lực lên hệ thống an sinh xã hội.",
+            "Hiệu quả chính sách dân số không chỉ phụ thuộc điều kiện kinh tế mà còn phụ thuộc dịch vụ công.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Nhân khẩu học và già hóa dân số” là gì?",
+          "options": [
+            "随着…加剧 nêu xu hướng",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-09",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Văn học và phân tích diễn ngôn",
+      "introduction": "Phân tích biểu tượng, giọng kể và bối cảnh trong văn bản.",
+      "grammarNotes": [
+        "借助…揭示… nêu phương tiện làm sáng tỏ; 从某种意义上说… đưa nhận định có giới hạn."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "叙事",
+          "pinyin": "xùshì",
+          "meaningVi": "tự sự"
+        },
+        {
+          "hanzi": "隐喻",
+          "pinyin": "yǐnyù",
+          "meaningVi": "ẩn dụ"
+        },
+        {
+          "hanzi": "象征",
+          "pinyin": "xiàngzhēng",
+          "meaningVi": "biểu tượng"
+        },
+        {
+          "hanzi": "语境",
+          "pinyin": "yǔjìng",
+          "meaningVi": "ngữ cảnh"
+        },
+        {
+          "hanzi": "解读",
+          "pinyin": "jiědú",
+          "meaningVi": "diễn giải"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "作者借助象征手法揭示人物的内心冲突。",
+          "pinyin": "Zuòzhě jièzhù xiàngzhēng shǒufǎ jiēshì rénwù de nèixīn chōngtū.",
+          "meaningVi": "Tác giả dùng thủ pháp biểu tượng để làm rõ xung đột nội tâm nhân vật."
+        },
+        {
+          "hanzi": "脱离语境，很难准确解读这句话。",
+          "pinyin": "Tuōlí yǔjìng, hěn nán zhǔnquè jiědú zhè jù huà.",
+          "meaningVi": "Tách khỏi ngữ cảnh thì khó diễn giải chính xác câu này."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "叙事 có nghĩa là gì?",
+          "options": [
+            "tự sự",
+            "ẩn dụ",
+            "biểu tượng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 隐喻?",
+          "options": [
+            "yǐnyù",
+            "xùshì",
+            "xiàngzhēng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 象征.",
+          "options": [
+            "biểu tượng",
+            "tự sự",
+            "ẩn dụ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “作者借助象征手法揭示人物的内心冲突。” có nghĩa là gì?",
+          "options": [
+            "Tác giả dùng thủ pháp biểu tượng để làm rõ xung đột nội tâm nhân vật.",
+            "Tách khỏi ngữ cảnh thì khó diễn giải chính xác câu này.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Văn học và phân tích diễn ngôn” là gì?",
+          "options": [
+            "借助…揭示… nêu phương tiện làm sáng tỏ",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-10",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Quản trị rủi ro và khủng hoảng",
+      "introduction": "Xây dựng kịch bản, đánh giá mức độ ảnh hưởng và phản ứng khẩn cấp.",
+      "grammarNotes": [
+        "一旦…必须… nêu hành động bắt buộc; 防患于未然 nhấn mạnh phòng ngừa."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "预警",
+          "pinyin": "yùjǐng",
+          "meaningVi": "cảnh báo sớm"
+        },
+        {
+          "hanzi": "危机",
+          "pinyin": "wēijī",
+          "meaningVi": "khủng hoảng"
+        },
+        {
+          "hanzi": "应急",
+          "pinyin": "yìngjí",
+          "meaningVi": "ứng phó khẩn cấp"
+        },
+        {
+          "hanzi": "损失",
+          "pinyin": "sǔnshī",
+          "meaningVi": "tổn thất"
+        },
+        {
+          "hanzi": "预案",
+          "pinyin": "yù'àn",
+          "meaningVi": "phương án dự phòng"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "完善预警机制有助于防患于未然。",
+          "pinyin": "Wánshàn yùjǐng jīzhì yǒuzhù yú fánghuàn yú wèirán.",
+          "meaningVi": "Hoàn thiện cơ chế cảnh báo giúp phòng ngừa rủi ro từ sớm."
+        },
+        {
+          "hanzi": "危机发生后，应按照应急预案采取行动。",
+          "pinyin": "Wēijī fāshēng hòu, yīng ànzhào yìngjí yù'àn cǎiqǔ xíngdòng.",
+          "meaningVi": "Sau khi khủng hoảng xảy ra, cần hành động theo phương án ứng phó khẩn cấp."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "预警 có nghĩa là gì?",
+          "options": [
+            "cảnh báo sớm",
+            "khủng hoảng",
+            "ứng phó khẩn cấp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 危机?",
+          "options": [
+            "wēijī",
+            "yùjǐng",
+            "yìngjí"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 应急.",
+          "options": [
+            "ứng phó khẩn cấp",
+            "cảnh báo sớm",
+            "khủng hoảng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “完善预警机制有助于防患于未然。” có nghĩa là gì?",
+          "options": [
+            "Hoàn thiện cơ chế cảnh báo giúp phòng ngừa rủi ro từ sớm.",
+            "Sau khi khủng hoảng xảy ra, cần hành động theo phương án ứng phó khẩn cấp.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Quản trị rủi ro và khủng hoảng” là gì?",
+          "options": [
+            "一旦…必须… nêu hành động bắt buộc",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-11",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Bất bình đẳng và công bằng xã hội",
+      "introduction": "Phân tích chênh lệch cơ hội, phân phối nguồn lực và chính sách công bằng.",
+      "grammarNotes": [
+        "相较于… nêu đối chiếu; 关键不在于…而在于… điều chỉnh trọng tâm tranh luận."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "不平等",
+          "pinyin": "bù píngděng",
+          "meaningVi": "bất bình đẳng"
+        },
+        {
+          "hanzi": "分配",
+          "pinyin": "fēnpèi",
+          "meaningVi": "phân phối"
+        },
+        {
+          "hanzi": "阶层",
+          "pinyin": "jiēcéng",
+          "meaningVi": "tầng lớp"
+        },
+        {
+          "hanzi": "公平",
+          "pinyin": "gōngpíng",
+          "meaningVi": "công bằng"
+        },
+        {
+          "hanzi": "机会",
+          "pinyin": "jīhuì",
+          "meaningVi": "cơ hội"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "机会公平是社会流动的重要基础。",
+          "pinyin": "Jīhuì gōngpíng shì shèhuì liúdòng de zhòngyào jīchǔ.",
+          "meaningVi": "Công bằng cơ hội là nền tảng quan trọng của dịch chuyển xã hội."
+        },
+        {
+          "hanzi": "问题的关键不在于结果完全相同，而在于机会是否公平。",
+          "pinyin": "Wèntí de guānjiàn bú zàiyú jiéguǒ wánquán xiāngtóng, ér zàiyú jīhuì shìfǒu gōngpíng.",
+          "meaningVi": "Mấu chốt không phải kết quả hoàn toàn giống nhau mà là cơ hội có công bằng hay không."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "不平等 có nghĩa là gì?",
+          "options": [
+            "bất bình đẳng",
+            "phân phối",
+            "tầng lớp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 分配?",
+          "options": [
+            "fēnpèi",
+            "bù píngděng",
+            "jiēcéng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 阶层.",
+          "options": [
+            "tầng lớp",
+            "bất bình đẳng",
+            "phân phối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “机会公平是社会流动的重要基础。” có nghĩa là gì?",
+          "options": [
+            "Công bằng cơ hội là nền tảng quan trọng của dịch chuyển xã hội.",
+            "Mấu chốt không phải kết quả hoàn toàn giống nhau mà là cơ hội có công bằng hay không.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Bất bình đẳng và công bằng xã hội” là gì?",
+          "options": [
+            "相较于… nêu đối chiếu",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-12",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Đổi mới tổ chức và chuyển đổi số",
+      "introduction": "Phân tích thay đổi mô hình vận hành và năng lực thích ứng của tổ chức.",
+      "grammarNotes": [
+        "以…为契机 nắm cơ hội; 从根本上… diễn tả thay đổi tận gốc."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "数字化",
+          "pinyin": "shùzìhuà",
+          "meaningVi": "số hóa"
+        },
+        {
+          "hanzi": "转型",
+          "pinyin": "zhuǎnxíng",
+          "meaningVi": "chuyển đổi"
+        },
+        {
+          "hanzi": "架构",
+          "pinyin": "jiàgòu",
+          "meaningVi": "kiến trúc / cấu trúc"
+        },
+        {
+          "hanzi": "协同",
+          "pinyin": "xiétóng",
+          "meaningVi": "phối hợp"
+        },
+        {
+          "hanzi": "适配",
+          "pinyin": "shìpèi",
+          "meaningVi": "thích ứng / tương thích"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "企业应以数字化转型为契机，重构业务流程。",
+          "pinyin": "Qǐyè yīng yǐ shùzìhuà zhuǎnxíng wéi qìjī, chónggòu yèwù liúchéng.",
+          "meaningVi": "Doanh nghiệp nên tận dụng chuyển đổi số làm cơ hội tái cấu trúc quy trình kinh doanh."
+        },
+        {
+          "hanzi": "只有组织架构与战略相适配，改革才能持续。",
+          "pinyin": "Zhǐyǒu zǔzhī jiàgòu yǔ zhànlüè xiāng shìpèi, gǎigé cái néng chíxù.",
+          "meaningVi": "Chỉ khi cơ cấu tổ chức tương thích với chiến lược thì cải cách mới có thể duy trì."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "数字化 có nghĩa là gì?",
+          "options": [
+            "số hóa",
+            "chuyển đổi",
+            "kiến trúc / cấu trúc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 转型?",
+          "options": [
+            "zhuǎnxíng",
+            "shùzìhuà",
+            "jiàgòu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 架构.",
+          "options": [
+            "kiến trúc / cấu trúc",
+            "số hóa",
+            "chuyển đổi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “企业应以数字化转型为契机，重构业务流程。” có nghĩa là gì?",
+          "options": [
+            "Doanh nghiệp nên tận dụng chuyển đổi số làm cơ hội tái cấu trúc quy trình kinh doanh.",
+            "Chỉ khi cơ cấu tổ chức tương thích với chiến lược thì cải cách mới có thể duy trì.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Đổi mới tổ chức và chuyển đổi số” là gì?",
+          "options": [
+            "以…为契机 nắm cơ hội",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-13",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Đàm phán đa văn hóa",
+      "introduction": "Xử lý khác biệt giao tiếp, kỳ vọng và phong cách thương lượng quốc tế.",
+      "grammarNotes": [
+        "考虑到…因素 nêu yếu tố cần cân nhắc; 在尊重差异的前提下… đặt điều kiện nền."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "跨文化",
+          "pinyin": "kuà wénhuà",
+          "meaningVi": "xuyên văn hóa"
+        },
+        {
+          "hanzi": "误解",
+          "pinyin": "wùjiě",
+          "meaningVi": "hiểu sai"
+        },
+        {
+          "hanzi": "期待",
+          "pinyin": "qīdài",
+          "meaningVi": "kỳ vọng"
+        },
+        {
+          "hanzi": "协商",
+          "pinyin": "xiéshāng",
+          "meaningVi": "thương lượng"
+        },
+        {
+          "hanzi": "共识",
+          "pinyin": "gòngshí",
+          "meaningVi": "đồng thuận"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "跨文化合作需要充分理解彼此的沟通习惯。",
+          "pinyin": "Kuà wénhuà hézuò xūyào chōngfèn lǐjiě bǐcǐ de gōutōng xíguàn.",
+          "meaningVi": "Hợp tác xuyên văn hóa cần hiểu đầy đủ thói quen giao tiếp của nhau."
+        },
+        {
+          "hanzi": "在尊重差异的前提下，双方逐渐形成共识。",
+          "pinyin": "Zài zūnzhòng chāyì de qiántí xià, shuāngfāng zhújiàn xíngchéng gòngshí.",
+          "meaningVi": "Trên cơ sở tôn trọng khác biệt, hai bên dần hình thành đồng thuận."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "跨文化 có nghĩa là gì?",
+          "options": [
+            "xuyên văn hóa",
+            "hiểu sai",
+            "kỳ vọng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 误解?",
+          "options": [
+            "wùjiě",
+            "kuà wénhuà",
+            "qīdài"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 期待.",
+          "options": [
+            "kỳ vọng",
+            "xuyên văn hóa",
+            "hiểu sai"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “跨文化合作需要充分理解彼此的沟通习惯。” có nghĩa là gì?",
+          "options": [
+            "Hợp tác xuyên văn hóa cần hiểu đầy đủ thói quen giao tiếp của nhau.",
+            "Trên cơ sở tôn trọng khác biệt, hai bên dần hình thành đồng thuận.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Đàm phán đa văn hóa” là gì?",
+          "options": [
+            "考虑到…因素 nêu yếu tố cần cân nhắc",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-14",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "An ninh mạng và dữ liệu",
+      "introduction": "Thảo luận mã hóa, rò rỉ dữ liệu và trách nhiệm bảo mật.",
+      "grammarNotes": [
+        "一旦发生…应当… hướng dẫn ứng phó; 从源头上… nhấn mạnh xử lý gốc rễ."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "网络安全",
+          "pinyin": "wǎngluò ānquán",
+          "meaningVi": "an ninh mạng"
+        },
+        {
+          "hanzi": "加密",
+          "pinyin": "jiāmì",
+          "meaningVi": "mã hóa"
+        },
+        {
+          "hanzi": "泄露",
+          "pinyin": "xièlòu",
+          "meaningVi": "rò rỉ"
+        },
+        {
+          "hanzi": "漏洞",
+          "pinyin": "lòudòng",
+          "meaningVi": "lỗ hổng"
+        },
+        {
+          "hanzi": "防护",
+          "pinyin": "fánghù",
+          "meaningVi": "bảo vệ"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "数据加密是保护隐私的重要手段。",
+          "pinyin": "Shùjù jiāmì shì bǎohù yǐnsī de zhòngyào shǒuduàn.",
+          "meaningVi": "Mã hóa dữ liệu là phương thức quan trọng để bảo vệ quyền riêng tư."
+        },
+        {
+          "hanzi": "发现系统漏洞后，应立即采取防护措施。",
+          "pinyin": "Fāxiàn xìtǒng lòudòng hòu, yīng lìjí cǎiqǔ fánghù cuòshī.",
+          "meaningVi": "Sau khi phát hiện lỗ hổng hệ thống, cần lập tức áp dụng biện pháp bảo vệ."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "网络安全 có nghĩa là gì?",
+          "options": [
+            "an ninh mạng",
+            "mã hóa",
+            "rò rỉ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 加密?",
+          "options": [
+            "jiāmì",
+            "wǎngluò ānquán",
+            "xièlòu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 泄露.",
+          "options": [
+            "rò rỉ",
+            "an ninh mạng",
+            "mã hóa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “数据加密是保护隐私的重要手段。” có nghĩa là gì?",
+          "options": [
+            "Mã hóa dữ liệu là phương thức quan trọng để bảo vệ quyền riêng tư.",
+            "Sau khi phát hiện lỗ hổng hệ thống, cần lập tức áp dụng biện pháp bảo vệ.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “An ninh mạng và dữ liệu” là gì?",
+          "options": [
+            "一旦发生…应当… hướng dẫn ứng phó",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-15",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Y học, bằng chứng và chính sách sức khỏe",
+      "introduction": "Đánh giá bằng chứng y khoa, hiệu quả điều trị và chính sách phòng bệnh.",
+      "grammarNotes": [
+        "以证据为依据 nhấn mạnh bằng chứng; 并非…而是… sửa lại nhận định sai."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "临床",
+          "pinyin": "línchuáng",
+          "meaningVi": "lâm sàng"
+        },
+        {
+          "hanzi": "疗效",
+          "pinyin": "liáoxiào",
+          "meaningVi": "hiệu quả điều trị"
+        },
+        {
+          "hanzi": "证据",
+          "pinyin": "zhèngjù",
+          "meaningVi": "bằng chứng"
+        },
+        {
+          "hanzi": "干预",
+          "pinyin": "gānyù",
+          "meaningVi": "can thiệp"
+        },
+        {
+          "hanzi": "公共卫生",
+          "pinyin": "gōnggòng wèishēng",
+          "meaningVi": "y tế công cộng"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "医疗决策应当以可靠的临床证据为依据。",
+          "pinyin": "Yīliáo juécè yīngdāng yǐ kěkào de línchuáng zhèngjù wéi yījù.",
+          "meaningVi": "Quyết định y tế nên dựa trên bằng chứng lâm sàng đáng tin cậy."
+        },
+        {
+          "hanzi": "公共卫生政策并非只关注治疗，而是更重视预防。",
+          "pinyin": "Gōnggòng wèishēng zhèngcè bìngfēi zhǐ guānzhù zhìliáo, ér shì gèng zhòngshì yùfáng.",
+          "meaningVi": "Chính sách y tế công cộng không chỉ quan tâm điều trị mà còn chú trọng phòng ngừa hơn."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "临床 có nghĩa là gì?",
+          "options": [
+            "lâm sàng",
+            "hiệu quả điều trị",
+            "bằng chứng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 疗效?",
+          "options": [
+            "liáoxiào",
+            "línchuáng",
+            "zhèngjù"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 证据.",
+          "options": [
+            "bằng chứng",
+            "lâm sàng",
+            "hiệu quả điều trị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “医疗决策应当以可靠的临床证据为依据。” có nghĩa là gì?",
+          "options": [
+            "Quyết định y tế nên dựa trên bằng chứng lâm sàng đáng tin cậy.",
+            "Chính sách y tế công cộng không chỉ quan tâm điều trị mà còn chú trọng phòng ngừa hơn.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Y học, bằng chứng và chính sách sức khỏe” là gì?",
+          "options": [
+            "以证据为依据 nhấn mạnh bằng chứng",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-16",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Giáo dục đại học và học thuật",
+      "introduction": "Trình bày học thuật, công bố nghiên cứu và liêm chính học thuật.",
+      "grammarNotes": [
+        "鉴于…有必要重新审视… nêu lý do xem xét lại; 不仅限于… còn vượt khỏi phạm vi."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "学术",
+          "pinyin": "xuéshù",
+          "meaningVi": "học thuật"
+        },
+        {
+          "hanzi": "论文",
+          "pinyin": "lùnwén",
+          "meaningVi": "luận văn / bài nghiên cứu"
+        },
+        {
+          "hanzi": "引用",
+          "pinyin": "yǐnyòng",
+          "meaningVi": "trích dẫn"
+        },
+        {
+          "hanzi": "原创",
+          "pinyin": "yuánchuàng",
+          "meaningVi": "nguyên bản"
+        },
+        {
+          "hanzi": "诚信",
+          "pinyin": "chéngxìn",
+          "meaningVi": "liêm chính"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "学术写作必须准确引用相关文献。",
+          "pinyin": "Xuéshù xiězuò bìxū zhǔnquè yǐnyòng xiāngguān wénxiàn.",
+          "meaningVi": "Viết học thuật phải trích dẫn chính xác tài liệu liên quan."
+        },
+        {
+          "hanzi": "学术诚信不仅限于避免抄袭，还包括如实报告结果。",
+          "pinyin": "Xuéshù chéngxìn bùjǐn xiànyú bìmiǎn chāoxí, hái bāokuò rúshí bàogào jiéguǒ.",
+          "meaningVi": "Liêm chính học thuật không chỉ là tránh đạo văn mà còn bao gồm báo cáo trung thực kết quả."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "学术 có nghĩa là gì?",
+          "options": [
+            "học thuật",
+            "luận văn / bài nghiên cứu",
+            "trích dẫn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 论文?",
+          "options": [
+            "lùnwén",
+            "xuéshù",
+            "yǐnyòng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 引用.",
+          "options": [
+            "trích dẫn",
+            "học thuật",
+            "luận văn / bài nghiên cứu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “学术写作必须准确引用相关文献。” có nghĩa là gì?",
+          "options": [
+            "Viết học thuật phải trích dẫn chính xác tài liệu liên quan.",
+            "Liêm chính học thuật không chỉ là tránh đạo văn mà còn bao gồm báo cáo trung thực kết quả.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Giáo dục đại học và học thuật” là gì?",
+          "options": [
+            "鉴于…有必要重新审视… nêu lý do xem xét lại",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-17",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Nghệ thuật diễn đạt và hùng biện",
+      "introduction": "Tổ chức diễn ngôn, nhấn mạnh luận điểm và phản biện lập luận.",
+      "grammarNotes": [
+        "毋庸置疑 dẫn nhận định chắc chắn; 反过来看 chuyển sang góc nhìn đối lập."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "修辞",
+          "pinyin": "xiūcí",
+          "meaningVi": "tu từ"
+        },
+        {
+          "hanzi": "论述",
+          "pinyin": "lùnshù",
+          "meaningVi": "trình bày luận điểm"
+        },
+        {
+          "hanzi": "强调",
+          "pinyin": "qiángdiào",
+          "meaningVi": "nhấn mạnh"
+        },
+        {
+          "hanzi": "反驳",
+          "pinyin": "fǎnbó",
+          "meaningVi": "phản bác"
+        },
+        {
+          "hanzi": "措辞",
+          "pinyin": "cuòcí",
+          "meaningVi": "cách dùng từ"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "准确的措辞能够增强论述的说服力。",
+          "pinyin": "Zhǔnquè de cuòcí nénggòu zēngqiáng lùnshù de shuōfúlì.",
+          "meaningVi": "Cách dùng từ chính xác có thể tăng sức thuyết phục của lập luận."
+        },
+        {
+          "hanzi": "反过来看，这一观点也存在值得讨论的局限。",
+          "pinyin": "Fǎnguòlái kàn, zhè yì guāndiǎn yě cúnzài zhídé tǎolùn de júxiàn.",
+          "meaningVi": "Nhìn theo chiều ngược lại, quan điểm này cũng có hạn chế đáng bàn."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "修辞 có nghĩa là gì?",
+          "options": [
+            "tu từ",
+            "trình bày luận điểm",
+            "nhấn mạnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 论述?",
+          "options": [
+            "lùnshù",
+            "xiūcí",
+            "qiángdiào"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 强调.",
+          "options": [
+            "nhấn mạnh",
+            "tu từ",
+            "trình bày luận điểm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “准确的措辞能够增强论述的说服力。” có nghĩa là gì?",
+          "options": [
+            "Cách dùng từ chính xác có thể tăng sức thuyết phục của lập luận.",
+            "Nhìn theo chiều ngược lại, quan điểm này cũng có hạn chế đáng bàn.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Nghệ thuật diễn đạt và hùng biện” là gì?",
+          "options": [
+            "毋庸置疑 dẫn nhận định chắc chắn",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-18",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Tổng hợp và bảo vệ luận điểm HSK 6",
+      "introduction": "Kết hợp khái niệm, bằng chứng, phản biện và kết luận trong diễn đạt học thuật.",
+      "grammarNotes": [
+        "综上所述 tổng kết; 归纳起来 khái quát; 既…又… cân bằng nhiều luận điểm."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "综上所述",
+          "pinyin": "zōngshàng suǒshù",
+          "meaningVi": "tóm lại"
+        },
+        {
+          "hanzi": "归纳",
+          "pinyin": "guīnà",
+          "meaningVi": "quy nạp / khái quát"
+        },
+        {
+          "hanzi": "论据",
+          "pinyin": "lùnjù",
+          "meaningVi": "luận cứ"
+        },
+        {
+          "hanzi": "推论",
+          "pinyin": "tuīlùn",
+          "meaningVi": "suy luận"
+        },
+        {
+          "hanzi": "立论",
+          "pinyin": "lìlùn",
+          "meaningVi": "lập luận / nêu luận đề"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "综上所述，结论仍需更多证据支持。",
+          "pinyin": "Zōngshàng suǒshù, jiélùn réng xū gèng duō zhèngjù zhīchí.",
+          "meaningVi": "Tóm lại, kết luận vẫn cần thêm bằng chứng hỗ trợ."
+        },
+        {
+          "hanzi": "严密的论证既要有充分论据，又要避免逻辑跳跃。",
+          "pinyin": "Yánmì de lùnzhèng jì yào yǒu chōngfèn lùnjù, yòu yào bìmiǎn luójí tiàoyuè.",
+          "meaningVi": "Lập luận chặt chẽ vừa cần luận cứ đầy đủ vừa phải tránh bước nhảy logic."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "综上所述 có nghĩa là gì?",
+          "options": [
+            "tóm lại",
+            "quy nạp / khái quát",
+            "luận cứ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 归纳?",
+          "options": [
+            "guīnà",
+            "zōngshàng suǒshù",
+            "lùnjù"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 论据.",
+          "options": [
+            "luận cứ",
+            "tóm lại",
+            "quy nạp / khái quát"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “综上所述，结论仍需更多证据支持。” có nghĩa là gì?",
+          "options": [
+            "Tóm lại, kết luận vẫn cần thêm bằng chứng hỗ trợ.",
+            "Lập luận chặt chẽ vừa cần luận cứ đầy đủ vừa phải tránh bước nhảy logic.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc trọng tâm của bài “Tổng hợp và bảo vệ luận điểm HSK 6” là gì?",
+          "options": [
+            "综上所述 tổng kết",
+            "Câu hỏi lựa chọn với 还是",
+            "Cấu trúc 是 + danh từ"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-19",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Phương pháp luận liên ngành",
+      "introduction": "Kết hợp góc nhìn nhiều lĩnh vực để phân tích vấn đề phức hợp.",
+      "grammarNotes": [
+        "从…维度切入 nêu phương diện tiếp cận; 不能简单地将…等同于… cảnh báo đánh đồng khái niệm."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "跨学科",
+          "pinyin": "kuà xuékē",
+          "meaningVi": "liên ngành"
+        },
+        {
+          "hanzi": "维度",
+          "pinyin": "wéidù",
+          "meaningVi": "chiều / phương diện"
+        },
+        {
+          "hanzi": "框架",
+          "pinyin": "kuàngjià",
+          "meaningVi": "khung lý thuyết"
+        },
+        {
+          "hanzi": "整合",
+          "pinyin": "zhěnghé",
+          "meaningVi": "tích hợp"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "跨学科研究有助于理解问题的复杂性。",
+          "pinyin": "Kuà xuékē yánjiū yǒuzhù yú lǐjiě wèntí de fùzáxìng.",
+          "meaningVi": "Nghiên cứu liên ngành giúp hiểu tính phức hợp của vấn đề."
+        },
+        {
+          "hanzi": "不能简单地将相关性等同于因果关系。",
+          "pinyin": "Bù néng jiǎndān de jiāng xiāngguānxìng děngtóng yú yīnguǒ guānxì.",
+          "meaningVi": "Không thể đơn giản đánh đồng tương quan với quan hệ nhân quả."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "跨学科 có nghĩa là gì?",
+          "options": [
+            "liên ngành",
+            "chiều / phương diện",
+            "khung lý thuyết"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 维度?",
+          "options": [
+            "wéidù",
+            "kuà xuékē",
+            "kuàngjià"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 框架.",
+          "options": [
+            "khung lý thuyết",
+            "liên ngành",
+            "chiều / phương diện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “跨学科研究有助于理解问题的复杂性。” có nghĩa là gì?",
+          "options": [
+            "Nghiên cứu liên ngành giúp hiểu tính phức hợp của vấn đề.",
+            "Không thể đơn giản đánh đồng tương quan với quan hệ nhân quả.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Ngữ pháp trọng tâm của bài “Phương pháp luận liên ngành” là gì?",
+          "options": [
+            "从…维度切入",
+            "Câu hỏi với 吗",
+            "Cấu trúc chỉ sở hữu 的"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk6-20",
+      "level": 6,
+      "script": "Hans",
+      "titleVi": "Liêm chính và đạo đức nghiên cứu",
+      "introduction": "Thảo luận tính minh bạch, khả năng tái lập và trách nhiệm của nhà nghiên cứu.",
+      "grammarNotes": [
+        "凡是…都应… khái quát quy tắc; 宁可…也不… thể hiện nguyên tắc không thỏa hiệp."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "可重复性",
+          "pinyin": "kě chóngfùxìng",
+          "meaningVi": "khả năng tái lập"
+        },
+        {
+          "hanzi": "造假",
+          "pinyin": "zàojiǎ",
+          "meaningVi": "làm giả"
+        },
+        {
+          "hanzi": "署名",
+          "pinyin": "shǔmíng",
+          "meaningVi": "ghi tên tác giả"
+        },
+        {
+          "hanzi": "披露",
+          "pinyin": "pīlù",
+          "meaningVi": "công bố / tiết lộ"
+        },
+        {
+          "hanzi": "伦理审查",
+          "pinyin": "lúnlǐ shěnchá",
+          "meaningVi": "thẩm định đạo đức"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "研究人员应如实披露数据和研究过程。",
+          "pinyin": "Yánjiū rényuán yīng rúshí pīlù shùjù hé yánjiū guòchéng.",
+          "meaningVi": "Nhà nghiên cứu cần công bố trung thực dữ liệu và quá trình nghiên cứu."
+        },
+        {
+          "hanzi": "宁可延迟发表，也不能篡改实验结果。",
+          "pinyin": "Nìngkě yánchí fābiǎo, yě bù néng cuàngǎi shíyàn jiéguǒ.",
+          "meaningVi": "Thà trì hoãn công bố còn hơn sửa đổi kết quả thí nghiệm."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "可重复性 có nghĩa là gì?",
+          "options": [
+            "khả năng tái lập",
+            "làm giả",
+            "ghi tên tác giả"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 造假?",
+          "options": [
+            "zàojiǎ",
+            "kě chóngfùxìng",
+            "shǔmíng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 署名.",
+          "options": [
+            "ghi tên tác giả",
+            "khả năng tái lập",
+            "làm giả"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “研究人员应如实披露数据和研究过程。” có nghĩa là gì?",
+          "options": [
+            "Nhà nghiên cứu cần công bố trung thực dữ liệu và quá trình nghiên cứu.",
+            "Thà trì hoãn công bố còn hơn sửa đổi kết quả thí nghiệm.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Ngữ pháp trọng tâm của bài “Liêm chính và đạo đức nghiên cứu” là gì?",
+          "options": [
+            "凡是…都应…",
+            "Câu hỏi với 吗",
+            "Cấu trúc chỉ sở hữu 的"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    }
+  ]
+}

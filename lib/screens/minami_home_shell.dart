@@ -97,7 +97,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               end: Alignment.bottomRight,
             ),
           ),
-          child: const Column(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('MINAMI', style: TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2)),

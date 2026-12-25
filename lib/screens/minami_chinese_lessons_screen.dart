@@ -106,6 +106,7 @@ class _MinamiChineseLessonsScreenState
               ]),
               const SizedBox(height: 14),
               if (_selectedLevel == 1) ...[
+                if (!_curriculumReady) const LinearProgressIndicator(),
                 LinearProgressIndicator(value: progress, minHeight: 8),
                 const SizedBox(height: 8),
                 Text(_progressReady ? 'HSK 1: đã hoàn thành ' + completedInLevel.toString() + '/20 bài' : 'Đang tải tiến độ học…'),
@@ -114,7 +115,7 @@ class _MinamiChineseLessonsScreenState
             ]),
           )),
           const SizedBox(height: 12),
-          if (_selectedLevel == 1)
+          if (_selectedLevel == 1 && _curriculumReady)
             for (final lesson in lessons)
               Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 10), child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -127,7 +128,7 @@ class _MinamiChineseLessonsScreenState
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _openLesson(lesson),
               ))
-          else
+          else if (_selectedLevel != 1)
             for (var index = 0; index < _hskRoadmap[_selectedLevel]!.length; index++)
               Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 8), child: ListTile(
                 leading: CircleAvatar(backgroundColor: const Color(0xFFE8F0F5), child: Text((index + 1).toString(), style: const TextStyle(color: _brand))),

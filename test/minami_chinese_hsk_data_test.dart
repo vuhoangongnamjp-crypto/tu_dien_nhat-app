@@ -110,7 +110,11 @@ void main() {
     await tester.tap(find.text('Bài 1 · Sinh hoạt hằng ngày'));
     await tester.pumpAndSettle();
     expect(find.text('TỪ VỰNG'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('MẪU CÂU'), 250);
+    await tester.pumpAndSettle();
     expect(find.text('MẪU CÂU'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('LUYỆN TẬP'), 250);
+    await tester.pumpAndSettle();
     expect(find.text('LUYỆN TẬP'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.pageBack();

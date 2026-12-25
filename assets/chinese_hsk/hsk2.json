@@ -194,9 +194,9 @@
           "meaningVi": "ngon"
         },
         {
-          "hanzi": "菜单",
-          "pinyin": "càidān",
-          "meaningVi": "thực đơn"
+          "hanzi": "饭馆",
+          "pinyin": "fànguǎn",
+          "meaningVi": "nhà hàng"
         }
       ],
       "examples": [
@@ -206,9 +206,9 @@
           "meaningVi": "Nhân viên ơi, cho tôi một bát mì."
         },
         {
-          "hanzi": "这个菜很好吃。",
-          "pinyin": "Zhège cài hěn hǎochī.",
-          "meaningVi": "Món này rất ngon."
+          "hanzi": "这个饭馆的面条很好吃。",
+          "pinyin": "Zhège fànguǎn de miàntiáo hěn hǎochī.",
+          "meaningVi": "Mì ở nhà hàng này rất ngon."
         }
       ],
       "exercises": [

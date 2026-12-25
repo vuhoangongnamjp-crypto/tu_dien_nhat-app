@@ -172,9 +172,15 @@ class SupabaseSocialService {
   // ==========================================
 
   Future<void> signInWithOAuth(OAuthProvider provider) async {
+    // Keep the current route and campaign parameters so visitors return to
+    // the page they opened from Facebook/TikTok after completing OAuth.
     final redirectUri = kIsWeb
-        ? Uri.parse(Uri.base.origin)
-            .replace(queryParameters: {'minami_social': '1'}).toString()
+        ? Uri.base.replace(
+            queryParameters: {
+              ...Uri.base.queryParameters,
+              'minami_social': '1',
+            },
+          ).toString()
         : null;
 
     await _requireClient.auth.signInWithOAuth(

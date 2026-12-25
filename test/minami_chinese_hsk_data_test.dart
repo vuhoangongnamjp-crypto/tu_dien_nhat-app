@@ -52,8 +52,22 @@ void main() {
     }
   });
 
-  test('HSK 4-6 remain safely empty until their content is authored', () async {
-    for (var level = 4; level <= 6; level++) {
+  test('HSK 4 asset has twenty authored lessons with complete learning data', () async {
+    final records = await MinamiChineseHskLoader.loadLevel(4);
+    expect(records, hasLength(20));
+    expect(records.map((e) => e['id']).toSet(), hasLength(20));
+    for (final record in records) {
+      expect(record['script'], 'Hans');
+      expect(record['level'], 4);
+      expect((record['vocabulary'] as List).length, greaterThanOrEqualTo(5));
+      expect((record['examples'] as List).length, greaterThanOrEqualTo(2));
+      expect((record['exercises'] as List).length, greaterThanOrEqualTo(5));
+      expect(record['grammarNotes'], isNotEmpty);
+    }
+  });
+
+  test('HSK 5-6 remain safely empty until their content is authored', () async {
+    for (var level = 5; level <= 6; level++) {
       expect(await MinamiChineseHskLoader.loadLevel(level), isEmpty);
     }
   });
@@ -76,6 +90,10 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
     await tester.pumpAndSettle();
     expect(find.text('Bài 1 · Chuyển nhà và nơi ở'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 4'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bài 1 · Giao tiếp chuyên nghiệp'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

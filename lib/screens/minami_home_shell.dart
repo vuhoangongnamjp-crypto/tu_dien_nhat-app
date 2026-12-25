@@ -22,6 +22,11 @@ class MinamiHomeShell extends StatefulWidget {
 class _MinamiHomeShellState extends State<MinamiHomeShell> {
   int _selectedIndex = 0;
 
+  void _openDictionary() {
+    TtsReader.stop();
+    Navigator.of(context).pushNamed('/dictionary');
+  }
+
   void _open(Widget page) {
     TtsReader.stop();
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
@@ -108,7 +113,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           title: 'Tra từ điển Nhật – Việt',
           subtitle: 'Kanji, từ vựng, ngữ pháp và JLPT N5–N1',
           color: const Color(0xFF963D43),
-          onTap: () => _open(const MinamiDictionaryScreen(entries: [])),
+          onTap: _openDictionary,
         ),
         _featureCard(
           icon: Icons.translate_rounded,
@@ -129,8 +134,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         const SizedBox(height: 10),
         _featureCard(
           icon: Icons.school_rounded,
-          title: 'Học tiếng Nhật & BJT',
-          subtitle: 'JLPT, tiếng Nhật công việc và đọc hiểu',
+          title: 'Tiếng Nhật JLPT & đọc hiểu',
+          subtitle: 'Mở kho học hiện có; BJT sẽ được bổ sung thành lộ trình riêng',
           color: const Color(0xFF963D43),
           onTap: () => _open(const DokkaiScreen(level: 'N3')),
         ),
@@ -160,7 +165,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
       const Text('Chọn mục tiêu phù hợp. MINAMI sẽ tiếp tục mở rộng bài học và theo dõi tiến bộ theo kỹ năng.'),
       const SizedBox(height: 18),
       _featureCard(icon: Icons.flag_rounded, title: 'JLPT N5–N1', subtitle: 'Từ vựng, Kanji, ngữ pháp và đọc hiểu', color: const Color(0xFF963D43), onTap: () => _open(const MinamiDictionaryScreen(entries: []))),
-      _featureCard(icon: Icons.business_center_rounded, title: 'BJT – tiếng Nhật công việc', subtitle: 'Giao tiếp công sở, email, họp và nghiệp vụ', color: const Color(0xFF76506C), onTap: () => _open(const DokkaiScreen(level: 'N3'))),
+      _featureCard(icon: Icons.business_center_rounded, title: 'BJT – tiếng Nhật công việc', subtitle: 'Định hướng mô-đun công sở; nội dung chuyên biệt đang phát triển', color: const Color(0xFF76506C), onTap: _openDictionary),
       _featureCard(icon: Icons.chat_rounded, title: 'Giao tiếp tiếng Nhật', subtitle: 'Luyện tình huống thực tế tại Nhật', color: const Color(0xFFB56B35), onTap: () => _open(const MinamiVoiceTranslateScreen())),
       _featureCard(icon: Icons.school_rounded, title: 'HSK 1–6', subtitle: 'Lộ trình tiếng Trung theo cấp độ', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseLessonsScreen())),
       _featureCard(icon: Icons.record_voice_over_rounded, title: 'Từ điển Trung – Việt', subtitle: 'Tra cứu và nghe phát âm', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
@@ -193,7 +198,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           IconButton(
             tooltip: 'Tìm kiếm từ điển',
             icon: const Icon(Icons.search_rounded),
-            onPressed: () => _open(const MinamiDictionaryScreen(entries: [])),
+            onPressed: _openDictionary,
           ),
         ],
       ),

@@ -21,6 +21,10 @@ class MinamiHomeShell extends StatefulWidget {
 class _MinamiHomeShellState extends State<MinamiHomeShell> {
   int _selectedIndex = 0;
 
+  void _openRegistration() {
+    Navigator.of(context).pushNamed('/register');
+  }
+
   void _openDictionary() {
     TtsReader.stop();
     Navigator.of(context).pushNamed('/dictionary');
@@ -101,6 +105,21 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               Text('Học ngôn ngữ,\nmở rộng tương lai.', style: TextStyle(color: Colors.white, fontSize: 27, height: 1.15, fontWeight: FontWeight.w800)),
               SizedBox(height: 10),
               Text('Tiếng Nhật · Tiếng Trung · Cuộc sống tại Nhật', style: TextStyle(color: Colors.white, fontSize: 13)),
+              SizedBox(height: 18),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: FilledButton.icon(
+                  onPressed: _openRegistration,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: Color(0xFF762F39),
+                    padding: EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+                  ),
+                  icon: Icon(Icons.person_add_alt_1_rounded),
+                  label: Text('Đăng nhập / Đăng ký', style: TextStyle(fontWeight: FontWeight.w800)),
+                ),
+              ),
             ],
           ),
         ),

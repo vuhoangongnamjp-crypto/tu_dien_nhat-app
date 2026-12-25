@@ -141,14 +141,6 @@ class _MinamiChineseLessonsScreenState
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _openLesson(lesson),
               ))
-          else if (_selectedLevel != 1 && _curriculumReady)
-            for (var index = 0; index < _hskRoadmap[_selectedLevel]!.length; index++)
-              Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 8), child: ListTile(
-                leading: CircleAvatar(backgroundColor: const Color(0xFFE8F0F5), child: Text((index + 1).toString(), style: const TextStyle(color: _brand))),
-                title: Text('Bài ' + (index + 1).toString() + ' · ' + _hskRoadmap[_selectedLevel]![index]),
-                subtitle: const Text('Đang trong kế hoạch phát triển'),
-                trailing: const Icon(Icons.lock_outline, color: Colors.black38),
-              ))
           if (_selectedLevel > 1 && _curriculumReady && lessons.length < _hskRoadmap[_selectedLevel]!.length)
             for (var index = lessons.length; index < _hskRoadmap[_selectedLevel]!.length; index++)
               Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 8), child: ListTile(

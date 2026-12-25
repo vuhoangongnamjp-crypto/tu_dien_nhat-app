@@ -24,12 +24,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('HSK selector exposes twenty roadmap slots for later levels', (tester) async {
+  testWidgets('HSK selector loads authored lessons for later levels', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('HSK 3: 20 bài'), findsOneWidget);
+    expect(find.text('Bài 1 · Chuyển nhà và nơi ở'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Bài 20 · Ôn tập giao tiếp HSK 3'), 250);
     await tester.pumpAndSettle();
     expect(find.text('Bài 20 · Ôn tập giao tiếp HSK 3'), findsOneWidget);

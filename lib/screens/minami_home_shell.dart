@@ -1,0 +1,232 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../cuoc_song_nhat_ban_section.dart';
+import '../social/japanese_social_hub.dart';
+import '../social/minami_profile_page.dart';
+import '../tts_reader.dart';
+import 'dokkai_screen.dart';
+import 'minami_chinese_dictionary_screen.dart';
+import 'minami_chinese_lessons_screen.dart';
+import 'minami_dictionary_screen.dart';
+import 'minami_voice_translate_screen.dart';
+
+/// New, additive MINAMI information architecture. Existing feature screens
+/// remain intact and are opened through their established widgets/routes.
+class MinamiHomeShell extends StatefulWidget {
+  const MinamiHomeShell({super.key});
+
+  @override
+  State<MinamiHomeShell> createState() => _MinamiHomeShellState();
+}
+
+class _MinamiHomeShellState extends State<MinamiHomeShell> {
+  int _selectedIndex = 0;
+
+  void _open(Widget page) {
+    TtsReader.stop();
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+  }
+
+  Widget _featureCard({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Card(
+      elevation: 0,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: Color(0xFFE8E5E2)),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: .10),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Icon(icon, color: color, size: 26),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 4),
+                    Text(subtitle, style: const TextStyle(fontSize: 12.5, color: Color(0xFF686868), height: 1.35)),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: Color(0xFF858585)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _home() {
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
+      children: [
+        Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            gradient: const LinearGradient(
+              colors: [Color(0xFF963D43), Color(0xFF642E38)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('MINAMI', style: TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2)),
+              SizedBox(height: 10),
+              Text('Học ngôn ngữ,\nmở rộng tương lai.', style: TextStyle(color: Colors.white, fontSize: 27, height: 1.15, fontWeight: FontWeight.w800)),
+              SizedBox(height: 10),
+              Text('Tiếng Nhật · Tiếng Trung · Cuộc sống tại Nhật', style: TextStyle(color: Colors.white, fontSize: 13)),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        const Text('BẮT ĐẦU NHANH', style: TextStyle(fontSize: 12, letterSpacing: 1.1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
+        const SizedBox(height: 10),
+        _featureCard(
+          icon: Icons.search_rounded,
+          title: 'Tra từ điển Nhật – Việt',
+          subtitle: 'Kanji, từ vựng, ngữ pháp và JLPT N5–N1',
+          color: const Color(0xFF963D43),
+          onTap: () => _open(const MinamiDictionaryScreen(entries: [])),
+        ),
+        _featureCard(
+          icon: Icons.translate_rounded,
+          title: 'Từ điển Trung – Việt',
+          subtitle: 'Tra chữ Hán, Pinyin và nghĩa tiếng Việt',
+          color: const Color(0xFF1E5A78),
+          onTap: () => _open(const MinamiChineseDictionaryScreen()),
+        ),
+        _featureCard(
+          icon: Icons.mic_rounded,
+          title: 'Phiên dịch giọng nói',
+          subtitle: 'Hỗ trợ hội thoại Việt ⇄ Nhật / Trung',
+          color: const Color(0xFF76506C),
+          onTap: () => _open(const MinamiVoiceTranslateScreen()),
+        ),
+        const SizedBox(height: 18),
+        const Text('KHÁM PHÁ MINAMI', style: TextStyle(fontSize: 12, letterSpacing: 1.1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
+        const SizedBox(height: 10),
+        _featureCard(
+          icon: Icons.school_rounded,
+          title: 'Học tiếng Nhật & BJT',
+          subtitle: 'JLPT, tiếng Nhật công việc và đọc hiểu',
+          color: const Color(0xFF963D43),
+          onTap: () => _open(const DokkaiScreen(level: 'N3')),
+        ),
+        _featureCard(
+          icon: Icons.menu_book_rounded,
+          title: 'Lộ trình tiếng Trung HSK 1–6',
+          subtitle: 'Từ vựng, mẫu câu và bài luyện theo cấp độ',
+          color: const Color(0xFF1E5A78),
+          onTap: () => _open(const MinamiChineseLessonsScreen()),
+        ),
+        _featureCard(
+          icon: Icons.travel_explore_rounded,
+          title: 'Cuộc sống Nhật Bản',
+          subtitle: 'SIM, Internet, nhà ở, bằng lái và thủ tục',
+          color: const Color(0xFFB56B35),
+          onTap: () => _open(const _MinamiLifePage()),
+        ),
+      ],
+    );
+  }
+
+  Widget _learning() => ListView(
+    padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
+    children: [
+      const Text('Lộ trình học tập', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 6),
+      const Text('Chọn mục tiêu phù hợp. MINAMI sẽ tiếp tục mở rộng bài học và theo dõi tiến bộ theo kỹ năng.'),
+      const SizedBox(height: 18),
+      _featureCard(icon: Icons.flag_rounded, title: 'JLPT N5–N1', subtitle: 'Từ vựng, Kanji, ngữ pháp và đọc hiểu', color: const Color(0xFF963D43), onTap: () => _open(const MinamiDictionaryScreen(entries: []))),
+      _featureCard(icon: Icons.business_center_rounded, title: 'BJT – tiếng Nhật công việc', subtitle: 'Giao tiếp công sở, email, họp và nghiệp vụ', color: const Color(0xFF76506C), onTap: () => _open(const DokkaiScreen(level: 'N3'))),
+      _featureCard(icon: Icons.chat_rounded, title: 'Giao tiếp tiếng Nhật', subtitle: 'Luyện tình huống thực tế tại Nhật', color: const Color(0xFFB56B35), onTap: () => _open(const MinamiVoiceTranslateScreen())),
+      _featureCard(icon: Icons.school_rounded, title: 'HSK 1–6', subtitle: 'Lộ trình tiếng Trung theo cấp độ', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseLessonsScreen())),
+      _featureCard(icon: Icons.record_voice_over_rounded, title: 'Từ điển Trung – Việt', subtitle: 'Tra cứu và nghe phát âm', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
+    ],
+  );
+
+  Widget _personal() => ListView(
+    padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
+    children: [
+      const Text('Không gian cá nhân', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      const SizedBox(height: 6),
+      const Text('Quản lý tài khoản, kết nối cộng đồng và theo dõi hành trình học.'),
+      const SizedBox(height: 18),
+      _featureCard(icon: Icons.account_circle_rounded, title: 'Hồ sơ học viên', subtitle: 'Thông tin tài khoản và cá nhân', color: const Color(0xFF963D43), onTap: () => _open(const MinamiProfilePage())),
+      _featureCard(icon: Icons.groups_rounded, title: 'Cộng đồng MINAMI', subtitle: 'Kết nối và trao đổi cùng người học', color: const Color(0xFF1E5A78), onTap: () => _open(const JapaneseSocialHub())),
+    ],
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [_home(), _learning(), const _MinamiLifePage(), _personal()];
+    final titles = ['Trang chủ', 'Học tập', 'Cuộc sống', 'Cá nhân'];
+    return Scaffold(
+      backgroundColor: const Color(0xFFFAF8F6),
+      appBar: AppBar(
+        title: Text(titles[_selectedIndex], style: const TextStyle(fontWeight: FontWeight.w800)),
+        backgroundColor: const Color(0xFFFAF8F6),
+        surfaceTintColor: Colors.transparent,
+        actions: [
+          IconButton(
+            tooltip: 'Tìm kiếm từ điển',
+            icon: const Icon(Icons.search_rounded),
+            onPressed: () => _open(const MinamiDictionaryScreen(entries: [])),
+          ),
+        ],
+      ),
+      body: SafeArea(child: pages[_selectedIndex]),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_rounded), label: 'Trang chủ'),
+          NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school_rounded), label: 'Học tập'),
+          NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore_rounded), label: 'Cuộc sống'),
+          NavigationDestination(icon: Icon(Icons.person_outline_rounded), selectedIcon: Icon(Icons.person_rounded), label: 'Cá nhân'),
+        ],
+      ),
+    );
+  }
+}
+
+class _MinamiLifePage extends StatelessWidget {
+  const _MinamiLifePage();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xFFFAF8F6),
+    body: ListView(
+      padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
+      children: const [
+        Text('Sống tốt hơn tại Nhật', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+        SizedBox(height: 6),
+        Text('Hướng dẫn thực tế, dễ hiểu và có thể áp dụng ngay.'),
+        SizedBox(height: 14),
+        CuocSongNhatBanSection(initiallyExpanded: true),
+      ],
+    ),
+  );
+}

@@ -135,8 +135,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text(phrase.japanese, style: const TextStyle(fontWeight: FontWeight.w600)),
-                    subtitle: Text('${phrase.reading}
-${phrase.meaningVi}'),
+                    subtitle: Text('${phrase.reading}\\n${phrase.meaningVi}'),
                   ),
               ],
             ),

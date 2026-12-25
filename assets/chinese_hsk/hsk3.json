@@ -53,6 +53,31 @@
           "hanzi": "厨房",
           "pinyin": "chúfáng",
           "meaningVi": "nhà bếp"
+        },
+        {
+          "hanzi": "搬运",
+          "pinyin": "bānyùn",
+          "meaningVi": "vận chuyển đồ"
+        },
+        {
+          "hanzi": "家具店",
+          "pinyin": "jiājù diàn",
+          "meaningVi": "cửa hàng nội thất"
+        },
+        {
+          "hanzi": "楼下",
+          "pinyin": "lóuxià",
+          "meaningVi": "tầng dưới"
+        },
+        {
+          "hanzi": "电梯",
+          "pinyin": "diàntī",
+          "meaningVi": "thang máy"
+        },
+        {
+          "hanzi": "房间",
+          "pinyin": "fángjiān",
+          "meaningVi": "phòng"
         }
       ],
       "examples": [
@@ -140,6 +165,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 搬运",
+          "options": [
+            "vận chuyển đồ",
+            "cửa hàng nội thất",
+            "tầng dưới"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我觉得不错，离地铁站很近。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "除了…以外…用于补充；离…近/远用于说明距离",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -183,6 +235,26 @@
           "hanzi": "计划",
           "pinyin": "jìhuà",
           "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "闹钟",
+          "pinyin": "nàozhōng",
+          "meaningVi": "đồng hồ báo thức"
+        },
+        {
+          "hanzi": "日程",
+          "pinyin": "rìchéng",
+          "meaningVi": "lịch trình"
+        },
+        {
+          "hanzi": "空闲",
+          "pinyin": "kòngxián",
+          "meaningVi": "thời gian rảnh"
+        },
+        {
+          "hanzi": "休息",
+          "pinyin": "xiūxi",
+          "meaningVi": "nghỉ ngơi"
         }
       ],
       "examples": [
@@ -270,6 +342,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 闹钟",
+          "options": [
+            "đồng hồ báo thức",
+            "lịch trình",
+            "thời gian rảnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "好，我想早点儿完成。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "先…再…表示动作顺序；一边…一边…表示两个动作同时进行",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -313,6 +412,21 @@
           "hanzi": "带伞",
           "pinyin": "dài sǎn",
           "meaningVi": "mang ô"
+        },
+        {
+          "hanzi": "气温",
+          "pinyin": "qìwēn",
+          "meaningVi": "nhiệt độ không khí"
+        },
+        {
+          "hanzi": "天气",
+          "pinyin": "tiānqì",
+          "meaningVi": "thời tiết"
+        },
+        {
+          "hanzi": "暖和",
+          "pinyin": "nuǎnhuo",
+          "meaningVi": "ấm áp"
         }
       ],
       "examples": [
@@ -400,6 +514,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 气温",
+          "options": [
+            "nhiệt độ không khí",
+            "thời tiết",
+            "dự báo thời tiết"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "是啊，出门的时候多穿一点儿。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "比…更/多了用于比较；可能表示不确定的预测",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -443,6 +584,21 @@
           "hanzi": "练习",
           "pinyin": "liànxí",
           "meaningVi": "luyện tập"
+        },
+        {
+          "hanzi": "生词",
+          "pinyin": "shēngcí",
+          "meaningVi": "từ mới"
+        },
+        {
+          "hanzi": "记住",
+          "pinyin": "jìzhu",
+          "meaningVi": "ghi nhớ"
+        },
+        {
+          "hanzi": "认真",
+          "pinyin": "rènzhēn",
+          "meaningVi": "nghiêm túc"
         }
       ],
       "examples": [
@@ -530,6 +686,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 生词",
+          "options": [
+            "từ mới",
+            "ghi nhớ",
+            "tiến bộ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我先记下关键词，再问老师。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "先…再…表示步骤；把…记下来表示记录信息",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -578,6 +761,21 @@
           "hanzi": "帮忙",
           "pinyin": "bāngmáng",
           "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "报告",
+          "pinyin": "bàogào",
+          "meaningVi": "báo cáo"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "同意",
+          "pinyin": "tóngyì",
+          "meaningVi": "đồng ý"
         }
       ],
       "examples": [
@@ -665,6 +863,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 加班",
+          "options": [
+            "tăng ca",
+            "chịu trách nhiệm",
+            "báo cáo"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "没问题，你需要我做什么？",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "快…了表示事情即将完成；还差…说明未完成部分",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -713,6 +938,26 @@
           "hanzi": "咳嗽",
           "pinyin": "késou",
           "meaningVi": "ho"
+        },
+        {
+          "hanzi": "身体",
+          "pinyin": "shēntǐ",
+          "meaningVi": "cơ thể"
+        },
+        {
+          "hanzi": "疼",
+          "pinyin": "téng",
+          "meaningVi": "đau"
+        },
+        {
+          "hanzi": "药店",
+          "pinyin": "yàodiàn",
+          "meaningVi": "hiệu thuốc"
+        },
+        {
+          "hanzi": "休息",
+          "pinyin": "xiūxi",
+          "meaningVi": "nghỉ ngơi"
         }
       ],
       "examples": [
@@ -800,6 +1045,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 身体",
+          "options": [
+            "cơ thể",
+            "đau",
+            "hiệu thuốc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "那你今天别去上班了。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "有点儿…说明程度不高；让 + 人 + 动词表示请某人做事",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -848,6 +1120,26 @@
           "hanzi": "道歉",
           "pinyin": "dàoqiàn",
           "meaningVi": "xin lỗi"
+        },
+        {
+          "hanzi": "误会",
+          "pinyin": "wùhuì",
+          "meaningVi": "hiểu lầm"
+        },
+        {
+          "hanzi": "相信",
+          "pinyin": "xiāngxìn",
+          "meaningVi": "tin tưởng"
+        },
+        {
+          "hanzi": "耐心",
+          "pinyin": "nàixīn",
+          "meaningVi": "kiên nhẫn"
+        },
+        {
+          "hanzi": "解释",
+          "pinyin": "jiěshì",
+          "meaningVi": "giải thích"
         }
       ],
       "examples": [
@@ -935,6 +1227,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 误会",
+          "options": [
+            "hiểu lầm",
+            "tin tưởng",
+            "kiên nhẫn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我知道了，下次说清楚一点儿。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "跟…道歉表示向某人道歉；不是…那个意思用于澄清误解",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -978,6 +1297,26 @@
           "hanzi": "旅行",
           "pinyin": "lǚxíng",
           "meaningVi": "du lịch"
+        },
+        {
+          "hanzi": "旅馆",
+          "pinyin": "lǚguǎn",
+          "meaningVi": "khách sạn"
+        },
+        {
+          "hanzi": "行李",
+          "pinyin": "xíngli",
+          "meaningVi": "hành lý"
+        },
+        {
+          "hanzi": "出发",
+          "pinyin": "chūfā",
+          "meaningVi": "khởi hành"
+        },
+        {
+          "hanzi": "地方",
+          "pinyin": "dìfang",
+          "meaningVi": "địa điểm"
         }
       ],
       "examples": [
@@ -1065,6 +1404,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 旅馆",
+          "options": [
+            "khách sạn",
+            "hành lý",
+            "khởi hành"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "风景很美，就是路上花的时间比较长。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "先说去过的地方，再用“还”补充活动；就是…用于补充一个限制或小缺点",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1108,6 +1474,26 @@
           "hanzi": "退货",
           "pinyin": "tuìhuò",
           "meaningVi": "trả hàng"
+        },
+        {
+          "hanzi": "退钱",
+          "pinyin": "tuìqián",
+          "meaningVi": "hoàn tiền"
+        },
+        {
+          "hanzi": "价格",
+          "pinyin": "jiàgé",
+          "meaningVi": "giá cả"
+        },
+        {
+          "hanzi": "尺寸",
+          "pinyin": "chǐcun",
+          "meaningVi": "kích cỡ"
+        },
+        {
+          "hanzi": "试穿",
+          "pinyin": "shìchuān",
+          "meaningVi": "mặc thử"
         }
       ],
       "examples": [
@@ -1195,6 +1581,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 退钱",
+          "options": [
+            "hoàn tiền",
+            "giá cả",
+            "kích cỡ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "可以，七天以内带着收据来办理。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "如果…可以…用于询问条件；把 + 物品 + 给…表示递交物品",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1243,6 +1656,31 @@
           "hanzi": "账户",
           "pinyin": "zhànghù",
           "meaningVi": "tài khoản"
+        },
+        {
+          "hanzi": "市中心",
+          "pinyin": "shì zhōngxīn",
+          "meaningVi": "trung tâm thành phố"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "办事处",
+          "pinyin": "bànshìchù",
+          "meaningVi": "văn phòng dịch vụ"
+        },
+        {
+          "hanzi": "地址",
+          "pinyin": "dìzhǐ",
+          "meaningVi": "địa chỉ"
+        },
+        {
+          "hanzi": "地图",
+          "pinyin": "dìtú",
+          "meaningVi": "bản đồ"
         }
       ],
       "examples": [
@@ -1330,6 +1768,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 市中心",
+          "options": [
+            "trung tâm thành phố",
+            "gần đây",
+            "văn phòng dịch vụ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "请带护照和身份证件。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "往…走表示方向；就…了强调距离不远",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1378,6 +1843,21 @@
           "hanzi": "交通",
           "pinyin": "jiāotōng",
           "meaningVi": "giao thông"
+        },
+        {
+          "hanzi": "交通事故",
+          "pinyin": "jiāotōng shìgù",
+          "meaningVi": "tai nạn giao thông"
+        },
+        {
+          "hanzi": "路口",
+          "pinyin": "lùkǒu",
+          "meaningVi": "ngã đường"
+        },
+        {
+          "hanzi": "安全",
+          "pinyin": "ānquán",
+          "meaningVi": "an toàn"
         }
       ],
       "examples": [
@@ -1465,6 +1945,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 堵车",
+          "options": [
+            "tắc đường",
+            "tai nạn giao thông",
+            "ngã đường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "不用，坐到最后一站就可以了。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "可能…表示推测；如果…的话…提出条件",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1518,6 +2025,26 @@
           "hanzi": "房东",
           "pinyin": "fángdōng",
           "meaningVi": "chủ nhà"
+        },
+        {
+          "hanzi": "漏水",
+          "pinyin": "lòushuǐ",
+          "meaningVi": "rò nước"
+        },
+        {
+          "hanzi": "电灯",
+          "pinyin": "diàndēng",
+          "meaningVi": "đèn điện"
+        },
+        {
+          "hanzi": "修理工",
+          "pinyin": "xiūlǐgōng",
+          "meaningVi": "thợ sửa chữa"
+        },
+        {
+          "hanzi": "联系",
+          "pinyin": "liánxì",
+          "meaningVi": "liên hệ"
         }
       ],
       "examples": [
@@ -1605,6 +2132,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 漏水",
+          "options": [
+            "rò nước",
+            "đèn điện",
+            "nhà bếp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我问过了，他明天下午可以过来。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "先…再…表示处理顺序；能不能…用于询问可能性",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1648,6 +2202,31 @@
           "hanzi": "信号",
           "pinyin": "xìnhào",
           "meaningVi": "tín hiệu"
+        },
+        {
+          "hanzi": "电子邮件",
+          "pinyin": "diànzǐ yóujiàn",
+          "meaningVi": "email"
+        },
+        {
+          "hanzi": "发送",
+          "pinyin": "fāsòng",
+          "meaningVi": "gửi"
+        },
+        {
+          "hanzi": "回复",
+          "pinyin": "huífù",
+          "meaningVi": "trả lời"
+        },
+        {
+          "hanzi": "下载",
+          "pinyin": "xiàzǎi",
+          "meaningVi": "tải xuống"
+        },
+        {
+          "hanzi": "连接",
+          "pinyin": "liánjiē",
+          "meaningVi": "kết nối"
         }
       ],
       "examples": [
@@ -1735,6 +2314,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 电子邮件",
+          "options": [
+            "email",
+            "gửi",
+            "trả lời"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "看到了，我马上回复你。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "给 + 人 + 发消息表示给某人发信息；不过用于转折",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1778,6 +2384,16 @@
           "hanzi": "门票",
           "pinyin": "ménpiào",
           "meaningVi": "vé vào cửa"
+        },
+        {
+          "hanzi": "活动",
+          "pinyin": "huódòng",
+          "meaningVi": "hoạt động"
+        },
+        {
+          "hanzi": "邀请",
+          "pinyin": "yāoqǐng",
+          "meaningVi": "mời"
         }
       ],
       "examples": [
@@ -1865,6 +2481,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 活动",
+          "options": [
+            "hoạt động",
+            "mời",
+            "chương trình"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "是的，每年都有很多人来看。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "听说…用于转述听到的信息；每年都…表示重复发生的活动",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1908,6 +2551,16 @@
           "hanzi": "外向",
           "pinyin": "wàixiàng",
           "meaningVi": "hướng ngoại"
+        },
+        {
+          "hanzi": "外表",
+          "pinyin": "wàibiǎo",
+          "meaningVi": "vẻ ngoài"
+        },
+        {
+          "hanzi": "相处",
+          "pinyin": "xiāngchǔ",
+          "meaningVi": "hòa hợp, chung sống"
         }
       ],
       "examples": [
@@ -1995,6 +2648,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 外表",
+          "options": [
+            "vẻ ngoài",
+            "nhiệt tình",
+            "kiên nhẫn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "原来她也很外向啊。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "平时…但是…用于对比日常表现和特定场景；容易 + 动词表示做某事不困难",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -2038,6 +2718,11 @@
           "hanzi": "担心",
           "pinyin": "dānxīn",
           "meaningVi": "lo lắng"
+        },
+        {
+          "hanzi": "冷静",
+          "pinyin": "lěngjìng",
+          "meaningVi": "bình tĩnh"
         }
       ],
       "examples": [
@@ -2125,6 +2810,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 放心",
+          "options": [
+            "yên tâm",
+            "sốt ruột",
+            "giận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "解决了，终于找到合适的办法了。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "别 + 动词用于劝阻；没那么…表示程度降低；终于强调经过努力后实现结果",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -2163,6 +2875,26 @@
           "hanzi": "污染",
           "pinyin": "wūrǎn",
           "meaningVi": "ô nhiễm"
+        },
+        {
+          "hanzi": "塑料袋",
+          "pinyin": "sùliàodài",
+          "meaningVi": "túi nhựa"
+        },
+        {
+          "hanzi": "垃圾分类",
+          "pinyin": "lājī fēnlèi",
+          "meaningVi": "phân loại rác"
+        },
+        {
+          "hanzi": "节约用水",
+          "pinyin": "jiéyuē yòngshuǐ",
+          "meaningVi": "tiết kiệm nước"
+        },
+        {
+          "hanzi": "减少",
+          "pinyin": "jiǎnshǎo",
+          "meaningVi": "giảm bớt"
         }
       ],
       "examples": [
@@ -2250,6 +2982,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 污染",
+          "options": [
+            "ô nhiễm",
+            "túi nhựa",
+            "phân loại rác"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "对，买东西时可以自己带袋子。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "应该 + 动词表示建议或义务；用来 + 动词表示用途",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -2298,6 +3057,11 @@
           "hanzi": "经验",
           "pinyin": "jīngyàn",
           "meaningVi": "kinh nghiệm"
+        },
+        {
+          "hanzi": "继续",
+          "pinyin": "jìxù",
+          "meaningVi": "tiếp tục"
         }
       ],
       "examples": [
@@ -2383,6 +3147,33 @@
             "B: Tôi luyện giới thiệu bản thân và tổng hợp kinh nghiệm làm việc.",
             "Người nói đang hỏi đường đến sân bay.",
             "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 目标",
+          "options": [
+            "mục tiêu",
+            "lựa chọn",
+            "nỗ lực"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我想找一份能继续学习的工作。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "如果…就…表示条件和结果；一份 + 工作是常见搭配",
+            "正在下雨。",
+            "我喜欢苹果。"
           ],
           "answerIndex": 0
         }
@@ -2525,6 +3316,33 @@
             "Người nói đang gọi món ăn."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 表达",
+          "options": [
+            "diễn đạt",
+            "trao đổi",
+            "rõ ràng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "你说吧，我们一起决定。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "我觉得…因为…用于表达观点和理由；不过用于补充或提出不同意见",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -2578,6 +3396,16 @@
           "hanzi": "最后",
           "pinyin": "zuìhòu",
           "meaningVi": "cuối cùng"
+        },
+        {
+          "hanzi": "分工",
+          "pinyin": "fēngōng",
+          "meaningVi": "phân công"
+        },
+        {
+          "hanzi": "资料",
+          "pinyin": "zīliào",
+          "meaningVi": "tài liệu"
         }
       ],
       "examples": [
@@ -2663,6 +3491,33 @@
             "B: Trước tiên phân công, tiếp theo tìm tài liệu, cuối cùng cùng luyện tập.",
             "Người nói đang hỏi đường đến sân bay.",
             "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 讨论",
+          "options": [
+            "thảo luận",
+            "cuộc họp",
+            "quyết định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我基本同意，我们再确认一下时间吧。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "首先…其次…最后…用于组织步骤；基本上表示大体同意但仍可能有细节需要确认",
+            "正在下雨。",
+            "我喜欢苹果。"
           ],
           "answerIndex": 0
         }

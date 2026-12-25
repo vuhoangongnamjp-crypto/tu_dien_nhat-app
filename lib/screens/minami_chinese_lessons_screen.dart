@@ -96,7 +96,7 @@ class _MinamiChineseLessonsScreenState
   Widget build(BuildContext context) {
     final lessons = _lessons;
     final completedInLevel = lessons.where((lesson) => _completed.contains(lesson.id)).length;
-    final progress = lessons.isEmpty ? 0.0 : completedInLevel / lessons.length;
+    final progress = completedInLevel / _hskRoadmap[_selectedLevel]!.length;
     return Scaffold(
       backgroundColor: const Color(0xFFF6F8FA),
       appBar: AppBar(title: const Text('Học tiếng Trung'), backgroundColor: _brand, foregroundColor: Colors.white),

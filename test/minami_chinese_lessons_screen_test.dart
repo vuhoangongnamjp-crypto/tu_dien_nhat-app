@@ -28,6 +28,10 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
+    await tester.pump();
+    // AssetBundle reads are asynchronous; allow the selected JSON asset to
+    // resolve before asserting that the first authored lesson is rendered.
+    await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     expect(find.text('Bài 1 · Chuyển nhà và nơi ở'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Bài 20 · Ôn tập giao tiếp HSK 3'), 250);

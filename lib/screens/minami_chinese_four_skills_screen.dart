@@ -34,11 +34,6 @@ class _MinamiChineseFourSkillsScreenState
   String _recognized = '';
   String? _speechMessage;
 
-  @override
-  void initState() {
-    super.initState();
-  }
-
   Future<void> _initializeSpeech() async {
     try {
       final available = await _speech.initialize(

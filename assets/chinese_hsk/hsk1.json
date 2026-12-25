@@ -73,6 +73,24 @@
             "Việt Nam"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "人 có nghĩa là gì?",
+          "options": [
+            "người",
+            "Trung Quốc",
+            "Việt Nam"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我会说汉语。” có nghĩa là gì?",
+          "options": [
+            "Tôi biết nói tiếng Trung.",
+            "Tôi là người Việt Nam.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -144,6 +162,24 @@
             "bác sĩ",
             "học sinh / sinh viên",
             "giáo viên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "工作 có nghĩa là gì?",
+          "options": [
+            "công việc / làm việc",
+            "học sinh / sinh viên",
+            "giáo viên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “她是老师。” có nghĩa là gì?",
+          "options": [
+            "Cô ấy là giáo viên.",
+            "Tôi là sinh viên.",
+            "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
         }
@@ -219,6 +255,24 @@
             "trà"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "苹果 có nghĩa là gì?",
+          "options": [
+            "táo",
+            "nước",
+            "trà"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我喜欢吃苹果。” có nghĩa là gì?",
+          "options": [
+            "Tôi thích ăn táo.",
+            "Tôi uống nước.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -290,6 +344,24 @@
             "hôm qua",
             "hôm nay",
             "ngày mai"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "现在 có nghĩa là gì?",
+          "options": [
+            "bây giờ",
+            "hôm nay",
+            "ngày mai"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “现在几点？” có nghĩa là gì?",
+          "options": [
+            "Bây giờ là mấy giờ?",
+            "Hôm nay là thứ Hai.",
+            "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
         }
@@ -365,6 +437,24 @@
             "thứ Hai"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "星期天 có nghĩa là gì?",
+          "options": [
+            "Chủ nhật",
+            "tuần / thứ",
+            "thứ Hai"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我星期六休息。” có nghĩa là gì?",
+          "options": [
+            "Thứ Bảy tôi nghỉ.",
+            "Hôm nay là thứ mấy?",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -436,6 +526,24 @@
             "chữ Hán",
             "trường học",
             "sách"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "学习 có nghĩa là gì?",
+          "options": [
+            "học tập",
+            "trường học",
+            "sách"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “这是一本书。” có nghĩa là gì?",
+          "options": [
+            "Đây là một quyển sách.",
+            "Tôi học ở trường.",
+            "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
         }
@@ -511,6 +619,24 @@
             "uống"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "去 có nghĩa là gì?",
+          "options": [
+            "đi",
+            "ăn",
+            "uống"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “他看书。” có nghĩa là gì?",
+          "options": [
+            "Anh ấy đọc sách.",
+            "Tôi đi đến trường.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -582,6 +708,24 @@
             "âm nhạc",
             "thích",
             "yêu / thích"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "电影 có nghĩa là gì?",
+          "options": [
+            "phim",
+            "thích",
+            "yêu / thích"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “他爱看电影。” có nghĩa là gì?",
+          "options": [
+            "Anh ấy thích xem phim.",
+            "Tôi thích âm nhạc.",
+            "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
         }
@@ -657,6 +801,24 @@
             "bao nhiêu"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "块 có nghĩa là gì?",
+          "options": [
+            "đồng (khẩu ngữ)",
+            "tiền",
+            "bao nhiêu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我买一个。” có nghĩa là gì?",
+          "options": [
+            "Tôi mua một cái.",
+            "Cái này bao nhiêu tiền?",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -728,6 +890,24 @@
             "ngồi / đi bằng",
             "xe",
             "taxi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "来 có nghĩa là gì?",
+          "options": [
+            "đến",
+            "xe",
+            "taxi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “你来学校吗？” có nghĩa là gì?",
+          "options": [
+            "Bạn đến trường không?",
+            "Tôi đi taxi.",
+            "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
         }
@@ -803,6 +983,24 @@
             "nóng"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "下雨 có nghĩa là gì?",
+          "options": [
+            "mưa",
+            "thời tiết",
+            "nóng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “今天很热。” có nghĩa là gì?",
+          "options": [
+            "Hôm nay rất nóng.",
+            "Hôm nay thời tiết rất đẹp.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -874,6 +1072,24 @@
             "ở đâu",
             "ở đây",
             "ở kia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "里 có nghĩa là gì?",
+          "options": [
+            "bên trong",
+            "ở đây",
+            "ở kia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “书在这里。” có nghĩa là gì?",
+          "options": [
+            "Sách ở đây.",
+            "Bạn đang ở đâu?",
+            "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
         }
@@ -949,6 +1165,24 @@
             "đây / này"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "哪 có nghĩa là gì?",
+          "options": [
+            "nào",
+            "ở / tại",
+            "đây / này"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “在那儿。” có nghĩa là gì?",
+          "options": [
+            "Ở đằng kia.",
+            "Trường học ở đâu?",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1020,6 +1254,24 @@
             "thế nào",
             "cơ thể / sức khỏe",
             "bệnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "好 có nghĩa là gì?",
+          "options": [
+            "tốt / khỏe",
+            "cơ thể / sức khỏe",
+            "bệnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我很好。” có nghĩa là gì?",
+          "options": [
+            "Tôi rất khỏe.",
+            "Sức khỏe bạn thế nào?",
+            "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
         }
@@ -1095,6 +1347,24 @@
             "đi"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "明天 có nghĩa là gì?",
+          "options": [
+            "ngày mai",
+            "muốn / nghĩ",
+            "đi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我想喝茶。” có nghĩa là gì?",
+          "options": [
+            "Tôi muốn uống trà.",
+            "Ngày mai cùng đi nhé.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1166,6 +1436,24 @@
             "không sao",
             "mời / xin",
             "xin lỗi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "再 có nghĩa là gì?",
+          "options": [
+            "lại / lần nữa",
+            "mời / xin",
+            "xin lỗi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “没关系。” có nghĩa là gì?",
+          "options": [
+            "Không sao.",
+            "Xin lỗi!",
+            "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
         }

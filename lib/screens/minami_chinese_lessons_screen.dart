@@ -28,7 +28,7 @@ class _MinamiChineseLessonsScreenState
   void initState() {
     super.initState();
     _loadProgress();
-    _loadHsk1Asset();
+    _loadHskLevel(1);
   }
 
   Future<void> _loadProgress() async {
@@ -46,13 +46,20 @@ class _MinamiChineseLessonsScreenState
   }
 
 
-  Future<void> _loadHsk1Asset() async {
+  Future<void> _loadHskLevel(int level) async {
+    setState(() {
+      _selectedLevel = level;
+      _curriculumReady = false;
+      _lessons = level == 1 ? _legacyLessons : <_ChineseLesson>[];
+    });
     try {
-      final records = await MinamiChineseHskLoader.loadLevel(1);
-      final additions = records.map(_ChineseLesson.fromJson).toList();
+      final records = await MinamiChineseHskLoader.loadLevel(level);
+      final additions = records
+          .map((record) => _ChineseLesson.fromJson(record, level))
+          .toList();
       if (!mounted) return;
       setState(() {
-        _lessons = [..._legacyLessons, ...additions];
+        _lessons = level == 1 ? [..._legacyLessons, ...additions] : additions;
         _curriculumReady = true;
       });
     } catch (_) {
@@ -83,7 +90,7 @@ class _MinamiChineseLessonsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final lessons = _selectedLevel == 1 ? _lessons : const <_ChineseLesson>[];
+    final lessons = _lessons;
     final completedInLevel = lessons.where((lesson) => _completed.contains(lesson.id)).length;
     final progress = lessons.isEmpty ? 0.0 : completedInLevel / lessons.length;
     return Scaffold(
@@ -101,20 +108,29 @@ class _MinamiChineseLessonsScreenState
               const SizedBox(height: 14),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (var level = 1; level <= 6; level++)
-                  ChoiceChip(label: Text('HSK ' + level.toString()), selected: _selectedLevel == level, onSelected: (_) => setState(() => _selectedLevel = level)),
+                  ChoiceChip(
+                    label: Text('HSK ' + level.toString()),
+                    selected: _selectedLevel == level,
+                    onSelected: (_) => _loadHskLevel(level),
+                  ),
               ]),
               const SizedBox(height: 14),
-              if (_selectedLevel == 1) ...[
-                if (!_curriculumReady) const Text('Đang tải nội dung HSK 1…'),
+              if (!_curriculumReady)
+                Text('Đang tải nội dung HSK ' + _selectedLevel.toString() + '…'),
+              if (_curriculumReady && lessons.isNotEmpty) ...[
                 LinearProgressIndicator(value: progress, minHeight: 8),
                 const SizedBox(height: 8),
-                Text(_progressReady ? 'HSK 1: đã hoàn thành ' + completedInLevel.toString() + '/20 bài' : 'Đang tải tiến độ học…'),
-              ] else
-                Text('HSK ' + _selectedLevel.toString() + ': 20 bài trong khung chương trình. Nội dung sẽ được triển khai ở đợt tiếp theo.', style: const TextStyle(color: Colors.black54)),
+                Text(_progressReady
+                    ? 'HSK ' + _selectedLevel.toString() + ': đã hoàn thành ' +
+                        completedInLevel.toString() + '/' + lessons.length.toString() + ' bài'
+                    : 'Đang tải tiến độ học…'),
+              ],
+              if (_curriculumReady && lessons.isEmpty)
+                const Text('Nội dung cấp độ này đang được biên soạn.', style: TextStyle(color: Colors.black54)),
             ]),
           )),
           const SizedBox(height: 12),
-          if (_selectedLevel == 1)
+          if (_curriculumReady)
             for (final lesson in lessons)
               Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 10), child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -126,14 +142,6 @@ class _MinamiChineseLessonsScreenState
                 subtitle: Text(lesson.level + ' · ' + lesson.vocabulary.length.toString() + ' từ mới'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _openLesson(lesson),
-              ))
-          else if (_selectedLevel != 1)
-            for (var index = 0; index < _hskRoadmap[_selectedLevel]!.length; index++)
-              Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 8), child: ListTile(
-                leading: CircleAvatar(backgroundColor: const Color(0xFFE8F0F5), child: Text((index + 1).toString(), style: const TextStyle(color: _brand))),
-                title: Text('Bài ' + (index + 1).toString() + ' · ' + _hskRoadmap[_selectedLevel]![index]),
-                subtitle: const Text('Đang trong kế hoạch phát triển'),
-                trailing: const Icon(Icons.lock_outline, color: Colors.black38),
               )),
           const SizedBox(height: 8),
           const Text('Bốn bài nền tảng ban đầu được giữ nguyên; tiến độ cũ tiếp tục dùng khóa lưu trữ hiện tại.', style: TextStyle(color: Colors.black54, fontSize: 12)),
@@ -358,12 +366,12 @@ class _ChineseLesson {
   final List<_ChineseExercise> exercises;
 
 
-  factory _ChineseLesson.fromJson(Map<String, dynamic> json) {
+  factory _ChineseLesson.fromJson(Map<String, dynamic> json, int levelNumber) {
     return _ChineseLesson(
       id: json['id'] as String,
-      level: 'CƠ BẢN · HSK 1',
+      level: 'HSK ' + levelNumber.toString(),
       titleVi: 'Bài ' + (int.parse((json['id'] as String).split('-').last)).toString() + ' · ' + (json['titleVi'] as String),
-      introduction: (json['introduction'] as String) + '\\n' + (json['grammarNotes'] as List).join('\\n'),
+      introduction: (json['introduction'] as String) + '\n' + (json['grammarNotes'] as List).join('\n'),
       vocabulary: (json['vocabulary'] as List).map((item) => _ChineseWord(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
       examples: (json['examples'] as List).map((item) => _ChineseExample(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
       exercises: (json['exercises'] as List).map((item) => _ChineseExercise(item['prompt'] as String, List<String>.from(item['options'] as List), item['answerIndex'] as int)).toList(),

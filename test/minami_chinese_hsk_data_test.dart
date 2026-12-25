@@ -101,6 +101,10 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 2'));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
     await tester.pumpAndSettle();
     expect(find.text('Bài 1 · Sinh hoạt hằng ngày'), findsOneWidget);
     await tester.tap(find.text('Bài 1 · Sinh hoạt hằng ngày'));
@@ -112,17 +116,33 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
     await tester.pumpAndSettle();
     expect(find.text('Bài 1 · Chuyển nhà và nơi ở'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 4'));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
     await tester.pumpAndSettle();
     expect(find.text('Bài 1 · Giao tiếp chuyên nghiệp'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 5'));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
     await tester.pumpAndSettle();
     expect(find.text('Bài 1 · Chiến lược và ra quyết định'), findsOneWidget);
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 6'));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
     await tester.pumpAndSettle();
     expect(find.text('Bài 1 · Triết học và tư duy hệ thống'), findsOneWidget);
     expect(tester.takeException(), isNull);

@@ -111,8 +111,15 @@ def main():
         data = read_json(ASSETS / f"hsk{level}.json")
         if data.get("level") != level or data.get("script") != "Hans":
             fail(f"hsk{level}.json metadata mismatch")
-        if data.get("lessons") != []:
-            fail(f"hsk{level}.json must remain empty until authored")
+        if len(data.get("lessons", [])) != 20:
+            fail(f"hsk{level}.json must contain exactly 20 authored lessons")
+        for item in data["lessons"]:
+            validate_lesson(item, level)
+            if item["id"] in ids:
+                fail(f"duplicate id: {item['id']}")
+            ids.add(item["id"])
+            if len(item["vocabulary"]) < 5 or len(item["examples"]) < 2 or len(item["exercises"]) < 5:
+                fail(f"{item['id']}: expected at least 5 words, 2 examples and 5 exercises")
     source = SCREEN.read_text(encoding="utf-8")
     for legacy_id in LEGACY_IDS:
         if legacy_id not in source:
@@ -122,14 +129,14 @@ def main():
     combined_hsk1 = LEGACY_IDS | hsk1_ids
     if len(combined_hsk1) != 20 or len(hsk1_ids) != 16:
         fail(f"expected 20 unique HSK 1 lessons after legacy merge; got {len(combined_hsk1)}")
-    if len(ids) != 76:
-        fail(f"expected 76 unique supplemental HSK 1-4 lesson IDs; got {len(ids)}")
+    if len(ids) != 116:
+        fail(f"expected 116 unique supplemental HSK 1-6 lesson IDs; got {len(ids)}")
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: 16 supplemental HSK 1 records + 4 legacy records = 20 unique IDs")
     print("PASS: 20 authored HSK 2 lessons (6+ words, 2+ examples, 5+ exercises each)")
     print("PASS: 20 authored HSK 3 lessons (5+ words, 2+ examples, 5+ exercises each)")
     print("PASS: 20 authored HSK 4 lessons (5+ words, 2+ examples, 5+ exercises each)")
-    print("PASS: HSK 5-6 remain metadata-only until authored")
+    print("PASS: 20 authored lessons each for HSK 5 and HSK 6 (5+ words, 2+ examples, 5+ exercises)")
     print("PASS: legacy IDs zh-basic-01..04 and progress key preserved")
 
 if __name__ == "__main__":

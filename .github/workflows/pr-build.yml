@@ -2,7 +2,7 @@ name: Validate MINAMI Web
 
 on:
   push:
-    branches: [feature/minami-japanese-chinese-dictionary]
+    branches: [feature/minami-japanese-chinese-dictionary, feature/minami-hsk2-lessons-batch-1]
   pull_request:
     branches: [main]
     paths:

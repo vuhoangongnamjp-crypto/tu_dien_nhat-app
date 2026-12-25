@@ -3,6 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tu_dien_nhat/screens/minami_chinese_lessons_screen.dart';
 
+Future<void> _pumpUntilVisible(WidgetTester tester, Finder finder) async {
+  for (var attempt = 0; attempt < 100; attempt++) {
+    if (finder.evaluate().isNotEmpty) return;
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+  }
+  expect(finder, findsOneWidget,
+      reason: 'Expected HSK lesson content did not finish loading');
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -28,7 +40,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 2'));
-    await tester.pumpAndSettle();
+    await _pumpUntilVisible(tester, find.text('Bài 1 · Thói quen hằng ngày'));
     expect(find.text('Bài 1 · Thói quen hằng ngày'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Bài 4 · Mô tả ngoại hình'), 250);
     await tester.pumpAndSettle();
@@ -44,7 +56,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 2'));
-    await tester.pumpAndSettle();
+    await _pumpUntilVisible(tester, find.text('Bài 1 · Thói quen hằng ngày'));
     await tester.tap(find.text('Bài 1 · Thói quen hằng ngày'));
     await tester.pumpAndSettle();
     expect(find.text('起床'), findsOneWidget);
@@ -77,7 +89,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
-    await tester.pumpAndSettle();
+    await _pumpUntilVisible(tester, find.text('Bài 20 · Ôn tập giao tiếp HSK 3'));
     expect(find.textContaining('HSK 3: 20 bài'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Bài 20 · Ôn tập giao tiếp HSK 3'), 250);
     await tester.pumpAndSettle();

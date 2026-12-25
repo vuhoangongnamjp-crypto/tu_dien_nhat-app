@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
@@ -55,6 +56,7 @@ class _MinamiJapaneseFourSkillsScreenState
         _speechAvailable = false;
       }
     }
+    if (!mounted) return;
     if (!_speechAvailable) {
       setState(() => _notice =
           'Thiết bị hoặc trình duyệt chưa hỗ trợ nhận diện tiếng Nhật. Bạn vẫn có thể nghe và luyện đọc theo bài.');
@@ -72,7 +74,7 @@ class _MinamiJapaneseFourSkillsScreenState
     });
     try {
       await _speech.listen(
-        localeId: 'ja_JP',
+        localeId: kIsWeb ? 'ja-JP' : 'ja_JP',
         listenFor: const Duration(seconds: 30),
         pauseFor: const Duration(seconds: 4),
         onResult: (result) {

@@ -107,8 +107,8 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
-        if len(item["vocabulary"]) < 5 or len(item["examples"]) < 2 or len(item["exercises"]) < 5:
-            fail(f"{item['id']}: expected at least 5 words, 2 examples and 5 exercises")
+        if len(item["vocabulary"]) < 8 or len(item["examples"]) < 4 or len(item["exercises"]) < 10:
+            fail(f"{item['id']}: HSK 3 needs at least 8 words, 4 examples and 10 exercises")
     for level in range(5, 7):
         data = read_json(ASSETS / f"hsk{level}.json")
         if data.get("level") != level or data.get("script") != "Hans":
@@ -136,7 +136,7 @@ def main():
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: 16 supplemental HSK 1 records (4+ words, 2+ examples, 5+ exercises) + 4 legacy records = 20 unique IDs")
     print("PASS: 20 authored HSK 2 lessons (6+ words, 2+ examples, 5+ exercises each)")
-    print("PASS: 20 authored HSK 3 lessons (5+ words, 2+ examples, 5+ exercises each)")
+    print("PASS: 20 authored HSK 3 lessons (8+ words, 4+ examples, 10+ exercises each)")
     print("PASS: 20 authored HSK 4 lessons (5+ words, 2+ examples, 5+ exercises each)")
     print("PASS: 20 authored lessons each for HSK 5 and HSK 6 (5+ words, 2+ examples, 5+ exercises)")
     print("PASS: legacy IDs zh-basic-01..04 and progress key preserved")

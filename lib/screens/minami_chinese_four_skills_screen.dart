@@ -27,6 +27,8 @@ class _MinamiChineseFourSkillsScreenState
   final stt.SpeechToText _speech = stt.SpeechToText();
   final TextEditingController _writingController = TextEditingController();
   bool _speechAvailable = false;
+  bool _speechInitialized = false;
+  String _activeTarget = '';
   bool _listening = false;
   bool _showReadingMeaning = false;
   String _recognized = '';
@@ -35,7 +37,6 @@ class _MinamiChineseFourSkillsScreenState
   @override
   void initState() {
     super.initState();
-    _initializeSpeech();
   }
 
   Future<void> _initializeSpeech() async {
@@ -53,6 +54,7 @@ class _MinamiChineseFourSkillsScreenState
           });
         },
       );
+      _speechInitialized = true;
       if (mounted) setState(() => _speechAvailable = available);
     } catch (_) {
       if (mounted) setState(() => _speechAvailable = false);
@@ -60,6 +62,7 @@ class _MinamiChineseFourSkillsScreenState
   }
 
   Future<void> _toggleSpeakingPractice(String target) async {
+    if (!_speechInitialized) await _initializeSpeech();
     if (!_speechAvailable) {
       setState(() => _speechMessage =
           'Thiết bị hoặc trình duyệt chưa hỗ trợ nhận diện giọng nói. Bạn vẫn có thể luyện nghe, đọc và viết.');
@@ -71,6 +74,7 @@ class _MinamiChineseFourSkillsScreenState
       return;
     }
     setState(() {
+      _activeTarget = target;
       _recognized = '';
       _speechMessage = 'Hãy đọc câu tiếng Trung thành tiếng.';
       _listening = true;
@@ -178,6 +182,10 @@ class _MinamiChineseFourSkillsScreenState
                       const Text('Nội dung nhận diện được:',
                           style: TextStyle(fontWeight: FontWeight.bold)),
                       Text(_recognized, style: const TextStyle(fontSize: 20)),
+                      if (_activeTarget.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text('Câu mẫu để đối chiếu: $_activeTarget'),
+                      ],
                     ],
                     if (!_speechAvailable)
                       const Text('Bạn có thể tiếp tục luyện bằng cách nghe và đọc theo mẫu.'),

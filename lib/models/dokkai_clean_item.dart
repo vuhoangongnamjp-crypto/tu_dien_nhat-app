@@ -1,3 +1,57 @@
+class DokkaiSpeakingPhrase {
+  final String japanese;
+  final String reading;
+  final String meaningVi;
+
+  const DokkaiSpeakingPhrase({
+    required this.japanese,
+    required this.reading,
+    required this.meaningVi,
+  });
+
+  factory DokkaiSpeakingPhrase.fromJson(Map<String, dynamic> json) =>
+      DokkaiSpeakingPhrase(
+        japanese: json['japanese']?.toString() ?? '',
+        reading: json['reading']?.toString() ?? '',
+        meaningVi: json['meaning_vi']?.toString() ?? '',
+      );
+}
+
+class DokkaiSpeakingPractice {
+  final String scenarioVi;
+  final String dialogueJp;
+  final String dialogueVi;
+  final String challengeVi;
+  final List<DokkaiSpeakingPhrase> keyPhrases;
+
+  const DokkaiSpeakingPractice({
+    required this.scenarioVi,
+    required this.dialogueJp,
+    required this.dialogueVi,
+    required this.challengeVi,
+    required this.keyPhrases,
+  });
+
+  factory DokkaiSpeakingPractice.fromJson(Map<String, dynamic> json) {
+    final rawPhrases = json['key_phrases'];
+    final phrases = rawPhrases is List
+        ? rawPhrases
+            .whereType<Map>()
+            .map((item) => DokkaiSpeakingPhrase.fromJson(
+                  Map<String, dynamic>.from(item),
+                ))
+            .toList(growable: false)
+        : <DokkaiSpeakingPhrase>[];
+    return DokkaiSpeakingPractice(
+      scenarioVi: json['scenario_vi']?.toString() ?? '',
+      dialogueJp: json['dialogue_jp']?.toString() ?? '',
+      dialogueVi: json['dialogue_vi']?.toString() ?? '',
+      challengeVi: json['challenge_vi']?.toString() ?? '',
+      keyPhrases: phrases,
+    );
+  }
+}
+
 class DokkaiCleanOption {
   final int index;
   final String text;
@@ -65,7 +119,7 @@ class DokkaiCleanItem {
   final String translationVi;
   final List<DokkaiCleanQuestion> questions;
   final List<int> answerKey;
-  final String notesVi;
+  final String notesVi;\n  final DokkaiSpeakingPractice? speakingPractice;
 
   const DokkaiCleanItem({
     required this.id,
@@ -121,7 +175,7 @@ class DokkaiCleanItem {
       translationVi: json['translation_vi']?.toString() ?? '',
       questions: questions,
       answerKey: answers,
-      notesVi: json['notes_vi']?.toString() ?? '',
+      notesVi: json['notes_vi']?.toString() ?? '',\n      speakingPractice: json['speaking_practice'] is Map\n          ? DokkaiSpeakingPractice.fromJson(\n              Map<String, dynamic>.from(json['speaking_practice'] as Map),\n            )\n          : null,
     );
   }
 }

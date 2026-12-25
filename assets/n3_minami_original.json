@@ -55,7 +55,7 @@
       1,
       3
     ],
-    "notes_vi": "Từ vựng: 利用カード (thẻ sử dụng), 本人確認 (xác nhận danh tính), 返却日 (ngày trả).",
+    "notes_vi": "**Từ vựng:** 利用カード (thẻ sử dụng), 本人確認 (xác nhận danh tính), 返却日 (ngày trả), 延長する (gia hạn), 登録する (đăng ký).\n**Ngữ pháp:** ～必要がありました (đã cần phải…); ～ようになります (trở nên/có thể…); ～ないように (để không…).\n**Dùng khi nói:** 初めて利用するのですが… (Tôi sử dụng lần đầu…), 返却日を延長できますか (Tôi có thể gia hạn ngày trả không?).",
     "speaking_practice": {
       "scenario_vi": "Hỏi cách mượn sách bằng thẻ trên điện thoại và xin gia hạn ngày trả.",
       "dialogue_jp": "A：スマートフォンの利用カードでも本を借りられますか。\nB：はい。初めての場合は、カウンターで本人確認をお願いします。\nA：返却日までに読み終わらない場合、延長できますか。\nB：ウェブサイトから一度だけ延長できます。",
@@ -131,7 +131,7 @@
       2,
       4
     ],
-    "notes_vi": "Cấu trúc: ～より (so với), ～ために (để), ～ことも検討しています (cũng đang xem xét).",
+    "notes_vi": "**Từ vựng:** 昼休み (nghỉ trưa), 弁当 (cơm hộp), 混む (đông), 休憩室 (phòng nghỉ), 検討する (xem xét).\n**Ngữ pháp:** ～より (so với); ～そうです (nghe nói); ～ために (để/vì).\n**Dùng khi nói:** 何を食べに行きますか (Đi ăn gì?), 少し時間をずらしませんか (Đổi giờ muộn hơn một chút nhé?).",
     "speaking_practice": {
       "scenario_vi": "Trao đổi với đồng nghiệp về giờ nghỉ trưa và thống nhất địa điểm ăn.",
       "dialogue_jp": "A：今日の昼休み、一緒に食べに行きませんか。\nB：いいですね。ただ、十二時ごろは店が混んでいるかもしれません。\nA：それなら、少し時間をずらしましょうか。\nB：そうしましょう。近くに新しい店ができたそうですよ。",
@@ -207,7 +207,7 @@
       1,
       3
     ],
-    "notes_vi": "Từ vựng: 歩道 (vỉa hè), 料金 (phí), 利用者 (người sử dụng).",
+    "notes_vi": "**Từ vựng:** 駐輪場 (bãi đỗ xe đạp), 歩道 (vỉa hè), 料金 (phí), 定期利用 (sử dụng định kỳ), 申し込む (đăng ký).\n**Ngữ pháp:** ～ことができます (có thể…); ～によって (tùy theo/do…); ～場合 (trong trường hợp…).\n**Dùng khi nói:** 一か月の料金はいくらですか (Phí một tháng bao nhiêu?), 申し込むには何が必要ですか (Đăng ký cần gì?).",
     "speaking_practice": {
       "scenario_vi": "Hỏi phí gửi xe đạp, thời gian sử dụng và cách đăng ký.",
       "dialogue_jp": "A：この駐輪場は一日いくらですか。\nB：一日百円で、一か月なら千五百円です。\nA：定期利用を申し込むには、何が必要ですか。\nB：申込書と自転車の登録番号が必要です。",
@@ -283,7 +283,7 @@
       2,
       4
     ],
-    "notes_vi": "Ngữ pháp: ～ても (dù), ～だけ (chỉ), ～と一緒に (cùng với).",
+    "notes_vi": "**Từ vựng:** 料理教室 (lớp nấu ăn), 材料 (nguyên liệu), 参加する (tham gia), 申し込み (đăng ký), 用意する (chuẩn bị).\n**Ngữ pháp:** ～ても (dù/cũng…); ～だけ (chỉ); ～と一緒に (cùng với…).\n**Dùng khi nói:** まだ空きがありますか (Còn chỗ không?), アレルギーがあります (Tôi bị dị ứng…).",
     "speaking_practice": {
       "scenario_vi": "Đăng ký lớp nấu ăn, hỏi nguyên liệu và báo trước về dị ứng.",
       "dialogue_jp": "A：料理教室に参加したいのですが、まだ空きがありますか。\nB：はい、あと二人参加できます。\nA：材料は自分で用意する必要がありますか。\nB：こちらで用意します。アレルギーがあれば、事前にお知らせください。",
@@ -359,7 +359,7 @@
       3,
       1
     ],
-    "notes_vi": "Cấu trúc: ～ておく (làm sẵn), ～ことにしました (đã quyết định), ～てから (kể từ khi).",
+    "notes_vi": "**Từ vựng:** 忘れ物 (đồ bỏ quên), 落とす (đánh rơi), 特徴 (đặc điểm), 改札 (cổng soát vé), 確認する (xác nhận).\n**Ngữ pháp:** ～てしまう (lỡ/đã trót…); ～ようです (có vẻ như…); ～ので (vì…).\n**Dùng khi nói:** 財布を落としてしまったようです (Hình như tôi đánh rơi ví), どこでなくしましたか (Bạn làm mất ở đâu?).",
     "speaking_practice": {
       "scenario_vi": "Hỏi quầy tiếp nhận về đồ thất lạc và mô tả món đồ.",
       "dialogue_jp": "A：すみません、黒い財布を落としてしまったようです。\nB：どちらで、何時ごろなくしましたか。\nA：駅の改札の近くで、午後二時ごろです。\nB：特徴を確認しますので、中に入っていた物を教えてください。",
@@ -435,7 +435,7 @@
       1,
       4
     ],
-    "notes_vi": "Từ vựng: 清掃活動 (hoạt động vệ sinh), 落ちた葉 (lá rụng), 中止 (hủy bỏ).",
+    "notes_vi": "**Từ vựng:** 清掃活動 (hoạt động vệ sinh), 落ち葉 (lá rụng), 中止 (hủy), 集合する (tập trung), 参加する (tham gia).\n**Ngữ pháp:** ～場合は (nếu/trong trường hợp…); ～までに (trước thời hạn…); ～ことになっています (được quy định/sắp xếp…).\n**Dùng khi nói:** 雨の場合はどうなりますか (Nếu trời mưa thì sao?), 何時に集合すればいいですか (Mấy giờ cần tập trung?).",
     "speaking_practice": {
       "scenario_vi": "Đăng ký tham gia hoạt động dọn vệ sinh công viên và xác nhận khi trời mưa.",
       "dialogue_jp": "A：公園の清掃活動に参加したいのですが、予約は必要ですか。\nB：予約はいりません。午前九時に入口へ集まってください。\nA：雨の場合はどうなりますか。\nB：中止するときは、朝七時までに市のウェブサイトでお知らせします。",
@@ -511,7 +511,7 @@
       2,
       4
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 研修 (đào tạo), 手順 (quy trình), 担当者 (người phụ trách), 確認 (xác nhận), 記録する (ghi chép).\n**Ngữ pháp:** ～てから (sau khi…); ～必要があります (cần phải…); ～ということですね (ý là… đúng không?).\n**Dùng khi nói:** もう一度説明していただけますか (Có thể giải thích lại không?), 確認ですが… (Cho tôi xác nhận…).",
     "speaking_practice": {
       "scenario_vi": "Nhân viên mới hỏi lại quy trình đào tạo và xác nhận nội dung chưa hiểu.",
       "dialogue_jp": "A：この作業の手順をもう一度説明していただけますか。\nB：まず機械の電源を確認してから、材料を入れてください。\nA：確認ですが、材料を入れる前に記録する必要がありますね。\nB：そのとおりです。分からないことがあれば、いつでも聞いてください。",
@@ -587,7 +587,7 @@
       3,
       1
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 停留所 (trạm xe buýt), 運行 (vận hành), 遅れる (trễ), 乗り換え (chuyển tuyến), 到着 (đến nơi).\n**Ngữ pháp:** ～ようです (có vẻ…); ～間に合う (kịp…); ～予定です (dự định/dự kiến…).\n**Dùng khi nói:** このバスは～に止まりますか (Xe này có dừng ở… không?), 乗り換えに間に合いますか (Tôi có kịp chuyển tuyến không?).",
     "speaking_practice": {
       "scenario_vi": "Hỏi tài xế xe buýt về tuyến đường khi trời mưa và xe bị chậm.",
       "dialogue_jp": "A：このバスは市役所の前に止まりますか。\nB：はい、次の次の停留所です。\nA：雨で遅れているようですが、乗り換えに間に合いますか。\nB：到着が十分ほど遅れる予定です。次の便もありますよ。",
@@ -663,7 +663,7 @@
       2,
       3
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** シフト (ca làm), 都合 (sự thuận tiện/lịch cá nhân), 交換する (đổi), 担当者 (người phụ trách), 返事 (phản hồi).\n**Ngữ pháp:** ～てしまいました (đã lỡ/không may…); ～てもらえませんか (có thể làm giúp tôi…?); ～てから (sau khi…).\n**Dùng khi nói:** 都合が悪くなってしまいました (Tôi có việc đột xuất), 交換していただけませんか (Có thể đổi giúp tôi không?).",
     "speaking_practice": {
       "scenario_vi": "Nhờ quản lý đổi ca làm và đề xuất người có thể thay.",
       "dialogue_jp": "A：来週の土曜日ですが、都合が悪くなってしまいました。\nB：そうですか。別の日に変更したいということですか。\nA：はい。もし可能でしたら、日曜日の午後と交換していただけませんか。\nB：担当者に確認してから、今日中に返事をします。",
@@ -739,7 +739,7 @@
       1,
       4
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 健康診断 (khám sức khỏe), 予約 (đặt lịch), 検査 (kiểm tra), 案内書 (giấy hướng dẫn), 食事 (bữa ăn).\n**Ngữ pháp:** ～前に (trước khi…); ～てもいいですか (có được phép… không?); ～によります (tùy thuộc vào…).\n**Dùng khi nói:** 予約をしたいのですが (Tôi muốn đặt lịch), 検査の前に食事をしてもいいですか (Trước khi kiểm tra tôi có thể ăn không?).",
     "speaking_practice": {
       "scenario_vi": "Đặt lịch khám sức khỏe và hỏi có cần nhịn ăn hay không.",
       "dialogue_jp": "A：健康診断の予約をしたいのですが。\nB：来週の水曜日の午前中はいかがですか。\nA：その日は大丈夫です。検査の前に食事をしてもいいですか。\nB：検査内容によりますので、案内書を確認してください。",
@@ -815,7 +815,7 @@
       2,
       3
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 町 (khu phố/thị trấn), 祭り (lễ hội), 出店 (quầy hàng), 待ち合わせ (điểm hẹn), 参加する (tham gia).\n**Ngữ pháp:** ～そうです (nghe nói); ～そうですね (có vẻ…); ～ませんか (lời mời/rủ).\n**Dùng khi nói:** 駅で待ち合わせませんか (Hẹn ở ga nhé?), 何時から始まりますか (Bắt đầu lúc mấy giờ?).",
     "speaking_practice": {
       "scenario_vi": "Rủ bạn tham gia sự kiện địa phương, trao đổi thời gian và cách đi.",
       "dialogue_jp": "A：今週末、駅前で町のお祭りがあるそうですよ。\nB：面白そうですね。何時から始まりますか。\nA：午後一時からで、食べ物の店も出るそうです。\nB：ぜひ行きたいです。駅で待ち合わせませんか。",
@@ -891,7 +891,7 @@
       4,
       1
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 傘 (ô), 忘れ物 (đồ bỏ quên), 路線 (tuyến đường), 忘れ物センター (trung tâm đồ thất lạc), 特徴 (đặc điểm).\n**Ngữ pháp:** ～てしまう (lỡ…); ～たら (nếu/khi…); ～ていただければ (nếu anh/chị có thể…).\n**Dùng khi nói:** 電車の中に忘れてしまいました (Tôi bỏ quên trên tàu), 色や形を説明します (Tôi sẽ mô tả màu và hình dáng).",
     "speaking_practice": {
       "scenario_vi": "Hỏi nhân viên nhà ga về chiếc ô bỏ quên và cách nhận lại.",
       "dialogue_jp": "A：電車の中に傘を忘れてしまったのですが。\nB：どの路線で、何時ごろ乗りましたか。\nA：三時ごろ、二番線から出た電車です。\nB：色や形を教えていただければ、忘れ物センターに確認します。",
@@ -967,7 +967,7 @@
       2,
       3
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 材料 (nguyên liệu), 炒める (xào), 調味料 (gia vị), 砂糖 (đường), 作り方 (cách làm).\n**Ngữ pháp:** ～てから (sau khi…); ～だけ (chỉ cần…); ～てみる (thử làm…).\n**Dùng khi nói:** どうやって作るんですか (Làm thế nào?), よかったら作ってみてください (Nếu thích hãy thử làm).",
     "speaking_practice": {
       "scenario_vi": "Hỏi công thức món ăn và giải thích mình muốn thử nấu.",
       "dialogue_jp": "A：この料理はどうやって作るんですか。\nB：野菜を切ってから、肉と一緒に炒めるだけです。\nA：思ったより簡単ですね。調味料は何を使いますか。\nB：しょうゆと少しの砂糖を使います。よかったら作ってみてください。",
@@ -1043,7 +1043,7 @@
       3,
       1
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 工事中 (đang thi công), 返却ポスト (hộp trả sách), 正面入口 (lối vào chính), 臨時 (tạm thời), 閲覧室 (phòng đọc).\n**Ngữ pháp:** ～中 (đang trong quá trình…); ～ことはできますか (có thể… không?); ～ために (để…).\n**Dùng khi nói:** 工事中ですが、利用できますか (Đang thi công nhưng có sử dụng được không?), 別の場所はありますか (Có địa điểm khác không?).",
     "speaking_practice": {
       "scenario_vi": "Hỏi địa điểm thay thế và thời gian mở cửa khi thư viện đang sửa chữa.",
       "dialogue_jp": "A：図書館が工事中ですが、本を返すことはできますか。\nB：返却ポストは正面入口の横にあります。\nA：勉強できる場所は別にありますか。\nB：駅の近くに臨時の閲覧室を用意しています。",
@@ -1119,7 +1119,7 @@
       2,
       4
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 方法 (phương pháp), 復習 (ôn tập), 効果 (hiệu quả), 例文 (câu ví dụ), 覚える (ghi nhớ).\n**Ngữ pháp:** ～ても (dù…); ～といい (nên…); ～やすい／にくい (dễ/khó làm…).\n**Dùng khi nói:** すぐに忘れてしまいます (Tôi nhanh quên), どうすれば覚えやすくなりますか (Làm sao để dễ nhớ hơn?).",
     "speaking_practice": {
       "scenario_vi": "Trao đổi phương pháp học và xin lời khuyên để nhớ từ vựng lâu hơn.",
       "dialogue_jp": "A：新しい言葉を覚えても、すぐに忘れてしまいます。\nB：覚えた日に一度復習して、次の日にも使ってみるといいですよ。\nA：例文を作るのも効果がありますか。\nB：はい。自分の生活に関係する文を作ると、覚えやすくなります。",
@@ -1195,7 +1195,7 @@
       3,
       1
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 車内 (trong tàu/xe), 荷物 (hành lý), 通る (đi qua), 譲る (nhường), 失礼する (thất lễ/xin phép).\n**Ngữ pháp:** ～ので (vì…); ～ていただけますか (có thể giúp tôi…?); ～てしまって (vì lỡ…).\n**Dùng khi nói:** 少し通していただけますか (Cho tôi đi qua một chút được không?), 申し訳ありません (Tôi thành thật xin lỗi).",
     "speaking_practice": {
       "scenario_vi": "Xin lỗi vì làm phiền trên tàu và nhờ người khác nhường chỗ/lối đi.",
       "dialogue_jp": "A：すみません、降りますので、少し通していただけますか。\nB：あ、失礼しました。どうぞ。\nA：ありがとうございます。荷物が大きくて、申し訳ありません。\nB：大丈夫ですよ。お気をつけて。",
@@ -1271,7 +1271,7 @@
       1,
       4
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 葉っぱ (lá cây), 土 (đất), 日当たり (ánh sáng mặt trời), 水をあげる (tưới nước), 育てる (trồng/chăm sóc).\n**Ngữ pháp:** ～てくる (bắt đầu trở nên…); ～すぎる (quá…); ～かもしれません (có lẽ…).\n**Dùng khi nói:** どうしたらいいですか (Tôi nên làm thế nào?), 水をあげすぎているかもしれません (Có thể bạn tưới quá nhiều).",
     "speaking_practice": {
       "scenario_vi": "Xin lời khuyên chăm sóc cây và trao đổi lịch tưới nước.",
       "dialogue_jp": "A：葉っぱが黄色くなってきたのですが、どうしたらいいですか。\nB：水をあげすぎているかもしれません。土が乾いてから水をあげてください。\nA：日当たりも関係がありますか。\nB：はい。明るい場所に置くと、元気になると思います。",
@@ -1347,7 +1347,7 @@
       2,
       3
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 会議 (cuộc họp), 資料 (tài liệu), 準備 (chuẩn bị), 数字 (con số), 共有する (chia sẻ).\n**Ngữ pháp:** ～までに (trước hạn…); ～ているところです (đang trong lúc…); ～と思います (tôi nghĩ…).\n**Dùng khi nói:** いつまでに準備すればよろしいでしょうか (Cần chuẩn bị trước hạn nào?), 現在確認しています (Hiện tôi đang xác nhận).",
     "speaking_practice": {
       "scenario_vi": "Hỏi tài liệu cuộc họp, xác nhận hạn hoàn thành và báo tiến độ.",
       "dialogue_jp": "A：会議の資料はいつまでに準備すればよろしいでしょうか。\nB：できれば明日の午前中までにお願いします。\nA：現在、数字を確認しています。午後には一度共有できると思います。\nB：ありがとうございます。変更があれば知らせてください。",
@@ -1423,7 +1423,7 @@
       4,
       1
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 地域 (khu vực), 日本語教室 (lớp tiếng Nhật), 申し込む (đăng ký), 面談 (trao đổi/phỏng vấn), 案内する (hướng dẫn).\n**Ngữ pháp:** ～たいのですが (tôi muốn…); ～てから (sau khi…); ～を中心に (lấy… làm trọng tâm).\n**Dùng khi nói:** 申し込み方法を教えてください (Xin hướng dẫn cách đăng ký), 会話を中心に勉強したいです (Tôi muốn tập trung học hội thoại).",
     "speaking_practice": {
       "scenario_vi": "Đăng ký lớp tiếng Nhật tại địa phương và hỏi lớp phù hợp trình độ.",
       "dialogue_jp": "A：日本語教室に参加したいのですが、申し込み方法を教えてください。\nB：申込書を書いて、受付に出してください。\nA：会話を中心に勉強したいのですが、どのクラスが合いますか。\nB：簡単な面談をしてから、クラスをご案内します。",
@@ -1499,7 +1499,7 @@
       3,
       2
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 商品 (sản phẩm), 割引 (giảm giá), 会員 (thành viên), 交換 (đổi hàng), レシート (hóa đơn).\n**Ngữ pháp:** ～場合 (trong trường hợp…); ～以内 (trong vòng…); ～ませんか (cách hỏi/đề nghị mềm).\n**Dùng khi nói:** もう少し安くなりませんか (Có thể rẻ hơn chút không?), 交換できますか (Có thể đổi hàng không?).",
     "speaking_practice": {
       "scenario_vi": "So sánh giá, hỏi giảm giá và xác nhận điều kiện đổi trả khi mua sắm.",
       "dialogue_jp": "A：こちらの商品は、もう少し安くなりませんか。\nB：今週は会員割引がありますので、五パーセント安くなります。\nA：サイズが合わなかった場合、交換できますか。\nB：レシートがあれば、購入から七日以内に交換できます。",
@@ -1575,7 +1575,7 @@
       2,
       1
     ],
-    "notes_vi": "Bài đọc hiểu N3 tự biên soạn bởi MINAMI.",
+    "notes_vi": "**Từ vựng:** 公園 (công viên), ベンチ (ghế băng), 照明 (đèn chiếu sáng), 意見 (ý kiến), 提出する (nộp/trình).\n**Ngữ pháp:** ～たほうがいい (nên…); ～のではないでしょうか (có lẽ…/chẳng phải… sao?); ～てみる (thử làm…).\n**Dùng khi nói:** ～たほうがいいと思います (Tôi nghĩ nên…), 意見をまとめて提出しましょう (Cùng tổng hợp ý kiến rồi gửi nhé).",
     "speaking_practice": {
       "scenario_vi": "Đề xuất cải thiện công viên trong buổi trao đổi với cư dân địa phương.",
       "dialogue_jp": "A：公園のベンチが古くなっていて、座りにくいですね。\nB：そうですね。新しいベンチを増やしたほうがいいと思います。\nA：それに、夜は少し暗いので、照明も必要ではないでしょうか。\nB：その意見をまとめて、市役所に提出してみましょう。",

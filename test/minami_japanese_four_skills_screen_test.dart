@@ -14,10 +14,16 @@ void main() {
     ));
     await tester.pump();
 
-    expect(find.text('1. NGHE · 聴解'), findsOneWidget);
-    expect(find.text('2. NÓI · 会話・発話'), findsOneWidget);
-    expect(find.text('3. ĐỌC · 読解'), findsOneWidget);
-    expect(find.text('4. VIẾT · 作文'), findsOneWidget);
+    for (final heading in [
+      '1. NGHE · 聴解',
+      '2. NÓI · 会話・発話',
+      '3. ĐỌC · 読解',
+      '4. VIẾT · 作文',
+    ]) {
+      await tester.scrollUntilVisible(find.text(heading), 250);
+      expect(find.text(heading), findsOneWidget);
+    }
+    await tester.scrollUntilVisible(find.byType(TextField), 250);
     expect(find.byType(TextField), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

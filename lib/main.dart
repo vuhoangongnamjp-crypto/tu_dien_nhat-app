@@ -1716,7 +1716,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                       TtsReader.stop();
                                       Navigator.of(context).push(
                                         MaterialPageRoute(
-                                          builder: (_) => const ChineseVietnameseReaderScreen(),
+                                          builder: (_) => const MinamiChineseLessonsScreen(),
                                         ),
                                       );
                                     },
@@ -1732,15 +1732,15 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                         padding: const EdgeInsets.all(16),
                                         child: Row(
                                           children: [
-                                            const Icon(Icons.record_voice_over_rounded, color: Colors.white, size: 38),
+                                            const Icon(Icons.menu_book_rounded, color: Colors.white, size: 38),
                                             const SizedBox(width: 12),
                                             const Expanded(
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  Text('TRÌNH ĐỌC SONG NGỮ TRUNG – VIỆT', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                                                  Text('HỌC TIẾNG TRUNG · HSK 1–6', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                                                   SizedBox(height: 4),
-                                                  Text('Nghe tiếng Trung phổ thông và bản dịch tiếng Việt theo từng đoạn', style: TextStyle(color: Colors.white, fontSize: 12.5, height: 1.35)),
+                                                  Text('Lộ trình theo cấp độ, từ vựng, Pinyin, ngữ pháp, hội thoại và luyện tập', style: TextStyle(color: Colors.white, fontSize: 12.5, height: 1.35)),
                                                 ],
                                               ),
                                             ),

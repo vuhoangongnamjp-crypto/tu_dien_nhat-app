@@ -1730,6 +1730,198 @@
           "answerIndex": 0
         }
       ]
+    },
+    {
+      "id": "zh-hsk4-19",
+      "level": 4,
+      "script": "Hans",
+      "titleVi": "Phát triển nghề nghiệp",
+      "introduction": "Nói về định hướng nghề nghiệp, năng lực và cơ hội thăng tiến.",
+      "grammarNotes": [
+        "为了…而… nêu mục đích; 取决于… diễn tả yếu tố quyết định."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "职业",
+          "pinyin": "zhíyè",
+          "meaningVi": "nghề nghiệp"
+        },
+        {
+          "hanzi": "能力",
+          "pinyin": "nénglì",
+          "meaningVi": "năng lực"
+        },
+        {
+          "hanzi": "机会",
+          "pinyin": "jīhuì",
+          "meaningVi": "cơ hội"
+        },
+        {
+          "hanzi": "提升",
+          "pinyin": "tíshēng",
+          "meaningVi": "nâng cao"
+        },
+        {
+          "hanzi": "竞争",
+          "pinyin": "jìngzhēng",
+          "meaningVi": "cạnh tranh"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "职业发展取决于个人能力和努力。",
+          "pinyin": "Zhíyè fāzhǎn qǔjué yú gèrén nénglì hé nǔlì.",
+          "meaningVi": "Phát triển nghề nghiệp phụ thuộc vào năng lực và nỗ lực cá nhân."
+        },
+        {
+          "hanzi": "她希望通过培训提升专业水平。",
+          "pinyin": "Tā xīwàng tōngguò péixùn tíshēng zhuānyè shuǐpíng.",
+          "meaningVi": "Cô ấy hy vọng nâng cao trình độ chuyên môn thông qua đào tạo."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "职业 có nghĩa là gì?",
+          "options": [
+            "nghề nghiệp",
+            "năng lực",
+            "cơ hội"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 能力?",
+          "options": [
+            "nénglì",
+            "zhíyè",
+            "jīhuì"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 机会.",
+          "options": [
+            "cơ hội",
+            "nghề nghiệp",
+            "năng lực"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “职业发展取决于个人能力和努力。” có nghĩa là gì?",
+          "options": [
+            "Phát triển nghề nghiệp phụ thuộc vào năng lực và nỗ lực cá nhân.",
+            "Cô ấy hy vọng nâng cao trình độ chuyên môn thông qua đào tạo.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Ngữ pháp trọng tâm của bài “Phát triển nghề nghiệp” là gì?",
+          "options": [
+            "为了…而…",
+            "Câu hỏi với 吗",
+            "Cấu trúc 是…的"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk4-20",
+      "level": 4,
+      "script": "Hans",
+      "titleVi": "Báo cáo và thuyết trình",
+      "introduction": "Trình bày số liệu, cấu trúc báo cáo và kết luận trước nhóm.",
+      "grammarNotes": [
+        "首先…其次…最后… sắp xếp luận điểm; 从…来看 nêu góc nhìn dựa trên dữ liệu."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "报告",
+          "pinyin": "bàogào",
+          "meaningVi": "báo cáo"
+        },
+        {
+          "hanzi": "数据",
+          "pinyin": "shùjù",
+          "meaningVi": "dữ liệu"
+        },
+        {
+          "hanzi": "比例",
+          "pinyin": "bǐlì",
+          "meaningVi": "tỷ lệ"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "演讲",
+          "pinyin": "yǎnjiǎng",
+          "meaningVi": "diễn thuyết"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "从调查数据来看，顾客满意度有所提高。",
+          "pinyin": "Cóng diàochá shùjù lái kàn, gùkè mǎnyìdù yǒusuǒ tígāo.",
+          "meaningVi": "Theo dữ liệu khảo sát, mức độ hài lòng của khách hàng đã tăng lên."
+        },
+        {
+          "hanzi": "报告首先介绍背景，最后提出建议。",
+          "pinyin": "Bàogào shǒuxiān jièshào bèijǐng, zuìhòu tíchū jiànyì.",
+          "meaningVi": "Báo cáo trước tiên giới thiệu bối cảnh, cuối cùng đưa ra đề xuất."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "报告 có nghĩa là gì?",
+          "options": [
+            "báo cáo",
+            "dữ liệu",
+            "tỷ lệ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 数据?",
+          "options": [
+            "shùjù",
+            "bàogào",
+            "bǐlì"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 比例.",
+          "options": [
+            "tỷ lệ",
+            "báo cáo",
+            "dữ liệu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “从调查数据来看，顾客满意度有所提高。” có nghĩa là gì?",
+          "options": [
+            "Theo dữ liệu khảo sát, mức độ hài lòng của khách hàng đã tăng lên.",
+            "Báo cáo trước tiên giới thiệu bối cảnh, cuối cùng đưa ra đề xuất.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Ngữ pháp trọng tâm của bài “Báo cáo và thuyết trình” là gì?",
+          "options": [
+            "首先…其次…最后…",
+            "Câu hỏi với 吗",
+            "Cấu trúc 是…的"
+          ],
+          "answerIndex": 0
+        }
+      ]
     }
   ]
 }

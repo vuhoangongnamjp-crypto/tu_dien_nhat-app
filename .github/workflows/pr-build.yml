@@ -51,6 +51,8 @@ jobs:
         run: python tool/validate_chinese_hsk_data.py
       - name: Test Chinese lessons module
         run: flutter test test/minami_chinese_lessons_screen_test.dart
+      - name: Test N3 practical speaking lessons and legacy parsing
+        run: flutter test test/dokkai_speaking_practice_test.dart
       - name: Test Chinese HSK JSON loader and authored-level handling
         run: flutter test test/minami_chinese_hsk_data_test.dart
       - name: Test mobile voice interpreter

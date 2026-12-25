@@ -70,6 +70,8 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
+        if len(item["vocabulary"]) < 4 or len(item["examples"]) < 2 or len(item["exercises"]) < 5:
+            fail(f"{item['id']}: expected at least 4 words, 2 examples and 5 exercises")
     hsk1_ids = set(ids)
     hsk2 = read_json(ASSETS / "hsk2.json")
     if hsk2.get("level") != 2 or hsk2.get("script") != "Hans":
@@ -132,7 +134,7 @@ def main():
     if len(ids) != 116:
         fail(f"expected 116 unique supplemental HSK 1-6 lesson IDs; got {len(ids)}")
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
-    print("PASS: 16 supplemental HSK 1 records + 4 legacy records = 20 unique IDs")
+    print("PASS: 16 supplemental HSK 1 records (4+ words, 2+ examples, 5+ exercises) + 4 legacy records = 20 unique IDs")
     print("PASS: 20 authored HSK 2 lessons (6+ words, 2+ examples, 5+ exercises each)")
     print("PASS: 20 authored HSK 3 lessons (5+ words, 2+ examples, 5+ exercises each)")
     print("PASS: 20 authored HSK 4 lessons (5+ words, 2+ examples, 5+ exercises each)")

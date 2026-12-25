@@ -38,8 +38,22 @@ void main() {
     }
   });
 
-  test('HSK 3-6 remain safely empty until their content is authored', () async {
-    for (var level = 3; level <= 6; level++) {
+  test('HSK 3 asset has twenty authored lessons with complete learning data', () async {
+    final records = await MinamiChineseHskLoader.loadLevel(3);
+    expect(records, hasLength(20));
+    expect(records.map((e) => e['id']).toSet(), hasLength(20));
+    for (final record in records) {
+      expect(record['script'], 'Hans');
+      expect(record['level'], 3);
+      expect((record['vocabulary'] as List).length, greaterThanOrEqualTo(5));
+      expect((record['examples'] as List).length, greaterThanOrEqualTo(2));
+      expect((record['exercises'] as List).length, greaterThanOrEqualTo(5));
+      expect(record['grammarNotes'], isNotEmpty);
+    }
+  });
+
+  test('HSK 4-6 remain safely empty until their content is authored', () async {
+    for (var level = 4; level <= 6; level++) {
       expect(await MinamiChineseHskLoader.loadLevel(level), isEmpty);
     }
   });
@@ -56,6 +70,12 @@ void main() {
     expect(find.text('TỪ VỰNG'), findsOneWidget);
     expect(find.text('MẪU CÂU'), findsOneWidget);
     expect(find.text('LUYỆN TẬP'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bài 1 · Chuyển nhà và nơi ở'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

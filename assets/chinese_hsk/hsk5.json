@@ -1730,6 +1730,198 @@
           "answerIndex": 0
         }
       ]
+    },
+    {
+      "id": "zh-hsk5-19",
+      "level": 5,
+      "script": "Hans",
+      "titleVi": "Đạo đức nghề nghiệp",
+      "introduction": "Phân tích tính chính trực, xung đột lợi ích và chuẩn mực nghề nghiệp.",
+      "grammarNotes": [
+        "即使…也必须… nhấn mạnh nguyên tắc không thay đổi; 以免… nêu điều cần tránh."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "诚信",
+          "pinyin": "chéngxìn",
+          "meaningVi": "chính trực"
+        },
+        {
+          "hanzi": "道德",
+          "pinyin": "dàodé",
+          "meaningVi": "đạo đức"
+        },
+        {
+          "hanzi": "原则",
+          "pinyin": "yuánzé",
+          "meaningVi": "nguyên tắc"
+        },
+        {
+          "hanzi": "利益冲突",
+          "pinyin": "lìyì chōngtū",
+          "meaningVi": "xung đột lợi ích"
+        },
+        {
+          "hanzi": "隐瞒",
+          "pinyin": "yǐnmán",
+          "meaningVi": "che giấu"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "职业道德要求我们诚实守信。",
+          "pinyin": "Zhíyè dàodé yāoqiú wǒmen chéngshí shǒuxìn.",
+          "meaningVi": "Đạo đức nghề nghiệp yêu cầu chúng ta trung thực và giữ chữ tín."
+        },
+        {
+          "hanzi": "即使面对压力，也不能隐瞒事实。",
+          "pinyin": "Jíshǐ miànduì yālì, yě bù néng yǐnmán shìshí.",
+          "meaningVi": "Dù đối mặt áp lực cũng không được che giấu sự thật."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "诚信 có nghĩa là gì?",
+          "options": [
+            "chính trực",
+            "đạo đức",
+            "nguyên tắc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 道德?",
+          "options": [
+            "dàodé",
+            "chéngxìn",
+            "yuánzé"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 原则.",
+          "options": [
+            "nguyên tắc",
+            "chính trực",
+            "đạo đức"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “职业道德要求我们诚实守信。” có nghĩa là gì?",
+          "options": [
+            "Đạo đức nghề nghiệp yêu cầu chúng ta trung thực và giữ chữ tín.",
+            "Dù đối mặt áp lực cũng không được che giấu sự thật.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Ngữ pháp trọng tâm của bài “Đạo đức nghề nghiệp” là gì?",
+          "options": [
+            "即使…也必须…",
+            "Câu hỏi với 吗",
+            "Cấu trúc chỉ sở hữu 的"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk5-20",
+      "level": 5,
+      "script": "Hans",
+      "titleVi": "Đô thị hóa và biến đổi xã hội",
+      "introduction": "Đánh giá tác động của đô thị hóa đến dân cư, việc làm và đời sống.",
+      "grammarNotes": [
+        "伴随着… nêu hiện tượng đồng hành; 不可忽视的是… nhấn mạnh yếu tố quan trọng."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "城市化",
+          "pinyin": "chéngshìhuà",
+          "meaningVi": "đô thị hóa"
+        },
+        {
+          "hanzi": "人口",
+          "pinyin": "rénkǒu",
+          "meaningVi": "dân số"
+        },
+        {
+          "hanzi": "迁移",
+          "pinyin": "qiānyí",
+          "meaningVi": "di cư"
+        },
+        {
+          "hanzi": "就业",
+          "pinyin": "jiùyè",
+          "meaningVi": "việc làm"
+        },
+        {
+          "hanzi": "公共服务",
+          "pinyin": "gōnggòng fúwù",
+          "meaningVi": "dịch vụ công"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "城市化带来了更多就业机会。",
+          "pinyin": "Chéngshìhuà dàilái le gèng duō jiùyè jīhuì.",
+          "meaningVi": "Đô thị hóa mang lại nhiều cơ hội việc làm hơn."
+        },
+        {
+          "hanzi": "不可忽视的是，公共服务也需要同步改善。",
+          "pinyin": "Bùkě hūshì de shì, gōnggòng fúwù yě xūyào tóngbù gǎishàn.",
+          "meaningVi": "Không thể bỏ qua việc dịch vụ công cũng cần được cải thiện đồng bộ."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "城市化 có nghĩa là gì?",
+          "options": [
+            "đô thị hóa",
+            "dân số",
+            "di cư"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 人口?",
+          "options": [
+            "rénkǒu",
+            "chéngshìhuà",
+            "qiānyí"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 迁移.",
+          "options": [
+            "di cư",
+            "đô thị hóa",
+            "dân số"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “城市化带来了更多就业机会。” có nghĩa là gì?",
+          "options": [
+            "Đô thị hóa mang lại nhiều cơ hội việc làm hơn.",
+            "Không thể bỏ qua việc dịch vụ công cũng cần được cải thiện đồng bộ.",
+            "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Ngữ pháp trọng tâm của bài “Đô thị hóa và biến đổi xã hội” là gì?",
+          "options": [
+            "伴随着…",
+            "Câu hỏi với 吗",
+            "Cấu trúc chỉ sở hữu 的"
+          ],
+          "answerIndex": 0
+        }
+      ]
     }
   ]
 }

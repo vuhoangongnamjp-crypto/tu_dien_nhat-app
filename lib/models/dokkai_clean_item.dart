@@ -56,18 +56,13 @@ class DokkaiCleanOption {
   final int index;
   final String text;
 
-  const DokkaiCleanOption({
-    required this.index,
-    required this.text,
-  });
+  const DokkaiCleanOption({required this.index, required this.text});
 
   factory DokkaiCleanOption.fromJson(Map<String, dynamic> json) {
     final rawIndex = json['index'];
-
     final parsedIndex = rawIndex is int
         ? rawIndex
         : int.tryParse(rawIndex?.toString() ?? '') ?? 0;
-
     return DokkaiCleanOption(
       index: parsedIndex,
       text: json['text']?.toString() ?? '',
@@ -88,21 +83,16 @@ class DokkaiCleanQuestion {
 
   factory DokkaiCleanQuestion.fromJson(Map<String, dynamic> json) {
     final rawOptions = json['options'];
-
     final options = <DokkaiCleanOption>[];
-
     if (rawOptions is List) {
       for (final entry in rawOptions) {
         if (entry is Map) {
-          options.add(
-            DokkaiCleanOption.fromJson(
-              Map<String, dynamic>.from(entry),
-            ),
-          );
+          options.add(DokkaiCleanOption.fromJson(
+            Map<String, dynamic>.from(entry),
+          ));
         }
       }
     }
-
     return DokkaiCleanQuestion(
       question: json['question']?.toString() ?? '',
       options: options,
@@ -119,7 +109,8 @@ class DokkaiCleanItem {
   final String translationVi;
   final List<DokkaiCleanQuestion> questions;
   final List<int> answerKey;
-  final String notesVi;\n  final DokkaiSpeakingPractice? speakingPractice;
+  final String notesVi;
+  final DokkaiSpeakingPractice? speakingPractice;
 
   const DokkaiCleanItem({
     required this.id,
@@ -130,43 +121,35 @@ class DokkaiCleanItem {
     required this.questions,
     required this.answerKey,
     required this.notesVi,
+    this.speakingPractice,
   });
 
   factory DokkaiCleanItem.fromJson(Map<String, dynamic> json) {
     final rawId = json['id'];
-
-    final id =
-        rawId is int ? rawId : int.tryParse(rawId?.toString() ?? '') ?? 0;
-
+    final id = rawId is int
+        ? rawId
+        : int.tryParse(rawId?.toString() ?? '') ?? 0;
     final rawAnswers = json['answer_key'];
     final answers = <int>[];
-
     if (rawAnswers is List) {
       for (final value in rawAnswers) {
         final answer =
             value is int ? value : int.tryParse(value?.toString() ?? '');
-
-        if (answer != null && answer >= 0) {
-          answers.add(answer);
-        }
+        if (answer != null && answer >= 0) answers.add(answer);
       }
     }
-
     final rawQuestions = json['questions'];
     final questions = <DokkaiCleanQuestion>[];
-
     if (rawQuestions is List) {
       for (final entry in rawQuestions) {
         if (entry is Map) {
-          questions.add(
-            DokkaiCleanQuestion.fromJson(
-              Map<String, dynamic>.from(entry),
-            ),
-          );
+          questions.add(DokkaiCleanQuestion.fromJson(
+            Map<String, dynamic>.from(entry),
+          ));
         }
       }
     }
-
+    final rawSpeaking = json['speaking_practice'];
     return DokkaiCleanItem(
       id: id,
       level: json['level']?.toString() ?? 'N3',
@@ -175,7 +158,12 @@ class DokkaiCleanItem {
       translationVi: json['translation_vi']?.toString() ?? '',
       questions: questions,
       answerKey: answers,
-      notesVi: json['notes_vi']?.toString() ?? '',\n      speakingPractice: json['speaking_practice'] is Map\n          ? DokkaiSpeakingPractice.fromJson(\n              Map<String, dynamic>.from(json['speaking_practice'] as Map),\n            )\n          : null,
+      notesVi: json['notes_vi']?.toString() ?? '',
+      speakingPractice: rawSpeaking is Map
+          ? DokkaiSpeakingPractice.fromJson(
+              Map<String, dynamic>.from(rawSpeaking),
+            )
+          : null,
     );
   }
 }

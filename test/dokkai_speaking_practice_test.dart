@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tu_dien_nhat/models/dokkai_clean_item.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test('parses optional N3 speaking practice without changing legacy records', () {
     final legacy = DokkaiCleanItem.fromJson({
       'id': 1,

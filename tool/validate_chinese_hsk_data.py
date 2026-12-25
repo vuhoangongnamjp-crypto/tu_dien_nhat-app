@@ -70,6 +70,7 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
+    hsk1_ids = set(ids)
     hsk2 = read_json(ASSETS / "hsk2.json")
     if hsk2.get("level") != 2 or hsk2.get("script") != "Hans":
         fail("hsk2.json metadata mismatch")
@@ -94,9 +95,11 @@ def main():
             fail(f"legacy lesson missing from Dart source: {legacy_id}")
     if PROGRESS_KEY not in source:
         fail("legacy SharedPreferences key changed or missing")
-    combined = LEGACY_IDS | ids
-    if len(combined) != 20 or len(ids) != 16:
-        fail(f"expected 20 unique HSK 1 lessons after legacy merge; got {len(combined)}")
+    combined_hsk1 = LEGACY_IDS | hsk1_ids
+    if len(combined_hsk1) != 20 or len(hsk1_ids) != 16:
+        fail(f"expected 20 unique HSK 1 lessons after legacy merge; got {len(combined_hsk1)}")
+    if len(ids) != 36:
+        fail(f"expected 36 unique supplemental HSK 1+2 lesson IDs; got {len(ids)}")
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: 16 supplemental HSK 1 records + 4 legacy records = 20 unique IDs")
     print("PASS: 20 authored HSK 2 lessons (6+ words, 2+ examples, 5+ exercises each)")

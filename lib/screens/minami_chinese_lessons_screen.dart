@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../tts_reader.dart';
 
+part 'minami_chinese_hsk_curriculum.dart';
+
 class MinamiChineseLessonsScreen extends StatefulWidget {
   const MinamiChineseLessonsScreen({super.key});
 
@@ -17,6 +19,7 @@ class _MinamiChineseLessonsScreenState
   static const _progressKey = 'minami_chinese_lessons_completed_v1';
   Set<String> _completed = <String>{};
   bool _progressReady = false;
+  int _selectedLevel = 1;
 
   @override
   void initState() {
@@ -61,74 +64,63 @@ class _MinamiChineseLessonsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final total = _lessons.length;
-    final progress = total == 0 ? 0.0 : _completed.length / total;
+    final lessons = _selectedLevel == 1 ? _lessons : const <_ChineseLesson>[];
+    final completedInLevel = lessons.where((lesson) => _completed.contains(lesson.id)).length;
+    final progress = lessons.isEmpty ? 0.0 : completedInLevel / lessons.length;
     return Scaffold(
       backgroundColor: const Color(0xFFF6F8FA),
-      appBar: AppBar(
-        title: const Text('Học tiếng Trung'),
-        backgroundColor: _brand,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: const Text('Học tiếng Trung'), backgroundColor: _brand, foregroundColor: Colors.white),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
-            elevation: 0,
-            color: Colors.white,
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('Lộ trình tiếng Trung cơ bản',
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 6),
-                  const Text('Học chữ Hán, Pinyin, nghĩa tiếng Việt và luyện tập từng bước.'),
-                  const SizedBox(height: 14),
-                  LinearProgressIndicator(value: progress, minHeight: 8),
-                  const SizedBox(height: 8),
-                  Text(_progressReady
-                      ? 'Đã hoàn thành ${_completed.length}/$total bài'
-                      : 'Đang tải tiến độ học…'),
-                ],
-              ),
-            ),
-          ),
+          Card(elevation: 0, color: Colors.white, child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('Lộ trình tiếng Trung cơ bản', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 6),
+              const Text('HSK 1–6 · 120 bài học · Chữ Hán giản thể · Giải thích tiếng Việt'),
+              const SizedBox(height: 14),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (var level = 1; level <= 6; level++)
+                  ChoiceChip(label: Text('HSK ' + level.toString()), selected: _selectedLevel == level, onSelected: (_) => setState(() => _selectedLevel = level)),
+              ]),
+              const SizedBox(height: 14),
+              if (_selectedLevel == 1) ...[
+                LinearProgressIndicator(value: progress, minHeight: 8),
+                const SizedBox(height: 8),
+                Text(_progressReady ? 'HSK 1: đã hoàn thành ' + completedInLevel.toString() + '/20 bài' : 'Đang tải tiến độ học…'),
+              ] else
+                Text('HSK ' + _selectedLevel.toString() + ': 20 bài trong khung chương trình. Nội dung sẽ được triển khai ở đợt tiếp theo.', style: const TextStyle(color: Colors.black54)),
+            ]),
+          )),
           const SizedBox(height: 12),
-          for (final lesson in _lessons)
-            Card(
-              elevation: 0,
-              color: Colors.white,
-              margin: const EdgeInsets.only(bottom: 10),
-              child: ListTile(
+          if (_selectedLevel == 1)
+            for (final lesson in lessons)
+              Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 10), child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 leading: CircleAvatar(
-                  backgroundColor: _completed.contains(lesson.id)
-                      ? Colors.green.shade100
-                      : const Color(0xFFE8F0F5),
-                  child: Icon(
-                    _completed.contains(lesson.id) ? Icons.check : Icons.menu_book_rounded,
-                    color: _completed.contains(lesson.id) ? Colors.green : _brand,
-                  ),
+                  backgroundColor: _completed.contains(lesson.id) ? Colors.green.shade100 : const Color(0xFFE8F0F5),
+                  child: Icon(_completed.contains(lesson.id) ? Icons.check : Icons.menu_book_rounded, color: _completed.contains(lesson.id) ? Colors.green : _brand),
                 ),
-                title: Text(lesson.titleVi,
-                    style: const TextStyle(fontWeight: FontWeight.bold)),
-                subtitle: Text('${lesson.level} · ${lesson.vocabulary.length} từ mới'),
+                title: Text(lesson.titleVi, style: const TextStyle(fontWeight: FontWeight.bold)),
+                subtitle: Text(lesson.level + ' · ' + lesson.vocabulary.length.toString() + ' từ mới'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _openLesson(lesson),
-              ),
-            ),
+              ))
+          else
+            for (var index = 0; index < _hskRoadmap[_selectedLevel]!.length; index++)
+              Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 8), child: ListTile(
+                leading: CircleAvatar(backgroundColor: const Color(0xFFE8F0F5), child: Text((index + 1).toString(), style: const TextStyle(color: _brand))),
+                title: Text('Bài ' + (index + 1).toString() + ' · ' + _hskRoadmap[_selectedLevel]![index]),
+                subtitle: const Text('Đang trong kế hoạch phát triển'),
+                trailing: const Icon(Icons.lock_outline, color: Colors.black38),
+              )),
           const SizedBox(height: 8),
-          const Text(
-            'Nội dung hiện tại là lộ trình nền tảng; các bài tiếp theo có thể mở rộng theo chủ đề giao tiếp và cấp độ HSK.',
-            style: TextStyle(color: Colors.black54, fontSize: 12),
-          ),
+          const Text('Bốn bài nền tảng ban đầu được giữ nguyên; tiến độ cũ tiếp tục dùng khóa lưu trữ hiện tại.', style: TextStyle(color: Colors.black54, fontSize: 12)),
         ],
       ),
     );
   }
-
   Future<void> _openLesson(_ChineseLesson lesson) async {
     TtsReader.stop();
     await Navigator.of(context).push(MaterialPageRoute(
@@ -373,7 +365,7 @@ class _ChineseExercise {
   const _ChineseExercise(this.prompt, this.options, this.answerIndex);
 }
 
-const _lessons = <_ChineseLesson>[
+final _lessons = <_ChineseLesson>[
   _ChineseLesson(
     id: 'zh-basic-01',
     level: 'CƠ BẢN · HSK 1',
@@ -463,4 +455,5 @@ const _lessons = <_ChineseLesson>[
       _ChineseExercise('爸爸 có nghĩa là gì?', ['Anh trai', 'Mẹ', 'Bố'], 2),
     ],
   ),
+  ..._hsk1AdditionalLessons,
 ];

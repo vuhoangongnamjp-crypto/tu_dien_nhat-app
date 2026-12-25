@@ -1826,6 +1826,102 @@
           "answerIndex": 0
         }
       ]
+    },
+    {
+      "id": "zh-hsk3-20",
+      "level": 3,
+      "script": "Hans",
+      "titleVi": "Họp nhóm và đưa ra quyết định",
+      "introduction": "Tham gia thảo luận, nêu ý kiến và thống nhất quyết định trong nhóm.",
+      "grammarNotes": [
+        "先…再… sắp xếp trình tự; 对…有意见 diễn tả có ý kiến về một việc; 决定 + động từ nêu quyết định làm gì."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "会议",
+          "pinyin": "huìyì",
+          "meaningVi": "cuộc họp"
+        },
+        {
+          "hanzi": "意见",
+          "pinyin": "yìjiàn",
+          "meaningVi": "ý kiến"
+        },
+        {
+          "hanzi": "同意",
+          "pinyin": "tóngyì",
+          "meaningVi": "đồng ý"
+        },
+        {
+          "hanzi": "讨论",
+          "pinyin": "tǎolùn",
+          "meaningVi": "thảo luận"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我们先讨论，再做决定。",
+          "pinyin": "Wǒmen xiān tǎolùn, zài zuò juédìng.",
+          "meaningVi": "Chúng ta thảo luận trước rồi mới quyết định."
+        },
+        {
+          "hanzi": "大家都同意这个意见。",
+          "pinyin": "Dàjiā dōu tóngyì zhège yìjiàn.",
+          "meaningVi": "Mọi người đều đồng ý với ý kiến này."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "会议 có nghĩa là gì?",
+          "options": [
+            "cuộc họp",
+            "ý kiến",
+            "quyết định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 意见?",
+          "options": [
+            "yìjiàn",
+            "huìyì",
+            "tóngyì"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "同意 có nghĩa là gì?",
+          "options": [
+            "đồng ý",
+            "thảo luận",
+            "cuộc họp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Câu “我们先讨论，再做决定。” có nghĩa là gì?",
+          "options": [
+            "Chúng ta thảo luận trước rồi mới quyết định.",
+            "Mọi người đều đồng ý với ý kiến này.",
+            "Tôi không tham gia cuộc họp."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "先…再… dùng để làm gì?",
+          "options": [
+            "Sắp xếp trình tự hành động",
+            "So sánh hai sự vật",
+            "Diễn tả việc chưa từng xảy ra"
+          ],
+          "answerIndex": 0
+        }
+      ]
     }
   ]
 }

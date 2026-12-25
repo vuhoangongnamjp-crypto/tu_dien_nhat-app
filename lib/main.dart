@@ -294,12 +294,6 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
 
     _loadDictionaryData();
 
-    if (widget.openAuthOnStart) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _openMainAccount(startWithSignUp: true);
-      });
-    }
-
     if (widget.enableSocialAutoInit) {
       // Initialize account services after the UI is already visible.
       // Keep the dictionary usable even if the network service is slow.
@@ -307,6 +301,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         if (!mounted) return;
         _syncAuthenticatedProfile();
         _maybeOpenSocialFromQuery();
+        if (widget.openAuthOnStart && mounted) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _openMainAccount(startWithSignUp: true);
+          });
+        }
       }).catchError((Object e) {
         debugPrint('MINAMI Supabase init warning: $e');
       });

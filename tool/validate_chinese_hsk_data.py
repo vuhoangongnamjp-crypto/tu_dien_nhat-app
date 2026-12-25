@@ -70,7 +70,20 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
-    for level in range(2, 7):
+    hsk2 = read_json(ASSETS / "hsk2.json")
+    if hsk2.get("level") != 2 or hsk2.get("script") != "Hans":
+        fail("hsk2.json metadata mismatch")
+    if hsk2.get("targetLessonCount") != 20 or len(hsk2.get("lessons", [])) != 4:
+        fail("hsk2.json must contain the first 4 of 20 planned lessons")
+    hsk2_ids = set()
+    for item in hsk2["lessons"]:
+        validate_lesson(item, 2)
+        if item["id"] in hsk2_ids:
+            fail(f"duplicate HSK 2 id: {item['id']}")
+        hsk2_ids.add(item["id"])
+    if hsk2_ids != {f"zh-hsk2-{number:02d}" for number in range(1, 5)}:
+        fail("HSK 2 first batch must use stable IDs zh-hsk2-01..04")
+    for level in range(3, 7):
         data = read_json(ASSETS / f"hsk{level}.json")
         if data.get("level") != level or data.get("script") != "Hans":
             fail(f"hsk{level}.json metadata mismatch")
@@ -87,7 +100,7 @@ def main():
         fail(f"expected 20 unique HSK 1 lessons after legacy merge; got {len(combined)}")
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: 16 supplemental HSK 1 records + 4 legacy records = 20 unique IDs")
-    print("PASS: HSK 2-6 metadata only (lessons: [])")
+    print("PASS: HSK 2 first 4 authored lessons; HSK 3-6 remain empty (lessons: [])")
     print("PASS: legacy IDs zh-basic-01..04 and progress key preserved")
 
 if __name__ == "__main__":

@@ -18,6 +18,7 @@ import 'social/japanese_social_hub.dart';
 import 'social/minami_profile_page.dart';
 import 'social/supabase_social_service.dart';
 import 'user_account_auth.dart';
+import 'screens/minami_home_shell.dart';
 
 typedef WordItem = Map<String, String>;
 
@@ -153,9 +154,7 @@ class JapaneseDictionaryApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF963D43)),
         useMaterial3: true,
       ),
-      home: DictionaryHomeScreen(
-        enableSocialAutoInit: enableSocialAutoInit,
-      ),
+      home: const MinamiHomeShell(),
       onGenerateRoute: (settings) {
         final rawName = settings.name ?? '/';
         final uri = Uri.tryParse(rawName);
@@ -208,21 +207,32 @@ class JapaneseDictionaryApp extends StatelessWidget {
               settings: settings,
               builder: (_) => const Minami3DStudioScreen(),
             );
-          case '/':
-          default:
+          case '/register':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => DictionaryHomeScreen(
+                enableSocialAutoInit: enableSocialAutoInit,
+                openAuthOnStart: true,
+              ),
+            );
+          case '/dictionary':
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => DictionaryHomeScreen(
                 enableSocialAutoInit: enableSocialAutoInit,
               ),
             );
+          case '/':
+          default:
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const MinamiHomeShell(),
+            );
         }
       },
       onUnknownRoute: (settings) => MaterialPageRoute(
         settings: settings,
-        builder: (_) => DictionaryHomeScreen(
-          enableSocialAutoInit: enableSocialAutoInit,
-        ),
+        builder: (_) => const MinamiHomeShell(),
       ),
     );
   }
@@ -230,10 +240,12 @@ class JapaneseDictionaryApp extends StatelessWidget {
 
 class DictionaryHomeScreen extends StatefulWidget {
   final bool enableSocialAutoInit;
+  final bool openAuthOnStart;
 
   const DictionaryHomeScreen({
     super.key,
     this.enableSocialAutoInit = true,
+    this.openAuthOnStart = false,
   });
 
   @override
@@ -289,6 +301,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         if (!mounted) return;
         _syncAuthenticatedProfile();
         _maybeOpenSocialFromQuery();
+        if (widget.openAuthOnStart && mounted) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) _openMainAccount(startWithSignUp: true);
+          });
+        }
       }).catchError((Object e) {
         debugPrint('MINAMI Supabase init warning: $e');
       });

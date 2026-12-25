@@ -545,40 +545,57 @@ class _MinamiChineseDictionaryScreenState
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
-          child: Row(
-            children: [
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: _loading ? null : _runSearch,
-                  icon: _loading || _searching
-                      ? const SizedBox(
-                          width: 17,
-                          height: 17,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : const Icon(Icons.search),
-                  label: Text(
-                    _loading || _searching ? 'Đang tra cứu…' : 'Tra từ điển',
-                  ),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: _brand,
-                    foregroundColor: Colors.white,
-                  ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final compact = constraints.maxWidth < 390;
+              final searchButton = FilledButton.icon(
+                onPressed: _loading ? null : _runSearch,
+                icon: _loading || _searching
+                    ? const SizedBox(
+                        width: 17,
+                        height: 17,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Icon(Icons.search),
+                label: Text(
+                  _loading || _searching ? 'Đang tra cứu…' : 'Tra từ điển',
                 ),
-              ),
-              const SizedBox(width: 8),
-              OutlinedButton.icon(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 48),
+                  backgroundColor: _brand,
+                  foregroundColor: Colors.white,
+                ),
+              );
+              final voiceButton = OutlinedButton.icon(
                 onPressed: _openVoiceInterpreter,
                 icon: const Icon(Icons.mic_rounded, size: 18),
                 label: const Text('Phiên dịch'),
                 style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 48),
                   foregroundColor: const Color(0xFF1E5A78),
                 ),
-              ),
-            ],
+              );
+              if (compact) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    searchButton,
+                    const SizedBox(height: 8),
+                    voiceButton,
+                  ],
+                );
+              }
+              return Row(
+                children: [
+                  Expanded(child: searchButton),
+                  const SizedBox(width: 8),
+                  voiceButton,
+                ],
+              );
+            },
           ),
         ),
       ],

@@ -29,9 +29,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
     await tester.pump();
-    // AssetBundle reads are asynchronous; allow the selected JSON asset to
-    // resolve before asserting that the first authored lesson is rendered.
-    await tester.pump(const Duration(seconds: 1));
+    // AssetBundle reads use asynchronous platform I/O. Let the pending asset
+    // request complete outside the widget test's fake-async clock.
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
     await tester.pumpAndSettle();
     expect(find.text('Bài 1 · Chuyển nhà và nơi ở'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Bài 20 · Ôn tập giao tiếp HSK 3'), 250);

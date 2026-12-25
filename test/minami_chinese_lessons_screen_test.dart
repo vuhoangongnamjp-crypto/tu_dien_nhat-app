@@ -18,6 +18,8 @@ void main() {
     expect(find.text('HSK 6'), findsOneWidget);
     expect(find.text('Bài 1 · Chào hỏi'), findsOneWidget);
     expect(find.text('Bài 2 · Giới thiệu bản thân'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Bài 20 · Ôn tập giao tiếp HSK 1'), 250);
+    await tester.pumpAndSettle();
     expect(find.text('Bài 20 · Ôn tập giao tiếp HSK 1'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -28,6 +30,8 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
     await tester.pumpAndSettle();
     expect(find.textContaining('HSK 3: 20 bài'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Bài 20 · Ôn tập giao tiếp HSK 3'), 250);
+    await tester.pumpAndSettle();
     expect(find.text('Bài 20 · Ôn tập giao tiếp HSK 3'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -83,6 +87,8 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();
     expect(find.text('Bài 1 · Chào hỏi'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Bài 4 · Gia đình'), 250);
+    await tester.pumpAndSettle();
     expect(find.text('Bài 4 · Gia đình'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('minami_chinese_lessons_completed_v1'), containsAll(['zh-basic-01', 'zh-basic-04']));

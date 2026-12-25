@@ -3,21 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tu_dien_nhat/screens/minami_chinese_lessons_screen.dart';
 
-Future<void> _pumpUntilLegacyLessonsReady(WidgetTester tester) async {
-  final firstLegacyLesson = find.text('Bài 1 · Chào hỏi');
-  // AssetBundle.loadString crosses the test platform channel. Give that real
-  // asynchronous work time to complete instead of relying only on fake pumps.
-  for (var attempt = 0; attempt < 100; attempt++) {
-    if (firstLegacyLesson.evaluate().isNotEmpty) return;
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 20)),
-    );
-    await tester.pump();
-  }
-  expect(firstLegacyLesson, findsOneWidget,
-      reason: 'HSK 1 asset loading did not finish within 2 seconds');
-}
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -25,7 +10,6 @@ void main() {
 
   testWidgets('Chinese lessons screen shows the HSK 1-6 learning path', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
-    await _pumpUntilLegacyLessonsReady(tester);
     await tester.pumpAndSettle();
     expect(find.text('Học tiếng Trung'), findsOneWidget);
     expect(find.text('Lộ trình tiếng Trung cơ bản'), findsOneWidget);
@@ -42,7 +26,6 @@ void main() {
 
   testWidgets('HSK selector exposes twenty roadmap slots for later levels', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
-    await _pumpUntilLegacyLessonsReady(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
     await tester.pumpAndSettle();
@@ -55,7 +38,6 @@ void main() {
 
   testWidgets('A lesson displays Hanzi, Pinyin, Vietnamese and exercises', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
-    await _pumpUntilLegacyLessonsReady(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bài 1 · Chào hỏi'));
     await tester.pumpAndSettle();
@@ -71,7 +53,6 @@ void main() {
 
   testWidgets('Completing all correct answers persists legacy progress key', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
-    await _pumpUntilLegacyLessonsReady(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bài 1 · Chào hỏi'));
     await tester.pumpAndSettle();
@@ -104,7 +85,6 @@ void main() {
       'minami_chinese_lessons_completed_v1': ['zh-basic-01', 'zh-basic-04'],
     });
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
-    await _pumpUntilLegacyLessonsReady(tester);
     await tester.pumpAndSettle();
     expect(find.text('Bài 1 · Chào hỏi'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Bài 4 · Gia đình'), 250);

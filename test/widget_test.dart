@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tu_dien_nhat/main.dart';
 
 void main() {
@@ -17,6 +18,38 @@ void main() {
     expect(find.byTooltip('Từ điển MINAMI tổng hợp'), findsOneWidget);
     expect(find.byTooltip('Từ điển tiếng Trung – Việt'), findsOneWidget);
     expect(find.byTooltip('Mạng xã hội học tiếng Nhật'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Home Chinese learning card opens the HSK curriculum', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      const JapaneseDictionaryApp(enableSocialAutoInit: false),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+
+    final lessonEntry = find.text('HỌC TIẾNG TRUNG · HSK 1–6');
+    expect(lessonEntry, findsOneWidget);
+    expect(find.text('TRÌNH ĐỌC SONG NGỮ TRUNG – VIỆT'), findsNothing);
+
+    await tester.tap(lessonEntry);
+    await tester.pumpAndSettle();
+    expect(find.text('Lộ trình tiếng Trung cơ bản'), findsOneWidget);
+    expect(find.text('Bài 1 · Chào hỏi'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Chinese-Vietnamese reader remains reachable by its legacy route', (tester) async {
+    await tester.pumpWidget(
+      const JapaneseDictionaryApp(enableSocialAutoInit: false),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+
+    minamiNavigatorKey.currentState?.pushNamed('/chinese-reader');
+    await tester.pumpAndSettle();
+    expect(find.text('Trình đọc song ngữ Trung – Việt'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

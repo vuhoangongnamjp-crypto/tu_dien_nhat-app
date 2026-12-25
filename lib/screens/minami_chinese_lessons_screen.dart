@@ -140,7 +140,7 @@ class _MinamiChineseLessonsScreenState
                 subtitle: Text(lesson.level + ' · ' + lesson.vocabulary.length.toString() + ' từ mới'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _openLesson(lesson),
-              ))
+              )),
           if (_selectedLevel > 1 && _curriculumReady && lessons.length < _hskRoadmap[_selectedLevel]!.length)
             for (var index = lessons.length; index < _hskRoadmap[_selectedLevel]!.length; index++)
               Card(elevation: 0, color: Colors.white, margin: const EdgeInsets.only(bottom: 8), child: ListTile(
@@ -148,7 +148,7 @@ class _MinamiChineseLessonsScreenState
                 title: Text('Bài ' + (index + 1).toString() + ' · ' + _hskRoadmap[_selectedLevel]![index]),
                 subtitle: const Text('Nội dung đang biên soạn'),
                 trailing: const Icon(Icons.lock_outline, color: Colors.black38),
-              ))
+              )),
           const SizedBox(height: 8),
           const Text('Bốn bài nền tảng ban đầu được giữ nguyên; tiến độ cũ tiếp tục dùng khóa lưu trữ hiện tại.', style: TextStyle(color: Colors.black54, fontSize: 12)),
         ],

@@ -2,5 +2,323 @@
   "level": 2,
   "script": "Hans",
   "locale": "zh-CN",
-  "lessons": []
+  "targetLessonCount": 20,
+  "lessons": [
+    {
+      "id": "zh-hsk2-01",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Thói quen hằng ngày",
+      "introduction": "Kể về lịch sinh hoạt từ buổi sáng đến tối.",
+      "grammarNotes": [
+        "Từ chỉ thời gian thường đứng trước động từ.",
+        "先……再…… diễn tả hai hành động theo thứ tự."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "起床",
+          "pinyin": "qǐchuáng",
+          "meaningVi": "thức dậy"
+        },
+        {
+          "hanzi": "早上",
+          "pinyin": "zǎoshang",
+          "meaningVi": "buổi sáng"
+        },
+        {
+          "hanzi": "洗",
+          "pinyin": "xǐ",
+          "meaningVi": "rửa / giặt"
+        },
+        {
+          "hanzi": "休息",
+          "pinyin": "xiūxi",
+          "meaningVi": "nghỉ ngơi"
+        },
+        {
+          "hanzi": "晚上",
+          "pinyin": "wǎnshang",
+          "meaningVi": "buổi tối"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我早上七点起床。",
+          "pinyin": "Wǒ zǎoshang qī diǎn qǐchuáng.",
+          "meaningVi": "Tôi thức dậy lúc bảy giờ sáng."
+        },
+        {
+          "hanzi": "吃饭以后，我休息一下。",
+          "pinyin": "Chīfàn yǐhòu, wǒ xiūxi yíxià.",
+          "meaningVi": "Sau khi ăn, tôi nghỉ một lát."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "起床 có nghĩa là gì?",
+          "options": [
+            "thức dậy",
+            "nghỉ ngơi",
+            "buổi tối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "早上 chỉ thời điểm nào?",
+          "options": [
+            "buổi sáng",
+            "buổi trưa",
+            "buổi tối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 休息?",
+          "options": [
+            "xiūxi",
+            "qǐchuáng",
+            "wǎnshang"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-02",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Sinh hoạt gia đình",
+      "introduction": "Nói về người thân và các thành viên trong gia đình.",
+      "grammarNotes": [
+        "的 biểu thị quan hệ sở hữu hoặc bổ nghĩa cho danh từ.",
+        "这/那 + lượng từ + danh từ dùng để chỉ người hoặc vật cụ thể."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "哥哥",
+          "pinyin": "gēge",
+          "meaningVi": "anh trai"
+        },
+        {
+          "hanzi": "妹妹",
+          "pinyin": "mèimei",
+          "meaningVi": "em gái"
+        },
+        {
+          "hanzi": "丈夫",
+          "pinyin": "zhàngfu",
+          "meaningVi": "chồng"
+        },
+        {
+          "hanzi": "妻子",
+          "pinyin": "qīzi",
+          "meaningVi": "vợ"
+        },
+        {
+          "hanzi": "孩子",
+          "pinyin": "háizi",
+          "meaningVi": "con / trẻ em"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "我哥哥在北京工作。",
+          "pinyin": "Wǒ gēge zài Běijīng gōngzuò.",
+          "meaningVi": "Anh trai tôi làm việc ở Bắc Kinh."
+        },
+        {
+          "hanzi": "她和丈夫有一个孩子。",
+          "pinyin": "Tā hé zhàngfu yǒu yí ge háizi.",
+          "meaningVi": "Cô ấy và chồng có một người con."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "妹妹 có nghĩa là gì?",
+          "options": [
+            "em gái",
+            "anh trai",
+            "con"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "丈夫 là ai?",
+          "options": [
+            "chồng",
+            "vợ",
+            "em gái"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 孩子?",
+          "options": [
+            "háizi",
+            "qīzi",
+            "gēge"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-03",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Ăn uống ngoài hàng",
+      "introduction": "Gọi món, hỏi nhân viên phục vụ và nhận xét món ăn.",
+      "grammarNotes": [
+        "请给我…… dùng để gọi món lịch sự.",
+        "好吃 đặt sau chủ ngữ để nhận xét đồ ăn ngon."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "服务员",
+          "pinyin": "fúwùyuán",
+          "meaningVi": "nhân viên phục vụ"
+        },
+        {
+          "hanzi": "面条",
+          "pinyin": "miàntiáo",
+          "meaningVi": "mì sợi"
+        },
+        {
+          "hanzi": "鸡蛋",
+          "pinyin": "jīdàn",
+          "meaningVi": "trứng gà"
+        },
+        {
+          "hanzi": "好吃",
+          "pinyin": "hǎochī",
+          "meaningVi": "ngon"
+        },
+        {
+          "hanzi": "菜单",
+          "pinyin": "càidān",
+          "meaningVi": "thực đơn"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "服务员，请给我一碗面条。",
+          "pinyin": "Fúwùyuán, qǐng gěi wǒ yì wǎn miàntiáo.",
+          "meaningVi": "Nhân viên ơi, cho tôi một bát mì."
+        },
+        {
+          "hanzi": "这个菜很好吃。",
+          "pinyin": "Zhège cài hěn hǎochī.",
+          "meaningVi": "Món này rất ngon."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "服务员 là ai?",
+          "options": [
+            "nhân viên phục vụ",
+            "giáo viên",
+            "bác sĩ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "面条 có nghĩa là gì?",
+          "options": [
+            "mì sợi",
+            "trứng gà",
+            "thực đơn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "好吃 dùng để nói điều gì?",
+          "options": [
+            "món ăn ngon",
+            "món ăn đắt",
+            "món ăn lạnh"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk2-04",
+      "level": 2,
+      "script": "Hans",
+      "titleVi": "Mô tả ngoại hình",
+      "introduction": "Dùng tính từ và danh từ cơ bản để mô tả ngoại hình và màu sắc.",
+      "grammarNotes": [
+        "Tính từ có thể đứng trước danh từ với 的 để bổ nghĩa.",
+        "比 dùng để so sánh hai người hoặc hai vật."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "高",
+          "pinyin": "gāo",
+          "meaningVi": "cao"
+        },
+        {
+          "hanzi": "长",
+          "pinyin": "cháng",
+          "meaningVi": "dài"
+        },
+        {
+          "hanzi": "黑",
+          "pinyin": "hēi",
+          "meaningVi": "đen"
+        },
+        {
+          "hanzi": "眼睛",
+          "pinyin": "yǎnjing",
+          "meaningVi": "mắt"
+        },
+        {
+          "hanzi": "颜色",
+          "pinyin": "yánsè",
+          "meaningVi": "màu sắc"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "她有一双大眼睛。",
+          "pinyin": "Tā yǒu yì shuāng dà yǎnjing.",
+          "meaningVi": "Cô ấy có một đôi mắt to."
+        },
+        {
+          "hanzi": "我的头发很长。",
+          "pinyin": "Wǒ de tóufa hěn cháng.",
+          "meaningVi": "Tóc của tôi rất dài."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "眼睛 có nghĩa là gì?",
+          "options": [
+            "mắt",
+            "màu sắc",
+            "tóc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Pinyin nào đúng với 长?",
+          "options": [
+            "cháng",
+            "gāo",
+            "hēi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "高 mô tả đặc điểm nào?",
+          "options": [
+            "cao",
+            "đen",
+            "dài"
+          ],
+          "answerIndex": 0
+        }
+      ]
+    }
+  ]
 }

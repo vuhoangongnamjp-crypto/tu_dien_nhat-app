@@ -2,6 +2,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tu_dien_nhat/screens/minami_chinese_lessons_screen.dart';
 import 'package:tu_dien_nhat/data/minami_chinese_hsk_loader.dart';
 
 void main() {
@@ -25,6 +28,17 @@ void main() {
     for (var level = 2; level <= 6; level++) {
       expect(await MinamiChineseHskLoader.loadLevel(level), isEmpty);
     }
+  });
+
+  testWidgets('empty HSK level cannot mark lessons completed', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 2'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Nội dung sẽ được triển khai'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('minami_chinese_lessons_completed_v1'), isNull);
   });
 
   test('loader rejects mismatched metadata', () async {

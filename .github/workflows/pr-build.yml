@@ -10,6 +10,7 @@ on:
       - "test/**"
       - "tests/**"
       - "tools/**"
+      - "tool/**"
       - "assets/**"
       - "web/**"
       - ".github/workflows/**"

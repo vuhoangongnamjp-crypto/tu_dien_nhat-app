@@ -32,7 +32,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     }
     setState(() => _googleLoginLoading = true);
     try {
-      await social.initialize();
+      await SupabaseSocialService.initialize();
       await social.signInWithGoogle();
     } catch (e) {
       if (mounted) {

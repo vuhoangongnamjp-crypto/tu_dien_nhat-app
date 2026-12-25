@@ -83,7 +83,19 @@ def main():
         ids.add(item["id"])
         if len(item["vocabulary"]) < 6 or len(item["examples"]) < 2 or len(item["exercises"]) < 5:
             fail(f"{item['id']}: expected at least 6 words, 2 examples and 5 exercises")
-    for level in range(3, 7):
+    hsk3 = read_json(ASSETS / "hsk3.json")
+    if hsk3.get("level") != 3 or hsk3.get("script") != "Hans":
+        fail("hsk3.json metadata mismatch")
+    if len(hsk3.get("lessons", [])) != 20:
+        fail("hsk3.json must contain exactly 20 authored lessons")
+    for item in hsk3["lessons"]:
+        validate_lesson(item, 3)
+        if item["id"] in ids:
+            fail(f"duplicate id: {item['id']}")
+        ids.add(item["id"])
+        if len(item["vocabulary"]) < 5 or len(item["examples"]) < 2 or len(item["exercises"]) < 5:
+            fail(f"{item['id']}: expected at least 5 words, 2 examples and 5 exercises")
+    for level in range(4, 7):
         data = read_json(ASSETS / f"hsk{level}.json")
         if data.get("level") != level or data.get("script") != "Hans":
             fail(f"hsk{level}.json metadata mismatch")
@@ -98,12 +110,13 @@ def main():
     combined_hsk1 = LEGACY_IDS | hsk1_ids
     if len(combined_hsk1) != 20 or len(hsk1_ids) != 16:
         fail(f"expected 20 unique HSK 1 lessons after legacy merge; got {len(combined_hsk1)}")
-    if len(ids) != 36:
-        fail(f"expected 36 unique supplemental HSK 1+2 lesson IDs; got {len(ids)}")
+    if len(ids) != 56:
+        fail(f"expected 56 unique supplemental HSK 1-3 lesson IDs; got {len(ids)}")
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: 16 supplemental HSK 1 records + 4 legacy records = 20 unique IDs")
     print("PASS: 20 authored HSK 2 lessons (6+ words, 2+ examples, 5+ exercises each)")
-    print("PASS: HSK 3-6 remain metadata-only until authored")
+    print("PASS: 20 authored HSK 3 lessons (5+ words, 2+ examples, 5+ exercises each)")
+    print("PASS: HSK 4-6 remain metadata-only until authored")
     print("PASS: legacy IDs zh-basic-01..04 and progress key preserved")
 
 if __name__ == "__main__":

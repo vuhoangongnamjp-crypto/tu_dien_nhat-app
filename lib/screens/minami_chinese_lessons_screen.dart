@@ -94,7 +94,7 @@ class _MinamiChineseLessonsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final lessons = _selectedLevel == 1 ? _lessons : const <_ChineseLesson>[];
+    final lessons = _lessons;
     final completedInLevel = lessons.where((lesson) => _completed.contains(lesson.id)).length;
     final progress = lessons.isEmpty ? 0.0 : completedInLevel / lessons.length;
     return Scaffold(

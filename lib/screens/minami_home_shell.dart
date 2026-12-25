@@ -51,7 +51,9 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (SupabaseSocialService.instance.isLoggedIn) {
-        _open(const JapaneseSocialHub());
+        // OAuth is an authentication return, not a request to open the
+        // community. Keep the learner on the MINAMI home dashboard.
+        setState(() => _selectedIndex = 0);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Bạn có thể đăng nhập để truy cập cộng đồng MINAMI.')),
@@ -226,7 +228,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         _featureCard(
           icon: Icons.school_rounded,
           title: 'Tiếng Nhật JLPT & đọc hiểu',
-          subtitle: 'Mở kho học hiện có; BJT sẽ được bổ sung thành lộ trình riêng',
+          subtitle: 'Chọn cấp độ đọc hiểu JLPT N1–N3; N4–N5 sẽ mở khi có dữ liệu',
           color: const Color(0xFF963D43),
           onTap: () => _open(const DokkaiScreen(level: 'N3')),
         ),

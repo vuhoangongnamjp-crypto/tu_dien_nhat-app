@@ -46,8 +46,12 @@ jobs:
         run: flutter test test/japanese_search_ranker_test.dart
       - name: Test Chinese dictionary screen
         run: flutter test test/minami_chinese_dictionary_screen_test.dart
+      - name: Validate Chinese HSK lesson assets and legacy compatibility
+        run: python tool/validate_chinese_hsk_data.py
       - name: Test Chinese lessons module
         run: flutter test test/minami_chinese_lessons_screen_test.dart
+      - name: Test Chinese HSK JSON loader and empty-level handling
+        run: flutter test test/minami_chinese_hsk_data_test.dart
       - name: Test mobile voice interpreter
         run: flutter test test/minami_voice_translate_screen_test.dart
       - run: flutter build web --release --base-href "/"

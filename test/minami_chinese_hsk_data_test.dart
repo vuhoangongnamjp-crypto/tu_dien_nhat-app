@@ -30,6 +30,11 @@ void main() {
     expect(hsk2.map((e) => e['id']).toList(), [
       'zh-hsk2-01', 'zh-hsk2-02', 'zh-hsk2-03', 'zh-hsk2-04',
     ]);
+    for (final lesson in hsk2) {
+      expect(lesson['vocabulary'], hasLength(5));
+      expect(lesson['examples'], hasLength(2));
+      expect(lesson['exercises'], hasLength(3));
+    }
     for (var level = 3; level <= 6; level++) {
       expect(await MinamiChineseHskLoader.loadLevel(level), isEmpty);
     }

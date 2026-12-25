@@ -95,8 +95,8 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
-        if len(item["vocabulary"]) < 5 or len(item["examples"]) < 2 or len(item["exercises"]) < 5:
-            fail(f"{item['id']}: expected at least 5 words, 2 examples and 5 exercises")
+        if len(item["vocabulary"]) < 8 or len(item["examples"]) < 4 or len(item["exercises"]) < 10:
+            fail(f"{item['id']}: HSK 3 needs at least 8 words, 4 examples and 10 exercises")
     hsk4 = read_json(ASSETS / "hsk4.json")
     if hsk4.get("level") != 4 or hsk4.get("script") != "Hans":
         fail("hsk4.json metadata mismatch")
@@ -107,8 +107,8 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
-        if len(item["vocabulary"]) < 8 or len(item["examples"]) < 4 or len(item["exercises"]) < 10:
-            fail(f"{item['id']}: HSK 3 needs at least 8 words, 4 examples and 10 exercises")
+        if len(item["vocabulary"]) < 5 or len(item["examples"]) < 2 or len(item["exercises"]) < 5:
+            fail(f"{item['id']}: expected at least 5 words, 2 examples and 5 exercises")
     for level in range(5, 7):
         data = read_json(ASSETS / f"hsk{level}.json")
         if data.get("level") != level or data.get("script") != "Hans":

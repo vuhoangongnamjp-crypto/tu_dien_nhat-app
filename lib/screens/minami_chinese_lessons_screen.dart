@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../tts_reader.dart';
 import '../data/minami_chinese_hsk_loader.dart';
+import 'minami_chinese_four_skills_screen.dart';
 
 part 'minami_chinese_hsk_curriculum.dart';
 
@@ -277,6 +278,31 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                 ),
               ),
             ),
+          const SizedBox(height: 12),
+          Card(
+            elevation: 0,
+            child: ListTile(
+              leading: const Icon(Icons.record_voice_over_rounded, color: Color(0xFF1E5A78)),
+              title: const Text('Luyện đủ 4 kỹ năng'),
+              subtitle: const Text('Nghe · Nói · Đọc · Viết'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => MinamiChineseFourSkillsScreen(
+                  lessonTitle: lesson.titleVi,
+                  vocabulary: lesson.vocabulary.map((word) => <String, String>{
+                    'hanzi': word.hanzi,
+                    'pinyin': word.pinyin,
+                    'meaningVi': word.meaningVi,
+                  }).toList(),
+                  examples: lesson.examples.map((example) => <String, String>{
+                    'hanzi': example.hanzi,
+                    'pinyin': example.pinyin,
+                    'meaningVi': example.meaningVi,
+                  }).toList(),
+                ),
+              )),
+            ),
+          ),
           const SizedBox(height: 12),
           const Text('LUYỆN TẬP', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
           const SizedBox(height: 8),

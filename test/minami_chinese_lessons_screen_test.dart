@@ -40,6 +40,39 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('HSK 2 lesson opens and saves completion with the legacy progress key', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 2'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bài 1 · Thói quen hằng ngày'));
+    await tester.pumpAndSettle();
+    expect(find.text('起床'), findsOneWidget);
+    expect(find.textContaining('qǐchuáng'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('起床 có nghĩa là gì?'), 250);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('thức dậy').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Câu tiếp theo'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('早上 chỉ thời điểm nào?'), 250);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('buổi sáng').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Câu tiếp theo'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Pinyin nào đúng với 休息?'), 250);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('xiūxi').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Xem kết quả'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kết quả: 3/3'), findsOneWidget);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('minami_chinese_lessons_completed_v1'), contains('zh-hsk2-01'));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('HSK 3-6 retain twenty roadmap slots without lesson content', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();

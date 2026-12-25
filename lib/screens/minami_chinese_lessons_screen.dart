@@ -64,7 +64,9 @@ class _MinamiChineseLessonsScreenState
         _lessons = level == 1 ? [..._legacyLessons, ...additions] : additions;
         _curriculumReady = true;
       });
-    } catch (_) {
+    } catch (error, stackTrace) {
+      debugPrint('Failed to load HSK $level curriculum: $error');
+      debugPrintStack(stackTrace: stackTrace);
       if (mounted && request == _loadRequest) {
         setState(() => _curriculumReady = true);
       }

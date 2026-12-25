@@ -9,6 +9,7 @@ import 'dokkai_screen.dart';
 import 'minami_chinese_dictionary_screen.dart';
 import 'minami_chinese_lessons_screen.dart';
 import 'minami_voice_translate_screen.dart';
+import 'minami_3d_studio_screen.dart';
 
 /// New, additive MINAMI information architecture. Existing feature screens
 /// remain intact and are opened through their established widgets/routes.
@@ -190,6 +191,13 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           subtitle: 'Từ vựng, mẫu câu và bài luyện theo cấp độ',
           color: const Color(0xFF1E5A78),
           onTap: () => _open(const MinamiChineseLessonsScreen()),
+        ),
+        _featureCard(
+          icon: Icons.view_in_ar_rounded,
+          title: 'MINAMI 3D Studio',
+          subtitle: 'Khám phá không gian thiết kế và mô hình 3D',
+          color: const Color(0xFF476A78),
+          onTap: () => _open(const Minami3DStudioScreen()),
         ),
         _featureCard(
           icon: Icons.travel_explore_rounded,

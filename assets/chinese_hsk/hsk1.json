@@ -89,6 +89,31 @@
           "hanzi": "苹果",
           "pinyin": "píngguǒ",
           "meaningVi": "táo"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "开始",
+          "pinyin": "kāishǐ",
+          "meaningVi": "bắt đầu"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "一起",
+          "pinyin": "yìqǐ",
+          "meaningVi": "cùng nhau"
+        },
+        {
+          "hanzi": "因为",
+          "pinyin": "yīnwèi",
+          "meaningVi": "bởi vì"
         }
       ],
       "examples": [
@@ -103,14 +128,14 @@
           "meaningVi": "Tôi biết nói tiếng Trung."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -203,6 +228,51 @@
             "nước"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 附近.",
+          "options": [
+            "gần đây",
+            "Trung Quốc",
+            "giáo viên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 开始.",
+          "options": [
+            "người",
+            "trường học",
+            "bắt đầu"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 帮助.",
+          "options": [
+            "nước",
+            "giúp đỡ",
+            "bạn bè"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 一起.",
+          "options": [
+            "cùng nhau",
+            "sách",
+            "táo"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 因为.",
+          "options": [
+            "trà",
+            "giúp đỡ",
+            "bởi vì"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -292,6 +362,31 @@
           "hanzi": "现在",
           "pinyin": "xiànzài",
           "meaningVi": "bây giờ"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "一起",
+          "pinyin": "yìqǐ",
+          "meaningVi": "cùng nhau"
+        },
+        {
+          "hanzi": "因为",
+          "pinyin": "yīnwèi",
+          "meaningVi": "bởi vì"
+        },
+        {
+          "hanzi": "所以",
+          "pinyin": "suǒyǐ",
+          "meaningVi": "cho nên"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
         }
       ],
       "examples": [
@@ -306,14 +401,14 @@
           "meaningVi": "Cô ấy là giáo viên."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -406,6 +501,51 @@
             "hôm qua"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 帮助.",
+          "options": [
+            "giáo viên",
+            "cơm",
+            "giúp đỡ"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 一起.",
+          "options": [
+            "hôm nay",
+            "cùng nhau",
+            "nước"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 因为.",
+          "options": [
+            "bởi vì",
+            "táo",
+            "buổi sáng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 所以.",
+          "options": [
+            "ngày mai",
+            "giúp đỡ",
+            "cho nên"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 已经.",
+          "options": [
+            "cho nên",
+            "đã",
+            "buổi chiều"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -495,6 +635,31 @@
           "hanzi": "医院",
           "pinyin": "yīyuàn",
           "meaningVi": "bệnh viện"
+        },
+        {
+          "hanzi": "因为",
+          "pinyin": "yīnwèi",
+          "meaningVi": "bởi vì"
+        },
+        {
+          "hanzi": "所以",
+          "pinyin": "suǒyǐ",
+          "meaningVi": "cho nên"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
+        },
+        {
+          "hanzi": "正在",
+          "pinyin": "zhèngzài",
+          "meaningVi": "đang"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
         }
       ],
       "examples": [
@@ -509,14 +674,14 @@
           "meaningVi": "Tôi thích ăn táo."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -609,6 +774,51 @@
             "tiền"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 因为.",
+          "options": [
+            "bây giờ",
+            "bởi vì",
+            "cơm"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 所以.",
+          "options": [
+            "cho nên",
+            "buổi sáng",
+            "mua"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 已经.",
+          "options": [
+            "thích",
+            "đi bộ",
+            "đã"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 正在.",
+          "options": [
+            "cho nên",
+            "đang",
+            "tiền"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 准备.",
+          "options": [
+            "chuẩn bị",
+            "bệnh viện",
+            "nước"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -698,6 +908,31 @@
           "hanzi": "老师",
           "pinyin": "lǎoshī",
           "meaningVi": "giáo viên"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
+        },
+        {
+          "hanzi": "正在",
+          "pinyin": "zhèngzài",
+          "meaningVi": "đang"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "希望",
+          "pinyin": "xīwàng",
+          "meaningVi": "hy vọng"
         }
       ],
       "examples": [
@@ -712,14 +947,14 @@
           "meaningVi": "Bây giờ là mấy giờ?"
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -812,6 +1047,51 @@
             "lạnh"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 已经.",
+          "options": [
+            "đã",
+            "bây giờ",
+            "cửa hàng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 正在.",
+          "options": [
+            "đi bộ",
+            "lạnh",
+            "đang"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 准备.",
+          "options": [
+            "giáo viên",
+            "chuẩn bị",
+            "thời tiết"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 需要.",
+          "options": [
+            "cần",
+            "người nhà",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 希望.",
+          "options": [
+            "đã",
+            "ngày mai",
+            "hy vọng"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -901,6 +1181,31 @@
           "hanzi": "茶",
           "pinyin": "chá",
           "meaningVi": "trà"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "希望",
+          "pinyin": "xīwàng",
+          "meaningVi": "hy vọng"
+        },
+        {
+          "hanzi": "觉得",
+          "pinyin": "juéde",
+          "meaningVi": "cảm thấy"
+        },
+        {
+          "hanzi": "可能",
+          "pinyin": "kěnéng",
+          "meaningVi": "có thể"
         }
       ],
       "examples": [
@@ -915,14 +1220,14 @@
           "meaningVi": "Thứ Bảy tôi nghỉ."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -1015,6 +1320,51 @@
             "sách"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 准备.",
+          "options": [
+            "lạnh",
+            "bạn học",
+            "chuẩn bị"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 需要.",
+          "options": [
+            "bút",
+            "cần",
+            "giáo viên"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 希望.",
+          "options": [
+            "hy vọng",
+            "trường học",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 觉得.",
+          "options": [
+            "nước",
+            "có thể",
+            "cảm thấy"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可能.",
+          "options": [
+            "thứ Bảy",
+            "có thể",
+            "cần"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -1104,6 +1454,31 @@
           "hanzi": "下午",
           "pinyin": "xiàwǔ",
           "meaningVi": "buổi chiều"
+        },
+        {
+          "hanzi": "课程",
+          "pinyin": "kèchéng",
+          "meaningVi": "khóa học"
+        },
+        {
+          "hanzi": "知识",
+          "pinyin": "zhīshi",
+          "meaningVi": "kiến thức"
+        },
+        {
+          "hanzi": "提高",
+          "pinyin": "tígāo",
+          "meaningVi": "nâng cao"
+        },
+        {
+          "hanzi": "理解",
+          "pinyin": "lǐjiě",
+          "meaningVi": "hiểu"
+        },
+        {
+          "hanzi": "认真",
+          "pinyin": "rènzhēn",
+          "meaningVi": "nghiêm túc"
         }
       ],
       "examples": [
@@ -1118,14 +1493,14 @@
           "meaningVi": "Đây là một quyển sách."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -1218,6 +1593,51 @@
             "ngày mai"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 课程.",
+          "options": [
+            "hôm nay",
+            "khóa học",
+            "nước"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 知识.",
+          "options": [
+            "kiến thức",
+            "táo",
+            "buổi sáng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 提高.",
+          "options": [
+            "ngày mai",
+            "kiến thức",
+            "nâng cao"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 理解.",
+          "options": [
+            "trường học",
+            "hiểu",
+            "buổi chiều"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 认真.",
+          "options": [
+            "nghiêm túc",
+            "nâng cao",
+            "học tập"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1307,6 +1727,31 @@
           "hanzi": "坐",
           "pinyin": "zuò",
           "meaningVi": "ngồi/đi bằng"
+        },
+        {
+          "hanzi": "可能",
+          "pinyin": "kěnéng",
+          "meaningVi": "có thể"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaningVi": "đương nhiên"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaningVi": "đặc biệt"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "开始",
+          "pinyin": "kāishǐ",
+          "meaningVi": "bắt đầu"
         }
       ],
       "examples": [
@@ -1321,14 +1766,14 @@
           "meaningVi": "Anh ấy đọc sách."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -1421,6 +1866,51 @@
             "muốn/nghĩ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可能.",
+          "options": [
+            "có thể",
+            "hôm qua",
+            "muốn/nghĩ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 当然.",
+          "options": [
+            "bây giờ",
+            "ngồi/đi bằng",
+            "đương nhiên"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 特别.",
+          "options": [
+            "gần đây",
+            "đặc biệt",
+            "mua"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 附近.",
+          "options": [
+            "gần đây",
+            "có thể",
+            "uống"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 开始.",
+          "options": [
+            "gần đây",
+            "hôm nay",
+            "bắt đầu"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -1510,6 +2000,31 @@
           "hanzi": "家人",
           "pinyin": "jiārén",
           "meaningVi": "người nhà"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaningVi": "đặc biệt"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "开始",
+          "pinyin": "kāishǐ",
+          "meaningVi": "bắt đầu"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "一起",
+          "pinyin": "yìqǐ",
+          "meaningVi": "cùng nhau"
         }
       ],
       "examples": [
@@ -1524,14 +2039,14 @@
           "meaningVi": "Anh ấy thích xem phim."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -1624,6 +2139,51 @@
             "thời tiết"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 特别.",
+          "options": [
+            "ngồi/đi bằng",
+            "nóng",
+            "đặc biệt"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 附近.",
+          "options": [
+            "đặc biệt",
+            "gần đây",
+            "cửa hàng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 开始.",
+          "options": [
+            "bắt đầu",
+            "lạnh",
+            "cùng nhau"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 帮助.",
+          "options": [
+            "gần đây",
+            "âm nhạc",
+            "giúp đỡ"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 一起.",
+          "options": [
+            "mua",
+            "cùng nhau",
+            "thích"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -1713,6 +2273,31 @@
           "hanzi": "笔",
           "pinyin": "bǐ",
           "meaningVi": "bút"
+        },
+        {
+          "hanzi": "开始",
+          "pinyin": "kāishǐ",
+          "meaningVi": "bắt đầu"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "一起",
+          "pinyin": "yìqǐ",
+          "meaningVi": "cùng nhau"
+        },
+        {
+          "hanzi": "因为",
+          "pinyin": "yīnwèi",
+          "meaningVi": "bởi vì"
+        },
+        {
+          "hanzi": "所以",
+          "pinyin": "suǒyǐ",
+          "meaningVi": "cho nên"
         }
       ],
       "examples": [
@@ -1727,14 +2312,14 @@
           "meaningVi": "Tôi mua một cái."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -1827,6 +2412,51 @@
             "bạn học"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 开始.",
+          "options": [
+            "sách",
+            "bắt đầu",
+            "học sinh"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 帮助.",
+          "options": [
+            "giúp đỡ",
+            "bạn học",
+            "cùng nhau"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 一起.",
+          "options": [
+            "bút",
+            "tiền",
+            "cùng nhau"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 因为.",
+          "options": [
+            "đồng (khẩu ngữ)",
+            "bởi vì",
+            "cùng nhau"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 所以.",
+          "options": [
+            "cho nên",
+            "bao nhiêu",
+            "lạnh"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1916,6 +2546,31 @@
           "hanzi": "明天",
           "pinyin": "míngtiān",
           "meaningVi": "ngày mai"
+        },
+        {
+          "hanzi": "一起",
+          "pinyin": "yìqǐ",
+          "meaningVi": "cùng nhau"
+        },
+        {
+          "hanzi": "因为",
+          "pinyin": "yīnwèi",
+          "meaningVi": "bởi vì"
+        },
+        {
+          "hanzi": "所以",
+          "pinyin": "suǒyǐ",
+          "meaningVi": "cho nên"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
+        },
+        {
+          "hanzi": "正在",
+          "pinyin": "zhèngzài",
+          "meaningVi": "đang"
         }
       ],
       "examples": [
@@ -1930,14 +2585,14 @@
           "meaningVi": "Bạn đến trường không?"
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -2030,6 +2685,51 @@
             "táo"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 一起.",
+          "options": [
+            "cùng nhau",
+            "trà",
+            "ngày mai"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 因为.",
+          "options": [
+            "sữa",
+            "đã",
+            "bởi vì"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 所以.",
+          "options": [
+            "taxi",
+            "cho nên",
+            "cùng nhau"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 已经.",
+          "options": [
+            "đã",
+            "đang",
+            "bạn học"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 正在.",
+          "options": [
+            "ngồi / đi bằng",
+            "bút",
+            "đang"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -2119,6 +2819,31 @@
           "hanzi": "买",
           "pinyin": "mǎi",
           "meaningVi": "mua"
+        },
+        {
+          "hanzi": "所以",
+          "pinyin": "suǒyǐ",
+          "meaningVi": "cho nên"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
+        },
+        {
+          "hanzi": "正在",
+          "pinyin": "zhèngzài",
+          "meaningVi": "đang"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
         }
       ],
       "examples": [
@@ -2133,14 +2858,14 @@
           "meaningVi": "Hôm nay rất nóng."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -2233,6 +2958,51 @@
             "bây giờ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 所以.",
+          "options": [
+            "buổi chiều",
+            "đã",
+            "cho nên"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 已经.",
+          "options": [
+            "cần",
+            "đã",
+            "muốn/nghĩ"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 正在.",
+          "options": [
+            "đang",
+            "đã",
+            "lạnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 准备.",
+          "options": [
+            "thời tiết",
+            "sữa",
+            "chuẩn bị"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 需要.",
+          "options": [
+            "hôm qua",
+            "cần",
+            "mưa"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -2322,6 +3092,31 @@
           "hanzi": "热",
           "pinyin": "rè",
           "meaningVi": "nóng"
+        },
+        {
+          "hanzi": "正在",
+          "pinyin": "zhèngzài",
+          "meaningVi": "đang"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "希望",
+          "pinyin": "xīwàng",
+          "meaningVi": "hy vọng"
+        },
+        {
+          "hanzi": "觉得",
+          "pinyin": "juéde",
+          "meaningVi": "cảm thấy"
         }
       ],
       "examples": [
@@ -2336,14 +3131,14 @@
           "meaningVi": "Sách ở đây."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -2436,6 +3231,51 @@
             "bệnh viện"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 正在.",
+          "options": [
+            "cần",
+            "đang",
+            "bệnh viện"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 准备.",
+          "options": [
+            "chuẩn bị",
+            "nóng",
+            "ở đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 需要.",
+          "options": [
+            "hy vọng",
+            "bên trong",
+            "cần"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 希望.",
+          "options": [
+            "muốn/nghĩ",
+            "hy vọng",
+            "ở kia"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 觉得.",
+          "options": [
+            "cảm thấy",
+            "bây giờ",
+            "ngồi/đi bằng"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -2525,6 +3365,31 @@
           "hanzi": "学校",
           "pinyin": "xuéxiào",
           "meaningVi": "trường học"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "希望",
+          "pinyin": "xīwàng",
+          "meaningVi": "hy vọng"
+        },
+        {
+          "hanzi": "觉得",
+          "pinyin": "juéde",
+          "meaningVi": "cảm thấy"
+        },
+        {
+          "hanzi": "可能",
+          "pinyin": "kěnéng",
+          "meaningVi": "có thể"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaningVi": "đương nhiên"
         }
       ],
       "examples": [
@@ -2539,14 +3404,14 @@
           "meaningVi": "Ở đằng kia."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -2639,6 +3504,51 @@
             "giáo viên"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 需要.",
+          "options": [
+            "cần",
+            "bạn bè",
+            "có thể"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 希望.",
+          "options": [
+            "cần",
+            "đây / này",
+            "hy vọng"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 觉得.",
+          "options": [
+            "bệnh viện",
+            "cảm thấy",
+            "đương nhiên"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可能.",
+          "options": [
+            "có thể",
+            "kia / đó",
+            "nóng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 当然.",
+          "options": [
+            "cửa hàng",
+            "học sinh",
+            "đương nhiên"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -2728,6 +3638,31 @@
           "hanzi": "牛奶",
           "pinyin": "niúnǎi",
           "meaningVi": "sữa"
+        },
+        {
+          "hanzi": "觉得",
+          "pinyin": "juéde",
+          "meaningVi": "cảm thấy"
+        },
+        {
+          "hanzi": "可能",
+          "pinyin": "kěnéng",
+          "meaningVi": "có thể"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaningVi": "đương nhiên"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaningVi": "đặc biệt"
+        },
+        {
+          "hanzi": "发烧",
+          "pinyin": "fāshāo",
+          "meaningVi": "sốt"
         }
       ],
       "examples": [
@@ -2742,14 +3677,14 @@
           "meaningVi": "Tôi rất khỏe."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -2842,6 +3777,51 @@
             "trà"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 觉得.",
+          "options": [
+            "táo",
+            "sốt",
+            "cảm thấy"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可能.",
+          "options": [
+            "thế nào",
+            "có thể",
+            "đương nhiên"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 当然.",
+          "options": [
+            "đương nhiên",
+            "cơ thể / sức khỏe",
+            "bạn bè"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 特别.",
+          "options": [
+            "tốt / khỏe",
+            "sách",
+            "đặc biệt"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 发烧.",
+          "options": [
+            "trà",
+            "sốt",
+            "bạn học"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -2931,6 +3911,31 @@
           "hanzi": "买",
           "pinyin": "mǎi",
           "meaningVi": "mua"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaningVi": "đương nhiên"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaningVi": "đặc biệt"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "开始",
+          "pinyin": "kāishǐ",
+          "meaningVi": "bắt đầu"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
         }
       ],
       "examples": [
@@ -2945,14 +3950,14 @@
           "meaningVi": "Tôi muốn uống trà."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -3045,6 +4050,51 @@
             "buổi chiều"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 当然.",
+          "options": [
+            "muốn / nghĩ",
+            "đương nhiên",
+            "mua"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 特别.",
+          "options": [
+            "đặc biệt",
+            "bắt đầu",
+            "ngày mai"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 附近.",
+          "options": [
+            "đi",
+            "táo",
+            "gần đây"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 开始.",
+          "options": [
+            "hôm qua",
+            "bắt đầu",
+            "trà"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 帮助.",
+          "options": [
+            "giúp đỡ",
+            "sữa",
+            "bây giờ"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -3134,6 +4184,31 @@
           "hanzi": "商店",
           "pinyin": "shāngdiàn",
           "meaningVi": "cửa hàng"
+        },
+        {
+          "hanzi": "通知",
+          "pinyin": "tōngzhī",
+          "meaningVi": "thông báo"
+        },
+        {
+          "hanzi": "消息",
+          "pinyin": "xiāoxi",
+          "meaningVi": "tin nhắn / tin tức"
+        },
+        {
+          "hanzi": "联系",
+          "pinyin": "liánxì",
+          "meaningVi": "liên lạc"
+        },
+        {
+          "hanzi": "表达",
+          "pinyin": "biǎodá",
+          "meaningVi": "biểu đạt"
+        },
+        {
+          "hanzi": "说明",
+          "pinyin": "shuōmíng",
+          "meaningVi": "giải thích"
         }
       ],
       "examples": [
@@ -3148,14 +4223,14 @@
           "meaningVi": "Không sao."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我每天学习中文。",
+          "pinyin": "Wǒ měitiān xuéxí Zhōngwén.",
+          "meaningVi": "Tôi học tiếng Trung mỗi ngày."
         },
         {
-          "hanzi": "我喜欢undefined。",
-          "pinyin": "Wǒ xǐhuan undefined.",
-          "meaningVi": "Tôi thích undefined."
+          "hanzi": "我们一起练习说汉语。",
+          "pinyin": "Wǒmen yìqǐ liànxí shuō Hànyǔ.",
+          "meaningVi": "Chúng tôi cùng luyện nói tiếng Trung."
         }
       ],
       "exercises": [
@@ -3248,6 +4323,51 @@
             "ngồi/đi bằng"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 通知.",
+          "options": [
+            "thông báo",
+            "tin nhắn / tin tức",
+            "xin lỗi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 消息.",
+          "options": [
+            "giải thích",
+            "buổi sáng",
+            "tin nhắn / tin tức"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 联系.",
+          "options": [
+            "thích",
+            "liên lạc",
+            "không sao"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 表达.",
+          "options": [
+            "biểu đạt",
+            "buổi chiều",
+            "tiền"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 说明.",
+          "options": [
+            "muốn/nghĩ",
+            "bệnh viện",
+            "giải thích"
+          ],
+          "answerIndex": 2
         }
       ]
     }

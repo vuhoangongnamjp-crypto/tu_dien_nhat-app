@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../user_account_auth.dart';
 import 'supabase_social_service.dart';
 import 'minami_profile_page.dart';
+import 'minami_browser_info.dart';
 
 // ============================================================
 // ĐĂNG NHẬP / ĐĂNG KÝ CỘNG ĐỒNG
@@ -84,6 +85,15 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
   }
 
   Future<void> _oauth(OAuthProvider provider) async {
+    // Google blocks OAuth in embedded social-network browsers. Do not launch
+    // a flow that is known to fail; explain how to continue in a real browser.
+    if (provider == OAuthProvider.google && isMinamiSocialInAppBrowser) {
+      setState(() {
+        _error = 'Google không hỗ trợ đăng nhập trong trình duyệt nhúng của Facebook/Instagram. Hãy nhấn dấu ⋯ và chọn Mở trong Safari hoặc Chrome, sau đó mở lại liên kết MINAMI.';
+      });
+      return;
+    }
+
     setState(() {
       _loading = true;
       _error = null;
@@ -114,6 +124,30 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (isMinamiSocialInAppBrowser) ...[
+              Container(
+                padding: const EdgeInsets.all(12),
+                margin: const EdgeInsets.only(bottom: 12),
+                decoration: BoxDecoration(
+                  color: Colors.amber.withValues(alpha: 0.14),
+                  border: Border.all(color: Colors.amber.shade700),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Bạn đang mở MINAMI từ Facebook/Instagram',
+                      style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    SizedBox(height: 6),
+                    Text(
+                      'Google chặn đăng nhập trong một số trình duyệt tích hợp. Hãy nhấn dấu ⋯ ở góc màn hình, chọn “Mở trong Safari” hoặc “Mở bằng trình duyệt” (Chrome), rồi mở lại liên kết MINAMI để đăng nhập.',
+                    ),
+                  ],
+                ),
+              ),
+            ],
             if (!SupabaseSocialService.isConfigured)
               const Padding(
                 padding: EdgeInsets.only(bottom: 12),
@@ -204,7 +238,11 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
               OutlinedButton.icon(
                 onPressed: _loading ? null : () => _oauth(OAuthProvider.google),
                 icon: const Icon(Icons.g_mobiledata),
-                label: const Text('Đăng nhập bằng Google'),
+                label: Text(
+                  isMinamiSocialInAppBrowser
+                      ? 'Đăng nhập Google (mở Safari/Chrome trước)'
+                      : 'Đăng nhập bằng Google',
+                ),
               ),
               const SizedBox(height: 6),
               OutlinedButton.icon(

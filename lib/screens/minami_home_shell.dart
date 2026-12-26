@@ -30,10 +30,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   // OAuth redirects reload Flutter Web. Supabase restores the session as
   // initialSession (not signedIn), so remember whether this page load is the
   // OAuth callback before Supabase cleans the callback URL.
-  late final bool _isOAuthCallback = Uri.base.queryParameters.containsKey('code') ||
-      Uri.base.fragment.contains('access_token=') ||
-      Uri.base.fragment.contains('refresh_token=') ||
-      Uri.base.queryParameters.containsKey('error');
+  late final bool _isOAuthCallback =
+      SupabaseSocialService.isOAuthCallbackUri(Uri.base);
   StreamSubscription<AuthState>? _authSubscription;
 
   @override

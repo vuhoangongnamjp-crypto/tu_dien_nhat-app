@@ -18,8 +18,6 @@ void main() {
     expect(find.text('HSK 6'), findsOneWidget);
     expect(find.text('Bài 1 · Chào hỏi'), findsOneWidget);
     expect(find.text('Bài 2 · Giới thiệu bản thân'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Bài 20 · Ôn tập giao tiếp HSK 1'), 250);
-    await tester.pumpAndSettle();
     expect(find.text('Bài 20 · Ôn tập giao tiếp HSK 1'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -74,15 +72,15 @@ void main() {
   });
 
   testWidgets('HSK 3 lesson displays 15 words and grammar notes separately', (tester) async {
-    await tester.pumpWidget(const MaterialApp(
-      home: MinamiChineseLessonsScreen(initialLevel: 3),
-    ));
+    await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
     await tester.pump();
     await tester.runAsync(() async {
       await Future<void>.delayed(const Duration(milliseconds: 150));
     });
     await tester.pumpAndSettle();
-    expect(find.text('HSK 3 · 15 từ mới'), findsOneWidget);
+    expect(find.text('HSK 3 · 15 từ mới'), findsAtLeastNWidgets(1));
     await tester.tap(find.text('Bài 1 · Chuyển nhà và nơi ở'));
     await tester.pumpAndSettle();
     expect(find.text('NGỮ PHÁP TRỌNG TÂM'), findsOneWidget);

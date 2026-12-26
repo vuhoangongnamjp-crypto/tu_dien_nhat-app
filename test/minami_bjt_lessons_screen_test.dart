@@ -1,5 +1,5 @@
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tu_dien_nhat/screens/minami_bjt_lessons_screen.dart';
 
@@ -8,33 +8,54 @@ void main() {
 
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('BJT learning path loads original business Japanese lessons', (tester) async {
+  Future<void> loadBjtScreen(WidgetTester tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiBjtLessonsScreen()));
     await tester.pump();
     await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 200));
+      await Future<void>.delayed(const Duration(milliseconds: 250));
     });
-    await tester.pumpAndSettle();
+    // Advance a bounded frame instead of pumpAndSettle: the page contains
+    // scrollable/animated material widgets that need not become idle.
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+
+  Future<void> openFirstLesson(WidgetTester tester) async {
+    final lesson = find.text('Chào hỏi và giới thiệu trong công ty');
+    await tester.scrollUntilVisible(
+      lesson,
+      280,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(lesson);
+    await tester.pump(const Duration(milliseconds: 450));
+  }
+
+  testWidgets('BJT learning path loads original business Japanese lessons', (tester) async {
+    await loadBjtScreen(tester);
 
     expect(find.text('BJT · Tiếng Nhật thương mại'), findsOneWidget);
     expect(find.text('BA KỸ NĂNG THEO ĐỊNH DẠNG BJT'), findsOneWidget);
-    expect(find.text('Chào hỏi và giới thiệu trong công ty'), findsOneWidget);
-    expect(find.text('Xử lý sự cố và điều chỉnh kế hoạch'), findsOneWidget);
-    expect(find.text('Nhân sự, tuyển dụng và đánh giá'), findsOneWidget);
     expect(find.text('0/12 bài'), findsOneWidget);
+
+    for (final title in <String>[
+      'Chào hỏi và giới thiệu trong công ty',
+      'Xử lý sự cố và điều chỉnh kế hoạch',
+      'Nhân sự, tuyển dụng và đánh giá',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(title),
+        280,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text(title), findsOneWidget);
+    }
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('BJT lesson shows vocabulary, honorific grammar, dialogue and practice', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: MinamiBjtLessonsScreen()));
-    await tester.pump();
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    });
-    await tester.pumpAndSettle();
+    await loadBjtScreen(tester);
+    await openFirstLesson(tester);
 
-    await tester.tap(find.text('Chào hỏi và giới thiệu trong công ty'));
-    await tester.pumpAndSettle();
     expect(find.textContaining('TỪ VỰNG TRỌNG TÂM · 20 TỪ'), findsOneWidget);
     expect(find.text('NGỮ PHÁP VÀ KÍNH NGỮ'), findsOneWidget);
     expect(find.text('HỘI THOẠI CÔNG SỞ'), findsOneWidget);
@@ -45,24 +66,22 @@ void main() {
   });
 
   testWidgets('BJT completion is saved only after all answers are correct', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: MinamiBjtLessonsScreen()));
-    await tester.pump();
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    });
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Chào hỏi và giới thiệu trong công ty'));
-    await tester.pumpAndSettle();
+    await loadBjtScreen(tester);
+    await openFirstLesson(tester);
 
-    final options = <String>['海外営業', '今後の協力を約束する', 'リンさんは本日着任した'];
-    for (var i = 0; i < options.length; i++) {
-      await tester.ensureVisible(find.text(options[i]));
-      await tester.tap(find.text(options[i]));
-      await tester.pumpAndSettle();
+    final options = <String>[
+      '海外営業',
+      '今後の協力を約束する',
+      'リンさんは本日着任した',
+    ];
+    for (final option in options) {
+      await tester.ensureVisible(find.text(option));
+      await tester.tap(find.text(option));
+      await tester.pump(const Duration(milliseconds: 120));
     }
     await tester.ensureVisible(find.text('Nộp bài và xem kết quả'));
     await tester.tap(find.text('Nộp bài và xem kết quả'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 250));
 
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('minami_bjt_lessons_completed_v1'), contains('bjt-01'));

@@ -10,7 +10,9 @@
       "titleVi": "Chiến lược và ra quyết định",
       "introduction": "Đánh giá lựa chọn, phân tích lợi ích và đưa ra quyết định có căn cứ.",
       "grammarNotes": [
-        "权衡利弊 cân nhắc lợi hại; 与其…倒不如… đề xuất lựa chọn thay thế."
+        "一旦…就…: một khi…thì… Ví dụ: 一旦确定目标，就要制定方案。(Một khi xác định mục tiêu thì cần lập phương án.)",
+        "不仅…还…: không chỉ…mà còn… Ví dụ: 这项创新不仅降低成本，还提高效率。(Đổi mới này không chỉ giảm chi phí mà còn tăng hiệu suất.)",
+        "既…又…: vừa…vừa… Ví dụ: 这个方案既可行又有效。(Phương án này vừa khả thi vừa hiệu quả.)"
       ],
       "vocabulary": [
         {
@@ -37,6 +39,56 @@
           "hanzi": "权衡",
           "pinyin": "quánhéng",
           "meaningVi": "cân nhắc"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu hướng"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực/tài nguyên"
+        },
+        {
+          "hanzi": "投资",
+          "pinyin": "tóuzī",
+          "meaningVi": "đầu tư"
+        },
+        {
+          "hanzi": "收益",
+          "pinyin": "shōuyì",
+          "meaningVi": "lợi ích/thu nhập"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "数据",
+          "pinyin": "shùjù",
+          "meaningVi": "dữ liệu"
+        },
+        {
+          "hanzi": "证据",
+          "pinyin": "zhèngjù",
+          "meaningVi": "bằng chứng"
+        },
+        {
+          "hanzi": "结论",
+          "pinyin": "jiélùn",
+          "meaningVi": "kết luận"
         }
       ],
       "examples": [
@@ -49,6 +101,16 @@
           "hanzi": "与其盲目扩大规模，倒不如先提高质量。",
           "pinyin": "Yǔqí mángmù kuòdà guīmó, dào bùrú xiān tígāo zhìliàng.",
           "meaningVi": "Thay vì mở rộng quy mô mù quáng, chi bằng nâng cao chất lượng trước."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -96,6 +158,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "决策 có nghĩa là gì?",
+          "options": [
+            "quyết sách",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "优势 có nghĩa là gì?",
+          "options": [
+            "ưu thế",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "劣势 có nghĩa là gì?",
+          "options": [
+            "điểm yếu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "权衡 có nghĩa là gì?",
+          "options": [
+            "cân nhắc",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "趋势 có nghĩa là gì?",
+          "options": [
+            "xu hướng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -106,7 +213,9 @@
       "titleVi": "Nghiên cứu và phân tích dữ liệu",
       "introduction": "Mô tả giả thuyết, phương pháp khảo sát và kết quả nghiên cứu.",
       "grammarNotes": [
-        "通过…可以发现… nêu kết quả phân tích; 不难看出… dẫn vào nhận định."
+        "与其…倒不如…: thay vì…chi bằng… Ví dụ: 与其盲目投资，倒不如先评估风险。(Thay vì đầu tư mù quáng, chi bằng đánh giá rủi ro trước.)",
+        "无论…都…: bất kể…đều… Ví dụ: 无论结果如何，我们都要总结经验。(Bất kể kết quả thế nào, chúng ta đều cần tổng kết kinh nghiệm.)",
+        "之所以…是因为…: sở dĩ…là vì… Ví dụ: 项目之所以成功，是因为团队合作。(Dự án thành công là vì tinh thần hợp tác của nhóm.)"
       ],
       "vocabulary": [
         {
@@ -133,6 +242,56 @@
           "hanzi": "结论",
           "pinyin": "jiélùn",
           "meaningVi": "kết luận"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "数据",
+          "pinyin": "shùjù",
+          "meaningVi": "dữ liệu"
+        },
+        {
+          "hanzi": "证据",
+          "pinyin": "zhèngjù",
+          "meaningVi": "bằng chứng"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "竞争",
+          "pinyin": "jìngzhēng",
+          "meaningVi": "cạnh tranh"
+        },
+        {
+          "hanzi": "合作",
+          "pinyin": "hézuò",
+          "meaningVi": "hợp tác"
+        },
+        {
+          "hanzi": "市场",
+          "pinyin": "shìchǎng",
+          "meaningVi": "thị trường"
+        },
+        {
+          "hanzi": "需求",
+          "pinyin": "xūqiú",
+          "meaningVi": "nhu cầu"
+        },
+        {
+          "hanzi": "供应",
+          "pinyin": "gōngyìng",
+          "meaningVi": "cung ứng"
+        },
+        {
+          "hanzi": "效率",
+          "pinyin": "xiàolǜ",
+          "meaningVi": "hiệu suất"
         }
       ],
       "examples": [
@@ -145,6 +304,16 @@
           "hanzi": "通过统计数据，可以发现明显的变化。",
           "pinyin": "Tōngguò tǒngjì shùjù, kěyǐ fāxiàn míngxiǎn de biànhuà.",
           "meaningVi": "Thông qua dữ liệu thống kê có thể phát hiện thay đổi rõ rệt."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -192,6 +361,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "调查 có nghĩa là gì?",
+          "options": [
+            "khảo sát",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "样本 có nghĩa là gì?",
+          "options": [
+            "mẫu khảo sát",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "统计 có nghĩa là gì?",
+          "options": [
+            "thống kê",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "结论 có nghĩa là gì?",
+          "options": [
+            "kết luận",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "评估 có nghĩa là gì?",
+          "options": [
+            "đánh giá",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -202,7 +416,9 @@
       "titleVi": "Kinh doanh và khởi nghiệp",
       "introduction": "Trao đổi về mô hình kinh doanh, khách hàng và tăng trưởng.",
       "grammarNotes": [
-        "以…为目标 đặt mục tiêu; 只有…才能… nhấn mạnh điều kiện cần."
+        "不仅…还…: không chỉ…mà còn… Ví dụ: 这项创新不仅降低成本，还提高效率。(Đổi mới này không chỉ giảm chi phí mà còn tăng hiệu suất.)",
+        "既…又…: vừa…vừa… Ví dụ: 这个方案既可行又有效。(Phương án này vừa khả thi vừa hiệu quả.)",
+        "一旦…就…: một khi…thì… Ví dụ: 一旦确定目标，就要制定方案。(Một khi xác định mục tiêu thì cần lập phương án.)"
       ],
       "vocabulary": [
         {
@@ -229,6 +445,56 @@
           "hanzi": "投资者",
           "pinyin": "tóuzīzhě",
           "meaningVi": "nhà đầu tư"
+        },
+        {
+          "hanzi": "合作",
+          "pinyin": "hézuò",
+          "meaningVi": "hợp tác"
+        },
+        {
+          "hanzi": "市场",
+          "pinyin": "shìchǎng",
+          "meaningVi": "thị trường"
+        },
+        {
+          "hanzi": "需求",
+          "pinyin": "xūqiú",
+          "meaningVi": "nhu cầu"
+        },
+        {
+          "hanzi": "供应",
+          "pinyin": "gōngyìng",
+          "meaningVi": "cung ứng"
+        },
+        {
+          "hanzi": "效率",
+          "pinyin": "xiàolǜ",
+          "meaningVi": "hiệu suất"
+        },
+        {
+          "hanzi": "质量",
+          "pinyin": "zhìliàng",
+          "meaningVi": "chất lượng"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaningVi": "mục tiêu"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāng'àn",
+          "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "协调",
+          "pinyin": "xiétiáo",
+          "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
         }
       ],
       "examples": [
@@ -241,6 +507,16 @@
           "hanzi": "企业以长期发展为目标，而不是只追求短期利润。",
           "pinyin": "Qǐyè yǐ chángqī fāzhǎn wéi mùbiāo, ér bú shì zhǐ zhuīqiú duǎnqī lìrùn.",
           "meaningVi": "Doanh nghiệp lấy phát triển dài hạn làm mục tiêu, chứ không chỉ theo đuổi lợi nhuận ngắn hạn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -288,6 +564,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "经营 có nghĩa là gì?",
+          "options": [
+            "kinh doanh / vận hành",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "客户 có nghĩa là gì?",
+          "options": [
+            "khách hàng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "利润 có nghĩa là gì?",
+          "options": [
+            "lợi nhuận",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "投资者 có nghĩa là gì?",
+          "options": [
+            "nhà đầu tư",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "合作 có nghĩa là gì?",
+          "options": [
+            "hợp tác",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -298,7 +619,9 @@
       "titleVi": "Quản trị nhân sự",
       "introduction": "Nói về tuyển dụng, đào tạo, đánh giá và phát triển nhân viên.",
       "grammarNotes": [
-        "不仅要…还要… bổ sung yêu cầu; 使 + đối tượng + thay đổi nêu tác động."
+        "无论…都…: bất kể…đều… Ví dụ: 无论结果如何，我们都要总结经验。(Bất kể kết quả thế nào, chúng ta đều cần tổng kết kinh nghiệm.)",
+        "之所以…是因为…: sở dĩ…là vì… Ví dụ: 项目之所以成功，是因为团队合作。(Dự án thành công là vì tinh thần hợp tác của nhóm.)",
+        "与其…倒不如…: thay vì…chi bằng… Ví dụ: 与其盲目投资，倒不如先评估风险。(Thay vì đầu tư mù quáng, chi bằng đánh giá rủi ro trước.)"
       ],
       "vocabulary": [
         {
@@ -325,6 +648,56 @@
           "hanzi": "员工",
           "pinyin": "yuángōng",
           "meaningVi": "nhân viên"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāng'àn",
+          "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "协调",
+          "pinyin": "xiétiáo",
+          "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
+        },
+        {
+          "hanzi": "持续",
+          "pinyin": "chíxù",
+          "meaningVi": "liên tục"
+        },
+        {
+          "hanzi": "显著",
+          "pinyin": "xiǎnzhù",
+          "meaningVi": "đáng kể"
+        },
+        {
+          "hanzi": "复杂",
+          "pinyin": "fùzá",
+          "meaningVi": "phức tạp"
+        },
+        {
+          "hanzi": "关键",
+          "pinyin": "guānjiàn",
+          "meaningVi": "then chốt"
+        },
+        {
+          "hanzi": "本身",
+          "pinyin": "běnshēn",
+          "meaningVi": "bản thân"
+        },
+        {
+          "hanzi": "范围",
+          "pinyin": "fànwéi",
+          "meaningVi": "phạm vi"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu hướng"
         }
       ],
       "examples": [
@@ -337,6 +710,16 @@
           "hanzi": "合理的考核制度能使团队更有动力。",
           "pinyin": "Hélǐ de kǎohé zhìdù néng shǐ tuánduì gèng yǒu dònglì.",
           "meaningVi": "Chế độ đánh giá hợp lý có thể tạo thêm động lực cho đội nhóm."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -384,6 +767,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "培训 có nghĩa là gì?",
+          "options": [
+            "đào tạo",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "考核 có nghĩa là gì?",
+          "options": [
+            "đánh giá",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "晋升 có nghĩa là gì?",
+          "options": [
+            "thăng chức",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "员工 có nghĩa là gì?",
+          "options": [
+            "nhân viên",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "方案 có nghĩa là gì?",
+          "options": [
+            "phương án",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -394,7 +822,9 @@
       "titleVi": "Đàm phán và thuyết phục",
       "introduction": "Trình bày lập luận, nhượng bộ và tìm điểm chung khi thương lượng.",
       "grammarNotes": [
-        "退一步说 đưa ra giả định nhượng bộ; 关键是… nhấn mạnh trọng tâm."
+        "既…又…: vừa…vừa… Ví dụ: 这个方案既可行又有效。(Phương án này vừa khả thi vừa hiệu quả.)",
+        "一旦…就…: một khi…thì… Ví dụ: 一旦确定目标，就要制定方案。(Một khi xác định mục tiêu thì cần lập phương án.)",
+        "不仅…还…: không chỉ…mà còn… Ví dụ: 这项创新不仅降低成本，还提高效率。(Đổi mới này không chỉ giảm chi phí mà còn tăng hiệu suất.)"
       ],
       "vocabulary": [
         {
@@ -421,6 +851,56 @@
           "hanzi": "说服",
           "pinyin": "shuōfú",
           "meaningVi": "thuyết phục"
+        },
+        {
+          "hanzi": "本身",
+          "pinyin": "běnshēn",
+          "meaningVi": "bản thân"
+        },
+        {
+          "hanzi": "范围",
+          "pinyin": "fànwéi",
+          "meaningVi": "phạm vi"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu hướng"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực/tài nguyên"
+        },
+        {
+          "hanzi": "投资",
+          "pinyin": "tóuzī",
+          "meaningVi": "đầu tư"
+        },
+        {
+          "hanzi": "收益",
+          "pinyin": "shōuyì",
+          "meaningVi": "lợi ích/thu nhập"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
         }
       ],
       "examples": [
@@ -433,6 +913,16 @@
           "hanzi": "说服别人，关键是提供充分的理由。",
           "pinyin": "Shuōfú biérén, guānjiàn shì tígōng chōngfèn de lǐyóu.",
           "meaningVi": "Muốn thuyết phục người khác, mấu chốt là đưa ra lý do đầy đủ."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -480,6 +970,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "妥协 có nghĩa là gì?",
+          "options": [
+            "thỏa hiệp",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "条件 có nghĩa là gì?",
+          "options": [
+            "điều kiện",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "立场 có nghĩa là gì?",
+          "options": [
+            "lập trường",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "说服 có nghĩa là gì?",
+          "options": [
+            "thuyết phục",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "本身 có nghĩa là gì?",
+          "options": [
+            "bản thân",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -490,7 +1025,9 @@
       "titleVi": "Tài chính và đầu tư",
       "introduction": "Hiểu rủi ro, lợi nhuận, lãi suất và phân bổ vốn.",
       "grammarNotes": [
-        "相对于…而言 dùng để so sánh theo góc độ; 取决于… nêu yếu tố quyết định."
+        "之所以…是因为…: sở dĩ…là vì… Ví dụ: 项目之所以成功，是因为团队合作。(Dự án thành công là vì tinh thần hợp tác của nhóm.)",
+        "与其…倒不如…: thay vì…chi bằng… Ví dụ: 与其盲目投资，倒不如先评估风险。(Thay vì đầu tư mù quáng, chi bằng đánh giá rủi ro trước.)",
+        "无论…都…: bất kể…đều… Ví dụ: 无论结果如何，我们都要总结经验。(Bất kể kết quả thế nào, chúng ta đều cần tổng kết kinh nghiệm.)"
       ],
       "vocabulary": [
         {
@@ -517,6 +1054,56 @@
           "hanzi": "风险",
           "pinyin": "fēngxiǎn",
           "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "数据",
+          "pinyin": "shùjù",
+          "meaningVi": "dữ liệu"
+        },
+        {
+          "hanzi": "证据",
+          "pinyin": "zhèngjù",
+          "meaningVi": "bằng chứng"
+        },
+        {
+          "hanzi": "结论",
+          "pinyin": "jiélùn",
+          "meaningVi": "kết luận"
+        },
+        {
+          "hanzi": "假设",
+          "pinyin": "jiǎshè",
+          "meaningVi": "giả thuyết"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "竞争",
+          "pinyin": "jìngzhēng",
+          "meaningVi": "cạnh tranh"
+        },
+        {
+          "hanzi": "合作",
+          "pinyin": "hézuò",
+          "meaningVi": "hợp tác"
         }
       ],
       "examples": [
@@ -529,6 +1116,16 @@
           "hanzi": "利率的变化会影响企业的融资成本。",
           "pinyin": "Lìlǜ de biànhuà huì yǐngxiǎng qǐyè de róngzī chéngběn.",
           "meaningVi": "Thay đổi lãi suất sẽ ảnh hưởng chi phí huy động vốn của doanh nghiệp."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -576,6 +1173,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "债务 có nghĩa là gì?",
+          "options": [
+            "khoản nợ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "利率 có nghĩa là gì?",
+          "options": [
+            "lãi suất",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "收益 có nghĩa là gì?",
+          "options": [
+            "lợi tức",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "风险 có nghĩa là gì?",
+          "options": [
+            "rủi ro",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "策略 có nghĩa là gì?",
+          "options": [
+            "chiến lược",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -586,7 +1228,9 @@
       "titleVi": "Khoa học và công nghệ số",
       "introduction": "Thảo luận trí tuệ nhân tạo, dữ liệu và tác động công nghệ.",
       "grammarNotes": [
-        "随着…不断… diễn tả xu hướng liên tục; 一旦…便… nêu hệ quả tất yếu."
+        "一旦…就…: một khi…thì… Ví dụ: 一旦确定目标，就要制定方案。(Một khi xác định mục tiêu thì cần lập phương án.)",
+        "不仅…还…: không chỉ…mà còn… Ví dụ: 这项创新不仅降低成本，还提高效率。(Đổi mới này không chỉ giảm chi phí mà còn tăng hiệu suất.)",
+        "既…又…: vừa…vừa… Ví dụ: 这个方案既可行又有效。(Phương án này vừa khả thi vừa hiệu quả.)"
       ],
       "vocabulary": [
         {
@@ -613,6 +1257,56 @@
           "hanzi": "自动化",
           "pinyin": "zìdònghuà",
           "meaningVi": "tự động hóa"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "竞争",
+          "pinyin": "jìngzhēng",
+          "meaningVi": "cạnh tranh"
+        },
+        {
+          "hanzi": "合作",
+          "pinyin": "hézuò",
+          "meaningVi": "hợp tác"
+        },
+        {
+          "hanzi": "市场",
+          "pinyin": "shìchǎng",
+          "meaningVi": "thị trường"
+        },
+        {
+          "hanzi": "需求",
+          "pinyin": "xūqiú",
+          "meaningVi": "nhu cầu"
+        },
+        {
+          "hanzi": "供应",
+          "pinyin": "gōngyìng",
+          "meaningVi": "cung ứng"
+        },
+        {
+          "hanzi": "效率",
+          "pinyin": "xiàolǜ",
+          "meaningVi": "hiệu suất"
+        },
+        {
+          "hanzi": "质量",
+          "pinyin": "zhìliàng",
+          "meaningVi": "chất lượng"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaningVi": "mục tiêu"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāng'àn",
+          "meaningVi": "phương án"
         }
       ],
       "examples": [
@@ -625,6 +1319,16 @@
           "hanzi": "使用数据时，必须重视个人隐私。",
           "pinyin": "Shǐyòng shùjù shí, bìxū zhòngshì gèrén yǐnsī.",
           "meaningVi": "Khi sử dụng dữ liệu, nhất định phải coi trọng quyền riêng tư cá nhân."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -672,6 +1376,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "数据 có nghĩa là gì?",
+          "options": [
+            "dữ liệu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "算法 có nghĩa là gì?",
+          "options": [
+            "thuật toán",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "隐私 có nghĩa là gì?",
+          "options": [
+            "quyền riêng tư",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "自动化 có nghĩa là gì?",
+          "options": [
+            "tự động hóa",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "创新 có nghĩa là gì?",
+          "options": [
+            "đổi mới",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -682,7 +1431,9 @@
       "titleVi": "Truyền thông và dư luận",
       "introduction": "Phân biệt thông tin, quan điểm và ảnh hưởng của dư luận.",
       "grammarNotes": [
-        "所谓…是指… giải thích thuật ngữ; 不可避免地 diễn tả điều khó tránh."
+        "与其…倒不如…: thay vì…chi bằng… Ví dụ: 与其盲目投资，倒不如先评估风险。(Thay vì đầu tư mù quáng, chi bằng đánh giá rủi ro trước.)",
+        "无论…都…: bất kể…đều… Ví dụ: 无论结果如何，我们都要总结经验。(Bất kể kết quả thế nào, chúng ta đều cần tổng kết kinh nghiệm.)",
+        "之所以…是因为…: sở dĩ…là vì… Ví dụ: 项目之所以成功，是因为团队合作。(Dự án thành công là vì tinh thần hợp tác của nhóm.)"
       ],
       "vocabulary": [
         {
@@ -709,6 +1460,56 @@
           "hanzi": "误导",
           "pinyin": "wùdǎo",
           "meaningVi": "gây hiểu lầm"
+        },
+        {
+          "hanzi": "质量",
+          "pinyin": "zhìliàng",
+          "meaningVi": "chất lượng"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaningVi": "mục tiêu"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāng'àn",
+          "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "协调",
+          "pinyin": "xiétiáo",
+          "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
+        },
+        {
+          "hanzi": "持续",
+          "pinyin": "chíxù",
+          "meaningVi": "liên tục"
+        },
+        {
+          "hanzi": "显著",
+          "pinyin": "xiǎnzhù",
+          "meaningVi": "đáng kể"
+        },
+        {
+          "hanzi": "复杂",
+          "pinyin": "fùzá",
+          "meaningVi": "phức tạp"
+        },
+        {
+          "hanzi": "关键",
+          "pinyin": "guānjiàn",
+          "meaningVi": "then chốt"
+        },
+        {
+          "hanzi": "本身",
+          "pinyin": "běnshēn",
+          "meaningVi": "bản thân"
         }
       ],
       "examples": [
@@ -721,6 +1522,16 @@
           "hanzi": "未经证实的消息可能误导公众。",
           "pinyin": "Wèijīng zhèngshí de xiāoxi kěnéng wùdǎo gōngzhòng.",
           "meaningVi": "Tin chưa được xác thực có thể gây hiểu lầm cho công chúng."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -768,6 +1579,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "谣言 có nghĩa là gì?",
+          "options": [
+            "tin đồn",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "立场 có nghĩa là gì?",
+          "options": [
+            "lập trường",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "客观 có nghĩa là gì?",
+          "options": [
+            "khách quan",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "误导 có nghĩa là gì?",
+          "options": [
+            "gây hiểu lầm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "质量 có nghĩa là gì?",
+          "options": [
+            "chất lượng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -778,7 +1634,9 @@
       "titleVi": "Văn hóa và bản sắc",
       "introduction": "Phân tích bản sắc, giao lưu văn hóa và sự khác biệt thế hệ.",
       "grammarNotes": [
-        "既体现…又反映… diễn tả hai tầng ý nghĩa; 随着时代变化 nêu bối cảnh biến đổi."
+        "不仅…还…: không chỉ…mà còn… Ví dụ: 这项创新不仅降低成本，还提高效率。(Đổi mới này không chỉ giảm chi phí mà còn tăng hiệu suất.)",
+        "既…又…: vừa…vừa… Ví dụ: 这个方案既可行又有效。(Phương án này vừa khả thi vừa hiệu quả.)",
+        "一旦…就…: một khi…thì… Ví dụ: 一旦确定目标，就要制定方案。(Một khi xác định mục tiêu thì cần lập phương án.)"
       ],
       "vocabulary": [
         {
@@ -805,6 +1663,56 @@
           "hanzi": "融合",
           "pinyin": "rónghé",
           "meaningVi": "hòa nhập"
+        },
+        {
+          "hanzi": "复杂",
+          "pinyin": "fùzá",
+          "meaningVi": "phức tạp"
+        },
+        {
+          "hanzi": "关键",
+          "pinyin": "guānjiàn",
+          "meaningVi": "then chốt"
+        },
+        {
+          "hanzi": "本身",
+          "pinyin": "běnshēn",
+          "meaningVi": "bản thân"
+        },
+        {
+          "hanzi": "范围",
+          "pinyin": "fànwéi",
+          "meaningVi": "phạm vi"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu hướng"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực/tài nguyên"
+        },
+        {
+          "hanzi": "投资",
+          "pinyin": "tóuzī",
+          "meaningVi": "đầu tư"
+        },
+        {
+          "hanzi": "收益",
+          "pinyin": "shōuyì",
+          "meaningVi": "lợi ích/thu nhập"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
         }
       ],
       "examples": [
@@ -817,6 +1725,16 @@
           "hanzi": "不同文化之间可以相互学习、相互融合。",
           "pinyin": "Bùtóng wénhuà zhījiān kěyǐ xiānghù xuéxí, xiānghù rónghé.",
           "meaningVi": "Các nền văn hóa khác nhau có thể học hỏi và hòa nhập lẫn nhau."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -864,6 +1782,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "传统 có nghĩa là gì?",
+          "options": [
+            "truyền thống",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "认同 có nghĩa là gì?",
+          "options": [
+            "sự nhận diện / đồng nhất",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "差异 có nghĩa là gì?",
+          "options": [
+            "khác biệt",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "融合 có nghĩa là gì?",
+          "options": [
+            "hòa nhập",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "复杂 có nghĩa là gì?",
+          "options": [
+            "phức tạp",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -874,7 +1837,9 @@
       "titleVi": "Môi trường và khí hậu",
       "introduction": "Thảo luận biến đổi khí hậu, phát thải và chính sách xanh.",
       "grammarNotes": [
-        "鉴于… nêu căn cứ; 归根结底 tổng kết nguyên nhân cốt lõi."
+        "无论…都…: bất kể…đều… Ví dụ: 无论结果如何，我们都要总结经验。(Bất kể kết quả thế nào, chúng ta đều cần tổng kết kinh nghiệm.)",
+        "之所以…是因为…: sở dĩ…là vì… Ví dụ: 项目之所以成功，是因为团队合作。(Dự án thành công là vì tinh thần hợp tác của nhóm.)",
+        "与其…倒不如…: thay vì…chi bằng… Ví dụ: 与其盲目投资，倒不如先评估风险。(Thay vì đầu tư mù quáng, chi bằng đánh giá rủi ro trước.)"
       ],
       "vocabulary": [
         {
@@ -901,6 +1866,56 @@
           "hanzi": "减缓",
           "pinyin": "jiǎnhuǎn",
           "meaningVi": "làm chậm / giảm nhẹ"
+        },
+        {
+          "hanzi": "收益",
+          "pinyin": "shōuyì",
+          "meaningVi": "lợi ích/thu nhập"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "数据",
+          "pinyin": "shùjù",
+          "meaningVi": "dữ liệu"
+        },
+        {
+          "hanzi": "证据",
+          "pinyin": "zhèngjù",
+          "meaningVi": "bằng chứng"
+        },
+        {
+          "hanzi": "结论",
+          "pinyin": "jiélùn",
+          "meaningVi": "kết luận"
+        },
+        {
+          "hanzi": "假设",
+          "pinyin": "jiǎshè",
+          "meaningVi": "giả thuyết"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
         }
       ],
       "examples": [
@@ -913,6 +1928,16 @@
           "hanzi": "保护生态环境需要社会各界共同努力。",
           "pinyin": "Bǎohù shēngtài huánjìng xūyào shèhuì gèjiè gòngtóng nǔlì.",
           "meaningVi": "Bảo vệ môi trường sinh thái cần nỗ lực chung của mọi tầng lớp xã hội."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -960,6 +1985,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "排放 có nghĩa là gì?",
+          "options": [
+            "phát thải",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "温室 có nghĩa là gì?",
+          "options": [
+            "nhà kính",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "生态 có nghĩa là gì?",
+          "options": [
+            "sinh thái",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "减缓 có nghĩa là gì?",
+          "options": [
+            "làm chậm / giảm nhẹ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "收益 có nghĩa là gì?",
+          "options": [
+            "lợi ích/thu nhập",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -970,7 +2040,9 @@
       "titleVi": "Tâm lý và động lực",
       "introduction": "Mô tả động lực, áp lực, niềm tin và cách vượt khó.",
       "grammarNotes": [
-        "即便…也… nhượng bộ; 与其归咎于…不如… chuyển từ đổ lỗi sang hành động."
+        "既…又…: vừa…vừa… Ví dụ: 这个方案既可行又有效。(Phương án này vừa khả thi vừa hiệu quả.)",
+        "一旦…就…: một khi…thì… Ví dụ: 一旦确定目标，就要制定方案。(Một khi xác định mục tiêu thì cần lập phương án.)",
+        "不仅…还…: không chỉ…mà còn… Ví dụ: 这项创新不仅降低成本，还提高效率。(Đổi mới này không chỉ giảm chi phí mà còn tăng hiệu suất.)"
       ],
       "vocabulary": [
         {
@@ -997,6 +2069,56 @@
           "hanzi": "鼓励",
           "pinyin": "gǔlì",
           "meaningVi": "động viên"
+        },
+        {
+          "hanzi": "结论",
+          "pinyin": "jiélùn",
+          "meaningVi": "kết luận"
+        },
+        {
+          "hanzi": "假设",
+          "pinyin": "jiǎshè",
+          "meaningVi": "giả thuyết"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "竞争",
+          "pinyin": "jìngzhēng",
+          "meaningVi": "cạnh tranh"
+        },
+        {
+          "hanzi": "合作",
+          "pinyin": "hézuò",
+          "meaningVi": "hợp tác"
+        },
+        {
+          "hanzi": "市场",
+          "pinyin": "shìchǎng",
+          "meaningVi": "thị trường"
+        },
+        {
+          "hanzi": "需求",
+          "pinyin": "xūqiú",
+          "meaningVi": "nhu cầu"
+        },
+        {
+          "hanzi": "供应",
+          "pinyin": "gōngyìng",
+          "meaningVi": "cung ứng"
+        },
+        {
+          "hanzi": "效率",
+          "pinyin": "xiàolǜ",
+          "meaningVi": "hiệu suất"
+        },
+        {
+          "hanzi": "质量",
+          "pinyin": "zhìliàng",
+          "meaningVi": "chất lượng"
         }
       ],
       "examples": [
@@ -1009,6 +2131,16 @@
           "hanzi": "与其抱怨环境，不如主动寻找机会。",
           "pinyin": "Yǔqí bàoyuàn huánjìng, bùrú zhǔdòng xúnzhǎo jīhuì.",
           "meaningVi": "Thay vì phàn nàn hoàn cảnh, chi bằng chủ động tìm cơ hội."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -1056,6 +2188,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "自信 có nghĩa là gì?",
+          "options": [
+            "tự tin",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "挫折 có nghĩa là gì?",
+          "options": [
+            "trở ngại / thất bại",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "毅力 có nghĩa là gì?",
+          "options": [
+            "nghị lực",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "鼓励 có nghĩa là gì?",
+          "options": [
+            "động viên",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "结论 có nghĩa là gì?",
+          "options": [
+            "kết luận",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1066,7 +2243,9 @@
       "titleVi": "Y tế và chăm sóc cộng đồng",
       "introduction": "Thảo luận phòng bệnh, chăm sóc sức khỏe và hệ thống y tế.",
       "grammarNotes": [
-        "为了防止… nêu mục đích phòng ngừa; 一旦出现…应立即… đưa hướng dẫn xử lý."
+        "之所以…是因为…: sở dĩ…là vì… Ví dụ: 项目之所以成功，是因为团队合作。(Dự án thành công là vì tinh thần hợp tác của nhóm.)",
+        "与其…倒不如…: thay vì…chi bằng… Ví dụ: 与其盲目投资，倒不如先评估风险。(Thay vì đầu tư mù quáng, chi bằng đánh giá rủi ro trước.)",
+        "无论…都…: bất kể…đều… Ví dụ: 无论结果如何，我们都要总结经验。(Bất kể kết quả thế nào, chúng ta đều cần tổng kết kinh nghiệm.)"
       ],
       "vocabulary": [
         {
@@ -1093,6 +2272,56 @@
           "hanzi": "医疗",
           "pinyin": "yīliáo",
           "meaningVi": "y tế"
+        },
+        {
+          "hanzi": "供应",
+          "pinyin": "gōngyìng",
+          "meaningVi": "cung ứng"
+        },
+        {
+          "hanzi": "效率",
+          "pinyin": "xiàolǜ",
+          "meaningVi": "hiệu suất"
+        },
+        {
+          "hanzi": "质量",
+          "pinyin": "zhìliàng",
+          "meaningVi": "chất lượng"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaningVi": "mục tiêu"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāng'àn",
+          "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "协调",
+          "pinyin": "xiétiáo",
+          "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
+        },
+        {
+          "hanzi": "持续",
+          "pinyin": "chíxù",
+          "meaningVi": "liên tục"
+        },
+        {
+          "hanzi": "显著",
+          "pinyin": "xiǎnzhù",
+          "meaningVi": "đáng kể"
+        },
+        {
+          "hanzi": "复杂",
+          "pinyin": "fùzá",
+          "meaningVi": "phức tạp"
         }
       ],
       "examples": [
@@ -1105,6 +2334,16 @@
           "hanzi": "出现严重症状时，应及时就医。",
           "pinyin": "Chūxiàn yánzhòng zhèngzhuàng shí, yīng jíshí jiùyī.",
           "meaningVi": "Khi xuất hiện triệu chứng nghiêm trọng, cần đi khám kịp thời."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -1152,6 +2391,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "症状 có nghĩa là gì?",
+          "options": [
+            "triệu chứng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "治疗 có nghĩa là gì?",
+          "options": [
+            "điều trị",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "康复 có nghĩa là gì?",
+          "options": [
+            "phục hồi",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "医疗 có nghĩa là gì?",
+          "options": [
+            "y tế",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "供应 có nghĩa là gì?",
+          "options": [
+            "cung ứng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1162,7 +2446,9 @@
       "titleVi": "Giáo dục và cơ hội bình đẳng",
       "introduction": "Bàn về cơ hội học tập, tiếp cận giáo dục và đào tạo suốt đời.",
       "grammarNotes": [
-        "不论…还是…都… bao quát các trường hợp; 有助于… nêu tác dụng tích cực."
+        "一旦…就…: một khi…thì… Ví dụ: 一旦确定目标，就要制定方案。(Một khi xác định mục tiêu thì cần lập phương án.)",
+        "不仅…还…: không chỉ…mà còn… Ví dụ: 这项创新不仅降低成本，还提高效率。(Đổi mới này không chỉ giảm chi phí mà còn tăng hiệu suất.)",
+        "既…又…: vừa…vừa… Ví dụ: 这个方案既可行又有效。(Phương án này vừa khả thi vừa hiệu quả.)"
       ],
       "vocabulary": [
         {
@@ -1189,6 +2475,56 @@
           "hanzi": "终身",
           "pinyin": "zhōngshēn",
           "meaningVi": "suốt đời"
+        },
+        {
+          "hanzi": "持续",
+          "pinyin": "chíxù",
+          "meaningVi": "liên tục"
+        },
+        {
+          "hanzi": "显著",
+          "pinyin": "xiǎnzhù",
+          "meaningVi": "đáng kể"
+        },
+        {
+          "hanzi": "复杂",
+          "pinyin": "fùzá",
+          "meaningVi": "phức tạp"
+        },
+        {
+          "hanzi": "关键",
+          "pinyin": "guānjiàn",
+          "meaningVi": "then chốt"
+        },
+        {
+          "hanzi": "本身",
+          "pinyin": "běnshēn",
+          "meaningVi": "bản thân"
+        },
+        {
+          "hanzi": "范围",
+          "pinyin": "fànwéi",
+          "meaningVi": "phạm vi"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu hướng"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực/tài nguyên"
+        },
+        {
+          "hanzi": "投资",
+          "pinyin": "tóuzī",
+          "meaningVi": "đầu tư"
+        },
+        {
+          "hanzi": "收益",
+          "pinyin": "shōuyì",
+          "meaningVi": "lợi ích/thu nhập"
         }
       ],
       "examples": [
@@ -1201,6 +2537,16 @@
           "hanzi": "终身学习有助于适应社会变化。",
           "pinyin": "Zhōngshēn xuéxí yǒuzhù yú shìyìng shèhuì biànhuà.",
           "meaningVi": "Học tập suốt đời giúp thích nghi với thay đổi xã hội."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -1248,6 +2594,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "平等 có nghĩa là gì?",
+          "options": [
+            "bình đẳng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "资格 có nghĩa là gì?",
+          "options": [
+            "tư cách / bằng cấp",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "培训 có nghĩa là gì?",
+          "options": [
+            "đào tạo",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "终身 có nghĩa là gì?",
+          "options": [
+            "suốt đời",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "持续 có nghĩa là gì?",
+          "options": [
+            "liên tục",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1258,7 +2649,9 @@
       "titleVi": "Pháp lý và trách nhiệm doanh nghiệp",
       "introduction": "Trao đổi về tuân thủ, minh bạch và trách nhiệm xã hội.",
       "grammarNotes": [
-        "依据…承担责任 nêu căn cứ và trách nhiệm; 不得 + động từ diễn tả cấm đoán trang trọng."
+        "与其…倒不如…: thay vì…chi bằng… Ví dụ: 与其盲目投资，倒不如先评估风险。(Thay vì đầu tư mù quáng, chi bằng đánh giá rủi ro trước.)",
+        "无论…都…: bất kể…đều… Ví dụ: 无论结果如何，我们都要总结经验。(Bất kể kết quả thế nào, chúng ta đều cần tổng kết kinh nghiệm.)",
+        "之所以…是因为…: sở dĩ…là vì… Ví dụ: 项目之所以成功，是因为团队合作。(Dự án thành công là vì tinh thần hợp tác của nhóm.)"
       ],
       "vocabulary": [
         {
@@ -1285,6 +2678,56 @@
           "hanzi": "违规",
           "pinyin": "wéiguī",
           "meaningVi": "vi phạm quy định"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực/tài nguyên"
+        },
+        {
+          "hanzi": "投资",
+          "pinyin": "tóuzī",
+          "meaningVi": "đầu tư"
+        },
+        {
+          "hanzi": "收益",
+          "pinyin": "shōuyì",
+          "meaningVi": "lợi ích/thu nhập"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "数据",
+          "pinyin": "shùjù",
+          "meaningVi": "dữ liệu"
+        },
+        {
+          "hanzi": "证据",
+          "pinyin": "zhèngjù",
+          "meaningVi": "bằng chứng"
+        },
+        {
+          "hanzi": "结论",
+          "pinyin": "jiélùn",
+          "meaningVi": "kết luận"
         }
       ],
       "examples": [
@@ -1297,6 +2740,16 @@
           "hanzi": "任何部门不得隐瞒重要信息。",
           "pinyin": "Rènhé bùmén bùdé yǐnmán zhòngyào xìnxī.",
           "meaningVi": "Bất kỳ bộ phận nào cũng không được che giấu thông tin quan trọng."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -1344,6 +2797,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "透明 có nghĩa là gì?",
+          "options": [
+            "minh bạch",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "监督 có nghĩa là gì?",
+          "options": [
+            "giám sát",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "责任 có nghĩa là gì?",
+          "options": [
+            "trách nhiệm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "违规 có nghĩa là gì?",
+          "options": [
+            "vi phạm quy định",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "资源 có nghĩa là gì?",
+          "options": [
+            "nguồn lực/tài nguyên",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1354,7 +2852,9 @@
       "titleVi": "Quản lý thay đổi và cải tiến",
       "introduction": "Dẫn dắt thay đổi, đánh giá tác động và cải tiến quy trình.",
       "grammarNotes": [
-        "从长远来看 nêu góc nhìn dài hạn; 逐步…以便… diễn tả tiến trình và mục đích."
+        "不仅…还…: không chỉ…mà còn… Ví dụ: 这项创新不仅降低成本，还提高效率。(Đổi mới này không chỉ giảm chi phí mà còn tăng hiệu suất.)",
+        "既…又…: vừa…vừa… Ví dụ: 这个方案既可行又有效。(Phương án này vừa khả thi vừa hiệu quả.)",
+        "一旦…就…: một khi…thì… Ví dụ: 一旦确定目标，就要制定方案。(Một khi xác định mục tiêu thì cần lập phương án.)"
       ],
       "vocabulary": [
         {
@@ -1381,6 +2881,56 @@
           "hanzi": "落实",
           "pinyin": "luòshí",
           "meaningVi": "triển khai thực hiện"
+        },
+        {
+          "hanzi": "数据",
+          "pinyin": "shùjù",
+          "meaningVi": "dữ liệu"
+        },
+        {
+          "hanzi": "证据",
+          "pinyin": "zhèngjù",
+          "meaningVi": "bằng chứng"
+        },
+        {
+          "hanzi": "结论",
+          "pinyin": "jiélùn",
+          "meaningVi": "kết luận"
+        },
+        {
+          "hanzi": "假设",
+          "pinyin": "jiǎshè",
+          "meaningVi": "giả thuyết"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "竞争",
+          "pinyin": "jìngzhēng",
+          "meaningVi": "cạnh tranh"
+        },
+        {
+          "hanzi": "合作",
+          "pinyin": "hézuò",
+          "meaningVi": "hợp tác"
+        },
+        {
+          "hanzi": "市场",
+          "pinyin": "shìchǎng",
+          "meaningVi": "thị trường"
+        },
+        {
+          "hanzi": "需求",
+          "pinyin": "xūqiú",
+          "meaningVi": "nhu cầu"
+        },
+        {
+          "hanzi": "供应",
+          "pinyin": "gōngyìng",
+          "meaningVi": "cung ứng"
         }
       ],
       "examples": [
@@ -1393,6 +2943,16 @@
           "hanzi": "我们逐步调整流程，以便提高整体效率。",
           "pinyin": "Wǒmen zhúbù tiáozhěng liúchéng, yǐbiàn tígāo zhěngtǐ xiàolǜ.",
           "meaningVi": "Chúng tôi từng bước điều chỉnh quy trình để nâng cao hiệu suất tổng thể."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -1440,6 +3000,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "调整 có nghĩa là gì?",
+          "options": [
+            "điều chỉnh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "流程 có nghĩa là gì?",
+          "options": [
+            "quy trình",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阻力 có nghĩa là gì?",
+          "options": [
+            "lực cản",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "落实 có nghĩa là gì?",
+          "options": [
+            "triển khai thực hiện",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "数据 có nghĩa là gì?",
+          "options": [
+            "dữ liệu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1450,7 +3055,9 @@
       "titleVi": "Nghệ thuật và phê bình",
       "introduction": "Mô tả tác phẩm, phong cách và cách đánh giá nghệ thuật.",
       "grammarNotes": [
-        "从…角度来看 nêu góc độ; 之所以…是因为… giải thích nguyên nhân."
+        "无论…都…: bất kể…đều… Ví dụ: 无论结果如何，我们都要总结经验。(Bất kể kết quả thế nào, chúng ta đều cần tổng kết kinh nghiệm.)",
+        "之所以…是因为…: sở dĩ…là vì… Ví dụ: 项目之所以成功，是因为团队合作。(Dự án thành công là vì tinh thần hợp tác của nhóm.)",
+        "与其…倒不如…: thay vì…chi bằng… Ví dụ: 与其盲目投资，倒不如先评估风险。(Thay vì đầu tư mù quáng, chi bằng đánh giá rủi ro trước.)"
       ],
       "vocabulary": [
         {
@@ -1477,6 +3084,56 @@
           "hanzi": "评价",
           "pinyin": "píngjià",
           "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "市场",
+          "pinyin": "shìchǎng",
+          "meaningVi": "thị trường"
+        },
+        {
+          "hanzi": "需求",
+          "pinyin": "xūqiú",
+          "meaningVi": "nhu cầu"
+        },
+        {
+          "hanzi": "供应",
+          "pinyin": "gōngyìng",
+          "meaningVi": "cung ứng"
+        },
+        {
+          "hanzi": "效率",
+          "pinyin": "xiàolǜ",
+          "meaningVi": "hiệu suất"
+        },
+        {
+          "hanzi": "质量",
+          "pinyin": "zhìliàng",
+          "meaningVi": "chất lượng"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaningVi": "mục tiêu"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāng'àn",
+          "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "协调",
+          "pinyin": "xiétiáo",
+          "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
+        },
+        {
+          "hanzi": "持续",
+          "pinyin": "chíxù",
+          "meaningVi": "liên tục"
         }
       ],
       "examples": [
@@ -1489,6 +3146,16 @@
           "hanzi": "这幅画之所以受到欢迎，是因为它表达了真实的情感。",
           "pinyin": "Zhè fú huà zhī suǒyǐ shòudào huānyíng, shì yīnwèi tā biǎodá le zhēnshí de qínggǎn.",
           "meaningVi": "Bức tranh này được yêu thích vì nó thể hiện cảm xúc chân thực."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -1536,6 +3203,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "风格 có nghĩa là gì?",
+          "options": [
+            "phong cách",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "作品 có nghĩa là gì?",
+          "options": [
+            "tác phẩm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "审美 có nghĩa là gì?",
+          "options": [
+            "thẩm mỹ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "评价 có nghĩa là gì?",
+          "options": [
+            "đánh giá",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "市场 có nghĩa là gì?",
+          "options": [
+            "thị trường",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1546,7 +3258,9 @@
       "titleVi": "Quan hệ quốc tế và hợp tác",
       "introduction": "Nói về hợp tác xuyên biên giới, lợi ích chung và khác biệt.",
       "grammarNotes": [
-        "在…基础上开展… nêu nền tảng hợp tác; 求同存异 diễn tả tìm điểm chung, giữ khác biệt."
+        "既…又…: vừa…vừa… Ví dụ: 这个方案既可行又有效。(Phương án này vừa khả thi vừa hiệu quả.)",
+        "一旦…就…: một khi…thì… Ví dụ: 一旦确定目标，就要制定方案。(Một khi xác định mục tiêu thì cần lập phương án.)",
+        "不仅…还…: không chỉ…mà còn… Ví dụ: 这项创新不仅降低成本，还提高效率。(Đổi mới này không chỉ giảm chi phí mà còn tăng hiệu suất.)"
       ],
       "vocabulary": [
         {
@@ -1573,6 +3287,56 @@
           "hanzi": "交流",
           "pinyin": "jiāoliú",
           "meaningVi": "giao lưu"
+        },
+        {
+          "hanzi": "协调",
+          "pinyin": "xiétiáo",
+          "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
+        },
+        {
+          "hanzi": "持续",
+          "pinyin": "chíxù",
+          "meaningVi": "liên tục"
+        },
+        {
+          "hanzi": "显著",
+          "pinyin": "xiǎnzhù",
+          "meaningVi": "đáng kể"
+        },
+        {
+          "hanzi": "复杂",
+          "pinyin": "fùzá",
+          "meaningVi": "phức tạp"
+        },
+        {
+          "hanzi": "关键",
+          "pinyin": "guānjiàn",
+          "meaningVi": "then chốt"
+        },
+        {
+          "hanzi": "本身",
+          "pinyin": "běnshēn",
+          "meaningVi": "bản thân"
+        },
+        {
+          "hanzi": "范围",
+          "pinyin": "fànwéi",
+          "meaningVi": "phạm vi"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu hướng"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực/tài nguyên"
         }
       ],
       "examples": [
@@ -1585,6 +3349,16 @@
           "hanzi": "国际交流有助于增进彼此了解。",
           "pinyin": "Guójì jiāoliú yǒuzhù yú zēngjìn bǐcǐ liǎojiě.",
           "meaningVi": "Giao lưu quốc tế giúp tăng cường hiểu biết lẫn nhau."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -1632,6 +3406,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "合作 có nghĩa là gì?",
+          "options": [
+            "hợp tác",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "协议 có nghĩa là gì?",
+          "options": [
+            "hiệp định",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "利益 có nghĩa là gì?",
+          "options": [
+            "lợi ích",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "交流 có nghĩa là gì?",
+          "options": [
+            "giao lưu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "协调 có nghĩa là gì?",
+          "options": [
+            "điều phối",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1642,7 +3461,9 @@
       "titleVi": "Ôn tập lập luận và trình bày HSK 5",
       "introduction": "Tổng hợp ngôn ngữ học thuật, lập luận, phân tích và phản biện.",
       "grammarNotes": [
-        "Ôn tập cấu trúc nâng cao: 鉴于…, 既便…也…, 之所以…是因为… và 从长远来看…."
+        "之所以…是因为…: sở dĩ…là vì… Ví dụ: 项目之所以成功，是因为团队合作。(Dự án thành công là vì tinh thần hợp tác của nhóm.)",
+        "与其…倒不如…: thay vì…chi bằng… Ví dụ: 与其盲目投资，倒不如先评估风险。(Thay vì đầu tư mù quáng, chi bằng đánh giá rủi ro trước.)",
+        "无论…都…: bất kể…đều… Ví dụ: 无论结果如何，我们都要总结经验。(Bất kể kết quả thế nào, chúng ta đều cần tổng kết kinh nghiệm.)"
       ],
       "vocabulary": [
         {
@@ -1669,6 +3490,56 @@
           "hanzi": "反思",
           "pinyin": "fǎnsī",
           "meaningVi": "suy ngẫm / phản tỉnh"
+        },
+        {
+          "hanzi": "范围",
+          "pinyin": "fànwéi",
+          "meaningVi": "phạm vi"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu hướng"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực/tài nguyên"
+        },
+        {
+          "hanzi": "投资",
+          "pinyin": "tóuzī",
+          "meaningVi": "đầu tư"
+        },
+        {
+          "hanzi": "收益",
+          "pinyin": "shōuyì",
+          "meaningVi": "lợi ích/thu nhập"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "数据",
+          "pinyin": "shùjù",
+          "meaningVi": "dữ liệu"
         }
       ],
       "examples": [
@@ -1681,6 +3552,16 @@
           "hanzi": "经过反思，我们对问题有了更全面的认识。",
           "pinyin": "Jīngguò fǎnsī, wǒmen duì wèntí yǒu le gèng quánmiàn de rènshi.",
           "meaningVi": "Sau khi suy ngẫm, chúng tôi có nhận thức toàn diện hơn về vấn đề."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -1728,6 +3609,51 @@
             "Câu hỏi lựa chọn với 还是"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "概括 có nghĩa là gì?",
+          "options": [
+            "khái quát",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐述 có nghĩa là gì?",
+          "options": [
+            "trình bày",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "依据 có nghĩa là gì?",
+          "options": [
+            "căn cứ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "反思 có nghĩa là gì?",
+          "options": [
+            "suy ngẫm / phản tỉnh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "范围 có nghĩa là gì?",
+          "options": [
+            "phạm vi",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1738,7 +3664,9 @@
       "titleVi": "Đạo đức nghề nghiệp",
       "introduction": "Phân tích tính chính trực, xung đột lợi ích và chuẩn mực nghề nghiệp.",
       "grammarNotes": [
-        "即使…也必须… nhấn mạnh nguyên tắc không thay đổi; 以免… nêu điều cần tránh."
+        "一旦…就…: một khi…thì… Ví dụ: 一旦确定目标，就要制定方案。(Một khi xác định mục tiêu thì cần lập phương án.)",
+        "不仅…还…: không chỉ…mà còn… Ví dụ: 这项创新不仅降低成本，还提高效率。(Đổi mới này không chỉ giảm chi phí mà còn tăng hiệu suất.)",
+        "既…又…: vừa…vừa… Ví dụ: 这个方案既可行又有效。(Phương án này vừa khả thi vừa hiệu quả.)"
       ],
       "vocabulary": [
         {
@@ -1765,6 +3693,56 @@
           "hanzi": "隐瞒",
           "pinyin": "yǐnmán",
           "meaningVi": "che giấu"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "数据",
+          "pinyin": "shùjù",
+          "meaningVi": "dữ liệu"
+        },
+        {
+          "hanzi": "证据",
+          "pinyin": "zhèngjù",
+          "meaningVi": "bằng chứng"
+        },
+        {
+          "hanzi": "结论",
+          "pinyin": "jiélùn",
+          "meaningVi": "kết luận"
+        },
+        {
+          "hanzi": "假设",
+          "pinyin": "jiǎshè",
+          "meaningVi": "giả thuyết"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "竞争",
+          "pinyin": "jìngzhēng",
+          "meaningVi": "cạnh tranh"
+        },
+        {
+          "hanzi": "合作",
+          "pinyin": "hézuò",
+          "meaningVi": "hợp tác"
+        },
+        {
+          "hanzi": "市场",
+          "pinyin": "shìchǎng",
+          "meaningVi": "thị trường"
         }
       ],
       "examples": [
@@ -1777,6 +3755,16 @@
           "hanzi": "即使面对压力，也不能隐瞒事实。",
           "pinyin": "Jíshǐ miànduì yālì, yě bù néng yǐnmán shìshí.",
           "meaningVi": "Dù đối mặt áp lực cũng không được che giấu sự thật."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -1824,6 +3812,51 @@
             "Cấu trúc chỉ sở hữu 的"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "道德 có nghĩa là gì?",
+          "options": [
+            "đạo đức",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "原则 có nghĩa là gì?",
+          "options": [
+            "nguyên tắc",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "利益冲突 có nghĩa là gì?",
+          "options": [
+            "xung đột lợi ích",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "隐瞒 có nghĩa là gì?",
+          "options": [
+            "che giấu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "执行 có nghĩa là gì?",
+          "options": [
+            "thực thi",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1834,7 +3867,9 @@
       "titleVi": "Đô thị hóa và biến đổi xã hội",
       "introduction": "Đánh giá tác động của đô thị hóa đến dân cư, việc làm và đời sống.",
       "grammarNotes": [
-        "伴随着… nêu hiện tượng đồng hành; 不可忽视的是… nhấn mạnh yếu tố quan trọng."
+        "与其…倒不如…: thay vì…chi bằng… Ví dụ: 与其盲目投资，倒不如先评估风险。(Thay vì đầu tư mù quáng, chi bằng đánh giá rủi ro trước.)",
+        "无论…都…: bất kể…đều… Ví dụ: 无论结果如何，我们都要总结经验。(Bất kể kết quả thế nào, chúng ta đều cần tổng kết kinh nghiệm.)",
+        "之所以…是因为…: sở dĩ…là vì… Ví dụ: 项目之所以成功，是因为团队合作。(Dự án thành công là vì tinh thần hợp tác của nhóm.)"
       ],
       "vocabulary": [
         {
@@ -1861,6 +3896,56 @@
           "hanzi": "公共服务",
           "pinyin": "gōnggòng fúwù",
           "meaningVi": "dịch vụ công"
+        },
+        {
+          "hanzi": "竞争",
+          "pinyin": "jìngzhēng",
+          "meaningVi": "cạnh tranh"
+        },
+        {
+          "hanzi": "合作",
+          "pinyin": "hézuò",
+          "meaningVi": "hợp tác"
+        },
+        {
+          "hanzi": "市场",
+          "pinyin": "shìchǎng",
+          "meaningVi": "thị trường"
+        },
+        {
+          "hanzi": "需求",
+          "pinyin": "xūqiú",
+          "meaningVi": "nhu cầu"
+        },
+        {
+          "hanzi": "供应",
+          "pinyin": "gōngyìng",
+          "meaningVi": "cung ứng"
+        },
+        {
+          "hanzi": "效率",
+          "pinyin": "xiàolǜ",
+          "meaningVi": "hiệu suất"
+        },
+        {
+          "hanzi": "质量",
+          "pinyin": "zhìliàng",
+          "meaningVi": "chất lượng"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaningVi": "mục tiêu"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāng'àn",
+          "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "协调",
+          "pinyin": "xiétiáo",
+          "meaningVi": "điều phối"
         }
       ],
       "examples": [
@@ -1873,6 +3958,16 @@
           "hanzi": "不可忽视的是，公共服务也需要同步改善。",
           "pinyin": "Bùkě hūshì de shì, gōnggòng fúwù yě xūyào tóngbù gǎishàn.",
           "meaningVi": "Không thể bỏ qua việc dịch vụ công cũng cần được cải thiện đồng bộ."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+        },
+        {
+          "hanzi": "从长远来看，undefined值得进一步分析。",
+          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
+          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
         }
       ],
       "exercises": [
@@ -1918,6 +4013,51 @@
             "伴随着…",
             "Câu hỏi với 吗",
             "Cấu trúc chỉ sở hữu 的"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "人口 có nghĩa là gì?",
+          "options": [
+            "dân số",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "迁移 có nghĩa là gì?",
+          "options": [
+            "di cư",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "就业 có nghĩa là gì?",
+          "options": [
+            "việc làm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "公共服务 có nghĩa là gì?",
+          "options": [
+            "dịch vụ công",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "竞争 có nghĩa là gì?",
+          "options": [
+            "cạnh tranh",
+            "không rõ nghĩa",
+            "không có nghĩa"
           ],
           "answerIndex": 0
         }

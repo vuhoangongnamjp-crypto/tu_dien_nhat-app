@@ -89,6 +89,56 @@
           "hanzi": "结论",
           "pinyin": "jiélùn",
           "meaningVi": "kết luận"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
+        },
+        {
+          "hanzi": "可靠性",
+          "pinyin": "kěkàoxìng",
+          "meaningVi": "độ tin cậy"
         }
       ],
       "examples": [
@@ -103,14 +153,14 @@
           "meaningVi": "Thay vì mở rộng quy mô mù quáng, chi bằng nâng cao chất lượng trước."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -203,6 +253,96 @@
             "đánh giá"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "chiến lược",
+            "quyết sách",
+            "nguồn lực/tài nguyên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "điểm yếu",
+            "lợi ích/thu nhập",
+            "năng lực thực thi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "đánh giá",
+            "tính khả thi",
+            "nguồn lực/tài nguyên"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "năng lực cạnh tranh",
+            "rủi ro",
+            "kết luận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "dữ liệu",
+            "tính khả thi",
+            "mức độ minh bạch"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "tính tương quan",
+            "bền vững",
+            "chiến lược"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "tính tương quan",
+            "năng lực cạnh tranh",
+            "độ tin cậy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "tính tương quan",
+            "ưu thế",
+            "tính phức hợp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "xu hướng",
+            "tính hiệu lực",
+            "chiến lược"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可靠性.",
+          "options": [
+            "độ tin cậy",
+            "điểm yếu",
+            "lợi ích/thu nhập"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -292,6 +432,56 @@
           "hanzi": "效率",
           "pinyin": "xiàolǜ",
           "meaningVi": "hiệu suất"
+        },
+        {
+          "hanzi": "机制",
+          "pinyin": "jīzhì",
+          "meaningVi": "cơ chế"
+        },
+        {
+          "hanzi": "推论",
+          "pinyin": "tuīlùn",
+          "meaningVi": "suy luận"
+        },
+        {
+          "hanzi": "阐释",
+          "pinyin": "chǎnshì",
+          "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa / phân định"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu thế"
+        },
+        {
+          "hanzi": "结构",
+          "pinyin": "jiégòu",
+          "meaningVi": "cấu trúc"
+        },
+        {
+          "hanzi": "因素",
+          "pinyin": "yīnsù",
+          "meaningVi": "yếu tố"
+        },
+        {
+          "hanzi": "分析",
+          "pinyin": "fēnxī",
+          "meaningVi": "phân tích"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
         }
       ],
       "examples": [
@@ -306,14 +496,14 @@
           "meaningVi": "Thông qua dữ liệu thống kê có thể phát hiện thay đổi rõ rệt."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -406,6 +596,96 @@
             "thị trường"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 机制.",
+          "options": [
+            "khảo sát",
+            "dữ liệu",
+            "cơ chế"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 推论.",
+          "options": [
+            "cạnh tranh",
+            "suy luận",
+            "kết luận"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 阐释.",
+          "options": [
+            "diễn giải",
+            "bằng chứng",
+            "nhu cầu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 界定.",
+          "options": [
+            "hợp tác",
+            "cơ chế",
+            "định nghĩa / phân định"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 演变.",
+          "options": [
+            "định nghĩa / phân định",
+            "diễn biến",
+            "cung ứng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 趋势.",
+          "options": [
+            "xu thế",
+            "suy luận",
+            "yếu tố"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 结构.",
+          "options": [
+            "diễn biến",
+            "giả thuyết",
+            "cấu trúc"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 因素.",
+          "options": [
+            "thống kê",
+            "yếu tố",
+            "phân tích"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 分析.",
+          "options": [
+            "phân tích",
+            "khảo sát",
+            "dữ liệu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "kết luận",
+            "cạnh tranh",
+            "chiến lược"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -495,6 +775,56 @@
           "hanzi": "调整",
           "pinyin": "tiáozhěng",
           "meaningVi": "điều chỉnh"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
+        },
+        {
+          "hanzi": "可靠性",
+          "pinyin": "kěkàoxìng",
+          "meaningVi": "độ tin cậy"
+        },
+        {
+          "hanzi": "适用性",
+          "pinyin": "shìyòngxìng",
+          "meaningVi": "tính phù hợp"
+        },
+        {
+          "hanzi": "整合",
+          "pinyin": "zhěnghé",
+          "meaningVi": "tích hợp"
+        },
+        {
+          "hanzi": "优化",
+          "pinyin": "yōuhuà",
+          "meaningVi": "tối ưu hóa"
         }
       ],
       "examples": [
@@ -509,14 +839,14 @@
           "meaningVi": "Doanh nghiệp lấy phát triển dài hạn làm mục tiêu, chứ không chỉ theo đuổi lợi nhuận ngắn hạn."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -609,6 +939,96 @@
             "mục tiêu"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "nhu cầu",
+            "năng lực cạnh tranh",
+            "khách hàng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "mức độ minh bạch",
+            "hợp tác",
+            "chất lượng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "cung ứng",
+            "điều phối",
+            "bền vững"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "mức độ minh bạch",
+            "tính tương quan",
+            "mục tiêu"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "tính phức hợp",
+            "điều chỉnh",
+            "tính hiệu lực"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "bền vững",
+            "tích hợp",
+            "tính hiệu lực"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可靠性.",
+          "options": [
+            "kinh doanh / vận hành",
+            "độ tin cậy",
+            "tính hiệu lực"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适用性.",
+          "options": [
+            "tính phù hợp",
+            "tối ưu hóa",
+            "nhà đầu tư"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 整合.",
+          "options": [
+            "khách hàng",
+            "nhu cầu",
+            "tích hợp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 优化.",
+          "options": [
+            "chất lượng",
+            "tối ưu hóa",
+            "hợp tác"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -698,6 +1118,56 @@
           "hanzi": "趋势",
           "pinyin": "qūshì",
           "meaningVi": "xu hướng"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
+        },
+        {
+          "hanzi": "可靠性",
+          "pinyin": "kěkàoxìng",
+          "meaningVi": "độ tin cậy"
+        },
+        {
+          "hanzi": "适用性",
+          "pinyin": "shìyòngxìng",
+          "meaningVi": "tính phù hợp"
+        },
+        {
+          "hanzi": "整合",
+          "pinyin": "zhěnghé",
+          "meaningVi": "tích hợp"
+        },
+        {
+          "hanzi": "优化",
+          "pinyin": "yōuhuà",
+          "meaningVi": "tối ưu hóa"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
         }
       ],
       "examples": [
@@ -712,14 +1182,14 @@
           "meaningVi": "Chế độ đánh giá hợp lý có thể tạo thêm động lực cho đội nhóm."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -812,6 +1282,96 @@
             "then chốt"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "bền vững",
+            "thăng chức",
+            "liên tục"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "điều phối",
+            "then chốt",
+            "tính tương quan"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "xu hướng",
+            "tính phức hợp",
+            "đáng kể"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "tính hiệu lực",
+            "bản thân",
+            "tính phức hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可靠性.",
+          "options": [
+            "bền vững",
+            "tích hợp",
+            "độ tin cậy"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适用性.",
+          "options": [
+            "chiến lược",
+            "tính phù hợp",
+            "tính hiệu lực"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 整合.",
+          "options": [
+            "tích hợp",
+            "tối ưu hóa",
+            "đánh giá"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 优化.",
+          "options": [
+            "tuyển dụng",
+            "phương án",
+            "tối ưu hóa"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 创新.",
+          "options": [
+            "liên tục",
+            "đổi mới",
+            "thăng chức"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "chiến lược",
+            "điều phối",
+            "then chốt"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -901,6 +1461,56 @@
           "hanzi": "评估",
           "pinyin": "pínggū",
           "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "存款",
+          "pinyin": "cúnkuǎn",
+          "meaningVi": "tiền tiết kiệm"
+        },
+        {
+          "hanzi": "退款",
+          "pinyin": "tuìkuǎn",
+          "meaningVi": "hoàn tiền"
+        },
+        {
+          "hanzi": "利润",
+          "pinyin": "lìrùn",
+          "meaningVi": "lợi nhuận"
+        },
+        {
+          "hanzi": "成本",
+          "pinyin": "chéngběn",
+          "meaningVi": "chi phí"
+        },
+        {
+          "hanzi": "贷款",
+          "pinyin": "dàikuǎn",
+          "meaningVi": "khoản vay"
+        },
+        {
+          "hanzi": "合同",
+          "pinyin": "hétong",
+          "meaningVi": "hợp đồng"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
         }
       ],
       "examples": [
@@ -915,14 +1525,14 @@
           "meaningVi": "Muốn thuyết phục người khác, mấu chốt là đưa ra lý do đầy đủ."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -1015,6 +1625,96 @@
             "rủi ro"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 存款.",
+          "options": [
+            "thuyết phục",
+            "đầu tư",
+            "tiền tiết kiệm"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 退款.",
+          "options": [
+            "chiến lược",
+            "hoàn tiền",
+            "xu hướng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 利润.",
+          "options": [
+            "lợi nhuận",
+            "lợi ích/thu nhập",
+            "tiền tiết kiệm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 成本.",
+          "options": [
+            "thực thi",
+            "khoản vay",
+            "chi phí"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 贷款.",
+          "options": [
+            "ra quyết định",
+            "khoản vay",
+            "hoàn tiền"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 合同.",
+          "options": [
+            "hợp đồng",
+            "khoản vay",
+            "đàm phán"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "tính khả thi",
+            "thuyết phục",
+            "chiến lược"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "phạm vi",
+            "ra quyết định",
+            "thỏa hiệp"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "năng lực thực thi",
+            "thuyết phục",
+            "đầu tư"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "xu hướng",
+            "chiến lược",
+            "tính khả thi"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -1104,6 +1804,56 @@
           "hanzi": "合作",
           "pinyin": "hézuò",
           "meaningVi": "hợp tác"
+        },
+        {
+          "hanzi": "利润",
+          "pinyin": "lìrùn",
+          "meaningVi": "lợi nhuận"
+        },
+        {
+          "hanzi": "成本",
+          "pinyin": "chéngběn",
+          "meaningVi": "chi phí"
+        },
+        {
+          "hanzi": "投资",
+          "pinyin": "tóuzī",
+          "meaningVi": "đầu tư"
+        },
+        {
+          "hanzi": "贷款",
+          "pinyin": "dàikuǎn",
+          "meaningVi": "khoản vay"
+        },
+        {
+          "hanzi": "合同",
+          "pinyin": "hétong",
+          "meaningVi": "hợp đồng"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
         }
       ],
       "examples": [
@@ -1118,14 +1868,14 @@
           "meaningVi": "Thay đổi lãi suất sẽ ảnh hưởng chi phí huy động vốn của doanh nghiệp."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -1218,6 +1968,96 @@
             "giả thuyết"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 利润.",
+          "options": [
+            "kết luận",
+            "lợi nhuận",
+            "chiến lược"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 成本.",
+          "options": [
+            "chi phí",
+            "dữ liệu",
+            "cạnh tranh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 投资.",
+          "options": [
+            "giả thuyết",
+            "chi phí",
+            "đầu tư"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 贷款.",
+          "options": [
+            "chiến lược",
+            "khoản vay",
+            "hợp tác"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 合同.",
+          "options": [
+            "hợp đồng",
+            "đầu tư",
+            "tính khả thi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "năng lực thực thi",
+            "lãi suất",
+            "chiến lược"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "rủi ro",
+            "ra quyết định",
+            "năng lực cạnh tranh"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "năng lực thực thi",
+            "lãi suất",
+            "đánh giá"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "chiến lược",
+            "kết luận",
+            "tính khả thi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "cạnh tranh",
+            "năng lực cạnh tranh",
+            "dữ liệu"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -1307,6 +2147,56 @@
           "hanzi": "方案",
           "pinyin": "fāng'àn",
           "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "程序",
+          "pinyin": "chéngxù",
+          "meaningVi": "chương trình"
+        },
+        {
+          "hanzi": "故障",
+          "pinyin": "gùzhàng",
+          "meaningVi": "sự cố"
+        },
+        {
+          "hanzi": "更新",
+          "pinyin": "gēngxīn",
+          "meaningVi": "cập nhật"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
         }
       ],
       "examples": [
@@ -1321,14 +2211,14 @@
           "meaningVi": "Khi sử dụng dữ liệu, nhất định phải coi trọng quyền riêng tư cá nhân."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -1421,6 +2311,96 @@
             "hiệu suất"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 程序.",
+          "options": [
+            "chương trình",
+            "cạnh tranh",
+            "hiệu suất"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 故障.",
+          "options": [
+            "nhu cầu",
+            "phương án",
+            "sự cố"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 更新.",
+          "options": [
+            "chiến lược",
+            "cập nhật",
+            "chất lượng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "chiến lược",
+            "chương trình",
+            "tính khả thi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "chiến lược",
+            "bền vững",
+            "ra quyết định"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "thuật toán",
+            "năng lực thực thi",
+            "năng lực cạnh tranh"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "tính khả thi",
+            "trí tuệ nhân tạo",
+            "đổi mới"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "quyền riêng tư",
+            "thị trường",
+            "năng lực cạnh tranh"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "hiệu suất",
+            "mức độ minh bạch",
+            "cạnh tranh"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "bền vững",
+            "nhu cầu",
+            "phương án"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1510,6 +2490,56 @@
           "hanzi": "本身",
           "pinyin": "běnshēn",
           "meaningVi": "bản thân"
+        },
+        {
+          "hanzi": "礼貌",
+          "pinyin": "lǐmào",
+          "meaningVi": "lịch sự"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
         }
       ],
       "examples": [
@@ -1524,14 +2554,14 @@
           "meaningVi": "Tin chưa được xác thực có thể gây hiểu lầm cho công chúng."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -1624,6 +2654,96 @@
             "đáng kể"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 礼貌.",
+          "options": [
+            "phương án",
+            "phức tạp",
+            "lịch sự"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "lịch sự",
+            "chiến lược",
+            "liên tục"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "ra quyết định",
+            "then chốt",
+            "tính khả thi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "chiến lược",
+            "bền vững",
+            "năng lực thực thi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "dư luận",
+            "tính khả thi",
+            "năng lực cạnh tranh"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "năng lực cạnh tranh",
+            "tính tương quan",
+            "khách quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "tin đồn",
+            "mục tiêu",
+            "mức độ minh bạch"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "điều chỉnh",
+            "bền vững",
+            "gây hiểu lầm"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "tính tương quan",
+            "phương án",
+            "phức tạp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "liên tục",
+            "lịch sự",
+            "tính phức hợp"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -1713,6 +2833,56 @@
           "hanzi": "策略",
           "pinyin": "cèlüè",
           "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
+        },
+        {
+          "hanzi": "可靠性",
+          "pinyin": "kěkàoxìng",
+          "meaningVi": "độ tin cậy"
         }
       ],
       "examples": [
@@ -1727,14 +2897,14 @@
           "meaningVi": "Các nền văn hóa khác nhau có thể học hỏi và hòa nhập lẫn nhau."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -1827,6 +2997,96 @@
             "đầu tư"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "rủi ro",
+            "ra quyết định",
+            "phạm vi"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "năng lực thực thi",
+            "đầu tư",
+            "tính khả thi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "chiến lược",
+            "bền vững",
+            "tính khả thi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "tính hiệu lực",
+            "năng lực cạnh tranh",
+            "tính khả thi"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "mức độ minh bạch",
+            "tính tương quan",
+            "truyền thống"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "độ tin cậy",
+            "hòa nhập",
+            "bền vững"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "bản thân",
+            "tính tương quan",
+            "sự nhận diện / đồng nhất"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "tính phức hợp",
+            "phức tạp",
+            "nguồn lực/tài nguyên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "phạm vi",
+            "rủi ro",
+            "tính hiệu lực"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可靠性.",
+          "options": [
+            "năng lực thực thi",
+            "độ tin cậy",
+            "đầu tư"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -1916,6 +3176,56 @@
           "hanzi": "创新",
           "pinyin": "chuàngxīn",
           "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
+        },
+        {
+          "hanzi": "可靠性",
+          "pinyin": "kěkàoxìng",
+          "meaningVi": "độ tin cậy"
+        },
+        {
+          "hanzi": "适用性",
+          "pinyin": "shìyòngxìng",
+          "meaningVi": "tính phù hợp"
+        },
+        {
+          "hanzi": "整合",
+          "pinyin": "zhěnghé",
+          "meaningVi": "tích hợp"
         }
       ],
       "examples": [
@@ -1930,14 +3240,14 @@
           "meaningVi": "Bảo vệ môi trường sinh thái cần nỗ lực chung của mọi tầng lớp xã hội."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -2030,6 +3340,96 @@
             "bằng chứng"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "tính khả thi",
+            "đánh giá",
+            "đổi mới"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "kết luận",
+            "bền vững",
+            "năng lực cạnh tranh"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "tính hiệu lực",
+            "mức độ minh bạch",
+            "tính khả thi"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "bền vững",
+            "tính tương quan",
+            "tích hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "độ tin cậy",
+            "nhà kính",
+            "tính tương quan"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "lợi ích/thu nhập",
+            "tính phức hợp",
+            "khí hậu"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "tính hiệu lực",
+            "sinh thái",
+            "thực thi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可靠性.",
+          "options": [
+            "rủi ro",
+            "bằng chứng",
+            "độ tin cậy"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适用性.",
+          "options": [
+            "đổi mới",
+            "tính phù hợp",
+            "đánh giá"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 整合.",
+          "options": [
+            "tích hợp",
+            "kết luận",
+            "mức độ minh bạch"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -2119,6 +3519,56 @@
           "hanzi": "质量",
           "pinyin": "zhìliàng",
           "meaningVi": "chất lượng"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
+        },
+        {
+          "hanzi": "可靠性",
+          "pinyin": "kěkàoxìng",
+          "meaningVi": "độ tin cậy"
+        },
+        {
+          "hanzi": "适用性",
+          "pinyin": "shìyòngxìng",
+          "meaningVi": "tính phù hợp"
+        },
+        {
+          "hanzi": "整合",
+          "pinyin": "zhěnghé",
+          "meaningVi": "tích hợp"
+        },
+        {
+          "hanzi": "优化",
+          "pinyin": "yōuhuà",
+          "meaningVi": "tối ưu hóa"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
         }
       ],
       "examples": [
@@ -2133,14 +3583,14 @@
           "meaningVi": "Thay vì phàn nàn hoàn cảnh, chi bằng chủ động tìm cơ hội."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -2233,6 +3683,96 @@
             "nhu cầu"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "thị trường",
+            "bền vững",
+            "mức độ minh bạch"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "tính hiệu lực",
+            "bền vững",
+            "hiệu suất"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "tính tương quan",
+            "bền vững",
+            "tích hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "độ tin cậy",
+            "động cơ",
+            "tính phức hợp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "nghị lực",
+            "tính hiệu lực",
+            "tối ưu hóa"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可靠性.",
+          "options": [
+            "độ tin cậy",
+            "tự tin",
+            "giả thuyết"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适用性.",
+          "options": [
+            "động viên",
+            "hợp tác",
+            "tính phù hợp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 整合.",
+          "options": [
+            "cung ứng",
+            "tích hợp",
+            "đổi mới"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 优化.",
+          "options": [
+            "tối ưu hóa",
+            "thị trường",
+            "mức độ minh bạch"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "hiệu suất",
+            "tính phức hợp",
+            "chiến lược"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -2322,6 +3862,56 @@
           "hanzi": "复杂",
           "pinyin": "fùzá",
           "meaningVi": "phức tạp"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
+        },
+        {
+          "hanzi": "可靠性",
+          "pinyin": "kěkàoxìng",
+          "meaningVi": "độ tin cậy"
+        },
+        {
+          "hanzi": "适用性",
+          "pinyin": "shìyòngxìng",
+          "meaningVi": "tính phù hợp"
+        },
+        {
+          "hanzi": "整合",
+          "pinyin": "zhěnghé",
+          "meaningVi": "tích hợp"
+        },
+        {
+          "hanzi": "优化",
+          "pinyin": "yōuhuà",
+          "meaningVi": "tối ưu hóa"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "发烧",
+          "pinyin": "fāshāo",
+          "meaningVi": "sốt"
+        },
+        {
+          "hanzi": "咳嗽",
+          "pinyin": "késou",
+          "meaningVi": "ho"
         }
       ],
       "examples": [
@@ -2336,14 +3926,14 @@
           "meaningVi": "Khi xuất hiện triệu chứng nghiêm trọng, cần đi khám kịp thời."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -2436,6 +4026,96 @@
             "điều chỉnh"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "tính hiệu lực",
+            "tính tương quan",
+            "điều chỉnh"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "tính phức hợp",
+            "phức tạp",
+            "tích hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "độ tin cậy",
+            "sốt",
+            "tính hiệu lực"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可靠性.",
+          "options": [
+            "triệu chứng",
+            "độ tin cậy",
+            "tối ưu hóa"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适用性.",
+          "options": [
+            "tính phù hợp",
+            "ho",
+            "y tế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 整合.",
+          "options": [
+            "điều trị",
+            "chất lượng",
+            "tích hợp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 优化.",
+          "options": [
+            "điều phối",
+            "tối ưu hóa",
+            "cung ứng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 创新.",
+          "options": [
+            "đổi mới",
+            "mục tiêu",
+            "đáng kể"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 发烧.",
+          "options": [
+            "điều chỉnh",
+            "tính phức hợp",
+            "sốt"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 咳嗽.",
+          "options": [
+            "tính phù hợp",
+            "ho",
+            "phức tạp"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -2525,6 +4205,56 @@
           "hanzi": "收益",
           "pinyin": "shōuyì",
           "meaningVi": "lợi ích/thu nhập"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
+        },
+        {
+          "hanzi": "可靠性",
+          "pinyin": "kěkàoxìng",
+          "meaningVi": "độ tin cậy"
+        },
+        {
+          "hanzi": "适用性",
+          "pinyin": "shìyòngxìng",
+          "meaningVi": "tính phù hợp"
+        },
+        {
+          "hanzi": "整合",
+          "pinyin": "zhěnghé",
+          "meaningVi": "tích hợp"
+        },
+        {
+          "hanzi": "优化",
+          "pinyin": "yōuhuà",
+          "meaningVi": "tối ưu hóa"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
         }
       ],
       "examples": [
@@ -2539,14 +4269,14 @@
           "meaningVi": "Học tập suốt đời giúp thích nghi với thay đổi xã hội."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -2639,6 +4369,96 @@
             "xu hướng"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "tính hiệu lực",
+            "nguồn lực/tài nguyên",
+            "tích hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可靠性.",
+          "options": [
+            "tính hiệu lực",
+            "chiến lược",
+            "độ tin cậy"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适用性.",
+          "options": [
+            "tính khả thi",
+            "tính phù hợp",
+            "tối ưu hóa"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 整合.",
+          "options": [
+            "tích hợp",
+            "ra quyết định",
+            "tư cách / bằng cấp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 优化.",
+          "options": [
+            "tài nguyên giáo dục",
+            "liên tục",
+            "tối ưu hóa"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 创新.",
+          "options": [
+            "then chốt",
+            "đổi mới",
+            "đào tạo"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "chiến lược",
+            "đáng kể",
+            "xu hướng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "bản thân",
+            "lợi ích/thu nhập",
+            "ra quyết định"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "tính phù hợp",
+            "năng lực thực thi",
+            "nguồn lực/tài nguyên"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "tính khả thi",
+            "tính hiệu lực",
+            "đổi mới"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -2728,6 +4548,56 @@
           "hanzi": "结论",
           "pinyin": "jiélùn",
           "meaningVi": "kết luận"
+        },
+        {
+          "hanzi": "适用性",
+          "pinyin": "shìyòngxìng",
+          "meaningVi": "tính phù hợp"
+        },
+        {
+          "hanzi": "整合",
+          "pinyin": "zhěnghé",
+          "meaningVi": "tích hợp"
+        },
+        {
+          "hanzi": "优化",
+          "pinyin": "yōuhuà",
+          "meaningVi": "tối ưu hóa"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
         }
       ],
       "examples": [
@@ -2742,14 +4612,14 @@
           "meaningVi": "Bất kỳ bộ phận nào cũng không được che giấu thông tin quan trọng."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -2842,6 +4712,96 @@
             "đánh giá"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适用性.",
+          "options": [
+            "bằng chứng",
+            "chiến lược",
+            "tính phù hợp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 整合.",
+          "options": [
+            "tính khả thi",
+            "tích hợp",
+            "tối ưu hóa"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 优化.",
+          "options": [
+            "tối ưu hóa",
+            "ra quyết định",
+            "tuân thủ quy định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 创新.",
+          "options": [
+            "năng lực cạnh tranh",
+            "trách nhiệm",
+            "đổi mới"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "lợi ích/thu nhập",
+            "chiến lược",
+            "giám sát"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "ra quyết định",
+            "vi phạm quy định",
+            "chiến lược"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "lợi ích/thu nhập",
+            "dữ liệu",
+            "năng lực thực thi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "tính phù hợp",
+            "tính khả thi",
+            "thực thi"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "năng lực cạnh tranh",
+            "bằng chứng",
+            "đổi mới"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "tích hợp",
+            "năng lực thực thi",
+            "mức độ minh bạch"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -2931,6 +4891,56 @@
           "hanzi": "供应",
           "pinyin": "gōngyìng",
           "meaningVi": "cung ứng"
+        },
+        {
+          "hanzi": "优化",
+          "pinyin": "yōuhuà",
+          "meaningVi": "tối ưu hóa"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
         }
       ],
       "examples": [
@@ -2945,14 +4955,14 @@
           "meaningVi": "Chúng tôi từng bước điều chỉnh quy trình để nâng cao hiệu suất tổng thể."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -3045,6 +5055,96 @@
             "hợp tác"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 优化.",
+          "options": [
+            "năng lực cạnh tranh",
+            "tối ưu hóa",
+            "cung ứng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "chiến lược",
+            "năng lực thực thi",
+            "tính tương quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "mức độ minh bạch",
+            "điều chỉnh",
+            "ra quyết định"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "triển khai thực hiện",
+            "năng lực thực thi",
+            "tính phức hợp"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "tính khả thi",
+            "quy trình",
+            "kết luận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "dữ liệu",
+            "cạnh tranh",
+            "năng lực cạnh tranh"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "nhu cầu",
+            "mức độ minh bạch",
+            "giả thuyết"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "bền vững",
+            "hợp tác",
+            "chiến lược"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "cung ứng",
+            "tính khả thi",
+            "tính tương quan"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "bền vững",
+            "tính phức hợp",
+            "ra quyết định"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -3134,6 +5234,56 @@
           "hanzi": "持续",
           "pinyin": "chíxù",
           "meaningVi": "liên tục"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
         }
       ],
       "examples": [
@@ -3148,14 +5298,14 @@
           "meaningVi": "Bức tranh này được yêu thích vì nó thể hiện cảm xúc chân thực."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -3248,6 +5398,96 @@
             "phương án"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "chiến lược",
+            "ra quyết định",
+            "bền vững"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "năng lực cạnh tranh",
+            "tính hiệu lực",
+            "ra quyết định"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "tác phẩm",
+            "năng lực thực thi",
+            "tính tương quan"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "tính khả thi",
+            "nghệ thuật",
+            "thị trường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "thẩm mỹ",
+            "hiệu suất",
+            "năng lực cạnh tranh"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "phương án",
+            "mức độ minh bạch",
+            "nhu cầu"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "bền vững",
+            "chất lượng",
+            "liên tục"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "điều phối",
+            "năng lực thực thi",
+            "tính tương quan"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "mức độ minh bạch",
+            "tính phức hợp",
+            "chiến lược"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "tính hiệu lực",
+            "tính khả thi",
+            "tính phức hợp"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -3337,6 +5577,56 @@
           "hanzi": "资源",
           "pinyin": "zīyuán",
           "meaningVi": "nguồn lực/tài nguyên"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
+        },
+        {
+          "hanzi": "竞争力",
+          "pinyin": "jìngzhēnglì",
+          "meaningVi": "năng lực cạnh tranh"
+        },
+        {
+          "hanzi": "透明度",
+          "pinyin": "tòumíngdù",
+          "meaningVi": "mức độ minh bạch"
+        },
+        {
+          "hanzi": "可持续",
+          "pinyin": "kě chíxù",
+          "meaningVi": "bền vững"
+        },
+        {
+          "hanzi": "相关性",
+          "pinyin": "xiāngguānxìng",
+          "meaningVi": "tính tương quan"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
+        },
+        {
+          "hanzi": "可靠性",
+          "pinyin": "kěkàoxìng",
+          "meaningVi": "độ tin cậy"
+        },
+        {
+          "hanzi": "适用性",
+          "pinyin": "shìyòngxìng",
+          "meaningVi": "tính phù hợp"
         }
       ],
       "examples": [
@@ -3351,14 +5641,14 @@
           "meaningVi": "Giao lưu quốc tế giúp tăng cường hiểu biết lẫn nhau."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -3451,6 +5741,96 @@
             "bản thân"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "năng lực cạnh tranh",
+            "tính hiệu lực",
+            "năng lực thực thi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "quốc tế",
+            "tính khả thi",
+            "tính tương quan"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 竞争力.",
+          "options": [
+            "năng lực cạnh tranh",
+            "độ tin cậy",
+            "lợi ích"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 透明度.",
+          "options": [
+            "hợp tác",
+            "điều chỉnh",
+            "mức độ minh bạch"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可持续.",
+          "options": [
+            "phức tạp",
+            "bền vững",
+            "giao lưu"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 相关性.",
+          "options": [
+            "tính tương quan",
+            "liên tục",
+            "phạm vi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "then chốt",
+            "năng lực thực thi",
+            "tính phức hợp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "mức độ minh bạch",
+            "tính hiệu lực",
+            "xu hướng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可靠性.",
+          "options": [
+            "độ tin cậy",
+            "tính khả thi",
+            "tính phức hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适用性.",
+          "options": [
+            "bền vững",
+            "quốc tế",
+            "tính phù hợp"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -3540,6 +5920,56 @@
           "hanzi": "数据",
           "pinyin": "shùjù",
           "meaningVi": "dữ liệu"
+        },
+        {
+          "hanzi": "任务",
+          "pinyin": "rènwu",
+          "meaningVi": "nhiệm vụ"
+        },
+        {
+          "hanzi": "期限",
+          "pinyin": "qīxiàn",
+          "meaningVi": "thời hạn"
+        },
+        {
+          "hanzi": "进度",
+          "pinyin": "jìndù",
+          "meaningVi": "tiến độ"
+        },
+        {
+          "hanzi": "合作",
+          "pinyin": "hézuò",
+          "meaningVi": "hợp tác"
+        },
+        {
+          "hanzi": "沟通",
+          "pinyin": "gōutōng",
+          "meaningVi": "giao tiếp"
+        },
+        {
+          "hanzi": "效率",
+          "pinyin": "xiàolǜ",
+          "meaningVi": "hiệu suất"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "汇报",
+          "pinyin": "huìbào",
+          "meaningVi": "báo cáo"
+        },
+        {
+          "hanzi": "客户",
+          "pinyin": "kèhù",
+          "meaningVi": "khách hàng"
+        },
+        {
+          "hanzi": "负责人",
+          "pinyin": "fùzérén",
+          "meaningVi": "người phụ trách"
         }
       ],
       "examples": [
@@ -3554,14 +5984,14 @@
           "meaningVi": "Sau khi suy ngẫm, chúng tôi có nhận thức toàn diện hơn về vấn đề."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -3654,6 +6084,96 @@
             "chiến lược"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 任务.",
+          "options": [
+            "khách hàng",
+            "nhiệm vụ",
+            "hợp tác"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 期限.",
+          "options": [
+            "thời hạn",
+            "sắp xếp",
+            "khái quát"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 进度.",
+          "options": [
+            "người phụ trách",
+            "suy ngẫm / phản tỉnh",
+            "tiến độ"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 合作.",
+          "options": [
+            "nguồn lực/tài nguyên",
+            "hợp tác",
+            "trình bày"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 沟通.",
+          "options": [
+            "giao tiếp",
+            "phạm vi",
+            "rủi ro"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 效率.",
+          "options": [
+            "đầu tư",
+            "đánh giá",
+            "hiệu suất"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 安排.",
+          "options": [
+            "thời hạn",
+            "sắp xếp",
+            "chiến lược"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 汇报.",
+          "options": [
+            "báo cáo",
+            "dữ liệu",
+            "giao tiếp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 客户.",
+          "options": [
+            "tiến độ",
+            "báo cáo",
+            "khách hàng"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 负责人.",
+          "options": [
+            "khái quát",
+            "người phụ trách",
+            "hiệu suất"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -3743,6 +6263,56 @@
           "hanzi": "市场",
           "pinyin": "shìchǎng",
           "meaningVi": "thị trường"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa / phân định"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu thế"
+        },
+        {
+          "hanzi": "结构",
+          "pinyin": "jiégòu",
+          "meaningVi": "cấu trúc"
+        },
+        {
+          "hanzi": "因素",
+          "pinyin": "yīnsù",
+          "meaningVi": "yếu tố"
+        },
+        {
+          "hanzi": "分析",
+          "pinyin": "fēnxī",
+          "meaningVi": "phân tích"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
+        },
+        {
+          "hanzi": "可行性",
+          "pinyin": "kěxíngxìng",
+          "meaningVi": "tính khả thi"
         }
       ],
       "examples": [
@@ -3757,14 +6327,14 @@
           "meaningVi": "Dù đối mặt áp lực cũng không được che giấu sự thật."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -3857,6 +6427,96 @@
             "đổi mới"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 界定.",
+          "options": [
+            "định nghĩa / phân định",
+            "yếu tố",
+            "tính khả thi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 演变.",
+          "options": [
+            "ra quyết định",
+            "nguyên tắc",
+            "diễn biến"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 趋势.",
+          "options": [
+            "thực thi",
+            "xu thế",
+            "chính trực"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 结构.",
+          "options": [
+            "cấu trúc",
+            "xung đột lợi ích",
+            "bằng chứng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 因素.",
+          "options": [
+            "đánh giá",
+            "đổi mới",
+            "yếu tố"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 分析.",
+          "options": [
+            "thị trường",
+            "phân tích",
+            "kết luận"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "chiến lược",
+            "cạnh tranh",
+            "xu thế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "định nghĩa / phân định",
+            "phân tích",
+            "ra quyết định"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "tính khả thi",
+            "năng lực thực thi",
+            "cấu trúc"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可行性.",
+          "options": [
+            "tính khả thi",
+            "chiến lược",
+            "nguyên tắc"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -3946,6 +6606,56 @@
           "hanzi": "协调",
           "pinyin": "xiétiáo",
           "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "有效性",
+          "pinyin": "yǒuxiàoxìng",
+          "meaningVi": "tính hiệu lực"
+        },
+        {
+          "hanzi": "可靠性",
+          "pinyin": "kěkàoxìng",
+          "meaningVi": "độ tin cậy"
+        },
+        {
+          "hanzi": "适用性",
+          "pinyin": "shìyòngxìng",
+          "meaningVi": "tính phù hợp"
+        },
+        {
+          "hanzi": "整合",
+          "pinyin": "zhěnghé",
+          "meaningVi": "tích hợp"
+        },
+        {
+          "hanzi": "优化",
+          "pinyin": "yōuhuà",
+          "meaningVi": "tối ưu hóa"
+        },
+        {
+          "hanzi": "创新",
+          "pinyin": "chuàngxīn",
+          "meaningVi": "đổi mới"
+        },
+        {
+          "hanzi": "战略",
+          "pinyin": "zhànlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "决策",
+          "pinyin": "juécè",
+          "meaningVi": "ra quyết định"
+        },
+        {
+          "hanzi": "执行力",
+          "pinyin": "zhíxínglì",
+          "meaningVi": "năng lực thực thi"
         }
       ],
       "examples": [
@@ -3960,14 +6670,14 @@
           "meaningVi": "Không thể bỏ qua việc dịch vụ công cũng cần được cải thiện đồng bộ."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "我们应当综合考虑成本与收益。",
+          "pinyin": "Wǒmen yīngdāng zōnghé kǎolǜ chéngběn yǔ shōuyì.",
+          "meaningVi": "Chúng ta nên xem xét tổng hợp chi phí và lợi ích."
         },
         {
-          "hanzi": "从长远来看，undefined值得进一步分析。",
-          "pinyin": "Cóng chángyuǎn lái kàn, undefined zhídé jìnyíbù fēnxī.",
-          "meaningVi": "Xét về lâu dài, undefined đáng được phân tích sâu hơn."
+          "hanzi": "这一策略需要经过充分论证。",
+          "pinyin": "Zhè yì cèlüè xūyào jīngguò chōngfèn lùnzhèng.",
+          "meaningVi": "Chiến lược này cần được lập luận đầy đủ."
         }
       ],
       "exercises": [
@@ -4060,6 +6770,96 @@
             "chất lượng"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 复杂性.",
+          "options": [
+            "tối ưu hóa",
+            "đô thị hóa",
+            "tính phức hợp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 有效性.",
+          "options": [
+            "việc làm",
+            "tính hiệu lực",
+            "ra quyết định"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可靠性.",
+          "options": [
+            "độ tin cậy",
+            "dân số",
+            "hợp tác"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适用性.",
+          "options": [
+            "dịch vụ công",
+            "cung ứng",
+            "tính phù hợp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 整合.",
+          "options": [
+            "mục tiêu",
+            "tích hợp",
+            "thị trường"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 优化.",
+          "options": [
+            "tối ưu hóa",
+            "hiệu suất",
+            "tính phức hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 创新.",
+          "options": [
+            "phương án",
+            "tính phù hợp",
+            "đổi mới"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 战略.",
+          "options": [
+            "đổi mới",
+            "chiến lược",
+            "tính hiệu lực"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决策.",
+          "options": [
+            "ra quyết định",
+            "tích hợp",
+            "đô thị hóa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行力.",
+          "options": [
+            "chiến lược",
+            "việc làm",
+            "năng lực thực thi"
+          ],
+          "answerIndex": 2
         }
       ]
     }

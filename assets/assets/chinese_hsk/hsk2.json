@@ -89,6 +89,31 @@
           "hanzi": "以后",
           "pinyin": "yǐhòu",
           "meaningVi": "sau này"
+        },
+        {
+          "hanzi": "办法",
+          "pinyin": "bànfǎ",
+          "meaningVi": "cách / biện pháp"
+        },
+        {
+          "hanzi": "机会",
+          "pinyin": "jīhuì",
+          "meaningVi": "cơ hội"
+        },
+        {
+          "hanzi": "注意",
+          "pinyin": "zhùyì",
+          "meaningVi": "chú ý"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "发现",
+          "pinyin": "fāxiàn",
+          "meaningVi": "phát hiện"
         }
       ],
       "examples": [
@@ -103,14 +128,14 @@
           "meaningVi": "Tôi tắm trước, sau đó đi ngủ."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -203,6 +228,51 @@
             "vừa nãy"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 办法.",
+          "options": [
+            "cách / biện pháp",
+            "thức dậy",
+            "mỗi ngày"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 机会.",
+          "options": [
+            "ngủ",
+            "chuẩn bị",
+            "cơ hội"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 注意.",
+          "options": [
+            "vừa nãy",
+            "chú ý",
+            "dự định"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 影响.",
+          "options": [
+            "ảnh hưởng",
+            "cần",
+            "sau này"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 发现.",
+          "options": [
+            "sau đó",
+            "chú ý",
+            "phát hiện"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -292,6 +362,31 @@
           "hanzi": "容易",
           "pinyin": "róngyì",
           "meaningVi": "dễ dàng"
+        },
+        {
+          "hanzi": "祖父母",
+          "pinyin": "zǔfùmǔ",
+          "meaningVi": "ông bà"
+        },
+        {
+          "hanzi": "夫妻",
+          "pinyin": "fūqī",
+          "meaningVi": "vợ chồng"
+        },
+        {
+          "hanzi": "结婚",
+          "pinyin": "jiéhūn",
+          "meaningVi": "kết hôn"
+        },
+        {
+          "hanzi": "照顾",
+          "pinyin": "zhàogù",
+          "meaningVi": "chăm sóc"
+        },
+        {
+          "hanzi": "关系",
+          "pinyin": "guānxi",
+          "meaningVi": "mối quan hệ"
         }
       ],
       "examples": [
@@ -306,14 +401,14 @@
           "meaningVi": "Chị gái bạn bao nhiêu tuổi rồi?"
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -406,6 +501,51 @@
             "thoải mái"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 祖父母.",
+          "options": [
+            "anh trai",
+            "trước đây",
+            "ông bà"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 夫妻.",
+          "options": [
+            "địa điểm",
+            "vợ chồng",
+            "em gái"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 结婚.",
+          "options": [
+            "kết hôn",
+            "sau này",
+            "rõ ràng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 照顾.",
+          "options": [
+            "môi trường",
+            "ông bà",
+            "chăm sóc"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 关系.",
+          "options": [
+            "chăm sóc",
+            "mối quan hệ",
+            "nghiêm túc"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -495,6 +635,31 @@
           "hanzi": "练习",
           "pinyin": "liànxí",
           "meaningVi": "luyện tập"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "发现",
+          "pinyin": "fāxiàn",
+          "meaningVi": "phát hiện"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "解决",
+          "pinyin": "jiějué",
+          "meaningVi": "giải quyết"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
         }
       ],
       "examples": [
@@ -509,14 +674,14 @@
           "meaningVi": "Bên ngoài hơi lạnh."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -609,6 +774,51 @@
             "giúp đỡ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 影响.",
+          "options": [
+            "dễ dàng",
+            "ảnh hưởng",
+            "mùa thu"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 发现.",
+          "options": [
+            "phát hiện",
+            "trời âm u",
+            "quan tâm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 选择.",
+          "options": [
+            "đặc biệt",
+            "hoàn thành",
+            "lựa chọn"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 解决.",
+          "options": [
+            "phát hiện",
+            "giải quyết",
+            "giúp đỡ"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 原因.",
+          "options": [
+            "nguyên nhân",
+            "luyện tập",
+            "mùa xuân"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -698,6 +908,31 @@
           "hanzi": "如果",
           "pinyin": "rúguǒ",
           "meaningVi": "nếu"
+        },
+        {
+          "hanzi": "收入",
+          "pinyin": "shōurù",
+          "meaningVi": "thu nhập"
+        },
+        {
+          "hanzi": "支出",
+          "pinyin": "zhīchū",
+          "meaningVi": "chi tiêu"
+        },
+        {
+          "hanzi": "存款",
+          "pinyin": "cúnkuǎn",
+          "meaningVi": "tiền tiết kiệm"
+        },
+        {
+          "hanzi": "退款",
+          "pinyin": "tuìkuǎn",
+          "meaningVi": "hoàn tiền"
+        },
+        {
+          "hanzi": "利润",
+          "pinyin": "lìrùn",
+          "meaningVi": "lợi nhuận"
         }
       ],
       "examples": [
@@ -712,14 +947,14 @@
           "meaningVi": "Màu này đẹp quá."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -812,6 +1047,51 @@
             "đột nhiên"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 收入.",
+          "options": [
+            "thu nhập",
+            "màu sắc",
+            "trả lời"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 支出.",
+          "options": [
+            "hoàn thành",
+            "đột nhiên",
+            "chi tiêu"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 存款.",
+          "options": [
+            "nếu",
+            "tiền tiết kiệm",
+            "lựa chọn"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 退款.",
+          "options": [
+            "hoàn tiền",
+            "đương nhiên",
+            "tiền tiết kiệm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 利润.",
+          "options": [
+            "thu nhập",
+            "đắt",
+            "lợi nhuận"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -901,6 +1181,31 @@
           "hanzi": "后来",
           "pinyin": "hòulái",
           "meaningVi": "sau đó"
+        },
+        {
+          "hanzi": "新鲜",
+          "pinyin": "xīnxiān",
+          "meaningVi": "tươi"
+        },
+        {
+          "hanzi": "饱",
+          "pinyin": "bǎo",
+          "meaningVi": "no"
+        },
+        {
+          "hanzi": "甜",
+          "pinyin": "tián",
+          "meaningVi": "ngọt"
+        },
+        {
+          "hanzi": "咸",
+          "pinyin": "xián",
+          "meaningVi": "mặn"
+        },
+        {
+          "hanzi": "辣",
+          "pinyin": "là",
+          "meaningVi": "cay"
         }
       ],
       "examples": [
@@ -915,14 +1220,14 @@
           "meaningVi": "Bạn muốn ăn cơm hay mì?"
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -1015,6 +1320,51 @@
             "cần"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 新鲜.",
+          "options": [
+            "ngon",
+            "quyết định",
+            "tươi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 饱.",
+          "options": [
+            "đã",
+            "no",
+            "nếu"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 甜.",
+          "options": [
+            "ngọt",
+            "chuẩn bị",
+            "tươi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 咸.",
+          "options": [
+            "vừa nãy",
+            "cay",
+            "mặn"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 辣.",
+          "options": [
+            "mì sợi",
+            "cay",
+            "no"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -1104,6 +1454,31 @@
           "hanzi": "清楚",
           "pinyin": "qīngchu",
           "meaningVi": "rõ ràng"
+        },
+        {
+          "hanzi": "利润",
+          "pinyin": "lìrùn",
+          "meaningVi": "lợi nhuận"
+        },
+        {
+          "hanzi": "成本",
+          "pinyin": "chéngběn",
+          "meaningVi": "chi phí"
+        },
+        {
+          "hanzi": "投资",
+          "pinyin": "tóuzī",
+          "meaningVi": "đầu tư"
+        },
+        {
+          "hanzi": "贷款",
+          "pinyin": "dàikuǎn",
+          "meaningVi": "khoản vay"
+        },
+        {
+          "hanzi": "合同",
+          "pinyin": "hétong",
+          "meaningVi": "hợp đồng"
         }
       ],
       "examples": [
@@ -1118,14 +1493,14 @@
           "meaningVi": "Tổng cộng bao nhiêu tiền?"
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -1218,6 +1593,51 @@
             "địa điểm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 利润.",
+          "options": [
+            "gần đây",
+            "lợi nhuận",
+            "tiền mặt"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 成本.",
+          "options": [
+            "chi phí",
+            "trước đây",
+            "thoải mái"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 投资.",
+          "options": [
+            "địa điểm",
+            "chi phí",
+            "đầu tư"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 贷款.",
+          "options": [
+            "nhân viên phục vụ",
+            "khoản vay",
+            "rõ ràng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 合同.",
+          "options": [
+            "hợp đồng",
+            "đầu tư",
+            "tổng cộng"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1307,6 +1727,31 @@
           "hanzi": "参加",
           "pinyin": "cānjiā",
           "meaningVi": "tham gia"
+        },
+        {
+          "hanzi": "入口",
+          "pinyin": "rùkǒu",
+          "meaningVi": "lối vào"
+        },
+        {
+          "hanzi": "出口",
+          "pinyin": "chūkǒu",
+          "meaningVi": "lối ra"
+        },
+        {
+          "hanzi": "行程",
+          "pinyin": "xíngchéng",
+          "meaningVi": "lịch trình"
+        },
+        {
+          "hanzi": "办法",
+          "pinyin": "bànfǎ",
+          "meaningVi": "cách / biện pháp"
+        },
+        {
+          "hanzi": "机会",
+          "pinyin": "jīhuì",
+          "meaningVi": "cơ hội"
         }
       ],
       "examples": [
@@ -1321,14 +1766,14 @@
           "meaningVi": "Chúng tôi đi du lịch từ Bắc Kinh đến Thượng Hải."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -1421,6 +1866,51 @@
             "quan trọng"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 入口.",
+          "options": [
+            "lối vào",
+            "thoải mái",
+            "quan trọng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 出口.",
+          "options": [
+            "dễ dàng",
+            "tham gia",
+            "lối ra"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 行程.",
+          "options": [
+            "cách / biện pháp",
+            "lịch trình",
+            "quan tâm"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 办法.",
+          "options": [
+            "cách / biện pháp",
+            "lối vào",
+            "khách sạn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 机会.",
+          "options": [
+            "cách / biện pháp",
+            "hành lý",
+            "cơ hội"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -1510,6 +2000,31 @@
           "hanzi": "当然",
           "pinyin": "dāngrán",
           "meaningVi": "đương nhiên"
+        },
+        {
+          "hanzi": "行程",
+          "pinyin": "xíngchéng",
+          "meaningVi": "lịch trình"
+        },
+        {
+          "hanzi": "办法",
+          "pinyin": "bànfǎ",
+          "meaningVi": "cách / biện pháp"
+        },
+        {
+          "hanzi": "机会",
+          "pinyin": "jīhuì",
+          "meaningVi": "cơ hội"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
+        },
+        {
+          "hanzi": "注意",
+          "pinyin": "zhùyì",
+          "meaningVi": "chú ý"
         }
       ],
       "examples": [
@@ -1524,14 +2039,14 @@
           "meaningVi": "Trường học cách đây có xa không?"
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -1624,6 +2139,51 @@
             "lựa chọn"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 行程.",
+          "options": [
+            "tham gia",
+            "khá/tương đối",
+            "lịch trình"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 办法.",
+          "options": [
+            "lịch trình",
+            "cách / biện pháp",
+            "trả lời"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 机会.",
+          "options": [
+            "cơ hội",
+            "đột nhiên",
+            "chú ý"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决定.",
+          "options": [
+            "cách / biện pháp",
+            "phía trước",
+            "quyết định"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 注意.",
+          "options": [
+            "bên phải",
+            "chú ý",
+            "gần đây"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -1713,6 +2273,31 @@
           "hanzi": "已经",
           "pinyin": "yǐjīng",
           "meaningVi": "đã"
+        },
+        {
+          "hanzi": "机会",
+          "pinyin": "jīhuì",
+          "meaningVi": "cơ hội"
+        },
+        {
+          "hanzi": "注意",
+          "pinyin": "zhùyì",
+          "meaningVi": "chú ý"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "发现",
+          "pinyin": "fāxiàn",
+          "meaningVi": "phát hiện"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
         }
       ],
       "examples": [
@@ -1727,14 +2312,14 @@
           "meaningVi": "Từ đây đến sân bay mất 40 phút."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -1827,6 +2412,51 @@
             "quyết định"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 机会.",
+          "options": [
+            "cần",
+            "cơ hội",
+            "cuối cùng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 注意.",
+          "options": [
+            "chú ý",
+            "quyết định",
+            "ảnh hưởng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 影响.",
+          "options": [
+            "đã",
+            "tàu điện ngầm",
+            "ảnh hưởng"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 发现.",
+          "options": [
+            "sân bay",
+            "phát hiện",
+            "ảnh hưởng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 选择.",
+          "options": [
+            "lựa chọn",
+            "xe buýt",
+            "đột nhiên"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1916,6 +2546,31 @@
           "hanzi": "环境",
           "pinyin": "huánjìng",
           "meaningVi": "môi trường"
+        },
+        {
+          "hanzi": "注意",
+          "pinyin": "zhùyì",
+          "meaningVi": "chú ý"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "发现",
+          "pinyin": "fāxiàn",
+          "meaningVi": "phát hiện"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
         }
       ],
       "examples": [
@@ -1930,14 +2585,14 @@
           "meaningVi": "Bạn nên nghỉ ngơi nhiều."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -2030,6 +2685,51 @@
             "sau này"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 注意.",
+          "options": [
+            "chú ý",
+            "sau đó",
+            "môi trường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 影响.",
+          "options": [
+            "gần đây",
+            "lựa chọn",
+            "ảnh hưởng"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 发现.",
+          "options": [
+            "sốt",
+            "phát hiện",
+            "chú ý"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 选择.",
+          "options": [
+            "lựa chọn",
+            "tham gia",
+            "bác sĩ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 参加.",
+          "options": [
+            "đau đầu",
+            "đã",
+            "tham gia"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -2119,6 +2819,31 @@
           "hanzi": "帮助",
           "pinyin": "bāngzhù",
           "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "发现",
+          "pinyin": "fāxiàn",
+          "meaningVi": "phát hiện"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
+        },
+        {
+          "hanzi": "完成",
+          "pinyin": "wánchéng",
+          "meaningVi": "hoàn thành"
+        },
+        {
+          "hanzi": "解决",
+          "pinyin": "jiějué",
+          "meaningVi": "giải quyết"
         }
       ],
       "examples": [
@@ -2133,14 +2858,14 @@
           "meaningVi": "Vấn đề này không dễ lắm."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -2233,6 +2958,51 @@
             "đặc biệt"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 发现.",
+          "options": [
+            "nghiêm túc",
+            "lựa chọn",
+            "phát hiện"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 选择.",
+          "options": [
+            "giải quyết",
+            "lựa chọn",
+            "quan tâm"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 参加.",
+          "options": [
+            "tham gia",
+            "lựa chọn",
+            "câu hỏi / vấn đề"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 完成.",
+          "options": [
+            "kỳ thi",
+            "dễ",
+            "hoàn thành"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 解决.",
+          "options": [
+            "thoải mái",
+            "giải quyết",
+            "trả lời"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -2322,6 +3092,31 @@
           "hanzi": "比较",
           "pinyin": "bǐjiào",
           "meaningVi": "khá/tương đối"
+        },
+        {
+          "hanzi": "解决",
+          "pinyin": "jiějué",
+          "meaningVi": "giải quyết"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "情况",
+          "pinyin": "qíngkuàng",
+          "meaningVi": "tình hình"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
         }
       ],
       "examples": [
@@ -2336,14 +3131,14 @@
           "meaningVi": "Chiều mai bạn có rảnh không?"
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -2436,6 +3231,51 @@
             "luyện tập"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 解决.",
+          "options": [
+            "kết quả",
+            "giải quyết",
+            "luyện tập"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 原因.",
+          "options": [
+            "nguyên nhân",
+            "khá/tương đối",
+            "công ty"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 结果.",
+          "options": [
+            "tình hình",
+            "bận",
+            "kết quả"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 情况.",
+          "options": [
+            "quan trọng",
+            "tình hình",
+            "đồng nghiệp"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 经验.",
+          "options": [
+            "kinh nghiệm",
+            "rảnh",
+            "tham gia"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -2525,6 +3365,31 @@
           "hanzi": "准备",
           "pinyin": "zhǔnbèi",
           "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "解决",
+          "pinyin": "jiějué",
+          "meaningVi": "giải quyết"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "情况",
+          "pinyin": "qíngkuàng",
+          "meaningVi": "tình hình"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
         }
       ],
       "examples": [
@@ -2539,14 +3404,14 @@
           "meaningVi": "Cô ấy biết bơi và cũng biết nhảy."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -2639,6 +3504,51 @@
             "nếu"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 解决.",
+          "options": [
+            "giải quyết",
+            "dự định",
+            "tình hình"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 原因.",
+          "options": [
+            "giải quyết",
+            "bơi",
+            "nguyên nhân"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 结果.",
+          "options": [
+            "nhảy",
+            "kết quả",
+            "kinh nghiệm"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 情况.",
+          "options": [
+            "tình hình",
+            "chạy bộ",
+            "khá/tương đối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 经验.",
+          "options": [
+            "cuối tuần",
+            "cuối cùng",
+            "kinh nghiệm"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -2728,6 +3638,31 @@
           "hanzi": "附近",
           "pinyin": "fùjìn",
           "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "情况",
+          "pinyin": "qíngkuàng",
+          "meaningVi": "tình hình"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
+        },
+        {
+          "hanzi": "适合",
+          "pinyin": "shìhé",
+          "meaningVi": "phù hợp"
+        },
+        {
+          "hanzi": "通知",
+          "pinyin": "tōngzhī",
+          "meaningVi": "thông báo"
         }
       ],
       "examples": [
@@ -2742,14 +3677,14 @@
           "meaningVi": "Tất nhiên được, tôi rất hứng thú."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -2842,6 +3777,51 @@
             "sau đó"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 结果.",
+          "options": [
+            "sau này",
+            "thông báo",
+            "kết quả"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 情况.",
+          "options": [
+            "gặp mặt",
+            "tình hình",
+            "kinh nghiệm"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 经验.",
+          "options": [
+            "kinh nghiệm",
+            "mời",
+            "thú vị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适合.",
+          "options": [
+            "cùng nhau",
+            "cần",
+            "phù hợp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 通知.",
+          "options": [
+            "sau đó",
+            "thông báo",
+            "quyết định"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -2931,6 +3911,31 @@
           "hanzi": "特别",
           "pinyin": "tèbié",
           "meaningVi": "đặc biệt"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
+        },
+        {
+          "hanzi": "适合",
+          "pinyin": "shìhé",
+          "meaningVi": "phù hợp"
+        },
+        {
+          "hanzi": "办法",
+          "pinyin": "bànfǎ",
+          "meaningVi": "cách / biện pháp"
+        },
+        {
+          "hanzi": "机会",
+          "pinyin": "jīhuì",
+          "meaningVi": "cơ hội"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
         }
       ],
       "examples": [
@@ -2945,14 +3950,14 @@
           "meaningVi": "Điện thoại của tôi không đắt bằng của bạn."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -3045,6 +4050,51 @@
             "rõ ràng"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 经验.",
+          "options": [
+            "khá / tương đối; so sánh",
+            "kinh nghiệm",
+            "đặc biệt"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适合.",
+          "options": [
+            "phù hợp",
+            "cơ hội",
+            "giống nhau"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 办法.",
+          "options": [
+            "hơn nữa",
+            "sau này",
+            "cách / biện pháp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 机会.",
+          "options": [
+            "môi trường",
+            "cơ hội",
+            "khác nhau"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决定.",
+          "options": [
+            "quyết định",
+            "gần đây",
+            "nghiêm túc"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -3134,6 +4184,31 @@
           "hanzi": "选择",
           "pinyin": "xuǎnzé",
           "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "办法",
+          "pinyin": "bànfǎ",
+          "meaningVi": "cách / biện pháp"
+        },
+        {
+          "hanzi": "机会",
+          "pinyin": "jīhuì",
+          "meaningVi": "cơ hội"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
+        },
+        {
+          "hanzi": "注意",
+          "pinyin": "zhùyì",
+          "meaningVi": "chú ý"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
         }
       ],
       "examples": [
@@ -3148,14 +4223,14 @@
           "meaningVi": "Ở đây có được dùng điện thoại không?"
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -3248,6 +4323,51 @@
             "hoàn thành"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 办法.",
+          "options": [
+            "cách / biện pháp",
+            "cơ hội",
+            "có thể"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 机会.",
+          "options": [
+            "ảnh hưởng",
+            "sử dụng",
+            "cơ hội"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决定.",
+          "options": [
+            "đặc biệt",
+            "quyết định",
+            "có thể / được phép"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 注意.",
+          "options": [
+            "chú ý",
+            "hiểu",
+            "tham gia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 影响.",
+          "options": [
+            "quan trọng",
+            "trả lời",
+            "ảnh hưởng"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -3337,6 +4457,31 @@
           "hanzi": "打算",
           "pinyin": "dǎsuàn",
           "meaningVi": "dự định"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
+        },
+        {
+          "hanzi": "注意",
+          "pinyin": "zhùyì",
+          "meaningVi": "chú ý"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "发现",
+          "pinyin": "fāxiàn",
+          "meaningVi": "phát hiện"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
         }
       ],
       "examples": [
@@ -3351,14 +4496,14 @@
           "meaningVi": "Anh ấy đã ăn cơm rồi."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -3451,6 +4596,51 @@
             "đương nhiên"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 决定.",
+          "options": [
+            "ảnh hưởng",
+            "trước đây",
+            "quyết định"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 注意.",
+          "options": [
+            "thay đổi",
+            "chú ý",
+            "đã"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 影响.",
+          "options": [
+            "ảnh hưởng",
+            "sau này",
+            "lựa chọn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 发现.",
+          "options": [
+            "luyện tập",
+            "đương nhiên",
+            "phát hiện"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 参加.",
+          "options": [
+            "dự định",
+            "tham gia",
+            "khá/tương đối"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -3540,6 +4730,31 @@
           "hanzi": "以前",
           "pinyin": "yǐqián",
           "meaningVi": "trước đây"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "发现",
+          "pinyin": "fāxiàn",
+          "meaningVi": "phát hiện"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
+        },
+        {
+          "hanzi": "完成",
+          "pinyin": "wánchéng",
+          "meaningVi": "hoàn thành"
         }
       ],
       "examples": [
@@ -3554,14 +4769,14 @@
           "meaningVi": "Đôi khi anh ấy nấu ăn ở nhà."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -3654,6 +4869,51 @@
             "đã"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 影响.",
+          "options": [
+            "liên tục",
+            "ảnh hưởng",
+            "tham gia"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 发现.",
+          "options": [
+            "phát hiện",
+            "nửa",
+            "nếu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 选择.",
+          "options": [
+            "thường xuyên",
+            "chuẩn bị",
+            "lựa chọn"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 参加.",
+          "options": [
+            "vừa nãy",
+            "tham gia",
+            "dự định"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 完成.",
+          "options": [
+            "hoàn thành",
+            "cần",
+            "ảnh hưởng"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -3743,6 +5003,31 @@
           "hanzi": "容易",
           "pinyin": "róngyì",
           "meaningVi": "dễ dàng"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
+        },
+        {
+          "hanzi": "完成",
+          "pinyin": "wánchéng",
+          "meaningVi": "hoàn thành"
+        },
+        {
+          "hanzi": "解决",
+          "pinyin": "jiějué",
+          "meaningVi": "giải quyết"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
         }
       ],
       "examples": [
@@ -3757,14 +5042,14 @@
           "meaningVi": "Chúng ta mua vé trước rồi đến nhà ga."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -3857,6 +5142,51 @@
             "thoải mái"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 选择.",
+          "options": [
+            "lựa chọn",
+            "nguyên nhân",
+            "ngay lập tức"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 参加.",
+          "options": [
+            "kế hoạch",
+            "sau này",
+            "tham gia"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 完成.",
+          "options": [
+            "môi trường",
+            "hoàn thành",
+            "cần"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 解决.",
+          "options": [
+            "giải quyết",
+            "gần đây",
+            "nghiêm túc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 原因.",
+          "options": [
+            "thoải mái",
+            "tham gia",
+            "nguyên nhân"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -3946,6 +5276,31 @@
           "hanzi": "回答",
           "pinyin": "huídá",
           "meaningVi": "trả lời"
+        },
+        {
+          "hanzi": "提问",
+          "pinyin": "tíwèn",
+          "meaningVi": "đặt câu hỏi"
+        },
+        {
+          "hanzi": "误会",
+          "pinyin": "wùhuì",
+          "meaningVi": "hiểu lầm"
+        },
+        {
+          "hanzi": "道歉",
+          "pinyin": "dàoqiàn",
+          "meaningVi": "xin lỗi"
+        },
+        {
+          "hanzi": "确认",
+          "pinyin": "quèrèn",
+          "meaningVi": "xác nhận"
+        },
+        {
+          "hanzi": "回复",
+          "pinyin": "huífù",
+          "meaningVi": "phản hồi"
         }
       ],
       "examples": [
@@ -3960,14 +5315,14 @@
           "meaningVi": "Lần thi này tôi đã chuẩn bị rất nghiêm túc."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "我们可以一起解决这个问题。",
+          "pinyin": "Wǒmen kěyǐ yìqǐ jiějué zhège wèntí.",
+          "meaningVi": "Chúng ta có thể cùng nhau giải quyết vấn đề này."
         },
         {
-          "hanzi": "我觉得undefined很重要。",
-          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
-          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+          "hanzi": "如果有时间，我想再练习一次。",
+          "pinyin": "Rúguǒ yǒu shíjiān, wǒ xiǎng zài liànxí yí cì.",
+          "meaningVi": "Nếu có thời gian, tôi muốn luyện tập thêm một lần."
         }
       ],
       "exercises": [
@@ -4060,6 +5415,51 @@
             "tham gia"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 提问.",
+          "options": [
+            "ôn tập",
+            "thành công",
+            "đặt câu hỏi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 误会.",
+          "options": [
+            "quan trọng",
+            "hiểu lầm",
+            "nghiêm túc"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 道歉.",
+          "options": [
+            "xin lỗi",
+            "dễ dàng",
+            "tham gia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 确认.",
+          "options": [
+            "quan tâm",
+            "trả lời",
+            "xác nhận"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 回复.",
+          "options": [
+            "xin lỗi",
+            "phản hồi",
+            "hoàn thành"
+          ],
+          "answerIndex": 1
         }
       ]
     }

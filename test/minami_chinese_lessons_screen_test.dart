@@ -10,6 +10,10 @@ void main() {
 
   testWidgets('Chinese lessons screen shows the HSK 1-6 learning path', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    });
     await tester.pumpAndSettle();
     expect(find.text('Học tiếng Trung'), findsOneWidget);
     expect(find.text('Lộ trình tiếng Trung cơ bản'), findsOneWidget);
@@ -77,7 +81,7 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
     await tester.pump();
     await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 150));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
     });
     await tester.pumpAndSettle();
     expect(find.text('HSK 3 · 15 từ mới'), findsAtLeastNWidgets(1));

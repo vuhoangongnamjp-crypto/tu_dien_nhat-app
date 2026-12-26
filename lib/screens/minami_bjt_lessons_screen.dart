@@ -110,6 +110,12 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
               ),
               const SizedBox(height: 14),
               _BjtInfoCard(completed: _completed.length, total: lessons.length),
+              const SizedBox(height: 9),
+              Container(
+                padding: const EdgeInsets.all(13),
+                decoration: BoxDecoration(color: const Color(0xFFFFF6E7), borderRadius: BorderRadius.circular(13), border: Border.all(color: const Color(0xFFF0E1C4))),
+                child: const Text('Thang điểm hiện hành: 0–800, xếp hạng J5–J1+. Từ 01/04/2027, BJT đổi sang thang 100–1.000 điểm; cấu trúc và năng lực đánh giá giữ nguyên. Ngưỡng điểm mới sẽ được công bố khoảng tháng 03/2027.', style: TextStyle(fontSize: 11.5, height: 1.45, color: Color(0xFF72552B))),
+              ),
               const SizedBox(height: 16),
               const Text('BA KỸ NĂNG THEO ĐỊNH DẠNG BJT', style: TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
               const SizedBox(height: 8),

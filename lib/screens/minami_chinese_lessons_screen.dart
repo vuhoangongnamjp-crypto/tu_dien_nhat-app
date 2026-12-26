@@ -237,6 +237,21 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
           Text(lesson.level, style: const TextStyle(color: Color(0xFF1E5A78), fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Text(lesson.introduction, style: const TextStyle(height: 1.5)),
+          if (lesson.grammarNotes.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            const Text('NGỮ PHÁP TRỌNG TÂM',
+                style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+            const SizedBox(height: 8),
+            for (final note in lesson.grammarNotes)
+              Card(
+                elevation: 0,
+                color: const Color(0xFFEAF3F7),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Text(note, style: const TextStyle(height: 1.5)),
+                ),
+              ),
+          ],
           const SizedBox(height: 16),
           const Text('TỪ VỰNG', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
           const SizedBox(height: 8),
@@ -370,6 +385,7 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
 
 class _ChineseLesson {
   final String id, level, titleVi, introduction;
+  final List<String> grammarNotes;
   final List<_ChineseWord> vocabulary;
   final List<_ChineseExample> examples;
   final List<_ChineseExercise> exercises;
@@ -380,7 +396,8 @@ class _ChineseLesson {
       id: json['id'] as String,
       level: 'HSK ' + levelNumber.toString(),
       titleVi: 'Bài ' + (int.parse((json['id'] as String).split('-').last)).toString() + ' · ' + (json['titleVi'] as String),
-      introduction: (json['introduction'] as String) + '\n' + (json['grammarNotes'] as List).join('\n'),
+      introduction: json['introduction'] as String,
+      grammarNotes: List<String>.from(json['grammarNotes'] as List? ?? const []),
       vocabulary: (json['vocabulary'] as List).map((item) => _ChineseWord(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
       examples: (json['examples'] as List).map((item) => _ChineseExample(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
       exercises: (json['exercises'] as List).map((item) => _ChineseExercise(item['prompt'] as String, List<String>.from(item['options'] as List), item['answerIndex'] as int)).toList(),
@@ -392,6 +409,7 @@ class _ChineseLesson {
     required this.level,
     required this.titleVi,
     required this.introduction,
+    this.grammarNotes = const [],
     required this.vocabulary,
     required this.examples,
     required this.exercises,

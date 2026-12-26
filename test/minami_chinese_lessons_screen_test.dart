@@ -82,6 +82,8 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Bài 1 · Chuyển nhà và nơi ở'), 250);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Bài 1 · Chuyển nhà và nơi ở'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('NGỮ PHÁP TRỌNG TÂM'), 250);

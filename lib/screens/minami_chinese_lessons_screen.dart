@@ -450,8 +450,7 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseWord('再见', 'zài jiàn', 'tạm biệt'),
       _ChineseWord('谢谢', 'xiè xie', 'cảm ơn'),
       _ChineseWord('不客气', 'bú kè qi', 'không có gì'),
-    ],
-    vocabulary: [
+
       _ChineseWord('早上好', 'zǎoshang hǎo', 'chào buổi sáng'),
       _ChineseWord('晚上好', 'wǎnshang hǎo', 'chào buổi tối'),
       _ChineseWord('对不起', 'duìbuqǐ', 'xin lỗi'),
@@ -490,8 +489,7 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseWord('他', 'tā', 'anh ấy'),
       _ChineseWord('叫', 'jiào', 'tên là / được gọi là'),
       _ChineseWord('名字', 'míng zi', 'tên'),
-    ],
-    vocabulary: [
+
       _ChineseWord('姓', 'xìng', 'họ'),
       _ChineseWord('今年', 'jīnnián', 'năm nay'),
       _ChineseWord('岁', 'suì', 'tuổi'),
@@ -529,8 +527,7 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseWord('三', 'sān', 'ba'),
       _ChineseWord('四', 'sì', 'bốn'),
       _ChineseWord('五', 'wǔ', 'năm'),
-    ],
-    vocabulary: [
+
       _ChineseWord('六', 'liù', 'sáu'),
       _ChineseWord('七', 'qī', 'bảy'),
       _ChineseWord('八', 'bā', 'tám'),
@@ -568,8 +565,7 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseWord('妈妈', 'mā ma', 'mẹ'),
       _ChineseWord('哥哥', 'gē ge', 'anh trai'),
       _ChineseWord('姐姐', 'jiě jie', 'chị gái'),
-    ],
-    vocabulary: [
+
       _ChineseWord('弟弟', 'dì di', 'em trai'),
       _ChineseWord('妹妹', 'mèi mei', 'em gái'),
       _ChineseWord('爷爷', 'yé ye', 'ông nội'),

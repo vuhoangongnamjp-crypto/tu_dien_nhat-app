@@ -85,25 +85,32 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bài 1 · Chào hỏi'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('你好 có nghĩa là gì?'), 250);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Xin chào').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Câu tiếp theo'));
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Pinyin nào đúng với 谢谢?'), 250);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('xiè xie').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Câu tiếp theo'));
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('再见 có nghĩa là gì?'), 250);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Tạm biệt').first);
-    await tester.pumpAndSettle();
+
+    const answers = <(String, String)>[
+      ('你好 có nghĩa là gì?', 'Xin chào'),
+      ('Pinyin nào đúng với 谢谢?', 'xiè xie'),
+      ('再见 có nghĩa là gì?', 'Tạm biệt'),
+      ('Chọn nghĩa đúng của 辛苦了.', 'vất vả rồi'),
+      ('Chọn nghĩa đúng của 慢走.', 'đi thong thả nhé'),
+      ('Chọn nghĩa đúng của 请进.', 'mời vào'),
+      ('Chọn nghĩa đúng của 请坐.', 'mời ngồi'),
+      ('Chọn nghĩa đúng của 打扰了.', 'xin phép làm phiền'),
+    ];
+
+    for (var i = 0; i < answers.length; i++) {
+      await tester.scrollUntilVisible(find.text(answers[i].$1), 250);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(answers[i].$2).first);
+      await tester.pumpAndSettle();
+      if (i < answers.length - 1) {
+        await tester.tap(find.text('Câu tiếp theo'));
+        await tester.pumpAndSettle();
+      }
+    }
+
     await tester.tap(find.text('Xem kết quả'));
     await tester.pumpAndSettle();
-    expect(find.text('Kết quả: 3/3'), findsOneWidget);
+    expect(find.text('Kết quả: 8/8'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('minami_chinese_lessons_completed_v1'), contains('zh-basic-01'));
     expect(tester.takeException(), isNull);

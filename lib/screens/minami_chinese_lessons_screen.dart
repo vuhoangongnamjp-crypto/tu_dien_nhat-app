@@ -461,6 +461,11 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseWord('高兴', 'gāoxìng', 'vui mừng'),
       _ChineseWord('再', 'zài', 'lại / lần nữa'),
       _ChineseWord('老师', 'lǎoshī', 'giáo viên'),
+            _ChineseWord('辛苦了', 'xīnkǔ le', 'vất vả rồi'),
+      _ChineseWord('慢走', 'màn zǒu', 'đi thong thả nhé'),
+      _ChineseWord('请进', 'qǐng jìn', 'mời vào'),
+      _ChineseWord('请坐', 'qǐng zuò', 'mời ngồi'),
+      _ChineseWord('打扰了', 'dǎrǎo le', 'xin phép làm phiền'),
     ],
     examples: [
       _ChineseExample('你好！', 'nǐ hǎo!', 'Xin chào!'),
@@ -471,6 +476,12 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseExercise('你好 có nghĩa là gì?', ['Tạm biệt', 'Xin chào', 'Cảm ơn'], 1),
       _ChineseExercise('Pinyin nào đúng với 谢谢?', ['xiè xie', 'zài jiàn', 'nín hǎo'], 0),
       _ChineseExercise('再见 có nghĩa là gì?', ['Không có gì', 'Xin lỗi', 'Tạm biệt'], 2),
+      _ChineseExercise('Chọn nghĩa đúng của 辛苦了.', ['vất vả rồi', 'đi thong thả nhé', 'mời vào'], 0),
+      _ChineseExercise('Chọn nghĩa đúng của 慢走.', ['vất vả rồi', 'mời vào', 'đi thong thả nhé'], 2),
+      _ChineseExercise('Chọn nghĩa đúng của 请进.', ['đi thong thả nhé', 'mời vào', 'vất vả rồi'], 1),
+      _ChineseExercise('Chọn nghĩa đúng của 请坐.', ['mời ngồi', 'vất vả rồi', 'đi thong thả nhé'], 0),
+      _ChineseExercise('Chọn nghĩa đúng của 打扰了.', ['vất vả rồi', 'đi thong thả nhé', 'xin phép làm phiền'], 2),
+
     ],
   ),
   _ChineseLesson(
@@ -500,6 +511,11 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseWord('学习', 'xuéxí', 'học tập'),
       _ChineseWord('中文', 'Zhōngwén', 'tiếng Trung'),
       _ChineseWord('也', 'yě', 'cũng'),
+            _ChineseWord('年龄', 'niánlíng', 'tuổi tác'),
+      _ChineseWord('职业', 'zhíyè', 'nghề nghiệp'),
+      _ChineseWord('员工', 'yuángōng', 'nhân viên'),
+      _ChineseWord('经理', 'jīnglǐ', 'quản lý'),
+      _ChineseWord('兴趣', 'xìngqù', 'sở thích'),
     ],
     examples: [
       _ChineseExample('我叫小明。', 'wǒ jiào Xiǎo Míng.', 'Tôi tên là Tiểu Minh.'),
@@ -509,6 +525,12 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseExercise('我 có nghĩa là gì?', ['Bạn', 'Tôi', 'Anh ấy'], 1),
       _ChineseExercise('叫 mang nghĩa nào trong câu giới thiệu?', ['Tên là', 'Đi', 'Ăn'], 0),
       _ChineseExercise('Pinyin của 你 là gì?', ['wǒ', 'tā', 'nǐ'], 2),
+      _ChineseExercise('Chọn nghĩa đúng của 年龄.', ['tuổi tác', 'nghề nghiệp', 'nhân viên'], 0),
+      _ChineseExercise('Chọn nghĩa đúng của 职业.', ['tuổi tác', 'nhân viên', 'nghề nghiệp'], 2),
+      _ChineseExercise('Chọn nghĩa đúng của 员工.', ['nghề nghiệp', 'nhân viên', 'tuổi tác'], 1),
+      _ChineseExercise('Chọn nghĩa đúng của 经理.', ['quản lý', 'tuổi tác', 'nghề nghiệp'], 0),
+      _ChineseExercise('Chọn nghĩa đúng của 兴趣.', ['tuổi tác', 'nghề nghiệp', 'sở thích'], 2),
+
     ],
   ),
   _ChineseLesson(
@@ -538,6 +560,11 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseWord('岁', 'suì', 'tuổi'),
       _ChineseWord('电话', 'diànhuà', 'điện thoại'),
       _ChineseWord('多少', 'duōshao', 'bao nhiêu'),
+            _ChineseWord('零', 'líng', 'số không'),
+      _ChineseWord('两', 'liǎng', 'hai (dùng trước lượng từ)'),
+      _ChineseWord('千', 'qiān', 'một nghìn'),
+      _ChineseWord('万', 'wàn', 'mười nghìn'),
+      _ChineseWord('号码', 'hàomǎ', 'con số / số hiệu'),
     ],
     examples: [
       _ChineseExample('一个人。', 'yí ge rén.', 'Một người.'),
@@ -547,6 +574,12 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseExercise('Chữ Hán nào là số ba?', ['二', '三', '五'], 1),
       _ChineseExercise('Pinyin của 四 là gì?', ['sì', 'sān', 'èr'], 0),
       _ChineseExercise('五 có nghĩa là gì?', ['Bốn', 'Hai', 'Năm'], 2),
+      _ChineseExercise('Chọn nghĩa đúng của 零.', ['số không', 'hai (dùng trước lượng từ)', 'một nghìn'], 0),
+      _ChineseExercise('Chọn nghĩa đúng của 两.', ['số không', 'một nghìn', 'hai (dùng trước lượng từ)'], 2),
+      _ChineseExercise('Chọn nghĩa đúng của 千.', ['hai (dùng trước lượng từ)', 'một nghìn', 'số không'], 1),
+      _ChineseExercise('Chọn nghĩa đúng của 万.', ['mười nghìn', 'số không', 'hai (dùng trước lượng từ)'], 0),
+      _ChineseExercise('Chọn nghĩa đúng của 号码.', ['số không', 'hai (dùng trước lượng từ)', 'con số / số hiệu'], 2),
+
     ],
   ),
   _ChineseLesson(
@@ -576,6 +609,11 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseWord('家庭', 'jiātíng', 'gia đình'),
       _ChineseWord('口', 'kǒu', 'lượng từ người trong gia đình'),
       _ChineseWord('爱', 'ài', 'yêu'),
+            _ChineseWord('叔叔', 'shūshu', 'chú / bác trai'),
+      _ChineseWord('阿姨', 'āyí', 'cô / dì'),
+      _ChineseWord('舅舅', 'jiùjiu', 'cậu'),
+      _ChineseWord('姑姑', 'gūgu', 'cô (em/chị của bố)'),
+      _ChineseWord('亲戚', 'qīnqi', 'họ hàng'),
     ],
     examples: [
       _ChineseExample('我爱妈妈。', 'wǒ ài mā ma.', 'Tôi yêu mẹ.'),
@@ -585,6 +623,12 @@ final _legacyLessons = <_ChineseLesson>[
       _ChineseExercise('妈妈 có nghĩa là gì?', ['Bố', 'Mẹ', 'Chị gái'], 1),
       _ChineseExercise('Pinyin của 家 là gì?', ['jiā', 'jiě jie', 'gē ge'], 0),
       _ChineseExercise('爸爸 có nghĩa là gì?', ['Anh trai', 'Mẹ', 'Bố'], 2),
+      _ChineseExercise('Chọn nghĩa đúng của 叔叔.', ['chú / bác trai', 'cô / dì', 'cậu'], 0),
+      _ChineseExercise('Chọn nghĩa đúng của 阿姨.', ['chú / bác trai', 'cậu', 'cô / dì'], 2),
+      _ChineseExercise('Chọn nghĩa đúng của 舅舅.', ['cô / dì', 'cậu', 'chú / bác trai'], 1),
+      _ChineseExercise('Chọn nghĩa đúng của 姑姑.', ['cô (em/chị của bố)', 'chú / bác trai', 'cô / dì'], 0),
+      _ChineseExercise('Chọn nghĩa đúng của 亲戚.', ['chú / bác trai', 'cô / dì', 'họ hàng'], 2),
+
     ],
   ),
 ];

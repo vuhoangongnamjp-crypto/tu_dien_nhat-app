@@ -89,6 +89,31 @@
           "hanzi": "然而",
           "pinyin": "rán’ér",
           "meaningVi": "tuy nhiên"
+        },
+        {
+          "hanzi": "通知",
+          "pinyin": "tōngzhī",
+          "meaningVi": "thông báo"
+        },
+        {
+          "hanzi": "消息",
+          "pinyin": "xiāoxi",
+          "meaningVi": "tin nhắn / tin tức"
+        },
+        {
+          "hanzi": "联系",
+          "pinyin": "liánxì",
+          "meaningVi": "liên lạc"
+        },
+        {
+          "hanzi": "表达",
+          "pinyin": "biǎodá",
+          "meaningVi": "biểu đạt"
+        },
+        {
+          "hanzi": "说明",
+          "pinyin": "shuōmíng",
+          "meaningVi": "giải thích"
         }
       ],
       "examples": [
@@ -103,14 +128,14 @@
           "meaningVi": "Thay vì phàn nàn lẫn nhau, chi bằng cùng giải quyết vấn đề."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -203,6 +228,51 @@
             "ảnh hưởng"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 通知.",
+          "options": [
+            "thông báo",
+            "giao tiếp",
+            "dần dần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 消息.",
+          "options": [
+            "tôn trọng",
+            "biện pháp",
+            "tin nhắn / tin tức"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 联系.",
+          "options": [
+            "ảnh hưởng",
+            "liên lạc",
+            "cải thiện"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 表达.",
+          "options": [
+            "biểu đạt",
+            "dẫn đến",
+            "tuy nhiên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 说明.",
+          "options": [
+            "do đó",
+            "liên lạc",
+            "giải thích"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -292,6 +362,31 @@
           "hanzi": "过程",
           "pinyin": "guòchéng",
           "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "规范",
+          "pinyin": "guīfàn",
+          "meaningVi": "quy chuẩn"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
         }
       ],
       "examples": [
@@ -306,14 +401,14 @@
           "meaningVi": "Dù gặp vấn đề gì cũng cần suy nghĩ độc lập."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -406,6 +501,51 @@
             "hiện tượng"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 评估.",
+          "options": [
+            "quan điểm",
+            "mặc dù",
+            "đánh giá"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 资源.",
+          "options": [
+            "bất kể",
+            "nguồn lực",
+            "độc lập"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 策略.",
+          "options": [
+            "chiến lược",
+            "tuy nhiên",
+            "trách nhiệm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 规范.",
+          "options": [
+            "ngược lại",
+            "đánh giá",
+            "quy chuẩn"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 调整.",
+          "options": [
+            "quy chuẩn",
+            "điều chỉnh",
+            "điều kiện"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -495,6 +635,31 @@
           "hanzi": "反对",
           "pinyin": "fǎnduì",
           "meaningVi": "phản đối"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "规范",
+          "pinyin": "guīfàn",
+          "meaningVi": "quy chuẩn"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāngàn",
+          "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "成果",
+          "pinyin": "chéngguǒ",
+          "meaningVi": "thành quả"
         }
       ],
       "examples": [
@@ -509,14 +674,14 @@
           "meaningVi": "Do nguồn lực có hạn nên cần điều chỉnh tiến độ."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -609,6 +774,51 @@
             "kinh nghiệm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 策略.",
+          "options": [
+            "điều kiện",
+            "chiến lược",
+            "nguồn lực"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 规范.",
+          "options": [
+            "quy chuẩn",
+            "hiện tượng",
+            "nguyên nhân"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 调整.",
+          "options": [
+            "quá trình",
+            "ủng hộ",
+            "điều chỉnh"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方案.",
+          "options": [
+            "quy chuẩn",
+            "phương án",
+            "kinh nghiệm"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 成果.",
+          "options": [
+            "thành quả",
+            "phản đối",
+            "dự án"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -698,6 +908,31 @@
           "hanzi": "逐渐",
           "pinyin": "zhújiàn",
           "meaningVi": "dần dần"
+        },
+        {
+          "hanzi": "退款",
+          "pinyin": "tuìkuǎn",
+          "meaningVi": "hoàn tiền"
+        },
+        {
+          "hanzi": "利润",
+          "pinyin": "lìrùn",
+          "meaningVi": "lợi nhuận"
+        },
+        {
+          "hanzi": "成本",
+          "pinyin": "chéngběn",
+          "meaningVi": "chi phí"
+        },
+        {
+          "hanzi": "贷款",
+          "pinyin": "dàikuǎn",
+          "meaningVi": "khoản vay"
+        },
+        {
+          "hanzi": "合同",
+          "pinyin": "hétong",
+          "meaningVi": "hợp đồng"
         }
       ],
       "examples": [
@@ -712,14 +947,14 @@
           "meaningVi": "Chỉ khi lập ngân sách tốt mới có thể kiểm soát chi tiêu."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -812,6 +1047,51 @@
             "hiệu quả"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 退款.",
+          "options": [
+            "hoàn tiền",
+            "tiền tiết kiệm",
+            "chứng minh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 利润.",
+          "options": [
+            "ủng hộ",
+            "hiệu quả",
+            "lợi nhuận"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 成本.",
+          "options": [
+            "dần dần",
+            "chi phí",
+            "thảo luận"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 贷款.",
+          "options": [
+            "khoản vay",
+            "thích nghi",
+            "chi phí"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 合同.",
+          "options": [
+            "hoàn tiền",
+            "chi tiêu",
+            "hợp đồng"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -901,6 +1181,31 @@
           "hanzi": "因此",
           "pinyin": "yīncǐ",
           "meaningVi": "do đó"
+        },
+        {
+          "hanzi": "成果",
+          "pinyin": "chéngguǒ",
+          "meaningVi": "thành quả"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "原则",
+          "pinyin": "yuánzé",
+          "meaningVi": "nguyên tắc"
+        },
+        {
+          "hanzi": "标准",
+          "pinyin": "biāozhǔn",
+          "meaningVi": "tiêu chuẩn"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaningVi": "mục tiêu"
         }
       ],
       "examples": [
@@ -915,14 +1220,14 @@
           "meaningVi": "Trước khi ký, nhất định phải đọc kỹ hợp đồng."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -1015,6 +1320,51 @@
             "dẫn đến"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 成果.",
+          "options": [
+            "ký tên",
+            "áp dụng/tiến hành",
+            "thành quả"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 风险.",
+          "options": [
+            "tránh",
+            "rủi ro",
+            "dần dần"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 原则.",
+          "options": [
+            "nguyên tắc",
+            "biện pháp",
+            "thành quả"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 标准.",
+          "options": [
+            "ảnh hưởng",
+            "mục tiêu",
+            "tiêu chuẩn"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 目标.",
+          "options": [
+            "thương lượng",
+            "mục tiêu",
+            "rủi ro"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -1104,6 +1454,31 @@
           "hanzi": "现象",
           "pinyin": "xiànxiàng",
           "meaningVi": "hiện tượng"
+        },
+        {
+          "hanzi": "出发",
+          "pinyin": "chūfā",
+          "meaningVi": "khởi hành"
+        },
+        {
+          "hanzi": "到达",
+          "pinyin": "dàodá",
+          "meaningVi": "đến nơi"
+        },
+        {
+          "hanzi": "入口",
+          "pinyin": "rùkǒu",
+          "meaningVi": "lối vào"
+        },
+        {
+          "hanzi": "出口",
+          "pinyin": "chūkǒu",
+          "meaningVi": "lối ra"
+        },
+        {
+          "hanzi": "行程",
+          "pinyin": "xíngchéng",
+          "meaningVi": "lịch trình"
         }
       ],
       "examples": [
@@ -1118,14 +1493,14 @@
           "meaningVi": "Tết Xuân không chỉ là ngày lễ mà còn tượng trưng cho đoàn tụ."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -1218,6 +1593,51 @@
             "bất kể"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 出发.",
+          "options": [
+            "đặc biệt là",
+            "khởi hành",
+            "tránh"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 到达.",
+          "options": [
+            "đến nơi",
+            "mặc dù",
+            "quan điểm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 入口.",
+          "options": [
+            "bất kể",
+            "đến nơi",
+            "lối vào"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 出口.",
+          "options": [
+            "lịch sử",
+            "lối ra",
+            "hiện tượng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 行程.",
+          "options": [
+            "lịch trình",
+            "lối vào",
+            "phong tục"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1307,6 +1727,31 @@
           "hanzi": "安排",
           "pinyin": "ānpái",
           "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "确认",
+          "pinyin": "quèrèn",
+          "meaningVi": "xác nhận"
+        },
+        {
+          "hanzi": "回复",
+          "pinyin": "huífù",
+          "meaningVi": "phản hồi"
+        },
+        {
+          "hanzi": "礼貌",
+          "pinyin": "lǐmào",
+          "meaningVi": "lịch sự"
+        },
+        {
+          "hanzi": "协调",
+          "pinyin": "xiétiáo",
+          "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
         }
       ],
       "examples": [
@@ -1321,14 +1766,14 @@
           "meaningVi": "Trước khi chia sẻ nên xác minh nội dung để tránh lan truyền tin sai."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -1421,6 +1866,51 @@
             "kết quả"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 确认.",
+          "options": [
+            "xác nhận",
+            "quan điểm",
+            "kết quả"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 回复.",
+          "options": [
+            "điều kiện",
+            "sắp xếp",
+            "phản hồi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 礼貌.",
+          "options": [
+            "điều phối",
+            "lịch sự",
+            "nguyên nhân"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 协调.",
+          "options": [
+            "điều phối",
+            "xác nhận",
+            "đưa tin"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行.",
+          "options": [
+            "điều phối",
+            "lan truyền",
+            "thực thi"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -1510,6 +2000,31 @@
           "hanzi": "适应",
           "pinyin": "shìyìng",
           "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "保护",
+          "pinyin": "bǎohù",
+          "meaningVi": "bảo vệ"
+        },
+        {
+          "hanzi": "协调",
+          "pinyin": "xiétiáo",
+          "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
         }
       ],
       "examples": [
@@ -1524,14 +2039,14 @@
           "meaningVi": "Chính phủ áp dụng biện pháp giảm ô nhiễm không khí."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -1624,6 +2139,51 @@
             "thảo luận"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 保护.",
+          "options": [
+            "sắp xếp",
+            "đề xuất",
+            "bảo vệ"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 协调.",
+          "options": [
+            "bảo vệ",
+            "điều phối",
+            "chứng minh"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行.",
+          "options": [
+            "thực thi",
+            "hiệu quả",
+            "chiến lược"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 评估.",
+          "options": [
+            "điều phối",
+            "tài nguyên",
+            "đánh giá"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 策略.",
+          "options": [
+            "nguyên nhân",
+            "chiến lược",
+            "ô nhiễm"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -1713,6 +2273,31 @@
           "hanzi": "避免",
           "pinyin": "bìmiǎn",
           "meaningVi": "tránh"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "规范",
+          "pinyin": "guīfàn",
+          "meaningVi": "quy chuẩn"
         }
       ],
       "examples": [
@@ -1727,14 +2312,14 @@
           "meaningVi": "Các nhà nghiên cứu đã kiểm chứng ý tưởng này qua thí nghiệm."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -1827,6 +2412,51 @@
             "áp dụng/tiến hành"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行.",
+          "options": [
+            "dẫn đến",
+            "thực thi",
+            "từng bước"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 评估.",
+          "options": [
+            "đánh giá",
+            "áp dụng/tiến hành",
+            "nguồn lực"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 资源.",
+          "options": [
+            "tránh",
+            "khoa học công nghệ",
+            "nguồn lực"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 策略.",
+          "options": [
+            "thí nghiệm",
+            "chiến lược",
+            "nguồn lực"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 规范.",
+          "options": [
+            "quy chuẩn",
+            "phát minh",
+            "hiệu quả"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1916,6 +2546,31 @@
           "hanzi": "相反",
           "pinyin": "xiāngfǎn",
           "meaningVi": "ngược lại"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
+        },
+        {
+          "hanzi": "规范",
+          "pinyin": "guīfàn",
+          "meaningVi": "quy chuẩn"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāngàn",
+          "meaningVi": "phương án"
         }
       ],
       "examples": [
@@ -1930,14 +2585,14 @@
           "meaningVi": "Dù công việc bận rộn cũng cần chú ý sức khỏe tinh thần."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -2030,6 +2685,51 @@
             "tuy nhiên"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 资源.",
+          "options": [
+            "nguồn lực",
+            "do đó",
+            "ngược lại"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 策略.",
+          "options": [
+            "đặc biệt là",
+            "điều chỉnh",
+            "chiến lược"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 规范.",
+          "options": [
+            "cảm xúc",
+            "quy chuẩn",
+            "nguồn lực"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 调整.",
+          "options": [
+            "điều chỉnh",
+            "phương án",
+            "tâm lý"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方案.",
+          "options": [
+            "thư giãn",
+            "tránh",
+            "phương án"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -2119,6 +2819,31 @@
           "hanzi": "原因",
           "pinyin": "yuányīn",
           "meaningVi": "nguyên nhân"
+        },
+        {
+          "hanzi": "规范",
+          "pinyin": "guīfàn",
+          "meaningVi": "quy chuẩn"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāngàn",
+          "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "成果",
+          "pinyin": "chéngguǒ",
+          "meaningVi": "thành quả"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
         }
       ],
       "examples": [
@@ -2133,14 +2858,14 @@
           "meaningVi": "Xây dựng lòng tin vừa cần thời gian vừa cần hành động."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -2233,6 +2958,51 @@
             "điều kiện"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 规范.",
+          "options": [
+            "trách nhiệm",
+            "điều chỉnh",
+            "quy chuẩn"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 调整.",
+          "options": [
+            "rủi ro",
+            "điều chỉnh",
+            "kết quả"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方案.",
+          "options": [
+            "phương án",
+            "điều chỉnh",
+            "lịch sự"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 成果.",
+          "options": [
+            "tin tưởng",
+            "đặc biệt là",
+            "thành quả"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 风险.",
+          "options": [
+            "quan điểm",
+            "rủi ro",
+            "mâu thuẫn"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -2322,6 +3092,31 @@
           "hanzi": "建议",
           "pinyin": "jiànyì",
           "meaningVi": "đề xuất"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāngàn",
+          "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "成果",
+          "pinyin": "chéngguǒ",
+          "meaningVi": "thành quả"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "原则",
+          "pinyin": "yuánzé",
+          "meaningVi": "nguyên tắc"
+        },
+        {
+          "hanzi": "标准",
+          "pinyin": "biāozhǔn",
+          "meaningVi": "tiêu chuẩn"
         }
       ],
       "examples": [
@@ -2336,14 +3131,14 @@
           "meaningVi": "Người tiêu dùng có quyền tìm hiểu thông tin sản phẩm."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -2436,6 +3231,51 @@
             "phản đối"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方案.",
+          "options": [
+            "rủi ro",
+            "phương án",
+            "phản đối"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 成果.",
+          "options": [
+            "thành quả",
+            "đề xuất",
+            "pháp luật"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 风险.",
+          "options": [
+            "nguyên tắc",
+            "nghĩa vụ",
+            "rủi ro"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 原则.",
+          "options": [
+            "kết quả",
+            "nguyên tắc",
+            "quy định"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 标准.",
+          "options": [
+            "tiêu chuẩn",
+            "tuân thủ",
+            "sắp xếp"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -2525,6 +3365,31 @@
           "hanzi": "措施",
           "pinyin": "cuòshī",
           "meaningVi": "biện pháp"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "原则",
+          "pinyin": "yuánzé",
+          "meaningVi": "nguyên tắc"
+        },
+        {
+          "hanzi": "标准",
+          "pinyin": "biāozhǔn",
+          "meaningVi": "tiêu chuẩn"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaningVi": "mục tiêu"
+        },
+        {
+          "hanzi": "范围",
+          "pinyin": "fànwéi",
+          "meaningVi": "phạm vi"
         }
       ],
       "examples": [
@@ -2539,14 +3404,14 @@
           "meaningVi": "Chúng tôi chân thành xin lỗi vì sự bất tiện đã gây ra cho quý khách."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -2639,6 +3504,51 @@
             "dần dần"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 风险.",
+          "options": [
+            "rủi ro",
+            "cải thiện",
+            "mục tiêu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 原则.",
+          "options": [
+            "rủi ro",
+            "xử lý",
+            "nguyên tắc"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 标准.",
+          "options": [
+            "bồi thường",
+            "tiêu chuẩn",
+            "phạm vi"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 目标.",
+          "options": [
+            "mục tiêu",
+            "khách hàng",
+            "đề xuất"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 范围.",
+          "options": [
+            "chứng minh",
+            "từng bước",
+            "phạm vi"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -2728,6 +3638,31 @@
           "hanzi": "尤其",
           "pinyin": "yóuqí",
           "meaningVi": "đặc biệt là"
+        },
+        {
+          "hanzi": "标准",
+          "pinyin": "biāozhǔn",
+          "meaningVi": "tiêu chuẩn"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaningVi": "mục tiêu"
+        },
+        {
+          "hanzi": "范围",
+          "pinyin": "fànwéi",
+          "meaningVi": "phạm vi"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
         }
       ],
       "examples": [
@@ -2742,14 +3677,14 @@
           "meaningVi": "Điểm cốt yếu của hợp tác nhóm là tin tưởng lẫn nhau."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -2842,6 +3777,51 @@
             "do đó"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 标准.",
+          "options": [
+            "tuy nhiên",
+            "đánh giá",
+            "tiêu chuẩn"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 目标.",
+          "options": [
+            "đội nhóm",
+            "mục tiêu",
+            "phạm vi"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 范围.",
+          "options": [
+            "phạm vi",
+            "lãnh đạo",
+            "cải thiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行.",
+          "options": [
+            "phân công",
+            "dẫn đến",
+            "thực thi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 评估.",
+          "options": [
+            "do đó",
+            "đánh giá",
+            "áp dụng/tiến hành"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -2931,6 +3911,31 @@
           "hanzi": "过程",
           "pinyin": "guòchéng",
           "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "目标",
+          "pinyin": "mùbiāo",
+          "meaningVi": "mục tiêu"
+        },
+        {
+          "hanzi": "范围",
+          "pinyin": "fànwéi",
+          "meaningVi": "phạm vi"
+        },
+        {
+          "hanzi": "价格",
+          "pinyin": "jiàgé",
+          "meaningVi": "giá cả"
+        },
+        {
+          "hanzi": "打折",
+          "pinyin": "dǎzhé",
+          "meaningVi": "giảm giá"
+        },
+        {
+          "hanzi": "付款",
+          "pinyin": "fùkuǎn",
+          "meaningVi": "thanh toán"
         }
       ],
       "examples": [
@@ -2945,14 +3950,14 @@
           "meaningVi": "So với loại kia, giá sản phẩm này ổn định hơn."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -3045,6 +4050,51 @@
             "hiện tượng"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 目标.",
+          "options": [
+            "kinh tế",
+            "mục tiêu",
+            "quá trình"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 范围.",
+          "options": [
+            "phạm vi",
+            "giảm giá",
+            "cung ứng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 价格.",
+          "options": [
+            "thị trường",
+            "tuy nhiên",
+            "giá cả"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 打折.",
+          "options": [
+            "ngược lại",
+            "giảm giá",
+            "xu hướng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 付款.",
+          "options": [
+            "thanh toán",
+            "đặc biệt là",
+            "trách nhiệm"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -3134,6 +4184,31 @@
           "hanzi": "证明",
           "pinyin": "zhèngmíng",
           "meaningVi": "chứng minh"
+        },
+        {
+          "hanzi": "协调",
+          "pinyin": "xiétiáo",
+          "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "执行",
+          "pinyin": "zhíxíng",
+          "meaningVi": "thực thi"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "nguồn lực"
+        },
+        {
+          "hanzi": "策略",
+          "pinyin": "cèlüè",
+          "meaningVi": "chiến lược"
         }
       ],
       "examples": [
@@ -3148,14 +4223,14 @@
           "meaningVi": "Sau nhiều lần thử, hiệu quả cuối cùng đã được cải thiện."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -3248,6 +4323,51 @@
             "sắp xếp"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 协调.",
+          "options": [
+            "điều phối",
+            "thực thi",
+            "phương án"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 执行.",
+          "options": [
+            "chiến lược",
+            "hiệu quả",
+            "thực thi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 评估.",
+          "options": [
+            "quá trình",
+            "đánh giá",
+            "thử"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 资源.",
+          "options": [
+            "nguồn lực",
+            "trách nhiệm",
+            "kinh nghiệm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 策略.",
+          "options": [
+            "kết quả",
+            "phản đối",
+            "chiến lược"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -3337,6 +4457,31 @@
           "hanzi": "采取",
           "pinyin": "cǎiqǔ",
           "meaningVi": "áp dụng/tiến hành"
+        },
+        {
+          "hanzi": "超市",
+          "pinyin": "chāoshì",
+          "meaningVi": "siêu thị"
+        },
+        {
+          "hanzi": "银行",
+          "pinyin": "yínháng",
+          "meaningVi": "ngân hàng"
+        },
+        {
+          "hanzi": "邮局",
+          "pinyin": "yóujú",
+          "meaningVi": "bưu điện"
+        },
+        {
+          "hanzi": "图书馆",
+          "pinyin": "túshūguǎn",
+          "meaningVi": "thư viện"
+        },
+        {
+          "hanzi": "公园",
+          "pinyin": "gōngyuán",
+          "meaningVi": "công viên"
         }
       ],
       "examples": [
@@ -3351,14 +4496,14 @@
           "meaningVi": "Một mặt thành phố phát triển nhanh, mặt khác giao thông cũng đông đúc hơn."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -3451,6 +4596,51 @@
             "thích nghi"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 超市.",
+          "options": [
+            "bưu điện",
+            "cộng đồng",
+            "siêu thị"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 银行.",
+          "options": [
+            "ủng hộ",
+            "ngân hàng",
+            "cư dân"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 邮局.",
+          "options": [
+            "bưu điện",
+            "đông đúc",
+            "thảo luận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 图书馆.",
+          "options": [
+            "phản đối",
+            "thích nghi",
+            "thư viện"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 公园.",
+          "options": [
+            "áp dụng/tiến hành",
+            "công viên",
+            "đề xuất"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -3540,6 +4730,31 @@
           "hanzi": "尽管",
           "pinyin": "jǐnguǎn",
           "meaningVi": "mặc dù"
+        },
+        {
+          "hanzi": "推论",
+          "pinyin": "tuīlùn",
+          "meaningVi": "suy luận"
+        },
+        {
+          "hanzi": "阐释",
+          "pinyin": "chǎnshì",
+          "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa / phân định"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu thế"
         }
       ],
       "examples": [
@@ -3554,14 +4769,14 @@
           "meaningVi": "Tổng hợp ý kiến các bên, chúng tôi đã đưa ra kết luận."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -3654,6 +4869,51 @@
             "tránh"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 推论.",
+          "options": [
+            "đề xuất",
+            "suy luận",
+            "diễn biến"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 阐释.",
+          "options": [
+            "diễn giải",
+            "bằng chứng",
+            "dần dần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 界定.",
+          "options": [
+            "tổng hợp",
+            "biện pháp",
+            "định nghĩa / phân định"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 演变.",
+          "options": [
+            "ảnh hưởng",
+            "diễn biến",
+            "cải thiện"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 趋势.",
+          "options": [
+            "xu thế",
+            "dẫn đến",
+            "suy luận"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -3743,6 +5003,31 @@
           "hanzi": "责任",
           "pinyin": "zérèn",
           "meaningVi": "trách nhiệm"
+        },
+        {
+          "hanzi": "调整",
+          "pinyin": "tiáozhěng",
+          "meaningVi": "điều chỉnh"
+        },
+        {
+          "hanzi": "方案",
+          "pinyin": "fāngàn",
+          "meaningVi": "phương án"
+        },
+        {
+          "hanzi": "成果",
+          "pinyin": "chéngguǒ",
+          "meaningVi": "thành quả"
+        },
+        {
+          "hanzi": "风险",
+          "pinyin": "fēngxiǎn",
+          "meaningVi": "rủi ro"
+        },
+        {
+          "hanzi": "原则",
+          "pinyin": "yuánzé",
+          "meaningVi": "nguyên tắc"
         }
       ],
       "examples": [
@@ -3757,14 +5042,14 @@
           "meaningVi": "Cô ấy hy vọng nâng cao trình độ chuyên môn thông qua đào tạo."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -3857,6 +5142,51 @@
             "ngược lại"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 调整.",
+          "options": [
+            "điều chỉnh",
+            "nguyên tắc",
+            "cạnh tranh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方案.",
+          "options": [
+            "cơ hội",
+            "mặc dù",
+            "phương án"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 成果.",
+          "options": [
+            "bất kể",
+            "thành quả",
+            "ảnh hưởng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 风险.",
+          "options": [
+            "rủi ro",
+            "tuy nhiên",
+            "hiện tượng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 原则.",
+          "options": [
+            "ngược lại",
+            "phương án",
+            "nguyên tắc"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -3946,6 +5276,31 @@
           "hanzi": "反对",
           "pinyin": "fǎnduì",
           "meaningVi": "phản đối"
+        },
+        {
+          "hanzi": "沟通",
+          "pinyin": "gōutōng",
+          "meaningVi": "giao tiếp"
+        },
+        {
+          "hanzi": "效率",
+          "pinyin": "xiàolǜ",
+          "meaningVi": "hiệu suất"
+        },
+        {
+          "hanzi": "汇报",
+          "pinyin": "huìbào",
+          "meaningVi": "báo cáo"
+        },
+        {
+          "hanzi": "客户",
+          "pinyin": "kèhù",
+          "meaningVi": "khách hàng"
+        },
+        {
+          "hanzi": "负责人",
+          "pinyin": "fùzérén",
+          "meaningVi": "người phụ trách"
         }
       ],
       "examples": [
@@ -3960,14 +5315,14 @@
           "meaningVi": "Báo cáo trước tiên giới thiệu bối cảnh, cuối cùng đưa ra đề xuất."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "我们需要根据实际情况做出选择。",
+          "pinyin": "Wǒmen xūyào gēnjù shíjì qíngkuàng zuòchū xuǎnzé.",
+          "meaningVi": "Chúng ta cần đưa ra lựa chọn dựa trên tình hình thực tế."
         },
         {
-          "hanzi": "我们应该重视undefined带来的影响。",
-          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
-          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+          "hanzi": "有效的沟通有助于解决问题。",
+          "pinyin": "Yǒuxiào de gōutōng yǒuzhù yú jiějué wèntí.",
+          "meaningVi": "Giao tiếp hiệu quả giúp giải quyết vấn đề."
         }
       ],
       "exercises": [
@@ -4060,6 +5415,51 @@
             "kinh nghiệm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 沟通.",
+          "options": [
+            "báo cáo",
+            "quan điểm",
+            "giao tiếp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 效率.",
+          "options": [
+            "điều kiện",
+            "hiệu suất",
+            "kết quả"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 汇报.",
+          "options": [
+            "báo cáo",
+            "điều kiện",
+            "ủng hộ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 客户.",
+          "options": [
+            "quá trình",
+            "phản đối",
+            "khách hàng"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 负责人.",
+          "options": [
+            "báo cáo",
+            "người phụ trách",
+            "sắp xếp"
+          ],
+          "answerIndex": 1
         }
       ]
     }

@@ -21,13 +21,15 @@ void main() {
 
   Future<void> openFirstLesson(WidgetTester tester) async {
     final lesson = find.text('Chào hỏi và giới thiệu trong công ty');
-    // The lesson is below the initial viewport. Scroll the page ListView
-    // until its lazy children are built and visible before tapping.
-    await tester.scrollUntilVisible(
-      lesson,
-      240,
-      scrollable: find.byType(Scrollable).first,
-    );
+    // Drag the visible page rather than relying on a Scrollable finder that
+    // can be absent during an intermediate FutureBuilder frame in CI.
+    for (var attempt = 0; attempt < 6 && !tester.getRect(lesson).overlaps(
+      Offset.zero & tester.view.physicalSize / tester.view.devicePixelRatio,
+    ); attempt++) {
+      await tester.drag(find.byType(Scaffold).first, const Offset(0, -420));
+      await tester.pump(const Duration(milliseconds: 120));
+    }
+    await tester.ensureVisible(lesson);
     await tester.tap(lesson);
     await tester.pump(const Duration(milliseconds: 450));
   }

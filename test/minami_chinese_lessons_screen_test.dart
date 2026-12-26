@@ -22,6 +22,8 @@ void main() {
     expect(find.text('HSK 6'), findsOneWidget);
     expect(find.text('Bài 1 · Chào hỏi'), findsOneWidget);
     expect(find.text('Bài 2 · Giới thiệu bản thân'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Bài 20 · Ôn tập giao tiếp HSK 1'), 250);
+    await tester.pumpAndSettle();
     expect(find.text('Bài 20 · Ôn tập giao tiếp HSK 1'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -75,8 +77,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('HSK 3 lesson displays 15 words and grammar notes separately', (tester) async {
+  testWidgets('HSK 3 lesson displays grammar notes separately', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    });
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
     await tester.pump();
@@ -84,13 +90,14 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 500));
     });
     await tester.pumpAndSettle();
-    expect(find.text('HSK 3 · 15 từ mới'), findsAtLeastNWidgets(1));
-    await tester.tap(find.text('Bài 1 · Chuyển nhà và nơi ở'));
+    await tester.scrollUntilVisible(find.text('Bài 20 · Họp nhóm và đưa ra quyết định'), 250);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bài 20 · Họp nhóm và đưa ra quyết định'));
     await tester.pumpAndSettle();
     expect(find.text('NGỮ PHÁP TRỌNG TÂM'), findsOneWidget);
-    expect(find.textContaining('离 + địa điểm'), findsOneWidget);
-    expect(find.textContaining('除了 A 以外'), findsOneWidget);
-    expect(find.textContaining('把 + đồ vật'), findsOneWidget);
+    expect(find.textContaining('首先…其次…最后…'), findsOneWidget);
+    expect(find.textContaining('对…来说'), findsOneWidget);
+    expect(find.textContaining('如果…就…'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

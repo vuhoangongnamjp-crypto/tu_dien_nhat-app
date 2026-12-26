@@ -1,0 +1,2059 @@
+{
+  "schemaVersion": 1,
+  "language": "ja-JP",
+  "sourcePolicy": "Original MINAMI learning content. Authored from public BJT competency descriptions and workplace Japanese scenarios; not copied from protected BJT questions or paid textbooks.",
+  "lessons": [
+    {
+      "id": "bjt-01",
+      "title": "Chào hỏi và giới thiệu trong công ty",
+      "stage": "Nền tảng công sở",
+      "goal": "Chào hỏi đúng vai vế, giới thiệu bản thân và trao đổi danh thiếp.",
+      "vocabulary": [
+        {
+          "word": "会社",
+          "reading": "かいしゃ",
+          "meaning": "công ty"
+        },
+        {
+          "word": "社員",
+          "reading": "しゃいん",
+          "meaning": "nhân viên công ty"
+        },
+        {
+          "word": "新入社員",
+          "reading": "しんにゅうしゃいん",
+          "meaning": "nhân viên mới"
+        },
+        {
+          "word": "上司",
+          "reading": "じょうし",
+          "meaning": "cấp trên"
+        },
+        {
+          "word": "部下",
+          "reading": "ぶか",
+          "meaning": "cấp dưới"
+        },
+        {
+          "word": "同僚",
+          "reading": "どうりょう",
+          "meaning": "đồng nghiệp"
+        },
+        {
+          "word": "取引先",
+          "reading": "とりひきさき",
+          "meaning": "đối tác"
+        },
+        {
+          "word": "担当",
+          "reading": "たんとう",
+          "meaning": "phụ trách"
+        },
+        {
+          "word": "部署",
+          "reading": "ぶしょ",
+          "meaning": "bộ phận"
+        },
+        {
+          "word": "営業部",
+          "reading": "えいぎょうぶ",
+          "meaning": "phòng kinh doanh"
+        },
+        {
+          "word": "人事部",
+          "reading": "じんじぶ",
+          "meaning": "phòng nhân sự"
+        },
+        {
+          "word": "名刺",
+          "reading": "めいし",
+          "meaning": "danh thiếp"
+        },
+        {
+          "word": "紹介",
+          "reading": "しょうかい",
+          "meaning": "giới thiệu"
+        },
+        {
+          "word": "着任",
+          "reading": "ちゃくにん",
+          "meaning": "nhậm chức/nhận nhiệm vụ"
+        },
+        {
+          "word": "赴任",
+          "reading": "ふにん",
+          "meaning": "đi nhận công tác"
+        },
+        {
+          "word": "挨拶",
+          "reading": "あいさつ",
+          "meaning": "chào hỏi"
+        },
+        {
+          "word": "お世話になる",
+          "reading": "おせわになる",
+          "meaning": "được giúp đỡ"
+        },
+        {
+          "word": "どうぞよろしく",
+          "reading": "どうぞよろしく",
+          "meaning": "mong được giúp đỡ"
+        },
+        {
+          "word": "失礼いたします",
+          "reading": "しつれいいたします",
+          "meaning": "xin phép/xin thất lễ"
+        },
+        {
+          "word": "改めまして",
+          "reading": "あらためまして",
+          "meaning": "xin được nói lại/lần nữa"
+        }
+      ],
+      "grammar": [
+        "初めまして、〜と申します。: Mẫu tự giới thiệu lịch sự; dùng 申します thay cho 言います khi nói khiêm nhường.",
+        "〜を担当しております。: Nêu phạm vi công việc mình phụ trách; しております là cách nói khiêm nhường của しています.",
+        "今後ともよろしくお願いいたします。: Lời kết khi bắt đầu quan hệ công việc; trang trọng hơn よろしくお願いします."
+      ],
+      "dialogue": [
+        {
+          "speaker": "リン",
+          "text": "初めまして。営業部に着任いたしましたリンと申します。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "佐藤です。こちらこそ、どうぞよろしくお願いいたします。"
+        },
+        {
+          "speaker": "リン",
+          "text": "海外営業を担当しております。何かございましたら、お申し付けください。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "ありがとうございます。今後ともよろしくお願いします。"
+        }
+      ],
+      "reading": "本日付で営業部に新しい社員が着任しました。リンさんは海外営業を担当し、主にアジア地域の取引先との連絡や資料作成を行います。関係部署の皆様は、業務が円滑に進むようご協力をお願いいたします。",
+      "readingVi": "Hôm nay, một nhân viên mới đã nhận nhiệm vụ tại phòng kinh doanh. Anh/chị Linh phụ trách kinh doanh quốc tế, chủ yếu liên lạc với đối tác khu vực châu Á và soạn tài liệu. Mong các bộ phận liên quan phối hợp để công việc diễn ra thuận lợi.",
+      "questions": [
+        {
+          "section": "読解",
+          "question": "「リンさん」が担当する仕事は何ですか。",
+          "options": [
+            "国内営業",
+            "海外営業",
+            "人事管理",
+            "経理"
+          ],
+          "answer": 1,
+          "explanation": "本文に「海外営業を担当」とあります。"
+        },
+        {
+          "section": "聴解",
+          "question": "佐藤さんは最後に何を伝えていますか。",
+          "options": [
+            "異動を命じる",
+            "協力を断る",
+            "今後の協力を約束する",
+            "名刺を返す"
+          ],
+          "answer": 2,
+          "explanation": "今後ともよろしくお願いします、は関係継続の挨拶です。"
+        },
+        {
+          "section": "聴読解",
+          "question": "社内通知から分かることは何ですか。",
+          "options": [
+            "リンさんは本日着任した",
+            "リンさんは退職する",
+            "担当は国内経理だ",
+            "連絡は禁止されている"
+          ],
+          "answer": 0,
+          "explanation": "冒頭の「本日付で…着任しました」が根拠です。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-02",
+      "title": "Trao đổi điện thoại và chuyển máy",
+      "stage": "Nền tảng công sở",
+      "goal": "Nghe tên, xác nhận người gọi, giữ máy và chuyển cuộc gọi lịch sự.",
+      "vocabulary": [
+        {
+          "word": "電話",
+          "reading": "でんわ",
+          "meaning": "điện thoại"
+        },
+        {
+          "word": "電話応対",
+          "reading": "でんわおうたい",
+          "meaning": "tiếp nhận điện thoại"
+        },
+        {
+          "word": "内線",
+          "reading": "ないせん",
+          "meaning": "máy lẻ"
+        },
+        {
+          "word": "外線",
+          "reading": "がいせん",
+          "meaning": "đường dây ngoài"
+        },
+        {
+          "word": "保留",
+          "reading": "ほりゅう",
+          "meaning": "giữ máy"
+        },
+        {
+          "word": "転送",
+          "reading": "てんそう",
+          "meaning": "chuyển máy"
+        },
+        {
+          "word": "折り返す",
+          "reading": "おりかえす",
+          "meaning": "gọi lại"
+        },
+        {
+          "word": "伝言",
+          "reading": "でんごん",
+          "meaning": "lời nhắn"
+        },
+        {
+          "word": "相手",
+          "reading": "あいて",
+          "meaning": "đối phương/người gọi"
+        },
+        {
+          "word": "お名前",
+          "reading": "おなまえ",
+          "meaning": "tên (kính ngữ)"
+        },
+        {
+          "word": "聞き取る",
+          "reading": "ききとる",
+          "meaning": "nghe và nắm được"
+        },
+        {
+          "word": "確認",
+          "reading": "かくにん",
+          "meaning": "xác nhận"
+        },
+        {
+          "word": "不在",
+          "reading": "ふざい",
+          "meaning": "vắng mặt"
+        },
+        {
+          "word": "離席",
+          "reading": "りせき",
+          "meaning": "rời chỗ"
+        },
+        {
+          "word": "戻る",
+          "reading": "もどる",
+          "meaning": "quay lại"
+        },
+        {
+          "word": "少々",
+          "reading": "しょうしょう",
+          "meaning": "một chút"
+        },
+        {
+          "word": "恐れ入ります",
+          "reading": "おそれいります",
+          "meaning": "xin lỗi/làm phiền"
+        },
+        {
+          "word": "おつなぎする",
+          "reading": "おつなぎする",
+          "meaning": "nối máy"
+        },
+        {
+          "word": "申し伝える",
+          "reading": "もうしつたえる",
+          "meaning": "chuyển lời"
+        },
+        {
+          "word": "差し支え",
+          "reading": "さしつかえ",
+          "meaning": "trở ngại/phiền"
+        }
+      ],
+      "grammar": [
+        "恐れ入りますが、〜: Mở đầu lời nhờ vả lịch sự qua điện thoại.",
+        "ただいま席を外しております。: Báo người cần gặp đang rời chỗ; không đồng nghĩa với nghỉ việc hay vắng cả ngày.",
+        "戻り次第、折り返しお電話いたします。: Cam kết gọi lại ngay khi người đó trở về."
+      ],
+      "dialogue": [
+        {
+          "speaker": "受付",
+          "text": "お電話ありがとうございます。ミナミ商事でございます。"
+        },
+        {
+          "speaker": "リン",
+          "text": "株式会社青山のリンと申します。田中様はいらっしゃいますか。"
+        },
+        {
+          "speaker": "受付",
+          "text": "田中はただいま席を外しております。戻り次第、折り返しお電話いたしましょうか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "恐れ入ります。では、午後三時ごろにこちらからお電話いたします。"
+        }
+      ],
+      "reading": "電話を受けた際は、会社名と自分の名前を名乗り、相手の会社名・氏名・用件を確認します。担当者が不在の場合は、戻る予定時刻を伝え、折り返しの要否を確認してから伝言を残します。",
+      "readingVi": "Khi nhận điện thoại, hãy xưng tên công ty và tên mình, sau đó xác nhận công ty, họ tên và mục đích của người gọi. Nếu người phụ trách vắng mặt, hãy thông báo thời gian dự kiến quay lại, hỏi có cần gọi lại không rồi ghi lời nhắn.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "田中さんは今どのような状況ですか。",
+          "options": [
+            "会議中",
+            "席を外している",
+            "電話中",
+            "出張中"
+          ],
+          "answer": 1,
+          "explanation": "受付は「ただいま席を外しております」と説明しています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "リンさんは次にどうしますか。",
+          "options": [
+            "午後三時ごろ電話する",
+            "伝言をメールで送る",
+            "田中さんを待つ",
+            "電話を切らずに保留する"
+          ],
+          "answer": 0,
+          "explanation": "リンさんは午後三時ごろ自分から電話すると答えています。"
+        },
+        {
+          "section": "読解",
+          "question": "担当者が不在のとき、最初に確認することとして適切なのはどれですか。",
+          "options": [
+            "相手の住所",
+            "会社の売上",
+            "戻る予定と折り返しの要否",
+            "担当者の給料"
+          ],
+          "answer": 2,
+          "explanation": "不在時は戻り時刻と折り返しの必要性を確認します。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-03",
+      "title": "Lịch làm việc và hẹn gặp",
+      "stage": "Nền tảng công sở",
+      "goal": "Đề xuất lịch, xác nhận thời gian và điều chỉnh cuộc hẹn.",
+      "vocabulary": [
+        {
+          "word": "予定",
+          "reading": "よてい",
+          "meaning": "lịch/dự định"
+        },
+        {
+          "word": "日程",
+          "reading": "にってい",
+          "meaning": "lịch trình"
+        },
+        {
+          "word": "候補",
+          "reading": "こうほ",
+          "meaning": "phương án"
+        },
+        {
+          "word": "調整",
+          "reading": "ちょうせい",
+          "meaning": "điều chỉnh"
+        },
+        {
+          "word": "都合",
+          "reading": "つごう",
+          "meaning": "sự thuận tiện"
+        },
+        {
+          "word": "空き",
+          "reading": "あき",
+          "meaning": "khoảng trống/lịch trống"
+        },
+        {
+          "word": "会議",
+          "reading": "かいぎ",
+          "meaning": "cuộc họp"
+        },
+        {
+          "word": "打ち合わせ",
+          "reading": "うちあわせ",
+          "meaning": "buổi trao đổi"
+        },
+        {
+          "word": "面談",
+          "reading": "めんだん",
+          "meaning": "phỏng vấn/trao đổi trực tiếp"
+        },
+        {
+          "word": "訪問",
+          "reading": "ほうもん",
+          "meaning": "đến thăm/làm việc"
+        },
+        {
+          "word": "来社",
+          "reading": "らいしゃ",
+          "meaning": "đến công ty"
+        },
+        {
+          "word": "延期",
+          "reading": "えんき",
+          "meaning": "hoãn"
+        },
+        {
+          "word": "変更",
+          "reading": "へんこう",
+          "meaning": "thay đổi"
+        },
+        {
+          "word": "確定",
+          "reading": "かくてい",
+          "meaning": "chốt/xác định"
+        },
+        {
+          "word": "仮押さえ",
+          "reading": "かりおさえ",
+          "meaning": "giữ chỗ tạm"
+        },
+        {
+          "word": "午前",
+          "reading": "ごぜん",
+          "meaning": "buổi sáng"
+        },
+        {
+          "word": "午後",
+          "reading": "ごご",
+          "meaning": "buổi chiều"
+        },
+        {
+          "word": "先約",
+          "reading": "せんやく",
+          "meaning": "lịch hẹn trước"
+        },
+        {
+          "word": "日程表",
+          "reading": "にっていひょう",
+          "meaning": "bảng lịch"
+        },
+        {
+          "word": "所要時間",
+          "reading": "しょようじかん",
+          "meaning": "thời lượng cần thiết"
+        }
+      ],
+      "grammar": [
+        "〜のご都合はいかがでしょうか。: Hỏi lịch thuận tiện của đối phương một cách lịch sự.",
+        "〜でしたら、調整可能です。: Nêu khả năng điều chỉnh lịch theo một mốc thời gian.",
+        "〜で承知いたしました。: Xác nhận đã hiểu và chấp nhận lịch hoặc nội dung đã thống nhất."
+      ],
+      "dialogue": [
+        {
+          "speaker": "リン",
+          "text": "来週の打ち合わせですが、火曜日の午後はいかがでしょうか。"
+        },
+        {
+          "speaker": "田中",
+          "text": "申し訳ありません。火曜日は先約がございます。水曜日でしたら空いております。"
+        },
+        {
+          "speaker": "リン",
+          "text": "では、水曜日の十時で調整させていただけますでしょうか。"
+        },
+        {
+          "speaker": "田中",
+          "text": "はい、その日程で承知いたしました。"
+        }
+      ],
+      "reading": "打ち合わせの日程を変更する場合は、まず相手の都合を確認し、複数の候補を提示すると調整しやすくなります。日時が決まったら、場所、参加者、所要時間もメールで共有しましょう。",
+      "readingVi": "Khi thay đổi lịch buổi trao đổi, trước hết hãy xác nhận lịch của đối phương và đưa ra nhiều phương án để dễ điều chỉnh. Khi đã chốt ngày giờ, hãy chia sẻ cả địa điểm, người tham gia và thời lượng qua email.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "田中さんが都合のよい日はいつですか。",
+          "options": [
+            "火曜日",
+            "水曜日",
+            "木曜日",
+            "金曜日"
+          ],
+          "answer": 1,
+          "explanation": "田中さんは水曜日なら空いていると言っています。"
+        },
+        {
+          "section": "読解",
+          "question": "日程が決まった後、何を共有するとよいですか。",
+          "options": [
+            "場所・参加者・所要時間",
+            "社員の評価",
+            "会社の歴史",
+            "商品の原価だけ"
+          ],
+          "answer": 0,
+          "explanation": "本文の最後に必要な共有事項が列挙されています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "打ち合わせはいつに決まりましたか。",
+          "options": [
+            "火曜日午後",
+            "水曜日十時",
+            "水曜日午後",
+            "木曜日十時"
+          ],
+          "answer": 1,
+          "explanation": "最後に水曜日の十時で合意しています。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-04",
+      "title": "Email công việc và phản hồi",
+      "stage": "Tác nghiệp",
+      "goal": "Viết tiêu đề, mở đầu, yêu cầu, xác nhận và kết thư đúng phép lịch sự.",
+      "vocabulary": [
+        {
+          "word": "件名",
+          "reading": "けんめい",
+          "meaning": "tiêu đề email"
+        },
+        {
+          "word": "宛先",
+          "reading": "あてさき",
+          "meaning": "người nhận"
+        },
+        {
+          "word": "添付",
+          "reading": "てんぷ",
+          "meaning": "đính kèm"
+        },
+        {
+          "word": "添付ファイル",
+          "reading": "てんぷファイル",
+          "meaning": "tệp đính kèm"
+        },
+        {
+          "word": "本文",
+          "reading": "ほんぶん",
+          "meaning": "nội dung chính"
+        },
+        {
+          "word": "返信",
+          "reading": "へんしん",
+          "meaning": "trả lời"
+        },
+        {
+          "word": "転送",
+          "reading": "てんそう",
+          "meaning": "chuyển tiếp"
+        },
+        {
+          "word": "受信",
+          "reading": "じゅしん",
+          "meaning": "nhận thư"
+        },
+        {
+          "word": "送信",
+          "reading": "そうしん",
+          "meaning": "gửi thư"
+        },
+        {
+          "word": "至急",
+          "reading": "しきゅう",
+          "meaning": "khẩn cấp"
+        },
+        {
+          "word": "ご確認",
+          "reading": "ごかくにん",
+          "meaning": "xác nhận/kiểm tra"
+        },
+        {
+          "word": "ご査収",
+          "reading": "ごさしゅう",
+          "meaning": "xin nhận và kiểm tra"
+        },
+        {
+          "word": "ご連絡",
+          "reading": "ごれんらく",
+          "meaning": "liên lạc"
+        },
+        {
+          "word": "お手数",
+          "reading": "おてすう",
+          "meaning": "sự phiền hà"
+        },
+        {
+          "word": "恐縮",
+          "reading": "きょうしゅく",
+          "meaning": "ngại/lấy làm áy náy"
+        },
+        {
+          "word": "差し戻す",
+          "reading": "さしもどす",
+          "meaning": "trả lại để sửa"
+        },
+        {
+          "word": "修正",
+          "reading": "しゅうせい",
+          "meaning": "chỉnh sửa"
+        },
+        {
+          "word": "再送",
+          "reading": "さいそう",
+          "meaning": "gửi lại"
+        },
+        {
+          "word": "期限",
+          "reading": "きげん",
+          "meaning": "hạn chót"
+        },
+        {
+          "word": "取り急ぎ",
+          "reading": "とりいそぎ",
+          "meaning": "trước mắt/xin gửi nhanh"
+        }
+      ],
+      "grammar": [
+        "資料を添付いたしましたので、ご確認ください。: Thông báo đính kèm tài liệu và đề nghị kiểm tra.",
+        "お手数をおかけしますが、〜: Cách mở đầu lời nhờ vả, nhấn mạnh sự tôn trọng thời gian đối phương.",
+        "〜までにご返信いただけますと幸いです。: Đề nghị phản hồi trước hạn một cách mềm mại."
+      ],
+      "dialogue": [
+        {
+          "speaker": "リン",
+          "text": "先ほどの会議資料をメールでお送りいたしました。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "ありがとうございます。添付ファイルを確認します。"
+        },
+        {
+          "speaker": "リン",
+          "text": "恐れ入りますが、金曜日までにご意見をいただけますと幸いです。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "承知しました。確認のうえ、期限までに返信いたします。"
+        }
+      ],
+      "reading": "件名には用件と案件名を簡潔に記載します。本文は宛名、挨拶、用件、依頼事項、結びの順にまとめると読みやすくなります。添付ファイルを送る際は、ファイル名と添付の有無を送信前に確認してください。",
+      "readingVi": "Tiêu đề email nên ghi ngắn gọn mục đích và tên dự án. Nội dung nên theo thứ tự: người nhận, lời chào, mục đích, nội dung nhờ vả và lời kết. Khi gửi tệp đính kèm, hãy kiểm tra tên tệp và việc đã đính kèm trước khi gửi.",
+      "questions": [
+        {
+          "section": "読解",
+          "question": "メールの件名に入れるとよい情報は何ですか。",
+          "options": [
+            "用件と案件名",
+            "送信者の趣味",
+            "天気",
+            "昼食の予定"
+          ],
+          "answer": 0,
+          "explanation": "本文は件名に用件と案件名を簡潔に書くと説明しています。"
+        },
+        {
+          "section": "聴解",
+          "question": "リンさんはいつまでに意見がほしいですか。",
+          "options": [
+            "木曜日",
+            "金曜日",
+            "月曜日",
+            "期限は指定していない"
+          ],
+          "answer": 1,
+          "explanation": "金曜日までに、と依頼しています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "送信前に確認すべきことは何ですか。",
+          "options": [
+            "添付ファイルとファイル名",
+            "相手の年齢",
+            "会議室の温度",
+            "会社の住所"
+          ],
+          "answer": 0,
+          "explanation": "添付の有無とファイル名を確認するとあります。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-05",
+      "title": "Báo cáo tiến độ và xin chỉ thị",
+      "stage": "Tác nghiệp",
+      "goal": "Báo cáo tình hình, nêu vấn đề và xin chỉ thị từ cấp trên.",
+      "vocabulary": [
+        {
+          "word": "報告",
+          "reading": "ほうこく",
+          "meaning": "báo cáo"
+        },
+        {
+          "word": "連絡",
+          "reading": "れんらく",
+          "meaning": "liên lạc"
+        },
+        {
+          "word": "相談",
+          "reading": "そうだん",
+          "meaning": "trao đổi/xin ý kiến"
+        },
+        {
+          "word": "進捗",
+          "reading": "しんちょく",
+          "meaning": "tiến độ"
+        },
+        {
+          "word": "状況",
+          "reading": "じょうきょう",
+          "meaning": "tình hình"
+        },
+        {
+          "word": "課題",
+          "reading": "かだい",
+          "meaning": "vấn đề/nhiệm vụ"
+        },
+        {
+          "word": "原因",
+          "reading": "げんいん",
+          "meaning": "nguyên nhân"
+        },
+        {
+          "word": "対策",
+          "reading": "たいさく",
+          "meaning": "biện pháp"
+        },
+        {
+          "word": "見込み",
+          "reading": "みこみ",
+          "meaning": "dự kiến"
+        },
+        {
+          "word": "実績",
+          "reading": "じっせき",
+          "meaning": "kết quả thực tế"
+        },
+        {
+          "word": "目標",
+          "reading": "もくひょう",
+          "meaning": "mục tiêu"
+        },
+        {
+          "word": "達成",
+          "reading": "たっせい",
+          "meaning": "đạt được"
+        },
+        {
+          "word": "遅延",
+          "reading": "ちえん",
+          "meaning": "chậm trễ"
+        },
+        {
+          "word": "納期",
+          "reading": "のうき",
+          "meaning": "hạn giao hàng"
+        },
+        {
+          "word": "優先順位",
+          "reading": "ゆうせんじゅんい",
+          "meaning": "thứ tự ưu tiên"
+        },
+        {
+          "word": "指示",
+          "reading": "しじ",
+          "meaning": "chỉ thị"
+        },
+        {
+          "word": "判断",
+          "reading": "はんだん",
+          "meaning": "phán đoán"
+        },
+        {
+          "word": "承認",
+          "reading": "しょうにん",
+          "meaning": "phê duyệt"
+        },
+        {
+          "word": "対応",
+          "reading": "たいおう",
+          "meaning": "xử lý/ứng phó"
+        },
+        {
+          "word": "共有",
+          "reading": "きょうゆう",
+          "meaning": "chia sẻ"
+        }
+      ],
+      "grammar": [
+        "現時点では、〜という状況です。: Báo cáo tình hình tại thời điểm hiện tại.",
+        "〜が原因と考えられます。: Trình bày nguyên nhân dưới dạng nhận định có căn cứ.",
+        "今後の対応について、ご指示いただけますでしょうか。: Xin cấp trên chỉ thị về cách xử lý tiếp theo."
+      ],
+      "dialogue": [
+        {
+          "speaker": "リン",
+          "text": "資料作成の進捗をご報告いたします。全体の八割が完了しました。"
+        },
+        {
+          "speaker": "課長",
+          "text": "残りの作業は予定どおり進みそうですか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "取引先からの回答が遅れており、納期に影響する可能性があります。"
+        },
+        {
+          "speaker": "課長",
+          "text": "まず先方に状況を確認し、今日中に対応案を共有してください。"
+        }
+      ],
+      "reading": "業務報告では、結論を先に伝え、事実と推測を分けて説明します。問題が発生した場合は、原因、影響範囲、対応案を整理し、必要に応じて上司の判断を仰ぎます。",
+      "readingVi": "Trong báo cáo công việc, hãy nói kết luận trước và phân biệt sự thật với suy đoán. Khi phát sinh vấn đề, cần sắp xếp nguyên nhân, phạm vi ảnh hưởng và phương án xử lý, đồng thời xin ý kiến cấp trên khi cần.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "資料作成はどのくらい完了していますか。",
+          "options": [
+            "半分",
+            "八割",
+            "すべて",
+            "二割"
+          ],
+          "answer": 1,
+          "explanation": "リンさんは全体の八割が完了したと報告しています。"
+        },
+        {
+          "section": "読解",
+          "question": "問題が発生した場合、報告に含める内容は何ですか。",
+          "options": [
+            "原因・影響範囲・対応案",
+            "個人的な感想だけ",
+            "無関係な予定",
+            "担当者の出身地"
+          ],
+          "answer": 0,
+          "explanation": "本文に3点が示されています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "課長はリンさんに何を指示しましたか。",
+          "options": [
+            "作業を中止する",
+            "先方に確認し今日中に対応案を共有する",
+            "納期を一か月延ばす",
+            "上司に報告しない"
+          ],
+          "answer": 1,
+          "explanation": "課長の指示は先方確認と本日中の対応案共有です。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-06",
+      "title": "Họp nhóm và phát biểu ý kiến",
+      "stage": "Tác nghiệp",
+      "goal": "Nêu ý kiến, đồng tình, phản biện và tổng kết quyết định trong cuộc họp.",
+      "vocabulary": [
+        {
+          "word": "議題",
+          "reading": "ぎだい",
+          "meaning": "chủ đề họp"
+        },
+        {
+          "word": "議事録",
+          "reading": "ぎじろく",
+          "meaning": "biên bản họp"
+        },
+        {
+          "word": "出席",
+          "reading": "しゅっせき",
+          "meaning": "tham dự"
+        },
+        {
+          "word": "欠席",
+          "reading": "けっせき",
+          "meaning": "vắng mặt"
+        },
+        {
+          "word": "発言",
+          "reading": "はつげん",
+          "meaning": "phát biểu"
+        },
+        {
+          "word": "意見",
+          "reading": "いけん",
+          "meaning": "ý kiến"
+        },
+        {
+          "word": "賛成",
+          "reading": "さんせい",
+          "meaning": "tán thành"
+        },
+        {
+          "word": "反対",
+          "reading": "はんたい",
+          "meaning": "phản đối"
+        },
+        {
+          "word": "提案",
+          "reading": "ていあん",
+          "meaning": "đề xuất"
+        },
+        {
+          "word": "検討",
+          "reading": "けんとう",
+          "meaning": "xem xét"
+        },
+        {
+          "word": "結論",
+          "reading": "けつろん",
+          "meaning": "kết luận"
+        },
+        {
+          "word": "決定",
+          "reading": "けってい",
+          "meaning": "quyết định"
+        },
+        {
+          "word": "保留",
+          "reading": "ほりゅう",
+          "meaning": "tạm hoãn"
+        },
+        {
+          "word": "論点",
+          "reading": "ろんてん",
+          "meaning": "luận điểm"
+        },
+        {
+          "word": "根拠",
+          "reading": "こんきょ",
+          "meaning": "căn cứ"
+        },
+        {
+          "word": "視点",
+          "reading": "してん",
+          "meaning": "góc nhìn"
+        },
+        {
+          "word": "整理",
+          "reading": "せいり",
+          "meaning": "sắp xếp"
+        },
+        {
+          "word": "合意",
+          "reading": "ごうい",
+          "meaning": "đồng thuận"
+        },
+        {
+          "word": "役割分担",
+          "reading": "やくわりぶんたん",
+          "meaning": "phân công vai trò"
+        },
+        {
+          "word": "次回",
+          "reading": "じかい",
+          "meaning": "lần tiếp theo"
+        }
+      ],
+      "grammar": [
+        "私の理解では、〜ということですね。: Xác nhận lại cách hiểu trước khi đưa ý kiến.",
+        "一点、確認させていただいてもよろしいでしょうか。: Xin phép hỏi/làm rõ một điểm trong cuộc họp.",
+        "その案に賛成ですが、〜という点は検討が必要だと思います。: Đồng tình nhưng bổ sung điểm cần xem xét."
+      ],
+      "dialogue": [
+        {
+          "speaker": "課長",
+          "text": "新しい販売方法について、ご意見をお願いします。"
+        },
+        {
+          "speaker": "リン",
+          "text": "オンラインでの案内を増やす案に賛成です。一方、問い合わせ対応の体制も必要だと思います。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "確かに、その点は重要ですね。担当を決めてから開始しましょう。"
+        },
+        {
+          "speaker": "課長",
+          "text": "では、来週までに役割分担と費用を整理し、次回決定します。"
+        }
+      ],
+      "reading": "会議では、発言の前に議題と論点を確認し、結論と根拠を簡潔に伝えます。反対意見を述べるときも、相手の提案を一度受け止め、代替案や改善案を示すと建設的な議論になります。",
+      "readingVi": "Trong cuộc họp, hãy xác nhận chủ đề và điểm cần thảo luận trước khi phát biểu, sau đó trình bày kết luận và căn cứ ngắn gọn. Khi phản đối, nên ghi nhận đề xuất của đối phương trước rồi đưa phương án thay thế hoặc cải thiện để cuộc thảo luận mang tính xây dựng.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "リンさんは何に賛成していますか。",
+          "options": [
+            "オンライン案内を増やすこと",
+            "問い合わせをやめること",
+            "費用を増やすこと",
+            "会議を延期すること"
+          ],
+          "answer": 0,
+          "explanation": "リンさんはオンラインでの案内を増やす案に賛成しています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "次回までに整理することは何ですか。",
+          "options": [
+            "役割分担と費用",
+            "社員旅行の日程",
+            "新商品の色",
+            "休日の予定"
+          ],
+          "answer": 0,
+          "explanation": "課長は役割分担と費用を整理するよう指示しました。"
+        },
+        {
+          "section": "読解",
+          "question": "建設的な反対意見の伝え方として適切なのはどれですか。",
+          "options": [
+            "相手の話を遮る",
+            "提案を受け止めて代替案を示す",
+            "理由を言わず否定する",
+            "議題を変える"
+          ],
+          "answer": 1,
+          "explanation": "本文は相手の提案を受け止め、代替案を示すと説明しています。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-07",
+      "title": "Nhờ vả, đề nghị và xin phép",
+      "stage": "Tác nghiệp",
+      "goal": "Đưa ra yêu cầu mềm mại, xin phép và từ chối có phương án thay thế.",
+      "vocabulary": [
+        {
+          "word": "依頼",
+          "reading": "いらい",
+          "meaning": "yêu cầu/nhờ vả"
+        },
+        {
+          "word": "お願い",
+          "reading": "おねがい",
+          "meaning": "lời nhờ"
+        },
+        {
+          "word": "許可",
+          "reading": "きょか",
+          "meaning": "cho phép"
+        },
+        {
+          "word": "承諾",
+          "reading": "しょうだく",
+          "meaning": "chấp thuận"
+        },
+        {
+          "word": "辞退",
+          "reading": "じたい",
+          "meaning": "từ chối"
+        },
+        {
+          "word": "断る",
+          "reading": "ことわる",
+          "meaning": "từ chối"
+        },
+        {
+          "word": "恐縮",
+          "reading": "きょうしゅく",
+          "meaning": "ngại/lấy làm áy náy"
+        },
+        {
+          "word": "可能",
+          "reading": "かのう",
+          "meaning": "có thể"
+        },
+        {
+          "word": "対応可能",
+          "reading": "たいおうかのう",
+          "meaning": "có thể xử lý"
+        },
+        {
+          "word": "期限",
+          "reading": "きげん",
+          "meaning": "hạn chót"
+        },
+        {
+          "word": "至急",
+          "reading": "しきゅう",
+          "meaning": "khẩn cấp"
+        },
+        {
+          "word": "優先",
+          "reading": "ゆうせん",
+          "meaning": "ưu tiên"
+        },
+        {
+          "word": "代替案",
+          "reading": "だいたいあん",
+          "meaning": "phương án thay thế"
+        },
+        {
+          "word": "条件",
+          "reading": "じょうけん",
+          "meaning": "điều kiện"
+        },
+        {
+          "word": "負担",
+          "reading": "ふたん",
+          "meaning": "gánh nặng"
+        },
+        {
+          "word": "調整",
+          "reading": "ちょうせい",
+          "meaning": "điều chỉnh"
+        },
+        {
+          "word": "差し支えない",
+          "reading": "さしつかえない",
+          "meaning": "không có trở ngại"
+        },
+        {
+          "word": "ご検討",
+          "reading": "ごけんとう",
+          "meaning": "xem xét"
+        },
+        {
+          "word": "お引き受けする",
+          "reading": "おひきうけする",
+          "meaning": "nhận lời"
+        },
+        {
+          "word": "見合わせる",
+          "reading": "みあわせる",
+          "meaning": "tạm hoãn/không thực hiện"
+        }
+      ],
+      "grammar": [
+        "〜していただくことは可能でしょうか。: Yêu cầu lịch sự, giảm áp lực so với mệnh lệnh trực tiếp.",
+        "あいにくですが、〜ため、いたしかねます。: Từ chối lịch sự kèm lý do.",
+        "代わりに〜でしたら対応可能です。: Đưa ra lựa chọn thay thế khi không thể đáp ứng yêu cầu ban đầu."
+      ],
+      "dialogue": [
+        {
+          "speaker": "佐藤",
+          "text": "明日までに資料をまとめていただくことは可能でしょうか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "あいにく、別件の対応があるため、明日の午前中は難しい状況です。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "では、明日の午後はいかがですか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "午後でしたら対応可能です。十五時までにお送りします。"
+        }
+      ],
+      "reading": "依頼するときは、目的、期限、必要な形式を具体的に伝えます。難しい依頼を断る場合は、理由を簡潔に説明したうえで、可能な代替案を提示すると関係を損ないにくくなります。",
+      "readingVi": "Khi nhờ vả, hãy nói rõ mục đích, hạn chót và định dạng cần thiết. Nếu phải từ chối yêu cầu khó thực hiện, hãy giải thích ngắn gọn lý do rồi đề xuất phương án thay thế có thể làm để tránh ảnh hưởng quan hệ công việc.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "リンさんが対応できる時間はいつですか。",
+          "options": [
+            "明日の午前",
+            "明日の午後",
+            "今日の夜",
+            "来週"
+          ],
+          "answer": 1,
+          "explanation": "午後なら対応可能と答えています。"
+        },
+        {
+          "section": "読解",
+          "question": "依頼するときに具体的に伝えるべきことは何ですか。",
+          "options": [
+            "目的・期限・形式",
+            "趣味・家族構成",
+            "会社の歴史",
+            "担当者の年齢"
+          ],
+          "answer": 0,
+          "explanation": "本文に目的、期限、形式とあります。"
+        },
+        {
+          "section": "聴読解",
+          "question": "リンさんはいつ資料を送りますか。",
+          "options": [
+            "明日十五時まで",
+            "明後日午前",
+            "今日中",
+            "来週月曜日"
+          ],
+          "answer": 0,
+          "explanation": "午後に対応し、十五時までに送ると約束しています。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-08",
+      "title": "Tiếp khách và xử lý phàn nàn",
+      "stage": "Điều phối",
+      "goal": "Lắng nghe khách hàng, xin lỗi phù hợp và xác nhận cách khắc phục.",
+      "vocabulary": [
+        {
+          "word": "顧客",
+          "reading": "こきゃく",
+          "meaning": "khách hàng"
+        },
+        {
+          "word": "お客様",
+          "reading": "おきゃくさま",
+          "meaning": "quý khách"
+        },
+        {
+          "word": "苦情",
+          "reading": "くじょう",
+          "meaning": "khiếu nại"
+        },
+        {
+          "word": "クレーム",
+          "reading": "くれーむ",
+          "meaning": "phàn nàn"
+        },
+        {
+          "word": "不具合",
+          "reading": "ふぐあい",
+          "meaning": "lỗi/sự cố"
+        },
+        {
+          "word": "返品",
+          "reading": "へんぴん",
+          "meaning": "trả hàng"
+        },
+        {
+          "word": "交換",
+          "reading": "こうかん",
+          "meaning": "đổi hàng"
+        },
+        {
+          "word": "返金",
+          "reading": "へんきん",
+          "meaning": "hoàn tiền"
+        },
+        {
+          "word": "謝罪",
+          "reading": "しゃざい",
+          "meaning": "xin lỗi"
+        },
+        {
+          "word": "お詫び",
+          "reading": "おわび",
+          "meaning": "lời xin lỗi"
+        },
+        {
+          "word": "ご迷惑",
+          "reading": "ごめいわく",
+          "meaning": "sự bất tiện"
+        },
+        {
+          "word": "原因調査",
+          "reading": "げんいんちょうさ",
+          "meaning": "điều tra nguyên nhân"
+        },
+        {
+          "word": "再発防止",
+          "reading": "さいはつぼうし",
+          "meaning": "ngăn tái diễn"
+        },
+        {
+          "word": "状況確認",
+          "reading": "じょうきょうかくにん",
+          "meaning": "xác nhận tình hình"
+        },
+        {
+          "word": "ご不便",
+          "reading": "ごふべん",
+          "meaning": "bất tiện"
+        },
+        {
+          "word": "至急対応",
+          "reading": "しきゅうたいおう",
+          "meaning": "xử lý khẩn cấp"
+        },
+        {
+          "word": "担当者",
+          "reading": "たんとうしゃ",
+          "meaning": "người phụ trách"
+        },
+        {
+          "word": "対応策",
+          "reading": "たいおうさく",
+          "meaning": "biện pháp xử lý"
+        },
+        {
+          "word": "品質",
+          "reading": "ひんしつ",
+          "meaning": "chất lượng"
+        },
+        {
+          "word": "保証",
+          "reading": "ほしょう",
+          "meaning": "bảo hành/đảm bảo"
+        }
+      ],
+      "grammar": [
+        "ご不便をおかけし、誠に申し訳ございません。: Xin lỗi trang trọng khi gây bất tiện cho khách.",
+        "ただちに状況を確認し、〜いたします。: Cam kết hành động ngay sau khi xác minh tình hình.",
+        "再発防止に努めてまいります。: Nêu cam kết ngăn sự việc tái diễn."
+      ],
+      "dialogue": [
+        {
+          "speaker": "顧客",
+          "text": "届いた商品に不具合がありました。"
+        },
+        {
+          "speaker": "リン",
+          "text": "ご迷惑をおかけし、誠に申し訳ございません。すぐに状況を確認いたします。"
+        },
+        {
+          "speaker": "顧客",
+          "text": "交換していただけますか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "はい。担当部署に確認のうえ、本日中に交換方法をご案内いたします。"
+        }
+      ],
+      "reading": "苦情を受けたときは、途中で反論せず、まず相手の話を最後まで聞きます。事実関係を確認し、謝罪が必要な場合は誠意を示し、対応期限と次の連絡方法を明確に伝えます。",
+      "readingVi": "Khi nhận khiếu nại, đừng phản bác giữa chừng mà hãy nghe hết lời khách. Xác minh sự việc, chân thành xin lỗi nếu cần, đồng thời nói rõ thời hạn xử lý và cách liên lạc tiếp theo.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "顧客は何に困っていますか。",
+          "options": [
+            "商品に不具合がある",
+            "請求書が届かない",
+            "予約が取れない",
+            "担当者が変わった"
+          ],
+          "answer": 0,
+          "explanation": "顧客は届いた商品に不具合があると伝えています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "リンさんはいつ交換方法を案内しますか。",
+          "options": [
+            "本日中",
+            "来週",
+            "一か月後",
+            "時期は未定"
+          ],
+          "answer": 0,
+          "explanation": "本日中に案内すると約束しています。"
+        },
+        {
+          "section": "読解",
+          "question": "苦情対応で最初にすべきことは何ですか。",
+          "options": [
+            "反論する",
+            "話を最後まで聞く",
+            "責任を相手に求める",
+            "すぐ電話を切る"
+          ],
+          "answer": 1,
+          "explanation": "本文はまず相手の話を最後まで聞くと説明しています。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-09",
+      "title": "Bán hàng và đàm phán với đối tác",
+      "stage": "Điều phối",
+      "goal": "Trình bày lợi ích, thương lượng điều kiện và xác nhận thỏa thuận.",
+      "vocabulary": [
+        {
+          "word": "商談",
+          "reading": "しょうだん",
+          "meaning": "đàm phán thương mại"
+        },
+        {
+          "word": "交渉",
+          "reading": "こうしょう",
+          "meaning": "thương lượng"
+        },
+        {
+          "word": "提案書",
+          "reading": "ていあんしょ",
+          "meaning": "bản đề xuất"
+        },
+        {
+          "word": "見積書",
+          "reading": "みつもりしょ",
+          "meaning": "báo giá"
+        },
+        {
+          "word": "価格",
+          "reading": "かかく",
+          "meaning": "giá cả"
+        },
+        {
+          "word": "値引き",
+          "reading": "ねびき",
+          "meaning": "giảm giá"
+        },
+        {
+          "word": "割引",
+          "reading": "わりびき",
+          "meaning": "chiết khấu"
+        },
+        {
+          "word": "条件",
+          "reading": "じょうけん",
+          "meaning": "điều kiện"
+        },
+        {
+          "word": "納入",
+          "reading": "のうにゅう",
+          "meaning": "giao hàng"
+        },
+        {
+          "word": "数量",
+          "reading": "すうりょう",
+          "meaning": "số lượng"
+        },
+        {
+          "word": "単価",
+          "reading": "たんか",
+          "meaning": "đơn giá"
+        },
+        {
+          "word": "予算",
+          "reading": "よさん",
+          "meaning": "ngân sách"
+        },
+        {
+          "word": "利益",
+          "reading": "りえき",
+          "meaning": "lợi nhuận"
+        },
+        {
+          "word": "費用",
+          "reading": "ひよう",
+          "meaning": "chi phí"
+        },
+        {
+          "word": "契約",
+          "reading": "けいやく",
+          "meaning": "hợp đồng"
+        },
+        {
+          "word": "合意",
+          "reading": "ごうい",
+          "meaning": "thỏa thuận"
+        },
+        {
+          "word": "譲歩",
+          "reading": "じょうほ",
+          "meaning": "nhượng bộ"
+        },
+        {
+          "word": "優位性",
+          "reading": "ゆういせい",
+          "meaning": "lợi thế"
+        },
+        {
+          "word": "競合",
+          "reading": "きょうごう",
+          "meaning": "đối thủ cạnh tranh"
+        },
+        {
+          "word": "導入",
+          "reading": "どうにゅう",
+          "meaning": "triển khai/đưa vào sử dụng"
+        }
+      ],
+      "grammar": [
+        "弊社といたしましては、〜をご提案いたします。: Đưa ra đề xuất từ phía công ty mình.",
+        "ご要望に沿えるよう、社内で検討いたします。: Tiếp nhận yêu cầu và xin thời gian xem xét nội bộ.",
+        "この条件で合意いただけるようでしたら、契約に進めます。: Xác nhận điều kiện trước khi tiến tới hợp đồng."
+      ],
+      "dialogue": [
+        {
+          "speaker": "リン",
+          "text": "弊社の新サービスについて、導入をご提案いたします。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "内容は魅力的ですが、初期費用をもう少し抑えられませんか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "ご要望に沿えるよう、社内で検討いたします。数量に応じた割引も可能です。"
+        },
+        {
+          "speaker": "取引先",
+          "text": "その条件でしたら、前向きに検討したいと思います。"
+        }
+      ],
+      "reading": "商談では、価格だけでなく品質、納期、サポート体制など複数の条件を整理します。相手の要望を確認したうえで、自社が提供できる価値と譲歩できる範囲を明確にしましょう。",
+      "readingVi": "Trong đàm phán, hãy sắp xếp nhiều điều kiện như chất lượng, thời hạn giao hàng và hỗ trợ, không chỉ giá cả. Sau khi xác nhận yêu cầu đối tác, cần làm rõ giá trị công ty có thể cung cấp và phạm vi có thể nhượng bộ.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "取引先が見直しを求めているのは何ですか。",
+          "options": [
+            "初期費用",
+            "納期",
+            "商品の色",
+            "サポート時間"
+          ],
+          "answer": 0,
+          "explanation": "取引先は初期費用を抑えられないかと尋ねています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "リンさんはどのような対応を提案していますか。",
+          "options": [
+            "数量に応じた割引",
+            "契約の即時解除",
+            "品質の引き下げ",
+            "納期の無期限延期"
+          ],
+          "answer": 0,
+          "explanation": "数量に応じた割引も可能と説明しています。"
+        },
+        {
+          "section": "読解",
+          "question": "商談で整理すべき条件として本文にないものはどれですか。",
+          "options": [
+            "品質",
+            "納期",
+            "サポート体制",
+            "社員の出身地"
+          ],
+          "answer": 3,
+          "explanation": "本文では品質・納期・サポート体制が挙げられています。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-10",
+      "title": "Đơn hàng, giao hàng và thanh toán",
+      "stage": "Điều phối",
+      "goal": "Theo dõi đơn hàng, hóa đơn, hạn thanh toán và xử lý chậm giao.",
+      "vocabulary": [
+        {
+          "word": "発注",
+          "reading": "はっちゅう",
+          "meaning": "đặt hàng"
+        },
+        {
+          "word": "受注",
+          "reading": "じゅちゅう",
+          "meaning": "nhận đơn"
+        },
+        {
+          "word": "注文書",
+          "reading": "ちゅうもんしょ",
+          "meaning": "đơn đặt hàng"
+        },
+        {
+          "word": "納品",
+          "reading": "のうひん",
+          "meaning": "giao hàng"
+        },
+        {
+          "word": "納品書",
+          "reading": "のうひんしょ",
+          "meaning": "phiếu giao hàng"
+        },
+        {
+          "word": "請求書",
+          "reading": "せいきゅうしょ",
+          "meaning": "hóa đơn yêu cầu thanh toán"
+        },
+        {
+          "word": "領収書",
+          "reading": "りょうしゅうしょ",
+          "meaning": "biên lai"
+        },
+        {
+          "word": "支払い",
+          "reading": "しはらい",
+          "meaning": "thanh toán"
+        },
+        {
+          "word": "入金",
+          "reading": "にゅうきん",
+          "meaning": "tiền vào tài khoản"
+        },
+        {
+          "word": "振込",
+          "reading": "ふりこみ",
+          "meaning": "chuyển khoản"
+        },
+        {
+          "word": "支払期限",
+          "reading": "しはらいきげん",
+          "meaning": "hạn thanh toán"
+        },
+        {
+          "word": "分割払い",
+          "reading": "ぶんかつばらい",
+          "meaning": "trả góp"
+        },
+        {
+          "word": "前払い",
+          "reading": "まえばらい",
+          "meaning": "trả trước"
+        },
+        {
+          "word": "後払い",
+          "reading": "あとばらい",
+          "meaning": "trả sau"
+        },
+        {
+          "word": "在庫",
+          "reading": "ざいこ",
+          "meaning": "tồn kho"
+        },
+        {
+          "word": "欠品",
+          "reading": "けっぴん",
+          "meaning": "hết hàng"
+        },
+        {
+          "word": "出荷",
+          "reading": "しゅっか",
+          "meaning": "xuất hàng"
+        },
+        {
+          "word": "配送",
+          "reading": "はいそう",
+          "meaning": "vận chuyển"
+        },
+        {
+          "word": "遅配",
+          "reading": "ちはい",
+          "meaning": "giao hàng trễ"
+        },
+        {
+          "word": "検収",
+          "reading": "けんしゅう",
+          "meaning": "nghiệm thu hàng"
+        }
+      ],
+      "grammar": [
+        "ご注文を承りました。: Xác nhận đã nhận đơn hàng.",
+        "納期は〜を予定しております。: Thông báo thời hạn giao dự kiến.",
+        "ご入金を確認次第、出荷いたします。: Sẽ xuất hàng sau khi xác nhận tiền đã vào."
+      ],
+      "dialogue": [
+        {
+          "speaker": "顧客",
+          "text": "先週発注した商品の納期を確認したいのですが。"
+        },
+        {
+          "speaker": "リン",
+          "text": "ご注文を承っております。現在、来週火曜日の納品を予定しております。"
+        },
+        {
+          "speaker": "顧客",
+          "text": "請求書はいつ届きますか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "本日メールでお送りします。ご入金を確認次第、出荷手続きを進めます。"
+        }
+      ],
+      "reading": "受発注業務では、品番、数量、単価、納期、納品先を注文書と照合します。請求書を発行した後は支払期限を確認し、入金状況を記録しておくことが重要です。",
+      "readingVi": "Trong nghiệp vụ đặt và nhận đơn, cần đối chiếu mã hàng, số lượng, đơn giá, thời hạn và nơi giao với đơn đặt hàng. Sau khi phát hành hóa đơn, hãy kiểm tra hạn thanh toán và ghi lại tình trạng nhận tiền.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "納品予定日はいつですか。",
+          "options": [
+            "今週金曜日",
+            "来週火曜日",
+            "来月一日",
+            "未定"
+          ],
+          "answer": 1,
+          "explanation": "来週火曜日の納品を予定しています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "出荷手続きはいつ進めますか。",
+          "options": [
+            "注文書を受け取った時点",
+            "入金を確認した後",
+            "請求書を作る前",
+            "顧客が電話した直後"
+          ],
+          "answer": 1,
+          "explanation": "ご入金を確認次第、出荷するとあります。"
+        },
+        {
+          "section": "読解",
+          "question": "注文書と照合する項目に含まれないものはどれですか。",
+          "options": [
+            "品番",
+            "数量",
+            "納期",
+            "社員の評価"
+          ],
+          "answer": 3,
+          "explanation": "本文にあるのは品番・数量・単価・納期・納品先です。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-11",
+      "title": "Xử lý sự cố và điều chỉnh kế hoạch",
+      "stage": "Quản lý công việc",
+      "goal": "Báo sự cố, đánh giá ảnh hưởng, đưa phương án dự phòng.",
+      "vocabulary": [
+        {
+          "word": "トラブル",
+          "reading": "とらぶる",
+          "meaning": "sự cố"
+        },
+        {
+          "word": "障害",
+          "reading": "しょうがい",
+          "meaning": "trục trặc"
+        },
+        {
+          "word": "事故",
+          "reading": "じこ",
+          "meaning": "tai nạn"
+        },
+        {
+          "word": "緊急",
+          "reading": "きんきゅう",
+          "meaning": "khẩn cấp"
+        },
+        {
+          "word": "影響",
+          "reading": "えいきょう",
+          "meaning": "ảnh hưởng"
+        },
+        {
+          "word": "範囲",
+          "reading": "はんい",
+          "meaning": "phạm vi"
+        },
+        {
+          "word": "復旧",
+          "reading": "ふっきゅう",
+          "meaning": "khôi phục"
+        },
+        {
+          "word": "代替",
+          "reading": "だいたい",
+          "meaning": "thay thế"
+        },
+        {
+          "word": "暫定",
+          "reading": "ざんてい",
+          "meaning": "tạm thời"
+        },
+        {
+          "word": "恒久対策",
+          "reading": "こうきゅうたいさく",
+          "meaning": "biện pháp lâu dài"
+        },
+        {
+          "word": "再発",
+          "reading": "さいはつ",
+          "meaning": "tái diễn"
+        },
+        {
+          "word": "原因究明",
+          "reading": "げんいんきゅうめい",
+          "meaning": "làm rõ nguyên nhân"
+        },
+        {
+          "word": "優先対応",
+          "reading": "ゆうせんたいおう",
+          "meaning": "ưu tiên xử lý"
+        },
+        {
+          "word": "中断",
+          "reading": "ちゅうだん",
+          "meaning": "gián đoạn"
+        },
+        {
+          "word": "再開",
+          "reading": "さいかい",
+          "meaning": "tiếp tục lại"
+        },
+        {
+          "word": "見直し",
+          "reading": "みなおし",
+          "meaning": "xem xét lại"
+        },
+        {
+          "word": "予備",
+          "reading": "よび",
+          "meaning": "dự phòng"
+        },
+        {
+          "word": "代替手段",
+          "reading": "だいたいしゅだん",
+          "meaning": "phương án thay thế"
+        },
+        {
+          "word": "関係者",
+          "reading": "かんけいしゃ",
+          "meaning": "người liên quan"
+        },
+        {
+          "word": "報告書",
+          "reading": "ほうこくしょ",
+          "meaning": "báo cáo"
+        }
+      ],
+      "grammar": [
+        "〜の影響で、〜に遅れが出ています。: Giải thích ảnh hưởng gây chậm trễ.",
+        "まずは暫定対応として、〜を実施します。: Nêu biện pháp tạm thời trước mắt.",
+        "原因を究明したうえで、再発防止策を講じます。: Điều tra nguyên nhân rồi thực hiện biện pháp ngăn tái diễn."
+      ],
+      "dialogue": [
+        {
+          "speaker": "リン",
+          "text": "システム障害の影響で、出荷データの処理に遅れが出ています。"
+        },
+        {
+          "speaker": "課長",
+          "text": "顧客への影響はありますか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "一部の注文に影響する見込みです。暫定対応として手作業で処理します。"
+        },
+        {
+          "speaker": "課長",
+          "text": "関係部署に共有し、復旧見込みを一時間ごとに報告してください。"
+        }
+      ],
+      "reading": "トラブル発生時は、安全確保と影響範囲の把握を優先します。暫定対応で業務を継続しながら原因を調査し、復旧後に再発防止策と対応記録をまとめます。",
+      "readingVi": "Khi xảy ra sự cố, ưu tiên đảm bảo an toàn và xác định phạm vi ảnh hưởng. Vừa duy trì công việc bằng biện pháp tạm thời vừa điều tra nguyên nhân; sau khi khôi phục, tổng hợp biện pháp ngăn tái diễn và hồ sơ xử lý.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "何の処理に遅れが出ていますか。",
+          "options": [
+            "出荷データ",
+            "給与計算",
+            "採用面接",
+            "会議予約"
+          ],
+          "answer": 0,
+          "explanation": "出荷データの処理に遅れが出ていると説明しています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "暫定対応として何をしますか。",
+          "options": [
+            "手作業で処理する",
+            "全注文を取り消す",
+            "システムを売却する",
+            "顧客への連絡を止める"
+          ],
+          "answer": 0,
+          "explanation": "リンさんは手作業で処理すると述べています。"
+        },
+        {
+          "section": "読解",
+          "question": "復旧後にまとめるものは何ですか。",
+          "options": [
+            "再発防止策と対応記録",
+            "社員旅行の計画",
+            "新商品の広告",
+            "昼食の注文"
+          ],
+          "answer": 0,
+          "explanation": "本文の最後に再発防止策と対応記録とあります。"
+        }
+      ]
+    },
+    {
+      "id": "bjt-12",
+      "title": "Nhân sự, tuyển dụng và đánh giá",
+      "stage": "Quản lý công việc",
+      "goal": "Trao đổi về tuyển dụng, phân công, đào tạo và đánh giá nhân viên.",
+      "vocabulary": [
+        {
+          "word": "採用",
+          "reading": "さいよう",
+          "meaning": "tuyển dụng"
+        },
+        {
+          "word": "応募",
+          "reading": "おうぼ",
+          "meaning": "ứng tuyển"
+        },
+        {
+          "word": "履歴書",
+          "reading": "りれきしょ",
+          "meaning": "sơ yếu lý lịch"
+        },
+        {
+          "word": "職務経歴書",
+          "reading": "しょくむけいれきしょ",
+          "meaning": "CV kinh nghiệm"
+        },
+        {
+          "word": "面接",
+          "reading": "めんせつ",
+          "meaning": "phỏng vấn"
+        },
+        {
+          "word": "候補者",
+          "reading": "こうほしゃ",
+          "meaning": "ứng viên"
+        },
+        {
+          "word": "配属",
+          "reading": "はいぞく",
+          "meaning": "phân công bộ phận"
+        },
+        {
+          "word": "異動",
+          "reading": "いどう",
+          "meaning": "điều chuyển"
+        },
+        {
+          "word": "昇進",
+          "reading": "しょうしん",
+          "meaning": "thăng chức"
+        },
+        {
+          "word": "昇給",
+          "reading": "しょうきゅう",
+          "meaning": "tăng lương"
+        },
+        {
+          "word": "評価",
+          "reading": "ひょうか",
+          "meaning": "đánh giá"
+        },
+        {
+          "word": "目標設定",
+          "reading": "もくひょうせってい",
+          "meaning": "đặt mục tiêu"
+        },
+        {
+          "word": "研修",
+          "reading": "けんしゅう",
+          "meaning": "đào tạo"
+        },
+        {
+          "word": "育成",
+          "reading": "いくせい",
+          "meaning": "bồi dưỡng"
+        },
+        {
+          "word": "能力",
+          "reading": "のうりょく",
+          "meaning": "năng lực"
+        },
+        {
+          "word": "経験",
+          "reading": "けいけん",
+          "meaning": "kinh nghiệm"
+        },
+        {
+          "word": "勤務",
+          "reading": "きんむ",
+          "meaning": "làm việc/công tác"
+        },
+        {
+          "word": "雇用",
+          "reading": "こよう",
+          "meaning": "tuyển dụng/việc làm"
+        },
+        {
+          "word": "契約社員",
+          "reading": "けいやくしゃいん",
+          "meaning": "nhân viên hợp đồng"
+        },
+        {
+          "word": "正社員",
+          "reading": "せいしゃいん",
+          "meaning": "nhân viên chính thức"
+        }
+      ],
+      "grammar": [
+        "〜の経験を生かして、〜に貢献したいと考えております。: Trình bày cách kinh nghiệm đóng góp cho công việc.",
+        "評価にあたっては、成果だけでなく過程も確認します。: Nêu đánh giá cả kết quả và quá trình.",
+        "今後の育成方針について、面談で確認します。: Trao đổi định hướng phát triển trong buổi phỏng vấn/đánh giá."
+      ],
+      "dialogue": [
+        {
+          "speaker": "人事",
+          "text": "これまでのご経験について教えていただけますか。"
+        },
+        {
+          "speaker": "応募者",
+          "text": "前職では営業を担当し、既存顧客のフォローと新規開拓を行っておりました。"
+        },
+        {
+          "speaker": "人事",
+          "text": "入社後、どのように貢献したいとお考えですか。"
+        },
+        {
+          "speaker": "応募者",
+          "text": "海外営業の経験を生かし、アジア市場の拡大に貢献したいと考えております。"
+        }
+      ],
+      "reading": "人事評価では、目標に対する成果だけでなく、業務の進め方、チームへの貢献、改善への取り組みも確認します。評価結果は本人に説明し、次の目標や研修計画につなげます。",
+      "readingVi": "Trong đánh giá nhân sự, ngoài kết quả so với mục tiêu, cần xem cả cách tiến hành công việc, đóng góp cho nhóm và nỗ lực cải thiện. Kết quả đánh giá được giải thích cho nhân viên và dùng để xây dựng mục tiêu, kế hoạch đào tạo tiếp theo.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "応募者は前職で何を担当していましたか。",
+          "options": [
+            "営業",
+            "経理",
+            "人事",
+            "品質管理"
+          ],
+          "answer": 0,
+          "explanation": "応募者は前職で営業を担当したと述べています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "応募者はどの市場の拡大に貢献したいですか。",
+          "options": [
+            "欧州市場",
+            "アジア市場",
+            "国内市場",
+            "北米市場"
+          ],
+          "answer": 1,
+          "explanation": "アジア市場の拡大に貢献したいと答えています。"
+        },
+        {
+          "section": "読解",
+          "question": "人事評価で確認する内容として適切なのはどれですか。",
+          "options": [
+            "成果・進め方・チーム貢献・改善",
+            "出身地だけ",
+            "勤務先までの距離",
+            "趣味だけ"
+          ],
+          "answer": 0,
+          "explanation": "本文では成果だけでなく過程や貢献、改善も確認するとあります。"
+        }
+      ]
+    }
+  ]
+}

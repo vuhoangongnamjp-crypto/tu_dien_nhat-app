@@ -10,9 +10,9 @@
       "titleVi": "Chuyển nhà và nơi ở",
       "introduction": "Miêu tả căn hộ, đồ đạc và khu vực xung quanh nơi ở.",
       "grammarNotes": [
-        "除了…以外…表示 bổ sung; 离…近/远 mô tả khoảng cách.",
-        "Giải thích thêm: 除了…以外… dùng để bổ sung thông tin; 离…近/远 dùng để mô tả khoảng cách. Có thể dùng 把… đặt đồ vật vào vị trí cụ thể.",
-        "应该 + động từ: đưa ra lời khuyên. Ví dụ: 你应该把房间整理好。"
+        "离 + địa điểm + 近/远: diễn tả khoảng cách. Ví dụ: 我家离公司很近。(Nhà tôi gần công ty.)",
+        "除了 A 以外，还/也 B: ngoài A còn có B. Ví dụ: 除了卧室以外，还有一个书房。(Ngoài phòng ngủ còn có phòng đọc.)",
+        "把 + đồ vật + động từ + nơi chốn: nhấn mạnh việc di chuyển/sắp xếp đồ. Ví dụ: 请把家具搬到客厅。(Hãy chuyển đồ nội thất vào phòng khách.)"
       ],
       "vocabulary": [
         {
@@ -213,9 +213,9 @@
       "titleVi": "Thói quen và quản lý thời gian",
       "introduction": "Nói về thói quen, lịch trình và cách sắp xếp thời gian.",
       "grammarNotes": [
-        "一边…一边… diễn tả hai hành động đồng thời; 把 dùng để đưa tân ngữ lên trước động từ.",
-        "Giải thích thêm: 先…再… diễn tả thứ tự; 一边…一边… diễn tả hai hành động đồng thời. Dùng 如果…就… để nêu điều kiện và kết quả.",
-        "为了 + mục đích: nói lý do/mục tiêu của kế hoạch. Ví dụ: 为了准时，我们要早点儿出发。"
+        "先…再…: làm A trước rồi mới làm B. Ví dụ: 我先做作业，再休息。(Tôi làm bài trước rồi nghỉ.)",
+        "一边…一边…: hai hành động diễn ra đồng thời. Ví dụ: 他一边听音乐，一边做运动。(Anh ấy vừa nghe nhạc vừa tập thể dục.)",
+        "如果…就…: nếu A thì B. Ví dụ: 如果提前准备，就不会迟到。(Nếu chuẩn bị trước thì sẽ không đến muộn.)"
       ],
       "vocabulary": [
         {
@@ -416,9 +416,9 @@
       "titleVi": "Dự báo thời tiết",
       "introduction": "Hiểu dự báo và nói về khả năng thời tiết thay đổi.",
       "grammarNotes": [
-        "可能表示 khả năng; 如果…就… diễn tả điều kiện và kết quả.",
-        "Giải thích thêm: 比…更… dùng để so sánh; 可能 diễn tả dự đoán chưa chắc chắn. Có thể dùng 如果…就… để nói về kế hoạch khi thời tiết thay đổi.",
-        "最好 + động từ: đưa ra lời khuyên nhẹ nhàng. Ví dụ: 天气不好，最好带伞。"
+        "可能 + động từ/tính từ: diễn tả dự đoán chưa chắc chắn. Ví dụ: 明天可能下雨。(Ngày mai có thể mưa.)",
+        "A 比 B + tính từ: so sánh A hơn B. Ví dụ: 今天比昨天冷。(Hôm nay lạnh hơn hôm qua.)",
+        "如果…就…: nêu điều kiện và kết quả. Ví dụ: 如果下雪，我们就不出门。(Nếu tuyết rơi, chúng tôi sẽ không ra ngoài.)"
       ],
       "vocabulary": [
         {
@@ -619,9 +619,9 @@
       "titleVi": "Học tập và phương pháp học",
       "introduction": "Trình bày mục tiêu học tập và cách cải thiện kỹ năng.",
       "grammarNotes": [
-        "越来越 + tính từ diễn tả thay đổi tăng dần; 只要…就… nêu điều kiện đủ.",
-        "Giải thích thêm: 越来越… diễn tả sự thay đổi tăng dần; 只要…就… nêu điều kiện đủ. 把…记下来 nhấn mạnh việc ghi lại thông tin.",
-        "除了…还…: bổ sung thêm một hoạt động học tập. Ví dụ: 除了听课，我还每天复习。"
+        "越来越 + tính từ: mức độ tăng dần theo thời gian. Ví dụ: 我的汉语越来越好了。(Tiếng Trung của tôi ngày càng tốt.)",
+        "只要…就…: chỉ cần A thì sẽ B. Ví dụ: 只要每天复习，就能记住生词。(Chỉ cần ôn mỗi ngày sẽ nhớ từ mới.)",
+        "把…记下来: ghi lại một nội dung cụ thể. Ví dụ: 请把重点记下来。(Hãy ghi lại những ý chính.)"
       ],
       "vocabulary": [
         {
@@ -822,9 +822,9 @@
       "titleVi": "Công việc và nhiệm vụ",
       "introduction": "Trao đổi về nhiệm vụ, kinh nghiệm và tiến độ công việc.",
       "grammarNotes": [
-        "先…再… sắp xếp thứ tự; 把 + tân ngữ + động từ + kết quả.",
-        "Giải thích thêm: 一边…一边… diễn tả hai việc làm song song; 除了…以外，还… bổ sung nhiệm vụ; 已经…了 cho biết việc đã hoàn thành.",
-        "对…负责: nói chịu trách nhiệm về việc gì. Ví dụ: 他对这个项目负责。"
+        "已经…了: việc đã hoàn thành. Ví dụ: 我已经完成今天的任务了。(Tôi đã hoàn thành nhiệm vụ hôm nay.)",
+        "除了…以外，还…: ngoài nhiệm vụ A còn có B. Ví dụ: 除了开会以外，我还要写报告。(Ngoài họp, tôi còn phải viết báo cáo.)",
+        "一边…一边…: thực hiện hai việc song song. Ví dụ: 他一边工作，一边学习中文。(Anh ấy vừa làm vừa học tiếng Trung.)"
       ],
       "vocabulary": [
         {
@@ -1025,9 +1025,9 @@
       "titleVi": "Sức khỏe và vận động",
       "introduction": "Nói về chế độ sinh hoạt, vận động và chăm sóc sức khỏe.",
       "grammarNotes": [
-        "应该/最好 + động từ đưa lời khuyên; 除了…还… bổ sung thông tin.",
-        "Giải thích thêm: 应该… dùng để khuyên; 因为…所以… nêu nguyên nhân và kết quả; 如果…就… diễn tả điều kiện.",
-        "不但…而且…: không những…mà còn… Ví dụ: 运动不但让人健康，而且能减轻压力。"
+        "应该 + động từ: đưa ra lời khuyên. Ví dụ: 你应该多锻炼。(Bạn nên vận động nhiều hơn.)",
+        "因为…所以…: nêu nguyên nhân và kết quả. Ví dụ: 因为头疼，所以我去医院。(Vì đau đầu nên tôi đi bệnh viện.)",
+        "如果…就…: nêu điều kiện. Ví dụ: 如果不舒服，就早点儿休息。(Nếu không khỏe thì nghỉ sớm.)"
       ],
       "vocabulary": [
         {
@@ -1228,9 +1228,9 @@
       "titleVi": "Quan hệ và cảm xúc",
       "introduction": "Diễn đạt cảm xúc, quan hệ bạn bè và cách giải quyết hiểu lầm.",
       "grammarNotes": [
-        "虽然…但是… diễn tả nhượng bộ; 对…感兴趣 nói có hứng thú với.",
-        "Giải thích thêm: 对…感兴趣 diễn tả sự quan tâm; 虽然…但是… nêu sự tương phản; 越来越… diễn tả mối quan hệ ngày càng thay đổi.",
-        "对…来说: nêu đánh giá từ góc nhìn. Ví dụ: 对朋友来说，信任很重要。"
+        "对…感兴趣: có hứng thú với điều gì. Ví dụ: 我对中国文化很感兴趣。(Tôi rất hứng thú với văn hóa Trung Quốc.)",
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然我们意见不同，但是关系很好。(Dù ý kiến khác nhau nhưng quan hệ vẫn tốt.)",
+        "越来越 + tính từ: trạng thái ngày càng thay đổi. Ví dụ: 我们越来越了解对方。(Chúng tôi ngày càng hiểu nhau.)"
       ],
       "vocabulary": [
         {
@@ -1431,9 +1431,9 @@
       "titleVi": "Du lịch và trải nghiệm",
       "introduction": "Kể về chuyến đi, địa điểm tham quan và trải nghiệm đáng nhớ.",
       "grammarNotes": [
-        "一…就… diễn tả hai việc xảy ra liên tiếp; 从来没…过 nói chưa từng.",
-        "Giải thích thêm: 先…然后…最后… sắp xếp trình tự; 一…就… diễn tả việc xảy ra ngay sau việc khác; 除了…以外，还… bổ sung trải nghiệm.",
-        "如果…的话: nêu tình huống giả định. Ví dụ: 如果有时间的话，我们去参观博物馆。"
+        "先…然后…最后…: sắp xếp các bước theo trình tự. Ví dụ: 先订票，然后准备行李，最后出发。(Đặt vé, chuẩn bị hành lý rồi khởi hành.)",
+        "一…就…: ngay khi A thì B xảy ra. Ví dụ: 我一下飞机就给你打电话。(Vừa xuống máy bay tôi sẽ gọi bạn.)",
+        "除了…以外，还…: bổ sung thêm trải nghiệm. Ví dụ: 除了北京以外，我还去过上海。(Ngoài Bắc Kinh tôi còn từng đến Thượng Hải.)"
       ],
       "vocabulary": [
         {
@@ -1634,9 +1634,9 @@
       "titleVi": "Chất lượng và đổi trả hàng",
       "introduction": "Mô tả chất lượng sản phẩm, hóa đơn và yêu cầu đổi hàng.",
       "grammarNotes": [
-        "又…又… nối hai đặc điểm; 要是…的话… đưa ra điều kiện.",
-        "Giải thích thêm: 如果…可以… đưa ra phương án; 跟…一样 diễn tả sự giống nhau; 比…更… dùng để so sánh chất lượng.",
-        "太…了: nhấn mạnh mức độ. Ví dụ: 这件衣服太贵了。"
+        "如果…可以…: đưa ra lựa chọn khi có điều kiện. Ví dụ: 如果有问题，可以换货。(Nếu có vấn đề, có thể đổi hàng.)",
+        "跟…一样: diễn tả sự giống nhau. Ví dụ: 这件衣服跟照片上的一样。(Bộ đồ này giống trong ảnh.)",
+        "比…更…: so sánh mức độ. Ví dụ: 这个质量比那个更好。(Chất lượng cái này tốt hơn cái kia.)"
       ],
       "vocabulary": [
         {
@@ -1837,9 +1837,9 @@
       "titleVi": "Thành phố và tiện ích công cộng",
       "introduction": "Mô tả tiện ích trong thành phố và hỏi thông tin dịch vụ.",
       "grammarNotes": [
-        "离…不远 diễn tả khoảng cách không xa; 附近 có thể làm định ngữ chỉ khu vực.",
-        "Giải thích thêm: 离…近/远 nói khoảng cách; 往 + phương hướng + động từ chỉ đường đi; 在…旁边/对面 xác định vị trí.",
-        "从…到…: diễn tả điểm bắt đầu và kết thúc. Ví dụ: 从这里到银行要十分钟。"
+        "离…近/远: diễn tả khoảng cách. Ví dụ: 邮局离银行不远。(Bưu điện không xa ngân hàng.)",
+        "往 + phương hướng + động từ: chỉ hướng di chuyển. Ví dụ: 往前走就是超市。(Đi thẳng về phía trước là siêu thị.)",
+        "在…旁边/对面: xác định vị trí. Ví dụ: 银行在邮局旁边。(Ngân hàng ở cạnh bưu điện.)"
       ],
       "vocabulary": [
         {
@@ -2040,9 +2040,9 @@
       "titleVi": "Giao thông và sự cố",
       "introduction": "Thông báo sự cố giao thông và hỏi cách xử lý.",
       "grammarNotes": [
-        "被字句 giới thiệu đối tượng chịu tác động; 差点儿 + động từ nói suýt xảy ra.",
-        "Giải thích thêm: 因为…所以… giải thích nguyên nhân; 差点儿 + động từ diễn tả suýt xảy ra; 一…就… diễn tả hành động xảy ra ngay sau đó.",
-        "应该…才…: nêu điều kiện/việc cần làm phù hợp. Ví dụ: 开车应该注意安全才对。"
+        "因为…所以…: giải thích nguyên nhân sự cố. Ví dụ: 因为堵车，所以我迟到了。(Vì tắc đường nên tôi đến muộn.)",
+        "差点儿 + động từ: suýt nữa xảy ra việc gì. Ví dụ: 我差点儿忘了带钥匙。(Tôi suýt quên mang chìa khóa.)",
+        "一…就…: ngay khi A thì B xảy ra. Ví dụ: 车一停，我就下车了。(Xe vừa dừng tôi liền xuống.)"
       ],
       "vocabulary": [
         {
@@ -2243,9 +2243,9 @@
       "titleVi": "Nhà cửa và sửa chữa",
       "introduction": "Mô tả hỏng hóc trong nhà và nhờ người sửa chữa.",
       "grammarNotes": [
-        "把…弄坏了 nói làm hỏng vật gì; 需要 + danh từ/động từ diễn tả nhu cầu.",
-        "Giải thích thêm: 把 + đồ vật + động từ + kết quả nhấn mạnh cách xử lý; 需要 + động từ/danh từ nói điều cần thiết; 先…再… sắp xếp các bước.",
-        "把…放在…: diễn tả đặt đồ vật ở đâu. Ví dụ: 请把钥匙放在桌子上。"
+        "把 + đồ vật + động từ + kết quả: nhấn mạnh xử lý đồ vật. Ví dụ: 请把门锁修好。(Hãy sửa khóa cửa cho tốt.)",
+        "需要 + danh từ/động từ: nói điều cần thiết. Ví dụ: 修理厨房需要一些时间。(Sửa bếp cần một chút thời gian.)",
+        "先…再…: sắp xếp thứ tự. Ví dụ: 先关水，再检查水管。(Khóa nước trước rồi kiểm tra ống.)"
       ],
       "vocabulary": [
         {
@@ -2446,9 +2446,9 @@
       "titleVi": "Công nghệ và liên lạc",
       "introduction": "Trao đổi về điện thoại, Internet và cách liên lạc.",
       "grammarNotes": [
-        "通过 + phương tiện chỉ cách thức; 只要…就… nói điều kiện cần thiết.",
-        "Giải thích thêm: 用 + công cụ + động từ nói phương tiện sử dụng; 如果…的话，就… nêu điều kiện; 除了…以外，还… bổ sung cách liên lạc.",
-        "先…再…: sắp xếp thao tác. Ví dụ: 先检查网络，再重新登录。"
+        "用 + công cụ + động từ: nói sử dụng phương tiện nào. Ví dụ: 我用手机联系客户。(Tôi dùng điện thoại liên lạc khách hàng.)",
+        "如果…的话，就…: nêu điều kiện giả định. Ví dụ: 如果网络不好的话，就发短信。(Nếu mạng không tốt thì gửi tin nhắn.)",
+        "除了…以外，还…: bổ sung cách liên lạc. Ví dụ: 除了电话以外，我还用邮件联系他。(Ngoài điện thoại tôi còn liên hệ bằng email.)"
       ],
       "vocabulary": [
         {
@@ -2649,9 +2649,9 @@
       "titleVi": "Sự kiện và hoạt động văn hóa",
       "introduction": "Nói về buổi biểu diễn, lễ hội và hoạt động cộng đồng.",
       "grammarNotes": [
-        "除了…以外，还… bổ sung; 一共 + số lượng nêu tổng số.",
-        "Giải thích thêm: 一边…一边… diễn tả hai hoạt động cùng lúc; 为了… nêu mục đích; 不但…而且… diễn tả không những…mà còn…",
-        "每当…就…: diễn tả hành động thường xảy ra mỗi khi có sự kiện. Ví dụ: 每当过节，我们就看表演。"
+        "为了…: nêu mục đích. Ví dụ: 为了了解传统文化，我们去博物馆。(Để tìm hiểu văn hóa truyền thống, chúng tôi đi bảo tàng.)",
+        "不但…而且…: không những…mà còn… Ví dụ: 节目不但有意思，而且很热闹。(Chương trình không những thú vị mà còn náo nhiệt.)",
+        "一边…一边…: hai hoạt động diễn ra đồng thời. Ví dụ: 大家一边吃饭，一边看表演。(Mọi người vừa ăn vừa xem biểu diễn.)"
       ],
       "vocabulary": [
         {
@@ -2852,9 +2852,9 @@
       "titleVi": "Miêu tả tính cách và ngoại hình",
       "introduction": "Mô tả con người bằng đặc điểm và cách ứng xử.",
       "grammarNotes": [
-        "看起来 + tính từ diễn tả ấn tượng; 对别人友好 diễn tả thái độ.",
-        "Giải thích thêm: 又…又… ghép hai đặc điểm; 虽然…但是… diễn tả tương phản; 跟…不一样 nói sự khác biệt.",
-        "看起来 + tính từ: nhận xét vẻ ngoài/ấn tượng. Ví dụ: 他看起来很认真。"
+        "又…又…: kết hợp hai đặc điểm. Ví dụ: 她又聪明又有耐心。(Cô ấy vừa thông minh vừa kiên nhẫn.)",
+        "虽然…但是…: dù…nhưng… Ví dụ: 他虽然很内向，但是很热情。(Dù hướng nội nhưng anh ấy rất nhiệt tình.)",
+        "跟…不一样: diễn tả sự khác biệt. Ví dụ: 我的性格跟姐姐不一样。(Tính cách tôi khác chị gái.)"
       ],
       "vocabulary": [
         {
@@ -3055,9 +3055,9 @@
       "titleVi": "Cảm xúc và giải quyết vấn đề",
       "introduction": "Nói rõ nguyên nhân cảm xúc và đề xuất cách xử lý.",
       "grammarNotes": [
-        "让 + người + động từ diễn tả khiến ai làm gì; 只好 diễn tả đành phải.",
-        "Giải thích thêm: 先…再… nêu thứ tự; 只要…就… nêu điều kiện đủ; 不是…而是… dùng để đính chính.",
-        "对…有帮助: nói có ích cho ai/việc gì. Ví dụ: 运动对身体有帮助。"
+        "先…再…: nêu thứ tự giải quyết vấn đề. Ví dụ: 我们先找原因，再想办法。(Chúng ta tìm nguyên nhân trước rồi nghĩ cách.)",
+        "只要…就…: chỉ cần A thì sẽ B. Ví dụ: 只要沟通，就能解决问题。(Chỉ cần giao tiếp là có thể giải quyết vấn đề.)",
+        "不是…而是…: đính chính, không phải A mà là B. Ví dụ: 他不是生气，而是有点儿担心。(Anh ấy không tức giận mà chỉ hơi lo.)"
       ],
       "vocabulary": [
         {
@@ -3258,9 +3258,9 @@
       "titleVi": "Môi trường và tiết kiệm",
       "introduction": "Nói về bảo vệ môi trường và thói quen tiết kiệm tài nguyên.",
       "grammarNotes": [
-        "为了 + mục đích; 越…越… diễn tả mức độ thay đổi tương ứng.",
-        "Giải thích thêm: 为了… nêu mục đích; 应该/不应该… đưa ra điều nên hoặc không nên làm; 越来越… mô tả sự thay đổi.",
-        "少/多 + động từ: khuyên giảm hoặc tăng một hành động. Ví dụ: 我们应该少用塑料袋。"
+        "为了…: nêu mục đích. Ví dụ: 为了保护环境，我们少用塑料袋。(Để bảo vệ môi trường, chúng ta dùng ít túi nhựa.)",
+        "应该/不应该 + động từ: nói nên/không nên làm gì. Ví dụ: 我们应该节约用水。(Chúng ta nên tiết kiệm nước.)",
+        "越来越…: diễn tả mức độ thay đổi. Ví dụ: 空气越来越干净了。(Không khí ngày càng sạch.)"
       ],
       "vocabulary": [
         {
@@ -3461,9 +3461,9 @@
       "titleVi": "Kế hoạch học và nghề nghiệp",
       "introduction": "Nói về mục tiêu dài hạn và lựa chọn nghề nghiệp.",
       "grammarNotes": [
-        "为了…而… nêu mục đích; 不但…而且… diễn tả hai ý tăng tiến.",
-        "Giải thích thêm: 对…有兴趣 diễn tả hứng thú; 如果…就… nêu điều kiện; 为了…要… kết nối mục tiêu với hành động cần làm.",
-        "一方面…另一方面…: trình bày hai mặt của vấn đề. Ví dụ: 这份工作一方面稳定，另一方面有发展机会。"
+        "对…有兴趣: có hứng thú với lĩnh vực. Ví dụ: 我对设计很有兴趣。(Tôi rất hứng thú với thiết kế.)",
+        "如果…就…: nêu điều kiện và kết quả. Ví dụ: 如果努力准备，就有机会通过面试。(Nếu chuẩn bị chăm chỉ thì có cơ hội qua phỏng vấn.)",
+        "为了…要…: kết nối mục tiêu với hành động. Ví dụ: 为了提高能力，我要积累经验。(Để nâng cao năng lực, tôi cần tích lũy kinh nghiệm.)"
       ],
       "vocabulary": [
         {
@@ -3664,9 +3664,9 @@
       "titleVi": "Ôn tập giao tiếp HSK 3",
       "introduction": "Tổng hợp kể chuyện, giải thích nguyên nhân, so sánh và nêu kế hoạch.",
       "grammarNotes": [
-        "Ôn tập liên kết câu: 虽然…但是…, 如果…就…, 一边…一边… và 把/被字句.",
-        "Giải thích thêm: 因为…所以… nêu nguyên nhân; 虽然…但是… diễn tả tương phản; 不但…而且… bổ sung thông tin nhấn mạnh.",
-        "比如…: đưa ra ví dụ minh họa. Ví dụ: 我喜欢很多运动，比如游泳和跑步。"
+        "因为…所以…: liên kết nguyên nhân và kết quả. Ví dụ: 因为下雨，所以活动改到室内。(Vì mưa nên hoạt động chuyển vào trong nhà.)",
+        "虽然…但是…: nêu ý tương phản. Ví dụ: 虽然路很远，但是风景很美。(Dù đường xa nhưng phong cảnh rất đẹp.)",
+        "不但…而且…: bổ sung thông tin nhấn mạnh. Ví dụ: 这家店不但便宜，而且服务很好。(Cửa hàng này không những rẻ mà phục vụ còn tốt.)"
       ],
       "vocabulary": [
         {
@@ -3867,9 +3867,9 @@
       "titleVi": "Họp nhóm và đưa ra quyết định",
       "introduction": "Tham gia thảo luận, nêu ý kiến và thống nhất quyết định trong nhóm.",
       "grammarNotes": [
-        "先…再… sắp xếp trình tự; 对…有意见 diễn tả có ý kiến về một việc; 决定 + động từ nêu quyết định làm gì.",
-        "Giải thích thêm: 首先…其次…最后… sắp xếp ý; 对…来说 nêu góc nhìn; 如果…就… đưa ra điều kiện và kết quả.",
-        "跟…商量: trao đổi/thảo luận với ai. Ví dụ: 我想跟同事商量一下计划。"
+        "首先…其次…最后…: sắp xếp các ý/bước. Ví dụ: 首先说明问题，其次提出建议，最后做决定。(Đầu tiên nêu vấn đề, tiếp theo đề xuất, cuối cùng quyết định.)",
+        "对…来说: nêu góc nhìn của ai. Ví dụ: 对我来说，时间很重要。(Đối với tôi, thời gian rất quan trọng.)",
+        "如果…就…: đưa ra điều kiện và kết quả. Ví dụ: 如果大家都同意，我们就开始。(Nếu mọi người đều đồng ý thì chúng ta bắt đầu.)"
       ],
       "vocabulary": [
         {

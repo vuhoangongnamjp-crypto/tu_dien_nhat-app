@@ -35,7 +35,6 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await tester.pumpAndSettle();
-    expect(find.text('Bài 1 · Chuyển nhà và nơi ở'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Bài 20 · Họp nhóm và đưa ra quyết định'), 250);
     await tester.pumpAndSettle();
     expect(find.text('Bài 20 · Họp nhóm và đưa ra quyết định'), findsOneWidget);

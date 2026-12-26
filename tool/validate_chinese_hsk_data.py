@@ -49,6 +49,10 @@ def validate_lesson(item, level):
                 fail(f"{item['id']}: Hanzi missing")
             if any(ch in TRADITIONAL for ch in word["hanzi"]):
                 fail(f"{item['id']}: possible Traditional character in Hans field")
+    if len({word["hanzi"] for word in item["vocabulary"]}) != len(item["vocabulary"]):
+        fail(f"{item['id']}: duplicate vocabulary item")
+    if any("undefined" in json.dumps(example, ensure_ascii=False) for example in item["examples"]):
+        fail(f"{item['id']}: unresolved placeholder in examples")
     for exercise in item["exercises"]:
         if not isinstance(exercise, dict) or set(exercise) != {"prompt","options","answerIndex"}:
             fail(f"{item['id']}: malformed exercise")
@@ -83,8 +87,8 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
-        if not 15 <= len(item["vocabulary"]) <= 20 or len(item["examples"]) < 4 or len(item["exercises"]) < 10:
-            fail(f"{item['id']}: expected 15-20 words, 4 examples and 10 exercises")
+        if len(item["vocabulary"]) != 20 or len(item["examples"]) < 4 or len(item["exercises"]) < 15:
+            fail(f"{item['id']}: expected 20 words, 4 examples and 15 exercises")
     hsk3 = read_json(ASSETS / "hsk3.json")
     if hsk3.get("level") != 3 or hsk3.get("script") != "Hans":
         fail("hsk3.json metadata mismatch")
@@ -95,7 +99,7 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
-        if not 15 <= len(item["vocabulary"]) <= 20 or len(item["examples"]) < 4 or len(item["exercises"]) < 10:
+        if len(item["vocabulary"]) != 20 or len(item["examples"]) < 4 or len(item["exercises"]) < 15:
             fail(f"{item['id']}: expected 20 words, 3-4 grammar structures, 4 examples and 15 exercises")
     hsk4 = read_json(ASSETS / "hsk4.json")
     if hsk4.get("level") != 4 or hsk4.get("script") != "Hans":
@@ -107,8 +111,8 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
-        if not 15 <= len(item["vocabulary"]) <= 20 or len(item["examples"]) < 4 or len(item["exercises"]) < 10:
-            fail(f"{item['id']}: expected 15-20 words, 4 examples and 10 exercises")
+        if len(item["vocabulary"]) != 20 or len(item["examples"]) < 4 or len(item["exercises"]) < 15:
+            fail(f"{item['id']}: expected 20 words, 4 examples and 15 exercises")
     for level in range(5, 7):
         data = read_json(ASSETS / f"hsk{level}.json")
         if data.get("level") != level or data.get("script") != "Hans":
@@ -141,9 +145,9 @@ def main():
         fail(f"expected 116 unique supplemental HSK 1-6 lesson IDs; got {len(ids)}")
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: HSK 1: 16 supplemental + 4 legacy lessons; all meet 20 words and 3-4 grammar structures")
-    print("PASS: 20 authored HSK 2 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 10+ exercises")
-    print("PASS: 20 authored HSK 3 lessons meet 15-20 words, 3-4 grammar structures, 4+ examples and 10+ exercises")
-    print("PASS: 20 authored HSK 4 lessons meet 15-20 words, 3-4 grammar structures, 4+ examples and 10+ exercises")
+    print("PASS: 20 authored HSK 2 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 15+ exercises")
+    print("PASS: 20 authored HSK 3 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 15+ exercises")
+    print("PASS: 20 authored HSK 4 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 15+ exercises")
     print("PASS: HSK 5-6: 40 lessons meet 25 words, 3-4 grammar structures, 4+ examples and 20+ exercises")
     print("PASS: legacy IDs zh-basic-01..04 and progress key preserved")
 

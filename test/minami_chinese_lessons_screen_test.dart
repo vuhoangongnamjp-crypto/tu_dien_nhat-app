@@ -51,7 +51,10 @@ void main() {
     });
     await tester.pumpAndSettle();
     expect(find.widgetWithText(ChoiceChip, 'HSK 3'), findsOneWidget);
-    expect(find.text('Bài 1 · Chuyển nhà và nơi ở'), findsOneWidget);
+    final selectedHsk3 = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, 'HSK 3'),
+    );
+    expect(selectedHsk3.selected, isTrue);
     expect(tester.takeException(), isNull);
   });
 

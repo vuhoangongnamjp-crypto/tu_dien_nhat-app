@@ -46,6 +46,10 @@ void main() {
     await tester.pumpWidget(const MaterialApp(
       home: MinamiChineseLessonsScreen(initialLevel: 3),
     ));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
     await tester.pumpAndSettle();
     expect(find.widgetWithText(ChoiceChip, 'HSK 3'), findsOneWidget);
     expect(find.text('Bài 1 · Chuyển nhà và nơi ở'), findsOneWidget);

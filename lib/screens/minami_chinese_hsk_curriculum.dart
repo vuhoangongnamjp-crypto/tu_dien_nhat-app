@@ -1,7 +1,7 @@
 part of 'minami_chinese_lessons_screen.dart';
 
 // Stable curriculum map: six HSK levels, twenty lesson slots per level.
-// This increment delivers all HSK 1 lessons; HSK 2-6 are roadmap-only.
+// Authored lesson data is loaded from the matching assets/chinese_hsk/hskN.json file.
 const Map<int, List<String>> _hskRoadmap = {
   1: ['Chào hỏi','Giới thiệu bản thân','Số đếm cơ bản','Gia đình','Quốc tịch và ngôn ngữ','Nghề nghiệp','Đồ ăn và thức uống','Ngày tháng và thời gian','Các ngày trong tuần','Trường học','Hoạt động thường ngày','Sở thích','Mua sắm và giá cả','Phương tiện đi lại','Thời tiết','Địa điểm và vị trí','Hỏi đường đơn giản','Sức khỏe cơ bản','Kế hoạch và lời mời','Ôn tập giao tiếp HSK 1'],
   2: ['Thói quen hằng ngày','Sinh hoạt gia đình','Ăn uống ngoài hàng','Mô tả ngoại hình','Tính cách và cảm xúc','Mùa và khí hậu','Du lịch và khách sạn','Phương tiện công cộng','Mua sắm quần áo','Sức khỏe và vận động','Học tập và công việc','Cuộc hẹn và lịch trình','So sánh đơn giản','Kinh nghiệm đã qua','Dự định tương lai','Yêu cầu và đề nghị','Khả năng và sở thích','Miêu tả nơi ở','Giao tiếp qua điện thoại','Ôn tập giao tiếp HSK 2'],

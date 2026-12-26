@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../cuoc_song_nhat_ban_section.dart';
 import '../social/japanese_social_hub.dart';
@@ -24,7 +27,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   int _selectedIndex = 0;
   bool _googleLoginLoading = false;
   bool _socialInitializationComplete = false;
-  bool _oauthReturnHandled = false;
+  StreamSubscription<AuthState>? _authSubscription;
 
   @override
   void initState() {
@@ -38,29 +41,44 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   Future<void> _prepareSocialAuth() async {
     await SupabaseSocialService.initialize();
     if (!mounted) return;
-    setState(() => _socialInitializationComplete = true);
-    _handleOAuthReturn();
+
+    final service = SupabaseSocialService.instance;
+    // Subscribe immediately after initialize. On recent supabase_flutter
+    // versions, a web OAuth callback is exchanged just after initialize
+    // completes, so currentSession can still be null at that exact moment.
+    _authSubscription = service.authStateChanges?.listen(
+      (authState) {
+        if (!mounted) return;
+        final hasSession =
+            authState.session != null || service.currentSession != null;
+
+        if (authState.event == AuthChangeEvent.signedIn && hasSession) {
+          final navigator = Navigator.of(context);
+          if (navigator.canPop()) {
+            navigator.popUntil((route) => route.isFirst);
+          }
+          if (mounted) setState(() => _selectedIndex = 0);
+          return;
+        }
+
+        // Rebuild the account button after initial session restoration,
+        // token refresh, sign-out, and other auth-state changes.
+        setState(() {});
+      },
+      onError: (Object error) {
+        debugPrint('MINAMI auth state stream error: $error');
+      },
+    );
+
+    if (mounted) {
+      setState(() => _socialInitializationComplete = true);
+    }
   }
 
-  void _handleOAuthReturn() {
-    if (_oauthReturnHandled || !mounted) return;
-    final uri = Uri.base;
-    if (uri.queryParameters['minami_social'] != '1') return;
-    _oauthReturnHandled = true;
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (SupabaseSocialService.instance.isLoggedIn) {
-        // OAuth is authentication only. Never push a profile/community route
-        // here: doing so changes browser history and can make Back appear to
-        // leave the signed-in session in an embedded SNS browser.
-        setState(() => _selectedIndex = 0);
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Bạn có thể đăng nhập để truy cập cộng đồng MINAMI.')),
-        );
-      }
-    });
+  @override
+  void dispose() {
+    _authSubscription?.cancel();
+    super.dispose();
   }
 
   Future<void> _continueWithGoogle() async {

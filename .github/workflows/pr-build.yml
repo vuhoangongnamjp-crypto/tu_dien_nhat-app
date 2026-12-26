@@ -47,6 +47,8 @@ jobs:
         run: flutter test test/japanese_search_ranker_test.dart
       - name: Test JLPT Dokkai level switching
         run: flutter test test/dokkai_screen_test.dart
+      - name: Test stable OAuth callback URL
+        run: flutter test test/minami_oauth_redirect_test.dart
       - name: Test Chinese dictionary screen
         run: flutter test test/minami_chinese_dictionary_screen_test.dart
       - name: Validate Chinese HSK lesson assets and legacy compatibility

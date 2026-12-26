@@ -137,12 +137,31 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
     super.dispose();
   }
 
+  void _returnToHome() {
+    if (!mounted) return;
+    // Rebuild the app at its home route without touching the Supabase session.
+    // This avoids browser/system Back restoring a stale profile or auth route.
+    Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = service.currentUser;
     final name = profile['display_name']?.toString() ?? user?.userMetadata?['full_name']?.toString() ?? 'Học viên MINAMI';
-    return Scaffold(
-      appBar: AppBar(title: const Text('Trang cá nhân')),
+    return WillPopScope(
+      onWillPop: () async {
+        _returnToHome();
+        return false;
+      },
+      child: Scaffold(
+      appBar: AppBar(
+        title: const Text('Trang cá nhân'),
+        leading: IconButton(
+          tooltip: 'Về trang chủ',
+          icon: const Icon(Icons.arrow_back),
+          onPressed: _returnToHome,
+        ),
+      ),
       body: ListView(children: [
         if (busy) const LinearProgressIndicator(),
         Stack(children: [
@@ -198,6 +217,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
           if (error != null) ...[Text(error!, style: const TextStyle(color: Colors.red)), TextButton(onPressed: busy ? null : load, child: const Text('Tải lại'))],
         ])),
       ]),
+      ),
     );
   }
 }

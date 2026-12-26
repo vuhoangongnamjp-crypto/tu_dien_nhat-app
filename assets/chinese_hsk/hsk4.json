@@ -10,7 +10,9 @@
       "titleVi": "Giao tiếp chuyên nghiệp",
       "introduction": "Trình bày quan điểm, phản hồi và trao đổi trong môi trường công việc.",
       "grammarNotes": [
-        "既然…就… nêu kết luận dựa trên tiền đề; 与其…不如… đưa ra lựa chọn tốt hơn."
+        "即使…也…: cho dù…vẫn… Ví dụ: 即使遇到困难，我们也要坚持。(Dù gặp khó khăn chúng ta vẫn phải kiên trì.)",
+        "不仅…而且…: không những…mà còn… Ví dụ: 这项措施不仅有效，而且容易执行。(Biện pháp này không những hiệu quả mà còn dễ thực hiện.)",
+        "与其…不如…: thay vì…chi bằng… Ví dụ: 与其抱怨，不如采取行动。(Thay vì phàn nàn, chi bằng hành động.)"
       ],
       "vocabulary": [
         {
@@ -37,6 +39,56 @@
           "hanzi": "效率",
           "pinyin": "xiàolǜ",
           "meaningVi": "hiệu suất"
+        },
+        {
+          "hanzi": "逐渐",
+          "pinyin": "zhújiàn",
+          "meaningVi": "dần dần"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
+        },
+        {
+          "hanzi": "采取",
+          "pinyin": "cǎiqǔ",
+          "meaningVi": "áp dụng/tiến hành"
+        },
+        {
+          "hanzi": "措施",
+          "pinyin": "cuòshī",
+          "meaningVi": "biện pháp"
+        },
+        {
+          "hanzi": "导致",
+          "pinyin": "dǎozhì",
+          "meaningVi": "dẫn đến"
+        },
+        {
+          "hanzi": "避免",
+          "pinyin": "bìmiǎn",
+          "meaningVi": "tránh"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "因此",
+          "pinyin": "yīncǐ",
+          "meaningVi": "do đó"
+        },
+        {
+          "hanzi": "尽管",
+          "pinyin": "jǐnguǎn",
+          "meaningVi": "mặc dù"
+        },
+        {
+          "hanzi": "然而",
+          "pinyin": "rán’ér",
+          "meaningVi": "tuy nhiên"
         }
       ],
       "examples": [
@@ -49,6 +101,16 @@
           "hanzi": "与其互相抱怨，不如一起解决问题。",
           "pinyin": "Yǔqí hùxiāng bàoyuàn, bùrú yìqǐ jiějué wèntí.",
           "meaningVi": "Thay vì phàn nàn lẫn nhau, chi bằng cùng giải quyết vấn đề."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -96,6 +158,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "反馈 có nghĩa là gì?",
+          "options": [
+            "phản hồi",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "态度 có nghĩa là gì?",
+          "options": [
+            "thái độ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "尊重 có nghĩa là gì?",
+          "options": [
+            "tôn trọng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "效率 có nghĩa là gì?",
+          "options": [
+            "hiệu suất",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "逐渐 có nghĩa là gì?",
+          "options": [
+            "dần dần",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -106,7 +213,9 @@
       "titleVi": "Giáo dục và tư duy phản biện",
       "introduction": "Phân tích quan điểm, phương pháp giảng dạy và kết quả học tập.",
       "grammarNotes": [
-        "不仅…而且… diễn tả tăng tiến; 无论…都… khái quát trong mọi điều kiện."
+        "既然…就…: đã…thì… Ví dụ: 既然决定了，就认真完成。(Đã quyết định thì hãy hoàn thành nghiêm túc.)",
+        "尽管…仍然…: mặc dù…vẫn… Ví dụ: 尽管过程复杂，我们仍然支持。(Dù quá trình phức tạp, chúng tôi vẫn ủng hộ.)",
+        "只有…才…: chỉ khi…mới… Ví dụ: 只有认真分析，才能得出结论。(Chỉ khi phân tích nghiêm túc mới có kết luận.)"
       ],
       "vocabulary": [
         {
@@ -133,6 +242,56 @@
           "hanzi": "独立",
           "pinyin": "dúlì",
           "meaningVi": "độc lập"
+        },
+        {
+          "hanzi": "因此",
+          "pinyin": "yīncǐ",
+          "meaningVi": "do đó"
+        },
+        {
+          "hanzi": "尽管",
+          "pinyin": "jǐnguǎn",
+          "meaningVi": "mặc dù"
+        },
+        {
+          "hanzi": "然而",
+          "pinyin": "rán’ér",
+          "meaningVi": "tuy nhiên"
+        },
+        {
+          "hanzi": "尤其",
+          "pinyin": "yóuqí",
+          "meaningVi": "đặc biệt là"
+        },
+        {
+          "hanzi": "无论",
+          "pinyin": "wúlùn",
+          "meaningVi": "bất kể"
+        },
+        {
+          "hanzi": "相反",
+          "pinyin": "xiāngfǎn",
+          "meaningVi": "ngược lại"
+        },
+        {
+          "hanzi": "现象",
+          "pinyin": "xiànxiàng",
+          "meaningVi": "hiện tượng"
+        },
+        {
+          "hanzi": "责任",
+          "pinyin": "zérèn",
+          "meaningVi": "trách nhiệm"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
         }
       ],
       "examples": [
@@ -145,6 +304,16 @@
           "hanzi": "无论遇到什么问题，都要独立思考。",
           "pinyin": "Wúlùn yùdào shénme wèntí, dōu yào dúlì sīkǎo.",
           "meaningVi": "Dù gặp vấn đề gì cũng cần suy nghĩ độc lập."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -192,6 +361,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "观点 có nghĩa là gì?",
+          "options": [
+            "quan điểm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "分析 có nghĩa là gì?",
+          "options": [
+            "phân tích",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "判断 có nghĩa là gì?",
+          "options": [
+            "phán đoán",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "独立 có nghĩa là gì?",
+          "options": [
+            "độc lập",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "因此 có nghĩa là gì?",
+          "options": [
+            "do đó",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -202,7 +416,9 @@
       "titleVi": "Quản lý dự án và tiến độ",
       "introduction": "Thảo luận mục tiêu, nguồn lực, rủi ro và thời hạn dự án.",
       "grammarNotes": [
-        "按照 + kế hoạch/quy tắc; 由于…因此… nối nguyên nhân với kết quả trang trọng."
+        "不仅…而且…: không những…mà còn… Ví dụ: 这项措施不仅有效，而且容易执行。(Biện pháp này không những hiệu quả mà còn dễ thực hiện.)",
+        "与其…不如…: thay vì…chi bằng… Ví dụ: 与其抱怨，不如采取行动。(Thay vì phàn nàn, chi bằng hành động.)",
+        "即使…也…: cho dù…vẫn… Ví dụ: 即使遇到困难，我们也要坚持。(Dù gặp khó khăn chúng ta vẫn phải kiên trì.)"
       ],
       "vocabulary": [
         {
@@ -229,6 +445,56 @@
           "hanzi": "期限",
           "pinyin": "qīxiàn",
           "meaningVi": "thời hạn"
+        },
+        {
+          "hanzi": "现象",
+          "pinyin": "xiànxiàng",
+          "meaningVi": "hiện tượng"
+        },
+        {
+          "hanzi": "责任",
+          "pinyin": "zérèn",
+          "meaningVi": "trách nhiệm"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "支持",
+          "pinyin": "zhīchí",
+          "meaningVi": "ủng hộ"
+        },
+        {
+          "hanzi": "反对",
+          "pinyin": "fǎnduì",
+          "meaningVi": "phản đối"
         }
       ],
       "examples": [
@@ -241,6 +507,16 @@
           "hanzi": "由于资源有限，因此需要调整进度。",
           "pinyin": "Yóuyú zīyuán yǒuxiàn, yīncǐ xūyào tiáozhěng jìndù.",
           "meaningVi": "Do nguồn lực có hạn nên cần điều chỉnh tiến độ."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -288,6 +564,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "进度 có nghĩa là gì?",
+          "options": [
+            "tiến độ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "资源 có nghĩa là gì?",
+          "options": [
+            "nguồn lực",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "风险 có nghĩa là gì?",
+          "options": [
+            "rủi ro",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "期限 có nghĩa là gì?",
+          "options": [
+            "thời hạn",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "现象 có nghĩa là gì?",
+          "options": [
+            "hiện tượng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -298,7 +619,9 @@
       "titleVi": "Tài chính cá nhân",
       "introduction": "Nói về ngân sách, tiết kiệm, chi tiêu và kế hoạch tài chính.",
       "grammarNotes": [
-        "把…用于… diễn tả phân bổ; 只有…才… nêu điều kiện cần."
+        "尽管…仍然…: mặc dù…vẫn… Ví dụ: 尽管过程复杂，我们仍然支持。(Dù quá trình phức tạp, chúng tôi vẫn ủng hộ.)",
+        "只有…才…: chỉ khi…mới… Ví dụ: 只有认真分析，才能得出结论。(Chỉ khi phân tích nghiêm túc mới có kết luận.)",
+        "既然…就…: đã…thì… Ví dụ: 既然决定了，就认真完成。(Đã quyết định thì hãy hoàn thành nghiêm túc.)"
       ],
       "vocabulary": [
         {
@@ -325,6 +648,56 @@
           "hanzi": "投资",
           "pinyin": "tóuzī",
           "meaningVi": "đầu tư"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "支持",
+          "pinyin": "zhīchí",
+          "meaningVi": "ủng hộ"
+        },
+        {
+          "hanzi": "反对",
+          "pinyin": "fǎnduì",
+          "meaningVi": "phản đối"
+        },
+        {
+          "hanzi": "证明",
+          "pinyin": "zhèngmíng",
+          "meaningVi": "chứng minh"
+        },
+        {
+          "hanzi": "讨论",
+          "pinyin": "tǎolùn",
+          "meaningVi": "thảo luận"
+        },
+        {
+          "hanzi": "建议",
+          "pinyin": "jiànyì",
+          "meaningVi": "đề xuất"
+        },
+        {
+          "hanzi": "有效",
+          "pinyin": "yǒuxiào",
+          "meaningVi": "hiệu quả"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "逐步",
+          "pinyin": "zhúbù",
+          "meaningVi": "từng bước"
+        },
+        {
+          "hanzi": "逐渐",
+          "pinyin": "zhújiàn",
+          "meaningVi": "dần dần"
         }
       ],
       "examples": [
@@ -337,6 +710,16 @@
           "hanzi": "只有做好预算，才能控制支出。",
           "pinyin": "Zhǐyǒu zuò hǎo yùsuàn, cái néng kòngzhì zhīchū.",
           "meaningVi": "Chỉ khi lập ngân sách tốt mới có thể kiểm soát chi tiêu."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -384,6 +767,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "支出 có nghĩa là gì?",
+          "options": [
+            "chi tiêu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "预算 có nghĩa là gì?",
+          "options": [
+            "ngân sách",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "存款 có nghĩa là gì?",
+          "options": [
+            "tiền tiết kiệm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "投资 có nghĩa là gì?",
+          "options": [
+            "đầu tư",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "安排 có nghĩa là gì?",
+          "options": [
+            "sắp xếp",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -394,7 +822,9 @@
       "titleVi": "Thương lượng và hợp đồng",
       "introduction": "Trao đổi điều khoản, trách nhiệm và xác nhận thỏa thuận.",
       "grammarNotes": [
-        "关于…方面 nêu phạm vi; 除非…否则… diễn tả điều kiện ngoại lệ."
+        "与其…不如…: thay vì…chi bằng… Ví dụ: 与其抱怨，不如采取行动。(Thay vì phàn nàn, chi bằng hành động.)",
+        "即使…也…: cho dù…vẫn… Ví dụ: 即使遇到困难，我们也要坚持。(Dù gặp khó khăn chúng ta vẫn phải kiên trì.)",
+        "不仅…而且…: không những…mà còn… Ví dụ: 这项措施不仅有效，而且容易执行。(Biện pháp này không những hiệu quả mà còn dễ thực hiện.)"
       ],
       "vocabulary": [
         {
@@ -421,6 +851,56 @@
           "hanzi": "签字",
           "pinyin": "qiānzì",
           "meaningVi": "ký tên"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "逐步",
+          "pinyin": "zhúbù",
+          "meaningVi": "từng bước"
+        },
+        {
+          "hanzi": "逐渐",
+          "pinyin": "zhújiàn",
+          "meaningVi": "dần dần"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
+        },
+        {
+          "hanzi": "采取",
+          "pinyin": "cǎiqǔ",
+          "meaningVi": "áp dụng/tiến hành"
+        },
+        {
+          "hanzi": "措施",
+          "pinyin": "cuòshī",
+          "meaningVi": "biện pháp"
+        },
+        {
+          "hanzi": "导致",
+          "pinyin": "dǎozhì",
+          "meaningVi": "dẫn đến"
+        },
+        {
+          "hanzi": "避免",
+          "pinyin": "bìmiǎn",
+          "meaningVi": "tránh"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "因此",
+          "pinyin": "yīncǐ",
+          "meaningVi": "do đó"
         }
       ],
       "examples": [
@@ -433,6 +913,16 @@
           "hanzi": "签字以前，必须仔细阅读合同。",
           "pinyin": "Qiānzì yǐqián, bìxū zǐxì yuèdú hétong.",
           "meaningVi": "Trước khi ký, nhất định phải đọc kỹ hợp đồng."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -480,6 +970,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "条款 có nghĩa là gì?",
+          "options": [
+            "điều khoản",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "协商 có nghĩa là gì?",
+          "options": [
+            "thương lượng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "责任 có nghĩa là gì?",
+          "options": [
+            "trách nhiệm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "签字 có nghĩa là gì?",
+          "options": [
+            "ký tên",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "适应 có nghĩa là gì?",
+          "options": [
+            "thích nghi",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -490,7 +1025,9 @@
       "titleVi": "Du lịch văn hóa",
       "introduction": "Giới thiệu di tích, phong tục và trải nghiệm văn hóa địa phương.",
       "grammarNotes": [
-        "被称为… giới thiệu tên gọi; 不仅…还… bổ sung thông tin."
+        "只有…才…: chỉ khi…mới… Ví dụ: 只有认真分析，才能得出结论。(Chỉ khi phân tích nghiêm túc mới có kết luận.)",
+        "既然…就…: đã…thì… Ví dụ: 既然决定了，就认真完成。(Đã quyết định thì hãy hoàn thành nghiêm túc.)",
+        "尽管…仍然…: mặc dù…vẫn… Ví dụ: 尽管过程复杂，我们仍然支持。(Dù quá trình phức tạp, chúng tôi vẫn ủng hộ.)"
       ],
       "vocabulary": [
         {
@@ -517,6 +1054,56 @@
           "hanzi": "象征",
           "pinyin": "xiàngzhēng",
           "meaningVi": "biểu tượng"
+        },
+        {
+          "hanzi": "避免",
+          "pinyin": "bìmiǎn",
+          "meaningVi": "tránh"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "因此",
+          "pinyin": "yīncǐ",
+          "meaningVi": "do đó"
+        },
+        {
+          "hanzi": "尽管",
+          "pinyin": "jǐnguǎn",
+          "meaningVi": "mặc dù"
+        },
+        {
+          "hanzi": "然而",
+          "pinyin": "rán’ér",
+          "meaningVi": "tuy nhiên"
+        },
+        {
+          "hanzi": "尤其",
+          "pinyin": "yóuqí",
+          "meaningVi": "đặc biệt là"
+        },
+        {
+          "hanzi": "无论",
+          "pinyin": "wúlùn",
+          "meaningVi": "bất kể"
+        },
+        {
+          "hanzi": "相反",
+          "pinyin": "xiāngfǎn",
+          "meaningVi": "ngược lại"
+        },
+        {
+          "hanzi": "观点",
+          "pinyin": "guāndiǎn",
+          "meaningVi": "quan điểm"
+        },
+        {
+          "hanzi": "现象",
+          "pinyin": "xiànxiàng",
+          "meaningVi": "hiện tượng"
         }
       ],
       "examples": [
@@ -529,6 +1116,16 @@
           "hanzi": "春节不仅是节日，还象征着团圆。",
           "pinyin": "Chūnjié bùjǐn shì jiérì, hái xiàngzhēngzhe tuányuán.",
           "meaningVi": "Tết Xuân không chỉ là ngày lễ mà còn tượng trưng cho đoàn tụ."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -576,6 +1173,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "传统 có nghĩa là gì?",
+          "options": [
+            "truyền thống",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "遗产 có nghĩa là gì?",
+          "options": [
+            "di sản",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "风俗 có nghĩa là gì?",
+          "options": [
+            "phong tục",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "象征 có nghĩa là gì?",
+          "options": [
+            "biểu tượng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "避免 có nghĩa là gì?",
+          "options": [
+            "tránh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -586,7 +1228,9 @@
       "titleVi": "Truyền thông và thông tin",
       "introduction": "Đánh giá nguồn tin, tiêu đề và độ tin cậy của nội dung.",
       "grammarNotes": [
-        "据…报道 dẫn nguồn tin; 以免 + kết quả không mong muốn."
+        "即使…也…: cho dù…vẫn… Ví dụ: 即使遇到困难，我们也要坚持。(Dù gặp khó khăn chúng ta vẫn phải kiên trì.)",
+        "不仅…而且…: không những…mà còn… Ví dụ: 这项措施不仅有效，而且容易执行。(Biện pháp này không những hiệu quả mà còn dễ thực hiện.)",
+        "与其…不如…: thay vì…chi bằng… Ví dụ: 与其抱怨，不如采取行动。(Thay vì phàn nàn, chi bằng hành động.)"
       ],
       "vocabulary": [
         {
@@ -613,6 +1257,56 @@
           "hanzi": "传播",
           "pinyin": "chuánbō",
           "meaningVi": "lan truyền"
+        },
+        {
+          "hanzi": "相反",
+          "pinyin": "xiāngfǎn",
+          "meaningVi": "ngược lại"
+        },
+        {
+          "hanzi": "观点",
+          "pinyin": "guāndiǎn",
+          "meaningVi": "quan điểm"
+        },
+        {
+          "hanzi": "现象",
+          "pinyin": "xiànxiàng",
+          "meaningVi": "hiện tượng"
+        },
+        {
+          "hanzi": "责任",
+          "pinyin": "zérèn",
+          "meaningVi": "trách nhiệm"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
         }
       ],
       "examples": [
@@ -625,6 +1319,16 @@
           "hanzi": "转发以前应该核实内容，以免传播错误信息。",
           "pinyin": "Zhuǎnfā yǐqián yīnggāi héshí nèiróng, yǐmiǎn chuánbō cuòwù xìnxī.",
           "meaningVi": "Trước khi chia sẻ nên xác minh nội dung để tránh lan truyền tin sai."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -672,6 +1376,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "报道 có nghĩa là gì?",
+          "options": [
+            "đưa tin",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "消息 có nghĩa là gì?",
+          "options": [
+            "tin tức",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "可靠 có nghĩa là gì?",
+          "options": [
+            "đáng tin cậy",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "传播 có nghĩa là gì?",
+          "options": [
+            "lan truyền",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "相反 có nghĩa là gì?",
+          "options": [
+            "ngược lại",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -682,7 +1431,9 @@
       "titleVi": "Môi trường và phát triển bền vững",
       "introduction": "Phân tích ô nhiễm, tài nguyên và trách nhiệm bảo vệ môi trường.",
       "grammarNotes": [
-        "随着… diễn tả thay đổi theo; 采取措施 nghĩa là áp dụng biện pháp."
+        "既然…就…: đã…thì… Ví dụ: 既然决定了，就认真完成。(Đã quyết định thì hãy hoàn thành nghiêm túc.)",
+        "尽管…仍然…: mặc dù…vẫn… Ví dụ: 尽管过程复杂，我们仍然支持。(Dù quá trình phức tạp, chúng tôi vẫn ủng hộ.)",
+        "只有…才…: chỉ khi…mới… Ví dụ: 只有认真分析，才能得出结论。(Chỉ khi phân tích nghiêm túc mới có kết luận.)"
       ],
       "vocabulary": [
         {
@@ -709,6 +1460,56 @@
           "hanzi": "措施",
           "pinyin": "cuòshī",
           "meaningVi": "biện pháp"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "支持",
+          "pinyin": "zhīchí",
+          "meaningVi": "ủng hộ"
+        },
+        {
+          "hanzi": "反对",
+          "pinyin": "fǎnduì",
+          "meaningVi": "phản đối"
+        },
+        {
+          "hanzi": "证明",
+          "pinyin": "zhèngmíng",
+          "meaningVi": "chứng minh"
+        },
+        {
+          "hanzi": "讨论",
+          "pinyin": "tǎolùn",
+          "meaningVi": "thảo luận"
+        },
+        {
+          "hanzi": "建议",
+          "pinyin": "jiànyì",
+          "meaningVi": "đề xuất"
+        },
+        {
+          "hanzi": "有效",
+          "pinyin": "yǒuxiào",
+          "meaningVi": "hiệu quả"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
         }
       ],
       "examples": [
@@ -721,6 +1522,16 @@
           "hanzi": "政府采取措施减少空气污染。",
           "pinyin": "Zhèngfǔ cǎiqǔ cuòshī jiǎnshǎo kōngqì wūrǎn.",
           "meaningVi": "Chính phủ áp dụng biện pháp giảm ô nhiễm không khí."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -768,6 +1579,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "能源 có nghĩa là gì?",
+          "options": [
+            "năng lượng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "资源 có nghĩa là gì?",
+          "options": [
+            "tài nguyên",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "可持续 có nghĩa là gì?",
+          "options": [
+            "bền vững",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "措施 có nghĩa là gì?",
+          "options": [
+            "biện pháp",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "原因 có nghĩa là gì?",
+          "options": [
+            "nguyên nhân",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -778,7 +1634,9 @@
       "titleVi": "Khoa học và đổi mới",
       "introduction": "Trình bày phát minh, nghiên cứu và ứng dụng công nghệ.",
       "grammarNotes": [
-        "通过…实现… nói phương tiện đạt mục tiêu; 一旦…就… chỉ hệ quả khi điều kiện xảy ra."
+        "不仅…而且…: không những…mà còn… Ví dụ: 这项措施不仅有效，而且容易执行。(Biện pháp này không những hiệu quả mà còn dễ thực hiện.)",
+        "与其…不如…: thay vì…chi bằng… Ví dụ: 与其抱怨，不如采取行动。(Thay vì phàn nàn, chi bằng hành động.)",
+        "即使…也…: cho dù…vẫn… Ví dụ: 即使遇到困难，我们也要坚持。(Dù gặp khó khăn chúng ta vẫn phải kiên trì.)"
       ],
       "vocabulary": [
         {
@@ -805,6 +1663,56 @@
           "hanzi": "应用",
           "pinyin": "yìngyòng",
           "meaningVi": "ứng dụng"
+        },
+        {
+          "hanzi": "建议",
+          "pinyin": "jiànyì",
+          "meaningVi": "đề xuất"
+        },
+        {
+          "hanzi": "有效",
+          "pinyin": "yǒuxiào",
+          "meaningVi": "hiệu quả"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "逐步",
+          "pinyin": "zhúbù",
+          "meaningVi": "từng bước"
+        },
+        {
+          "hanzi": "逐渐",
+          "pinyin": "zhújiàn",
+          "meaningVi": "dần dần"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
+        },
+        {
+          "hanzi": "采取",
+          "pinyin": "cǎiqǔ",
+          "meaningVi": "áp dụng/tiến hành"
+        },
+        {
+          "hanzi": "措施",
+          "pinyin": "cuòshī",
+          "meaningVi": "biện pháp"
+        },
+        {
+          "hanzi": "导致",
+          "pinyin": "dǎozhì",
+          "meaningVi": "dẫn đến"
+        },
+        {
+          "hanzi": "避免",
+          "pinyin": "bìmiǎn",
+          "meaningVi": "tránh"
         }
       ],
       "examples": [
@@ -817,6 +1725,16 @@
           "hanzi": "研究人员通过实验验证了这个想法。",
           "pinyin": "Yánjiū rényuán tōngguò shíyàn yànzhèng le zhège xiǎngfǎ.",
           "meaningVi": "Các nhà nghiên cứu đã kiểm chứng ý tưởng này qua thí nghiệm."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -864,6 +1782,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "发明 có nghĩa là gì?",
+          "options": [
+            "phát minh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "研究 có nghĩa là gì?",
+          "options": [
+            "nghiên cứu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "实验 có nghĩa là gì?",
+          "options": [
+            "thí nghiệm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "应用 có nghĩa là gì?",
+          "options": [
+            "ứng dụng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "建议 có nghĩa là gì?",
+          "options": [
+            "đề xuất",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -874,7 +1837,9 @@
       "titleVi": "Sức khỏe tinh thần và cân bằng",
       "introduction": "Nói về áp lực, cảm xúc và cách duy trì cân bằng cuộc sống.",
       "grammarNotes": [
-        "即使…也… diễn tả nhượng bộ; 适当地 + động từ nói mức độ phù hợp."
+        "尽管…仍然…: mặc dù…vẫn… Ví dụ: 尽管过程复杂，我们仍然支持。(Dù quá trình phức tạp, chúng tôi vẫn ủng hộ.)",
+        "只有…才…: chỉ khi…mới… Ví dụ: 只有认真分析，才能得出结论。(Chỉ khi phân tích nghiêm túc mới có kết luận.)",
+        "既然…就…: đã…thì… Ví dụ: 既然决定了，就认真完成。(Đã quyết định thì hãy hoàn thành nghiêm túc.)"
       ],
       "vocabulary": [
         {
@@ -901,6 +1866,56 @@
           "hanzi": "心理",
           "pinyin": "xīnlǐ",
           "meaningVi": "tâm lý"
+        },
+        {
+          "hanzi": "措施",
+          "pinyin": "cuòshī",
+          "meaningVi": "biện pháp"
+        },
+        {
+          "hanzi": "导致",
+          "pinyin": "dǎozhì",
+          "meaningVi": "dẫn đến"
+        },
+        {
+          "hanzi": "避免",
+          "pinyin": "bìmiǎn",
+          "meaningVi": "tránh"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "因此",
+          "pinyin": "yīncǐ",
+          "meaningVi": "do đó"
+        },
+        {
+          "hanzi": "尽管",
+          "pinyin": "jǐnguǎn",
+          "meaningVi": "mặc dù"
+        },
+        {
+          "hanzi": "然而",
+          "pinyin": "rán’ér",
+          "meaningVi": "tuy nhiên"
+        },
+        {
+          "hanzi": "尤其",
+          "pinyin": "yóuqí",
+          "meaningVi": "đặc biệt là"
+        },
+        {
+          "hanzi": "无论",
+          "pinyin": "wúlùn",
+          "meaningVi": "bất kể"
+        },
+        {
+          "hanzi": "相反",
+          "pinyin": "xiāngfǎn",
+          "meaningVi": "ngược lại"
         }
       ],
       "examples": [
@@ -913,6 +1928,16 @@
           "hanzi": "即使工作很忙，也要注意心理健康。",
           "pinyin": "Jíshǐ gōngzuò hěn máng, yě yào zhùyì xīnlǐ jiànkāng.",
           "meaningVi": "Dù công việc bận rộn cũng cần chú ý sức khỏe tinh thần."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -960,6 +1985,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "情绪 có nghĩa là gì?",
+          "options": [
+            "cảm xúc",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "放松 có nghĩa là gì?",
+          "options": [
+            "thư giãn",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "平衡 có nghĩa là gì?",
+          "options": [
+            "cân bằng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "心理 có nghĩa là gì?",
+          "options": [
+            "tâm lý",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "措施 có nghĩa là gì?",
+          "options": [
+            "biện pháp",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -970,7 +2040,9 @@
       "titleVi": "Quan hệ xã hội và ứng xử",
       "introduction": "Giải quyết bất đồng, giữ phép lịch sự và xây dựng lòng tin.",
       "grammarNotes": [
-        "既…又… nối hai đặc điểm; 换句话说 dùng để diễn đạt lại."
+        "与其…不如…: thay vì…chi bằng… Ví dụ: 与其抱怨，不如采取行动。(Thay vì phàn nàn, chi bằng hành động.)",
+        "即使…也…: cho dù…vẫn… Ví dụ: 即使遇到困难，我们也要坚持。(Dù gặp khó khăn chúng ta vẫn phải kiên trì.)",
+        "不仅…而且…: không những…mà còn… Ví dụ: 这项措施不仅有效，而且容易执行。(Biện pháp này không những hiệu quả mà còn dễ thực hiện.)"
       ],
       "vocabulary": [
         {
@@ -997,6 +2069,56 @@
           "hanzi": "理解",
           "pinyin": "lǐjiě",
           "meaningVi": "thấu hiểu"
+        },
+        {
+          "hanzi": "尤其",
+          "pinyin": "yóuqí",
+          "meaningVi": "đặc biệt là"
+        },
+        {
+          "hanzi": "无论",
+          "pinyin": "wúlùn",
+          "meaningVi": "bất kể"
+        },
+        {
+          "hanzi": "相反",
+          "pinyin": "xiāngfǎn",
+          "meaningVi": "ngược lại"
+        },
+        {
+          "hanzi": "观点",
+          "pinyin": "guāndiǎn",
+          "meaningVi": "quan điểm"
+        },
+        {
+          "hanzi": "现象",
+          "pinyin": "xiànxiàng",
+          "meaningVi": "hiện tượng"
+        },
+        {
+          "hanzi": "责任",
+          "pinyin": "zérèn",
+          "meaningVi": "trách nhiệm"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
         }
       ],
       "examples": [
@@ -1009,6 +2131,16 @@
           "hanzi": "建立信任既需要时间，也需要行动。",
           "pinyin": "Jiànlì xìnrèn jì xūyào shíjiān, yě xūyào xíngdòng.",
           "meaningVi": "Xây dựng lòng tin vừa cần thời gian vừa cần hành động."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -1056,6 +2188,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "误会 có nghĩa là gì?",
+          "options": [
+            "hiểu lầm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "礼貌 có nghĩa là gì?",
+          "options": [
+            "lịch sự",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "矛盾 có nghĩa là gì?",
+          "options": [
+            "mâu thuẫn",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "理解 có nghĩa là gì?",
+          "options": [
+            "thấu hiểu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "尤其 có nghĩa là gì?",
+          "options": [
+            "đặc biệt là",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1066,7 +2243,9 @@
       "titleVi": "Pháp luật và quy định",
       "introduction": "Hiểu quy định, quyền lợi và nghĩa vụ trong đời sống.",
       "grammarNotes": [
-        "根据…规定 nêu căn cứ; 有权/有义务 + động từ nêu quyền/nghĩa vụ."
+        "只有…才…: chỉ khi…mới… Ví dụ: 只有认真分析，才能得出结论。(Chỉ khi phân tích nghiêm túc mới có kết luận.)",
+        "既然…就…: đã…thì… Ví dụ: 既然决定了，就认真完成。(Đã quyết định thì hãy hoàn thành nghiêm túc.)",
+        "尽管…仍然…: mặc dù…vẫn… Ví dụ: 尽管过程复杂，我们仍然支持。(Dù quá trình phức tạp, chúng tôi vẫn ủng hộ.)"
       ],
       "vocabulary": [
         {
@@ -1093,6 +2272,56 @@
           "hanzi": "遵守",
           "pinyin": "zūnshǒu",
           "meaningVi": "tuân thủ"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "支持",
+          "pinyin": "zhīchí",
+          "meaningVi": "ủng hộ"
+        },
+        {
+          "hanzi": "反对",
+          "pinyin": "fǎnduì",
+          "meaningVi": "phản đối"
+        },
+        {
+          "hanzi": "证明",
+          "pinyin": "zhèngmíng",
+          "meaningVi": "chứng minh"
+        },
+        {
+          "hanzi": "讨论",
+          "pinyin": "tǎolùn",
+          "meaningVi": "thảo luận"
+        },
+        {
+          "hanzi": "建议",
+          "pinyin": "jiànyì",
+          "meaningVi": "đề xuất"
         }
       ],
       "examples": [
@@ -1105,6 +2334,16 @@
           "hanzi": "消费者有权了解商品的信息。",
           "pinyin": "Xiāofèizhě yǒu quán liǎojiě shāngpǐn de xìnxī.",
           "meaningVi": "Người tiêu dùng có quyền tìm hiểu thông tin sản phẩm."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -1152,6 +2391,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "规定 có nghĩa là gì?",
+          "options": [
+            "quy định",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "权利 có nghĩa là gì?",
+          "options": [
+            "quyền lợi",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "义务 có nghĩa là gì?",
+          "options": [
+            "nghĩa vụ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "遵守 có nghĩa là gì?",
+          "options": [
+            "tuân thủ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "过程 có nghĩa là gì?",
+          "options": [
+            "quá trình",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1162,7 +2446,9 @@
       "titleVi": "Dịch vụ khách hàng và khiếu nại",
       "introduction": "Trình bày vấn đề, yêu cầu hỗ trợ và xử lý khiếu nại.",
       "grammarNotes": [
-        "麻烦 + người + động từ nhờ giúp; 对此表示歉意 là cách xin lỗi trang trọng."
+        "即使…也…: cho dù…vẫn… Ví dụ: 即使遇到困难，我们也要坚持。(Dù gặp khó khăn chúng ta vẫn phải kiên trì.)",
+        "不仅…而且…: không những…mà còn… Ví dụ: 这项措施不仅有效，而且容易执行。(Biện pháp này không những hiệu quả mà còn dễ thực hiện.)",
+        "与其…不如…: thay vì…chi bằng… Ví dụ: 与其抱怨，不如采取行动。(Thay vì phàn nàn, chi bằng hành động.)"
       ],
       "vocabulary": [
         {
@@ -1189,6 +2475,56 @@
           "hanzi": "赔偿",
           "pinyin": "péicháng",
           "meaningVi": "bồi thường"
+        },
+        {
+          "hanzi": "证明",
+          "pinyin": "zhèngmíng",
+          "meaningVi": "chứng minh"
+        },
+        {
+          "hanzi": "讨论",
+          "pinyin": "tǎolùn",
+          "meaningVi": "thảo luận"
+        },
+        {
+          "hanzi": "建议",
+          "pinyin": "jiànyì",
+          "meaningVi": "đề xuất"
+        },
+        {
+          "hanzi": "有效",
+          "pinyin": "yǒuxiào",
+          "meaningVi": "hiệu quả"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "逐步",
+          "pinyin": "zhúbù",
+          "meaningVi": "từng bước"
+        },
+        {
+          "hanzi": "逐渐",
+          "pinyin": "zhújiàn",
+          "meaningVi": "dần dần"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
+        },
+        {
+          "hanzi": "采取",
+          "pinyin": "cǎiqǔ",
+          "meaningVi": "áp dụng/tiến hành"
+        },
+        {
+          "hanzi": "措施",
+          "pinyin": "cuòshī",
+          "meaningVi": "biện pháp"
         }
       ],
       "examples": [
@@ -1201,6 +2537,16 @@
           "hanzi": "对于给您带来的不便，我们深表歉意。",
           "pinyin": "Duìyú gěi nín dàilái de búbiàn, wǒmen shēn biǎo qiànyì.",
           "meaningVi": "Chúng tôi chân thành xin lỗi vì sự bất tiện đã gây ra cho quý khách."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -1248,6 +2594,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "处理 có nghĩa là gì?",
+          "options": [
+            "xử lý",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "客户 có nghĩa là gì?",
+          "options": [
+            "khách hàng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "满意 có nghĩa là gì?",
+          "options": [
+            "hài lòng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "赔偿 có nghĩa là gì?",
+          "options": [
+            "bồi thường",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "证明 có nghĩa là gì?",
+          "options": [
+            "chứng minh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1258,7 +2649,9 @@
       "titleVi": "Văn hóa làm việc và lãnh đạo",
       "introduction": "Thảo luận phong cách lãnh đạo, hợp tác và trách nhiệm nhóm.",
       "grammarNotes": [
-        "由…负责 nêu người chịu trách nhiệm; 关键在于… nhấn mạnh điểm cốt lõi."
+        "既然…就…: đã…thì… Ví dụ: 既然决定了，就认真完成。(Đã quyết định thì hãy hoàn thành nghiêm túc.)",
+        "尽管…仍然…: mặc dù…vẫn… Ví dụ: 尽管过程复杂，我们仍然支持。(Dù quá trình phức tạp, chúng tôi vẫn ủng hộ.)",
+        "只有…才…: chỉ khi…mới… Ví dụ: 只有认真分析，才能得出结论。(Chỉ khi phân tích nghiêm túc mới có kết luận.)"
       ],
       "vocabulary": [
         {
@@ -1285,6 +2678,56 @@
           "hanzi": "协调",
           "pinyin": "xiétiáo",
           "meaningVi": "điều phối"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
+        },
+        {
+          "hanzi": "采取",
+          "pinyin": "cǎiqǔ",
+          "meaningVi": "áp dụng/tiến hành"
+        },
+        {
+          "hanzi": "措施",
+          "pinyin": "cuòshī",
+          "meaningVi": "biện pháp"
+        },
+        {
+          "hanzi": "导致",
+          "pinyin": "dǎozhì",
+          "meaningVi": "dẫn đến"
+        },
+        {
+          "hanzi": "避免",
+          "pinyin": "bìmiǎn",
+          "meaningVi": "tránh"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "因此",
+          "pinyin": "yīncǐ",
+          "meaningVi": "do đó"
+        },
+        {
+          "hanzi": "尽管",
+          "pinyin": "jǐnguǎn",
+          "meaningVi": "mặc dù"
+        },
+        {
+          "hanzi": "然而",
+          "pinyin": "rán’ér",
+          "meaningVi": "tuy nhiên"
+        },
+        {
+          "hanzi": "尤其",
+          "pinyin": "yóuqí",
+          "meaningVi": "đặc biệt là"
         }
       ],
       "examples": [
@@ -1297,6 +2740,16 @@
           "hanzi": "团队合作的关键在于互相信任。",
           "pinyin": "Tuánduì hézuò de guānjiàn zàiyú hùxiāng xìnrèn.",
           "meaningVi": "Điểm cốt yếu của hợp tác nhóm là tin tưởng lẫn nhau."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -1344,6 +2797,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "合作 có nghĩa là gì?",
+          "options": [
+            "hợp tác",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "团队 có nghĩa là gì?",
+          "options": [
+            "đội nhóm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "分配 có nghĩa là gì?",
+          "options": [
+            "phân công",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "协调 có nghĩa là gì?",
+          "options": [
+            "điều phối",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "改善 có nghĩa là gì?",
+          "options": [
+            "cải thiện",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1354,7 +2852,9 @@
       "titleVi": "Kinh tế và thị trường",
       "introduction": "Mô tả cung cầu, giá cả và xu hướng thị trường.",
       "grammarNotes": [
-        "随着…增加/下降 diễn tả xu hướng; 相比之下 dùng để đối chiếu."
+        "不仅…而且…: không những…mà còn… Ví dụ: 这项措施不仅有效，而且容易执行。(Biện pháp này không những hiệu quả mà còn dễ thực hiện.)",
+        "与其…不如…: thay vì…chi bằng… Ví dụ: 与其抱怨，不如采取行动。(Thay vì phàn nàn, chi bằng hành động.)",
+        "即使…也…: cho dù…vẫn… Ví dụ: 即使遇到困难，我们也要坚持。(Dù gặp khó khăn chúng ta vẫn phải kiên trì.)"
       ],
       "vocabulary": [
         {
@@ -1381,6 +2881,56 @@
           "hanzi": "趋势",
           "pinyin": "qūshì",
           "meaningVi": "xu hướng"
+        },
+        {
+          "hanzi": "尽管",
+          "pinyin": "jǐnguǎn",
+          "meaningVi": "mặc dù"
+        },
+        {
+          "hanzi": "然而",
+          "pinyin": "rán’ér",
+          "meaningVi": "tuy nhiên"
+        },
+        {
+          "hanzi": "尤其",
+          "pinyin": "yóuqí",
+          "meaningVi": "đặc biệt là"
+        },
+        {
+          "hanzi": "无论",
+          "pinyin": "wúlùn",
+          "meaningVi": "bất kể"
+        },
+        {
+          "hanzi": "相反",
+          "pinyin": "xiāngfǎn",
+          "meaningVi": "ngược lại"
+        },
+        {
+          "hanzi": "观点",
+          "pinyin": "guāndiǎn",
+          "meaningVi": "quan điểm"
+        },
+        {
+          "hanzi": "现象",
+          "pinyin": "xiànxiàng",
+          "meaningVi": "hiện tượng"
+        },
+        {
+          "hanzi": "责任",
+          "pinyin": "zérèn",
+          "meaningVi": "trách nhiệm"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
         }
       ],
       "examples": [
@@ -1393,6 +2943,16 @@
           "hanzi": "相比之下，这种产品价格更稳定。",
           "pinyin": "Xiāngbǐ zhī xià, zhè zhǒng chǎnpǐn jiàgé gèng wěndìng.",
           "meaningVi": "So với loại kia, giá sản phẩm này ổn định hơn."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -1440,6 +3000,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "市场 có nghĩa là gì?",
+          "options": [
+            "thị trường",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "需求 có nghĩa là gì?",
+          "options": [
+            "nhu cầu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "供应 có nghĩa là gì?",
+          "options": [
+            "cung ứng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "趋势 có nghĩa là gì?",
+          "options": [
+            "xu hướng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "尽管 có nghĩa là gì?",
+          "options": [
+            "mặc dù",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1450,7 +3055,9 @@
       "titleVi": "Sáng tạo và giải quyết vấn đề",
       "introduction": "Đề xuất ý tưởng, thử nghiệm phương án và đánh giá kết quả.",
       "grammarNotes": [
-        "与其…不如… đưa lựa chọn; 经过…之后 nêu quá trình dẫn đến kết quả."
+        "尽管…仍然…: mặc dù…vẫn… Ví dụ: 尽管过程复杂，我们仍然支持。(Dù quá trình phức tạp, chúng tôi vẫn ủng hộ.)",
+        "只有…才…: chỉ khi…mới… Ví dụ: 只有认真分析，才能得出结论。(Chỉ khi phân tích nghiêm túc mới có kết luận.)",
+        "既然…就…: đã…thì… Ví dụ: 既然决定了，就认真完成。(Đã quyết định thì hãy hoàn thành nghiêm túc.)"
       ],
       "vocabulary": [
         {
@@ -1477,6 +3084,56 @@
           "hanzi": "效果",
           "pinyin": "xiàoguǒ",
           "meaningVi": "hiệu quả"
+        },
+        {
+          "hanzi": "责任",
+          "pinyin": "zérèn",
+          "meaningVi": "trách nhiệm"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "支持",
+          "pinyin": "zhīchí",
+          "meaningVi": "ủng hộ"
+        },
+        {
+          "hanzi": "反对",
+          "pinyin": "fǎnduì",
+          "meaningVi": "phản đối"
+        },
+        {
+          "hanzi": "证明",
+          "pinyin": "zhèngmíng",
+          "meaningVi": "chứng minh"
         }
       ],
       "examples": [
@@ -1489,6 +3146,16 @@
           "hanzi": "经过多次尝试，效果终于改善了。",
           "pinyin": "Jīngguò duō cì chángshì, xiàoguǒ zhōngyú gǎishàn le.",
           "meaningVi": "Sau nhiều lần thử, hiệu quả cuối cùng đã được cải thiện."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -1536,6 +3203,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "方案 có nghĩa là gì?",
+          "options": [
+            "phương án",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "尝试 có nghĩa là gì?",
+          "options": [
+            "thử",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "改进 có nghĩa là gì?",
+          "options": [
+            "cải tiến",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "效果 có nghĩa là gì?",
+          "options": [
+            "hiệu quả",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "责任 có nghĩa là gì?",
+          "options": [
+            "trách nhiệm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1546,7 +3258,9 @@
       "titleVi": "Đời sống đô thị và cộng đồng",
       "introduction": "Phân tích giao thông, dân cư và chất lượng sống đô thị.",
       "grammarNotes": [
-        "一方面…另一方面… trình bày hai mặt; 对…而言 nêu góc nhìn."
+        "与其…不如…: thay vì…chi bằng… Ví dụ: 与其抱怨，不如采取行动。(Thay vì phàn nàn, chi bằng hành động.)",
+        "即使…也…: cho dù…vẫn… Ví dụ: 即使遇到困难，我们也要坚持。(Dù gặp khó khăn chúng ta vẫn phải kiên trì.)",
+        "不仅…而且…: không những…mà còn… Ví dụ: 这项措施不仅有效，而且容易执行。(Biện pháp này không những hiệu quả mà còn dễ thực hiện.)"
       ],
       "vocabulary": [
         {
@@ -1573,6 +3287,56 @@
           "hanzi": "改善",
           "pinyin": "gǎishàn",
           "meaningVi": "cải thiện"
+        },
+        {
+          "hanzi": "支持",
+          "pinyin": "zhīchí",
+          "meaningVi": "ủng hộ"
+        },
+        {
+          "hanzi": "反对",
+          "pinyin": "fǎnduì",
+          "meaningVi": "phản đối"
+        },
+        {
+          "hanzi": "证明",
+          "pinyin": "zhèngmíng",
+          "meaningVi": "chứng minh"
+        },
+        {
+          "hanzi": "讨论",
+          "pinyin": "tǎolùn",
+          "meaningVi": "thảo luận"
+        },
+        {
+          "hanzi": "建议",
+          "pinyin": "jiànyì",
+          "meaningVi": "đề xuất"
+        },
+        {
+          "hanzi": "有效",
+          "pinyin": "yǒuxiào",
+          "meaningVi": "hiệu quả"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "逐步",
+          "pinyin": "zhúbù",
+          "meaningVi": "từng bước"
+        },
+        {
+          "hanzi": "逐渐",
+          "pinyin": "zhújiàn",
+          "meaningVi": "dần dần"
+        },
+        {
+          "hanzi": "采取",
+          "pinyin": "cǎiqǔ",
+          "meaningVi": "áp dụng/tiến hành"
         }
       ],
       "examples": [
@@ -1585,6 +3349,16 @@
           "hanzi": "一方面城市发展很快，另一方面交通也更拥挤了。",
           "pinyin": "Yì fāngmiàn chéngshì fāzhǎn hěn kuài, lìng yì fāngmiàn jiāotōng yě gèng yōngjǐ le.",
           "meaningVi": "Một mặt thành phố phát triển nhanh, mặt khác giao thông cũng đông đúc hơn."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -1632,6 +3406,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "设施 có nghĩa là gì?",
+          "options": [
+            "cơ sở vật chất",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "社区 có nghĩa là gì?",
+          "options": [
+            "cộng đồng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "拥挤 có nghĩa là gì?",
+          "options": [
+            "đông đúc",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "改善 có nghĩa là gì?",
+          "options": [
+            "cải thiện",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "支持 có nghĩa là gì?",
+          "options": [
+            "ủng hộ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1642,7 +3461,9 @@
       "titleVi": "Ôn tập lập luận HSK 4",
       "introduction": "Kết hợp nêu quan điểm, dẫn chứng, nguyên nhân và đề xuất giải pháp.",
       "grammarNotes": [
-        "Ôn tập cấu trúc lập luận: 既然…就…, 尽管…仍然…, 由此可见… và 与其…不如…."
+        "只有…才…: chỉ khi…mới… Ví dụ: 只有认真分析，才能得出结论。(Chỉ khi phân tích nghiêm túc mới có kết luận.)",
+        "既然…就…: đã…thì… Ví dụ: 既然决定了，就认真完成。(Đã quyết định thì hãy hoàn thành nghiêm túc.)",
+        "尽管…仍然…: mặc dù…vẫn… Ví dụ: 尽管过程复杂，我们仍然支持。(Dù quá trình phức tạp, chúng tôi vẫn ủng hộ.)"
       ],
       "vocabulary": [
         {
@@ -1669,6 +3490,56 @@
           "hanzi": "综合",
           "pinyin": "zōnghé",
           "meaningVi": "tổng hợp"
+        },
+        {
+          "hanzi": "逐步",
+          "pinyin": "zhúbù",
+          "meaningVi": "từng bước"
+        },
+        {
+          "hanzi": "逐渐",
+          "pinyin": "zhújiàn",
+          "meaningVi": "dần dần"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
+        },
+        {
+          "hanzi": "采取",
+          "pinyin": "cǎiqǔ",
+          "meaningVi": "áp dụng/tiến hành"
+        },
+        {
+          "hanzi": "措施",
+          "pinyin": "cuòshī",
+          "meaningVi": "biện pháp"
+        },
+        {
+          "hanzi": "导致",
+          "pinyin": "dǎozhì",
+          "meaningVi": "dẫn đến"
+        },
+        {
+          "hanzi": "避免",
+          "pinyin": "bìmiǎn",
+          "meaningVi": "tránh"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "因此",
+          "pinyin": "yīncǐ",
+          "meaningVi": "do đó"
+        },
+        {
+          "hanzi": "尽管",
+          "pinyin": "jǐnguǎn",
+          "meaningVi": "mặc dù"
         }
       ],
       "examples": [
@@ -1681,6 +3552,16 @@
           "hanzi": "综合各方面的意见，我们得出了结论。",
           "pinyin": "Zōnghé gè fāngmiàn de yìjiàn, wǒmen déchū le jiélùn.",
           "meaningVi": "Tổng hợp ý kiến các bên, chúng tôi đã đưa ra kết luận."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -1728,6 +3609,51 @@
             "Cách đếm số từ một đến năm"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "证据 có nghĩa là gì?",
+          "options": [
+            "bằng chứng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "结论 có nghĩa là gì?",
+          "options": [
+            "kết luận",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "建议 có nghĩa là gì?",
+          "options": [
+            "đề xuất",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "综合 có nghĩa là gì?",
+          "options": [
+            "tổng hợp",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "逐步 có nghĩa là gì?",
+          "options": [
+            "từng bước",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1738,7 +3664,9 @@
       "titleVi": "Phát triển nghề nghiệp",
       "introduction": "Nói về định hướng nghề nghiệp, năng lực và cơ hội thăng tiến.",
       "grammarNotes": [
-        "为了…而… nêu mục đích; 取决于… diễn tả yếu tố quyết định."
+        "即使…也…: cho dù…vẫn… Ví dụ: 即使遇到困难，我们也要坚持。(Dù gặp khó khăn chúng ta vẫn phải kiên trì.)",
+        "不仅…而且…: không những…mà còn… Ví dụ: 这项措施不仅有效，而且容易执行。(Biện pháp này không những hiệu quả mà còn dễ thực hiện.)",
+        "与其…不如…: thay vì…chi bằng… Ví dụ: 与其抱怨，不如采取行动。(Thay vì phàn nàn, chi bằng hành động.)"
       ],
       "vocabulary": [
         {
@@ -1765,6 +3693,56 @@
           "hanzi": "竞争",
           "pinyin": "jìngzhēng",
           "meaningVi": "cạnh tranh"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "因此",
+          "pinyin": "yīncǐ",
+          "meaningVi": "do đó"
+        },
+        {
+          "hanzi": "尽管",
+          "pinyin": "jǐnguǎn",
+          "meaningVi": "mặc dù"
+        },
+        {
+          "hanzi": "然而",
+          "pinyin": "rán’ér",
+          "meaningVi": "tuy nhiên"
+        },
+        {
+          "hanzi": "尤其",
+          "pinyin": "yóuqí",
+          "meaningVi": "đặc biệt là"
+        },
+        {
+          "hanzi": "无论",
+          "pinyin": "wúlùn",
+          "meaningVi": "bất kể"
+        },
+        {
+          "hanzi": "相反",
+          "pinyin": "xiāngfǎn",
+          "meaningVi": "ngược lại"
+        },
+        {
+          "hanzi": "观点",
+          "pinyin": "guāndiǎn",
+          "meaningVi": "quan điểm"
+        },
+        {
+          "hanzi": "现象",
+          "pinyin": "xiànxiàng",
+          "meaningVi": "hiện tượng"
+        },
+        {
+          "hanzi": "责任",
+          "pinyin": "zérèn",
+          "meaningVi": "trách nhiệm"
         }
       ],
       "examples": [
@@ -1777,6 +3755,16 @@
           "hanzi": "她希望通过培训提升专业水平。",
           "pinyin": "Tā xīwàng tōngguò péixùn tíshēng zhuānyè shuǐpíng.",
           "meaningVi": "Cô ấy hy vọng nâng cao trình độ chuyên môn thông qua đào tạo."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -1824,6 +3812,51 @@
             "Cấu trúc 是…的"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "能力 có nghĩa là gì?",
+          "options": [
+            "năng lực",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "机会 có nghĩa là gì?",
+          "options": [
+            "cơ hội",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "提升 có nghĩa là gì?",
+          "options": [
+            "nâng cao",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "竞争 có nghĩa là gì?",
+          "options": [
+            "cạnh tranh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "影响 có nghĩa là gì?",
+          "options": [
+            "ảnh hưởng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1834,7 +3867,9 @@
       "titleVi": "Báo cáo và thuyết trình",
       "introduction": "Trình bày số liệu, cấu trúc báo cáo và kết luận trước nhóm.",
       "grammarNotes": [
-        "首先…其次…最后… sắp xếp luận điểm; 从…来看 nêu góc nhìn dựa trên dữ liệu."
+        "既然…就…: đã…thì… Ví dụ: 既然决定了，就认真完成。(Đã quyết định thì hãy hoàn thành nghiêm túc.)",
+        "尽管…仍然…: mặc dù…vẫn… Ví dụ: 尽管过程复杂，我们仍然支持。(Dù quá trình phức tạp, chúng tôi vẫn ủng hộ.)",
+        "只有…才…: chỉ khi…mới… Ví dụ: 只有认真分析，才能得出结论。(Chỉ khi phân tích nghiêm túc mới có kết luận.)"
       ],
       "vocabulary": [
         {
@@ -1861,6 +3896,56 @@
           "hanzi": "演讲",
           "pinyin": "yǎnjiǎng",
           "meaningVi": "diễn thuyết"
+        },
+        {
+          "hanzi": "观点",
+          "pinyin": "guāndiǎn",
+          "meaningVi": "quan điểm"
+        },
+        {
+          "hanzi": "现象",
+          "pinyin": "xiànxiàng",
+          "meaningVi": "hiện tượng"
+        },
+        {
+          "hanzi": "责任",
+          "pinyin": "zérèn",
+          "meaningVi": "trách nhiệm"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "支持",
+          "pinyin": "zhīchí",
+          "meaningVi": "ủng hộ"
+        },
+        {
+          "hanzi": "反对",
+          "pinyin": "fǎnduì",
+          "meaningVi": "phản đối"
         }
       ],
       "examples": [
@@ -1873,6 +3958,16 @@
           "hanzi": "报告首先介绍背景，最后提出建议。",
           "pinyin": "Bàogào shǒuxiān jièshào bèijǐng, zuìhòu tíchū jiànyì.",
           "meaningVi": "Báo cáo trước tiên giới thiệu bối cảnh, cuối cùng đưa ra đề xuất."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
+        },
+        {
+          "hanzi": "我们应该重视undefined带来的影响。",
+          "pinyin": "Wǒmen yīnggāi zhòngshì undefined dàilái de yǐngxiǎng.",
+          "meaningVi": "Chúng ta nên chú trọng tác động do undefined mang lại."
         }
       ],
       "exercises": [
@@ -1918,6 +4013,51 @@
             "首先…其次…最后…",
             "Câu hỏi với 吗",
             "Cấu trúc 是…的"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "数据 có nghĩa là gì?",
+          "options": [
+            "dữ liệu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "比例 có nghĩa là gì?",
+          "options": [
+            "tỷ lệ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "结果 có nghĩa là gì?",
+          "options": [
+            "kết quả",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "演讲 có nghĩa là gì?",
+          "options": [
+            "diễn thuyết",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "观点 có nghĩa là gì?",
+          "options": [
+            "quan điểm",
+            "không rõ nghĩa",
+            "không có nghĩa"
           ],
           "answerIndex": 0
         }

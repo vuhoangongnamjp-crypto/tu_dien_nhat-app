@@ -388,6 +388,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
           ),
         ),
       ],
+      ),
     );
   }
 }

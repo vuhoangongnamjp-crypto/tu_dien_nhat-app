@@ -73,23 +73,26 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('HSK 3 lesson displays grammar notes separately', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
+  testWidgets('HSK 3 lesson displays 15 words and grammar notes separately', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: MinamiChineseLessonsScreen(initialLevel: 3),
+    ));
     await tester.pump();
     await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await Future<void>.delayed(const Duration(milliseconds: 150));
     });
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Bài 1 · Chuyển nhà và nơi ở'), 250);
     await tester.pumpAndSettle();
+    expect(find.text('HSK 3 · 15 từ mới'), findsOneWidget);
     await tester.tap(find.text('Bài 1 · Chuyển nhà và nơi ở'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('NGỮ PHÁP TRỌNG TÂM'), 250);
     await tester.pumpAndSettle();
     expect(find.text('NGỮ PHÁP TRỌNG TÂM'), findsOneWidget);
-    expect(find.textContaining('除了…以外'), findsAtLeastNWidgets(1));
+    expect(find.textContaining('离 + địa điểm'), findsOneWidget);
+    expect(find.textContaining('除了 A 以外'), findsOneWidget);
+    expect(find.textContaining('把 + đồ vật'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

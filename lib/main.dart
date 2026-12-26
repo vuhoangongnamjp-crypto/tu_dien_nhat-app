@@ -334,11 +334,10 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         return;
       }
 
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => const JapaneseSocialHub(),
-        ),
-      );
+      // OAuth return should restore the MINAMI learning home. Opening the
+      // community automatically creates an extra history entry; Back can
+      // then send learners out of the app or into a stale SNS URL.
+      Navigator.of(context).pushNamedAndRemoveUntil('/', (route) => false);
     } catch (e) {
       debugPrint('MINAMI social query redirect skipped: $e');
     }

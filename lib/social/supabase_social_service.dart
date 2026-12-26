@@ -192,10 +192,11 @@ class SupabaseSocialService {
   /// OAuth must return to a stable, allow-listed URL. Do not append
   /// Facebook click IDs, UTM values, or app-only flags: Supabase matches the
   /// complete redirect URL against its allow list.
-  static Uri webOAuthRedirectUri(Uri currentUri) => currentUri.replace(
+  static Uri webOAuthRedirectUri(Uri currentUri) => Uri(
+        scheme: currentUri.scheme,
+        host: currentUri.host,
+        port: currentUri.hasPort ? currentUri.port : null,
         path: '/',
-        queryParameters: const <String, String>{},
-        fragment: '',
       );
 
   Future<void> signInWithOAuth(OAuthProvider provider) async {

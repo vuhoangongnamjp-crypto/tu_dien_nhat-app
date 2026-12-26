@@ -82,12 +82,8 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 150));
     });
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Bài 1 · Chuyển nhà và nơi ở'), 250);
-    await tester.pumpAndSettle();
     expect(find.text('HSK 3 · 15 từ mới'), findsOneWidget);
     await tester.tap(find.text('Bài 1 · Chuyển nhà và nơi ở'));
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('NGỮ PHÁP TRỌNG TÂM'), 250);
     await tester.pumpAndSettle();
     expect(find.text('NGỮ PHÁP TRỌNG TÂM'), findsOneWidget);
     expect(find.textContaining('离 + địa điểm'), findsOneWidget);

@@ -25,7 +25,7 @@
     <button type="button" class="dismiss" id="minami-dismiss-banner" aria-label="Đóng thông báo">×</button></aside>
   <script>
     (function(){try{var u=new URL(location.href),changed=false;Array.from(u.searchParams.keys()).forEach(function(k){var x=k.toLowerCase();if(x==='fbclid'||x==='gclid'||x.indexOf('utm_')===0){u.searchParams.delete(k);changed=true;}});if(changed&&history.replaceState)history.replaceState({},document.title,u.pathname+u.search+u.hash);}catch(_){} })();
-    (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|Instagram)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;b.style.display='block';
+    (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|FB4A|FB_IAB|Instagram|Messenger)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;b.style.display='block';
     document.getElementById('minami-dismiss-banner').addEventListener('click',function(){b.style.display='none';});
     function clean(){var u=new URL(location.href);Array.from(u.searchParams.keys()).forEach(function(k){var x=k.toLowerCase();if(x==='fbclid'||x==='gclid'||x.indexOf('utm_')===0)u.searchParams.delete(k);});return u.toString();}
     document.getElementById('minami-copy-clean').addEventListener('click',async function(){var v=clean();try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(v);else{var f=document.createElement('textarea');f.value=v;f.style.position='fixed';f.style.opacity='0';document.body.appendChild(f);f.select();document.execCommand('copy');f.remove();}this.textContent='Đã sao chép link';}catch(_){window.prompt('Sao chép link sạch:',v);}});

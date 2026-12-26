@@ -26,7 +26,7 @@ void main() {
     await tester.scrollUntilVisible(
       lesson,
       240,
-      scrollable: find.byType(ListView).first,
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.tap(lesson);
     await tester.pump(const Duration(milliseconds: 450));

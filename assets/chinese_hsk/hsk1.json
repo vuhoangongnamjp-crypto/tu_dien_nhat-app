@@ -160,29 +160,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "越南 có nghĩa là gì?",
-          "options": [
-            "Việt Nam",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "学生 có nghĩa là gì?",
-          "options": [
-            "học sinh",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "老师 có nghĩa là gì?",
           "options": [
             "giáo viên",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "bạn bè",
+            "bạn học"
           ],
           "answerIndex": 0
         },
@@ -190,8 +172,8 @@
           "prompt": "朋友 có nghĩa là gì?",
           "options": [
             "bạn bè",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "bạn học",
+            "trường học"
           ],
           "answerIndex": 0
         },
@@ -199,8 +181,26 @@
           "prompt": "同学 có nghĩa là gì?",
           "options": [
             "bạn học",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "trường học",
+            "sách"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "学校 có nghĩa là gì?",
+          "options": [
+            "trường học",
+            "sách",
+            "bút"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "书 có nghĩa là gì?",
+          "options": [
+            "sách",
+            "bút",
+            "nước"
           ],
           "answerIndex": 0
         }
@@ -363,29 +363,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "老师 có nghĩa là gì?",
-          "options": [
-            "giáo viên",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "水 có nghĩa là gì?",
-          "options": [
-            "nước",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "茶 có nghĩa là gì?",
           "options": [
             "trà",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "cơm",
+            "táo"
           ],
           "answerIndex": 0
         },
@@ -393,8 +375,8 @@
           "prompt": "米饭 có nghĩa là gì?",
           "options": [
             "cơm",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "táo",
+            "sữa"
           ],
           "answerIndex": 0
         },
@@ -402,8 +384,26 @@
           "prompt": "苹果 có nghĩa là gì?",
           "options": [
             "táo",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "sữa",
+            "hôm nay"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "牛奶 có nghĩa là gì?",
+          "options": [
+            "sữa",
+            "hôm nay",
+            "ngày mai"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "今天 có nghĩa là gì?",
+          "options": [
+            "hôm nay",
+            "ngày mai",
+            "hôm qua"
           ],
           "answerIndex": 0
         }
@@ -566,29 +566,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "茶 có nghĩa là gì?",
-          "options": [
-            "trà",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "昨天 có nghĩa là gì?",
-          "options": [
-            "hôm qua",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "上午 có nghĩa là gì?",
           "options": [
             "buổi sáng",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "buổi chiều",
+            "bây giờ"
           ],
           "answerIndex": 0
         },
@@ -596,8 +578,8 @@
           "prompt": "下午 có nghĩa là gì?",
           "options": [
             "buổi chiều",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "bây giờ",
+            "thích"
           ],
           "answerIndex": 0
         },
@@ -605,8 +587,26 @@
           "prompt": "现在 có nghĩa là gì?",
           "options": [
             "bây giờ",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "thích",
+            "muốn/nghĩ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "喜欢 có nghĩa là gì?",
+          "options": [
+            "thích",
+            "muốn/nghĩ",
+            "mua"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "想 có nghĩa là gì?",
+          "options": [
+            "muốn/nghĩ",
+            "mua",
+            "tiền"
           ],
           "answerIndex": 0
         }
@@ -769,29 +769,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "明天 có nghĩa là gì?",
-          "options": [
-            "ngày mai",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "钱 có nghĩa là gì?",
-          "options": [
-            "tiền",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "坐 có nghĩa là gì?",
           "options": [
             "ngồi/đi bằng",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "đi bộ",
+            "bệnh viện"
           ],
           "answerIndex": 0
         },
@@ -799,8 +781,8 @@
           "prompt": "走 có nghĩa là gì?",
           "options": [
             "đi bộ",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "bệnh viện",
+            "cửa hàng"
           ],
           "answerIndex": 0
         },
@@ -808,8 +790,26 @@
           "prompt": "医院 có nghĩa là gì?",
           "options": [
             "bệnh viện",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "cửa hàng",
+            "thời tiết"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "商店 có nghĩa là gì?",
+          "options": [
+            "cửa hàng",
+            "thời tiết",
+            "nóng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "天气 có nghĩa là gì?",
+          "options": [
+            "thời tiết",
+            "nóng",
+            "lạnh"
           ],
           "answerIndex": 0
         }
@@ -972,29 +972,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "星期一 có nghĩa là gì?",
-          "options": [
-            "thứ Hai",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "冷 có nghĩa là gì?",
-          "options": [
-            "lạnh",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "家人 có nghĩa là gì?",
           "options": [
             "người nhà",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "học sinh",
+            "giáo viên"
           ],
           "answerIndex": 0
         },
@@ -1002,8 +984,8 @@
           "prompt": "学生 có nghĩa là gì?",
           "options": [
             "học sinh",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "giáo viên",
+            "bạn bè"
           ],
           "answerIndex": 0
         },
@@ -1011,8 +993,26 @@
           "prompt": "老师 có nghĩa là gì?",
           "options": [
             "giáo viên",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "bạn bè",
+            "bạn học"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "朋友 có nghĩa là gì?",
+          "options": [
+            "bạn bè",
+            "bạn học",
+            "trường học"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "同学 có nghĩa là gì?",
+          "options": [
+            "bạn học",
+            "trường học",
+            "sách"
           ],
           "answerIndex": 0
         }
@@ -1175,29 +1175,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "书 có nghĩa là gì?",
-          "options": [
-            "sách",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "笔 có nghĩa là gì?",
-          "options": [
-            "bút",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "水 có nghĩa là gì?",
           "options": [
             "nước",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "trà",
+            "cơm"
           ],
           "answerIndex": 0
         },
@@ -1205,8 +1187,8 @@
           "prompt": "茶 có nghĩa là gì?",
           "options": [
             "trà",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "cơm",
+            "táo"
           ],
           "answerIndex": 0
         },
@@ -1214,8 +1196,26 @@
           "prompt": "米饭 có nghĩa là gì?",
           "options": [
             "cơm",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "táo",
+            "sữa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "苹果 có nghĩa là gì?",
+          "options": [
+            "táo",
+            "sữa",
+            "hôm nay"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "牛奶 có nghĩa là gì?",
+          "options": [
+            "sữa",
+            "hôm nay",
+            "ngày mai"
           ],
           "answerIndex": 0
         }
@@ -1378,29 +1378,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "喝 có nghĩa là gì?",
-          "options": [
-            "uống",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "今天 có nghĩa là gì?",
-          "options": [
-            "hôm nay",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "明天 có nghĩa là gì?",
           "options": [
             "ngày mai",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "hôm qua",
+            "buổi sáng"
           ],
           "answerIndex": 0
         },
@@ -1408,8 +1390,8 @@
           "prompt": "昨天 có nghĩa là gì?",
           "options": [
             "hôm qua",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "buổi sáng",
+            "buổi chiều"
           ],
           "answerIndex": 0
         },
@@ -1417,8 +1399,26 @@
           "prompt": "上午 có nghĩa là gì?",
           "options": [
             "buổi sáng",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "buổi chiều",
+            "bây giờ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "下午 có nghĩa là gì?",
+          "options": [
+            "buổi chiều",
+            "bây giờ",
+            "thích"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "现在 có nghĩa là gì?",
+          "options": [
+            "bây giờ",
+            "thích",
+            "muốn/nghĩ"
           ],
           "answerIndex": 0
         }
@@ -1581,29 +1581,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "爱 có nghĩa là gì?",
-          "options": [
-            "yêu / thích",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "想 có nghĩa là gì?",
-          "options": [
-            "muốn/nghĩ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "买 có nghĩa là gì?",
           "options": [
             "mua",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "tiền",
+            "ngồi/đi bằng"
           ],
           "answerIndex": 0
         },
@@ -1611,8 +1593,8 @@
           "prompt": "钱 có nghĩa là gì?",
           "options": [
             "tiền",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "ngồi/đi bằng",
+            "đi bộ"
           ],
           "answerIndex": 0
         },
@@ -1620,8 +1602,26 @@
           "prompt": "坐 có nghĩa là gì?",
           "options": [
             "ngồi/đi bằng",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "đi bộ",
+            "bệnh viện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "走 có nghĩa là gì?",
+          "options": [
+            "đi bộ",
+            "bệnh viện",
+            "cửa hàng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "医院 có nghĩa là gì?",
+          "options": [
+            "bệnh viện",
+            "cửa hàng",
+            "thời tiết"
           ],
           "answerIndex": 0
         }
@@ -1784,29 +1784,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "多少 có nghĩa là gì?",
-          "options": [
-            "bao nhiêu",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "天气 có nghĩa là gì?",
-          "options": [
-            "thời tiết",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "热 có nghĩa là gì?",
           "options": [
             "nóng",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "lạnh",
+            "người nhà"
           ],
           "answerIndex": 0
         },
@@ -1814,8 +1796,8 @@
           "prompt": "冷 có nghĩa là gì?",
           "options": [
             "lạnh",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "người nhà",
+            "học sinh"
           ],
           "answerIndex": 0
         },
@@ -1823,8 +1805,26 @@
           "prompt": "家人 có nghĩa là gì?",
           "options": [
             "người nhà",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "học sinh",
+            "giáo viên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "学生 có nghĩa là gì?",
+          "options": [
+            "học sinh",
+            "giáo viên",
+            "bạn bè"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "老师 có nghĩa là gì?",
+          "options": [
+            "giáo viên",
+            "bạn bè",
+            "bạn học"
           ],
           "answerIndex": 0
         }
@@ -1987,29 +1987,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "出租车 có nghĩa là gì?",
-          "options": [
-            "taxi",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "同学 có nghĩa là gì?",
-          "options": [
-            "bạn học",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "学校 có nghĩa là gì?",
           "options": [
             "trường học",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "sách",
+            "bút"
           ],
           "answerIndex": 0
         },
@@ -2017,8 +1999,8 @@
           "prompt": "书 có nghĩa là gì?",
           "options": [
             "sách",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "bút",
+            "nước"
           ],
           "answerIndex": 0
         },
@@ -2026,8 +2008,26 @@
           "prompt": "笔 có nghĩa là gì?",
           "options": [
             "bút",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "nước",
+            "trà"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "水 có nghĩa là gì?",
+          "options": [
+            "nước",
+            "trà",
+            "cơm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "茶 có nghĩa là gì?",
+          "options": [
+            "trà",
+            "cơm",
+            "táo"
           ],
           "answerIndex": 0
         }
@@ -2190,29 +2190,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "热 có nghĩa là gì?",
-          "options": [
-            "nóng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "苹果 có nghĩa là gì?",
-          "options": [
-            "táo",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "牛奶 có nghĩa là gì?",
           "options": [
             "sữa",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "hôm nay",
+            "ngày mai"
           ],
           "answerIndex": 0
         },
@@ -2220,8 +2202,8 @@
           "prompt": "今天 có nghĩa là gì?",
           "options": [
             "hôm nay",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "ngày mai",
+            "hôm qua"
           ],
           "answerIndex": 0
         },
@@ -2229,8 +2211,26 @@
           "prompt": "明天 có nghĩa là gì?",
           "options": [
             "ngày mai",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "hôm qua",
+            "buổi sáng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "昨天 có nghĩa là gì?",
+          "options": [
+            "hôm qua",
+            "buổi sáng",
+            "buổi chiều"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "上午 có nghĩa là gì?",
+          "options": [
+            "buổi sáng",
+            "buổi chiều",
+            "bây giờ"
           ],
           "answerIndex": 0
         }
@@ -2393,29 +2393,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "那里 có nghĩa là gì?",
-          "options": [
-            "ở kia",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "现在 có nghĩa là gì?",
-          "options": [
-            "bây giờ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "喜欢 có nghĩa là gì?",
           "options": [
             "thích",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "muốn/nghĩ",
+            "mua"
           ],
           "answerIndex": 0
         },
@@ -2423,8 +2405,8 @@
           "prompt": "想 có nghĩa là gì?",
           "options": [
             "muốn/nghĩ",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "mua",
+            "tiền"
           ],
           "answerIndex": 0
         },
@@ -2432,8 +2414,26 @@
           "prompt": "买 có nghĩa là gì?",
           "options": [
             "mua",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "tiền",
+            "ngồi/đi bằng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "钱 có nghĩa là gì?",
+          "options": [
+            "tiền",
+            "ngồi/đi bằng",
+            "đi bộ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "坐 có nghĩa là gì?",
+          "options": [
+            "ngồi/đi bằng",
+            "đi bộ",
+            "bệnh viện"
           ],
           "answerIndex": 0
         }
@@ -2596,29 +2596,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "这 có nghĩa là gì?",
-          "options": [
-            "đây / này",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "医院 có nghĩa là gì?",
-          "options": [
-            "bệnh viện",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "商店 có nghĩa là gì?",
           "options": [
             "cửa hàng",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "thời tiết",
+            "nóng"
           ],
           "answerIndex": 0
         },
@@ -2626,8 +2608,8 @@
           "prompt": "天气 có nghĩa là gì?",
           "options": [
             "thời tiết",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "nóng",
+            "lạnh"
           ],
           "answerIndex": 0
         },
@@ -2635,8 +2617,26 @@
           "prompt": "热 có nghĩa là gì?",
           "options": [
             "nóng",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "lạnh",
+            "người nhà"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "冷 có nghĩa là gì?",
+          "options": [
+            "lạnh",
+            "người nhà",
+            "học sinh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "家人 có nghĩa là gì?",
+          "options": [
+            "người nhà",
+            "học sinh",
+            "giáo viên"
           ],
           "answerIndex": 0
         }
@@ -2799,29 +2799,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "病 có nghĩa là gì?",
-          "options": [
-            "bệnh",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "老师 có nghĩa là gì?",
-          "options": [
-            "giáo viên",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "朋友 có nghĩa là gì?",
           "options": [
             "bạn bè",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "bạn học",
+            "trường học"
           ],
           "answerIndex": 0
         },
@@ -2829,8 +2811,8 @@
           "prompt": "同学 có nghĩa là gì?",
           "options": [
             "bạn học",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "trường học",
+            "sách"
           ],
           "answerIndex": 0
         },
@@ -2838,8 +2820,26 @@
           "prompt": "学校 có nghĩa là gì?",
           "options": [
             "trường học",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "sách",
+            "bút"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "书 có nghĩa là gì?",
+          "options": [
+            "sách",
+            "bút",
+            "nước"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "笔 có nghĩa là gì?",
+          "options": [
+            "bút",
+            "nước",
+            "trà"
           ],
           "answerIndex": 0
         }
@@ -3002,29 +3002,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "去 có nghĩa là gì?",
-          "options": [
-            "đi",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "茶 có nghĩa là gì?",
-          "options": [
-            "trà",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "米饭 có nghĩa là gì?",
           "options": [
             "cơm",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "táo",
+            "sữa"
           ],
           "answerIndex": 0
         },
@@ -3032,8 +3014,8 @@
           "prompt": "苹果 có nghĩa là gì?",
           "options": [
             "táo",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "sữa",
+            "hôm nay"
           ],
           "answerIndex": 0
         },
@@ -3041,8 +3023,26 @@
           "prompt": "牛奶 có nghĩa là gì?",
           "options": [
             "sữa",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "hôm nay",
+            "hôm qua"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "今天 có nghĩa là gì?",
+          "options": [
+            "hôm nay",
+            "hôm qua",
+            "buổi sáng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "昨天 có nghĩa là gì?",
+          "options": [
+            "hôm qua",
+            "buổi sáng",
+            "buổi chiều"
           ],
           "answerIndex": 0
         }
@@ -3205,29 +3205,11 @@
           "answerIndex": 0
         },
         {
-          "prompt": "对不起 có nghĩa là gì?",
-          "options": [
-            "xin lỗi",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "上午 có nghĩa là gì?",
-          "options": [
-            "buổi sáng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "下午 có nghĩa là gì?",
           "options": [
             "buổi chiều",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "bây giờ",
+            "thích"
           ],
           "answerIndex": 0
         },
@@ -3235,8 +3217,8 @@
           "prompt": "现在 có nghĩa là gì?",
           "options": [
             "bây giờ",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "thích",
+            "muốn/nghĩ"
           ],
           "answerIndex": 0
         },
@@ -3244,8 +3226,26 @@
           "prompt": "喜欢 có nghĩa là gì?",
           "options": [
             "thích",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "muốn/nghĩ",
+            "mua"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "想 có nghĩa là gì?",
+          "options": [
+            "muốn/nghĩ",
+            "mua",
+            "tiền"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "买 có nghĩa là gì?",
+          "options": [
+            "mua",
+            "tiền",
+            "ngồi/đi bằng"
           ],
           "answerIndex": 0
         }

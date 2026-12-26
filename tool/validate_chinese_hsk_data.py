@@ -95,8 +95,10 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
-        if len(item["vocabulary"]) < 5 or len(item["examples"]) < 2 or len(item["exercises"]) < 5:
-            fail(f"{item['id']}: expected at least 5 words, 2 examples and 5 exercises")
+        if not 15 <= len(item["vocabulary"]) <= 20 or not 3 <= len(item["grammarNotes"]) <= 4:
+            fail(f"{item['id']}: HSK 3 requires 15-20 words and 3-4 grammar structures")
+        if len(item["examples"]) < 4 or len(item["exercises"]) < 10:
+            fail(f"{item['id']}: HSK 3 requires at least 4 examples and 10 exercises")
     hsk4 = read_json(ASSETS / "hsk4.json")
     if hsk4.get("level") != 4 or hsk4.get("script") != "Hans":
         fail("hsk4.json metadata mismatch")
@@ -136,7 +138,7 @@ def main():
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: 16 supplemental HSK 1 records (4+ words, 2+ examples, 5+ exercises) + 4 legacy records = 20 unique IDs")
     print("PASS: 20 authored HSK 2 lessons (6+ words, 2+ examples, 5+ exercises each)")
-    print("PASS: 20 authored HSK 3 lessons (5+ words, 2+ examples, 5+ exercises each)")
+    print("PASS: 20 authored HSK 3 lessons (15-20 words, 3-4 grammar structures, 4+ examples, 10+ exercises each)")
     print("PASS: 20 authored HSK 4 lessons (5+ words, 2+ examples, 5+ exercises each)")
     print("PASS: 20 authored lessons each for HSK 5 and HSK 6 (5+ words, 2+ examples, 5+ exercises)")
     print("PASS: legacy IDs zh-basic-01..04 and progress key preserved")

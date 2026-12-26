@@ -8,10 +8,6 @@ void main() {
   testWidgets('Dokkai screen exposes authored JLPT reading levels', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: DokkaiScreen()));
     await tester.pump();
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
-    await tester.pumpAndSettle();
 
     expect(find.text('Đọc hiểu N3 (Dokkai)'), findsOneWidget);
     expect(find.widgetWithText(ChoiceChip, 'JLPT N1'), findsOneWidget);
@@ -20,11 +16,11 @@ void main() {
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'JLPT N1'));
     await tester.pump();
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
-    await tester.pumpAndSettle();
     expect(find.text('Đọc hiểu N1 (Dokkai)'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'JLPT N1'), findsOneWidget);
     expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
   });
 }

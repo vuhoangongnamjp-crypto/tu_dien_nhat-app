@@ -160,47 +160,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "早上 có nghĩa là gì?",
-          "options": [
-            "buổi sáng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "晚上 có nghĩa là gì?",
-          "options": [
-            "buổi tối",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "睡觉 có nghĩa là gì?",
-          "options": [
-            "ngủ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "洗澡 có nghĩa là gì?",
-          "options": [
-            "tắm",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "每天 có nghĩa là gì?",
           "options": [
             "mỗi ngày",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "dự định",
+            "quyết định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "打算 có nghĩa là gì?",
+          "options": [
+            "dự định",
+            "quyết định",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "决定 có nghĩa là gì?",
+          "options": [
+            "quyết định",
+            "chuẩn bị",
+            "cần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "准备 có nghĩa là gì?",
+          "options": [
+            "chuẩn bị",
+            "cần",
+            "đã"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "需要 có nghĩa là gì?",
+          "options": [
+            "cần",
+            "đã",
+            "vừa nãy"
           ],
           "answerIndex": 0
         }
@@ -363,47 +363,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "哥哥 có nghĩa là gì?",
-          "options": [
-            "anh trai",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "姐姐 có nghĩa là gì?",
-          "options": [
-            "chị gái",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "弟弟 có nghĩa là gì?",
-          "options": [
-            "em trai",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "妹妹 có nghĩa là gì?",
-          "options": [
-            "em gái",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "孩子 có nghĩa là gì?",
           "options": [
             "con / trẻ em",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "trước đây",
+            "sau này"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以前 có nghĩa là gì?",
+          "options": [
+            "trước đây",
+            "sau này",
+            "gần đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以后 có nghĩa là gì?",
+          "options": [
+            "sau này",
+            "gần đây",
+            "địa điểm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "附近 có nghĩa là gì?",
+          "options": [
+            "gần đây",
+            "địa điểm",
+            "môi trường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "地方 có nghĩa là gì?",
+          "options": [
+            "địa điểm",
+            "môi trường",
+            "thoải mái"
           ],
           "answerIndex": 0
         }
@@ -566,47 +566,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "夏天 có nghĩa là gì?",
-          "options": [
-            "mùa hè",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "秋天 có nghĩa là gì?",
-          "options": [
-            "mùa thu",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "冬天 có nghĩa là gì?",
-          "options": [
-            "mùa đông",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "晴天 có nghĩa là gì?",
-          "options": [
-            "ngày nắng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "阴天 có nghĩa là gì?",
           "options": [
             "trời âm u",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "nghiêm túc",
+            "dễ dàng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "认真 có nghĩa là gì?",
+          "options": [
+            "nghiêm túc",
+            "dễ dàng",
+            "đặc biệt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "容易 có nghĩa là gì?",
+          "options": [
+            "dễ dàng",
+            "đặc biệt",
+            "quan trọng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "特别 có nghĩa là gì?",
+          "options": [
+            "đặc biệt",
+            "quan trọng",
+            "quan tâm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "重要 có nghĩa là gì?",
+          "options": [
+            "quan trọng",
+            "quan tâm",
+            "giúp đỡ"
           ],
           "answerIndex": 0
         }
@@ -769,47 +769,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "贵 có nghĩa là gì?",
-          "options": [
-            "đắt",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "衣服 có nghĩa là gì?",
-          "options": [
-            "quần áo",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "颜色 có nghĩa là gì?",
-          "options": [
-            "màu sắc",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "件 có nghĩa là gì?",
-          "options": [
-            "lượng từ quần áo",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "试 có nghĩa là gì?",
           "options": [
             "thử",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "hoàn thành",
+            "luyện tập"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "完成 có nghĩa là gì?",
+          "options": [
+            "hoàn thành",
+            "luyện tập",
+            "trả lời"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "练习 có nghĩa là gì?",
+          "options": [
+            "luyện tập",
+            "trả lời",
+            "lựa chọn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "回答 có nghĩa là gì?",
+          "options": [
+            "trả lời",
+            "lựa chọn",
+            "khá/tương đối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "选择 có nghĩa là gì?",
+          "options": [
+            "lựa chọn",
+            "khá/tương đối",
+            "đột nhiên"
           ],
           "answerIndex": 0
         }
@@ -972,47 +972,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "米饭 có nghĩa là gì?",
-          "options": [
-            "cơm",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "面条 có nghĩa là gì?",
-          "options": [
-            "mì sợi",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "鸡蛋 có nghĩa là gì?",
-          "options": [
-            "trứng gà",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "好吃 có nghĩa là gì?",
-          "options": [
-            "ngon",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "口味 có nghĩa là gì?",
           "options": [
             "khẩu vị",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "cuối cùng",
+            "nếu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "终于 có nghĩa là gì?",
+          "options": [
+            "cuối cùng",
+            "nếu",
+            "dự định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "如果 có nghĩa là gì?",
+          "options": [
+            "nếu",
+            "dự định",
+            "quyết định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "打算 có nghĩa là gì?",
+          "options": [
+            "dự định",
+            "quyết định",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "决定 có nghĩa là gì?",
+          "options": [
+            "quyết định",
+            "chuẩn bị",
+            "cần"
           ],
           "answerIndex": 0
         }
@@ -1175,47 +1175,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "点菜 có nghĩa là gì?",
-          "options": [
-            "gọi món",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "饮料 có nghĩa là gì?",
-          "options": [
-            "đồ uống",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "一共 có nghĩa là gì?",
-          "options": [
-            "tổng cộng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "结账 có nghĩa là gì?",
-          "options": [
-            "thanh toán",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "现金 có nghĩa là gì?",
           "options": [
             "tiền mặt",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "vừa nãy",
+            "sau đó"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "刚才 có nghĩa là gì?",
+          "options": [
+            "vừa nãy",
+            "sau đó",
+            "trước đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "后来 có nghĩa là gì?",
+          "options": [
+            "sau đó",
+            "trước đây",
+            "sau này"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以前 có nghĩa là gì?",
+          "options": [
+            "trước đây",
+            "sau này",
+            "gần đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以后 có nghĩa là gì?",
+          "options": [
+            "sau này",
+            "gần đây",
+            "địa điểm"
           ],
           "answerIndex": 0
         }
@@ -1378,47 +1378,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "酒店 có nghĩa là gì?",
-          "options": [
-            "khách sạn",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "房间 có nghĩa là gì?",
-          "options": [
-            "phòng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "护照 có nghĩa là gì?",
-          "options": [
-            "hộ chiếu",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "行李 có nghĩa là gì?",
-          "options": [
-            "hành lý",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "预订 có nghĩa là gì?",
           "options": [
             "đặt trước",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "thoải mái",
+            "rõ ràng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "舒服 có nghĩa là gì?",
+          "options": [
+            "thoải mái",
+            "rõ ràng",
+            "nghiêm túc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "清楚 có nghĩa là gì?",
+          "options": [
+            "rõ ràng",
+            "nghiêm túc",
+            "dễ dàng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "认真 có nghĩa là gì?",
+          "options": [
+            "nghiêm túc",
+            "dễ dàng",
+            "đặc biệt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "容易 có nghĩa là gì?",
+          "options": [
+            "dễ dàng",
+            "đặc biệt",
+            "quan trọng"
           ],
           "answerIndex": 0
         }
@@ -1581,47 +1581,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "旁边 có nghĩa là gì?",
-          "options": [
-            "bên cạnh",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "前面 có nghĩa là gì?",
-          "options": [
-            "phía trước",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "后面 có nghĩa là gì?",
-          "options": [
-            "phía sau",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "左边 có nghĩa là gì?",
-          "options": [
-            "bên trái",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "右边 có nghĩa là gì?",
           "options": [
             "bên phải",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "giúp đỡ",
+            "tham gia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "帮助 có nghĩa là gì?",
+          "options": [
+            "giúp đỡ",
+            "tham gia",
+            "hoàn thành"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "参加 có nghĩa là gì?",
+          "options": [
+            "tham gia",
+            "hoàn thành",
+            "luyện tập"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "完成 có nghĩa là gì?",
+          "options": [
+            "hoàn thành",
+            "luyện tập",
+            "trả lời"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "练习 có nghĩa là gì?",
+          "options": [
+            "luyện tập",
+            "trả lời",
+            "lựa chọn"
           ],
           "answerIndex": 0
         }
@@ -1784,47 +1784,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "公共汽车 có nghĩa là gì?",
-          "options": [
-            "xe buýt",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "火车 có nghĩa là gì?",
-          "options": [
-            "tàu hỏa",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "机场 có nghĩa là gì?",
-          "options": [
-            "sân bay",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "站 có nghĩa là gì?",
-          "options": [
-            "nhà ga / trạm",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "分钟 có nghĩa là gì?",
           "options": [
             "phút",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "đột nhiên",
+            "đương nhiên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "突然 có nghĩa là gì?",
+          "options": [
+            "đột nhiên",
+            "đương nhiên",
+            "cuối cùng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "当然 có nghĩa là gì?",
+          "options": [
+            "đương nhiên",
+            "cuối cùng",
+            "nếu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "终于 có nghĩa là gì?",
+          "options": [
+            "cuối cùng",
+            "nếu",
+            "dự định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "如果 có nghĩa là gì?",
+          "options": [
+            "nếu",
+            "dự định",
+            "quyết định"
           ],
           "answerIndex": 0
         }
@@ -1987,47 +1987,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "发烧 có nghĩa là gì?",
-          "options": [
-            "sốt",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "头疼 có nghĩa là gì?",
-          "options": [
-            "đau đầu",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "医院 có nghĩa là gì?",
-          "options": [
-            "bệnh viện",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "医生 có nghĩa là gì?",
-          "options": [
-            "bác sĩ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "休息 có nghĩa là gì?",
           "options": [
             "nghỉ ngơi",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "cần",
+            "đã"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "需要 có nghĩa là gì?",
+          "options": [
+            "cần",
+            "đã",
+            "vừa nãy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "已经 có nghĩa là gì?",
+          "options": [
+            "đã",
+            "vừa nãy",
+            "sau đó"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "刚才 có nghĩa là gì?",
+          "options": [
+            "vừa nãy",
+            "sau đó",
+            "trước đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "后来 có nghĩa là gì?",
+          "options": [
+            "sau đó",
+            "trước đây",
+            "sau này"
           ],
           "answerIndex": 0
         }
@@ -2190,47 +2190,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "作业 có nghĩa là gì?",
-          "options": [
-            "bài tập",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "问题 có nghĩa là gì?",
-          "options": [
-            "câu hỏi / vấn đề",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "回答 có nghĩa là gì?",
-          "options": [
-            "trả lời",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "练习 có nghĩa là gì?",
-          "options": [
-            "luyện tập",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "容易 có nghĩa là gì?",
           "options": [
             "dễ",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "địa điểm",
+            "môi trường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "地方 có nghĩa là gì?",
+          "options": [
+            "địa điểm",
+            "môi trường",
+            "thoải mái"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "环境 có nghĩa là gì?",
+          "options": [
+            "môi trường",
+            "thoải mái",
+            "rõ ràng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "舒服 có nghĩa là gì?",
+          "options": [
+            "thoải mái",
+            "rõ ràng",
+            "nghiêm túc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "清楚 có nghĩa là gì?",
+          "options": [
+            "rõ ràng",
+            "nghiêm túc",
+            "đặc biệt"
           ],
           "answerIndex": 0
         }
@@ -2393,47 +2393,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "同事 có nghĩa là gì?",
-          "options": [
-            "đồng nghiệp",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "开会 có nghĩa là gì?",
-          "options": [
-            "họp",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "忙 có nghĩa là gì?",
-          "options": [
-            "bận",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "有空 có nghĩa là gì?",
-          "options": [
-            "rảnh",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "事情 có nghĩa là gì?",
           "options": [
             "việc / chuyện",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "quan trọng",
+            "quan tâm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "重要 có nghĩa là gì?",
+          "options": [
+            "quan trọng",
+            "quan tâm",
+            "giúp đỡ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关心 có nghĩa là gì?",
+          "options": [
+            "quan tâm",
+            "giúp đỡ",
+            "tham gia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "帮助 có nghĩa là gì?",
+          "options": [
+            "giúp đỡ",
+            "tham gia",
+            "hoàn thành"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "参加 có nghĩa là gì?",
+          "options": [
+            "tham gia",
+            "hoàn thành",
+            "luyện tập"
           ],
           "answerIndex": 0
         }
@@ -2596,47 +2596,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "游泳 có nghĩa là gì?",
-          "options": [
-            "bơi",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "跑步 có nghĩa là gì?",
-          "options": [
-            "chạy bộ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "唱歌 có nghĩa là gì?",
-          "options": [
-            "hát",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "跳舞 có nghĩa là gì?",
-          "options": [
-            "nhảy",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "周末 có nghĩa là gì?",
           "options": [
             "cuối tuần",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "lựa chọn",
+            "khá/tương đối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "选择 có nghĩa là gì?",
+          "options": [
+            "lựa chọn",
+            "khá/tương đối",
+            "đột nhiên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "比较 có nghĩa là gì?",
+          "options": [
+            "khá/tương đối",
+            "đột nhiên",
+            "đương nhiên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "突然 có nghĩa là gì?",
+          "options": [
+            "đột nhiên",
+            "đương nhiên",
+            "cuối cùng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "当然 có nghĩa là gì?",
+          "options": [
+            "đương nhiên",
+            "cuối cùng",
+            "nếu"
           ],
           "answerIndex": 0
         }
@@ -2799,47 +2799,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "参加 có nghĩa là gì?",
-          "options": [
-            "tham gia",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "见面 có nghĩa là gì?",
-          "options": [
-            "gặp mặt",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "一起 có nghĩa là gì?",
-          "options": [
-            "cùng nhau",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "当然 có nghĩa là gì?",
-          "options": [
-            "tất nhiên",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "有意思 có nghĩa là gì?",
           "options": [
             "thú vị",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "quyết định",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "决定 có nghĩa là gì?",
+          "options": [
+            "quyết định",
+            "chuẩn bị",
+            "cần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "准备 có nghĩa là gì?",
+          "options": [
+            "chuẩn bị",
+            "cần",
+            "đã"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "需要 có nghĩa là gì?",
+          "options": [
+            "cần",
+            "đã",
+            "vừa nãy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "已经 có nghĩa là gì?",
+          "options": [
+            "đã",
+            "vừa nãy",
+            "sau đó"
           ],
           "answerIndex": 0
         }
@@ -3002,47 +3002,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "更 có nghĩa là gì?",
-          "options": [
-            "hơn nữa",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "最 có nghĩa là gì?",
-          "options": [
-            "nhất",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "一样 có nghĩa là gì?",
-          "options": [
-            "giống nhau",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "不同 có nghĩa là gì?",
-          "options": [
-            "khác nhau",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "选择 có nghĩa là gì?",
           "options": [
             "lựa chọn",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "sau này",
+            "gần đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以后 có nghĩa là gì?",
+          "options": [
+            "sau này",
+            "gần đây",
+            "địa điểm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "附近 có nghĩa là gì?",
+          "options": [
+            "gần đây",
+            "địa điểm",
+            "môi trường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "地方 có nghĩa là gì?",
+          "options": [
+            "địa điểm",
+            "môi trường",
+            "thoải mái"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "环境 có nghĩa là gì?",
+          "options": [
+            "môi trường",
+            "thoải mái",
+            "rõ ràng"
           ],
           "answerIndex": 0
         }
@@ -3205,47 +3205,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "能 có nghĩa là gì?",
-          "options": [
-            "có thể",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "可以 có nghĩa là gì?",
-          "options": [
-            "có thể / được phép",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "帮助 có nghĩa là gì?",
-          "options": [
-            "giúp đỡ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "使用 có nghĩa là gì?",
-          "options": [
-            "sử dụng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "明白 có nghĩa là gì?",
           "options": [
             "hiểu",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "dễ dàng",
+            "đặc biệt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "容易 có nghĩa là gì?",
+          "options": [
+            "dễ dàng",
+            "đặc biệt",
+            "quan trọng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "特别 có nghĩa là gì?",
+          "options": [
+            "đặc biệt",
+            "quan trọng",
+            "quan tâm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "重要 có nghĩa là gì?",
+          "options": [
+            "quan trọng",
+            "quan tâm",
+            "tham gia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关心 có nghĩa là gì?",
+          "options": [
+            "quan tâm",
+            "tham gia",
+            "hoàn thành"
           ],
           "answerIndex": 0
         }
@@ -3408,47 +3408,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "还没 có nghĩa là gì?",
-          "options": [
-            "vẫn chưa",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "以前 có nghĩa là gì?",
-          "options": [
-            "trước đây",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "以后 có nghĩa là gì?",
-          "options": [
-            "sau này",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "过 có nghĩa là gì?",
-          "options": [
-            "trợ từ trải nghiệm",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "变化 có nghĩa là gì?",
           "options": [
             "thay đổi",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "luyện tập",
+            "trả lời"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "练习 có nghĩa là gì?",
+          "options": [
+            "luyện tập",
+            "trả lời",
+            "lựa chọn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "回答 có nghĩa là gì?",
+          "options": [
+            "trả lời",
+            "lựa chọn",
+            "khá/tương đối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "选择 có nghĩa là gì?",
+          "options": [
+            "lựa chọn",
+            "khá/tương đối",
+            "đột nhiên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "比较 có nghĩa là gì?",
+          "options": [
+            "khá/tương đối",
+            "đột nhiên",
+            "đương nhiên"
           ],
           "answerIndex": 0
         }
@@ -3611,47 +3611,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "半 có nghĩa là gì?",
-          "options": [
-            "nửa",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "次 có nghĩa là gì?",
-          "options": [
-            "lần",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "一直 có nghĩa là gì?",
-          "options": [
-            "liên tục",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "经常 có nghĩa là gì?",
-          "options": [
-            "thường xuyên",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "有时候 có nghĩa là gì?",
           "options": [
             "đôi khi",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "nếu",
+            "dự định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "如果 có nghĩa là gì?",
+          "options": [
+            "nếu",
+            "dự định",
+            "quyết định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "打算 có nghĩa là gì?",
+          "options": [
+            "dự định",
+            "quyết định",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "决定 có nghĩa là gì?",
+          "options": [
+            "quyết định",
+            "chuẩn bị",
+            "cần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "准备 có nghĩa là gì?",
+          "options": [
+            "chuẩn bị",
+            "cần",
+            "đã"
           ],
           "answerIndex": 0
         }
@@ -3814,47 +3814,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "准备 có nghĩa là gì?",
-          "options": [
-            "chuẩn bị",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "计划 có nghĩa là gì?",
-          "options": [
-            "kế hoạch",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "后来 có nghĩa là gì?",
-          "options": [
-            "sau đó / về sau",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "马上 có nghĩa là gì?",
-          "options": [
-            "ngay lập tức",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "需要 có nghĩa là gì?",
           "options": [
             "cần",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "trước đây",
+            "sau này"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以前 có nghĩa là gì?",
+          "options": [
+            "trước đây",
+            "sau này",
+            "gần đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以后 có nghĩa là gì?",
+          "options": [
+            "sau này",
+            "gần đây",
+            "địa điểm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "附近 có nghĩa là gì?",
+          "options": [
+            "gần đây",
+            "địa điểm",
+            "môi trường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "地方 có nghĩa là gì?",
+          "options": [
+            "địa điểm",
+            "môi trường",
+            "thoải mái"
           ],
           "answerIndex": 0
         }
@@ -4017,47 +4017,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "进步 có nghĩa là gì?",
-          "options": [
-            "tiến bộ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "清楚 có nghĩa là gì?",
-          "options": [
-            "rõ ràng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "认真 có nghĩa là gì?",
-          "options": [
-            "nghiêm túc",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "希望 có nghĩa là gì?",
-          "options": [
-            "hy vọng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "成功 có nghĩa là gì?",
           "options": [
             "thành công",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "dễ dàng",
+            "đặc biệt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "容易 có nghĩa là gì?",
+          "options": [
+            "dễ dàng",
+            "đặc biệt",
+            "quan trọng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "特别 có nghĩa là gì?",
+          "options": [
+            "đặc biệt",
+            "quan trọng",
+            "quan tâm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "重要 có nghĩa là gì?",
+          "options": [
+            "quan trọng",
+            "quan tâm",
+            "giúp đỡ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关心 có nghĩa là gì?",
+          "options": [
+            "quan tâm",
+            "giúp đỡ",
+            "tham gia"
           ],
           "answerIndex": 0
         }

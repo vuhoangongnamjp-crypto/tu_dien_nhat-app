@@ -18,6 +18,27 @@ void main() {
       expect(redirect.toString(), 'https://tudien.nhatnguminami.online/');
     });
 
+    test('recognizes Supabase PKCE callback before returning to home', () {
+      final callback = Uri.parse(
+        'https://tudien.nhatnguminami.online/?code=oauth-code',
+      );
+      expect(SupabaseSocialService.isOAuthCallbackUri(callback), isTrue);
+    });
+
+    test('recognizes legacy token callback fragments', () {
+      final callback = Uri.parse(
+        'https://tudien.nhatnguminami.online/#access_token=abc&refresh_token=def',
+      );
+      expect(SupabaseSocialService.isOAuthCallbackUri(callback), isTrue);
+    });
+
+    test('does not treat ordinary Facebook share links as OAuth callbacks', () {
+      final shared = Uri.parse(
+        'https://tudien.nhatnguminami.online/?fbclid=abc&utm_source=facebook',
+      );
+      expect(SupabaseSocialService.isOAuthCallbackUri(shared), isFalse);
+    });
+
     test('normalizes a deep feature URL to the app root', () {
       final source = Uri.parse(
         'https://tudien.nhatnguminami.online/chinese-lessons?level=3',

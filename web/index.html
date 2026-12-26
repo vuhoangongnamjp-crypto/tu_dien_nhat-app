@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head>
-  <base href="$FLUTTER_BASE_HREF"><meta charset="UTF-8"><meta content="IE=Edge" http-equiv="X-UA-Compatible"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="$FLUTTER_BASE_HREF"><meta charset="UTF-8"><meta content="IE=Edge" http-equiv="X-UA-Compatible"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Từ điển Nhật – Việt N5–N1 miễn phí: tra Kanji, Kana, Romaji, nghĩa tiếng Việt và nghe phát âm tại MINAMI.">
   <meta name="keywords" content="từ điển Nhật Việt, tra từ tiếng Nhật, Kanji, Hiragana, Katakana, Romaji, từ vựng N5 N4 N3 N2 N1">
   <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#963d43">
@@ -16,19 +16,37 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Nhật Ngữ MINAMI","url":"https://tudien.nhatnguminami.online/","inLanguage":"vi","description":"Từ điển Nhật – Việt, tra Kanji, Kana, Romaji và học tiếng Nhật miễn phí."}</script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9649582740635812" crossorigin="anonymous"></script>
   <style>
-    #minami-inapp-banner{display:none;position:relative;z-index:99999;padding:10px 44px 10px 14px;background:#fff4df;color:#513b19;font:14px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;border-bottom:1px solid #ead6ad}
+    #minami-inapp-banner{display:none;position:relative;z-index:99999;padding:12px 44px 12px 14px;background:#fff4df;color:#513b19;font:14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;border-bottom:1px solid #ead6ad} #minami-inapp-banner strong{display:block;margin-bottom:4px} #minami-inapp-banner button{min-height:40px}
     #minami-inapp-banner button{font:inherit;border:0;border-radius:7px;padding:6px 9px;margin:5px 5px 0 0;background:#963d43;color:white}
     #minami-inapp-banner .dismiss{position:absolute;right:8px;top:8px;background:transparent;color:#513b19;font-size:20px;padding:2px 8px}
   </style></head><body>
-  <aside id="minami-inapp-banner" role="status" aria-live="polite">Facebook/Instagram có thể hạn chế micro. Bạn vẫn tra từ và nghe đọc bình thường; hãy mở bằng Safari/Chrome để dùng micro.
+  <aside id="minami-inapp-banner" role="status" aria-live="polite"><strong>Bạn đang mở MINAMI trong Facebook/Instagram.</strong>Để đăng nhập Google ổn định, hãy mở liên kết này bằng Safari (iPhone/iPad) hoặc Chrome (Android).
     <div><button type="button" id="minami-open-browser">Mở bằng trình duyệt</button><button type="button" id="minami-copy-clean">Sao chép link sạch</button></div>
     <button type="button" class="dismiss" id="minami-dismiss-banner" aria-label="Đóng thông báo">×</button></aside>
   <script>
     (function(){try{var u=new URL(location.href),changed=false;Array.from(u.searchParams.keys()).forEach(function(k){var x=k.toLowerCase();if(x==='fbclid'||x==='gclid'||x.indexOf('utm_')===0){u.searchParams.delete(k);changed=true;}});if(changed&&history.replaceState)history.replaceState({},document.title,u.pathname+u.search+u.hash);}catch(_){} })();
-    (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|Instagram)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;b.style.display='block';
+    (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|FB4A|FB_IAB|Instagram|Messenger)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;b.style.display='block';
     document.getElementById('minami-dismiss-banner').addEventListener('click',function(){b.style.display='none';});
     function clean(){var u=new URL(location.href);Array.from(u.searchParams.keys()).forEach(function(k){var x=k.toLowerCase();if(x==='fbclid'||x==='gclid'||x.indexOf('utm_')===0)u.searchParams.delete(k);});return u.toString();}
     document.getElementById('minami-copy-clean').addEventListener('click',async function(){var v=clean();try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(v);else{var f=document.createElement('textarea');f.value=v;f.style.position='fixed';f.style.opacity='0';document.body.appendChild(f);f.select();document.execCommand('copy');f.remove();}this.textContent='Đã sao chép link';}catch(_){window.prompt('Sao chép link sạch:',v);}});
-    document.getElementById('minami-open-browser').addEventListener('click',function(){var v=clean();try{window.open(v,'_blank','noopener');}catch(_){location.href=v;}});
+    document.getElementById('minami-open-browser').addEventListener('click',function(){
+      var v=clean(), ua=String(navigator.userAgent||'');
+      // Android supports an explicit Chrome intent from a user gesture.
+      // iOS does not provide a standards-based web API to force Safari, so
+      // show the reliable Facebook menu path instead of opening another FB tab.
+      if(/Android/i.test(ua)){
+        try{
+          var u=new URL(v), fallback=encodeURIComponent(v);
+          location.href='intent://'+u.host+u.pathname+u.search+u.hash+
+            '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+fallback+';end';
+          return;
+        }catch(_){}
+      }
+      if(/iPhone|iPad|iPod/i.test(ua)){
+        window.alert('Trên iPhone/iPad: nhấn dấu ⋯ trong Facebook/Instagram, chọn “Mở trong Safari” (Open in Safari), rồi đăng nhập Google tại MINAMI.');
+      }else{
+        window.alert('Hãy mở menu của trình duyệt nhúng và chọn “Mở bằng Chrome” hoặc “Open in browser”, sau đó đăng nhập lại tại MINAMI.');
+      }
+    });
     }catch(_){/* Embedded-browser quirks must never prevent Flutter from booting. */}})();
   </script><script src="flutter_bootstrap.js" async></script></body></html>

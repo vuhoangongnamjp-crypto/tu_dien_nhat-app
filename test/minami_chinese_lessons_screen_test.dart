@@ -73,6 +73,24 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('HSK 3 lesson displays grammar notes separately', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 3'));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bài 1 · Chuyển nhà và nơi ở'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('NGỮ PHÁP TRỌNG TÂM'), 250);
+    await tester.pumpAndSettle();
+    expect(find.text('NGỮ PHÁP TRỌNG TÂM'), findsOneWidget);
+    expect(find.textContaining('除了…以外'), findsAtLeastNWidgets(1));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Completing all correct answers persists legacy progress key', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();

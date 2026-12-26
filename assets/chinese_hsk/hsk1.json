@@ -10,7 +10,9 @@
       "titleVi": "Quốc tịch và ngôn ngữ",
       "introduction": "Nói về quê quán, quốc tịch và ngôn ngữ sử dụng.",
       "grammarNotes": [
-        "Dùng mẫu 我是…人 để nói quốc tịch; 会 + động từ diễn đạt khả năng."
+        "是 + danh từ: giới thiệu hoặc xác định. Ví dụ: 我是学生。(Tôi là học sinh.)",
+        "喜欢 + danh từ/động từ: nói sở thích. Ví dụ: 我喜欢喝茶。(Tôi thích uống trà.)",
+        "想 + động từ: diễn tả mong muốn. Ví dụ: 我想买苹果。(Tôi muốn mua táo.)"
       ],
       "vocabulary": [
         {
@@ -32,6 +34,61 @@
           "hanzi": "人",
           "pinyin": "rén",
           "meaningVi": "người"
+        },
+        {
+          "hanzi": "学生",
+          "pinyin": "xuésheng",
+          "meaningVi": "học sinh"
+        },
+        {
+          "hanzi": "老师",
+          "pinyin": "lǎoshī",
+          "meaningVi": "giáo viên"
+        },
+        {
+          "hanzi": "朋友",
+          "pinyin": "péngyou",
+          "meaningVi": "bạn bè"
+        },
+        {
+          "hanzi": "同学",
+          "pinyin": "tóngxué",
+          "meaningVi": "bạn học"
+        },
+        {
+          "hanzi": "学校",
+          "pinyin": "xuéxiào",
+          "meaningVi": "trường học"
+        },
+        {
+          "hanzi": "书",
+          "pinyin": "shū",
+          "meaningVi": "sách"
+        },
+        {
+          "hanzi": "笔",
+          "pinyin": "bǐ",
+          "meaningVi": "bút"
+        },
+        {
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "meaningVi": "nước"
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "meaningVi": "trà"
+        },
+        {
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn",
+          "meaningVi": "cơm"
+        },
+        {
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ",
+          "meaningVi": "táo"
         }
       ],
       "examples": [
@@ -44,6 +101,16 @@
           "hanzi": "我会说汉语。",
           "pinyin": "Wǒ huì shuō Hànyǔ.",
           "meaningVi": "Tôi biết nói tiếng Trung."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -91,6 +158,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "越南 có nghĩa là gì?",
+          "options": [
+            "Việt Nam",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "学生 có nghĩa là gì?",
+          "options": [
+            "học sinh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "老师 có nghĩa là gì?",
+          "options": [
+            "giáo viên",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "朋友 có nghĩa là gì?",
+          "options": [
+            "bạn bè",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "同学 có nghĩa là gì?",
+          "options": [
+            "bạn học",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -101,7 +213,9 @@
       "titleVi": "Nghề nghiệp",
       "introduction": "Hỏi và trả lời về nghề nghiệp bằng câu đơn.",
       "grammarNotes": [
-        "Mẫu 是 nối chủ ngữ với danh từ chỉ nghề nghiệp."
+        "有 + danh từ: nói có/sở hữu. Ví dụ: 我有一个朋友。(Tôi có một người bạn.)",
+        "在 + địa điểm + động từ: nói hành động diễn ra ở đâu. Ví dụ: 我在学校学习。(Tôi học ở trường.)",
+        "几/多少 + danh từ: hỏi số lượng. Ví dụ: 你有几个朋友？(Bạn có mấy người bạn?)"
       ],
       "vocabulary": [
         {
@@ -123,6 +237,61 @@
           "hanzi": "工作",
           "pinyin": "gōngzuò",
           "meaningVi": "công việc / làm việc"
+        },
+        {
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "meaningVi": "nước"
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "meaningVi": "trà"
+        },
+        {
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn",
+          "meaningVi": "cơm"
+        },
+        {
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ",
+          "meaningVi": "táo"
+        },
+        {
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "meaningVi": "sữa"
+        },
+        {
+          "hanzi": "今天",
+          "pinyin": "jīntiān",
+          "meaningVi": "hôm nay"
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaningVi": "ngày mai"
+        },
+        {
+          "hanzi": "昨天",
+          "pinyin": "zuótiān",
+          "meaningVi": "hôm qua"
+        },
+        {
+          "hanzi": "上午",
+          "pinyin": "shàngwǔ",
+          "meaningVi": "buổi sáng"
+        },
+        {
+          "hanzi": "下午",
+          "pinyin": "xiàwǔ",
+          "meaningVi": "buổi chiều"
+        },
+        {
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "meaningVi": "bây giờ"
         }
       ],
       "examples": [
@@ -135,6 +304,16 @@
           "hanzi": "她是老师。",
           "pinyin": "Tā shì lǎoshī.",
           "meaningVi": "Cô ấy là giáo viên."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -182,6 +361,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "老师 có nghĩa là gì?",
+          "options": [
+            "giáo viên",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "水 có nghĩa là gì?",
+          "options": [
+            "nước",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "茶 có nghĩa là gì?",
+          "options": [
+            "trà",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "米饭 có nghĩa là gì?",
+          "options": [
+            "cơm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "苹果 có nghĩa là gì?",
+          "options": [
+            "táo",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -192,7 +416,9 @@
       "titleVi": "Đồ ăn và thức uống",
       "introduction": "Gọi tên món ăn và đồ uống quen thuộc.",
       "grammarNotes": [
-        "Động từ đứng trước tân ngữ; 喜欢 có thể đứng trước động từ."
+        "喜欢 + danh từ/động từ: nói sở thích. Ví dụ: 我喜欢喝茶。(Tôi thích uống trà.)",
+        "想 + động từ: diễn tả mong muốn. Ví dụ: 我想买苹果。(Tôi muốn mua táo.)",
+        "是 + danh từ: giới thiệu hoặc xác định. Ví dụ: 我是学生。(Tôi là học sinh.)"
       ],
       "vocabulary": [
         {
@@ -214,6 +440,61 @@
           "hanzi": "苹果",
           "pinyin": "píngguǒ",
           "meaningVi": "táo"
+        },
+        {
+          "hanzi": "昨天",
+          "pinyin": "zuótiān",
+          "meaningVi": "hôm qua"
+        },
+        {
+          "hanzi": "上午",
+          "pinyin": "shàngwǔ",
+          "meaningVi": "buổi sáng"
+        },
+        {
+          "hanzi": "下午",
+          "pinyin": "xiàwǔ",
+          "meaningVi": "buổi chiều"
+        },
+        {
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "meaningVi": "bây giờ"
+        },
+        {
+          "hanzi": "喜欢",
+          "pinyin": "xǐhuan",
+          "meaningVi": "thích"
+        },
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaningVi": "muốn/nghĩ"
+        },
+        {
+          "hanzi": "买",
+          "pinyin": "mǎi",
+          "meaningVi": "mua"
+        },
+        {
+          "hanzi": "钱",
+          "pinyin": "qián",
+          "meaningVi": "tiền"
+        },
+        {
+          "hanzi": "坐",
+          "pinyin": "zuò",
+          "meaningVi": "ngồi/đi bằng"
+        },
+        {
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "meaningVi": "đi bộ"
+        },
+        {
+          "hanzi": "医院",
+          "pinyin": "yīyuàn",
+          "meaningVi": "bệnh viện"
         }
       ],
       "examples": [
@@ -226,6 +507,16 @@
           "hanzi": "我喜欢吃苹果。",
           "pinyin": "Wǒ xǐhuan chī píngguǒ.",
           "meaningVi": "Tôi thích ăn táo."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -273,6 +564,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "茶 có nghĩa là gì?",
+          "options": [
+            "trà",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "昨天 có nghĩa là gì?",
+          "options": [
+            "hôm qua",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "上午 có nghĩa là gì?",
+          "options": [
+            "buổi sáng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "下午 có nghĩa là gì?",
+          "options": [
+            "buổi chiều",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "现在 có nghĩa là gì?",
+          "options": [
+            "bây giờ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -283,7 +619,9 @@
       "titleVi": "Ngày tháng và thời gian",
       "introduction": "Nói về hôm qua, hôm nay, ngày mai và hỏi giờ.",
       "grammarNotes": [
-        "Từ chỉ thời gian thường đứng trước vị ngữ để xác định thời điểm."
+        "在 + địa điểm + động từ: nói hành động diễn ra ở đâu. Ví dụ: 我在学校学习。(Tôi học ở trường.)",
+        "几/多少 + danh từ: hỏi số lượng. Ví dụ: 你有几个朋友？(Bạn có mấy người bạn?)",
+        "有 + danh từ: nói có/sở hữu. Ví dụ: 我有一个朋友。(Tôi có một người bạn.)"
       ],
       "vocabulary": [
         {
@@ -305,6 +643,61 @@
           "hanzi": "现在",
           "pinyin": "xiànzài",
           "meaningVi": "bây giờ"
+        },
+        {
+          "hanzi": "钱",
+          "pinyin": "qián",
+          "meaningVi": "tiền"
+        },
+        {
+          "hanzi": "坐",
+          "pinyin": "zuò",
+          "meaningVi": "ngồi/đi bằng"
+        },
+        {
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "meaningVi": "đi bộ"
+        },
+        {
+          "hanzi": "医院",
+          "pinyin": "yīyuàn",
+          "meaningVi": "bệnh viện"
+        },
+        {
+          "hanzi": "商店",
+          "pinyin": "shāngdiàn",
+          "meaningVi": "cửa hàng"
+        },
+        {
+          "hanzi": "天气",
+          "pinyin": "tiānqì",
+          "meaningVi": "thời tiết"
+        },
+        {
+          "hanzi": "热",
+          "pinyin": "rè",
+          "meaningVi": "nóng"
+        },
+        {
+          "hanzi": "冷",
+          "pinyin": "lěng",
+          "meaningVi": "lạnh"
+        },
+        {
+          "hanzi": "家人",
+          "pinyin": "jiārén",
+          "meaningVi": "người nhà"
+        },
+        {
+          "hanzi": "学生",
+          "pinyin": "xuésheng",
+          "meaningVi": "học sinh"
+        },
+        {
+          "hanzi": "老师",
+          "pinyin": "lǎoshī",
+          "meaningVi": "giáo viên"
         }
       ],
       "examples": [
@@ -317,6 +710,16 @@
           "hanzi": "现在几点？",
           "pinyin": "Xiànzài jǐ diǎn?",
           "meaningVi": "Bây giờ là mấy giờ?"
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -364,6 +767,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "明天 có nghĩa là gì?",
+          "options": [
+            "ngày mai",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "钱 có nghĩa là gì?",
+          "options": [
+            "tiền",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "坐 có nghĩa là gì?",
+          "options": [
+            "ngồi/đi bằng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "走 có nghĩa là gì?",
+          "options": [
+            "đi bộ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "医院 có nghĩa là gì?",
+          "options": [
+            "bệnh viện",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -374,7 +822,9 @@
       "titleVi": "Các ngày trong tuần",
       "introduction": "Hỏi và nói thứ trong tuần.",
       "grammarNotes": [
-        "星期 + số dùng để gọi thứ; 星期天 cũng có nghĩa là Chủ nhật."
+        "想 + động từ: diễn tả mong muốn. Ví dụ: 我想买苹果。(Tôi muốn mua táo.)",
+        "是 + danh từ: giới thiệu hoặc xác định. Ví dụ: 我是学生。(Tôi là học sinh.)",
+        "喜欢 + danh từ/động từ: nói sở thích. Ví dụ: 我喜欢喝茶。(Tôi thích uống trà.)"
       ],
       "vocabulary": [
         {
@@ -396,6 +846,61 @@
           "hanzi": "星期天",
           "pinyin": "xīngqī tiān",
           "meaningVi": "Chủ nhật"
+        },
+        {
+          "hanzi": "冷",
+          "pinyin": "lěng",
+          "meaningVi": "lạnh"
+        },
+        {
+          "hanzi": "家人",
+          "pinyin": "jiārén",
+          "meaningVi": "người nhà"
+        },
+        {
+          "hanzi": "学生",
+          "pinyin": "xuésheng",
+          "meaningVi": "học sinh"
+        },
+        {
+          "hanzi": "老师",
+          "pinyin": "lǎoshī",
+          "meaningVi": "giáo viên"
+        },
+        {
+          "hanzi": "朋友",
+          "pinyin": "péngyou",
+          "meaningVi": "bạn bè"
+        },
+        {
+          "hanzi": "同学",
+          "pinyin": "tóngxué",
+          "meaningVi": "bạn học"
+        },
+        {
+          "hanzi": "学校",
+          "pinyin": "xuéxiào",
+          "meaningVi": "trường học"
+        },
+        {
+          "hanzi": "书",
+          "pinyin": "shū",
+          "meaningVi": "sách"
+        },
+        {
+          "hanzi": "笔",
+          "pinyin": "bǐ",
+          "meaningVi": "bút"
+        },
+        {
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "meaningVi": "nước"
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "meaningVi": "trà"
         }
       ],
       "examples": [
@@ -408,6 +913,16 @@
           "hanzi": "我星期六休息。",
           "pinyin": "Wǒ xīngqī liù xiūxi.",
           "meaningVi": "Thứ Bảy tôi nghỉ."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -455,6 +970,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "星期一 có nghĩa là gì?",
+          "options": [
+            "thứ Hai",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "冷 có nghĩa là gì?",
+          "options": [
+            "lạnh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "家人 có nghĩa là gì?",
+          "options": [
+            "người nhà",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "学生 có nghĩa là gì?",
+          "options": [
+            "học sinh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "老师 có nghĩa là gì?",
+          "options": [
+            "giáo viên",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -465,7 +1025,9 @@
       "titleVi": "Trường học",
       "introduction": "Làm quen từ vựng trường lớp và học tập.",
       "grammarNotes": [
-        "在 + địa điểm diễn đạt nơi diễn ra hành động; 本 là lượng từ cho sách."
+        "几/多少 + danh từ: hỏi số lượng. Ví dụ: 你有几个朋友？(Bạn có mấy người bạn?)",
+        "有 + danh từ: nói có/sở hữu. Ví dụ: 我有一个朋友。(Tôi có một người bạn.)",
+        "在 + địa điểm + động từ: nói hành động diễn ra ở đâu. Ví dụ: 我在学校学习。(Tôi học ở trường.)"
       ],
       "vocabulary": [
         {
@@ -487,6 +1049,61 @@
           "hanzi": "学习",
           "pinyin": "xuéxí",
           "meaningVi": "học tập"
+        },
+        {
+          "hanzi": "笔",
+          "pinyin": "bǐ",
+          "meaningVi": "bút"
+        },
+        {
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "meaningVi": "nước"
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "meaningVi": "trà"
+        },
+        {
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn",
+          "meaningVi": "cơm"
+        },
+        {
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ",
+          "meaningVi": "táo"
+        },
+        {
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "meaningVi": "sữa"
+        },
+        {
+          "hanzi": "今天",
+          "pinyin": "jīntiān",
+          "meaningVi": "hôm nay"
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaningVi": "ngày mai"
+        },
+        {
+          "hanzi": "昨天",
+          "pinyin": "zuótiān",
+          "meaningVi": "hôm qua"
+        },
+        {
+          "hanzi": "上午",
+          "pinyin": "shàngwǔ",
+          "meaningVi": "buổi sáng"
+        },
+        {
+          "hanzi": "下午",
+          "pinyin": "xiàwǔ",
+          "meaningVi": "buổi chiều"
         }
       ],
       "examples": [
@@ -499,6 +1116,16 @@
           "hanzi": "这是一本书。",
           "pinyin": "Zhè shì yì běn shū.",
           "meaningVi": "Đây là một quyển sách."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -546,6 +1173,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "书 có nghĩa là gì?",
+          "options": [
+            "sách",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "笔 có nghĩa là gì?",
+          "options": [
+            "bút",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "水 có nghĩa là gì?",
+          "options": [
+            "nước",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "茶 có nghĩa là gì?",
+          "options": [
+            "trà",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "米饭 có nghĩa là gì?",
+          "options": [
+            "cơm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -556,7 +1228,9 @@
       "titleVi": "Hoạt động thường ngày",
       "introduction": "Diễn đạt một số hoạt động đơn giản.",
       "grammarNotes": [
-        "Cấu trúc cơ bản: chủ ngữ + động từ + tân ngữ."
+        "是 + danh từ: giới thiệu hoặc xác định. Ví dụ: 我是学生。(Tôi là học sinh.)",
+        "喜欢 + danh từ/động từ: nói sở thích. Ví dụ: 我喜欢喝茶。(Tôi thích uống trà.)",
+        "想 + động từ: diễn tả mong muốn. Ví dụ: 我想买苹果。(Tôi muốn mua táo.)"
       ],
       "vocabulary": [
         {
@@ -578,6 +1252,61 @@
           "hanzi": "去",
           "pinyin": "qù",
           "meaningVi": "đi"
+        },
+        {
+          "hanzi": "今天",
+          "pinyin": "jīntiān",
+          "meaningVi": "hôm nay"
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaningVi": "ngày mai"
+        },
+        {
+          "hanzi": "昨天",
+          "pinyin": "zuótiān",
+          "meaningVi": "hôm qua"
+        },
+        {
+          "hanzi": "上午",
+          "pinyin": "shàngwǔ",
+          "meaningVi": "buổi sáng"
+        },
+        {
+          "hanzi": "下午",
+          "pinyin": "xiàwǔ",
+          "meaningVi": "buổi chiều"
+        },
+        {
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "meaningVi": "bây giờ"
+        },
+        {
+          "hanzi": "喜欢",
+          "pinyin": "xǐhuan",
+          "meaningVi": "thích"
+        },
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaningVi": "muốn/nghĩ"
+        },
+        {
+          "hanzi": "买",
+          "pinyin": "mǎi",
+          "meaningVi": "mua"
+        },
+        {
+          "hanzi": "钱",
+          "pinyin": "qián",
+          "meaningVi": "tiền"
+        },
+        {
+          "hanzi": "坐",
+          "pinyin": "zuò",
+          "meaningVi": "ngồi/đi bằng"
         }
       ],
       "examples": [
@@ -590,6 +1319,16 @@
           "hanzi": "他看书。",
           "pinyin": "Tā kàn shū.",
           "meaningVi": "Anh ấy đọc sách."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -637,6 +1376,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "喝 có nghĩa là gì?",
+          "options": [
+            "uống",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "今天 có nghĩa là gì?",
+          "options": [
+            "hôm nay",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "明天 có nghĩa là gì?",
+          "options": [
+            "ngày mai",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "昨天 có nghĩa là gì?",
+          "options": [
+            "hôm qua",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "上午 có nghĩa là gì?",
+          "options": [
+            "buổi sáng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -647,7 +1431,9 @@
       "titleVi": "Sở thích",
       "introduction": "Nói về điều mình thích.",
       "grammarNotes": [
-        "喜欢 + danh từ hoặc cụm động từ để nói sở thích."
+        "有 + danh từ: nói có/sở hữu. Ví dụ: 我有一个朋友。(Tôi có một người bạn.)",
+        "在 + địa điểm + động từ: nói hành động diễn ra ở đâu. Ví dụ: 我在学校学习。(Tôi học ở trường.)",
+        "几/多少 + danh từ: hỏi số lượng. Ví dụ: 你有几个朋友？(Bạn có mấy người bạn?)"
       ],
       "vocabulary": [
         {
@@ -669,6 +1455,61 @@
           "hanzi": "电影",
           "pinyin": "diànyǐng",
           "meaningVi": "phim"
+        },
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaningVi": "muốn/nghĩ"
+        },
+        {
+          "hanzi": "买",
+          "pinyin": "mǎi",
+          "meaningVi": "mua"
+        },
+        {
+          "hanzi": "钱",
+          "pinyin": "qián",
+          "meaningVi": "tiền"
+        },
+        {
+          "hanzi": "坐",
+          "pinyin": "zuò",
+          "meaningVi": "ngồi/đi bằng"
+        },
+        {
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "meaningVi": "đi bộ"
+        },
+        {
+          "hanzi": "医院",
+          "pinyin": "yīyuàn",
+          "meaningVi": "bệnh viện"
+        },
+        {
+          "hanzi": "商店",
+          "pinyin": "shāngdiàn",
+          "meaningVi": "cửa hàng"
+        },
+        {
+          "hanzi": "天气",
+          "pinyin": "tiānqì",
+          "meaningVi": "thời tiết"
+        },
+        {
+          "hanzi": "热",
+          "pinyin": "rè",
+          "meaningVi": "nóng"
+        },
+        {
+          "hanzi": "冷",
+          "pinyin": "lěng",
+          "meaningVi": "lạnh"
+        },
+        {
+          "hanzi": "家人",
+          "pinyin": "jiārén",
+          "meaningVi": "người nhà"
         }
       ],
       "examples": [
@@ -681,6 +1522,16 @@
           "hanzi": "他爱看电影。",
           "pinyin": "Tā ài kàn diànyǐng.",
           "meaningVi": "Anh ấy thích xem phim."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -728,6 +1579,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "爱 có nghĩa là gì?",
+          "options": [
+            "yêu / thích",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "想 có nghĩa là gì?",
+          "options": [
+            "muốn/nghĩ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "买 có nghĩa là gì?",
+          "options": [
+            "mua",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "钱 có nghĩa là gì?",
+          "options": [
+            "tiền",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "坐 có nghĩa là gì?",
+          "options": [
+            "ngồi/đi bằng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -738,7 +1634,9 @@
       "titleVi": "Mua sắm và giá cả",
       "introduction": "Hỏi giá và nói số lượng khi mua đồ.",
       "grammarNotes": [
-        "多少 đứng trước danh từ để hỏi số lượng; 多少钱 dùng để hỏi giá."
+        "喜欢 + danh từ/động từ: nói sở thích. Ví dụ: 我喜欢喝茶。(Tôi thích uống trà.)",
+        "想 + động từ: diễn tả mong muốn. Ví dụ: 我想买苹果。(Tôi muốn mua táo.)",
+        "是 + danh từ: giới thiệu hoặc xác định. Ví dụ: 我是学生。(Tôi là học sinh.)"
       ],
       "vocabulary": [
         {
@@ -760,6 +1658,61 @@
           "hanzi": "块",
           "pinyin": "kuài",
           "meaningVi": "đồng (khẩu ngữ)"
+        },
+        {
+          "hanzi": "天气",
+          "pinyin": "tiānqì",
+          "meaningVi": "thời tiết"
+        },
+        {
+          "hanzi": "热",
+          "pinyin": "rè",
+          "meaningVi": "nóng"
+        },
+        {
+          "hanzi": "冷",
+          "pinyin": "lěng",
+          "meaningVi": "lạnh"
+        },
+        {
+          "hanzi": "家人",
+          "pinyin": "jiārén",
+          "meaningVi": "người nhà"
+        },
+        {
+          "hanzi": "学生",
+          "pinyin": "xuésheng",
+          "meaningVi": "học sinh"
+        },
+        {
+          "hanzi": "老师",
+          "pinyin": "lǎoshī",
+          "meaningVi": "giáo viên"
+        },
+        {
+          "hanzi": "朋友",
+          "pinyin": "péngyou",
+          "meaningVi": "bạn bè"
+        },
+        {
+          "hanzi": "同学",
+          "pinyin": "tóngxué",
+          "meaningVi": "bạn học"
+        },
+        {
+          "hanzi": "学校",
+          "pinyin": "xuéxiào",
+          "meaningVi": "trường học"
+        },
+        {
+          "hanzi": "书",
+          "pinyin": "shū",
+          "meaningVi": "sách"
+        },
+        {
+          "hanzi": "笔",
+          "pinyin": "bǐ",
+          "meaningVi": "bút"
         }
       ],
       "examples": [
@@ -772,6 +1725,16 @@
           "hanzi": "我买一个。",
           "pinyin": "Wǒ mǎi yí ge.",
           "meaningVi": "Tôi mua một cái."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -819,6 +1782,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "多少 có nghĩa là gì?",
+          "options": [
+            "bao nhiêu",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "天气 có nghĩa là gì?",
+          "options": [
+            "thời tiết",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "热 có nghĩa là gì?",
+          "options": [
+            "nóng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "冷 có nghĩa là gì?",
+          "options": [
+            "lạnh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "家人 có nghĩa là gì?",
+          "options": [
+            "người nhà",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -829,7 +1837,9 @@
       "titleVi": "Phương tiện đi lại",
       "introduction": "Nói cách di chuyển và hỏi người khác đi đâu.",
       "grammarNotes": [
-        "坐 + phương tiện diễn đạt đi bằng phương tiện đó."
+        "在 + địa điểm + động từ: nói hành động diễn ra ở đâu. Ví dụ: 我在学校学习。(Tôi học ở trường.)",
+        "几/多少 + danh từ: hỏi số lượng. Ví dụ: 你有几个朋友？(Bạn có mấy người bạn?)",
+        "有 + danh từ: nói có/sở hữu. Ví dụ: 我有一个朋友。(Tôi có một người bạn.)"
       ],
       "vocabulary": [
         {
@@ -851,6 +1861,61 @@
           "hanzi": "来",
           "pinyin": "lái",
           "meaningVi": "đến"
+        },
+        {
+          "hanzi": "同学",
+          "pinyin": "tóngxué",
+          "meaningVi": "bạn học"
+        },
+        {
+          "hanzi": "学校",
+          "pinyin": "xuéxiào",
+          "meaningVi": "trường học"
+        },
+        {
+          "hanzi": "书",
+          "pinyin": "shū",
+          "meaningVi": "sách"
+        },
+        {
+          "hanzi": "笔",
+          "pinyin": "bǐ",
+          "meaningVi": "bút"
+        },
+        {
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "meaningVi": "nước"
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "meaningVi": "trà"
+        },
+        {
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn",
+          "meaningVi": "cơm"
+        },
+        {
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ",
+          "meaningVi": "táo"
+        },
+        {
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "meaningVi": "sữa"
+        },
+        {
+          "hanzi": "今天",
+          "pinyin": "jīntiān",
+          "meaningVi": "hôm nay"
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaningVi": "ngày mai"
         }
       ],
       "examples": [
@@ -863,6 +1928,16 @@
           "hanzi": "你来学校吗？",
           "pinyin": "Nǐ lái xuéxiào ma?",
           "meaningVi": "Bạn đến trường không?"
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -910,6 +1985,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "出租车 có nghĩa là gì?",
+          "options": [
+            "taxi",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "同学 có nghĩa là gì?",
+          "options": [
+            "bạn học",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "学校 có nghĩa là gì?",
+          "options": [
+            "trường học",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "书 có nghĩa là gì?",
+          "options": [
+            "sách",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "笔 có nghĩa là gì?",
+          "options": [
+            "bút",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -920,7 +2040,9 @@
       "titleVi": "Thời tiết",
       "introduction": "Dùng từ đơn giản để mô tả thời tiết.",
       "grammarNotes": [
-        "很 thường dùng làm dấu hiệu nối chủ ngữ với tính từ trong câu miêu tả."
+        "想 + động từ: diễn tả mong muốn. Ví dụ: 我想买苹果。(Tôi muốn mua táo.)",
+        "是 + danh từ: giới thiệu hoặc xác định. Ví dụ: 我是学生。(Tôi là học sinh.)",
+        "喜欢 + danh từ/động từ: nói sở thích. Ví dụ: 我喜欢喝茶。(Tôi thích uống trà.)"
       ],
       "vocabulary": [
         {
@@ -942,6 +2064,61 @@
           "hanzi": "下雨",
           "pinyin": "xiàyǔ",
           "meaningVi": "mưa"
+        },
+        {
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ",
+          "meaningVi": "táo"
+        },
+        {
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "meaningVi": "sữa"
+        },
+        {
+          "hanzi": "今天",
+          "pinyin": "jīntiān",
+          "meaningVi": "hôm nay"
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaningVi": "ngày mai"
+        },
+        {
+          "hanzi": "昨天",
+          "pinyin": "zuótiān",
+          "meaningVi": "hôm qua"
+        },
+        {
+          "hanzi": "上午",
+          "pinyin": "shàngwǔ",
+          "meaningVi": "buổi sáng"
+        },
+        {
+          "hanzi": "下午",
+          "pinyin": "xiàwǔ",
+          "meaningVi": "buổi chiều"
+        },
+        {
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "meaningVi": "bây giờ"
+        },
+        {
+          "hanzi": "喜欢",
+          "pinyin": "xǐhuan",
+          "meaningVi": "thích"
+        },
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaningVi": "muốn/nghĩ"
+        },
+        {
+          "hanzi": "买",
+          "pinyin": "mǎi",
+          "meaningVi": "mua"
         }
       ],
       "examples": [
@@ -954,6 +2131,16 @@
           "hanzi": "今天很热。",
           "pinyin": "Jīntiān hěn rè.",
           "meaningVi": "Hôm nay rất nóng."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -1001,6 +2188,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "热 có nghĩa là gì?",
+          "options": [
+            "nóng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "苹果 có nghĩa là gì?",
+          "options": [
+            "táo",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "牛奶 có nghĩa là gì?",
+          "options": [
+            "sữa",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "今天 có nghĩa là gì?",
+          "options": [
+            "hôm nay",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "明天 có nghĩa là gì?",
+          "options": [
+            "ngày mai",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1011,7 +2243,9 @@
       "titleVi": "Địa điểm và vị trí",
       "introduction": "Hỏi một đồ vật hoặc địa điểm ở đâu.",
       "grammarNotes": [
-        "在 + địa điểm diễn đạt vị trí hoặc nơi tồn tại."
+        "几/多少 + danh từ: hỏi số lượng. Ví dụ: 你有几个朋友？(Bạn có mấy người bạn?)",
+        "有 + danh từ: nói có/sở hữu. Ví dụ: 我有一个朋友。(Tôi có một người bạn.)",
+        "在 + địa điểm + động từ: nói hành động diễn ra ở đâu. Ví dụ: 我在学校学习。(Tôi học ở trường.)"
       ],
       "vocabulary": [
         {
@@ -1033,6 +2267,61 @@
           "hanzi": "里",
           "pinyin": "lǐ",
           "meaningVi": "bên trong"
+        },
+        {
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "meaningVi": "bây giờ"
+        },
+        {
+          "hanzi": "喜欢",
+          "pinyin": "xǐhuan",
+          "meaningVi": "thích"
+        },
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaningVi": "muốn/nghĩ"
+        },
+        {
+          "hanzi": "买",
+          "pinyin": "mǎi",
+          "meaningVi": "mua"
+        },
+        {
+          "hanzi": "钱",
+          "pinyin": "qián",
+          "meaningVi": "tiền"
+        },
+        {
+          "hanzi": "坐",
+          "pinyin": "zuò",
+          "meaningVi": "ngồi/đi bằng"
+        },
+        {
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "meaningVi": "đi bộ"
+        },
+        {
+          "hanzi": "医院",
+          "pinyin": "yīyuàn",
+          "meaningVi": "bệnh viện"
+        },
+        {
+          "hanzi": "商店",
+          "pinyin": "shāngdiàn",
+          "meaningVi": "cửa hàng"
+        },
+        {
+          "hanzi": "天气",
+          "pinyin": "tiānqì",
+          "meaningVi": "thời tiết"
+        },
+        {
+          "hanzi": "热",
+          "pinyin": "rè",
+          "meaningVi": "nóng"
         }
       ],
       "examples": [
@@ -1045,6 +2334,16 @@
           "hanzi": "书在这里。",
           "pinyin": "Shū zài zhèlǐ.",
           "meaningVi": "Sách ở đây."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -1092,6 +2391,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "那里 có nghĩa là gì?",
+          "options": [
+            "ở kia",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "现在 có nghĩa là gì?",
+          "options": [
+            "bây giờ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "喜欢 có nghĩa là gì?",
+          "options": [
+            "thích",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "想 có nghĩa là gì?",
+          "options": [
+            "muốn/nghĩ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "买 có nghĩa là gì?",
+          "options": [
+            "mua",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1102,7 +2446,9 @@
       "titleVi": "Hỏi đường đơn giản",
       "introduction": "Hỏi vị trí và xác nhận nơi cần đến.",
       "grammarNotes": [
-        "哪儿 dùng để hỏi địa điểm; 这儿 và 那儿 chỉ nơi gần và xa."
+        "是 + danh từ: giới thiệu hoặc xác định. Ví dụ: 我是学生。(Tôi là học sinh.)",
+        "喜欢 + danh từ/động từ: nói sở thích. Ví dụ: 我喜欢喝茶。(Tôi thích uống trà.)",
+        "想 + động từ: diễn tả mong muốn. Ví dụ: 我想买苹果。(Tôi muốn mua táo.)"
       ],
       "vocabulary": [
         {
@@ -1124,6 +2470,61 @@
           "hanzi": "哪",
           "pinyin": "nǎ",
           "meaningVi": "nào"
+        },
+        {
+          "hanzi": "医院",
+          "pinyin": "yīyuàn",
+          "meaningVi": "bệnh viện"
+        },
+        {
+          "hanzi": "商店",
+          "pinyin": "shāngdiàn",
+          "meaningVi": "cửa hàng"
+        },
+        {
+          "hanzi": "天气",
+          "pinyin": "tiānqì",
+          "meaningVi": "thời tiết"
+        },
+        {
+          "hanzi": "热",
+          "pinyin": "rè",
+          "meaningVi": "nóng"
+        },
+        {
+          "hanzi": "冷",
+          "pinyin": "lěng",
+          "meaningVi": "lạnh"
+        },
+        {
+          "hanzi": "家人",
+          "pinyin": "jiārén",
+          "meaningVi": "người nhà"
+        },
+        {
+          "hanzi": "学生",
+          "pinyin": "xuésheng",
+          "meaningVi": "học sinh"
+        },
+        {
+          "hanzi": "老师",
+          "pinyin": "lǎoshī",
+          "meaningVi": "giáo viên"
+        },
+        {
+          "hanzi": "朋友",
+          "pinyin": "péngyou",
+          "meaningVi": "bạn bè"
+        },
+        {
+          "hanzi": "同学",
+          "pinyin": "tóngxué",
+          "meaningVi": "bạn học"
+        },
+        {
+          "hanzi": "学校",
+          "pinyin": "xuéxiào",
+          "meaningVi": "trường học"
         }
       ],
       "examples": [
@@ -1136,6 +2537,16 @@
           "hanzi": "在那儿。",
           "pinyin": "Zài nàr.",
           "meaningVi": "Ở đằng kia."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -1183,6 +2594,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "这 có nghĩa là gì?",
+          "options": [
+            "đây / này",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "医院 có nghĩa là gì?",
+          "options": [
+            "bệnh viện",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "商店 có nghĩa là gì?",
+          "options": [
+            "cửa hàng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "天气 có nghĩa là gì?",
+          "options": [
+            "thời tiết",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "热 có nghĩa là gì?",
+          "options": [
+            "nóng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1193,7 +2649,9 @@
       "titleVi": "Sức khỏe cơ bản",
       "introduction": "Hỏi thăm sức khỏe và diễn đạt tình trạng.",
       "grammarNotes": [
-        "怎么样 đặt sau chủ đề để hỏi tình trạng hoặc đặc điểm."
+        "有 + danh từ: nói có/sở hữu. Ví dụ: 我有一个朋友。(Tôi có một người bạn.)",
+        "在 + địa điểm + động từ: nói hành động diễn ra ở đâu. Ví dụ: 我在学校学习。(Tôi học ở trường.)",
+        "几/多少 + danh từ: hỏi số lượng. Ví dụ: 你有几个朋友？(Bạn có mấy người bạn?)"
       ],
       "vocabulary": [
         {
@@ -1215,6 +2673,61 @@
           "hanzi": "好",
           "pinyin": "hǎo",
           "meaningVi": "tốt / khỏe"
+        },
+        {
+          "hanzi": "老师",
+          "pinyin": "lǎoshī",
+          "meaningVi": "giáo viên"
+        },
+        {
+          "hanzi": "朋友",
+          "pinyin": "péngyou",
+          "meaningVi": "bạn bè"
+        },
+        {
+          "hanzi": "同学",
+          "pinyin": "tóngxué",
+          "meaningVi": "bạn học"
+        },
+        {
+          "hanzi": "学校",
+          "pinyin": "xuéxiào",
+          "meaningVi": "trường học"
+        },
+        {
+          "hanzi": "书",
+          "pinyin": "shū",
+          "meaningVi": "sách"
+        },
+        {
+          "hanzi": "笔",
+          "pinyin": "bǐ",
+          "meaningVi": "bút"
+        },
+        {
+          "hanzi": "水",
+          "pinyin": "shuǐ",
+          "meaningVi": "nước"
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "meaningVi": "trà"
+        },
+        {
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn",
+          "meaningVi": "cơm"
+        },
+        {
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ",
+          "meaningVi": "táo"
+        },
+        {
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "meaningVi": "sữa"
         }
       ],
       "examples": [
@@ -1227,6 +2740,16 @@
           "hanzi": "我很好。",
           "pinyin": "Wǒ hěn hǎo.",
           "meaningVi": "Tôi rất khỏe."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -1274,6 +2797,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "病 có nghĩa là gì?",
+          "options": [
+            "bệnh",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "老师 có nghĩa là gì?",
+          "options": [
+            "giáo viên",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "朋友 có nghĩa là gì?",
+          "options": [
+            "bạn bè",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "同学 có nghĩa là gì?",
+          "options": [
+            "bạn học",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "学校 có nghĩa là gì?",
+          "options": [
+            "trường học",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1284,7 +2852,9 @@
       "titleVi": "Kế hoạch và lời mời",
       "introduction": "Rủ bạn cùng làm việc và nói dự định.",
       "grammarNotes": [
-        "想 + động từ diễn đạt mong muốn; 吧 làm lời đề nghị nhẹ nhàng."
+        "喜欢 + danh từ/động từ: nói sở thích. Ví dụ: 我喜欢喝茶。(Tôi thích uống trà.)",
+        "想 + động từ: diễn tả mong muốn. Ví dụ: 我想买苹果。(Tôi muốn mua táo.)",
+        "是 + danh từ: giới thiệu hoặc xác định. Ví dụ: 我是学生。(Tôi là học sinh.)"
       ],
       "vocabulary": [
         {
@@ -1306,6 +2876,61 @@
           "hanzi": "明天",
           "pinyin": "míngtiān",
           "meaningVi": "ngày mai"
+        },
+        {
+          "hanzi": "茶",
+          "pinyin": "chá",
+          "meaningVi": "trà"
+        },
+        {
+          "hanzi": "米饭",
+          "pinyin": "mǐfàn",
+          "meaningVi": "cơm"
+        },
+        {
+          "hanzi": "苹果",
+          "pinyin": "píngguǒ",
+          "meaningVi": "táo"
+        },
+        {
+          "hanzi": "牛奶",
+          "pinyin": "niúnǎi",
+          "meaningVi": "sữa"
+        },
+        {
+          "hanzi": "今天",
+          "pinyin": "jīntiān",
+          "meaningVi": "hôm nay"
+        },
+        {
+          "hanzi": "昨天",
+          "pinyin": "zuótiān",
+          "meaningVi": "hôm qua"
+        },
+        {
+          "hanzi": "上午",
+          "pinyin": "shàngwǔ",
+          "meaningVi": "buổi sáng"
+        },
+        {
+          "hanzi": "下午",
+          "pinyin": "xiàwǔ",
+          "meaningVi": "buổi chiều"
+        },
+        {
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "meaningVi": "bây giờ"
+        },
+        {
+          "hanzi": "喜欢",
+          "pinyin": "xǐhuan",
+          "meaningVi": "thích"
+        },
+        {
+          "hanzi": "买",
+          "pinyin": "mǎi",
+          "meaningVi": "mua"
         }
       ],
       "examples": [
@@ -1318,6 +2943,16 @@
           "hanzi": "我想喝茶。",
           "pinyin": "Wǒ xiǎng hē chá.",
           "meaningVi": "Tôi muốn uống trà."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -1365,6 +3000,51 @@
             "Tôi chưa hiểu câu này."
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "去 có nghĩa là gì?",
+          "options": [
+            "đi",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "茶 có nghĩa là gì?",
+          "options": [
+            "trà",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "米饭 có nghĩa là gì?",
+          "options": [
+            "cơm",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "苹果 có nghĩa là gì?",
+          "options": [
+            "táo",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "牛奶 có nghĩa là gì?",
+          "options": [
+            "sữa",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1375,7 +3055,9 @@
       "titleVi": "Ôn tập giao tiếp HSK 1",
       "introduction": "Kết nối lời chào, giới thiệu, thời gian và nhu cầu.",
       "grammarNotes": [
-        "请 dùng để mở đầu lời nhờ lịch sự; 没关系 đáp lại lời xin lỗi."
+        "在 + địa điểm + động từ: nói hành động diễn ra ở đâu. Ví dụ: 我在学校学习。(Tôi học ở trường.)",
+        "几/多少 + danh từ: hỏi số lượng. Ví dụ: 你有几个朋友？(Bạn có mấy người bạn?)",
+        "有 + danh từ: nói có/sở hữu. Ví dụ: 我有一个朋友。(Tôi có một người bạn.)"
       ],
       "vocabulary": [
         {
@@ -1397,6 +3079,61 @@
           "hanzi": "再",
           "pinyin": "zài",
           "meaningVi": "lại / lần nữa"
+        },
+        {
+          "hanzi": "上午",
+          "pinyin": "shàngwǔ",
+          "meaningVi": "buổi sáng"
+        },
+        {
+          "hanzi": "下午",
+          "pinyin": "xiàwǔ",
+          "meaningVi": "buổi chiều"
+        },
+        {
+          "hanzi": "现在",
+          "pinyin": "xiànzài",
+          "meaningVi": "bây giờ"
+        },
+        {
+          "hanzi": "喜欢",
+          "pinyin": "xǐhuan",
+          "meaningVi": "thích"
+        },
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaningVi": "muốn/nghĩ"
+        },
+        {
+          "hanzi": "买",
+          "pinyin": "mǎi",
+          "meaningVi": "mua"
+        },
+        {
+          "hanzi": "钱",
+          "pinyin": "qián",
+          "meaningVi": "tiền"
+        },
+        {
+          "hanzi": "坐",
+          "pinyin": "zuò",
+          "meaningVi": "ngồi/đi bằng"
+        },
+        {
+          "hanzi": "走",
+          "pinyin": "zǒu",
+          "meaningVi": "đi bộ"
+        },
+        {
+          "hanzi": "医院",
+          "pinyin": "yīyuàn",
+          "meaningVi": "bệnh viện"
+        },
+        {
+          "hanzi": "商店",
+          "pinyin": "shāngdiàn",
+          "meaningVi": "cửa hàng"
         }
       ],
       "examples": [
@@ -1409,6 +3146,16 @@
           "hanzi": "没关系。",
           "pinyin": "Méi guānxi.",
           "meaningVi": "Không sao."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
+        },
+        {
+          "hanzi": "我喜欢undefined。",
+          "pinyin": "Wǒ xǐhuan undefined.",
+          "meaningVi": "Tôi thích undefined."
         }
       ],
       "exercises": [
@@ -1454,6 +3201,51 @@
             "Không sao.",
             "Xin lỗi!",
             "Tôi chưa hiểu câu này."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "对不起 có nghĩa là gì?",
+          "options": [
+            "xin lỗi",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "上午 có nghĩa là gì?",
+          "options": [
+            "buổi sáng",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "下午 có nghĩa là gì?",
+          "options": [
+            "buổi chiều",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "现在 có nghĩa là gì?",
+          "options": [
+            "bây giờ",
+            "không rõ nghĩa",
+            "không có nghĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "喜欢 có nghĩa là gì?",
+          "options": [
+            "thích",
+            "không rõ nghĩa",
+            "không có nghĩa"
           ],
           "answerIndex": 0
         }

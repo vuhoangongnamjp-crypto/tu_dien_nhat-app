@@ -21,10 +21,13 @@ void main() {
 
   Future<void> openFirstLesson(WidgetTester tester) async {
     final lesson = find.text('Chào hỏi và giới thiệu trong công ty');
-    // ensureVisible resolves the actual ancestor scrollable for this ListView;
-    // scrollUntilVisible can select a transient nested Scrollable in tests.
-    await tester.ensureVisible(lesson);
-    await tester.pump(const Duration(milliseconds: 120));
+    // The lesson is below the initial viewport. Scroll the page ListView
+    // until its lazy children are built and visible before tapping.
+    await tester.scrollUntilVisible(
+      lesson,
+      240,
+      scrollable: find.byType(ListView).first,
+    );
     await tester.tap(lesson);
     await tester.pump(const Duration(milliseconds: 450));
   }

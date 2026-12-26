@@ -31,7 +31,7 @@ class _MinamiChineseLessonsScreenState
   void initState() {
     super.initState();
     _loadProgress();
-    _loadHskLevel(widget.initialLevel.clamp(1, 6));
+    _loadHskLevel(widget.initialLevel.clamp(1, 6).toInt());
   }
 
   Future<void> _loadProgress() async {

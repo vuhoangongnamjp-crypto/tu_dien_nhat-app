@@ -67,6 +67,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bài 1 · Chào hỏi'));
     await tester.pumpAndSettle();
+    expect(find.text('NGỮ PHÁP TRỌNG TÂM'), findsOneWidget);
+    expect(find.textContaining('你好 / 您好'), findsOneWidget);
     expect(find.text('你好'), findsOneWidget);
     expect(find.textContaining('nǐ hǎo'), findsOneWidget);
     expect(find.textContaining('xin chào'), findsAtLeastNWidgets(1));

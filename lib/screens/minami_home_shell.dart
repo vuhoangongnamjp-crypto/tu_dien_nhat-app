@@ -51,8 +51,9 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (SupabaseSocialService.instance.isLoggedIn) {
-        // OAuth is an authentication return, not a request to open the
-        // community. Keep the learner on the MINAMI home dashboard.
+        // OAuth is authentication only. Never push a profile/community route
+        // here: doing so changes browser history and can make Back appear to
+        // leave the signed-in session in an embedded SNS browser.
         setState(() => _selectedIndex = 0);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -189,7 +190,11 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                     label: Text(
                       _googleLoginLoading
                           ? 'Đang kết nối Google...'
-                          : (_socialInitializationComplete ? 'Đăng nhập bằng Google' : 'Đang chuẩn bị đăng nhập...'),
+                          : (SupabaseSocialService.instance.isLoggedIn
+                              ? 'Tài khoản của tôi'
+                              : (_socialInitializationComplete
+                                  ? 'Đăng nhập bằng Google'
+                                  : 'Đang chuẩn bị đăng nhập...')),
                       style: TextStyle(fontWeight: FontWeight.w800),
                     ),
                   ),
@@ -228,9 +233,38 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         _featureCard(
           icon: Icons.school_rounded,
           title: 'Tiếng Nhật JLPT & đọc hiểu',
-          subtitle: 'Chọn cấp độ đọc hiểu JLPT N1–N3; N4–N5 sẽ mở khi có dữ liệu',
+          subtitle: 'Từ vựng, Kanji, ngữ pháp N5–N1 và đọc hiểu theo cấp độ',
           color: const Color(0xFF963D43),
-          onTap: () => _open(const DokkaiScreen(level: 'N3')),
+          onTap: () => setState(() => _selectedIndex = 1),
+        ),
+        const SizedBox(height: 10),
+        const Text('ĐỌC HIỂU JLPT THEO CẤP ĐỘ',
+            style: TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: ['N1', 'N2', 'N3'].map((level) => ActionChip(
+            avatar: const Icon(Icons.menu_book_rounded, size: 17),
+            label: Text('JLPT $level'),
+            onPressed: () => _open(DokkaiScreen(level: level)),
+          )).toList(),
+        ),
+        const SizedBox(height: 14),
+        const Text('TIẾNG TRUNG HSK THEO CẤP ĐỘ',
+            style: TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: List.generate(6, (index) {
+            final level = index + 1;
+            return ActionChip(
+              avatar: const Icon(Icons.translate_rounded, size: 17),
+              label: Text('HSK $level'),
+              onPressed: () => _open(MinamiChineseLessonsScreen(initialLevel: level)),
+            );
+          }),
         ),
         _featureCard(
           icon: Icons.menu_book_rounded,
@@ -264,10 +298,31 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
       const SizedBox(height: 6),
       const Text('Chọn mục tiêu phù hợp. MINAMI sẽ tiếp tục mở rộng bài học và theo dõi tiến bộ theo kỹ năng.'),
       const SizedBox(height: 18),
-      _featureCard(icon: Icons.flag_rounded, title: 'JLPT N5–N1', subtitle: 'Từ vựng, Kanji, ngữ pháp và đọc hiểu', color: const Color(0xFF963D43), onTap: _openDictionary),
+      _featureCard(icon: Icons.flag_rounded, title: 'JLPT N5–N1', subtitle: 'Từ vựng, Kanji, ngữ pháp và đọc hiểu theo cấp độ', color: const Color(0xFF963D43), onTap: _openDictionary),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: ['N1', 'N2', 'N3'].map((level) => ActionChip(
+          label: Text('Đọc hiểu $level'),
+          onPressed: () => _open(DokkaiScreen(level: level)),
+        )).toList(),
+      ),
       _featureCard(icon: Icons.business_center_rounded, title: 'BJT – tiếng Nhật công việc', subtitle: 'Định hướng mô-đun công sở; nội dung chuyên biệt đang phát triển', color: const Color(0xFF76506C), onTap: _openDictionary),
       _featureCard(icon: Icons.chat_rounded, title: 'Giao tiếp tiếng Nhật', subtitle: 'Luyện tình huống thực tế tại Nhật', color: const Color(0xFFB56B35), onTap: () => _open(const MinamiVoiceTranslateScreen())),
       _featureCard(icon: Icons.school_rounded, title: 'HSK 1–6', subtitle: 'Lộ trình tiếng Trung theo cấp độ', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseLessonsScreen())),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: List.generate(6, (index) {
+          final level = index + 1;
+          return ActionChip(
+            label: Text('HSK $level'),
+            onPressed: () => _open(MinamiChineseLessonsScreen(initialLevel: level)),
+          );
+        }),
+      ),
       _featureCard(icon: Icons.record_voice_over_rounded, title: 'Từ điển Trung – Việt', subtitle: 'Tra cứu và nghe phát âm', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
     ],
   );

@@ -192,6 +192,13 @@ class SupabaseSocialService {
   /// OAuth must return to a stable, allow-listed URL. Do not append
   /// Facebook click IDs, UTM values, or app-only flags: Supabase matches the
   /// complete redirect URL against its allow list.
+  /// Identifies a Supabase OAuth return before the SDK consumes callback data.
+  static bool isOAuthCallbackUri(Uri uri) =>
+      uri.queryParameters.containsKey('code') ||
+      uri.fragment.contains('access_token=') ||
+      uri.fragment.contains('refresh_token=') ||
+      uri.queryParameters.containsKey('error');
+
   static Uri webOAuthRedirectUri(Uri currentUri) => Uri(
         scheme: currentUri.scheme,
         host: currentUri.host,

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:ui' show PlatformDispatcher;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:ruby_text/ruby_text.dart';
 import 'bilingual_dictionary_widget.dart';
 import 'screens/dokkai_screen.dart';
@@ -129,6 +130,11 @@ void installMinamiErrorHandlers() {
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  // Supabase OAuth redirects back to a clean path URL. Flutter's default
+  // hash URL strategy can prevent the web callback from being processed.
+  // Keep the app on path URLs so Google login works after returning from
+  // external browsers, including social-network in-app browsers.
+  usePathUrlStrategy();
   installMinamiErrorHandlers();
 
   // Render the dictionary immediately. A slow or unavailable Supabase

@@ -27,6 +27,13 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   int _selectedIndex = 0;
   bool _googleLoginLoading = false;
   bool _socialInitializationComplete = false;
+  // OAuth redirects reload Flutter Web. Supabase restores the session as
+  // initialSession (not signedIn), so remember whether this page load is the
+  // OAuth callback before Supabase cleans the callback URL.
+  late final bool _isOAuthCallback = Uri.base.queryParameters.containsKey('code') ||
+      Uri.base.fragment.contains('access_token=') ||
+      Uri.base.fragment.contains('refresh_token=') ||
+      Uri.base.queryParameters.containsKey('error');
   StreamSubscription<AuthState>? _authSubscription;
 
   @override
@@ -52,7 +59,16 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         final hasSession =
             authState.session != null || service.currentSession != null;
 
-        if (authState.event == AuthChangeEvent.signedIn && hasSession) {
+        final completedOAuthCallback =
+            authState.event == AuthChangeEvent.initialSession &&
+            _isOAuthCallback &&
+            hasSession;
+        if ((authState.event == AuthChangeEvent.signedIn && hasSession) ||
+            completedOAuthCallback) {
+          // Always finish authentication on the learning home. In a browser
+          // OAuth round-trip, the restored session arrives as initialSession;
+          // treating it like signedIn prevents stale profile/deep-link routes
+          // from being restored after Google sends the browser back to MINAMI.
           final navigator = Navigator.of(context);
           if (navigator.canPop()) {
             navigator.popUntil((route) => route.isFirst);

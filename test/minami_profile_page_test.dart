@@ -24,7 +24,7 @@ void main() {
     await tester.tap(find.text('Mở hồ sơ'));
     await tester.pumpAndSettle();
     expect(find.text('Trang cá nhân'), findsOneWidget);
-    await tester.tap(find.byTooltip('Back'));
+    await tester.tap(find.byTooltip('Về trang chủ'));
     await tester.pumpAndSettle();
     expect(find.text('Mở hồ sơ'), findsOneWidget);
     expect(tester.takeException(), isNull);

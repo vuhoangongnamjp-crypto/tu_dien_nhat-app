@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:file_picker/file_picker.dart';
 import 'supabase_social_service.dart';
 
@@ -13,16 +16,72 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
   Map<String, dynamic> profile = {};
   bool busy = true;
   String? error;
+  StreamSubscription<AuthState>? _authSubscription;
+  int _loadGeneration = 0;
+
   @override
-  void initState() { super.initState(); load(); }
+  void initState() {
+    super.initState();
+    // Listen before the first read: OAuth callbacks can restore the session
+    // immediately after Supabase.initialize() completes on Flutter Web.
+    _authSubscription = service.authStateChanges?.listen(
+      (state) {
+        if (!mounted) return;
+        final hasSession = state.session != null || service.currentSession != null;
+        if (hasSession &&
+            (state.event == AuthChangeEvent.initialSession ||
+                state.event == AuthChangeEvent.signedIn ||
+                state.event == AuthChangeEvent.tokenRefreshed)) {
+          load();
+        } else if (state.event == AuthChangeEvent.signedOut) {
+          ++_loadGeneration;
+          setState(() {
+            profile = {};
+            busy = false;
+            error = 'Phiên đăng nhập đã kết thúc. Vui lòng đăng nhập lại.';
+          });
+        }
+      },
+      onError: (Object e) {
+        debugPrint('MINAMI profile auth stream error: $e');
+      },
+    );
+    load();
+  }
+
   Future<void> load() async {
+    final generation = ++_loadGeneration;
+    final uid = service.currentUser?.id;
+    if (uid == null) {
+      if (mounted) {
+        setState(() {
+          busy = false;
+          error = 'Đang chờ khôi phục phiên đăng nhập. Vui lòng đợi giây lát.';
+        });
+      }
+      return;
+    }
+
+    if (mounted) setState(() { busy = true; error = null; });
     try {
-      final uid = service.currentUser?.id;
-      if (uid == null) throw Exception('Vui lòng đăng nhập.');
-      final row = await service.client!.from('profiles').select().eq('id', uid).maybeSingle();
-      if (mounted) setState(() { profile = row ?? {}; busy = false; error = null; });
+      final row = await service.client!
+          .from('profiles')
+          .select()
+          .eq('id', uid)
+          .maybeSingle();
+      if (!mounted || generation != _loadGeneration ||
+          service.currentUser?.id != uid) return;
+      setState(() {
+        profile = row ?? {};
+        busy = false;
+        error = null;
+      });
     } catch (e) {
-      if (mounted) setState(() { busy = false; error = e.toString(); });
+      if (!mounted || generation != _loadGeneration) return;
+      setState(() {
+        busy = false;
+        error = e.toString();
+      });
     }
   }
   Future<void> changePhoto(String field) async {
@@ -72,6 +131,12 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
     if (url == null || url.isEmpty) return fallback;
     return Image.network(url, fit: BoxFit.cover, errorBuilder: (_, __, ___) => fallback);
   }
+  @override
+  void dispose() {
+    _authSubscription?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = service.currentUser;

@@ -7,7 +7,9 @@ import '../data/minami_chinese_hsk_loader.dart';
 part 'minami_chinese_hsk_curriculum.dart';
 
 class MinamiChineseLessonsScreen extends StatefulWidget {
-  const MinamiChineseLessonsScreen({super.key});
+  const MinamiChineseLessonsScreen({super.key, this.initialLevel = 1});
+
+  final int initialLevel;
 
   @override
   State<MinamiChineseLessonsScreen> createState() =>
@@ -29,7 +31,7 @@ class _MinamiChineseLessonsScreenState
   void initState() {
     super.initState();
     _loadProgress();
-    _loadHskLevel(1);
+    _loadHskLevel(widget.initialLevel.clamp(1, 6).toInt());
   }
 
   Future<void> _loadProgress() async {

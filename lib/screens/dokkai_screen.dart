@@ -15,6 +15,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
   final DokkaiLoader _loader = DokkaiLoader();
   late Future<List<DokkaiCleanItem>> _futureItems;
   int _selectedIndex = 0;
+  late String _selectedLevel;
   bool _showTranslation = false;
   final Map<int, int> _selectedAnswers = {};
   bool _isSubmitted = false;
@@ -22,14 +23,27 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
   @override
   void initState() {
     super.initState();
-    _futureItems = _loader.loadItems(level: widget.level, syncFromGithub: false);
+    _selectedLevel = widget.level;
+    _futureItems = _loader.loadItems(level: _selectedLevel, syncFromGithub: false);
+  }
+
+  void _changeLevel(String level) {
+    if (level == _selectedLevel) return;
+    setState(() {
+      _selectedLevel = level;
+      _selectedIndex = 0;
+      _selectedAnswers.clear();
+      _isSubmitted = false;
+      _showTranslation = false;
+      _futureItems = _loader.loadItems(level: level, syncFromGithub: false);
+    });
   }
 
   void _refresh({bool syncFromGithub = true}) {
     setState(() {
       _selectedAnswers.clear();
       _isSubmitted = false;
-      _futureItems = _loader.loadItems(level: widget.level, syncFromGithub: syncFromGithub);
+      _futureItems = _loader.loadItems(level: _selectedLevel, syncFromGithub: syncFromGithub);
     });
   }
 
@@ -83,7 +97,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Đọc hiểu ${widget.level} (Dokkai)'),
+        title: Text('Đọc hiểu $_selectedLevel (Dokkai)'),
         actions: [
           IconButton(
             tooltip: 'Bật/tắt bản dịch tiếng Việt',
@@ -100,8 +114,42 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
           ),
         ],
       ),
-      body: FutureBuilder<List<DokkaiCleanItem>>(
-        future: _futureItems,
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Chọn cấp độ đọc hiểu',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: ['N1', 'N2', 'N3'].map((level) {
+                    return ChoiceChip(
+                      label: Text('JLPT $level'),
+                      selected: _selectedLevel == level,
+                      onSelected: (_) => _changeLevel(level),
+                    );
+                  }).toList(),
+                ),
+                const Text(
+                  'Hiện có kho bài đọc N1, N2 và N3. Các cấp N4–N5 sẽ được hiển thị khi dữ liệu được bổ sung.',
+                  style: TextStyle(fontSize: 11, color: Colors.black54),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: FutureBuilder<List<DokkaiCleanItem>>(
+              future: _futureItems,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
@@ -336,7 +384,10 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
               ),
             ],
           );
-        },
+            },
+          ),
+        ),
+      ],
       ),
     );
   }

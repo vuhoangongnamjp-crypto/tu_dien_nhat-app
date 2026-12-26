@@ -43,9 +43,29 @@ class SupabaseSocialService {
   // 2. INITIALIZE
   // ==========================================
 
+  static Future<void>? _initializationFuture;
+
   static Future<void> initialize() async {
     if (_initialized) return;
 
+    // Multiple screens can request initialization during the first frame.
+    // Share one future so they never race through Supabase.initialize().
+    final existing = _initializationFuture;
+    if (existing != null) {
+      await existing;
+      return;
+    }
+
+    final pending = _initializeOnce();
+    _initializationFuture = pending;
+    try {
+      await pending;
+    } finally {
+      if (!_initialized) _initializationFuture = null;
+    }
+  }
+
+  static Future<void> _initializeOnce() async {
     if (!isConfigured) {
       initializationError = 'Supabase URL hoặc Publishable Key không hợp lệ.';
       debugPrint(initializationError);
@@ -60,15 +80,13 @@ class SupabaseSocialService {
 
       _initialized = true;
       initializationError = null;
-
       debugPrint('MINAMI SUPABASE CONNECTED');
     } catch (e, stack) {
-      // Hỗ trợ trường hợp Supabase đã được khởi tạo ở nơi khác.
+      // Support an instance initialized by another entry point.
       try {
         Supabase.instance.client;
         _initialized = true;
         initializationError = null;
-        return;
       } catch (_) {
         initializationError = e.toString();
         debugPrint('SUPABASE ERROR: $e');
@@ -171,22 +189,29 @@ class SupabaseSocialService {
   // 6. GOOGLE / FACEBOOK LOGIN
   // ==========================================
 
-  Future<void> signInWithOAuth(OAuthProvider provider) async {
-    // Keep the current route and campaign parameters so visitors return to
-    // the page they opened from Facebook/TikTok after completing OAuth.
-    final redirectUri = kIsWeb
-        ? Uri.base.replace(
-            queryParameters: {
-              ...Uri.base.queryParameters,
-              'minami_social': '1',
-            },
-          ).toString()
-        : null;
+  /// OAuth must return to a stable, allow-listed URL. Do not append
+  /// Facebook click IDs, UTM values, or app-only flags: Supabase matches the
+  /// complete redirect URL against its allow list.
+  static Uri webOAuthRedirectUri(Uri currentUri) => Uri(
+        scheme: currentUri.scheme,
+        host: currentUri.host,
+        port: currentUri.hasPort ? currentUri.port : null,
+        path: '/',
+      );
 
-    await _requireClient.auth.signInWithOAuth(
+  Future<void> signInWithOAuth(OAuthProvider provider) async {
+    final redirectUri =
+        kIsWeb ? webOAuthRedirectUri(Uri.base).toString() : null;
+
+    final launched = await _requireClient.auth.signInWithOAuth(
       provider,
       redirectTo: redirectUri,
     );
+    if (!launched) {
+      throw Exception(
+        'Trình duyệt không mở được cửa sổ đăng nhập. Hãy mở MINAMI bằng Safari hoặc Chrome rồi thử lại.',
+      );
+    }
   }
 
   Future<void> signInWithGoogle() async {

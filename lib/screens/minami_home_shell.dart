@@ -37,6 +37,10 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   @override
   void initState() {
     super.initState();
+    // Capture the callback URL synchronously before Supabase initialization
+    // exchanges the PKCE code and cleans the browser URL.
+    final isOAuthCallback = _isOAuthCallback;
+    debugPrint('MINAMI OAuth callback detected: $isOAuthCallback');
     _prepareSocialAuth();
   }
 

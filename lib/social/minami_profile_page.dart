@@ -77,16 +77,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
     final user = service.currentUser;
     final name = profile['display_name']?.toString() ?? user?.userMetadata?['full_name']?.toString() ?? 'Học viên MINAMI';
     return Scaffold(
-      appBar: AppBar(title: const Text('Trang cá nhân'), actions: [
-        IconButton(tooltip: 'Đăng xuất', icon: const Icon(Icons.logout), onPressed: () async {
-          try {
-            await service.signOut();
-            if (context.mounted) Navigator.of(context).pop();
-          } catch (e) {
-            if (mounted) setState(() => error = e.toString());
-          }
-        }),
-      ]),
+      appBar: AppBar(title: const Text('Trang cá nhân')),
       body: ListView(children: [
         if (busy) const LinearProgressIndicator(),
         Stack(children: [
@@ -104,6 +95,41 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
           Text(profile['bio']?.toString().isNotEmpty == true ? profile['bio'].toString() : 'Chưa có giới thiệu.'),
           const SizedBox(height: 12),
           OutlinedButton.icon(onPressed: busy ? null : editBio, icon: const Icon(Icons.edit), label: const Text('Sửa giới thiệu')),
+          OutlinedButton.icon(
+            onPressed: busy
+                ? null
+                : () async {
+                    final confirmed = await showDialog<bool>(
+                      context: context,
+                      builder: (dialogContext) => AlertDialog(
+                        title: const Text('Đăng xuất khỏi MINAMI?'),
+                        content: const Text(
+                          'Bạn chỉ bị đăng xuất khi xác nhận thao tác này. '
+                          'Nút quay lại sẽ luôn giữ nguyên phiên đăng nhập.',
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.of(dialogContext).pop(false),
+                            child: const Text('Ở lại'),
+                          ),
+                          FilledButton(
+                            onPressed: () => Navigator.of(dialogContext).pop(true),
+                            child: const Text('Đăng xuất'),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (confirmed != true || !mounted) return;
+                    try {
+                      await service.signOut();
+                      if (mounted) Navigator.of(context).pop();
+                    } catch (e) {
+                      if (mounted) setState(() => error = e.toString());
+                    }
+                  },
+            icon: const Icon(Icons.logout),
+            label: const Text('Đăng xuất'),
+          ),
           if (error != null) ...[Text(error!, style: const TextStyle(color: Colors.red)), TextButton(onPressed: busy ? null : load, child: const Text('Tải lại'))],
         ])),
       ]),

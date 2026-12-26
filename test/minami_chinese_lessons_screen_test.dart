@@ -42,6 +42,16 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Home can open Chinese lessons directly at a selected HSK level', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: MinamiChineseLessonsScreen(initialLevel: 3),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ChoiceChip, 'HSK 3'), findsOneWidget);
+    expect(find.text('Bài 1 · Chuyển nhà và nơi ở'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('A lesson displays Hanzi, Pinyin, Vietnamese and exercises', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
     await tester.pumpAndSettle();

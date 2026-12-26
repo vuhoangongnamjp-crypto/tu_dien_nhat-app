@@ -160,47 +160,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "现象 có nghĩa là gì?",
-          "options": [
-            "hiện tượng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "逻辑 có nghĩa là gì?",
-          "options": [
-            "logic",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "矛盾 có nghĩa là gì?",
-          "options": [
-            "mâu thuẫn",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "辩证 có nghĩa là gì?",
-          "options": [
-            "biện chứng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "深层 có nghĩa là gì?",
           "options": [
             "sâu xa",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "cơ chế",
+            "khuôn khổ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "机制 có nghĩa là gì?",
+          "options": [
+            "cơ chế",
+            "khuôn khổ",
+            "chiều cạnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "框架 có nghĩa là gì?",
+          "options": [
+            "khuôn khổ",
+            "chiều cạnh",
+            "lập luận/chứng minh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "维度 có nghĩa là gì?",
+          "options": [
+            "chiều cạnh",
+            "lập luận/chứng minh",
+            "giả định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "论证 có nghĩa là gì?",
+          "options": [
+            "lập luận/chứng minh",
+            "giả định",
+            "suy luận"
           ],
           "answerIndex": 0
         }
@@ -363,47 +363,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "方法论 có nghĩa là gì?",
-          "options": [
-            "phương pháp luận",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "论证 có nghĩa là gì?",
-          "options": [
-            "lập luận chứng minh",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "变量 có nghĩa là gì?",
-          "options": [
-            "biến số",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "局限 có nghĩa là gì?",
-          "options": [
-            "hạn chế",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "推论 có nghĩa là gì?",
           "options": [
             "suy luận",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "diễn giải",
+            "định nghĩa/phân định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐释 có nghĩa là gì?",
+          "options": [
+            "diễn giải",
+            "định nghĩa/phân định",
+            "diễn biến"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "界定 có nghĩa là gì?",
+          "options": [
+            "định nghĩa/phân định",
+            "diễn biến",
+            "xu thế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "演变 có nghĩa là gì?",
+          "options": [
+            "diễn biến",
+            "xu thế",
+            "cấu trúc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "趋势 có nghĩa là gì?",
+          "options": [
+            "xu thế",
+            "cấu trúc",
+            "hệ thống"
           ],
           "answerIndex": 0
         }
@@ -566,47 +566,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "政策 có nghĩa là gì?",
-          "options": [
-            "chính sách",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "执行 có nghĩa là gì?",
-          "options": [
-            "thực thi",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "监督 có nghĩa là gì?",
-          "options": [
-            "giám sát",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "问责 có nghĩa là gì?",
-          "options": [
-            "trách nhiệm giải trình",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "矛盾 có nghĩa là gì?",
           "options": [
             "mâu thuẫn",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "mối liên hệ",
+            "ràng buộc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关联 có nghĩa là gì?",
+          "options": [
+            "mối liên hệ",
+            "ràng buộc",
+            "thúc đẩy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "制约 có nghĩa là gì?",
+          "options": [
+            "ràng buộc",
+            "thúc đẩy",
+            "thể hiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推动 có nghĩa là gì?",
+          "options": [
+            "thúc đẩy",
+            "thể hiện",
+            "phản ánh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体现 có nghĩa là gì?",
+          "options": [
+            "thể hiện",
+            "phản ánh",
+            "đánh giá"
           ],
           "answerIndex": 0
         }
@@ -769,47 +769,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "通货膨胀 có nghĩa là gì?",
-          "options": [
-            "lạm phát",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "生产率 có nghĩa là gì?",
-          "options": [
-            "năng suất",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "衰退 có nghĩa là gì?",
-          "options": [
-            "suy thoái",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "财政 có nghĩa là gì?",
-          "options": [
-            "tài chính công",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "阐明 có nghĩa là gì?",
           "options": [
             "làm sáng tỏ",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "tổng hợp",
+            "khách quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "综合 có nghĩa là gì?",
+          "options": [
+            "tổng hợp",
+            "khách quan",
+            "chủ quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "客观 có nghĩa là gì?",
+          "options": [
+            "khách quan",
+            "chủ quan",
+            "chặt chẽ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "主观 có nghĩa là gì?",
+          "options": [
+            "chủ quan",
+            "chặt chẽ",
+            "tương ứng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "严谨 có nghĩa là gì?",
+          "options": [
+            "chặt chẽ",
+            "tương ứng",
+            "hữu hạn"
           ],
           "answerIndex": 0
         }
@@ -972,47 +972,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "外交 có nghĩa là gì?",
-          "options": [
-            "ngoại giao",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "主权 có nghĩa là gì?",
-          "options": [
-            "chủ quyền",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "多边 có nghĩa là gì?",
-          "options": [
-            "đa phương",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "协定 có nghĩa là gì?",
-          "options": [
-            "hiệp định",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "潜在 có nghĩa là gì?",
           "options": [
             "tiềm ẩn",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "căn nguyên",
+            "sâu xa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "根源 có nghĩa là gì?",
+          "options": [
+            "căn nguyên",
+            "sâu xa",
+            "bản chất"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "深层 có nghĩa là gì?",
+          "options": [
+            "sâu xa",
+            "bản chất",
+            "cơ chế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "本质 có nghĩa là gì?",
+          "options": [
+            "bản chất",
+            "cơ chế",
+            "khuôn khổ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "机制 có nghĩa là gì?",
+          "options": [
+            "cơ chế",
+            "khuôn khổ",
+            "chiều cạnh"
           ],
           "answerIndex": 0
         }
@@ -1175,47 +1175,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "偏见 có nghĩa là gì?",
-          "options": [
-            "thiên kiến",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "透明度 có nghĩa là gì?",
-          "options": [
-            "tính minh bạch",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "伦理 có nghĩa là gì?",
-          "options": [
-            "đạo đức",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "责任归属 có nghĩa là gì?",
-          "options": [
-            "quy trách nhiệm",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "论证 có nghĩa là gì?",
           "options": [
             "lập luận/chứng minh",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "giả định",
+            "suy luận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "假定 có nghĩa là gì?",
+          "options": [
+            "giả định",
+            "suy luận",
+            "diễn giải"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推论 có nghĩa là gì?",
+          "options": [
+            "suy luận",
+            "diễn giải",
+            "định nghĩa/phân định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐释 có nghĩa là gì?",
+          "options": [
+            "diễn giải",
+            "định nghĩa/phân định",
+            "diễn biến"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "界定 có nghĩa là gì?",
+          "options": [
+            "định nghĩa/phân định",
+            "diễn biến",
+            "xu thế"
           ],
           "answerIndex": 0
         }
@@ -1378,47 +1378,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "转型 có nghĩa là gì?",
-          "options": [
-            "chuyển đổi",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "可再生 có nghĩa là gì?",
-          "options": [
-            "tái tạo được",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "适应 có nghĩa là gì?",
-          "options": [
-            "thích ứng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "减排 có nghĩa là gì?",
-          "options": [
-            "cắt giảm phát thải",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "结构 có nghĩa là gì?",
           "options": [
             "cấu trúc",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "hệ thống",
+            "mâu thuẫn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体系 có nghĩa là gì?",
+          "options": [
+            "hệ thống",
+            "mâu thuẫn",
+            "mối liên hệ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "矛盾 có nghĩa là gì?",
+          "options": [
+            "mâu thuẫn",
+            "mối liên hệ",
+            "ràng buộc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关联 có nghĩa là gì?",
+          "options": [
+            "mối liên hệ",
+            "ràng buộc",
+            "thúc đẩy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "制约 có nghĩa là gì?",
+          "options": [
+            "ràng buộc",
+            "thúc đẩy",
+            "thể hiện"
           ],
           "answerIndex": 0
         }
@@ -1581,47 +1581,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "老龄化 có nghĩa là gì?",
-          "options": [
-            "già hóa",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "生育率 có nghĩa là gì?",
-          "options": [
-            "tỷ suất sinh",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "迁徙 có nghĩa là gì?",
-          "options": [
-            "di cư",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "社会保障 có nghĩa là gì?",
-          "options": [
-            "an sinh xã hội",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "反映 có nghĩa là gì?",
           "options": [
             "phản ánh",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "đánh giá",
+            "làm sáng tỏ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "评估 có nghĩa là gì?",
+          "options": [
+            "đánh giá",
+            "làm sáng tỏ",
+            "tổng hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐明 có nghĩa là gì?",
+          "options": [
+            "làm sáng tỏ",
+            "tổng hợp",
+            "khách quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "综合 có nghĩa là gì?",
+          "options": [
+            "tổng hợp",
+            "khách quan",
+            "chủ quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "客观 có nghĩa là gì?",
+          "options": [
+            "khách quan",
+            "chủ quan",
+            "chặt chẽ"
           ],
           "answerIndex": 0
         }
@@ -1784,47 +1784,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "隐喻 có nghĩa là gì?",
-          "options": [
-            "ẩn dụ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "象征 có nghĩa là gì?",
-          "options": [
-            "biểu tượng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "语境 có nghĩa là gì?",
-          "options": [
-            "ngữ cảnh",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "解读 có nghĩa là gì?",
-          "options": [
-            "diễn giải",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "相应 có nghĩa là gì?",
           "options": [
             "tương ứng",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "hữu hạn",
+            "tiềm ẩn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "有限 có nghĩa là gì?",
+          "options": [
+            "hữu hạn",
+            "tiềm ẩn",
+            "căn nguyên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "潜在 có nghĩa là gì?",
+          "options": [
+            "tiềm ẩn",
+            "căn nguyên",
+            "sâu xa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "根源 có nghĩa là gì?",
+          "options": [
+            "căn nguyên",
+            "sâu xa",
+            "bản chất"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "深层 có nghĩa là gì?",
+          "options": [
+            "sâu xa",
+            "bản chất",
+            "cơ chế"
           ],
           "answerIndex": 0
         }
@@ -1987,47 +1987,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "危机 có nghĩa là gì?",
-          "options": [
-            "khủng hoảng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "应急 có nghĩa là gì?",
-          "options": [
-            "ứng phó khẩn cấp",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "损失 có nghĩa là gì?",
-          "options": [
-            "tổn thất",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "预案 có nghĩa là gì?",
-          "options": [
-            "phương án dự phòng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "框架 có nghĩa là gì?",
           "options": [
             "khuôn khổ",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "chiều cạnh",
+            "lập luận/chứng minh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "维度 có nghĩa là gì?",
+          "options": [
+            "chiều cạnh",
+            "lập luận/chứng minh",
+            "giả định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "论证 có nghĩa là gì?",
+          "options": [
+            "lập luận/chứng minh",
+            "giả định",
+            "suy luận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "假定 có nghĩa là gì?",
+          "options": [
+            "giả định",
+            "suy luận",
+            "diễn giải"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推论 có nghĩa là gì?",
+          "options": [
+            "suy luận",
+            "diễn giải",
+            "định nghĩa/phân định"
           ],
           "answerIndex": 0
         }
@@ -2190,47 +2190,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "分配 có nghĩa là gì?",
-          "options": [
-            "phân phối",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "阶层 có nghĩa là gì?",
-          "options": [
-            "tầng lớp",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "公平 có nghĩa là gì?",
-          "options": [
-            "công bằng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "机会 có nghĩa là gì?",
-          "options": [
-            "cơ hội",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "演变 có nghĩa là gì?",
           "options": [
             "diễn biến",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "xu thế",
+            "cấu trúc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "趋势 có nghĩa là gì?",
+          "options": [
+            "xu thế",
+            "cấu trúc",
+            "hệ thống"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "结构 có nghĩa là gì?",
+          "options": [
+            "cấu trúc",
+            "hệ thống",
+            "mâu thuẫn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体系 có nghĩa là gì?",
+          "options": [
+            "hệ thống",
+            "mâu thuẫn",
+            "mối liên hệ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "矛盾 có nghĩa là gì?",
+          "options": [
+            "mâu thuẫn",
+            "mối liên hệ",
+            "ràng buộc"
           ],
           "answerIndex": 0
         }
@@ -2393,47 +2393,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "转型 có nghĩa là gì?",
-          "options": [
-            "chuyển đổi",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "架构 có nghĩa là gì?",
-          "options": [
-            "kiến trúc / cấu trúc",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "协同 có nghĩa là gì?",
-          "options": [
-            "phối hợp",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "适配 có nghĩa là gì?",
-          "options": [
-            "thích ứng / tương thích",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "推动 có nghĩa là gì?",
           "options": [
             "thúc đẩy",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "thể hiện",
+            "phản ánh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体现 có nghĩa là gì?",
+          "options": [
+            "thể hiện",
+            "phản ánh",
+            "đánh giá"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "反映 có nghĩa là gì?",
+          "options": [
+            "phản ánh",
+            "đánh giá",
+            "làm sáng tỏ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "评估 có nghĩa là gì?",
+          "options": [
+            "đánh giá",
+            "làm sáng tỏ",
+            "tổng hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐明 có nghĩa là gì?",
+          "options": [
+            "làm sáng tỏ",
+            "tổng hợp",
+            "khách quan"
           ],
           "answerIndex": 0
         }
@@ -2596,47 +2596,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "误解 có nghĩa là gì?",
-          "options": [
-            "hiểu sai",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "期待 có nghĩa là gì?",
-          "options": [
-            "kỳ vọng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "协商 có nghĩa là gì?",
-          "options": [
-            "thương lượng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "共识 có nghĩa là gì?",
-          "options": [
-            "đồng thuận",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "主观 có nghĩa là gì?",
           "options": [
             "chủ quan",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "chặt chẽ",
+            "tương ứng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "严谨 có nghĩa là gì?",
+          "options": [
+            "chặt chẽ",
+            "tương ứng",
+            "hữu hạn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "相应 có nghĩa là gì?",
+          "options": [
+            "tương ứng",
+            "hữu hạn",
+            "tiềm ẩn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "有限 có nghĩa là gì?",
+          "options": [
+            "hữu hạn",
+            "tiềm ẩn",
+            "căn nguyên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "潜在 có nghĩa là gì?",
+          "options": [
+            "tiềm ẩn",
+            "căn nguyên",
+            "sâu xa"
           ],
           "answerIndex": 0
         }
@@ -2799,47 +2799,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "加密 có nghĩa là gì?",
-          "options": [
-            "mã hóa",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "泄露 có nghĩa là gì?",
-          "options": [
-            "rò rỉ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "漏洞 có nghĩa là gì?",
-          "options": [
-            "lỗ hổng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "防护 có nghĩa là gì?",
-          "options": [
-            "bảo vệ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "本质 có nghĩa là gì?",
           "options": [
             "bản chất",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "cơ chế",
+            "khuôn khổ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "机制 có nghĩa là gì?",
+          "options": [
+            "cơ chế",
+            "khuôn khổ",
+            "chiều cạnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "框架 có nghĩa là gì?",
+          "options": [
+            "khuôn khổ",
+            "chiều cạnh",
+            "lập luận/chứng minh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "维度 có nghĩa là gì?",
+          "options": [
+            "chiều cạnh",
+            "lập luận/chứng minh",
+            "giả định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "论证 có nghĩa là gì?",
+          "options": [
+            "lập luận/chứng minh",
+            "giả định",
+            "suy luận"
           ],
           "answerIndex": 0
         }
@@ -3002,47 +3002,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "疗效 có nghĩa là gì?",
-          "options": [
-            "hiệu quả điều trị",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "证据 có nghĩa là gì?",
-          "options": [
-            "bằng chứng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "干预 có nghĩa là gì?",
-          "options": [
-            "can thiệp",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "公共卫生 có nghĩa là gì?",
-          "options": [
-            "y tế công cộng",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "阐释 có nghĩa là gì?",
           "options": [
             "diễn giải",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "định nghĩa/phân định",
+            "diễn biến"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "界定 có nghĩa là gì?",
+          "options": [
+            "định nghĩa/phân định",
+            "diễn biến",
+            "xu thế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "演变 có nghĩa là gì?",
+          "options": [
+            "diễn biến",
+            "xu thế",
+            "cấu trúc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "趋势 có nghĩa là gì?",
+          "options": [
+            "xu thế",
+            "cấu trúc",
+            "hệ thống"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "结构 có nghĩa là gì?",
+          "options": [
+            "cấu trúc",
+            "hệ thống",
+            "mâu thuẫn"
           ],
           "answerIndex": 0
         }
@@ -3205,47 +3205,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "论文 có nghĩa là gì?",
-          "options": [
-            "luận văn / bài nghiên cứu",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "引用 có nghĩa là gì?",
-          "options": [
-            "trích dẫn",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "原创 có nghĩa là gì?",
-          "options": [
-            "nguyên bản",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "诚信 có nghĩa là gì?",
-          "options": [
-            "liêm chính",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "关联 có nghĩa là gì?",
           "options": [
             "mối liên hệ",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "ràng buộc",
+            "thúc đẩy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "制约 có nghĩa là gì?",
+          "options": [
+            "ràng buộc",
+            "thúc đẩy",
+            "thể hiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推动 có nghĩa là gì?",
+          "options": [
+            "thúc đẩy",
+            "thể hiện",
+            "phản ánh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体现 có nghĩa là gì?",
+          "options": [
+            "thể hiện",
+            "phản ánh",
+            "đánh giá"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "反映 có nghĩa là gì?",
+          "options": [
+            "phản ánh",
+            "đánh giá",
+            "làm sáng tỏ"
           ],
           "answerIndex": 0
         }
@@ -3408,47 +3408,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "论述 có nghĩa là gì?",
-          "options": [
-            "trình bày luận điểm",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "强调 có nghĩa là gì?",
-          "options": [
-            "nhấn mạnh",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "反驳 có nghĩa là gì?",
-          "options": [
-            "phản bác",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "措辞 có nghĩa là gì?",
-          "options": [
-            "cách dùng từ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "综合 có nghĩa là gì?",
           "options": [
             "tổng hợp",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "khách quan",
+            "chủ quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "客观 có nghĩa là gì?",
+          "options": [
+            "khách quan",
+            "chủ quan",
+            "chặt chẽ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "主观 có nghĩa là gì?",
+          "options": [
+            "chủ quan",
+            "chặt chẽ",
+            "tương ứng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "严谨 có nghĩa là gì?",
+          "options": [
+            "chặt chẽ",
+            "tương ứng",
+            "hữu hạn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "相应 có nghĩa là gì?",
+          "options": [
+            "tương ứng",
+            "hữu hạn",
+            "tiềm ẩn"
           ],
           "answerIndex": 0
         }
@@ -3611,47 +3611,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "归纳 có nghĩa là gì?",
-          "options": [
-            "quy nạp / khái quát",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "论据 có nghĩa là gì?",
-          "options": [
-            "luận cứ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "推论 có nghĩa là gì?",
-          "options": [
-            "suy luận",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "立论 có nghĩa là gì?",
-          "options": [
-            "lập luận / nêu luận đề",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "根源 có nghĩa là gì?",
           "options": [
             "căn nguyên",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "sâu xa",
+            "bản chất"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "深层 có nghĩa là gì?",
+          "options": [
+            "sâu xa",
+            "bản chất",
+            "cơ chế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "本质 có nghĩa là gì?",
+          "options": [
+            "bản chất",
+            "cơ chế",
+            "khuôn khổ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "机制 có nghĩa là gì?",
+          "options": [
+            "cơ chế",
+            "khuôn khổ",
+            "chiều cạnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "框架 có nghĩa là gì?",
+          "options": [
+            "khuôn khổ",
+            "chiều cạnh",
+            "lập luận/chứng minh"
           ],
           "answerIndex": 0
         }
@@ -3814,47 +3814,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "维度 có nghĩa là gì?",
-          "options": [
-            "chiều / phương diện",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "框架 có nghĩa là gì?",
-          "options": [
-            "khung lý thuyết",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "整合 có nghĩa là gì?",
-          "options": [
-            "tích hợp",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "复杂性 có nghĩa là gì?",
-          "options": [
-            "tính phức hợp",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "假定 có nghĩa là gì?",
           "options": [
             "giả định",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "suy luận",
+            "diễn giải"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推论 có nghĩa là gì?",
+          "options": [
+            "suy luận",
+            "diễn giải",
+            "định nghĩa/phân định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐释 có nghĩa là gì?",
+          "options": [
+            "diễn giải",
+            "định nghĩa/phân định",
+            "diễn biến"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "界定 có nghĩa là gì?",
+          "options": [
+            "định nghĩa/phân định",
+            "diễn biến",
+            "xu thế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "演变 có nghĩa là gì?",
+          "options": [
+            "diễn biến",
+            "xu thế",
+            "cấu trúc"
           ],
           "answerIndex": 0
         }
@@ -4017,47 +4017,47 @@
           "answerIndex": 0
         },
         {
-          "prompt": "造假 có nghĩa là gì?",
-          "options": [
-            "làm giả",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "署名 có nghĩa là gì?",
-          "options": [
-            "ghi tên tác giả",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "披露 có nghĩa là gì?",
-          "options": [
-            "công bố / tiết lộ",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
-          "prompt": "伦理审查 có nghĩa là gì?",
-          "options": [
-            "thẩm định đạo đức",
-            "không rõ nghĩa",
-            "không có nghĩa"
-          ],
-          "answerIndex": 0
-        },
-        {
           "prompt": "体系 có nghĩa là gì?",
           "options": [
             "hệ thống",
-            "không rõ nghĩa",
-            "không có nghĩa"
+            "mâu thuẫn",
+            "mối liên hệ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "矛盾 có nghĩa là gì?",
+          "options": [
+            "mâu thuẫn",
+            "mối liên hệ",
+            "ràng buộc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关联 có nghĩa là gì?",
+          "options": [
+            "mối liên hệ",
+            "ràng buộc",
+            "thúc đẩy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "制约 có nghĩa là gì?",
+          "options": [
+            "ràng buộc",
+            "thúc đẩy",
+            "thể hiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推动 có nghĩa là gì?",
+          "options": [
+            "thúc đẩy",
+            "thể hiện",
+            "phản ánh"
           ],
           "answerIndex": 0
         }

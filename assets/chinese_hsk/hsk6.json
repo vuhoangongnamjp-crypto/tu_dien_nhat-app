@@ -10,7 +10,9 @@
       "titleVi": "Triết học và tư duy hệ thống",
       "introduction": "Trình bày khái niệm trừu tượng, quan hệ nhân quả và góc nhìn hệ thống.",
       "grammarNotes": [
-        "从本质上讲… nêu bản chất; 与其说…不如说… điều chỉnh cách diễn giải."
+        "并非…而是…: không phải…mà là… Ví dụ: 问题并非孤立存在，而是与整体机制相关。(Vấn đề không tồn tại riêng lẻ mà liên quan cơ chế tổng thể.)",
+        "与其说…不如说…: thay vì nói…chi bằng nói… Ví dụ: 与其说是变化，不如说是结构性转型。(Thay vì gọi là thay đổi, chi bằng gọi là chuyển đổi cơ cấu.)",
+        "鉴于…因此…: xét thấy…do đó… Ví dụ: 鉴于证据有限，因此需要进一步研究。(Xét thấy bằng chứng còn hạn chế nên cần nghiên cứu thêm.)"
       ],
       "vocabulary": [
         {
@@ -37,6 +39,56 @@
           "hanzi": "辩证",
           "pinyin": "biànzhèng",
           "meaningVi": "biện chứng"
+        },
+        {
+          "hanzi": "深层",
+          "pinyin": "shēncéng",
+          "meaningVi": "sâu xa"
+        },
+        {
+          "hanzi": "机制",
+          "pinyin": "jīzhì",
+          "meaningVi": "cơ chế"
+        },
+        {
+          "hanzi": "框架",
+          "pinyin": "kuàngjià",
+          "meaningVi": "khuôn khổ"
+        },
+        {
+          "hanzi": "维度",
+          "pinyin": "wéidù",
+          "meaningVi": "chiều cạnh"
+        },
+        {
+          "hanzi": "论证",
+          "pinyin": "lùnzhèng",
+          "meaningVi": "lập luận/chứng minh"
+        },
+        {
+          "hanzi": "假定",
+          "pinyin": "jiǎdìng",
+          "meaningVi": "giả định"
+        },
+        {
+          "hanzi": "推论",
+          "pinyin": "tuīlùn",
+          "meaningVi": "suy luận"
+        },
+        {
+          "hanzi": "阐释",
+          "pinyin": "chǎnshì",
+          "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa/phân định"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
         }
       ],
       "examples": [
@@ -49,6 +101,16 @@
           "hanzi": "与其说这是偶然现象，不如说它反映了深层矛盾。",
           "pinyin": "Yǔqí shuō zhè shì ǒurán xiànxiàng, bùrú shuō tā fǎnyìng le shēncéng máodùn.",
           "meaningVi": "Thay vì nói đây là hiện tượng ngẫu nhiên, chi bằng nói nó phản ánh mâu thuẫn sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -96,6 +158,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "深层 có nghĩa là gì?",
+          "options": [
+            "sâu xa",
+            "cơ chế",
+            "khuôn khổ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "机制 có nghĩa là gì?",
+          "options": [
+            "cơ chế",
+            "khuôn khổ",
+            "chiều cạnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "框架 có nghĩa là gì?",
+          "options": [
+            "khuôn khổ",
+            "chiều cạnh",
+            "lập luận/chứng minh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "维度 có nghĩa là gì?",
+          "options": [
+            "chiều cạnh",
+            "lập luận/chứng minh",
+            "giả định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "论证 có nghĩa là gì?",
+          "options": [
+            "lập luận/chứng minh",
+            "giả định",
+            "suy luận"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -106,7 +213,9 @@
       "titleVi": "Nghiên cứu học thuật chuyên sâu",
       "introduction": "Xây dựng câu hỏi nghiên cứu, đánh giá tài liệu và trình bày phương pháp.",
       "grammarNotes": [
-        "鉴于…有必要… nêu sự cần thiết; 通过对…的考察… giới thiệu phương pháp nghiên cứu."
+        "倘若…则…: nếu…thì… Ví dụ: 倘若缺乏证据，则结论难以成立。(Nếu thiếu bằng chứng thì kết luận khó đứng vững.)",
+        "不仅在于…更在于…: không chỉ nằm ở…mà còn ở… Ví dụ: 价值不仅在于结果，更在于过程。(Giá trị không chỉ ở kết quả mà còn ở quá trình.)",
+        "无论…还是…都…: dù…hay…đều… Ví dụ: 无论从理论还是实践来看，都需要严谨论证。(Dù xét lý thuyết hay thực tiễn đều cần lập luận chặt chẽ.)"
       ],
       "vocabulary": [
         {
@@ -133,6 +242,56 @@
           "hanzi": "局限",
           "pinyin": "júxiàn",
           "meaningVi": "hạn chế"
+        },
+        {
+          "hanzi": "推论",
+          "pinyin": "tuīlùn",
+          "meaningVi": "suy luận"
+        },
+        {
+          "hanzi": "阐释",
+          "pinyin": "chǎnshì",
+          "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa/phân định"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu thế"
+        },
+        {
+          "hanzi": "结构",
+          "pinyin": "jiégòu",
+          "meaningVi": "cấu trúc"
+        },
+        {
+          "hanzi": "体系",
+          "pinyin": "tǐxì",
+          "meaningVi": "hệ thống"
+        },
+        {
+          "hanzi": "矛盾",
+          "pinyin": "máodùn",
+          "meaningVi": "mâu thuẫn"
+        },
+        {
+          "hanzi": "关联",
+          "pinyin": "guānlián",
+          "meaningVi": "mối liên hệ"
+        },
+        {
+          "hanzi": "制约",
+          "pinyin": "zhìyuē",
+          "meaningVi": "ràng buộc"
         }
       ],
       "examples": [
@@ -145,6 +304,16 @@
           "hanzi": "本文也承认样本范围存在一定局限。",
           "pinyin": "Běnwén yě chéngrèn yàngběn fànwéi cúnzài yídìng júxiàn.",
           "meaningVi": "Bài viết này cũng thừa nhận phạm vi mẫu có một số hạn chế."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -192,6 +361,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "推论 có nghĩa là gì?",
+          "options": [
+            "suy luận",
+            "diễn giải",
+            "định nghĩa/phân định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐释 có nghĩa là gì?",
+          "options": [
+            "diễn giải",
+            "định nghĩa/phân định",
+            "diễn biến"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "界定 có nghĩa là gì?",
+          "options": [
+            "định nghĩa/phân định",
+            "diễn biến",
+            "xu thế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "演变 có nghĩa là gì?",
+          "options": [
+            "diễn biến",
+            "xu thế",
+            "cấu trúc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "趋势 có nghĩa là gì?",
+          "options": [
+            "xu thế",
+            "cấu trúc",
+            "hệ thống"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -202,7 +416,9 @@
       "titleVi": "Chính sách công và quản trị",
       "introduction": "Phân tích chính sách, thực thi, giám sát và tác động xã hội.",
       "grammarNotes": [
-        "就…而言 nêu phạm vi đánh giá; 既要…又要… cân bằng nhiều mục tiêu."
+        "与其说…不如说…: thay vì nói…chi bằng nói… Ví dụ: 与其说是变化，不如说是结构性转型。(Thay vì gọi là thay đổi, chi bằng gọi là chuyển đổi cơ cấu.)",
+        "鉴于…因此…: xét thấy…do đó… Ví dụ: 鉴于证据有限，因此需要进一步研究。(Xét thấy bằng chứng còn hạn chế nên cần nghiên cứu thêm.)",
+        "并非…而是…: không phải…mà là… Ví dụ: 问题并非孤立存在，而是与整体机制相关。(Vấn đề không tồn tại riêng lẻ mà liên quan cơ chế tổng thể.)"
       ],
       "vocabulary": [
         {
@@ -229,6 +445,56 @@
           "hanzi": "问责",
           "pinyin": "wènzé",
           "meaningVi": "trách nhiệm giải trình"
+        },
+        {
+          "hanzi": "矛盾",
+          "pinyin": "máodùn",
+          "meaningVi": "mâu thuẫn"
+        },
+        {
+          "hanzi": "关联",
+          "pinyin": "guānlián",
+          "meaningVi": "mối liên hệ"
+        },
+        {
+          "hanzi": "制约",
+          "pinyin": "zhìyuē",
+          "meaningVi": "ràng buộc"
+        },
+        {
+          "hanzi": "推动",
+          "pinyin": "tuīdòng",
+          "meaningVi": "thúc đẩy"
+        },
+        {
+          "hanzi": "体现",
+          "pinyin": "tǐxiàn",
+          "meaningVi": "thể hiện"
+        },
+        {
+          "hanzi": "反映",
+          "pinyin": "fǎnyìng",
+          "meaningVi": "phản ánh"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "阐明",
+          "pinyin": "chǎnmíng",
+          "meaningVi": "làm sáng tỏ"
+        },
+        {
+          "hanzi": "综合",
+          "pinyin": "zōnghé",
+          "meaningVi": "tổng hợp"
+        },
+        {
+          "hanzi": "客观",
+          "pinyin": "kèguān",
+          "meaningVi": "khách quan"
         }
       ],
       "examples": [
@@ -241,6 +507,16 @@
           "hanzi": "公共治理既要提高效率，又要保障公平。",
           "pinyin": "Gōnggòng zhìlǐ jì yào tígāo xiàolǜ, yòu yào bǎozhàng gōngpíng.",
           "meaningVi": "Quản trị công vừa phải nâng cao hiệu quả vừa phải bảo đảm công bằng."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -288,6 +564,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "矛盾 có nghĩa là gì?",
+          "options": [
+            "mâu thuẫn",
+            "mối liên hệ",
+            "ràng buộc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关联 có nghĩa là gì?",
+          "options": [
+            "mối liên hệ",
+            "ràng buộc",
+            "thúc đẩy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "制约 có nghĩa là gì?",
+          "options": [
+            "ràng buộc",
+            "thúc đẩy",
+            "thể hiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推动 có nghĩa là gì?",
+          "options": [
+            "thúc đẩy",
+            "thể hiện",
+            "phản ánh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体现 có nghĩa là gì?",
+          "options": [
+            "thể hiện",
+            "phản ánh",
+            "đánh giá"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -298,7 +619,9 @@
       "titleVi": "Kinh tế vĩ mô và chu kỳ",
       "introduction": "Diễn giải lạm phát, năng suất, chu kỳ kinh tế và chính sách tài khóa.",
       "grammarNotes": [
-        "在…背景下 nêu bối cảnh; 由此导致… nối hệ quả."
+        "不仅在于…更在于…: không chỉ nằm ở…mà còn ở… Ví dụ: 价值不仅在于结果，更在于过程。(Giá trị không chỉ ở kết quả mà còn ở quá trình.)",
+        "无论…还是…都…: dù…hay…đều… Ví dụ: 无论从理论还是实践来看，都需要严谨论证。(Dù xét lý thuyết hay thực tiễn đều cần lập luận chặt chẽ.)",
+        "倘若…则…: nếu…thì… Ví dụ: 倘若缺乏证据，则结论难以成立。(Nếu thiếu bằng chứng thì kết luận khó đứng vững.)"
       ],
       "vocabulary": [
         {
@@ -325,6 +648,56 @@
           "hanzi": "财政",
           "pinyin": "cáizhèng",
           "meaningVi": "tài chính công"
+        },
+        {
+          "hanzi": "阐明",
+          "pinyin": "chǎnmíng",
+          "meaningVi": "làm sáng tỏ"
+        },
+        {
+          "hanzi": "综合",
+          "pinyin": "zōnghé",
+          "meaningVi": "tổng hợp"
+        },
+        {
+          "hanzi": "客观",
+          "pinyin": "kèguān",
+          "meaningVi": "khách quan"
+        },
+        {
+          "hanzi": "主观",
+          "pinyin": "zhǔguān",
+          "meaningVi": "chủ quan"
+        },
+        {
+          "hanzi": "严谨",
+          "pinyin": "yánjǐn",
+          "meaningVi": "chặt chẽ"
+        },
+        {
+          "hanzi": "相应",
+          "pinyin": "xiāngyìng",
+          "meaningVi": "tương ứng"
+        },
+        {
+          "hanzi": "有限",
+          "pinyin": "yǒuxiàn",
+          "meaningVi": "hữu hạn"
+        },
+        {
+          "hanzi": "潜在",
+          "pinyin": "qiánzài",
+          "meaningVi": "tiềm ẩn"
+        },
+        {
+          "hanzi": "根源",
+          "pinyin": "gēnyuán",
+          "meaningVi": "căn nguyên"
+        },
+        {
+          "hanzi": "深层",
+          "pinyin": "shēncéng",
+          "meaningVi": "sâu xa"
         }
       ],
       "examples": [
@@ -337,6 +710,16 @@
           "hanzi": "生产率持续提高，有助于推动长期增长。",
           "pinyin": "Shēngchǎnlǜ chíxù tígāo, yǒuzhù yú tuīdòng chángqī zēngzhǎng.",
           "meaningVi": "Năng suất tăng liên tục giúp thúc đẩy tăng trưởng dài hạn."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -384,6 +767,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "阐明 có nghĩa là gì?",
+          "options": [
+            "làm sáng tỏ",
+            "tổng hợp",
+            "khách quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "综合 có nghĩa là gì?",
+          "options": [
+            "tổng hợp",
+            "khách quan",
+            "chủ quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "客观 có nghĩa là gì?",
+          "options": [
+            "khách quan",
+            "chủ quan",
+            "chặt chẽ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "主观 có nghĩa là gì?",
+          "options": [
+            "chủ quan",
+            "chặt chẽ",
+            "tương ứng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "严谨 có nghĩa là gì?",
+          "options": [
+            "chặt chẽ",
+            "tương ứng",
+            "hữu hạn"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -394,7 +822,9 @@
       "titleVi": "Địa chính trị và ngoại giao",
       "introduction": "Trình bày lợi ích quốc gia, đối thoại và hợp tác đa phương.",
       "grammarNotes": [
-        "基于共同利益 nêu nền tảng; 在…框架内 giới hạn phạm vi hợp tác."
+        "鉴于…因此…: xét thấy…do đó… Ví dụ: 鉴于证据有限，因此需要进一步研究。(Xét thấy bằng chứng còn hạn chế nên cần nghiên cứu thêm.)",
+        "并非…而是…: không phải…mà là… Ví dụ: 问题并非孤立存在，而是与整体机制相关。(Vấn đề không tồn tại riêng lẻ mà liên quan cơ chế tổng thể.)",
+        "与其说…不如说…: thay vì nói…chi bằng nói… Ví dụ: 与其说是变化，不如说是结构性转型。(Thay vì gọi là thay đổi, chi bằng gọi là chuyển đổi cơ cấu.)"
       ],
       "vocabulary": [
         {
@@ -421,6 +851,56 @@
           "hanzi": "协定",
           "pinyin": "xiédìng",
           "meaningVi": "hiệp định"
+        },
+        {
+          "hanzi": "潜在",
+          "pinyin": "qiánzài",
+          "meaningVi": "tiềm ẩn"
+        },
+        {
+          "hanzi": "根源",
+          "pinyin": "gēnyuán",
+          "meaningVi": "căn nguyên"
+        },
+        {
+          "hanzi": "深层",
+          "pinyin": "shēncéng",
+          "meaningVi": "sâu xa"
+        },
+        {
+          "hanzi": "本质",
+          "pinyin": "běnzhì",
+          "meaningVi": "bản chất"
+        },
+        {
+          "hanzi": "机制",
+          "pinyin": "jīzhì",
+          "meaningVi": "cơ chế"
+        },
+        {
+          "hanzi": "框架",
+          "pinyin": "kuàngjià",
+          "meaningVi": "khuôn khổ"
+        },
+        {
+          "hanzi": "维度",
+          "pinyin": "wéidù",
+          "meaningVi": "chiều cạnh"
+        },
+        {
+          "hanzi": "论证",
+          "pinyin": "lùnzhèng",
+          "meaningVi": "lập luận/chứng minh"
+        },
+        {
+          "hanzi": "假定",
+          "pinyin": "jiǎdìng",
+          "meaningVi": "giả định"
+        },
+        {
+          "hanzi": "推论",
+          "pinyin": "tuīlùn",
+          "meaningVi": "suy luận"
         }
       ],
       "examples": [
@@ -433,6 +913,16 @@
           "hanzi": "各方应在国际法框架内解决争端。",
           "pinyin": "Gèfāng yīng zài guójì fǎ kuàngjià nèi jiějué zhēngduān.",
           "meaningVi": "Các bên nên giải quyết tranh chấp trong khuôn khổ luật pháp quốc tế."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -480,6 +970,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "潜在 có nghĩa là gì?",
+          "options": [
+            "tiềm ẩn",
+            "căn nguyên",
+            "sâu xa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "根源 có nghĩa là gì?",
+          "options": [
+            "căn nguyên",
+            "sâu xa",
+            "bản chất"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "深层 có nghĩa là gì?",
+          "options": [
+            "sâu xa",
+            "bản chất",
+            "cơ chế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "本质 có nghĩa là gì?",
+          "options": [
+            "bản chất",
+            "cơ chế",
+            "khuôn khổ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "机制 có nghĩa là gì?",
+          "options": [
+            "cơ chế",
+            "khuôn khổ",
+            "chiều cạnh"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -490,7 +1025,9 @@
       "titleVi": "Đạo đức công nghệ và trí tuệ nhân tạo",
       "introduction": "Đánh giá thiên lệch thuật toán, trách nhiệm và quản trị công nghệ.",
       "grammarNotes": [
-        "倘若…则… giả định trang trọng; 不容忽视的是… nhấn mạnh vấn đề."
+        "无论…还是…都…: dù…hay…đều… Ví dụ: 无论从理论还是实践来看，都需要严谨论证。(Dù xét lý thuyết hay thực tiễn đều cần lập luận chặt chẽ.)",
+        "倘若…则…: nếu…thì… Ví dụ: 倘若缺乏证据，则结论难以成立。(Nếu thiếu bằng chứng thì kết luận khó đứng vững.)",
+        "不仅在于…更在于…: không chỉ nằm ở…mà còn ở… Ví dụ: 价值不仅在于结果，更在于过程。(Giá trị không chỉ ở kết quả mà còn ở quá trình.)"
       ],
       "vocabulary": [
         {
@@ -517,6 +1054,56 @@
           "hanzi": "责任归属",
           "pinyin": "zérèn guīshǔ",
           "meaningVi": "quy trách nhiệm"
+        },
+        {
+          "hanzi": "论证",
+          "pinyin": "lùnzhèng",
+          "meaningVi": "lập luận/chứng minh"
+        },
+        {
+          "hanzi": "假定",
+          "pinyin": "jiǎdìng",
+          "meaningVi": "giả định"
+        },
+        {
+          "hanzi": "推论",
+          "pinyin": "tuīlùn",
+          "meaningVi": "suy luận"
+        },
+        {
+          "hanzi": "阐释",
+          "pinyin": "chǎnshì",
+          "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa/phân định"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu thế"
+        },
+        {
+          "hanzi": "结构",
+          "pinyin": "jiégòu",
+          "meaningVi": "cấu trúc"
+        },
+        {
+          "hanzi": "体系",
+          "pinyin": "tǐxì",
+          "meaningVi": "hệ thống"
+        },
+        {
+          "hanzi": "矛盾",
+          "pinyin": "máodùn",
+          "meaningVi": "mâu thuẫn"
         }
       ],
       "examples": [
@@ -529,6 +1116,16 @@
           "hanzi": "技术创新必须与伦理规范相协调。",
           "pinyin": "Jìshù chuàngxīn bìxū yǔ lúnlǐ guīfàn xiāng xiétiáo.",
           "meaningVi": "Đổi mới công nghệ phải hài hòa với chuẩn mực đạo đức."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -576,6 +1173,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "论证 có nghĩa là gì?",
+          "options": [
+            "lập luận/chứng minh",
+            "giả định",
+            "suy luận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "假定 có nghĩa là gì?",
+          "options": [
+            "giả định",
+            "suy luận",
+            "diễn giải"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推论 có nghĩa là gì?",
+          "options": [
+            "suy luận",
+            "diễn giải",
+            "định nghĩa/phân định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐释 có nghĩa là gì?",
+          "options": [
+            "diễn giải",
+            "định nghĩa/phân định",
+            "diễn biến"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "界定 có nghĩa là gì?",
+          "options": [
+            "định nghĩa/phân định",
+            "diễn biến",
+            "xu thế"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -586,7 +1228,9 @@
       "titleVi": "Biến đổi khí hậu và chuyển dịch năng lượng",
       "introduction": "Phân tích giảm phát thải, thích ứng khí hậu và chuyển đổi năng lượng.",
       "grammarNotes": [
-        "在…的推动下 nêu động lực; 归根结底… tổng kết nguyên nhân cốt lõi."
+        "并非…而是…: không phải…mà là… Ví dụ: 问题并非孤立存在，而是与整体机制相关。(Vấn đề không tồn tại riêng lẻ mà liên quan cơ chế tổng thể.)",
+        "与其说…不如说…: thay vì nói…chi bằng nói… Ví dụ: 与其说是变化，不如说是结构性转型。(Thay vì gọi là thay đổi, chi bằng gọi là chuyển đổi cơ cấu.)",
+        "鉴于…因此…: xét thấy…do đó… Ví dụ: 鉴于证据有限，因此需要进一步研究。(Xét thấy bằng chứng còn hạn chế nên cần nghiên cứu thêm.)"
       ],
       "vocabulary": [
         {
@@ -613,6 +1257,56 @@
           "hanzi": "减排",
           "pinyin": "jiǎnpái",
           "meaningVi": "cắt giảm phát thải"
+        },
+        {
+          "hanzi": "结构",
+          "pinyin": "jiégòu",
+          "meaningVi": "cấu trúc"
+        },
+        {
+          "hanzi": "体系",
+          "pinyin": "tǐxì",
+          "meaningVi": "hệ thống"
+        },
+        {
+          "hanzi": "矛盾",
+          "pinyin": "máodùn",
+          "meaningVi": "mâu thuẫn"
+        },
+        {
+          "hanzi": "关联",
+          "pinyin": "guānlián",
+          "meaningVi": "mối liên hệ"
+        },
+        {
+          "hanzi": "制约",
+          "pinyin": "zhìyuē",
+          "meaningVi": "ràng buộc"
+        },
+        {
+          "hanzi": "推动",
+          "pinyin": "tuīdòng",
+          "meaningVi": "thúc đẩy"
+        },
+        {
+          "hanzi": "体现",
+          "pinyin": "tǐxiàn",
+          "meaningVi": "thể hiện"
+        },
+        {
+          "hanzi": "反映",
+          "pinyin": "fǎnyìng",
+          "meaningVi": "phản ánh"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "阐明",
+          "pinyin": "chǎnmíng",
+          "meaningVi": "làm sáng tỏ"
         }
       ],
       "examples": [
@@ -625,6 +1319,16 @@
           "hanzi": "实现碳中和需要长期而系统的努力。",
           "pinyin": "Shíxiàn tàn zhōnghé xūyào chángqī ér xìtǒng de nǔlì.",
           "meaningVi": "Đạt trung hòa carbon cần nỗ lực dài hạn và có hệ thống."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -672,6 +1376,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "结构 có nghĩa là gì?",
+          "options": [
+            "cấu trúc",
+            "hệ thống",
+            "mâu thuẫn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体系 có nghĩa là gì?",
+          "options": [
+            "hệ thống",
+            "mâu thuẫn",
+            "mối liên hệ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "矛盾 có nghĩa là gì?",
+          "options": [
+            "mâu thuẫn",
+            "mối liên hệ",
+            "ràng buộc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关联 có nghĩa là gì?",
+          "options": [
+            "mối liên hệ",
+            "ràng buộc",
+            "thúc đẩy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "制约 có nghĩa là gì?",
+          "options": [
+            "ràng buộc",
+            "thúc đẩy",
+            "thể hiện"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -682,7 +1431,9 @@
       "titleVi": "Nhân khẩu học và già hóa dân số",
       "introduction": "Bàn về cơ cấu dân số, già hóa, di cư và hệ thống an sinh.",
       "grammarNotes": [
-        "随着…加剧 nêu xu hướng; 不仅取决于…还取决于… phân tích nhiều yếu tố."
+        "倘若…则…: nếu…thì… Ví dụ: 倘若缺乏证据，则结论难以成立。(Nếu thiếu bằng chứng thì kết luận khó đứng vững.)",
+        "不仅在于…更在于…: không chỉ nằm ở…mà còn ở… Ví dụ: 价值不仅在于结果，更在于过程。(Giá trị không chỉ ở kết quả mà còn ở quá trình.)",
+        "无论…还是…都…: dù…hay…đều… Ví dụ: 无论从理论还是实践来看，都需要严谨论证。(Dù xét lý thuyết hay thực tiễn đều cần lập luận chặt chẽ.)"
       ],
       "vocabulary": [
         {
@@ -709,6 +1460,56 @@
           "hanzi": "社会保障",
           "pinyin": "shèhuì bǎozhàng",
           "meaningVi": "an sinh xã hội"
+        },
+        {
+          "hanzi": "反映",
+          "pinyin": "fǎnyìng",
+          "meaningVi": "phản ánh"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "阐明",
+          "pinyin": "chǎnmíng",
+          "meaningVi": "làm sáng tỏ"
+        },
+        {
+          "hanzi": "综合",
+          "pinyin": "zōnghé",
+          "meaningVi": "tổng hợp"
+        },
+        {
+          "hanzi": "客观",
+          "pinyin": "kèguān",
+          "meaningVi": "khách quan"
+        },
+        {
+          "hanzi": "主观",
+          "pinyin": "zhǔguān",
+          "meaningVi": "chủ quan"
+        },
+        {
+          "hanzi": "严谨",
+          "pinyin": "yánjǐn",
+          "meaningVi": "chặt chẽ"
+        },
+        {
+          "hanzi": "相应",
+          "pinyin": "xiāngyìng",
+          "meaningVi": "tương ứng"
+        },
+        {
+          "hanzi": "有限",
+          "pinyin": "yǒuxiàn",
+          "meaningVi": "hữu hạn"
+        },
+        {
+          "hanzi": "潜在",
+          "pinyin": "qiánzài",
+          "meaningVi": "tiềm ẩn"
         }
       ],
       "examples": [
@@ -721,6 +1522,16 @@
           "hanzi": "人口政策的效果不仅取决于经济条件，还取决于公共服务。",
           "pinyin": "Rénkǒu zhèngcè de xiàoguǒ bùjǐn qǔjué yú jīngjì tiáojiàn, hái qǔjué yú gōnggòng fúwù.",
           "meaningVi": "Hiệu quả chính sách dân số không chỉ phụ thuộc điều kiện kinh tế mà còn phụ thuộc dịch vụ công."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -768,6 +1579,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "反映 có nghĩa là gì?",
+          "options": [
+            "phản ánh",
+            "đánh giá",
+            "làm sáng tỏ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "评估 có nghĩa là gì?",
+          "options": [
+            "đánh giá",
+            "làm sáng tỏ",
+            "tổng hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐明 có nghĩa là gì?",
+          "options": [
+            "làm sáng tỏ",
+            "tổng hợp",
+            "khách quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "综合 có nghĩa là gì?",
+          "options": [
+            "tổng hợp",
+            "khách quan",
+            "chủ quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "客观 có nghĩa là gì?",
+          "options": [
+            "khách quan",
+            "chủ quan",
+            "chặt chẽ"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -778,7 +1634,9 @@
       "titleVi": "Văn học và phân tích diễn ngôn",
       "introduction": "Phân tích biểu tượng, giọng kể và bối cảnh trong văn bản.",
       "grammarNotes": [
-        "借助…揭示… nêu phương tiện làm sáng tỏ; 从某种意义上说… đưa nhận định có giới hạn."
+        "与其说…不如说…: thay vì nói…chi bằng nói… Ví dụ: 与其说是变化，不如说是结构性转型。(Thay vì gọi là thay đổi, chi bằng gọi là chuyển đổi cơ cấu.)",
+        "鉴于…因此…: xét thấy…do đó… Ví dụ: 鉴于证据有限，因此需要进一步研究。(Xét thấy bằng chứng còn hạn chế nên cần nghiên cứu thêm.)",
+        "并非…而是…: không phải…mà là… Ví dụ: 问题并非孤立存在，而是与整体机制相关。(Vấn đề không tồn tại riêng lẻ mà liên quan cơ chế tổng thể.)"
       ],
       "vocabulary": [
         {
@@ -805,6 +1663,56 @@
           "hanzi": "解读",
           "pinyin": "jiědú",
           "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "相应",
+          "pinyin": "xiāngyìng",
+          "meaningVi": "tương ứng"
+        },
+        {
+          "hanzi": "有限",
+          "pinyin": "yǒuxiàn",
+          "meaningVi": "hữu hạn"
+        },
+        {
+          "hanzi": "潜在",
+          "pinyin": "qiánzài",
+          "meaningVi": "tiềm ẩn"
+        },
+        {
+          "hanzi": "根源",
+          "pinyin": "gēnyuán",
+          "meaningVi": "căn nguyên"
+        },
+        {
+          "hanzi": "深层",
+          "pinyin": "shēncéng",
+          "meaningVi": "sâu xa"
+        },
+        {
+          "hanzi": "本质",
+          "pinyin": "běnzhì",
+          "meaningVi": "bản chất"
+        },
+        {
+          "hanzi": "机制",
+          "pinyin": "jīzhì",
+          "meaningVi": "cơ chế"
+        },
+        {
+          "hanzi": "框架",
+          "pinyin": "kuàngjià",
+          "meaningVi": "khuôn khổ"
+        },
+        {
+          "hanzi": "维度",
+          "pinyin": "wéidù",
+          "meaningVi": "chiều cạnh"
+        },
+        {
+          "hanzi": "论证",
+          "pinyin": "lùnzhèng",
+          "meaningVi": "lập luận/chứng minh"
         }
       ],
       "examples": [
@@ -817,6 +1725,16 @@
           "hanzi": "脱离语境，很难准确解读这句话。",
           "pinyin": "Tuōlí yǔjìng, hěn nán zhǔnquè jiědú zhè jù huà.",
           "meaningVi": "Tách khỏi ngữ cảnh thì khó diễn giải chính xác câu này."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -864,6 +1782,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "相应 có nghĩa là gì?",
+          "options": [
+            "tương ứng",
+            "hữu hạn",
+            "tiềm ẩn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "有限 có nghĩa là gì?",
+          "options": [
+            "hữu hạn",
+            "tiềm ẩn",
+            "căn nguyên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "潜在 có nghĩa là gì?",
+          "options": [
+            "tiềm ẩn",
+            "căn nguyên",
+            "sâu xa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "根源 có nghĩa là gì?",
+          "options": [
+            "căn nguyên",
+            "sâu xa",
+            "bản chất"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "深层 có nghĩa là gì?",
+          "options": [
+            "sâu xa",
+            "bản chất",
+            "cơ chế"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -874,7 +1837,9 @@
       "titleVi": "Quản trị rủi ro và khủng hoảng",
       "introduction": "Xây dựng kịch bản, đánh giá mức độ ảnh hưởng và phản ứng khẩn cấp.",
       "grammarNotes": [
-        "一旦…必须… nêu hành động bắt buộc; 防患于未然 nhấn mạnh phòng ngừa."
+        "不仅在于…更在于…: không chỉ nằm ở…mà còn ở… Ví dụ: 价值不仅在于结果，更在于过程。(Giá trị không chỉ ở kết quả mà còn ở quá trình.)",
+        "无论…还是…都…: dù…hay…đều… Ví dụ: 无论从理论还是实践来看，都需要严谨论证。(Dù xét lý thuyết hay thực tiễn đều cần lập luận chặt chẽ.)",
+        "倘若…则…: nếu…thì… Ví dụ: 倘若缺乏证据，则结论难以成立。(Nếu thiếu bằng chứng thì kết luận khó đứng vững.)"
       ],
       "vocabulary": [
         {
@@ -901,6 +1866,56 @@
           "hanzi": "预案",
           "pinyin": "yù'àn",
           "meaningVi": "phương án dự phòng"
+        },
+        {
+          "hanzi": "框架",
+          "pinyin": "kuàngjià",
+          "meaningVi": "khuôn khổ"
+        },
+        {
+          "hanzi": "维度",
+          "pinyin": "wéidù",
+          "meaningVi": "chiều cạnh"
+        },
+        {
+          "hanzi": "论证",
+          "pinyin": "lùnzhèng",
+          "meaningVi": "lập luận/chứng minh"
+        },
+        {
+          "hanzi": "假定",
+          "pinyin": "jiǎdìng",
+          "meaningVi": "giả định"
+        },
+        {
+          "hanzi": "推论",
+          "pinyin": "tuīlùn",
+          "meaningVi": "suy luận"
+        },
+        {
+          "hanzi": "阐释",
+          "pinyin": "chǎnshì",
+          "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa/phân định"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu thế"
+        },
+        {
+          "hanzi": "结构",
+          "pinyin": "jiégòu",
+          "meaningVi": "cấu trúc"
         }
       ],
       "examples": [
@@ -913,6 +1928,16 @@
           "hanzi": "危机发生后，应按照应急预案采取行动。",
           "pinyin": "Wēijī fāshēng hòu, yīng ànzhào yìngjí yù'àn cǎiqǔ xíngdòng.",
           "meaningVi": "Sau khi khủng hoảng xảy ra, cần hành động theo phương án ứng phó khẩn cấp."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -960,6 +1985,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "框架 có nghĩa là gì?",
+          "options": [
+            "khuôn khổ",
+            "chiều cạnh",
+            "lập luận/chứng minh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "维度 có nghĩa là gì?",
+          "options": [
+            "chiều cạnh",
+            "lập luận/chứng minh",
+            "giả định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "论证 có nghĩa là gì?",
+          "options": [
+            "lập luận/chứng minh",
+            "giả định",
+            "suy luận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "假定 có nghĩa là gì?",
+          "options": [
+            "giả định",
+            "suy luận",
+            "diễn giải"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推论 có nghĩa là gì?",
+          "options": [
+            "suy luận",
+            "diễn giải",
+            "định nghĩa/phân định"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -970,7 +2040,9 @@
       "titleVi": "Bất bình đẳng và công bằng xã hội",
       "introduction": "Phân tích chênh lệch cơ hội, phân phối nguồn lực và chính sách công bằng.",
       "grammarNotes": [
-        "相较于… nêu đối chiếu; 关键不在于…而在于… điều chỉnh trọng tâm tranh luận."
+        "鉴于…因此…: xét thấy…do đó… Ví dụ: 鉴于证据有限，因此需要进一步研究。(Xét thấy bằng chứng còn hạn chế nên cần nghiên cứu thêm.)",
+        "并非…而是…: không phải…mà là… Ví dụ: 问题并非孤立存在，而是与整体机制相关。(Vấn đề không tồn tại riêng lẻ mà liên quan cơ chế tổng thể.)",
+        "与其说…不如说…: thay vì nói…chi bằng nói… Ví dụ: 与其说是变化，不如说是结构性转型。(Thay vì gọi là thay đổi, chi bằng gọi là chuyển đổi cơ cấu.)"
       ],
       "vocabulary": [
         {
@@ -997,6 +2069,56 @@
           "hanzi": "机会",
           "pinyin": "jīhuì",
           "meaningVi": "cơ hội"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu thế"
+        },
+        {
+          "hanzi": "结构",
+          "pinyin": "jiégòu",
+          "meaningVi": "cấu trúc"
+        },
+        {
+          "hanzi": "体系",
+          "pinyin": "tǐxì",
+          "meaningVi": "hệ thống"
+        },
+        {
+          "hanzi": "矛盾",
+          "pinyin": "máodùn",
+          "meaningVi": "mâu thuẫn"
+        },
+        {
+          "hanzi": "关联",
+          "pinyin": "guānlián",
+          "meaningVi": "mối liên hệ"
+        },
+        {
+          "hanzi": "制约",
+          "pinyin": "zhìyuē",
+          "meaningVi": "ràng buộc"
+        },
+        {
+          "hanzi": "推动",
+          "pinyin": "tuīdòng",
+          "meaningVi": "thúc đẩy"
+        },
+        {
+          "hanzi": "体现",
+          "pinyin": "tǐxiàn",
+          "meaningVi": "thể hiện"
+        },
+        {
+          "hanzi": "反映",
+          "pinyin": "fǎnyìng",
+          "meaningVi": "phản ánh"
         }
       ],
       "examples": [
@@ -1009,6 +2131,16 @@
           "hanzi": "问题的关键不在于结果完全相同，而在于机会是否公平。",
           "pinyin": "Wèntí de guānjiàn bú zàiyú jiéguǒ wánquán xiāngtóng, ér zàiyú jīhuì shìfǒu gōngpíng.",
           "meaningVi": "Mấu chốt không phải kết quả hoàn toàn giống nhau mà là cơ hội có công bằng hay không."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -1056,6 +2188,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "演变 có nghĩa là gì?",
+          "options": [
+            "diễn biến",
+            "xu thế",
+            "cấu trúc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "趋势 có nghĩa là gì?",
+          "options": [
+            "xu thế",
+            "cấu trúc",
+            "hệ thống"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "结构 có nghĩa là gì?",
+          "options": [
+            "cấu trúc",
+            "hệ thống",
+            "mâu thuẫn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体系 có nghĩa là gì?",
+          "options": [
+            "hệ thống",
+            "mâu thuẫn",
+            "mối liên hệ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "矛盾 có nghĩa là gì?",
+          "options": [
+            "mâu thuẫn",
+            "mối liên hệ",
+            "ràng buộc"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1066,7 +2243,9 @@
       "titleVi": "Đổi mới tổ chức và chuyển đổi số",
       "introduction": "Phân tích thay đổi mô hình vận hành và năng lực thích ứng của tổ chức.",
       "grammarNotes": [
-        "以…为契机 nắm cơ hội; 从根本上… diễn tả thay đổi tận gốc."
+        "无论…还是…都…: dù…hay…đều… Ví dụ: 无论从理论还是实践来看，都需要严谨论证。(Dù xét lý thuyết hay thực tiễn đều cần lập luận chặt chẽ.)",
+        "倘若…则…: nếu…thì… Ví dụ: 倘若缺乏证据，则结论难以成立。(Nếu thiếu bằng chứng thì kết luận khó đứng vững.)",
+        "不仅在于…更在于…: không chỉ nằm ở…mà còn ở… Ví dụ: 价值不仅在于结果，更在于过程。(Giá trị không chỉ ở kết quả mà còn ở quá trình.)"
       ],
       "vocabulary": [
         {
@@ -1093,6 +2272,56 @@
           "hanzi": "适配",
           "pinyin": "shìpèi",
           "meaningVi": "thích ứng / tương thích"
+        },
+        {
+          "hanzi": "推动",
+          "pinyin": "tuīdòng",
+          "meaningVi": "thúc đẩy"
+        },
+        {
+          "hanzi": "体现",
+          "pinyin": "tǐxiàn",
+          "meaningVi": "thể hiện"
+        },
+        {
+          "hanzi": "反映",
+          "pinyin": "fǎnyìng",
+          "meaningVi": "phản ánh"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "阐明",
+          "pinyin": "chǎnmíng",
+          "meaningVi": "làm sáng tỏ"
+        },
+        {
+          "hanzi": "综合",
+          "pinyin": "zōnghé",
+          "meaningVi": "tổng hợp"
+        },
+        {
+          "hanzi": "客观",
+          "pinyin": "kèguān",
+          "meaningVi": "khách quan"
+        },
+        {
+          "hanzi": "主观",
+          "pinyin": "zhǔguān",
+          "meaningVi": "chủ quan"
+        },
+        {
+          "hanzi": "严谨",
+          "pinyin": "yánjǐn",
+          "meaningVi": "chặt chẽ"
+        },
+        {
+          "hanzi": "相应",
+          "pinyin": "xiāngyìng",
+          "meaningVi": "tương ứng"
         }
       ],
       "examples": [
@@ -1105,6 +2334,16 @@
           "hanzi": "只有组织架构与战略相适配，改革才能持续。",
           "pinyin": "Zhǐyǒu zǔzhī jiàgòu yǔ zhànlüè xiāng shìpèi, gǎigé cái néng chíxù.",
           "meaningVi": "Chỉ khi cơ cấu tổ chức tương thích với chiến lược thì cải cách mới có thể duy trì."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -1152,6 +2391,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "推动 có nghĩa là gì?",
+          "options": [
+            "thúc đẩy",
+            "thể hiện",
+            "phản ánh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体现 có nghĩa là gì?",
+          "options": [
+            "thể hiện",
+            "phản ánh",
+            "đánh giá"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "反映 có nghĩa là gì?",
+          "options": [
+            "phản ánh",
+            "đánh giá",
+            "làm sáng tỏ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "评估 có nghĩa là gì?",
+          "options": [
+            "đánh giá",
+            "làm sáng tỏ",
+            "tổng hợp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐明 có nghĩa là gì?",
+          "options": [
+            "làm sáng tỏ",
+            "tổng hợp",
+            "khách quan"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1162,7 +2446,9 @@
       "titleVi": "Đàm phán đa văn hóa",
       "introduction": "Xử lý khác biệt giao tiếp, kỳ vọng và phong cách thương lượng quốc tế.",
       "grammarNotes": [
-        "考虑到…因素 nêu yếu tố cần cân nhắc; 在尊重差异的前提下… đặt điều kiện nền."
+        "并非…而是…: không phải…mà là… Ví dụ: 问题并非孤立存在，而是与整体机制相关。(Vấn đề không tồn tại riêng lẻ mà liên quan cơ chế tổng thể.)",
+        "与其说…不如说…: thay vì nói…chi bằng nói… Ví dụ: 与其说是变化，不如说是结构性转型。(Thay vì gọi là thay đổi, chi bằng gọi là chuyển đổi cơ cấu.)",
+        "鉴于…因此…: xét thấy…do đó… Ví dụ: 鉴于证据有限，因此需要进一步研究。(Xét thấy bằng chứng còn hạn chế nên cần nghiên cứu thêm.)"
       ],
       "vocabulary": [
         {
@@ -1189,6 +2475,56 @@
           "hanzi": "共识",
           "pinyin": "gòngshí",
           "meaningVi": "đồng thuận"
+        },
+        {
+          "hanzi": "主观",
+          "pinyin": "zhǔguān",
+          "meaningVi": "chủ quan"
+        },
+        {
+          "hanzi": "严谨",
+          "pinyin": "yánjǐn",
+          "meaningVi": "chặt chẽ"
+        },
+        {
+          "hanzi": "相应",
+          "pinyin": "xiāngyìng",
+          "meaningVi": "tương ứng"
+        },
+        {
+          "hanzi": "有限",
+          "pinyin": "yǒuxiàn",
+          "meaningVi": "hữu hạn"
+        },
+        {
+          "hanzi": "潜在",
+          "pinyin": "qiánzài",
+          "meaningVi": "tiềm ẩn"
+        },
+        {
+          "hanzi": "根源",
+          "pinyin": "gēnyuán",
+          "meaningVi": "căn nguyên"
+        },
+        {
+          "hanzi": "深层",
+          "pinyin": "shēncéng",
+          "meaningVi": "sâu xa"
+        },
+        {
+          "hanzi": "本质",
+          "pinyin": "běnzhì",
+          "meaningVi": "bản chất"
+        },
+        {
+          "hanzi": "机制",
+          "pinyin": "jīzhì",
+          "meaningVi": "cơ chế"
+        },
+        {
+          "hanzi": "框架",
+          "pinyin": "kuàngjià",
+          "meaningVi": "khuôn khổ"
         }
       ],
       "examples": [
@@ -1201,6 +2537,16 @@
           "hanzi": "在尊重差异的前提下，双方逐渐形成共识。",
           "pinyin": "Zài zūnzhòng chāyì de qiántí xià, shuāngfāng zhújiàn xíngchéng gòngshí.",
           "meaningVi": "Trên cơ sở tôn trọng khác biệt, hai bên dần hình thành đồng thuận."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -1248,6 +2594,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "主观 có nghĩa là gì?",
+          "options": [
+            "chủ quan",
+            "chặt chẽ",
+            "tương ứng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "严谨 có nghĩa là gì?",
+          "options": [
+            "chặt chẽ",
+            "tương ứng",
+            "hữu hạn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "相应 có nghĩa là gì?",
+          "options": [
+            "tương ứng",
+            "hữu hạn",
+            "tiềm ẩn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "有限 có nghĩa là gì?",
+          "options": [
+            "hữu hạn",
+            "tiềm ẩn",
+            "căn nguyên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "潜在 có nghĩa là gì?",
+          "options": [
+            "tiềm ẩn",
+            "căn nguyên",
+            "sâu xa"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1258,7 +2649,9 @@
       "titleVi": "An ninh mạng và dữ liệu",
       "introduction": "Thảo luận mã hóa, rò rỉ dữ liệu và trách nhiệm bảo mật.",
       "grammarNotes": [
-        "一旦发生…应当… hướng dẫn ứng phó; 从源头上… nhấn mạnh xử lý gốc rễ."
+        "倘若…则…: nếu…thì… Ví dụ: 倘若缺乏证据，则结论难以成立。(Nếu thiếu bằng chứng thì kết luận khó đứng vững.)",
+        "不仅在于…更在于…: không chỉ nằm ở…mà còn ở… Ví dụ: 价值不仅在于结果，更在于过程。(Giá trị không chỉ ở kết quả mà còn ở quá trình.)",
+        "无论…还是…都…: dù…hay…đều… Ví dụ: 无论从理论还是实践来看，都需要严谨论证。(Dù xét lý thuyết hay thực tiễn đều cần lập luận chặt chẽ.)"
       ],
       "vocabulary": [
         {
@@ -1285,6 +2678,56 @@
           "hanzi": "防护",
           "pinyin": "fánghù",
           "meaningVi": "bảo vệ"
+        },
+        {
+          "hanzi": "本质",
+          "pinyin": "běnzhì",
+          "meaningVi": "bản chất"
+        },
+        {
+          "hanzi": "机制",
+          "pinyin": "jīzhì",
+          "meaningVi": "cơ chế"
+        },
+        {
+          "hanzi": "框架",
+          "pinyin": "kuàngjià",
+          "meaningVi": "khuôn khổ"
+        },
+        {
+          "hanzi": "维度",
+          "pinyin": "wéidù",
+          "meaningVi": "chiều cạnh"
+        },
+        {
+          "hanzi": "论证",
+          "pinyin": "lùnzhèng",
+          "meaningVi": "lập luận/chứng minh"
+        },
+        {
+          "hanzi": "假定",
+          "pinyin": "jiǎdìng",
+          "meaningVi": "giả định"
+        },
+        {
+          "hanzi": "推论",
+          "pinyin": "tuīlùn",
+          "meaningVi": "suy luận"
+        },
+        {
+          "hanzi": "阐释",
+          "pinyin": "chǎnshì",
+          "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa/phân định"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
         }
       ],
       "examples": [
@@ -1297,6 +2740,16 @@
           "hanzi": "发现系统漏洞后，应立即采取防护措施。",
           "pinyin": "Fāxiàn xìtǒng lòudòng hòu, yīng lìjí cǎiqǔ fánghù cuòshī.",
           "meaningVi": "Sau khi phát hiện lỗ hổng hệ thống, cần lập tức áp dụng biện pháp bảo vệ."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -1344,6 +2797,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "本质 có nghĩa là gì?",
+          "options": [
+            "bản chất",
+            "cơ chế",
+            "khuôn khổ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "机制 có nghĩa là gì?",
+          "options": [
+            "cơ chế",
+            "khuôn khổ",
+            "chiều cạnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "框架 có nghĩa là gì?",
+          "options": [
+            "khuôn khổ",
+            "chiều cạnh",
+            "lập luận/chứng minh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "维度 có nghĩa là gì?",
+          "options": [
+            "chiều cạnh",
+            "lập luận/chứng minh",
+            "giả định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "论证 có nghĩa là gì?",
+          "options": [
+            "lập luận/chứng minh",
+            "giả định",
+            "suy luận"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1354,7 +2852,9 @@
       "titleVi": "Y học, bằng chứng và chính sách sức khỏe",
       "introduction": "Đánh giá bằng chứng y khoa, hiệu quả điều trị và chính sách phòng bệnh.",
       "grammarNotes": [
-        "以证据为依据 nhấn mạnh bằng chứng; 并非…而是… sửa lại nhận định sai."
+        "与其说…不如说…: thay vì nói…chi bằng nói… Ví dụ: 与其说是变化，不如说是结构性转型。(Thay vì gọi là thay đổi, chi bằng gọi là chuyển đổi cơ cấu.)",
+        "鉴于…因此…: xét thấy…do đó… Ví dụ: 鉴于证据有限，因此需要进一步研究。(Xét thấy bằng chứng còn hạn chế nên cần nghiên cứu thêm.)",
+        "并非…而是…: không phải…mà là… Ví dụ: 问题并非孤立存在，而是与整体机制相关。(Vấn đề không tồn tại riêng lẻ mà liên quan cơ chế tổng thể.)"
       ],
       "vocabulary": [
         {
@@ -1381,6 +2881,56 @@
           "hanzi": "公共卫生",
           "pinyin": "gōnggòng wèishēng",
           "meaningVi": "y tế công cộng"
+        },
+        {
+          "hanzi": "阐释",
+          "pinyin": "chǎnshì",
+          "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa/phân định"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu thế"
+        },
+        {
+          "hanzi": "结构",
+          "pinyin": "jiégòu",
+          "meaningVi": "cấu trúc"
+        },
+        {
+          "hanzi": "体系",
+          "pinyin": "tǐxì",
+          "meaningVi": "hệ thống"
+        },
+        {
+          "hanzi": "矛盾",
+          "pinyin": "máodùn",
+          "meaningVi": "mâu thuẫn"
+        },
+        {
+          "hanzi": "关联",
+          "pinyin": "guānlián",
+          "meaningVi": "mối liên hệ"
+        },
+        {
+          "hanzi": "制约",
+          "pinyin": "zhìyuē",
+          "meaningVi": "ràng buộc"
+        },
+        {
+          "hanzi": "推动",
+          "pinyin": "tuīdòng",
+          "meaningVi": "thúc đẩy"
         }
       ],
       "examples": [
@@ -1393,6 +2943,16 @@
           "hanzi": "公共卫生政策并非只关注治疗，而是更重视预防。",
           "pinyin": "Gōnggòng wèishēng zhèngcè bìngfēi zhǐ guānzhù zhìliáo, ér shì gèng zhòngshì yùfáng.",
           "meaningVi": "Chính sách y tế công cộng không chỉ quan tâm điều trị mà còn chú trọng phòng ngừa hơn."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -1440,6 +3000,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "阐释 có nghĩa là gì?",
+          "options": [
+            "diễn giải",
+            "định nghĩa/phân định",
+            "diễn biến"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "界定 có nghĩa là gì?",
+          "options": [
+            "định nghĩa/phân định",
+            "diễn biến",
+            "xu thế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "演变 có nghĩa là gì?",
+          "options": [
+            "diễn biến",
+            "xu thế",
+            "cấu trúc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "趋势 có nghĩa là gì?",
+          "options": [
+            "xu thế",
+            "cấu trúc",
+            "hệ thống"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "结构 có nghĩa là gì?",
+          "options": [
+            "cấu trúc",
+            "hệ thống",
+            "mâu thuẫn"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1450,7 +3055,9 @@
       "titleVi": "Giáo dục đại học và học thuật",
       "introduction": "Trình bày học thuật, công bố nghiên cứu và liêm chính học thuật.",
       "grammarNotes": [
-        "鉴于…有必要重新审视… nêu lý do xem xét lại; 不仅限于… còn vượt khỏi phạm vi."
+        "不仅在于…更在于…: không chỉ nằm ở…mà còn ở… Ví dụ: 价值不仅在于结果，更在于过程。(Giá trị không chỉ ở kết quả mà còn ở quá trình.)",
+        "无论…还是…都…: dù…hay…đều… Ví dụ: 无论从理论还是实践来看，都需要严谨论证。(Dù xét lý thuyết hay thực tiễn đều cần lập luận chặt chẽ.)",
+        "倘若…则…: nếu…thì… Ví dụ: 倘若缺乏证据，则结论难以成立。(Nếu thiếu bằng chứng thì kết luận khó đứng vững.)"
       ],
       "vocabulary": [
         {
@@ -1477,6 +3084,56 @@
           "hanzi": "诚信",
           "pinyin": "chéngxìn",
           "meaningVi": "liêm chính"
+        },
+        {
+          "hanzi": "关联",
+          "pinyin": "guānlián",
+          "meaningVi": "mối liên hệ"
+        },
+        {
+          "hanzi": "制约",
+          "pinyin": "zhìyuē",
+          "meaningVi": "ràng buộc"
+        },
+        {
+          "hanzi": "推动",
+          "pinyin": "tuīdòng",
+          "meaningVi": "thúc đẩy"
+        },
+        {
+          "hanzi": "体现",
+          "pinyin": "tǐxiàn",
+          "meaningVi": "thể hiện"
+        },
+        {
+          "hanzi": "反映",
+          "pinyin": "fǎnyìng",
+          "meaningVi": "phản ánh"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "阐明",
+          "pinyin": "chǎnmíng",
+          "meaningVi": "làm sáng tỏ"
+        },
+        {
+          "hanzi": "综合",
+          "pinyin": "zōnghé",
+          "meaningVi": "tổng hợp"
+        },
+        {
+          "hanzi": "客观",
+          "pinyin": "kèguān",
+          "meaningVi": "khách quan"
+        },
+        {
+          "hanzi": "主观",
+          "pinyin": "zhǔguān",
+          "meaningVi": "chủ quan"
         }
       ],
       "examples": [
@@ -1489,6 +3146,16 @@
           "hanzi": "学术诚信不仅限于避免抄袭，还包括如实报告结果。",
           "pinyin": "Xuéshù chéngxìn bùjǐn xiànyú bìmiǎn chāoxí, hái bāokuò rúshí bàogào jiéguǒ.",
           "meaningVi": "Liêm chính học thuật không chỉ là tránh đạo văn mà còn bao gồm báo cáo trung thực kết quả."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -1536,6 +3203,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "关联 có nghĩa là gì?",
+          "options": [
+            "mối liên hệ",
+            "ràng buộc",
+            "thúc đẩy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "制约 có nghĩa là gì?",
+          "options": [
+            "ràng buộc",
+            "thúc đẩy",
+            "thể hiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推动 có nghĩa là gì?",
+          "options": [
+            "thúc đẩy",
+            "thể hiện",
+            "phản ánh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体现 có nghĩa là gì?",
+          "options": [
+            "thể hiện",
+            "phản ánh",
+            "đánh giá"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "反映 có nghĩa là gì?",
+          "options": [
+            "phản ánh",
+            "đánh giá",
+            "làm sáng tỏ"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1546,7 +3258,9 @@
       "titleVi": "Nghệ thuật diễn đạt và hùng biện",
       "introduction": "Tổ chức diễn ngôn, nhấn mạnh luận điểm và phản biện lập luận.",
       "grammarNotes": [
-        "毋庸置疑 dẫn nhận định chắc chắn; 反过来看 chuyển sang góc nhìn đối lập."
+        "鉴于…因此…: xét thấy…do đó… Ví dụ: 鉴于证据有限，因此需要进一步研究。(Xét thấy bằng chứng còn hạn chế nên cần nghiên cứu thêm.)",
+        "并非…而是…: không phải…mà là… Ví dụ: 问题并非孤立存在，而是与整体机制相关。(Vấn đề không tồn tại riêng lẻ mà liên quan cơ chế tổng thể.)",
+        "与其说…不如说…: thay vì nói…chi bằng nói… Ví dụ: 与其说是变化，不如说是结构性转型。(Thay vì gọi là thay đổi, chi bằng gọi là chuyển đổi cơ cấu.)"
       ],
       "vocabulary": [
         {
@@ -1573,6 +3287,56 @@
           "hanzi": "措辞",
           "pinyin": "cuòcí",
           "meaningVi": "cách dùng từ"
+        },
+        {
+          "hanzi": "综合",
+          "pinyin": "zōnghé",
+          "meaningVi": "tổng hợp"
+        },
+        {
+          "hanzi": "客观",
+          "pinyin": "kèguān",
+          "meaningVi": "khách quan"
+        },
+        {
+          "hanzi": "主观",
+          "pinyin": "zhǔguān",
+          "meaningVi": "chủ quan"
+        },
+        {
+          "hanzi": "严谨",
+          "pinyin": "yánjǐn",
+          "meaningVi": "chặt chẽ"
+        },
+        {
+          "hanzi": "相应",
+          "pinyin": "xiāngyìng",
+          "meaningVi": "tương ứng"
+        },
+        {
+          "hanzi": "有限",
+          "pinyin": "yǒuxiàn",
+          "meaningVi": "hữu hạn"
+        },
+        {
+          "hanzi": "潜在",
+          "pinyin": "qiánzài",
+          "meaningVi": "tiềm ẩn"
+        },
+        {
+          "hanzi": "根源",
+          "pinyin": "gēnyuán",
+          "meaningVi": "căn nguyên"
+        },
+        {
+          "hanzi": "深层",
+          "pinyin": "shēncéng",
+          "meaningVi": "sâu xa"
+        },
+        {
+          "hanzi": "本质",
+          "pinyin": "běnzhì",
+          "meaningVi": "bản chất"
         }
       ],
       "examples": [
@@ -1585,6 +3349,16 @@
           "hanzi": "反过来看，这一观点也存在值得讨论的局限。",
           "pinyin": "Fǎnguòlái kàn, zhè yì guāndiǎn yě cúnzài zhídé tǎolùn de júxiàn.",
           "meaningVi": "Nhìn theo chiều ngược lại, quan điểm này cũng có hạn chế đáng bàn."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -1632,6 +3406,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "综合 có nghĩa là gì?",
+          "options": [
+            "tổng hợp",
+            "khách quan",
+            "chủ quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "客观 có nghĩa là gì?",
+          "options": [
+            "khách quan",
+            "chủ quan",
+            "chặt chẽ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "主观 có nghĩa là gì?",
+          "options": [
+            "chủ quan",
+            "chặt chẽ",
+            "tương ứng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "严谨 có nghĩa là gì?",
+          "options": [
+            "chặt chẽ",
+            "tương ứng",
+            "hữu hạn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "相应 có nghĩa là gì?",
+          "options": [
+            "tương ứng",
+            "hữu hạn",
+            "tiềm ẩn"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1642,7 +3461,9 @@
       "titleVi": "Tổng hợp và bảo vệ luận điểm HSK 6",
       "introduction": "Kết hợp khái niệm, bằng chứng, phản biện và kết luận trong diễn đạt học thuật.",
       "grammarNotes": [
-        "综上所述 tổng kết; 归纳起来 khái quát; 既…又… cân bằng nhiều luận điểm."
+        "无论…还是…都…: dù…hay…đều… Ví dụ: 无论从理论还是实践来看，都需要严谨论证。(Dù xét lý thuyết hay thực tiễn đều cần lập luận chặt chẽ.)",
+        "倘若…则…: nếu…thì… Ví dụ: 倘若缺乏证据，则结论难以成立。(Nếu thiếu bằng chứng thì kết luận khó đứng vững.)",
+        "不仅在于…更在于…: không chỉ nằm ở…mà còn ở… Ví dụ: 价值不仅在于结果，更在于过程。(Giá trị không chỉ ở kết quả mà còn ở quá trình.)"
       ],
       "vocabulary": [
         {
@@ -1669,6 +3490,56 @@
           "hanzi": "立论",
           "pinyin": "lìlùn",
           "meaningVi": "lập luận / nêu luận đề"
+        },
+        {
+          "hanzi": "根源",
+          "pinyin": "gēnyuán",
+          "meaningVi": "căn nguyên"
+        },
+        {
+          "hanzi": "深层",
+          "pinyin": "shēncéng",
+          "meaningVi": "sâu xa"
+        },
+        {
+          "hanzi": "本质",
+          "pinyin": "běnzhì",
+          "meaningVi": "bản chất"
+        },
+        {
+          "hanzi": "机制",
+          "pinyin": "jīzhì",
+          "meaningVi": "cơ chế"
+        },
+        {
+          "hanzi": "框架",
+          "pinyin": "kuàngjià",
+          "meaningVi": "khuôn khổ"
+        },
+        {
+          "hanzi": "维度",
+          "pinyin": "wéidù",
+          "meaningVi": "chiều cạnh"
+        },
+        {
+          "hanzi": "论证",
+          "pinyin": "lùnzhèng",
+          "meaningVi": "lập luận/chứng minh"
+        },
+        {
+          "hanzi": "假定",
+          "pinyin": "jiǎdìng",
+          "meaningVi": "giả định"
+        },
+        {
+          "hanzi": "阐释",
+          "pinyin": "chǎnshì",
+          "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa/phân định"
         }
       ],
       "examples": [
@@ -1681,6 +3552,16 @@
           "hanzi": "严密的论证既要有充分论据，又要避免逻辑跳跃。",
           "pinyin": "Yánmì de lùnzhèng jì yào yǒu chōngfèn lùnjù, yòu yào bìmiǎn luójí tiàoyuè.",
           "meaningVi": "Lập luận chặt chẽ vừa cần luận cứ đầy đủ vừa phải tránh bước nhảy logic."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -1728,6 +3609,51 @@
             "Cấu trúc 是 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "根源 có nghĩa là gì?",
+          "options": [
+            "căn nguyên",
+            "sâu xa",
+            "bản chất"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "深层 có nghĩa là gì?",
+          "options": [
+            "sâu xa",
+            "bản chất",
+            "cơ chế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "本质 có nghĩa là gì?",
+          "options": [
+            "bản chất",
+            "cơ chế",
+            "khuôn khổ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "机制 có nghĩa là gì?",
+          "options": [
+            "cơ chế",
+            "khuôn khổ",
+            "chiều cạnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "框架 có nghĩa là gì?",
+          "options": [
+            "khuôn khổ",
+            "chiều cạnh",
+            "lập luận/chứng minh"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1738,7 +3664,9 @@
       "titleVi": "Phương pháp luận liên ngành",
       "introduction": "Kết hợp góc nhìn nhiều lĩnh vực để phân tích vấn đề phức hợp.",
       "grammarNotes": [
-        "从…维度切入 nêu phương diện tiếp cận; 不能简单地将…等同于… cảnh báo đánh đồng khái niệm."
+        "并非…而是…: không phải…mà là… Ví dụ: 问题并非孤立存在，而是与整体机制相关。(Vấn đề không tồn tại riêng lẻ mà liên quan cơ chế tổng thể.)",
+        "与其说…不如说…: thay vì nói…chi bằng nói… Ví dụ: 与其说是变化，不如说是结构性转型。(Thay vì gọi là thay đổi, chi bằng gọi là chuyển đổi cơ cấu.)",
+        "鉴于…因此…: xét thấy…do đó… Ví dụ: 鉴于证据有限，因此需要进一步研究。(Xét thấy bằng chứng còn hạn chế nên cần nghiên cứu thêm.)"
       ],
       "vocabulary": [
         {
@@ -1765,6 +3693,56 @@
           "hanzi": "复杂性",
           "pinyin": "fùzáxìng",
           "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "假定",
+          "pinyin": "jiǎdìng",
+          "meaningVi": "giả định"
+        },
+        {
+          "hanzi": "推论",
+          "pinyin": "tuīlùn",
+          "meaningVi": "suy luận"
+        },
+        {
+          "hanzi": "阐释",
+          "pinyin": "chǎnshì",
+          "meaningVi": "diễn giải"
+        },
+        {
+          "hanzi": "界定",
+          "pinyin": "jièdìng",
+          "meaningVi": "định nghĩa/phân định"
+        },
+        {
+          "hanzi": "演变",
+          "pinyin": "yǎnbiàn",
+          "meaningVi": "diễn biến"
+        },
+        {
+          "hanzi": "趋势",
+          "pinyin": "qūshì",
+          "meaningVi": "xu thế"
+        },
+        {
+          "hanzi": "结构",
+          "pinyin": "jiégòu",
+          "meaningVi": "cấu trúc"
+        },
+        {
+          "hanzi": "体系",
+          "pinyin": "tǐxì",
+          "meaningVi": "hệ thống"
+        },
+        {
+          "hanzi": "矛盾",
+          "pinyin": "máodùn",
+          "meaningVi": "mâu thuẫn"
+        },
+        {
+          "hanzi": "关联",
+          "pinyin": "guānlián",
+          "meaningVi": "mối liên hệ"
         }
       ],
       "examples": [
@@ -1777,6 +3755,16 @@
           "hanzi": "不能简单地将相关性等同于因果关系。",
           "pinyin": "Bù néng jiǎndān de jiāng xiāngguānxìng děngtóng yú yīnguǒ guānxì.",
           "meaningVi": "Không thể đơn giản đánh đồng tương quan với quan hệ nhân quả."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -1824,6 +3812,51 @@
             "Cấu trúc chỉ sở hữu 的"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "假定 có nghĩa là gì?",
+          "options": [
+            "giả định",
+            "suy luận",
+            "diễn giải"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推论 có nghĩa là gì?",
+          "options": [
+            "suy luận",
+            "diễn giải",
+            "định nghĩa/phân định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "阐释 có nghĩa là gì?",
+          "options": [
+            "diễn giải",
+            "định nghĩa/phân định",
+            "diễn biến"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "界定 có nghĩa là gì?",
+          "options": [
+            "định nghĩa/phân định",
+            "diễn biến",
+            "xu thế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "演变 có nghĩa là gì?",
+          "options": [
+            "diễn biến",
+            "xu thế",
+            "cấu trúc"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1834,7 +3867,9 @@
       "titleVi": "Liêm chính và đạo đức nghiên cứu",
       "introduction": "Thảo luận tính minh bạch, khả năng tái lập và trách nhiệm của nhà nghiên cứu.",
       "grammarNotes": [
-        "凡是…都应… khái quát quy tắc; 宁可…也不… thể hiện nguyên tắc không thỏa hiệp."
+        "倘若…则…: nếu…thì… Ví dụ: 倘若缺乏证据，则结论难以成立。(Nếu thiếu bằng chứng thì kết luận khó đứng vững.)",
+        "不仅在于…更在于…: không chỉ nằm ở…mà còn ở… Ví dụ: 价值不仅在于结果，更在于过程。(Giá trị không chỉ ở kết quả mà còn ở quá trình.)",
+        "无论…还是…都…: dù…hay…đều… Ví dụ: 无论从理论还是实践来看，都需要严谨论证。(Dù xét lý thuyết hay thực tiễn đều cần lập luận chặt chẽ.)"
       ],
       "vocabulary": [
         {
@@ -1861,6 +3896,56 @@
           "hanzi": "伦理审查",
           "pinyin": "lúnlǐ shěnchá",
           "meaningVi": "thẩm định đạo đức"
+        },
+        {
+          "hanzi": "体系",
+          "pinyin": "tǐxì",
+          "meaningVi": "hệ thống"
+        },
+        {
+          "hanzi": "矛盾",
+          "pinyin": "máodùn",
+          "meaningVi": "mâu thuẫn"
+        },
+        {
+          "hanzi": "关联",
+          "pinyin": "guānlián",
+          "meaningVi": "mối liên hệ"
+        },
+        {
+          "hanzi": "制约",
+          "pinyin": "zhìyuē",
+          "meaningVi": "ràng buộc"
+        },
+        {
+          "hanzi": "推动",
+          "pinyin": "tuīdòng",
+          "meaningVi": "thúc đẩy"
+        },
+        {
+          "hanzi": "体现",
+          "pinyin": "tǐxiàn",
+          "meaningVi": "thể hiện"
+        },
+        {
+          "hanzi": "反映",
+          "pinyin": "fǎnyìng",
+          "meaningVi": "phản ánh"
+        },
+        {
+          "hanzi": "评估",
+          "pinyin": "pínggū",
+          "meaningVi": "đánh giá"
+        },
+        {
+          "hanzi": "阐明",
+          "pinyin": "chǎnmíng",
+          "meaningVi": "làm sáng tỏ"
+        },
+        {
+          "hanzi": "综合",
+          "pinyin": "zōnghé",
+          "meaningVi": "tổng hợp"
         }
       ],
       "examples": [
@@ -1873,6 +3958,16 @@
           "hanzi": "宁可延迟发表，也不能篡改实验结果。",
           "pinyin": "Nìngkě yánchí fābiǎo, yě bù néng cuàngǎi shíyàn jiéguǒ.",
           "meaningVi": "Thà trì hoãn công bố còn hơn sửa đổi kết quả thí nghiệm."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
+        },
+        {
+          "hanzi": "从整体框架来看，undefined体现了深层机制。",
+          "pinyin": "Cóng zhěngtǐ kuàngjià lái kàn, undefined tǐxiàn le shēncéng jīzhì.",
+          "meaningVi": "Xét từ khuôn khổ tổng thể, undefined thể hiện cơ chế sâu xa."
         }
       ],
       "exercises": [
@@ -1918,6 +4013,51 @@
             "凡是…都应…",
             "Câu hỏi với 吗",
             "Cấu trúc chỉ sở hữu 的"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "体系 có nghĩa là gì?",
+          "options": [
+            "hệ thống",
+            "mâu thuẫn",
+            "mối liên hệ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "矛盾 có nghĩa là gì?",
+          "options": [
+            "mâu thuẫn",
+            "mối liên hệ",
+            "ràng buộc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关联 có nghĩa là gì?",
+          "options": [
+            "mối liên hệ",
+            "ràng buộc",
+            "thúc đẩy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "制约 có nghĩa là gì?",
+          "options": [
+            "ràng buộc",
+            "thúc đẩy",
+            "thể hiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "推动 có nghĩa là gì?",
+          "options": [
+            "thúc đẩy",
+            "thể hiện",
+            "phản ánh"
           ],
           "answerIndex": 0
         }

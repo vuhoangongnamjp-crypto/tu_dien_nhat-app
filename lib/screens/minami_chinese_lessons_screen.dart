@@ -237,6 +237,21 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
           Text(lesson.level, style: const TextStyle(color: Color(0xFF1E5A78), fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Text(lesson.introduction, style: const TextStyle(height: 1.5)),
+          if (lesson.grammarNotes.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            const Text('NGỮ PHÁP TRỌNG TÂM',
+                style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+            const SizedBox(height: 8),
+            for (final note in lesson.grammarNotes)
+              Card(
+                elevation: 0,
+                color: const Color(0xFFEAF3F7),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Text(note, style: const TextStyle(height: 1.5)),
+                ),
+              ),
+          ],
           const SizedBox(height: 16),
           const Text('TỪ VỰNG', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
           const SizedBox(height: 8),
@@ -370,6 +385,7 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
 
 class _ChineseLesson {
   final String id, level, titleVi, introduction;
+  final List<String> grammarNotes;
   final List<_ChineseWord> vocabulary;
   final List<_ChineseExample> examples;
   final List<_ChineseExercise> exercises;
@@ -380,7 +396,8 @@ class _ChineseLesson {
       id: json['id'] as String,
       level: 'HSK ' + levelNumber.toString(),
       titleVi: 'Bài ' + (int.parse((json['id'] as String).split('-').last)).toString() + ' · ' + (json['titleVi'] as String),
-      introduction: (json['introduction'] as String) + '\n' + (json['grammarNotes'] as List).join('\n'),
+      introduction: json['introduction'] as String,
+      grammarNotes: List<String>.from(json['grammarNotes'] as List? ?? const []),
       vocabulary: (json['vocabulary'] as List).map((item) => _ChineseWord(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
       examples: (json['examples'] as List).map((item) => _ChineseExample(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
       exercises: (json['exercises'] as List).map((item) => _ChineseExercise(item['prompt'] as String, List<String>.from(item['options'] as List), item['answerIndex'] as int)).toList(),
@@ -392,6 +409,7 @@ class _ChineseLesson {
     required this.level,
     required this.titleVi,
     required this.introduction,
+    this.grammarNotes = const [],
     required this.vocabulary,
     required this.examples,
     required this.exercises,
@@ -421,12 +439,28 @@ final _legacyLessons = <_ChineseLesson>[
     level: 'CƠ BẢN · HSK 1',
     titleVi: 'Bài 1 · Chào hỏi',
     introduction: 'Làm quen với những lời chào và cách hỏi thăm đơn giản trong tiếng Trung phổ thông.',
+    grammarNotes: [
+      '你好 / 您好: chào thân mật và lịch sự. Ví dụ: 您好，老师！(Em chào thầy/cô ạ.)',
+      '吗 đặt cuối câu để tạo câu hỏi có/không. Ví dụ: 你好吗？(Bạn khỏe không?)',
+      '不 + tính từ/động từ: tạo nghĩa phủ định. Ví dụ: 不客气。(Không có gì.)',
+    ],
     vocabulary: [
       _ChineseWord('你好', 'nǐ hǎo', 'xin chào'),
       _ChineseWord('您好', 'nín hǎo', 'xin chào (lịch sự)'),
       _ChineseWord('再见', 'zài jiàn', 'tạm biệt'),
       _ChineseWord('谢谢', 'xiè xie', 'cảm ơn'),
       _ChineseWord('不客气', 'bú kè qi', 'không có gì'),
+
+      _ChineseWord('早上好', 'zǎoshang hǎo', 'chào buổi sáng'),
+      _ChineseWord('晚上好', 'wǎnshang hǎo', 'chào buổi tối'),
+      _ChineseWord('对不起', 'duìbuqǐ', 'xin lỗi'),
+      _ChineseWord('没关系', 'méi guānxi', 'không sao'),
+      _ChineseWord('请', 'qǐng', 'mời / xin vui lòng'),
+      _ChineseWord('欢迎', 'huānyíng', 'hoan nghênh'),
+      _ChineseWord('认识', 'rènshi', 'quen biết'),
+      _ChineseWord('高兴', 'gāoxìng', 'vui mừng'),
+      _ChineseWord('再', 'zài', 'lại / lần nữa'),
+      _ChineseWord('老师', 'lǎoshī', 'giáo viên'),
     ],
     examples: [
       _ChineseExample('你好！', 'nǐ hǎo!', 'Xin chào!'),
@@ -444,12 +478,28 @@ final _legacyLessons = <_ChineseLesson>[
     level: 'CƠ BẢN · HSK 1',
     titleVi: 'Bài 2 · Giới thiệu bản thân',
     introduction: 'Học cách nói tên, giới thiệu mình và hỏi tên người đối diện.',
+    grammarNotes: [
+      '我叫…: giới thiệu tên. Ví dụ: 我叫安。(Tôi tên An.)',
+      '你叫什么名字？: hỏi tên người đối diện. Có thể trả lời bằng 我叫…',
+      '是 + danh từ: nói mình là ai. Ví dụ: 我是越南人。(Tôi là người Việt Nam.)',
+    ],
     vocabulary: [
       _ChineseWord('我', 'wǒ', 'tôi'),
       _ChineseWord('你', 'nǐ', 'bạn'),
       _ChineseWord('他', 'tā', 'anh ấy'),
       _ChineseWord('叫', 'jiào', 'tên là / được gọi là'),
       _ChineseWord('名字', 'míng zi', 'tên'),
+
+      _ChineseWord('姓', 'xìng', 'họ'),
+      _ChineseWord('今年', 'jīnnián', 'năm nay'),
+      _ChineseWord('岁', 'suì', 'tuổi'),
+      _ChineseWord('来自', 'láizì', 'đến từ'),
+      _ChineseWord('国家', 'guójiā', 'quốc gia'),
+      _ChineseWord('工作', 'gōngzuò', 'làm việc / công việc'),
+      _ChineseWord('公司', 'gōngsī', 'công ty'),
+      _ChineseWord('学习', 'xuéxí', 'học tập'),
+      _ChineseWord('中文', 'Zhōngwén', 'tiếng Trung'),
+      _ChineseWord('也', 'yě', 'cũng'),
     ],
     examples: [
       _ChineseExample('我叫小明。', 'wǒ jiào Xiǎo Míng.', 'Tôi tên là Tiểu Minh.'),
@@ -466,12 +516,28 @@ final _legacyLessons = <_ChineseLesson>[
     level: 'CƠ BẢN · HSK 1',
     titleVi: 'Bài 3 · Số đếm cơ bản',
     introduction: 'Ghi nhớ các số từ một đến năm để sử dụng trong giao tiếp hằng ngày.',
+    grammarNotes: [
+      'Số + 个 + danh từ: lượng từ phổ biến. Ví dụ: 三个人。(Ba người.)',
+      '几 + danh từ: hỏi số lượng nhỏ. Ví dụ: 你几岁？(Bạn mấy tuổi?)',
+      'Số + 岁: nói tuổi. Ví dụ: 我十岁。(Tôi mười tuổi.)',
+    ],
     vocabulary: [
       _ChineseWord('一', 'yī', 'một'),
       _ChineseWord('二', 'èr', 'hai'),
       _ChineseWord('三', 'sān', 'ba'),
       _ChineseWord('四', 'sì', 'bốn'),
       _ChineseWord('五', 'wǔ', 'năm'),
+
+      _ChineseWord('六', 'liù', 'sáu'),
+      _ChineseWord('七', 'qī', 'bảy'),
+      _ChineseWord('八', 'bā', 'tám'),
+      _ChineseWord('九', 'jiǔ', 'chín'),
+      _ChineseWord('十', 'shí', 'mười'),
+      _ChineseWord('百', 'bǎi', 'trăm'),
+      _ChineseWord('个', 'gè', 'lượng từ phổ biến'),
+      _ChineseWord('岁', 'suì', 'tuổi'),
+      _ChineseWord('电话', 'diànhuà', 'điện thoại'),
+      _ChineseWord('多少', 'duōshao', 'bao nhiêu'),
     ],
     examples: [
       _ChineseExample('一个人。', 'yí ge rén.', 'Một người.'),
@@ -488,12 +554,28 @@ final _legacyLessons = <_ChineseLesson>[
     level: 'CƠ BẢN · HSK 1',
     titleVi: 'Bài 4 · Gia đình',
     introduction: 'Học những từ thân thuộc để nói về các thành viên trong gia đình.',
+    grammarNotes: [
+      '这是…: giới thiệu người/vật. Ví dụ: 这是我妈妈。(Đây là mẹ tôi.)',
+      '的: biểu thị sở hữu. Ví dụ: 我的家。(Gia đình của tôi.)',
+      '有 + số lượng + danh từ: nói gia đình có bao nhiêu người. Ví dụ: 我家有四口人。(Nhà tôi có bốn người.)',
+    ],
     vocabulary: [
       _ChineseWord('家', 'jiā', 'nhà / gia đình'),
       _ChineseWord('爸爸', 'bà ba', 'bố'),
       _ChineseWord('妈妈', 'mā ma', 'mẹ'),
       _ChineseWord('哥哥', 'gē ge', 'anh trai'),
       _ChineseWord('姐姐', 'jiě jie', 'chị gái'),
+
+      _ChineseWord('弟弟', 'dì di', 'em trai'),
+      _ChineseWord('妹妹', 'mèi mei', 'em gái'),
+      _ChineseWord('爷爷', 'yé ye', 'ông nội'),
+      _ChineseWord('奶奶', 'nǎi nai', 'bà nội'),
+      _ChineseWord('儿子', 'ér zi', 'con trai'),
+      _ChineseWord('女儿', 'nǚ ér', 'con gái'),
+      _ChineseWord('父母', 'fùmǔ', 'cha mẹ'),
+      _ChineseWord('家庭', 'jiātíng', 'gia đình'),
+      _ChineseWord('口', 'kǒu', 'lượng từ người trong gia đình'),
+      _ChineseWord('爱', 'ài', 'yêu'),
     ],
     examples: [
       _ChineseExample('我爱妈妈。', 'wǒ ài mā ma.', 'Tôi yêu mẹ.'),

@@ -10,7 +10,9 @@
       "titleVi": "Sinh hoạt hằng ngày",
       "introduction": "Kể lại lịch sinh hoạt, giờ thức dậy và các việc thường làm.",
       "grammarNotes": [
-        "Dùng 先…然后… để kể thứ tự hành động; 每天 diễn tả thói quen lặp lại."
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然很累，但是我还要练习。(Dù mệt nhưng tôi vẫn phải luyện tập.)",
+        "一边…一边…: vừa…vừa… Ví dụ: 我一边听音乐，一边做饭。(Tôi vừa nghe nhạc vừa nấu ăn.)",
+        "先…再…: trước…rồi… Ví dụ: 我先准备，再出发。(Tôi chuẩn bị trước rồi khởi hành.)"
       ],
       "vocabulary": [
         {
@@ -42,6 +44,51 @@
           "hanzi": "每天",
           "pinyin": "měitiān",
           "meaningVi": "mỗi ngày"
+        },
+        {
+          "hanzi": "打算",
+          "pinyin": "dǎsuàn",
+          "meaningVi": "dự định"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
+        },
+        {
+          "hanzi": "刚才",
+          "pinyin": "gāngcái",
+          "meaningVi": "vừa nãy"
+        },
+        {
+          "hanzi": "后来",
+          "pinyin": "hòulái",
+          "meaningVi": "sau đó"
+        },
+        {
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "meaningVi": "trước đây"
+        },
+        {
+          "hanzi": "以后",
+          "pinyin": "yǐhòu",
+          "meaningVi": "sau này"
         }
       ],
       "examples": [
@@ -54,6 +101,16 @@
           "hanzi": "我先洗澡，然后睡觉。",
           "pinyin": "Wǒ xiān xǐzǎo, ránhòu shuìjiào.",
           "meaningVi": "Tôi tắm trước, sau đó đi ngủ."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -101,6 +158,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "每天 có nghĩa là gì?",
+          "options": [
+            "mỗi ngày",
+            "dự định",
+            "quyết định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "打算 có nghĩa là gì?",
+          "options": [
+            "dự định",
+            "quyết định",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "决定 có nghĩa là gì?",
+          "options": [
+            "quyết định",
+            "chuẩn bị",
+            "cần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "准备 có nghĩa là gì?",
+          "options": [
+            "chuẩn bị",
+            "cần",
+            "đã"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "需要 có nghĩa là gì?",
+          "options": [
+            "cần",
+            "đã",
+            "vừa nãy"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -111,7 +213,9 @@
       "titleVi": "Gia đình và người thân",
       "introduction": "Giới thiệu thành viên gia đình và hỏi về tuổi tác.",
       "grammarNotes": [
-        "Dùng 有 để nói có; 几岁 thường hỏi tuổi trẻ em, 多大 hỏi tuổi nói chung."
+        "因为…所以…: vì…nên… Ví dụ: 因为下雨，所以我们不出门。(Vì mưa nên chúng tôi không ra ngoài.)",
+        "越来越 + tính từ: ngày càng… Ví dụ: 天气越来越冷了。(Thời tiết ngày càng lạnh.)",
+        "如果…就…: nếu…thì… Ví dụ: 如果有时间，我就参加。(Nếu có thời gian tôi sẽ tham gia.)"
       ],
       "vocabulary": [
         {
@@ -143,6 +247,51 @@
           "hanzi": "孩子",
           "pinyin": "háizi",
           "meaningVi": "con / trẻ em"
+        },
+        {
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "meaningVi": "trước đây"
+        },
+        {
+          "hanzi": "以后",
+          "pinyin": "yǐhòu",
+          "meaningVi": "sau này"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "地方",
+          "pinyin": "dìfang",
+          "meaningVi": "địa điểm"
+        },
+        {
+          "hanzi": "环境",
+          "pinyin": "huánjìng",
+          "meaningVi": "môi trường"
+        },
+        {
+          "hanzi": "舒服",
+          "pinyin": "shūfu",
+          "meaningVi": "thoải mái"
+        },
+        {
+          "hanzi": "清楚",
+          "pinyin": "qīngchu",
+          "meaningVi": "rõ ràng"
+        },
+        {
+          "hanzi": "认真",
+          "pinyin": "rènzhēn",
+          "meaningVi": "nghiêm túc"
+        },
+        {
+          "hanzi": "容易",
+          "pinyin": "róngyì",
+          "meaningVi": "dễ dàng"
         }
       ],
       "examples": [
@@ -155,6 +304,16 @@
           "hanzi": "你姐姐多大了？",
           "pinyin": "Nǐ jiějie duō dà le?",
           "meaningVi": "Chị gái bạn bao nhiêu tuổi rồi?"
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -202,6 +361,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "孩子 có nghĩa là gì?",
+          "options": [
+            "con / trẻ em",
+            "trước đây",
+            "sau này"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以前 có nghĩa là gì?",
+          "options": [
+            "trước đây",
+            "sau này",
+            "gần đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以后 có nghĩa là gì?",
+          "options": [
+            "sau này",
+            "gần đây",
+            "địa điểm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "附近 có nghĩa là gì?",
+          "options": [
+            "gần đây",
+            "địa điểm",
+            "môi trường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "地方 có nghĩa là gì?",
+          "options": [
+            "địa điểm",
+            "môi trường",
+            "thoải mái"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -212,7 +416,9 @@
       "titleVi": "Thời tiết và mùa",
       "introduction": "Miêu tả thời tiết, nhiệt độ và thay đổi theo mùa.",
       "grammarNotes": [
-        "比 dùng để so sánh; 有点儿 + tính từ diễn tả mức độ hơi…"
+        "一边…一边…: vừa…vừa… Ví dụ: 我一边听音乐，一边做饭。(Tôi vừa nghe nhạc vừa nấu ăn.)",
+        "先…再…: trước…rồi… Ví dụ: 我先准备，再出发。(Tôi chuẩn bị trước rồi khởi hành.)",
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然很累，但是我还要练习。(Dù mệt nhưng tôi vẫn phải luyện tập.)"
       ],
       "vocabulary": [
         {
@@ -244,6 +450,51 @@
           "hanzi": "阴天",
           "pinyin": "yīntiān",
           "meaningVi": "trời âm u"
+        },
+        {
+          "hanzi": "认真",
+          "pinyin": "rènzhēn",
+          "meaningVi": "nghiêm túc"
+        },
+        {
+          "hanzi": "容易",
+          "pinyin": "róngyì",
+          "meaningVi": "dễ dàng"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaningVi": "đặc biệt"
+        },
+        {
+          "hanzi": "重要",
+          "pinyin": "zhòngyào",
+          "meaningVi": "quan trọng"
+        },
+        {
+          "hanzi": "关心",
+          "pinyin": "guānxīn",
+          "meaningVi": "quan tâm"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
+        },
+        {
+          "hanzi": "完成",
+          "pinyin": "wánchéng",
+          "meaningVi": "hoàn thành"
+        },
+        {
+          "hanzi": "练习",
+          "pinyin": "liànxí",
+          "meaningVi": "luyện tập"
         }
       ],
       "examples": [
@@ -256,6 +507,16 @@
           "hanzi": "外面有点儿冷。",
           "pinyin": "Wàimian yǒudiǎnr lěng.",
           "meaningVi": "Bên ngoài hơi lạnh."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -303,6 +564,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "阴天 có nghĩa là gì?",
+          "options": [
+            "trời âm u",
+            "nghiêm túc",
+            "dễ dàng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "认真 có nghĩa là gì?",
+          "options": [
+            "nghiêm túc",
+            "dễ dàng",
+            "đặc biệt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "容易 có nghĩa là gì?",
+          "options": [
+            "dễ dàng",
+            "đặc biệt",
+            "quan trọng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "特别 có nghĩa là gì?",
+          "options": [
+            "đặc biệt",
+            "quan trọng",
+            "quan tâm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "重要 có nghĩa là gì?",
+          "options": [
+            "quan trọng",
+            "quan tâm",
+            "giúp đỡ"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -313,7 +619,9 @@
       "titleVi": "Mua sắm và mặc cả",
       "introduction": "Hỏi giá, chọn kích cỡ và so sánh hàng hóa.",
       "grammarNotes": [
-        "这/那 + lượng từ + danh từ; 太…了 diễn tả quá…"
+        "越来越 + tính từ: ngày càng… Ví dụ: 天气越来越冷了。(Thời tiết ngày càng lạnh.)",
+        "如果…就…: nếu…thì… Ví dụ: 如果有时间，我就参加。(Nếu có thời gian tôi sẽ tham gia.)",
+        "因为…所以…: vì…nên… Ví dụ: 因为下雨，所以我们不出门。(Vì mưa nên chúng tôi không ra ngoài.)"
       ],
       "vocabulary": [
         {
@@ -345,6 +653,51 @@
           "hanzi": "试",
           "pinyin": "shì",
           "meaningVi": "thử"
+        },
+        {
+          "hanzi": "完成",
+          "pinyin": "wánchéng",
+          "meaningVi": "hoàn thành"
+        },
+        {
+          "hanzi": "练习",
+          "pinyin": "liànxí",
+          "meaningVi": "luyện tập"
+        },
+        {
+          "hanzi": "回答",
+          "pinyin": "huídá",
+          "meaningVi": "trả lời"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "比较",
+          "pinyin": "bǐjiào",
+          "meaningVi": "khá/tương đối"
+        },
+        {
+          "hanzi": "突然",
+          "pinyin": "tūrán",
+          "meaningVi": "đột nhiên"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaningVi": "đương nhiên"
+        },
+        {
+          "hanzi": "终于",
+          "pinyin": "zhōngyú",
+          "meaningVi": "cuối cùng"
+        },
+        {
+          "hanzi": "如果",
+          "pinyin": "rúguǒ",
+          "meaningVi": "nếu"
         }
       ],
       "examples": [
@@ -357,6 +710,16 @@
           "hanzi": "这个颜色太漂亮了。",
           "pinyin": "Zhège yánsè tài piàoliang le.",
           "meaningVi": "Màu này đẹp quá."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -404,6 +767,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "试 có nghĩa là gì?",
+          "options": [
+            "thử",
+            "hoàn thành",
+            "luyện tập"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "完成 có nghĩa là gì?",
+          "options": [
+            "hoàn thành",
+            "luyện tập",
+            "trả lời"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "练习 có nghĩa là gì?",
+          "options": [
+            "luyện tập",
+            "trả lời",
+            "lựa chọn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "回答 có nghĩa là gì?",
+          "options": [
+            "trả lời",
+            "lựa chọn",
+            "khá/tương đối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "选择 có nghĩa là gì?",
+          "options": [
+            "lựa chọn",
+            "khá/tương đối",
+            "đột nhiên"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -414,7 +822,9 @@
       "titleVi": "Ăn uống và gọi món",
       "introduction": "Gọi món, nói khẩu vị và đề nghị thêm món ăn.",
       "grammarNotes": [
-        "想 + động từ dùng để gọi món lịch sự; 还是 dùng trong câu hỏi lựa chọn."
+        "先…再…: trước…rồi… Ví dụ: 我先准备，再出发。(Tôi chuẩn bị trước rồi khởi hành.)",
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然很累，但是我还要练习。(Dù mệt nhưng tôi vẫn phải luyện tập.)",
+        "一边…一边…: vừa…vừa… Ví dụ: 我一边听音乐，一边做饭。(Tôi vừa nghe nhạc vừa nấu ăn.)"
       ],
       "vocabulary": [
         {
@@ -446,6 +856,51 @@
           "hanzi": "口味",
           "pinyin": "kǒuwèi",
           "meaningVi": "khẩu vị"
+        },
+        {
+          "hanzi": "终于",
+          "pinyin": "zhōngyú",
+          "meaningVi": "cuối cùng"
+        },
+        {
+          "hanzi": "如果",
+          "pinyin": "rúguǒ",
+          "meaningVi": "nếu"
+        },
+        {
+          "hanzi": "打算",
+          "pinyin": "dǎsuàn",
+          "meaningVi": "dự định"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
+        },
+        {
+          "hanzi": "刚才",
+          "pinyin": "gāngcái",
+          "meaningVi": "vừa nãy"
+        },
+        {
+          "hanzi": "后来",
+          "pinyin": "hòulái",
+          "meaningVi": "sau đó"
         }
       ],
       "examples": [
@@ -458,6 +913,16 @@
           "hanzi": "你想吃米饭还是面条？",
           "pinyin": "Nǐ xiǎng chī mǐfàn háishi miàntiáo?",
           "meaningVi": "Bạn muốn ăn cơm hay mì?"
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -505,6 +970,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "口味 có nghĩa là gì?",
+          "options": [
+            "khẩu vị",
+            "cuối cùng",
+            "nếu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "终于 có nghĩa là gì?",
+          "options": [
+            "cuối cùng",
+            "nếu",
+            "dự định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "如果 có nghĩa là gì?",
+          "options": [
+            "nếu",
+            "dự định",
+            "quyết định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "打算 có nghĩa là gì?",
+          "options": [
+            "dự định",
+            "quyết định",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "决定 có nghĩa là gì?",
+          "options": [
+            "quyết định",
+            "chuẩn bị",
+            "cần"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -515,7 +1025,9 @@
       "titleVi": "Nhà hàng và thanh toán",
       "introduction": "Trao đổi với nhân viên, yêu cầu tính tiền và thanh toán.",
       "grammarNotes": [
-        "请 + động từ để nhờ vả; 一共 hỏi hoặc nêu tổng cộng."
+        "如果…就…: nếu…thì… Ví dụ: 如果有时间，我就参加。(Nếu có thời gian tôi sẽ tham gia.)",
+        "因为…所以…: vì…nên… Ví dụ: 因为下雨，所以我们不出门。(Vì mưa nên chúng tôi không ra ngoài.)",
+        "越来越 + tính từ: ngày càng… Ví dụ: 天气越来越冷了。(Thời tiết ngày càng lạnh.)"
       ],
       "vocabulary": [
         {
@@ -547,6 +1059,51 @@
           "hanzi": "现金",
           "pinyin": "xiànjīn",
           "meaningVi": "tiền mặt"
+        },
+        {
+          "hanzi": "刚才",
+          "pinyin": "gāngcái",
+          "meaningVi": "vừa nãy"
+        },
+        {
+          "hanzi": "后来",
+          "pinyin": "hòulái",
+          "meaningVi": "sau đó"
+        },
+        {
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "meaningVi": "trước đây"
+        },
+        {
+          "hanzi": "以后",
+          "pinyin": "yǐhòu",
+          "meaningVi": "sau này"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "地方",
+          "pinyin": "dìfang",
+          "meaningVi": "địa điểm"
+        },
+        {
+          "hanzi": "环境",
+          "pinyin": "huánjìng",
+          "meaningVi": "môi trường"
+        },
+        {
+          "hanzi": "舒服",
+          "pinyin": "shūfu",
+          "meaningVi": "thoải mái"
+        },
+        {
+          "hanzi": "清楚",
+          "pinyin": "qīngchu",
+          "meaningVi": "rõ ràng"
         }
       ],
       "examples": [
@@ -559,6 +1116,16 @@
           "hanzi": "一共多少钱？",
           "pinyin": "Yígòng duōshao qián?",
           "meaningVi": "Tổng cộng bao nhiêu tiền?"
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -606,6 +1173,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "现金 có nghĩa là gì?",
+          "options": [
+            "tiền mặt",
+            "vừa nãy",
+            "sau đó"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "刚才 có nghĩa là gì?",
+          "options": [
+            "vừa nãy",
+            "sau đó",
+            "trước đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "后来 có nghĩa là gì?",
+          "options": [
+            "sau đó",
+            "trước đây",
+            "sau này"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以前 có nghĩa là gì?",
+          "options": [
+            "trước đây",
+            "sau này",
+            "gần đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以后 có nghĩa là gì?",
+          "options": [
+            "sau này",
+            "gần đây",
+            "địa điểm"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -616,7 +1228,9 @@
       "titleVi": "Du lịch và khách sạn",
       "introduction": "Đặt phòng, hỏi dịch vụ và trình bày kế hoạch du lịch.",
       "grammarNotes": [
-        "想要 + danh từ/động từ diễn tả mong muốn; 从…到… chỉ điểm bắt đầu và kết thúc."
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然很累，但是我还要练习。(Dù mệt nhưng tôi vẫn phải luyện tập.)",
+        "一边…一边…: vừa…vừa… Ví dụ: 我一边听音乐，一边做饭。(Tôi vừa nghe nhạc vừa nấu ăn.)",
+        "先…再…: trước…rồi… Ví dụ: 我先准备，再出发。(Tôi chuẩn bị trước rồi khởi hành.)"
       ],
       "vocabulary": [
         {
@@ -648,6 +1262,51 @@
           "hanzi": "预订",
           "pinyin": "yùdìng",
           "meaningVi": "đặt trước"
+        },
+        {
+          "hanzi": "舒服",
+          "pinyin": "shūfu",
+          "meaningVi": "thoải mái"
+        },
+        {
+          "hanzi": "清楚",
+          "pinyin": "qīngchu",
+          "meaningVi": "rõ ràng"
+        },
+        {
+          "hanzi": "认真",
+          "pinyin": "rènzhēn",
+          "meaningVi": "nghiêm túc"
+        },
+        {
+          "hanzi": "容易",
+          "pinyin": "róngyì",
+          "meaningVi": "dễ dàng"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaningVi": "đặc biệt"
+        },
+        {
+          "hanzi": "重要",
+          "pinyin": "zhòngyào",
+          "meaningVi": "quan trọng"
+        },
+        {
+          "hanzi": "关心",
+          "pinyin": "guānxīn",
+          "meaningVi": "quan tâm"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
         }
       ],
       "examples": [
@@ -660,6 +1319,16 @@
           "hanzi": "我们从北京到上海旅行。",
           "pinyin": "Wǒmen cóng Běijīng dào Shànghǎi lǚxíng.",
           "meaningVi": "Chúng tôi đi du lịch từ Bắc Kinh đến Thượng Hải."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -707,6 +1376,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "预订 có nghĩa là gì?",
+          "options": [
+            "đặt trước",
+            "thoải mái",
+            "rõ ràng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "舒服 có nghĩa là gì?",
+          "options": [
+            "thoải mái",
+            "rõ ràng",
+            "nghiêm túc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "清楚 có nghĩa là gì?",
+          "options": [
+            "rõ ràng",
+            "nghiêm túc",
+            "dễ dàng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "认真 có nghĩa là gì?",
+          "options": [
+            "nghiêm túc",
+            "dễ dàng",
+            "đặc biệt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "容易 có nghĩa là gì?",
+          "options": [
+            "dễ dàng",
+            "đặc biệt",
+            "quan trọng"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -717,7 +1431,9 @@
       "titleVi": "Hỏi đường và địa điểm",
       "introduction": "Hỏi vị trí, khoảng cách và cách đi đến nơi cần đến.",
       "grammarNotes": [
-        "离 + địa điểm + khoảng cách; 往 + phương hướng diễn tả đi về phía…"
+        "因为…所以…: vì…nên… Ví dụ: 因为下雨，所以我们不出门。(Vì mưa nên chúng tôi không ra ngoài.)",
+        "越来越 + tính từ: ngày càng… Ví dụ: 天气越来越冷了。(Thời tiết ngày càng lạnh.)",
+        "如果…就…: nếu…thì… Ví dụ: 如果有时间，我就参加。(Nếu có thời gian tôi sẽ tham gia.)"
       ],
       "vocabulary": [
         {
@@ -749,6 +1465,51 @@
           "hanzi": "右边",
           "pinyin": "yòubian",
           "meaningVi": "bên phải"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
+        },
+        {
+          "hanzi": "完成",
+          "pinyin": "wánchéng",
+          "meaningVi": "hoàn thành"
+        },
+        {
+          "hanzi": "练习",
+          "pinyin": "liànxí",
+          "meaningVi": "luyện tập"
+        },
+        {
+          "hanzi": "回答",
+          "pinyin": "huídá",
+          "meaningVi": "trả lời"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "比较",
+          "pinyin": "bǐjiào",
+          "meaningVi": "khá/tương đối"
+        },
+        {
+          "hanzi": "突然",
+          "pinyin": "tūrán",
+          "meaningVi": "đột nhiên"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaningVi": "đương nhiên"
         }
       ],
       "examples": [
@@ -761,6 +1522,16 @@
           "hanzi": "学校离这里远不远？",
           "pinyin": "Xuéxiào lí zhèlǐ yuǎn bu yuǎn?",
           "meaningVi": "Trường học cách đây có xa không?"
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -808,6 +1579,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "右边 có nghĩa là gì?",
+          "options": [
+            "bên phải",
+            "giúp đỡ",
+            "tham gia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "帮助 có nghĩa là gì?",
+          "options": [
+            "giúp đỡ",
+            "tham gia",
+            "hoàn thành"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "参加 có nghĩa là gì?",
+          "options": [
+            "tham gia",
+            "hoàn thành",
+            "luyện tập"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "完成 có nghĩa là gì?",
+          "options": [
+            "hoàn thành",
+            "luyện tập",
+            "trả lời"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "练习 có nghĩa là gì?",
+          "options": [
+            "luyện tập",
+            "trả lời",
+            "lựa chọn"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -818,7 +1634,9 @@
       "titleVi": "Phương tiện giao thông",
       "introduction": "Nói phương tiện sử dụng, thời gian và lộ trình đi lại.",
       "grammarNotes": [
-        "坐 + phương tiện; 要…分钟 diễn tả thời lượng cần thiết."
+        "一边…一边…: vừa…vừa… Ví dụ: 我一边听音乐，一边做饭。(Tôi vừa nghe nhạc vừa nấu ăn.)",
+        "先…再…: trước…rồi… Ví dụ: 我先准备，再出发。(Tôi chuẩn bị trước rồi khởi hành.)",
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然很累，但是我还要练习。(Dù mệt nhưng tôi vẫn phải luyện tập.)"
       ],
       "vocabulary": [
         {
@@ -850,6 +1668,51 @@
           "hanzi": "分钟",
           "pinyin": "fēnzhōng",
           "meaningVi": "phút"
+        },
+        {
+          "hanzi": "突然",
+          "pinyin": "tūrán",
+          "meaningVi": "đột nhiên"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaningVi": "đương nhiên"
+        },
+        {
+          "hanzi": "终于",
+          "pinyin": "zhōngyú",
+          "meaningVi": "cuối cùng"
+        },
+        {
+          "hanzi": "如果",
+          "pinyin": "rúguǒ",
+          "meaningVi": "nếu"
+        },
+        {
+          "hanzi": "打算",
+          "pinyin": "dǎsuàn",
+          "meaningVi": "dự định"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
         }
       ],
       "examples": [
@@ -862,6 +1725,16 @@
           "hanzi": "从这儿到机场要四十分钟。",
           "pinyin": "Cóng zhèr dào jīchǎng yào sìshí fēnzhōng.",
           "meaningVi": "Từ đây đến sân bay mất 40 phút."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -909,6 +1782,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "分钟 có nghĩa là gì?",
+          "options": [
+            "phút",
+            "đột nhiên",
+            "đương nhiên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "突然 có nghĩa là gì?",
+          "options": [
+            "đột nhiên",
+            "đương nhiên",
+            "cuối cùng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "当然 có nghĩa là gì?",
+          "options": [
+            "đương nhiên",
+            "cuối cùng",
+            "nếu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "终于 có nghĩa là gì?",
+          "options": [
+            "cuối cùng",
+            "nếu",
+            "dự định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "如果 có nghĩa là gì?",
+          "options": [
+            "nếu",
+            "dự định",
+            "quyết định"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -919,7 +1837,9 @@
       "titleVi": "Sức khỏe và khám bệnh",
       "introduction": "Mô tả triệu chứng đơn giản và trao đổi khi đi khám.",
       "grammarNotes": [
-        "身体不舒服 diễn tả không khỏe; 应该 + động từ đưa ra lời khuyên."
+        "越来越 + tính từ: ngày càng… Ví dụ: 天气越来越冷了。(Thời tiết ngày càng lạnh.)",
+        "如果…就…: nếu…thì… Ví dụ: 如果有时间，我就参加。(Nếu có thời gian tôi sẽ tham gia.)",
+        "因为…所以…: vì…nên… Ví dụ: 因为下雨，所以我们不出门。(Vì mưa nên chúng tôi không ra ngoài.)"
       ],
       "vocabulary": [
         {
@@ -951,6 +1871,51 @@
           "hanzi": "休息",
           "pinyin": "xiūxi",
           "meaningVi": "nghỉ ngơi"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
+        },
+        {
+          "hanzi": "刚才",
+          "pinyin": "gāngcái",
+          "meaningVi": "vừa nãy"
+        },
+        {
+          "hanzi": "后来",
+          "pinyin": "hòulái",
+          "meaningVi": "sau đó"
+        },
+        {
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "meaningVi": "trước đây"
+        },
+        {
+          "hanzi": "以后",
+          "pinyin": "yǐhòu",
+          "meaningVi": "sau này"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "地方",
+          "pinyin": "dìfang",
+          "meaningVi": "địa điểm"
+        },
+        {
+          "hanzi": "环境",
+          "pinyin": "huánjìng",
+          "meaningVi": "môi trường"
         }
       ],
       "examples": [
@@ -963,6 +1928,16 @@
           "hanzi": "你应该多休息。",
           "pinyin": "Nǐ yīnggāi duō xiūxi.",
           "meaningVi": "Bạn nên nghỉ ngơi nhiều."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -1010,6 +1985,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "休息 có nghĩa là gì?",
+          "options": [
+            "nghỉ ngơi",
+            "cần",
+            "đã"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "需要 có nghĩa là gì?",
+          "options": [
+            "cần",
+            "đã",
+            "vừa nãy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "已经 có nghĩa là gì?",
+          "options": [
+            "đã",
+            "vừa nãy",
+            "sau đó"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "刚才 có nghĩa là gì?",
+          "options": [
+            "vừa nãy",
+            "sau đó",
+            "trước đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "后来 có nghĩa là gì?",
+          "options": [
+            "sau đó",
+            "trước đây",
+            "sau này"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1020,7 +2040,9 @@
       "titleVi": "Học tập và ngoại ngữ",
       "introduction": "Nói về môn học, bài tập và khả năng sử dụng ngoại ngữ.",
       "grammarNotes": [
-        "因为…所以… nêu nguyên nhân và kết quả; 还表示 thêm / vẫn còn."
+        "先…再…: trước…rồi… Ví dụ: 我先准备，再出发。(Tôi chuẩn bị trước rồi khởi hành.)",
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然很累，但是我还要练习。(Dù mệt nhưng tôi vẫn phải luyện tập.)",
+        "一边…一边…: vừa…vừa… Ví dụ: 我一边听音乐，一边做饭。(Tôi vừa nghe nhạc vừa nấu ăn.)"
       ],
       "vocabulary": [
         {
@@ -1052,6 +2074,51 @@
           "hanzi": "容易",
           "pinyin": "róngyì",
           "meaningVi": "dễ"
+        },
+        {
+          "hanzi": "地方",
+          "pinyin": "dìfang",
+          "meaningVi": "địa điểm"
+        },
+        {
+          "hanzi": "环境",
+          "pinyin": "huánjìng",
+          "meaningVi": "môi trường"
+        },
+        {
+          "hanzi": "舒服",
+          "pinyin": "shūfu",
+          "meaningVi": "thoải mái"
+        },
+        {
+          "hanzi": "清楚",
+          "pinyin": "qīngchu",
+          "meaningVi": "rõ ràng"
+        },
+        {
+          "hanzi": "认真",
+          "pinyin": "rènzhēn",
+          "meaningVi": "nghiêm túc"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaningVi": "đặc biệt"
+        },
+        {
+          "hanzi": "重要",
+          "pinyin": "zhòngyào",
+          "meaningVi": "quan trọng"
+        },
+        {
+          "hanzi": "关心",
+          "pinyin": "guānxīn",
+          "meaningVi": "quan tâm"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
         }
       ],
       "examples": [
@@ -1064,6 +2131,16 @@
           "hanzi": "这个问题不太容易。",
           "pinyin": "Zhège wèntí bú tài róngyì.",
           "meaningVi": "Vấn đề này không dễ lắm."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -1111,6 +2188,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "容易 có nghĩa là gì?",
+          "options": [
+            "dễ",
+            "địa điểm",
+            "môi trường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "地方 có nghĩa là gì?",
+          "options": [
+            "địa điểm",
+            "môi trường",
+            "thoải mái"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "环境 có nghĩa là gì?",
+          "options": [
+            "môi trường",
+            "thoải mái",
+            "rõ ràng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "舒服 có nghĩa là gì?",
+          "options": [
+            "thoải mái",
+            "rõ ràng",
+            "nghiêm túc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "清楚 có nghĩa là gì?",
+          "options": [
+            "rõ ràng",
+            "nghiêm túc",
+            "đặc biệt"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1121,7 +2243,9 @@
       "titleVi": "Công việc và lịch hẹn",
       "introduction": "Trao đổi về công việc, cuộc họp và thời gian rảnh.",
       "grammarNotes": [
-        "正在 + động từ diễn tả hành động đang diễn ra; 有时间 hỏi có thời gian hay không."
+        "如果…就…: nếu…thì… Ví dụ: 如果有时间，我就参加。(Nếu có thời gian tôi sẽ tham gia.)",
+        "因为…所以…: vì…nên… Ví dụ: 因为下雨，所以我们不出门。(Vì mưa nên chúng tôi không ra ngoài.)",
+        "越来越 + tính từ: ngày càng… Ví dụ: 天气越来越冷了。(Thời tiết ngày càng lạnh.)"
       ],
       "vocabulary": [
         {
@@ -1153,6 +2277,51 @@
           "hanzi": "事情",
           "pinyin": "shìqing",
           "meaningVi": "việc / chuyện"
+        },
+        {
+          "hanzi": "重要",
+          "pinyin": "zhòngyào",
+          "meaningVi": "quan trọng"
+        },
+        {
+          "hanzi": "关心",
+          "pinyin": "guānxīn",
+          "meaningVi": "quan tâm"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
+        },
+        {
+          "hanzi": "完成",
+          "pinyin": "wánchéng",
+          "meaningVi": "hoàn thành"
+        },
+        {
+          "hanzi": "练习",
+          "pinyin": "liànxí",
+          "meaningVi": "luyện tập"
+        },
+        {
+          "hanzi": "回答",
+          "pinyin": "huídá",
+          "meaningVi": "trả lời"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "比较",
+          "pinyin": "bǐjiào",
+          "meaningVi": "khá/tương đối"
         }
       ],
       "examples": [
@@ -1165,6 +2334,16 @@
           "hanzi": "你明天下午有空吗？",
           "pinyin": "Nǐ míngtiān xiàwǔ yǒu kòng ma?",
           "meaningVi": "Chiều mai bạn có rảnh không?"
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -1212,6 +2391,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "事情 có nghĩa là gì?",
+          "options": [
+            "việc / chuyện",
+            "quan trọng",
+            "quan tâm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "重要 có nghĩa là gì?",
+          "options": [
+            "quan trọng",
+            "quan tâm",
+            "giúp đỡ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关心 có nghĩa là gì?",
+          "options": [
+            "quan tâm",
+            "giúp đỡ",
+            "tham gia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "帮助 có nghĩa là gì?",
+          "options": [
+            "giúp đỡ",
+            "tham gia",
+            "hoàn thành"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "参加 có nghĩa là gì?",
+          "options": [
+            "tham gia",
+            "hoàn thành",
+            "luyện tập"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1222,7 +2446,9 @@
       "titleVi": "Sở thích và hoạt động cuối tuần",
       "introduction": "Kể sở thích, hoạt động thể thao và kế hoạch cuối tuần.",
       "grammarNotes": [
-        "跟 + người + 一起 diễn tả làm cùng ai; 常常 chỉ tần suất thường xuyên."
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然很累，但是我还要练习。(Dù mệt nhưng tôi vẫn phải luyện tập.)",
+        "一边…一边…: vừa…vừa… Ví dụ: 我一边听音乐，一边做饭。(Tôi vừa nghe nhạc vừa nấu ăn.)",
+        "先…再…: trước…rồi… Ví dụ: 我先准备，再出发。(Tôi chuẩn bị trước rồi khởi hành.)"
       ],
       "vocabulary": [
         {
@@ -1254,6 +2480,51 @@
           "hanzi": "周末",
           "pinyin": "zhōumò",
           "meaningVi": "cuối tuần"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "比较",
+          "pinyin": "bǐjiào",
+          "meaningVi": "khá/tương đối"
+        },
+        {
+          "hanzi": "突然",
+          "pinyin": "tūrán",
+          "meaningVi": "đột nhiên"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaningVi": "đương nhiên"
+        },
+        {
+          "hanzi": "终于",
+          "pinyin": "zhōngyú",
+          "meaningVi": "cuối cùng"
+        },
+        {
+          "hanzi": "如果",
+          "pinyin": "rúguǒ",
+          "meaningVi": "nếu"
+        },
+        {
+          "hanzi": "打算",
+          "pinyin": "dǎsuàn",
+          "meaningVi": "dự định"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
         }
       ],
       "examples": [
@@ -1266,6 +2537,16 @@
           "hanzi": "她会游泳，也会跳舞。",
           "pinyin": "Tā huì yóuyǒng, yě huì tiàowǔ.",
           "meaningVi": "Cô ấy biết bơi và cũng biết nhảy."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -1313,6 +2594,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "周末 có nghĩa là gì?",
+          "options": [
+            "cuối tuần",
+            "lựa chọn",
+            "khá/tương đối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "选择 có nghĩa là gì?",
+          "options": [
+            "lựa chọn",
+            "khá/tương đối",
+            "đột nhiên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "比较 có nghĩa là gì?",
+          "options": [
+            "khá/tương đối",
+            "đột nhiên",
+            "đương nhiên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "突然 có nghĩa là gì?",
+          "options": [
+            "đột nhiên",
+            "đương nhiên",
+            "cuối cùng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "当然 có nghĩa là gì?",
+          "options": [
+            "đương nhiên",
+            "cuối cùng",
+            "nếu"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1323,7 +2649,9 @@
       "titleVi": "Mời bạn và giao tiếp xã hội",
       "introduction": "Mời, nhận lời hoặc từ chối một cách lịch sự.",
       "grammarNotes": [
-        "要不要 + động từ là lời mời; 可以吗 dùng để xin phép."
+        "因为…所以…: vì…nên… Ví dụ: 因为下雨，所以我们不出门。(Vì mưa nên chúng tôi không ra ngoài.)",
+        "越来越 + tính từ: ngày càng… Ví dụ: 天气越来越冷了。(Thời tiết ngày càng lạnh.)",
+        "如果…就…: nếu…thì… Ví dụ: 如果有时间，我就参加。(Nếu có thời gian tôi sẽ tham gia.)"
       ],
       "vocabulary": [
         {
@@ -1355,6 +2683,51 @@
           "hanzi": "有意思",
           "pinyin": "yǒu yìsi",
           "meaningVi": "thú vị"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
+        },
+        {
+          "hanzi": "刚才",
+          "pinyin": "gāngcái",
+          "meaningVi": "vừa nãy"
+        },
+        {
+          "hanzi": "后来",
+          "pinyin": "hòulái",
+          "meaningVi": "sau đó"
+        },
+        {
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "meaningVi": "trước đây"
+        },
+        {
+          "hanzi": "以后",
+          "pinyin": "yǐhòu",
+          "meaningVi": "sau này"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
         }
       ],
       "examples": [
@@ -1367,6 +2740,16 @@
           "hanzi": "当然可以，我很有兴趣。",
           "pinyin": "Dāngrán kěyǐ, wǒ hěn yǒu xìngqù.",
           "meaningVi": "Tất nhiên được, tôi rất hứng thú."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -1414,6 +2797,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "有意思 có nghĩa là gì?",
+          "options": [
+            "thú vị",
+            "quyết định",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "决定 có nghĩa là gì?",
+          "options": [
+            "quyết định",
+            "chuẩn bị",
+            "cần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "准备 có nghĩa là gì?",
+          "options": [
+            "chuẩn bị",
+            "cần",
+            "đã"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "需要 có nghĩa là gì?",
+          "options": [
+            "cần",
+            "đã",
+            "vừa nãy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "已经 có nghĩa là gì?",
+          "options": [
+            "đã",
+            "vừa nãy",
+            "sau đó"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1424,7 +2852,9 @@
       "titleVi": "So sánh và lựa chọn",
       "introduction": "So sánh hai đồ vật, địa điểm hoặc thói quen.",
       "grammarNotes": [
-        "A 比 B + tính từ; 没有 dùng để nói A không bằng B."
+        "一边…一边…: vừa…vừa… Ví dụ: 我一边听音乐，一边做饭。(Tôi vừa nghe nhạc vừa nấu ăn.)",
+        "先…再…: trước…rồi… Ví dụ: 我先准备，再出发。(Tôi chuẩn bị trước rồi khởi hành.)",
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然很累，但是我还要练习。(Dù mệt nhưng tôi vẫn phải luyện tập.)"
       ],
       "vocabulary": [
         {
@@ -1456,6 +2886,51 @@
           "hanzi": "选择",
           "pinyin": "xuǎnzé",
           "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "以后",
+          "pinyin": "yǐhòu",
+          "meaningVi": "sau này"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "地方",
+          "pinyin": "dìfang",
+          "meaningVi": "địa điểm"
+        },
+        {
+          "hanzi": "环境",
+          "pinyin": "huánjìng",
+          "meaningVi": "môi trường"
+        },
+        {
+          "hanzi": "舒服",
+          "pinyin": "shūfu",
+          "meaningVi": "thoải mái"
+        },
+        {
+          "hanzi": "清楚",
+          "pinyin": "qīngchu",
+          "meaningVi": "rõ ràng"
+        },
+        {
+          "hanzi": "认真",
+          "pinyin": "rènzhēn",
+          "meaningVi": "nghiêm túc"
+        },
+        {
+          "hanzi": "容易",
+          "pinyin": "róngyì",
+          "meaningVi": "dễ dàng"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaningVi": "đặc biệt"
         }
       ],
       "examples": [
@@ -1468,6 +2943,16 @@
           "hanzi": "我的手机没有你的贵。",
           "pinyin": "Wǒ de shǒujī méiyǒu nǐ de guì.",
           "meaningVi": "Điện thoại của tôi không đắt bằng của bạn."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -1515,6 +3000,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "选择 có nghĩa là gì?",
+          "options": [
+            "lựa chọn",
+            "sau này",
+            "gần đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以后 có nghĩa là gì?",
+          "options": [
+            "sau này",
+            "gần đây",
+            "địa điểm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "附近 có nghĩa là gì?",
+          "options": [
+            "gần đây",
+            "địa điểm",
+            "môi trường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "地方 có nghĩa là gì?",
+          "options": [
+            "địa điểm",
+            "môi trường",
+            "thoải mái"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "环境 có nghĩa là gì?",
+          "options": [
+            "môi trường",
+            "thoải mái",
+            "rõ ràng"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1525,7 +3055,9 @@
       "titleVi": "Khả năng và xin phép",
       "introduction": "Nói điều có thể làm, biết làm và xin phép người khác.",
       "grammarNotes": [
-        "会 nói kỹ năng đã học; 能 nói điều kiện/khả năng; 可以 thường dùng để xin phép."
+        "越来越 + tính từ: ngày càng… Ví dụ: 天气越来越冷了。(Thời tiết ngày càng lạnh.)",
+        "如果…就…: nếu…thì… Ví dụ: 如果有时间，我就参加。(Nếu có thời gian tôi sẽ tham gia.)",
+        "因为…所以…: vì…nên… Ví dụ: 因为下雨，所以我们不出门。(Vì mưa nên chúng tôi không ra ngoài.)"
       ],
       "vocabulary": [
         {
@@ -1557,6 +3089,51 @@
           "hanzi": "明白",
           "pinyin": "míngbai",
           "meaningVi": "hiểu"
+        },
+        {
+          "hanzi": "容易",
+          "pinyin": "róngyì",
+          "meaningVi": "dễ dàng"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaningVi": "đặc biệt"
+        },
+        {
+          "hanzi": "重要",
+          "pinyin": "zhòngyào",
+          "meaningVi": "quan trọng"
+        },
+        {
+          "hanzi": "关心",
+          "pinyin": "guānxīn",
+          "meaningVi": "quan tâm"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
+        },
+        {
+          "hanzi": "完成",
+          "pinyin": "wánchéng",
+          "meaningVi": "hoàn thành"
+        },
+        {
+          "hanzi": "练习",
+          "pinyin": "liànxí",
+          "meaningVi": "luyện tập"
+        },
+        {
+          "hanzi": "回答",
+          "pinyin": "huídá",
+          "meaningVi": "trả lời"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
         }
       ],
       "examples": [
@@ -1569,6 +3146,16 @@
           "hanzi": "这里可以用手机吗？",
           "pinyin": "Zhèlǐ kěyǐ yòng shǒujī ma?",
           "meaningVi": "Ở đây có được dùng điện thoại không?"
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -1616,6 +3203,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "明白 có nghĩa là gì?",
+          "options": [
+            "hiểu",
+            "dễ dàng",
+            "đặc biệt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "容易 có nghĩa là gì?",
+          "options": [
+            "dễ dàng",
+            "đặc biệt",
+            "quan trọng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "特别 có nghĩa là gì?",
+          "options": [
+            "đặc biệt",
+            "quan trọng",
+            "quan tâm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "重要 có nghĩa là gì?",
+          "options": [
+            "quan trọng",
+            "quan tâm",
+            "tham gia"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关心 có nghĩa là gì?",
+          "options": [
+            "quan tâm",
+            "tham gia",
+            "hoàn thành"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1626,7 +3258,9 @@
       "titleVi": "Trải nghiệm và sự thay đổi",
       "introduction": "Kể trải nghiệm đã có và sự thay đổi theo thời gian.",
       "grammarNotes": [
-        "Động từ + 过 diễn tả kinh nghiệm; 了 có thể đánh dấu tình huống mới."
+        "先…再…: trước…rồi… Ví dụ: 我先准备，再出发。(Tôi chuẩn bị trước rồi khởi hành.)",
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然很累，但是我还要练习。(Dù mệt nhưng tôi vẫn phải luyện tập.)",
+        "一边…一边…: vừa…vừa… Ví dụ: 我一边听音乐，一边做饭。(Tôi vừa nghe nhạc vừa nấu ăn.)"
       ],
       "vocabulary": [
         {
@@ -1658,6 +3292,51 @@
           "hanzi": "变化",
           "pinyin": "biànhuà",
           "meaningVi": "thay đổi"
+        },
+        {
+          "hanzi": "练习",
+          "pinyin": "liànxí",
+          "meaningVi": "luyện tập"
+        },
+        {
+          "hanzi": "回答",
+          "pinyin": "huídá",
+          "meaningVi": "trả lời"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "比较",
+          "pinyin": "bǐjiào",
+          "meaningVi": "khá/tương đối"
+        },
+        {
+          "hanzi": "突然",
+          "pinyin": "tūrán",
+          "meaningVi": "đột nhiên"
+        },
+        {
+          "hanzi": "当然",
+          "pinyin": "dāngrán",
+          "meaningVi": "đương nhiên"
+        },
+        {
+          "hanzi": "终于",
+          "pinyin": "zhōngyú",
+          "meaningVi": "cuối cùng"
+        },
+        {
+          "hanzi": "如果",
+          "pinyin": "rúguǒ",
+          "meaningVi": "nếu"
+        },
+        {
+          "hanzi": "打算",
+          "pinyin": "dǎsuàn",
+          "meaningVi": "dự định"
         }
       ],
       "examples": [
@@ -1670,6 +3349,16 @@
           "hanzi": "他已经吃过饭了。",
           "pinyin": "Tā yǐjīng chīguo fàn le.",
           "meaningVi": "Anh ấy đã ăn cơm rồi."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -1717,6 +3406,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "变化 có nghĩa là gì?",
+          "options": [
+            "thay đổi",
+            "luyện tập",
+            "trả lời"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "练习 có nghĩa là gì?",
+          "options": [
+            "luyện tập",
+            "trả lời",
+            "lựa chọn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "回答 có nghĩa là gì?",
+          "options": [
+            "trả lời",
+            "lựa chọn",
+            "khá/tương đối"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "选择 có nghĩa là gì?",
+          "options": [
+            "lựa chọn",
+            "khá/tương đối",
+            "đột nhiên"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "比较 có nghĩa là gì?",
+          "options": [
+            "khá/tương đối",
+            "đột nhiên",
+            "đương nhiên"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1727,7 +3461,9 @@
       "titleVi": "Thời lượng và tần suất",
       "introduction": "Nói một hoạt động kéo dài bao lâu và diễn ra bao thường xuyên.",
       "grammarNotes": [
-        "Động từ + thời lượng; 每…都… diễn tả hành động đều đặn."
+        "如果…就…: nếu…thì… Ví dụ: 如果有时间，我就参加。(Nếu có thời gian tôi sẽ tham gia.)",
+        "因为…所以…: vì…nên… Ví dụ: 因为下雨，所以我们不出门。(Vì mưa nên chúng tôi không ra ngoài.)",
+        "越来越 + tính từ: ngày càng… Ví dụ: 天气越来越冷了。(Thời tiết ngày càng lạnh.)"
       ],
       "vocabulary": [
         {
@@ -1759,6 +3495,51 @@
           "hanzi": "有时候",
           "pinyin": "yǒushíhou",
           "meaningVi": "đôi khi"
+        },
+        {
+          "hanzi": "如果",
+          "pinyin": "rúguǒ",
+          "meaningVi": "nếu"
+        },
+        {
+          "hanzi": "打算",
+          "pinyin": "dǎsuàn",
+          "meaningVi": "dự định"
+        },
+        {
+          "hanzi": "决定",
+          "pinyin": "juédìng",
+          "meaningVi": "quyết định"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "已经",
+          "pinyin": "yǐjīng",
+          "meaningVi": "đã"
+        },
+        {
+          "hanzi": "刚才",
+          "pinyin": "gāngcái",
+          "meaningVi": "vừa nãy"
+        },
+        {
+          "hanzi": "后来",
+          "pinyin": "hòulái",
+          "meaningVi": "sau đó"
+        },
+        {
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "meaningVi": "trước đây"
         }
       ],
       "examples": [
@@ -1771,6 +3552,16 @@
           "hanzi": "他有时候在家做饭。",
           "pinyin": "Tā yǒushíhou zài jiā zuò fàn.",
           "meaningVi": "Đôi khi anh ấy nấu ăn ở nhà."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -1818,6 +3609,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "有时候 có nghĩa là gì?",
+          "options": [
+            "đôi khi",
+            "nếu",
+            "dự định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "如果 có nghĩa là gì?",
+          "options": [
+            "nếu",
+            "dự định",
+            "quyết định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "打算 có nghĩa là gì?",
+          "options": [
+            "dự định",
+            "quyết định",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "决定 có nghĩa là gì?",
+          "options": [
+            "quyết định",
+            "chuẩn bị",
+            "cần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "准备 có nghĩa là gì?",
+          "options": [
+            "chuẩn bị",
+            "cần",
+            "đã"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1828,7 +3664,9 @@
       "titleVi": "Kế hoạch và dự định",
       "introduction": "Trình bày dự định, thời điểm và việc cần chuẩn bị.",
       "grammarNotes": [
-        "打算 + động từ diễn tả dự định; 先…再… sắp xếp các bước."
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然很累，但是我还要练习。(Dù mệt nhưng tôi vẫn phải luyện tập.)",
+        "一边…一边…: vừa…vừa… Ví dụ: 我一边听音乐，一边做饭。(Tôi vừa nghe nhạc vừa nấu ăn.)",
+        "先…再…: trước…rồi… Ví dụ: 我先准备，再出发。(Tôi chuẩn bị trước rồi khởi hành.)"
       ],
       "vocabulary": [
         {
@@ -1860,6 +3698,51 @@
           "hanzi": "需要",
           "pinyin": "xūyào",
           "meaningVi": "cần"
+        },
+        {
+          "hanzi": "以前",
+          "pinyin": "yǐqián",
+          "meaningVi": "trước đây"
+        },
+        {
+          "hanzi": "以后",
+          "pinyin": "yǐhòu",
+          "meaningVi": "sau này"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "地方",
+          "pinyin": "dìfang",
+          "meaningVi": "địa điểm"
+        },
+        {
+          "hanzi": "环境",
+          "pinyin": "huánjìng",
+          "meaningVi": "môi trường"
+        },
+        {
+          "hanzi": "舒服",
+          "pinyin": "shūfu",
+          "meaningVi": "thoải mái"
+        },
+        {
+          "hanzi": "清楚",
+          "pinyin": "qīngchu",
+          "meaningVi": "rõ ràng"
+        },
+        {
+          "hanzi": "认真",
+          "pinyin": "rènzhēn",
+          "meaningVi": "nghiêm túc"
+        },
+        {
+          "hanzi": "容易",
+          "pinyin": "róngyì",
+          "meaningVi": "dễ dàng"
         }
       ],
       "examples": [
@@ -1872,6 +3755,16 @@
           "hanzi": "我们先买票，再去车站。",
           "pinyin": "Wǒmen xiān mǎi piào, zài qù chēzhàn.",
           "meaningVi": "Chúng ta mua vé trước rồi đến nhà ga."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -1919,6 +3812,51 @@
             "只 + danh từ"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "需要 có nghĩa là gì?",
+          "options": [
+            "cần",
+            "trước đây",
+            "sau này"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以前 có nghĩa là gì?",
+          "options": [
+            "trước đây",
+            "sau này",
+            "gần đây"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "以后 có nghĩa là gì?",
+          "options": [
+            "sau này",
+            "gần đây",
+            "địa điểm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "附近 có nghĩa là gì?",
+          "options": [
+            "gần đây",
+            "địa điểm",
+            "môi trường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "地方 có nghĩa là gì?",
+          "options": [
+            "địa điểm",
+            "môi trường",
+            "thoải mái"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1929,7 +3867,9 @@
       "titleVi": "Ôn tập giao tiếp HSK 2",
       "introduction": "Kết hợp thời gian, so sánh, trải nghiệm và lời mời trong hội thoại.",
       "grammarNotes": [
-        "Ôn tập: 了/过, 比, 因为…所以…, 先…然后… và bổ ngữ thời lượng."
+        "因为…所以…: vì…nên… Ví dụ: 因为下雨，所以我们不出门。(Vì mưa nên chúng tôi không ra ngoài.)",
+        "越来越 + tính từ: ngày càng… Ví dụ: 天气越来越冷了。(Thời tiết ngày càng lạnh.)",
+        "如果…就…: nếu…thì… Ví dụ: 如果有时间，我就参加。(Nếu có thời gian tôi sẽ tham gia.)"
       ],
       "vocabulary": [
         {
@@ -1961,6 +3901,51 @@
           "hanzi": "成功",
           "pinyin": "chénggōng",
           "meaningVi": "thành công"
+        },
+        {
+          "hanzi": "容易",
+          "pinyin": "róngyì",
+          "meaningVi": "dễ dàng"
+        },
+        {
+          "hanzi": "特别",
+          "pinyin": "tèbié",
+          "meaningVi": "đặc biệt"
+        },
+        {
+          "hanzi": "重要",
+          "pinyin": "zhòngyào",
+          "meaningVi": "quan trọng"
+        },
+        {
+          "hanzi": "关心",
+          "pinyin": "guānxīn",
+          "meaningVi": "quan tâm"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "参加",
+          "pinyin": "cānjiā",
+          "meaningVi": "tham gia"
+        },
+        {
+          "hanzi": "完成",
+          "pinyin": "wánchéng",
+          "meaningVi": "hoàn thành"
+        },
+        {
+          "hanzi": "练习",
+          "pinyin": "liànxí",
+          "meaningVi": "luyện tập"
+        },
+        {
+          "hanzi": "回答",
+          "pinyin": "huídá",
+          "meaningVi": "trả lời"
         }
       ],
       "examples": [
@@ -1973,6 +3958,16 @@
           "hanzi": "这次考试我准备得很认真。",
           "pinyin": "Zhè cì kǎoshì wǒ zhǔnbèi de hěn rènzhēn.",
           "meaningVi": "Lần thi này tôi đã chuẩn bị rất nghiêm túc."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
+        },
+        {
+          "hanzi": "我觉得undefined很重要。",
+          "pinyin": "Wǒ juéde undefined hěn zhòngyào.",
+          "meaningVi": "Tôi cho rằng undefined rất quan trọng."
         }
       ],
       "exercises": [
@@ -2018,6 +4013,51 @@
             "Ôn tập: 了/过, 比, 因为…所以…, 先…然后… và bổ ngữ thời lượng.",
             "Chủ ngữ + 是 + danh từ (chỉ giới thiệu)",
             "只 + danh từ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "成功 có nghĩa là gì?",
+          "options": [
+            "thành công",
+            "dễ dàng",
+            "đặc biệt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "容易 có nghĩa là gì?",
+          "options": [
+            "dễ dàng",
+            "đặc biệt",
+            "quan trọng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "特别 có nghĩa là gì?",
+          "options": [
+            "đặc biệt",
+            "quan trọng",
+            "quan tâm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "重要 có nghĩa là gì?",
+          "options": [
+            "quan trọng",
+            "quan tâm",
+            "giúp đỡ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "关心 có nghĩa là gì?",
+          "options": [
+            "quan tâm",
+            "giúp đỡ",
+            "tham gia"
           ],
           "answerIndex": 0
         }

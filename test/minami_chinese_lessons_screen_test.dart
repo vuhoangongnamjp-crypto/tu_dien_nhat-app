@@ -10,6 +10,10 @@ void main() {
 
   testWidgets('Chinese lessons screen shows the HSK 1-6 learning path', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    });
     await tester.pumpAndSettle();
     expect(find.text('Học tiếng Trung'), findsOneWidget);
     expect(find.text('Lộ trình tiếng Trung cơ bản'), findsOneWidget);
@@ -63,6 +67,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bài 1 · Chào hỏi'));
     await tester.pumpAndSettle();
+    expect(find.text('NGỮ PHÁP TRỌNG TÂM'), findsOneWidget);
+    expect(find.textContaining('你好 / 您好'), findsOneWidget);
     expect(find.text('你好'), findsOneWidget);
     expect(find.textContaining('nǐ hǎo'), findsOneWidget);
     expect(find.textContaining('xin chào'), findsAtLeastNWidgets(1));
@@ -72,6 +78,7 @@ void main() {
     expect(find.text('你好 có nghĩa là gì?'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
 
   testWidgets('Completing all correct answers persists legacy progress key', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));

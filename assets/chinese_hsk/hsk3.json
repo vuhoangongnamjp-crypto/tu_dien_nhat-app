@@ -10,7 +10,9 @@
       "titleVi": "Chuyển nhà và nơi ở",
       "introduction": "Miêu tả căn hộ, đồ đạc và khu vực xung quanh nơi ở.",
       "grammarNotes": [
-        "除了…以外…表示 bổ sung; 离…近/远 mô tả khoảng cách."
+        "离 + địa điểm + 近/远: diễn tả khoảng cách. Ví dụ: 我家离公司很近。(Nhà tôi gần công ty.)",
+        "除了 A 以外，还/也 B: ngoài A còn có B. Ví dụ: 除了卧室以外，还有一个书房。(Ngoài phòng ngủ còn có phòng đọc.)",
+        "把 + đồ vật + động từ + nơi chốn: nhấn mạnh việc di chuyển/sắp xếp đồ. Ví dụ: 请把家具搬到客厅。(Hãy chuyển đồ nội thất vào phòng khách.)"
       ],
       "vocabulary": [
         {
@@ -37,6 +39,56 @@
           "hanzi": "周围",
           "pinyin": "zhōuwéi",
           "meaningVi": "xung quanh"
+        },
+        {
+          "hanzi": "房租",
+          "pinyin": "fángzū",
+          "meaningVi": "tiền thuê nhà"
+        },
+        {
+          "hanzi": "押金",
+          "pinyin": "yājīn",
+          "meaningVi": "tiền đặt cọc"
+        },
+        {
+          "hanzi": "厨房",
+          "pinyin": "chúfáng",
+          "meaningVi": "nhà bếp"
+        },
+        {
+          "hanzi": "搬运",
+          "pinyin": "bānyùn",
+          "meaningVi": "vận chuyển đồ"
+        },
+        {
+          "hanzi": "家具店",
+          "pinyin": "jiājù diàn",
+          "meaningVi": "cửa hàng nội thất"
+        },
+        {
+          "hanzi": "楼下",
+          "pinyin": "lóuxià",
+          "meaningVi": "tầng dưới"
+        },
+        {
+          "hanzi": "电梯",
+          "pinyin": "diàntī",
+          "meaningVi": "thang máy"
+        },
+        {
+          "hanzi": "房间",
+          "pinyin": "fángjiān",
+          "meaningVi": "phòng"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
         }
       ],
       "examples": [
@@ -49,6 +101,16 @@
           "hanzi": "我家离地铁站很近。",
           "pinyin": "Wǒ jiā lí dìtiě zhàn hěn jìn.",
           "meaningVi": "Nhà tôi rất gần ga tàu điện ngầm."
+        },
+        {
+          "hanzi": "房租一个月多少钱？\n每个月三千元，水电费另外算。",
+          "pinyin": "Fángzū yí ge yuè duōshao qián?\nMěi ge yuè sānqiān yuán, shuǐdiàn fèi lìngwài suàn.",
+          "meaningVi": "A: Tiền thuê mỗi tháng bao nhiêu?\nB: Mỗi tháng 3.000 tệ, điện nước tính riêng."
+        },
+        {
+          "hanzi": "你觉得这套公寓怎么样？\n我觉得不错，离地铁站很近。",
+          "pinyin": "Nǐ juéde zhè tào gōngyù zěnmeyàng?\nWǒ juéde búcuò, lí dìtiě zhàn hěn jìn.",
+          "meaningVi": "A: Bạn thấy căn hộ này thế nào?\nB: Khá tốt, gần ga tàu điện ngầm."
         }
       ],
       "exercises": [
@@ -96,6 +158,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Hỏi tiền thuê nhà mỗi tháng thế nào?",
+          "options": [
+            "房租一个月多少钱？",
+            "房租几点开始？",
+            "房租怎么天气？"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Tiền thuê mỗi tháng bao nhiêu? B: Mỗi tháng 3.000 tệ, điện nước tính riêng.",
+          "options": [
+            "B: Mỗi tháng 3.000 tệ, điện nước tính riêng.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 搬运",
+          "options": [
+            "vận chuyển đồ",
+            "cửa hàng nội thất",
+            "tầng dưới"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我觉得不错，离地铁站很近。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "除了…以外…用于补充；离…近/远用于说明距离",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -106,7 +213,9 @@
       "titleVi": "Thói quen và quản lý thời gian",
       "introduction": "Nói về thói quen, lịch trình và cách sắp xếp thời gian.",
       "grammarNotes": [
-        "一边…一边… diễn tả hai hành động đồng thời; 把 dùng để đưa tân ngữ lên trước động từ."
+        "先…再…: làm A trước rồi mới làm B. Ví dụ: 我先做作业，再休息。(Tôi làm bài trước rồi nghỉ.)",
+        "一边…一边…: hai hành động diễn ra đồng thời. Ví dụ: 他一边听音乐，一边做运动。(Anh ấy vừa nghe nhạc vừa tập thể dục.)",
+        "如果…就…: nếu A thì B. Ví dụ: 如果提前准备，就不会迟到。(Nếu chuẩn bị trước thì sẽ không đến muộn.)"
       ],
       "vocabulary": [
         {
@@ -133,6 +242,56 @@
           "hanzi": "养成",
           "pinyin": "yǎngchéng",
           "meaningVi": "hình thành (thói quen)"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "闹钟",
+          "pinyin": "nàozhōng",
+          "meaningVi": "đồng hồ báo thức"
+        },
+        {
+          "hanzi": "日程",
+          "pinyin": "rìchéng",
+          "meaningVi": "lịch trình"
+        },
+        {
+          "hanzi": "空闲",
+          "pinyin": "kòngxián",
+          "meaningVi": "thời gian rảnh"
+        },
+        {
+          "hanzi": "休息",
+          "pinyin": "xiūxi",
+          "meaningVi": "nghỉ ngơi"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
         }
       ],
       "examples": [
@@ -145,6 +304,16 @@
           "hanzi": "她一边听音乐，一边做饭。",
           "pinyin": "Tā yìbiān tīng yīnyuè, yìbiān zuò fàn.",
           "meaningVi": "Cô ấy vừa nghe nhạc vừa nấu ăn."
+        },
+        {
+          "hanzi": "你每天几点开始学习？\n我晚上七点开始，学一个小时。",
+          "pinyin": "Nǐ měitiān jǐ diǎn kāishǐ xuéxí?\nWǒ wǎnshang qī diǎn kāishǐ, xué yí ge xiǎoshí.",
+          "meaningVi": "A: Mỗi ngày bạn bắt đầu học lúc mấy giờ?\nB: Tôi bắt đầu lúc 7 giờ tối và học một tiếng."
+        },
+        {
+          "hanzi": "我们先做作业，再去运动吧。\n好，我想早点儿完成。",
+          "pinyin": "Wǒmen xiān zuò zuòyè, zài qù yùndòng ba.\nHǎo, wǒ xiǎng zǎodiǎnr wánchéng.",
+          "meaningVi": "A: Làm bài tập trước rồi đi tập nhé.\nB: Được, tôi muốn hoàn thành sớm."
         }
       ],
       "exercises": [
@@ -192,6 +361,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc diễn tả làm A trước rồi B?",
+          "options": [
+            "先…再…",
+            "虽然…但是…",
+            "除了…以外…"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Mỗi ngày bạn bắt đầu học lúc mấy giờ? B: Tôi bắt đầu lúc 7 giờ tối và học một tiếng.",
+          "options": [
+            "B: Tôi bắt đầu lúc 7 giờ tối và học một tiếng.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 闹钟",
+          "options": [
+            "đồng hồ báo thức",
+            "lịch trình",
+            "thời gian rảnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "好，我想早点儿完成。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "先…再…表示动作顺序；一边…一边…表示两个动作同时进行",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -202,7 +416,9 @@
       "titleVi": "Dự báo thời tiết",
       "introduction": "Hiểu dự báo và nói về khả năng thời tiết thay đổi.",
       "grammarNotes": [
-        "可能表示 khả năng; 如果…就… diễn tả điều kiện và kết quả."
+        "可能 + động từ/tính từ: diễn tả dự đoán chưa chắc chắn. Ví dụ: 明天可能下雨。(Ngày mai có thể mưa.)",
+        "A 比 B + tính từ: so sánh A hơn B. Ví dụ: 今天比昨天冷。(Hôm nay lạnh hơn hôm qua.)",
+        "如果…就…: nêu điều kiện và kết quả. Ví dụ: 如果下雪，我们就不出门。(Nếu tuyết rơi, chúng tôi sẽ không ra ngoài.)"
       ],
       "vocabulary": [
         {
@@ -229,6 +445,56 @@
           "hanzi": "凉快",
           "pinyin": "liángkuai",
           "meaningVi": "mát mẻ"
+        },
+        {
+          "hanzi": "带伞",
+          "pinyin": "dài sǎn",
+          "meaningVi": "mang ô"
+        },
+        {
+          "hanzi": "气温",
+          "pinyin": "qìwēn",
+          "meaningVi": "nhiệt độ không khí"
+        },
+        {
+          "hanzi": "天气",
+          "pinyin": "tiānqì",
+          "meaningVi": "thời tiết"
+        },
+        {
+          "hanzi": "暖和",
+          "pinyin": "nuǎnhuo",
+          "meaningVi": "ấm áp"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
         }
       ],
       "examples": [
@@ -241,6 +507,16 @@
           "hanzi": "如果天气好，我们就去爬山。",
           "pinyin": "Rúguǒ tiānqì hǎo, wǒmen jiù qù páshān.",
           "meaningVi": "Nếu thời tiết đẹp, chúng tôi sẽ đi leo núi."
+        },
+        {
+          "hanzi": "明天会下雨吗？\n天气预报说下午可能会下雨，最好带把伞。",
+          "pinyin": "Míngtiān huì xiàyǔ ma?\nTiānqì yùbào shuō xiàwǔ kěnéng huì xiàyǔ, zuìhǎo dài bǎ sǎn.",
+          "meaningVi": "A: Ngày mai có mưa không?\nB: Dự báo nói chiều có thể mưa, tốt nhất mang ô."
+        },
+        {
+          "hanzi": "今天比昨天冷多了。\n是啊，出门的时候多穿一点儿。",
+          "pinyin": "Jīntiān bǐ zuótiān lěng duō le.\nShì a, chūmén de shíhou duō chuān yìdiǎnr.",
+          "meaningVi": "A: Hôm nay lạnh hơn hôm qua nhiều.\nB: Đúng vậy, ra ngoài mặc thêm nhé."
         }
       ],
       "exercises": [
@@ -288,6 +564,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Khi dự báo có thể mưa, lời khuyên phù hợp?",
+          "options": [
+            "最好带把伞。",
+            "最好不吃饭。",
+            "最好坐飞机。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Ngày mai có mưa không? B: Dự báo nói chiều có thể mưa, tốt nhất mang ô.",
+          "options": [
+            "B: Dự báo nói chiều có thể mưa, tốt nhất mang ô.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 气温",
+          "options": [
+            "nhiệt độ không khí",
+            "thời tiết",
+            "dự báo thời tiết"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "是啊，出门的时候多穿一点儿。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "比…更/多了用于比较；可能表示不确定的预测",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -298,7 +619,9 @@
       "titleVi": "Học tập và phương pháp học",
       "introduction": "Trình bày mục tiêu học tập và cách cải thiện kỹ năng.",
       "grammarNotes": [
-        "越来越 + tính từ diễn tả thay đổi tăng dần; 只要…就… nêu điều kiện đủ."
+        "越来越 + tính từ: mức độ tăng dần theo thời gian. Ví dụ: 我的汉语越来越好了。(Tiếng Trung của tôi ngày càng tốt.)",
+        "只要…就…: chỉ cần A thì sẽ B. Ví dụ: 只要每天复习，就能记住生词。(Chỉ cần ôn mỗi ngày sẽ nhớ từ mới.)",
+        "把…记下来: ghi lại một nội dung cụ thể. Ví dụ: 请把重点记下来。(Hãy ghi lại những ý chính.)"
       ],
       "vocabulary": [
         {
@@ -325,6 +648,56 @@
           "hanzi": "进步",
           "pinyin": "jìnbù",
           "meaningVi": "tiến bộ"
+        },
+        {
+          "hanzi": "练习",
+          "pinyin": "liànxí",
+          "meaningVi": "luyện tập"
+        },
+        {
+          "hanzi": "生词",
+          "pinyin": "shēngcí",
+          "meaningVi": "từ mới"
+        },
+        {
+          "hanzi": "记住",
+          "pinyin": "jìzhu",
+          "meaningVi": "ghi nhớ"
+        },
+        {
+          "hanzi": "认真",
+          "pinyin": "rènzhēn",
+          "meaningVi": "nghiêm túc"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
         }
       ],
       "examples": [
@@ -337,6 +710,16 @@
           "hanzi": "只要每天练习，就会有进步。",
           "pinyin": "Zhǐyào měitiān liànxí, jiù huì yǒu jìnbù.",
           "meaningVi": "Chỉ cần luyện tập mỗi ngày thì sẽ tiến bộ."
+        },
+        {
+          "hanzi": "你怎么记住这么多生词？\n我每天复习，还用新词造句。",
+          "pinyin": "Nǐ zěnme jìzhu zhème duō shēngcí?\nWǒ měitiān fùxí, hái yòng xīn cí zàojù.",
+          "meaningVi": "A: Sao bạn nhớ nhiều từ mới vậy?\nB: Tôi ôn mỗi ngày và dùng từ mới đặt câu."
+        },
+        {
+          "hanzi": "听不懂的时候怎么办？\n我先记下关键词，再问老师。",
+          "pinyin": "Tīng bù dǒng de shíhou zěnme bàn?\nWǒ xiān jìxia guānjiàn cí, zài wèn lǎoshī.",
+          "meaningVi": "A: Khi nghe không hiểu thì làm sao?\nB: Tôi ghi từ khóa trước rồi hỏi giáo viên."
         }
       ],
       "exercises": [
@@ -384,6 +767,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Khi chưa nghe hiểu, người nói làm gì trước?",
+          "options": [
+            "记下关键词",
+            "马上回家",
+            "不再学习"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Sao bạn nhớ nhiều từ mới vậy? B: Tôi ôn mỗi ngày và dùng từ mới đặt câu.",
+          "options": [
+            "B: Tôi ôn mỗi ngày và dùng từ mới đặt câu.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 生词",
+          "options": [
+            "từ mới",
+            "ghi nhớ",
+            "tiến bộ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我先记下关键词，再问老师。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "先…再…表示步骤；把…记下来表示记录信息",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -394,7 +822,9 @@
       "titleVi": "Công việc và nhiệm vụ",
       "introduction": "Trao đổi về nhiệm vụ, kinh nghiệm và tiến độ công việc.",
       "grammarNotes": [
-        "先…再… sắp xếp thứ tự; 把 + tân ngữ + động từ + kết quả."
+        "已经…了: việc đã hoàn thành. Ví dụ: 我已经完成今天的任务了。(Tôi đã hoàn thành nhiệm vụ hôm nay.)",
+        "除了…以外，还…: ngoài nhiệm vụ A còn có B. Ví dụ: 除了开会以外，我还要写报告。(Ngoài họp, tôi còn phải viết báo cáo.)",
+        "一边…一边…: thực hiện hai việc song song. Ví dụ: 他一边工作，一边学习中文。(Anh ấy vừa làm vừa học tiếng Trung.)"
       ],
       "vocabulary": [
         {
@@ -421,6 +851,56 @@
           "hanzi": "加班",
           "pinyin": "jiābān",
           "meaningVi": "tăng ca"
+        },
+        {
+          "hanzi": "同事",
+          "pinyin": "tóngshì",
+          "meaningVi": "đồng nghiệp"
+        },
+        {
+          "hanzi": "帮忙",
+          "pinyin": "bāngmáng",
+          "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "报告",
+          "pinyin": "bàogào",
+          "meaningVi": "báo cáo"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "同意",
+          "pinyin": "tóngyì",
+          "meaningVi": "đồng ý"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
         }
       ],
       "examples": [
@@ -433,6 +913,16 @@
           "hanzi": "请先把报告写完，再发给经理。",
           "pinyin": "Qǐng xiān bǎ bàogào xiě wán, zài fā gěi jīnglǐ.",
           "meaningVi": "Hãy viết xong báo cáo trước rồi gửi cho quản lý."
+        },
+        {
+          "hanzi": "今天的任务做完了吗？\n快做完了，还差最后一部分。",
+          "pinyin": "Jīntiān de rènwu zuò wán le ma?\nKuài zuò wán le, hái chà zuìhòu yí bùfen.",
+          "meaningVi": "A: Nhiệm vụ hôm nay xong chưa?\nB: Sắp xong, chỉ còn phần cuối."
+        },
+        {
+          "hanzi": "我下午要开会，能请你帮个忙吗？\n没问题，你需要我做什么？",
+          "pinyin": "Wǒ xiàwǔ yào kāihuì, néng qǐng nǐ bāng ge máng ma?\nMéi wèntí, nǐ xūyào wǒ zuò shénme?",
+          "meaningVi": "A: Chiều tôi họp, nhờ bạn giúp một việc được không?\nB: Được, bạn cần tôi làm gì?"
         }
       ],
       "exercises": [
@@ -480,6 +970,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Câu nào nói “chỉ còn phần cuối”?",
+          "options": [
+            "还差最后一部分。",
+            "我已经下班了。",
+            "天气越来越冷。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Nhiệm vụ hôm nay xong chưa? B: Sắp xong, chỉ còn phần cuối.",
+          "options": [
+            "B: Sắp xong, chỉ còn phần cuối.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 加班",
+          "options": [
+            "tăng ca",
+            "chịu trách nhiệm",
+            "báo cáo"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "没问题，你需要我做什么？",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "快…了表示事情即将完成；还差…说明未完成部分",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -490,7 +1025,9 @@
       "titleVi": "Sức khỏe và vận động",
       "introduction": "Nói về chế độ sinh hoạt, vận động và chăm sóc sức khỏe.",
       "grammarNotes": [
-        "应该/最好 + động từ đưa lời khuyên; 除了…还… bổ sung thông tin."
+        "应该 + động từ: đưa ra lời khuyên. Ví dụ: 你应该多锻炼。(Bạn nên vận động nhiều hơn.)",
+        "因为…所以…: nêu nguyên nhân và kết quả. Ví dụ: 因为头疼，所以我去医院。(Vì đau đầu nên tôi đi bệnh viện.)",
+        "如果…就…: nêu điều kiện. Ví dụ: 如果不舒服，就早点儿休息。(Nếu không khỏe thì nghỉ sớm.)"
       ],
       "vocabulary": [
         {
@@ -517,6 +1054,56 @@
           "hanzi": "习惯",
           "pinyin": "xíguàn",
           "meaningVi": "thói quen"
+        },
+        {
+          "hanzi": "发烧",
+          "pinyin": "fāshāo",
+          "meaningVi": "bị sốt"
+        },
+        {
+          "hanzi": "咳嗽",
+          "pinyin": "késou",
+          "meaningVi": "ho"
+        },
+        {
+          "hanzi": "身体",
+          "pinyin": "shēntǐ",
+          "meaningVi": "cơ thể"
+        },
+        {
+          "hanzi": "疼",
+          "pinyin": "téng",
+          "meaningVi": "đau"
+        },
+        {
+          "hanzi": "药店",
+          "pinyin": "yàodiàn",
+          "meaningVi": "hiệu thuốc"
+        },
+        {
+          "hanzi": "休息",
+          "pinyin": "xiūxi",
+          "meaningVi": "nghỉ ngơi"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
         }
       ],
       "examples": [
@@ -529,6 +1116,16 @@
           "hanzi": "你最好去医院检查一下。",
           "pinyin": "Nǐ zuìhǎo qù yīyuàn jiǎnchá yíxià.",
           "meaningVi": "Tốt nhất bạn nên đến bệnh viện kiểm tra."
+        },
+        {
+          "hanzi": "你怎么了？看起来不太舒服。\n我有点儿发烧，还一直咳嗽。",
+          "pinyin": "Nǐ zěnme le? Kàn qǐlái bú tài shūfu.\nWǒ yǒudiǎnr fāshāo, hái yìzhí késou.",
+          "meaningVi": "A: Bạn sao vậy? Trông không khỏe.\nB: Tôi hơi sốt và ho liên tục."
+        },
+        {
+          "hanzi": "医生让我多休息，按时吃药。\n那你今天别去上班了。",
+          "pinyin": "Yīshēng ràng wǒ duō xiūxi, ànshí chī yào.\nNà nǐ jīntiān bié qù shàngbān le.",
+          "meaningVi": "A: Bác sĩ bảo nghỉ nhiều và uống thuốc đúng giờ.\nB: Vậy hôm nay đừng đi làm."
         }
       ],
       "exercises": [
@@ -576,6 +1173,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "“Bác sĩ dặn tôi uống thuốc đúng giờ” là câu nào?",
+          "options": [
+            "医生让我按时吃药。",
+            "医生让我买衣服。",
+            "医生让我开会。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Bạn sao vậy? Trông không khỏe. B: Tôi hơi sốt và ho liên tục.",
+          "options": [
+            "B: Tôi hơi sốt và ho liên tục.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 身体",
+          "options": [
+            "cơ thể",
+            "đau",
+            "hiệu thuốc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "那你今天别去上班了。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "有点儿…说明程度不高；让 + 人 + 动词表示请某人做事",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -586,7 +1228,9 @@
       "titleVi": "Quan hệ và cảm xúc",
       "introduction": "Diễn đạt cảm xúc, quan hệ bạn bè và cách giải quyết hiểu lầm.",
       "grammarNotes": [
-        "虽然…但是… diễn tả nhượng bộ; 对…感兴趣 nói có hứng thú với."
+        "对…感兴趣: có hứng thú với điều gì. Ví dụ: 我对中国文化很感兴趣。(Tôi rất hứng thú với văn hóa Trung Quốc.)",
+        "虽然…但是…: dù…nhưng… Ví dụ: 虽然我们意见不同，但是关系很好。(Dù ý kiến khác nhau nhưng quan hệ vẫn tốt.)",
+        "越来越 + tính từ: trạng thái ngày càng thay đổi. Ví dụ: 我们越来越了解对方。(Chúng tôi ngày càng hiểu nhau.)"
       ],
       "vocabulary": [
         {
@@ -613,6 +1257,56 @@
           "hanzi": "原谅",
           "pinyin": "yuánliàng",
           "meaningVi": "tha thứ"
+        },
+        {
+          "hanzi": "关心",
+          "pinyin": "guānxīn",
+          "meaningVi": "quan tâm"
+        },
+        {
+          "hanzi": "道歉",
+          "pinyin": "dàoqiàn",
+          "meaningVi": "xin lỗi"
+        },
+        {
+          "hanzi": "误会",
+          "pinyin": "wùhuì",
+          "meaningVi": "hiểu lầm"
+        },
+        {
+          "hanzi": "相信",
+          "pinyin": "xiāngxìn",
+          "meaningVi": "tin tưởng"
+        },
+        {
+          "hanzi": "耐心",
+          "pinyin": "nàixīn",
+          "meaningVi": "kiên nhẫn"
+        },
+        {
+          "hanzi": "解释",
+          "pinyin": "jiěshì",
+          "meaningVi": "giải thích"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
         }
       ],
       "examples": [
@@ -625,6 +1319,16 @@
           "hanzi": "别担心，我会帮助你。",
           "pinyin": "Bié dānxīn, wǒ huì bāngzhù nǐ.",
           "meaningVi": "Đừng lo, tôi sẽ giúp bạn."
+        },
+        {
+          "hanzi": "昨天我说错了话，今天想跟他道歉。\n你可以先听听他的想法。",
+          "pinyin": "Zuótiān wǒ shuō cuò le huà, jīntiān xiǎng gēn tā dàoqiàn.\nNǐ kěyǐ xiān tīngting tā de xiǎngfǎ.",
+          "meaningVi": "A: Hôm qua tôi nói sai, hôm nay muốn xin lỗi anh ấy.\nB: Bạn có thể nghe suy nghĩ của anh ấy trước."
+        },
+        {
+          "hanzi": "别生气，我不是那个意思。\n我知道了，下次说清楚一点儿。",
+          "pinyin": "Bié shēngqì, wǒ bú shì nàge yìsi.\nWǒ zhīdào le, xià cì shuō qīngchu yìdiǎnr.",
+          "meaningVi": "A: Đừng giận, tôi không có ý đó.\nB: Tôi hiểu rồi, lần sau nói rõ hơn nhé."
         }
       ],
       "exercises": [
@@ -672,6 +1376,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Muốn nói “xin lỗi anh ấy”, dùng cụm nào?",
+          "options": [
+            "跟他道歉",
+            "跟他天气",
+            "跟他迟到"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Hôm qua tôi nói sai, hôm nay muốn xin lỗi anh ấy. B: Bạn có thể nghe suy nghĩ của anh ấy trước.",
+          "options": [
+            "B: Bạn có thể nghe suy nghĩ của anh ấy trước.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 误会",
+          "options": [
+            "hiểu lầm",
+            "tin tưởng",
+            "kiên nhẫn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我知道了，下次说清楚一点儿。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "跟…道歉表示向某人道歉；不是…那个意思用于澄清误解",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -682,7 +1431,9 @@
       "titleVi": "Du lịch và trải nghiệm",
       "introduction": "Kể về chuyến đi, địa điểm tham quan và trải nghiệm đáng nhớ.",
       "grammarNotes": [
-        "一…就… diễn tả hai việc xảy ra liên tiếp; 从来没…过 nói chưa từng."
+        "先…然后…最后…: sắp xếp các bước theo trình tự. Ví dụ: 先订票，然后准备行李，最后出发。(Đặt vé, chuẩn bị hành lý rồi khởi hành.)",
+        "一…就…: ngay khi A thì B xảy ra. Ví dụ: 我一下飞机就给你打电话。(Vừa xuống máy bay tôi sẽ gọi bạn.)",
+        "除了…以外，还…: bổ sung thêm trải nghiệm. Ví dụ: 除了北京以外，我还去过上海。(Ngoài Bắc Kinh tôi còn từng đến Thượng Hải.)"
       ],
       "vocabulary": [
         {
@@ -709,6 +1460,56 @@
           "hanzi": "难忘",
           "pinyin": "nánwàng",
           "meaningVi": "khó quên"
+        },
+        {
+          "hanzi": "旅行",
+          "pinyin": "lǚxíng",
+          "meaningVi": "du lịch"
+        },
+        {
+          "hanzi": "旅馆",
+          "pinyin": "lǚguǎn",
+          "meaningVi": "khách sạn"
+        },
+        {
+          "hanzi": "行李",
+          "pinyin": "xíngli",
+          "meaningVi": "hành lý"
+        },
+        {
+          "hanzi": "出发",
+          "pinyin": "chūfā",
+          "meaningVi": "khởi hành"
+        },
+        {
+          "hanzi": "地方",
+          "pinyin": "dìfang",
+          "meaningVi": "địa điểm"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
         }
       ],
       "examples": [
@@ -721,6 +1522,16 @@
           "hanzi": "我从来没坐过这么快的火车。",
           "pinyin": "Wǒ cónglái méi zuòguo zhème kuài de huǒchē.",
           "meaningVi": "Tôi chưa từng đi chuyến tàu nhanh như thế này."
+        },
+        {
+          "hanzi": "你上次旅行去哪儿了？\n我去了成都，参观了博物馆，还拍了很多照片。",
+          "pinyin": "Nǐ shàng cì lǚxíng qù nǎr le?\nWǒ qù le Chéngdū, cānguān le bówùguǎn, hái pāi le hěn duō zhàopiàn.",
+          "meaningVi": "A: Lần trước bạn du lịch ở đâu?\nB: Tôi đến Thành Đô, tham quan bảo tàng và chụp nhiều ảnh."
+        },
+        {
+          "hanzi": "这次旅行怎么样？\n风景很美，就是路上花的时间比较长。",
+          "pinyin": "Zhè cì lǚxíng zěnmeyàng?\nFēngjǐng hěn měi, jiùshì lùshang huā de shíjiān bǐjiào cháng.",
+          "meaningVi": "A: Chuyến đi thế nào?\nB: Phong cảnh đẹp, chỉ là thời gian đi đường hơi lâu."
         }
       ],
       "exercises": [
@@ -768,6 +1579,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Câu nào có nghĩa “phong cảnh rất đẹp”?",
+          "options": [
+            "风景很美。",
+            "照片很贵。",
+            "导游很晚。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Lần trước bạn du lịch ở đâu? B: Tôi đến Thành Đô, tham quan bảo tàng và chụp nhiều ảnh.",
+          "options": [
+            "B: Tôi đến Thành Đô, tham quan bảo tàng và chụp nhiều ảnh.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 旅馆",
+          "options": [
+            "khách sạn",
+            "hành lý",
+            "khởi hành"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "风景很美，就是路上花的时间比较长。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "先说去过的地方，再用“还”补充活动；就是…用于补充一个限制或小缺点",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -778,7 +1634,9 @@
       "titleVi": "Chất lượng và đổi trả hàng",
       "introduction": "Mô tả chất lượng sản phẩm, hóa đơn và yêu cầu đổi hàng.",
       "grammarNotes": [
-        "又…又… nối hai đặc điểm; 要是…的话… đưa ra điều kiện."
+        "如果…可以…: đưa ra lựa chọn khi có điều kiện. Ví dụ: 如果有问题，可以换货。(Nếu có vấn đề, có thể đổi hàng.)",
+        "跟…一样: diễn tả sự giống nhau. Ví dụ: 这件衣服跟照片上的一样。(Bộ đồ này giống trong ảnh.)",
+        "比…更…: so sánh mức độ. Ví dụ: 这个质量比那个更好。(Chất lượng cái này tốt hơn cái kia.)"
       ],
       "vocabulary": [
         {
@@ -805,6 +1663,56 @@
           "hanzi": "免费",
           "pinyin": "miǎnfèi",
           "meaningVi": "miễn phí"
+        },
+        {
+          "hanzi": "退货",
+          "pinyin": "tuìhuò",
+          "meaningVi": "trả hàng"
+        },
+        {
+          "hanzi": "退钱",
+          "pinyin": "tuìqián",
+          "meaningVi": "hoàn tiền"
+        },
+        {
+          "hanzi": "价格",
+          "pinyin": "jiàgé",
+          "meaningVi": "giá cả"
+        },
+        {
+          "hanzi": "尺寸",
+          "pinyin": "chǐcùn",
+          "meaningVi": "kích cỡ"
+        },
+        {
+          "hanzi": "试穿",
+          "pinyin": "shìchuān",
+          "meaningVi": "mặc thử"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
         }
       ],
       "examples": [
@@ -817,6 +1725,16 @@
           "hanzi": "要是不合适的话，可以换吗？",
           "pinyin": "Yàoshi bù héshì de huà, kěyǐ huàn ma?",
           "meaningVi": "Nếu không vừa thì có thể đổi không?"
+        },
+        {
+          "hanzi": "这件衣服有点儿小，可以换一件吗？\n可以，请把收据给我看一下。",
+          "pinyin": "Zhè jiàn yīfu yǒudiǎnr xiǎo, kěyǐ huàn yí jiàn ma?\nKěyǐ, qǐng bǎ shōujù gěi wǒ kàn yíxià.",
+          "meaningVi": "A: Áo này hơi nhỏ, đổi cái khác được không?\nB: Được, vui lòng cho tôi xem hóa đơn."
+        },
+        {
+          "hanzi": "如果质量有问题，可以退货吗？\n可以，七天以内带着收据来办理。",
+          "pinyin": "Rúguǒ zhìliàng yǒu wèntí, kěyǐ tuìhuò ma?\nKěyǐ, qī tiān yǐnèi dàizhe shōujù lái bànlǐ.",
+          "meaningVi": "A: Nếu chất lượng có vấn đề, trả hàng được không?\nB: Được, mang hóa đơn đến làm thủ tục trong 7 ngày."
         }
       ],
       "exercises": [
@@ -864,6 +1782,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Nhân viên cần xem gì khi đổi hàng?",
+          "options": [
+            "收据",
+            "天气预报",
+            "照片"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Áo này hơi nhỏ, đổi cái khác được không? B: Được, vui lòng cho tôi xem hóa đơn.",
+          "options": [
+            "B: Được, vui lòng cho tôi xem hóa đơn.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 退钱",
+          "options": [
+            "hoàn tiền",
+            "giá cả",
+            "kích cỡ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "可以，七天以内带着收据来办理。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "如果…可以…用于询问条件；把 + 物品 + 给…表示递交物品",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -874,7 +1837,9 @@
       "titleVi": "Thành phố và tiện ích công cộng",
       "introduction": "Mô tả tiện ích trong thành phố và hỏi thông tin dịch vụ.",
       "grammarNotes": [
-        "离…不远 diễn tả khoảng cách không xa; 附近 có thể làm định ngữ chỉ khu vực."
+        "离…近/远: diễn tả khoảng cách. Ví dụ: 邮局离银行不远。(Bưu điện không xa ngân hàng.)",
+        "往 + phương hướng + động từ: chỉ hướng di chuyển. Ví dụ: 往前走就是超市。(Đi thẳng về phía trước là siêu thị.)",
+        "在…旁边/对面: xác định vị trí. Ví dụ: 银行在邮局旁边。(Ngân hàng ở cạnh bưu điện.)"
       ],
       "vocabulary": [
         {
@@ -901,6 +1866,56 @@
           "hanzi": "方便",
           "pinyin": "fāngbiàn",
           "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "银行",
+          "pinyin": "yínháng",
+          "meaningVi": "ngân hàng"
+        },
+        {
+          "hanzi": "账户",
+          "pinyin": "zhànghù",
+          "meaningVi": "tài khoản"
+        },
+        {
+          "hanzi": "市中心",
+          "pinyin": "shì zhōngxīn",
+          "meaningVi": "trung tâm thành phố"
+        },
+        {
+          "hanzi": "附近",
+          "pinyin": "fùjìn",
+          "meaningVi": "gần đây"
+        },
+        {
+          "hanzi": "办事处",
+          "pinyin": "bànshìchù",
+          "meaningVi": "văn phòng dịch vụ"
+        },
+        {
+          "hanzi": "地址",
+          "pinyin": "dìzhǐ",
+          "meaningVi": "địa chỉ"
+        },
+        {
+          "hanzi": "地图",
+          "pinyin": "dìtú",
+          "meaningVi": "bản đồ"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
         }
       ],
       "examples": [
@@ -913,6 +1928,16 @@
           "hanzi": "这里交通很方便。",
           "pinyin": "Zhèlǐ jiāotōng hěn fāngbiàn.",
           "meaningVi": "Giao thông ở đây rất thuận tiện."
+        },
+        {
+          "hanzi": "请问，附近有银行吗？\n有，往前走五分钟就到了。",
+          "pinyin": "Qǐngwèn, fùjìn yǒu yínháng ma?\nYǒu, wǎng qián zǒu wǔ fēnzhōng jiù dào le.",
+          "meaningVi": "A: Gần đây có ngân hàng không?\nB: Có, đi thẳng 5 phút là tới."
+        },
+        {
+          "hanzi": "我想开一个银行账户，需要带什么？\n请带护照和身份证件。",
+          "pinyin": "Wǒ xiǎng kāi yí ge yínháng zhànghù, xūyào dài shénme?\nQǐng dài hùzhào hé shēnfèn zhèngjiàn.",
+          "meaningVi": "A: Tôi muốn mở tài khoản ngân hàng, cần mang gì?\nB: Vui lòng mang hộ chiếu và giấy tờ tùy thân."
         }
       ],
       "exercises": [
@@ -960,6 +1985,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Mở tài khoản ngân hàng cần hỏi gì?",
+          "options": [
+            "需要带什么？",
+            "天气怎么样？",
+            "你喜欢什么颜色？"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Gần đây có ngân hàng không? B: Có, đi thẳng 5 phút là tới.",
+          "options": [
+            "B: Có, đi thẳng 5 phút là tới.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 市中心",
+          "options": [
+            "trung tâm thành phố",
+            "gần đây",
+            "văn phòng dịch vụ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "请带护照和身份证件。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "往…走表示方向；就…了强调距离不远",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -970,7 +2040,9 @@
       "titleVi": "Giao thông và sự cố",
       "introduction": "Thông báo sự cố giao thông và hỏi cách xử lý.",
       "grammarNotes": [
-        "被字句 giới thiệu đối tượng chịu tác động; 差点儿 + động từ nói suýt xảy ra."
+        "因为…所以…: giải thích nguyên nhân sự cố. Ví dụ: 因为堵车，所以我迟到了。(Vì tắc đường nên tôi đến muộn.)",
+        "差点儿 + động từ: suýt nữa xảy ra việc gì. Ví dụ: 我差点儿忘了带钥匙。(Tôi suýt quên mang chìa khóa.)",
+        "一…就…: ngay khi A thì B xảy ra. Ví dụ: 车一停，我就下车了。(Xe vừa dừng tôi liền xuống.)"
       ],
       "vocabulary": [
         {
@@ -997,6 +2069,56 @@
           "hanzi": "修理",
           "pinyin": "xiūlǐ",
           "meaningVi": "sửa chữa"
+        },
+        {
+          "hanzi": "换乘",
+          "pinyin": "huànchéng",
+          "meaningVi": "chuyển tuyến"
+        },
+        {
+          "hanzi": "交通",
+          "pinyin": "jiāotōng",
+          "meaningVi": "giao thông"
+        },
+        {
+          "hanzi": "交通事故",
+          "pinyin": "jiāotōng shìgù",
+          "meaningVi": "tai nạn giao thông"
+        },
+        {
+          "hanzi": "路口",
+          "pinyin": "lùkǒu",
+          "meaningVi": "ngã đường"
+        },
+        {
+          "hanzi": "安全",
+          "pinyin": "ānquán",
+          "meaningVi": "an toàn"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
         }
       ],
       "examples": [
@@ -1009,6 +2131,16 @@
           "hanzi": "我的自行车被别人拿走了。",
           "pinyin": "Wǒ de zìxíngchē bèi biérén názǒu le.",
           "meaningVi": "Xe đạp của tôi bị người khác lấy mất."
+        },
+        {
+          "hanzi": "不好意思，我可能会晚到十分钟。\n没关系，路上堵车的话注意安全。",
+          "pinyin": "Bù hǎoyìsi, wǒ kěnéng huì wǎn dào shí fēnzhōng.\nMéi guānxi, lùshang dǔchē de huà zhùyì ānquán.",
+          "meaningVi": "A: Xin lỗi, có lẽ tôi đến muộn 10 phút.\nB: Không sao, nếu tắc đường hãy chú ý an toàn."
+        },
+        {
+          "hanzi": "这趟车需要换乘吗？\n不用，坐到最后一站就可以了。",
+          "pinyin": "Zhè tàng chē xūyào huànchéng ma?\nBú yòng, zuò dào zuìhòu yí zhàn jiù kěyǐ le.",
+          "meaningVi": "A: Chuyến xe này cần chuyển tuyến không?\nB: Không cần, ngồi đến ga cuối là được."
         }
       ],
       "exercises": [
@@ -1056,6 +2188,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Muốn báo có thể đến muộn 10 phút, nói thế nào?",
+          "options": [
+            "我可能会晚到十分钟。",
+            "我已经吃了十分钟。",
+            "我需要换一件衣服。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Xin lỗi, có lẽ tôi đến muộn 10 phút. B: Không sao, nếu tắc đường hãy chú ý an toàn.",
+          "options": [
+            "B: Không sao, nếu tắc đường hãy chú ý an toàn.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 堵车",
+          "options": [
+            "tắc đường",
+            "tai nạn giao thông",
+            "ngã đường"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "不用，坐到最后一站就可以了。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "可能…表示推测；如果…的话…提出条件",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1066,7 +2243,9 @@
       "titleVi": "Nhà cửa và sửa chữa",
       "introduction": "Mô tả hỏng hóc trong nhà và nhờ người sửa chữa.",
       "grammarNotes": [
-        "把…弄坏了 nói làm hỏng vật gì; 需要 + danh từ/động từ diễn tả nhu cầu."
+        "把 + đồ vật + động từ + kết quả: nhấn mạnh xử lý đồ vật. Ví dụ: 请把门锁修好。(Hãy sửa khóa cửa cho tốt.)",
+        "需要 + danh từ/động từ: nói điều cần thiết. Ví dụ: 修理厨房需要一些时间。(Sửa bếp cần một chút thời gian.)",
+        "先…再…: sắp xếp thứ tự. Ví dụ: 先关水，再检查水管。(Khóa nước trước rồi kiểm tra ống.)"
       ],
       "vocabulary": [
         {
@@ -1093,6 +2272,56 @@
           "hanzi": "修",
           "pinyin": "xiū",
           "meaningVi": "sửa"
+        },
+        {
+          "hanzi": "修理",
+          "pinyin": "xiūlǐ",
+          "meaningVi": "sửa chữa"
+        },
+        {
+          "hanzi": "热水器",
+          "pinyin": "rèshuǐqì",
+          "meaningVi": "máy nước nóng"
+        },
+        {
+          "hanzi": "房东",
+          "pinyin": "fángdōng",
+          "meaningVi": "chủ nhà"
+        },
+        {
+          "hanzi": "漏水",
+          "pinyin": "lòushuǐ",
+          "meaningVi": "rò nước"
+        },
+        {
+          "hanzi": "电灯",
+          "pinyin": "diàndēng",
+          "meaningVi": "đèn điện"
+        },
+        {
+          "hanzi": "修理工",
+          "pinyin": "xiūlǐgōng",
+          "meaningVi": "thợ sửa chữa"
+        },
+        {
+          "hanzi": "联系",
+          "pinyin": "liánxì",
+          "meaningVi": "liên hệ"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
         }
       ],
       "examples": [
@@ -1105,6 +2334,16 @@
           "hanzi": "我需要找人修一下水管。",
           "pinyin": "Wǒ xūyào zhǎo rén xiū yíxià shuǐguǎn.",
           "meaningVi": "Tôi cần tìm người sửa đường ống nước."
+        },
+        {
+          "hanzi": "家里的热水器坏了，怎么办？\n先联系房东，请他安排人来修理。",
+          "pinyin": "Jiālǐ de rèshuǐqì huài le, zěnme bàn?\nXiān liánxì fángdōng, qǐng tā ānpái rén lái xiūlǐ.",
+          "meaningVi": "A: Máy nước nóng ở nhà hỏng, phải làm sao?\nB: Liên hệ chủ nhà trước, nhờ họ sắp xếp người đến sửa."
+        },
+        {
+          "hanzi": "师傅什么时候能来？\n我问过了，他明天下午可以过来。",
+          "pinyin": "Shīfu shénme shíhou néng lái?\nWǒ wèn guo le, tā míngtiān xiàwǔ kěyǐ guòlái.",
+          "meaningVi": "A: Thợ khi nào đến được?\nB: Tôi hỏi rồi, chiều mai anh ấy có thể qua."
         }
       ],
       "exercises": [
@@ -1152,6 +2391,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Khi máy trong nhà hỏng, bước đầu là gì?",
+          "options": [
+            "先联系房东。",
+            "先去旅行。",
+            "先买新家具。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Máy nước nóng ở nhà hỏng, phải làm sao? B: Liên hệ chủ nhà trước, nhờ họ sắp xếp người đến sửa.",
+          "options": [
+            "B: Liên hệ chủ nhà trước, nhờ họ sắp xếp người đến sửa.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 漏水",
+          "options": [
+            "rò nước",
+            "đèn điện",
+            "nhà bếp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我问过了，他明天下午可以过来。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "先…再…表示处理顺序；能不能…用于询问可能性",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1162,7 +2446,9 @@
       "titleVi": "Công nghệ và liên lạc",
       "introduction": "Trao đổi về điện thoại, Internet và cách liên lạc.",
       "grammarNotes": [
-        "通过 + phương tiện chỉ cách thức; 只要…就… nói điều kiện cần thiết."
+        "用 + công cụ + động từ: nói sử dụng phương tiện nào. Ví dụ: 我用手机联系客户。(Tôi dùng điện thoại liên lạc khách hàng.)",
+        "如果…的话，就…: nêu điều kiện giả định. Ví dụ: 如果网络不好的话，就发短信。(Nếu mạng không tốt thì gửi tin nhắn.)",
+        "除了…以外，还…: bổ sung cách liên lạc. Ví dụ: 除了电话以外，我还用邮件联系他。(Ngoài điện thoại tôi còn liên hệ bằng email.)"
       ],
       "vocabulary": [
         {
@@ -1189,6 +2475,56 @@
           "hanzi": "网站",
           "pinyin": "wǎngzhàn",
           "meaningVi": "trang web"
+        },
+        {
+          "hanzi": "信号",
+          "pinyin": "xìnhào",
+          "meaningVi": "tín hiệu"
+        },
+        {
+          "hanzi": "电子邮件",
+          "pinyin": "diànzǐ yóujiàn",
+          "meaningVi": "email"
+        },
+        {
+          "hanzi": "发送",
+          "pinyin": "fāsòng",
+          "meaningVi": "gửi"
+        },
+        {
+          "hanzi": "回复",
+          "pinyin": "huífù",
+          "meaningVi": "trả lời"
+        },
+        {
+          "hanzi": "下载",
+          "pinyin": "xiàzǎi",
+          "meaningVi": "tải xuống"
+        },
+        {
+          "hanzi": "连接",
+          "pinyin": "liánjiē",
+          "meaningVi": "kết nối"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
         }
       ],
       "examples": [
@@ -1201,6 +2537,16 @@
           "hanzi": "请把密码写下来。",
           "pinyin": "Qǐng bǎ mìmǎ xiě xiàlai.",
           "meaningVi": "Hãy ghi mật khẩu xuống."
+        },
+        {
+          "hanzi": "这里的网络怎么样？\n信号不错，不过需要输入密码。",
+          "pinyin": "Zhèlǐ de wǎngluò zěnmeyàng?\nXìnhào búcuò, búguò xūyào shūrù mìmǎ.",
+          "meaningVi": "A: Mạng ở đây thế nào?\nB: Tín hiệu khá tốt, nhưng cần nhập mật khẩu."
+        },
+        {
+          "hanzi": "我给你发了消息，你看到了吗？\n看到了，我马上回复你。",
+          "pinyin": "Wǒ gěi nǐ fā le xiāoxi, nǐ kàndào le ma?\nKàndào le, wǒ mǎshàng huífù nǐ.",
+          "meaningVi": "A: Tôi gửi tin nhắn rồi, bạn thấy chưa?\nB: Thấy rồi, tôi trả lời ngay."
         }
       ],
       "exercises": [
@@ -1248,6 +2594,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Câu nào nói “tôi sẽ trả lời ngay”?",
+          "options": [
+            "我马上回复你。",
+            "我马上搬家。",
+            "我马上下雨。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Mạng ở đây thế nào? B: Tín hiệu khá tốt, nhưng cần nhập mật khẩu.",
+          "options": [
+            "B: Tín hiệu khá tốt, nhưng cần nhập mật khẩu.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 电子邮件",
+          "options": [
+            "email",
+            "gửi",
+            "trả lời"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "看到了，我马上回复你。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "给 + 人 + 发消息表示给某人发信息；不过用于转折",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1258,7 +2649,9 @@
       "titleVi": "Sự kiện và hoạt động văn hóa",
       "introduction": "Nói về buổi biểu diễn, lễ hội và hoạt động cộng đồng.",
       "grammarNotes": [
-        "除了…以外，还… bổ sung; 一共 + số lượng nêu tổng số."
+        "为了…: nêu mục đích. Ví dụ: 为了了解传统文化，我们去博物馆。(Để tìm hiểu văn hóa truyền thống, chúng tôi đi bảo tàng.)",
+        "不但…而且…: không những…mà còn… Ví dụ: 节目不但有意思，而且很热闹。(Chương trình không những thú vị mà còn náo nhiệt.)",
+        "一边…一边…: hai hoạt động diễn ra đồng thời. Ví dụ: 大家一边吃饭，一边看表演。(Mọi người vừa ăn vừa xem biểu diễn.)"
       ],
       "vocabulary": [
         {
@@ -1285,6 +2678,56 @@
           "hanzi": "观众",
           "pinyin": "guānzhòng",
           "meaningVi": "khán giả"
+        },
+        {
+          "hanzi": "门票",
+          "pinyin": "ménpiào",
+          "meaningVi": "vé vào cửa"
+        },
+        {
+          "hanzi": "活动",
+          "pinyin": "huódòng",
+          "meaningVi": "hoạt động"
+        },
+        {
+          "hanzi": "邀请",
+          "pinyin": "yāoqǐng",
+          "meaningVi": "mời"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
         }
       ],
       "examples": [
@@ -1297,6 +2740,16 @@
           "hanzi": "广场上来了很多观众。",
           "pinyin": "Guǎngchǎng shàng lái le hěn duō guānzhòng.",
           "meaningVi": "Rất nhiều khán giả đã đến quảng trường."
+        },
+        {
+          "hanzi": "周末有一个文化活动，你想参加吗？\n想啊，门票在哪里买？",
+          "pinyin": "Zhōumò yǒu yí ge wénhuà huódòng, nǐ xiǎng cānjiā ma?\nXiǎng a, ménpiào zài nǎr mǎi?",
+          "meaningVi": "A: Cuối tuần có hoạt động văn hóa, bạn muốn tham gia không?\nB: Có, mua vé ở đâu?"
+        },
+        {
+          "hanzi": "听说那个表演很有名。\n是的，每年都有很多人来看。",
+          "pinyin": "Tīngshuō nàge biǎoyǎn hěn yǒumíng.\nShì de, měi nián dōu yǒu hěn duō rén lái kàn.",
+          "meaningVi": "A: Nghe nói buổi biểu diễn nổi tiếng.\nB: Đúng vậy, năm nào cũng có nhiều người đến xem."
         }
       ],
       "exercises": [
@@ -1344,6 +2797,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Muốn hỏi nơi mua vé, câu nào đúng?",
+          "options": [
+            "门票在哪里买？",
+            "表演几点吃？",
+            "参加怎么天气？"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Cuối tuần có hoạt động văn hóa, bạn muốn tham gia không? B: Có, mua vé ở đâu?",
+          "options": [
+            "B: Có, mua vé ở đâu?",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 活动",
+          "options": [
+            "hoạt động",
+            "mời",
+            "chương trình"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "是的，每年都有很多人来看。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "听说…用于转述听到的信息；每年都…表示重复发生的活动",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1354,7 +2852,9 @@
       "titleVi": "Miêu tả tính cách và ngoại hình",
       "introduction": "Mô tả con người bằng đặc điểm và cách ứng xử.",
       "grammarNotes": [
-        "看起来 + tính từ diễn tả ấn tượng; 对别人友好 diễn tả thái độ."
+        "又…又…: kết hợp hai đặc điểm. Ví dụ: 她又聪明又有耐心。(Cô ấy vừa thông minh vừa kiên nhẫn.)",
+        "虽然…但是…: dù…nhưng… Ví dụ: 他虽然很内向，但是很热情。(Dù hướng nội nhưng anh ấy rất nhiệt tình.)",
+        "跟…不一样: diễn tả sự khác biệt. Ví dụ: 我的性格跟姐姐不一样。(Tính cách tôi khác chị gái.)"
       ],
       "vocabulary": [
         {
@@ -1381,6 +2881,56 @@
           "hanzi": "耐心",
           "pinyin": "nàixīn",
           "meaningVi": "kiên nhẫn"
+        },
+        {
+          "hanzi": "外向",
+          "pinyin": "wàixiàng",
+          "meaningVi": "hướng ngoại"
+        },
+        {
+          "hanzi": "外表",
+          "pinyin": "wàibiǎo",
+          "meaningVi": "vẻ ngoài"
+        },
+        {
+          "hanzi": "相处",
+          "pinyin": "xiāngchǔ",
+          "meaningVi": "hòa hợp, chung sống"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
         }
       ],
       "examples": [
@@ -1393,6 +2943,16 @@
           "hanzi": "老师对学生很有耐心。",
           "pinyin": "Lǎoshī duì xuésheng hěn yǒu nàixīn.",
           "meaningVi": "Giáo viên rất kiên nhẫn với học sinh."
+        },
+        {
+          "hanzi": "你觉得新同事怎么样？\n他很认真，也很容易相处。",
+          "pinyin": "Nǐ juéde xīn tóngshì zěnmeyàng?\nTā hěn rènzhēn, yě hěn róngyì xiāngchǔ.",
+          "meaningVi": "A: Bạn thấy đồng nghiệp mới thế nào?\nB: Anh ấy nghiêm túc và dễ hòa đồng."
+        },
+        {
+          "hanzi": "她平时很安静，但是跟朋友在一起时很爱说话。\n原来她也很外向啊。",
+          "pinyin": "Tā píngshí hěn ānjìng, dànshì gēn péngyou zài yìqǐ shí hěn ài shuōhuà.\nYuánlái tā yě hěn wàixiàng a.",
+          "meaningVi": "A: Bình thường cô ấy trầm, nhưng với bạn bè lại nói nhiều.\nB: Hóa ra cô ấy cũng hướng ngoại."
         }
       ],
       "exercises": [
@@ -1440,6 +3000,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "“Dễ hòa đồng” nói thế nào?",
+          "options": [
+            "容易相处",
+            "容易下雨",
+            "容易迟到"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Bạn thấy đồng nghiệp mới thế nào? B: Anh ấy nghiêm túc và dễ hòa đồng.",
+          "options": [
+            "B: Anh ấy nghiêm túc và dễ hòa đồng.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 外表",
+          "options": [
+            "vẻ ngoài",
+            "nhiệt tình",
+            "kiên nhẫn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "原来她也很外向啊。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "平时…但是…用于对比日常表现和特定场景；容易 + 动词表示做某事不困难",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1450,7 +3055,9 @@
       "titleVi": "Cảm xúc và giải quyết vấn đề",
       "introduction": "Nói rõ nguyên nhân cảm xúc và đề xuất cách xử lý.",
       "grammarNotes": [
-        "让 + người + động từ diễn tả khiến ai làm gì; 只好 diễn tả đành phải."
+        "先…再…: nêu thứ tự giải quyết vấn đề. Ví dụ: 我们先找原因，再想办法。(Chúng ta tìm nguyên nhân trước rồi nghĩ cách.)",
+        "只要…就…: chỉ cần A thì sẽ B. Ví dụ: 只要沟通，就能解决问题。(Chỉ cần giao tiếp là có thể giải quyết vấn đề.)",
+        "不是…而是…: đính chính, không phải A mà là B. Ví dụ: 他不是生气，而是有点儿担心。(Anh ấy không tức giận mà chỉ hơi lo.)"
       ],
       "vocabulary": [
         {
@@ -1477,6 +3084,56 @@
           "hanzi": "办法",
           "pinyin": "bànfǎ",
           "meaningVi": "cách / biện pháp"
+        },
+        {
+          "hanzi": "担心",
+          "pinyin": "dānxīn",
+          "meaningVi": "lo lắng"
+        },
+        {
+          "hanzi": "冷静",
+          "pinyin": "lěngjìng",
+          "meaningVi": "bình tĩnh"
+        },
+        {
+          "hanzi": "误会",
+          "pinyin": "wùhuì",
+          "meaningVi": "hiểu lầm"
+        },
+        {
+          "hanzi": "解释",
+          "pinyin": "jiěshì",
+          "meaningVi": "giải thích"
+        },
+        {
+          "hanzi": "原因",
+          "pinyin": "yuányīn",
+          "meaningVi": "nguyên nhân"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
         }
       ],
       "examples": [
@@ -1489,6 +3146,16 @@
           "hanzi": "这个问题终于解决了。",
           "pinyin": "Zhège wèntí zhōngyú jiějué le.",
           "meaningVi": "Vấn đề này cuối cùng cũng được giải quyết."
+        },
+        {
+          "hanzi": "别着急，我们一起想办法。\n谢谢你，我现在没那么担心了。",
+          "pinyin": "Bié zháojí, wǒmen yìqǐ xiǎng bànfǎ.\nXièxie nǐ, wǒ xiànzài méi nàme dānxīn le.",
+          "meaningVi": "A: Đừng sốt ruột, chúng ta cùng nghĩ cách.\nB: Cảm ơn, giờ tôi bớt lo rồi."
+        },
+        {
+          "hanzi": "问题解决了吗？\n解决了，终于找到合适的办法了。",
+          "pinyin": "Wèntí jiějué le ma?\nJiějué le, zhōngyú zhǎodào héshì de bànfǎ le.",
+          "meaningVi": "A: Vấn đề giải quyết chưa?\nB: Rồi, cuối cùng tìm được cách phù hợp."
         }
       ],
       "exercises": [
@@ -1536,6 +3203,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Câu nào dùng để trấn an người khác?",
+          "options": [
+            "别着急，我们一起想办法。",
+            "你应该马上迟到。",
+            "我不想解决天气。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Đừng sốt ruột, chúng ta cùng nghĩ cách. B: Cảm ơn, giờ tôi bớt lo rồi.",
+          "options": [
+            "B: Cảm ơn, giờ tôi bớt lo rồi.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 放心",
+          "options": [
+            "yên tâm",
+            "sốt ruột",
+            "giận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "解决了，终于找到合适的办法了。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "别 + 动词用于劝阻；没那么…表示程度降低；终于强调经过努力后实现结果",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1546,7 +3258,9 @@
       "titleVi": "Môi trường và tiết kiệm",
       "introduction": "Nói về bảo vệ môi trường và thói quen tiết kiệm tài nguyên.",
       "grammarNotes": [
-        "为了 + mục đích; 越…越… diễn tả mức độ thay đổi tương ứng."
+        "为了…: nêu mục đích. Ví dụ: 为了保护环境，我们少用塑料袋。(Để bảo vệ môi trường, chúng ta dùng ít túi nhựa.)",
+        "应该/不应该 + động từ: nói nên/không nên làm gì. Ví dụ: 我们应该节约用水。(Chúng ta nên tiết kiệm nước.)",
+        "越来越…: diễn tả mức độ thay đổi. Ví dụ: 空气越来越干净了。(Không khí ngày càng sạch.)"
       ],
       "vocabulary": [
         {
@@ -1573,6 +3287,56 @@
           "hanzi": "污染",
           "pinyin": "wūrǎn",
           "meaningVi": "ô nhiễm"
+        },
+        {
+          "hanzi": "塑料袋",
+          "pinyin": "sùliàodài",
+          "meaningVi": "túi nhựa"
+        },
+        {
+          "hanzi": "垃圾分类",
+          "pinyin": "lājī fēnlèi",
+          "meaningVi": "phân loại rác"
+        },
+        {
+          "hanzi": "节约用水",
+          "pinyin": "jiéyuē yòngshuǐ",
+          "meaningVi": "tiết kiệm nước"
+        },
+        {
+          "hanzi": "减少",
+          "pinyin": "jiǎnshǎo",
+          "meaningVi": "giảm bớt"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
         }
       ],
       "examples": [
@@ -1585,6 +3349,16 @@
           "hanzi": "水越干净，生活越健康。",
           "pinyin": "Shuǐ yuè gānjìng, shēnghuó yuè jiànkāng.",
           "meaningVi": "Nước càng sạch thì cuộc sống càng khỏe mạnh."
+        },
+        {
+          "hanzi": "你们家怎么节约用水？\n洗菜的水还可以用来浇花。",
+          "pinyin": "Nǐmen jiā zěnme jiéyuē yòng shuǐ?\nXǐ cài de shuǐ hái kěyǐ yòng lái jiāo huā.",
+          "meaningVi": "A: Nhà bạn tiết kiệm nước thế nào?\nB: Nước rửa rau còn dùng tưới hoa được."
+        },
+        {
+          "hanzi": "我们应该保护环境，少用塑料袋。\n对，买东西时可以自己带袋子。",
+          "pinyin": "Wǒmen yīnggāi bǎohù huánjìng, shǎo yòng sùliào dài.\nDuì, mǎi dōngxi shí kěyǐ zìjǐ dài dàizi.",
+          "meaningVi": "A: Nên bảo vệ môi trường, ít dùng túi nhựa.\nB: Đúng, khi mua đồ có thể tự mang túi."
         }
       ],
       "exercises": [
@@ -1632,6 +3406,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Câu nào khuyên bảo vệ môi trường?",
+          "options": [
+            "我们应该少用塑料袋。",
+            "我们应该浪费水。",
+            "我们应该把垃圾放在河里。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Nhà bạn tiết kiệm nước thế nào? B: Nước rửa rau còn dùng tưới hoa được.",
+          "options": [
+            "B: Nước rửa rau còn dùng tưới hoa được.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 污染",
+          "options": [
+            "ô nhiễm",
+            "túi nhựa",
+            "phân loại rác"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "对，买东西时可以自己带袋子。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "应该 + 动词表示建议或义务；用来 + 动词表示用途",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1642,7 +3461,9 @@
       "titleVi": "Kế hoạch học và nghề nghiệp",
       "introduction": "Nói về mục tiêu dài hạn và lựa chọn nghề nghiệp.",
       "grammarNotes": [
-        "为了…而… nêu mục đích; 不但…而且… diễn tả hai ý tăng tiến."
+        "对…有兴趣: có hứng thú với lĩnh vực. Ví dụ: 我对设计很有兴趣。(Tôi rất hứng thú với thiết kế.)",
+        "如果…就…: nêu điều kiện và kết quả. Ví dụ: 如果努力准备，就有机会通过面试。(Nếu chuẩn bị chăm chỉ thì có cơ hội qua phỏng vấn.)",
+        "为了…要…: kết nối mục tiêu với hành động. Ví dụ: 为了提高能力，我要积累经验。(Để nâng cao năng lực, tôi cần tích lũy kinh nghiệm.)"
       ],
       "vocabulary": [
         {
@@ -1669,6 +3490,56 @@
           "hanzi": "成功",
           "pinyin": "chénggōng",
           "meaningVi": "thành công"
+        },
+        {
+          "hanzi": "面试",
+          "pinyin": "miànshì",
+          "meaningVi": "phỏng vấn"
+        },
+        {
+          "hanzi": "经验",
+          "pinyin": "jīngyàn",
+          "meaningVi": "kinh nghiệm"
+        },
+        {
+          "hanzi": "继续",
+          "pinyin": "jìxù",
+          "meaningVi": "tiếp tục"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "帮助",
+          "pinyin": "bāngzhù",
+          "meaningVi": "giúp đỡ"
         }
       ],
       "examples": [
@@ -1681,6 +3552,16 @@
           "hanzi": "他不但工作认真，而且很有经验。",
           "pinyin": "Tā búdàn gōngzuò rènzhēn, érqiě hěn yǒu jīngyàn.",
           "meaningVi": "Anh ấy không chỉ làm việc nghiêm túc mà còn rất có kinh nghiệm."
+        },
+        {
+          "hanzi": "你准备好面试了吗？\n我练习了自我介绍，也整理了以前的工作经验。",
+          "pinyin": "Nǐ zhǔnbèi hǎo miànshì le ma?\nWǒ liànxí le zìwǒ jièshào, yě zhěnglǐ le yǐqián de gōngzuò jīngyàn.",
+          "meaningVi": "A: Bạn chuẩn bị phỏng vấn xong chưa?\nB: Tôi luyện giới thiệu bản thân và tổng hợp kinh nghiệm làm việc."
+        },
+        {
+          "hanzi": "如果有机会，你想做什么工作？\n我想找一份能继续学习的工作。",
+          "pinyin": "Rúguǒ yǒu jīhuì, nǐ xiǎng zuò shénme gōngzuò?\nWǒ xiǎng zhǎo yí fèn néng jìxù xuéxí de gōngzuò.",
+          "meaningVi": "A: Nếu có cơ hội, bạn muốn làm công việc gì?\nB: Tôi muốn tìm công việc có thể tiếp tục học hỏi."
         }
       ],
       "exercises": [
@@ -1728,6 +3609,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "“Tôi đã luyện giới thiệu bản thân” là câu nào?",
+          "options": [
+            "我练习了自我介绍。",
+            "我准备了天气预报。",
+            "我面试了公寓。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Bạn chuẩn bị phỏng vấn xong chưa? B: Tôi luyện giới thiệu bản thân và tổng hợp kinh nghiệm làm việc.",
+          "options": [
+            "B: Tôi luyện giới thiệu bản thân và tổng hợp kinh nghiệm làm việc.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 目标",
+          "options": [
+            "mục tiêu",
+            "lựa chọn",
+            "nỗ lực"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我想找一份能继续学习的工作。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "如果…就…表示条件和结果；一份 + 工作是常见搭配",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1738,7 +3664,9 @@
       "titleVi": "Ôn tập giao tiếp HSK 3",
       "introduction": "Tổng hợp kể chuyện, giải thích nguyên nhân, so sánh và nêu kế hoạch.",
       "grammarNotes": [
-        "Ôn tập liên kết câu: 虽然…但是…, 如果…就…, 一边…一边… và 把/被字句."
+        "因为…所以…: liên kết nguyên nhân và kết quả. Ví dụ: 因为下雨，所以活动改到室内。(Vì mưa nên hoạt động chuyển vào trong nhà.)",
+        "虽然…但是…: nêu ý tương phản. Ví dụ: 虽然路很远，但是风景很美。(Dù đường xa nhưng phong cảnh rất đẹp.)",
+        "不但…而且…: bổ sung thông tin nhấn mạnh. Ví dụ: 这家店不但便宜，而且服务很好。(Cửa hàng này không những rẻ mà phục vụ còn tốt.)"
       ],
       "vocabulary": [
         {
@@ -1765,6 +3693,56 @@
           "hanzi": "继续",
           "pinyin": "jìxù",
           "meaningVi": "tiếp tục"
+        },
+        {
+          "hanzi": "意见",
+          "pinyin": "yìjiàn",
+          "meaningVi": "ý kiến"
+        },
+        {
+          "hanzi": "同意",
+          "pinyin": "tóngyì",
+          "meaningVi": "đồng ý"
+        },
+        {
+          "hanzi": "理由",
+          "pinyin": "lǐyóu",
+          "meaningVi": "lý do"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "结果",
+          "pinyin": "jiéguǒ",
+          "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "影响",
+          "pinyin": "yǐngxiǎng",
+          "meaningVi": "ảnh hưởng"
         }
       ],
       "examples": [
@@ -1777,6 +3755,16 @@
           "hanzi": "虽然有困难，但是我们会继续努力。",
           "pinyin": "Suīrán yǒu kùnnan, dànshì wǒmen huì jìxù nǔlì.",
           "meaningVi": "Dù có khó khăn, chúng tôi vẫn sẽ tiếp tục cố gắng."
+        },
+        {
+          "hanzi": "你觉得我们应该坐火车还是坐飞机？\n我觉得坐火车更方便，因为不用提前去机场。",
+          "pinyin": "Nǐ juéde wǒmen yīnggāi zuò huǒchē háishi zuò fēijī?\nWǒ juéde zuò huǒchē gèng fāngbiàn, yīnwèi bú yòng tíqián qù jīchǎng.",
+          "meaningVi": "A: Nên đi tàu hay máy bay?\nB: Tôi nghĩ đi tàu tiện hơn vì không cần đến sân bay sớm."
+        },
+        {
+          "hanzi": "我同意你的意见，不过还有一个问题。\n你说吧，我们一起决定。",
+          "pinyin": "Wǒ tóngyì nǐ de yìjiàn, búguò hái yǒu yí ge wèntí.\nNǐ shuō ba, wǒmen yìqǐ juédìng.",
+          "meaningVi": "A: Tôi đồng ý ý kiến của bạn, nhưng còn một vấn đề.\nB: Bạn cứ nói, chúng ta cùng quyết định."
         }
       ],
       "exercises": [
@@ -1824,6 +3812,51 @@
             "Câu hỏi lựa chọn đơn giản"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Cấu trúc nào giúp nêu ý kiến kèm lý do?",
+          "options": [
+            "我觉得…因为…",
+            "一边…一边…",
+            "从来不…"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Nên đi tàu hay máy bay? B: Tôi nghĩ đi tàu tiện hơn vì không cần đến sân bay sớm.",
+          "options": [
+            "B: Tôi nghĩ đi tàu tiện hơn vì không cần đến sân bay sớm.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 表达",
+          "options": [
+            "diễn đạt",
+            "trao đổi",
+            "rõ ràng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "你说吧，我们一起决定。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "我觉得…因为…用于表达观点和理由；不过用于补充或提出不同意见",
+            "正在下雨。",
+            "我喜欢苹果。"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1834,7 +3867,9 @@
       "titleVi": "Họp nhóm và đưa ra quyết định",
       "introduction": "Tham gia thảo luận, nêu ý kiến và thống nhất quyết định trong nhóm.",
       "grammarNotes": [
-        "先…再… sắp xếp trình tự; 对…有意见 diễn tả có ý kiến về một việc; 决定 + động từ nêu quyết định làm gì."
+        "首先…其次…最后…: sắp xếp các ý/bước. Ví dụ: 首先说明问题，其次提出建议，最后做决定。(Đầu tiên nêu vấn đề, tiếp theo đề xuất, cuối cùng quyết định.)",
+        "对…来说: nêu góc nhìn của ai. Ví dụ: 对我来说，时间很重要。(Đối với tôi, thời gian rất quan trọng.)",
+        "如果…就…: đưa ra điều kiện và kết quả. Ví dụ: 如果大家都同意，我们就开始。(Nếu mọi người đều đồng ý thì chúng ta bắt đầu.)"
       ],
       "vocabulary": [
         {
@@ -1861,6 +3896,56 @@
           "hanzi": "决定",
           "pinyin": "juédìng",
           "meaningVi": "quyết định"
+        },
+        {
+          "hanzi": "首先",
+          "pinyin": "shǒuxiān",
+          "meaningVi": "trước tiên"
+        },
+        {
+          "hanzi": "其次",
+          "pinyin": "qícì",
+          "meaningVi": "tiếp theo"
+        },
+        {
+          "hanzi": "最后",
+          "pinyin": "zuìhòu",
+          "meaningVi": "cuối cùng"
+        },
+        {
+          "hanzi": "分工",
+          "pinyin": "fēngōng",
+          "meaningVi": "phân công"
+        },
+        {
+          "hanzi": "资料",
+          "pinyin": "zīliào",
+          "meaningVi": "tài liệu"
+        },
+        {
+          "hanzi": "需要",
+          "pinyin": "xūyào",
+          "meaningVi": "cần"
+        },
+        {
+          "hanzi": "准备",
+          "pinyin": "zhǔnbèi",
+          "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "方便",
+          "pinyin": "fāngbiàn",
+          "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "计划",
+          "pinyin": "jìhuà",
+          "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "选择",
+          "pinyin": "xuǎnzé",
+          "meaningVi": "lựa chọn"
         }
       ],
       "examples": [
@@ -1873,6 +3958,16 @@
           "hanzi": "大家都同意这个意见。",
           "pinyin": "Dàjiā dōu tóngyì zhège yìjiàn.",
           "meaningVi": "Mọi người đều đồng ý với ý kiến này."
+        },
+        {
+          "hanzi": "我们怎么准备这次小组报告？\n首先分工，其次找资料，最后一起练习。",
+          "pinyin": "Wǒmen zěnme zhǔnbèi zhè cì xiǎozǔ bàogào?\nShǒuxiān fēngōng, qícì zhǎo zīliào, zuìhòu yìqǐ liànxí.",
+          "meaningVi": "A: Chuẩn bị báo cáo nhóm thế nào?\nB: Trước tiên phân công, tiếp theo tìm tài liệu, cuối cùng cùng luyện tập."
+        },
+        {
+          "hanzi": "你同意这个计划吗？\n我基本同意，我们再确认一下时间吧。",
+          "pinyin": "Nǐ tóngyì zhège jìhuà ma?\nWǒ jīběn tóngyì, wǒmen zài quèrèn yíxià shíjiān ba.",
+          "meaningVi": "A: Bạn đồng ý kế hoạch không?\nB: Về cơ bản đồng ý, chúng ta xác nhận lại thời gian nhé."
         }
       ],
       "exercises": [
@@ -1918,6 +4013,51 @@
             "Sắp xếp trình tự hành động",
             "So sánh hai sự vật",
             "Diễn tả việc chưa từng xảy ra"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Từ nào dùng để mở đầu các bước?",
+          "options": [
+            "首先",
+            "终于",
+            "突然"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Đọc hội thoại và chọn ý đúng: A: Chuẩn bị báo cáo nhóm thế nào? B: Trước tiên phân công, tiếp theo tìm tài liệu, cuối cùng cùng luyện tập.",
+          "options": [
+            "B: Trước tiên phân công, tiếp theo tìm tài liệu, cuối cùng cùng luyện tập.",
+            "Người nói đang hỏi đường đến sân bay.",
+            "Người nói đang gọi món ăn."
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của từ trọng tâm: 讨论",
+          "options": [
+            "thảo luận",
+            "cuộc họp",
+            "quyết định"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn câu phù hợp để phản hồi trong hội thoại của bài.",
+          "options": [
+            "我基本同意，我们再确认一下时间吧。",
+            "我昨天买了一本书。",
+            "今天是星期二。"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn cấu trúc được dùng trong phần giải thích ngữ pháp.",
+          "options": [
+            "首先…其次…最后…用于组织步骤；基本上表示大体同意但仍可能有细节需要确认",
+            "正在下雨。",
+            "我喜欢苹果。"
           ],
           "answerIndex": 0
         }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -37,7 +38,7 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
     final prefs = await SharedPreferences.getInstance();
     if (!mounted) return;
     setState(() {
-      _completed = (prefs.getStringList(_bjtProgressKey) ?? <String>{}.toList()).toSet();
+      _completed = (prefs.getStringList(_bjtProgressKey) ?? <String>[]).toSet();
     });
   }
 
@@ -225,8 +226,7 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
   void initState() {
     super.initState();
     _completed = widget.initiallyCompleted;
-    _tts.setLanguage('ja-JP');
-    _tts.setSpeechRate(0.88);
+    unawaited(_configureTts());
   }
 
   @override
@@ -235,9 +235,24 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
     super.dispose();
   }
 
+  Future<void> _configureTts() async {
+    try {
+      await _tts.setLanguage('ja-JP');
+      await _tts.setSpeechRate(0.88);
+    } catch (_) {
+      // Text-to-speech may be unavailable in widget tests or unsupported browsers.
+    }
+  }
+
   Future<void> _speak(String text) async {
-    await _tts.stop();
-    await _tts.speak(text);
+    try {
+      await _tts.stop();
+      await _tts.speak(text);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Thiết bị hiện chưa hỗ trợ phát âm tiếng Nhật.')));
+      }
+    }
   }
 
   Future<void> _submit() async {

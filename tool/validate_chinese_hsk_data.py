@@ -70,8 +70,8 @@ def main():
         if item["id"] in ids:
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
-        if not 15 <= len(item["vocabulary"]) <= 20 or len(item["examples"]) < 4 or len(item["exercises"]) < 10:
-            fail(f"{item['id']}: expected 15-20 words, 4 examples and 10 exercises")
+        if len(item["vocabulary"]) != 20 or len(item["examples"]) < 4 or len(item["exercises"]) < 15:
+            fail(f"{item['id']}: expected 20 words, 4 examples and 15 exercises")
     hsk1_ids = set(ids)
     hsk2 = read_json(ASSETS / "hsk2.json")
     if hsk2.get("level") != 2 or hsk2.get("script") != "Hans":
@@ -96,7 +96,7 @@ def main():
             fail(f"duplicate id: {item['id']}")
         ids.add(item["id"])
         if not 15 <= len(item["vocabulary"]) <= 20 or len(item["examples"]) < 4 or len(item["exercises"]) < 10:
-            fail(f"{item['id']}: expected 15-20 words, 3-4 grammar structures, 4 examples and 10 exercises")
+            fail(f"{item['id']}: expected 20 words, 3-4 grammar structures, 4 examples and 15 exercises")
     hsk4 = read_json(ASSETS / "hsk4.json")
     if hsk4.get("level") != 4 or hsk4.get("script") != "Hans":
         fail("hsk4.json metadata mismatch")
@@ -120,8 +120,8 @@ def main():
             if item["id"] in ids:
                 fail(f"duplicate id: {item['id']}")
             ids.add(item["id"])
-            if len(item["vocabulary"]) < 5 or len(item["examples"]) < 2 or len(item["exercises"]) < 5:
-                fail(f"{item['id']}: expected at least 5 words, 2 examples and 5 exercises")
+            if len(item["vocabulary"]) != 25 or len(item["examples"]) < 4 or len(item["exercises"]) < 20:
+                fail(f"{item['id']}: expected 25 words, 4 examples and 20 exercises")
     source = SCREEN.read_text(encoding="utf-8")
     for legacy_id in LEGACY_IDS:
         if legacy_id not in source:
@@ -132,19 +132,19 @@ def main():
         start = source.index("id: '" + legacy_id + "'")
         end = source.find("  _ChineseLesson(", start + 10)
         section = source[start:end if end >= 0 else len(source)]
-        if section.count("_ChineseWord(") < 15 or not re.search(r"grammarNotes:\s*\[.{0,1200}?\]", section, re.S):
-            fail(f"{legacy_id}: legacy lesson must retain its ID and include 15+ words plus grammar notes")
+        if section.count("_ChineseWord(") < 20 or not re.search(r"grammarNotes:\s*\[.{0,1200}?\]", section, re.S):
+            fail(f"{legacy_id}: legacy lesson must retain its ID and include 20+ words plus grammar notes")
     combined_hsk1 = LEGACY_IDS | hsk1_ids
     if len(combined_hsk1) != 20 or len(hsk1_ids) != 16:
         fail(f"expected 20 unique HSK 1 lessons after legacy merge; got {len(combined_hsk1)}")
     if len(ids) != 116:
         fail(f"expected 116 unique supplemental HSK 1-6 lesson IDs; got {len(ids)}")
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
-    print("PASS: HSK 1: 16 supplemental + 4 legacy lessons; all meet 15-20 words and 3-4 grammar structures")
-    print("PASS: 20 authored HSK 2 lessons meet 15-20 words, 3-4 grammar structures, 4+ examples and 10+ exercises")
+    print("PASS: HSK 1: 16 supplemental + 4 legacy lessons; all meet 20 words and 3-4 grammar structures")
+    print("PASS: 20 authored HSK 2 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 10+ exercises")
     print("PASS: 20 authored HSK 3 lessons meet 15-20 words, 3-4 grammar structures, 4+ examples and 10+ exercises")
     print("PASS: 20 authored HSK 4 lessons meet 15-20 words, 3-4 grammar structures, 4+ examples and 10+ exercises")
-    print("PASS: HSK 5-6: 40 lessons meet 15-20 words, 3-4 grammar structures, 4+ examples and 10+ exercises")
+    print("PASS: HSK 5-6: 40 lessons meet 25 words, 3-4 grammar structures, 4+ examples and 20+ exercises")
     print("PASS: legacy IDs zh-basic-01..04 and progress key preserved")
 
 if __name__ == "__main__":

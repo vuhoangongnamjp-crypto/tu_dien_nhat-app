@@ -89,6 +89,31 @@
           "hanzi": "准备",
           "pinyin": "zhǔnbèi",
           "meaningVi": "chuẩn bị"
+        },
+        {
+          "hanzi": "顺利",
+          "pinyin": "shùnlì",
+          "meaningVi": "thuận lợi"
+        },
+        {
+          "hanzi": "及时",
+          "pinyin": "jíshí",
+          "meaningVi": "kịp thời"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "负责",
+          "pinyin": "fùzé",
+          "meaningVi": "chịu trách nhiệm"
         }
       ],
       "examples": [
@@ -203,6 +228,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 顺利.",
+          "options": [
+            "thuận lợi",
+            "chuyển nhà",
+            "tiền thuê nhà"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 及时.",
+          "options": [
+            "đồ nội thất",
+            "vận chuyển đồ",
+            "kịp thời"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适应.",
+          "options": [
+            "thang máy",
+            "thích nghi",
+            "tiền đặt cọc"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 安排.",
+          "options": [
+            "sắp xếp",
+            "cửa hàng nội thất",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 负责.",
+          "options": [
+            "phòng",
+            "thích nghi",
+            "chịu trách nhiệm"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -292,6 +362,31 @@
           "hanzi": "结果",
           "pinyin": "jiéguǒ",
           "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "负责",
+          "pinyin": "fùzé",
+          "meaningVi": "chịu trách nhiệm"
+        },
+        {
+          "hanzi": "提供",
+          "pinyin": "tígōng",
+          "meaningVi": "cung cấp"
+        },
+        {
+          "hanzi": "保持",
+          "pinyin": "bǎochí",
+          "meaningVi": "duy trì"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
         }
       ],
       "examples": [
@@ -406,6 +501,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适应.",
+          "options": [
+            "sắp xếp",
+            "đồng hồ báo thức",
+            "thích nghi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 负责.",
+          "options": [
+            "nghỉ ngơi",
+            "chịu trách nhiệm",
+            "hình thành (thói quen)"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 提供.",
+          "options": [
+            "cung cấp",
+            "lịch trình",
+            "thuận tiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 保持.",
+          "options": [
+            "cần",
+            "thích nghi",
+            "duy trì"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 改善.",
+          "options": [
+            "duy trì",
+            "cải thiện",
+            "lựa chọn"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -495,6 +635,31 @@
           "hanzi": "结果",
           "pinyin": "jiéguǒ",
           "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "暴雨",
+          "pinyin": "bàoyǔ",
+          "meaningVi": "mưa lớn"
+        },
+        {
+          "hanzi": "季节",
+          "pinyin": "jìjié",
+          "meaningVi": "mùa"
+        },
+        {
+          "hanzi": "气候",
+          "pinyin": "qìhòu",
+          "meaningVi": "khí hậu"
+        },
+        {
+          "hanzi": "污染",
+          "pinyin": "wūrǎn",
+          "meaningVi": "ô nhiễm"
+        },
+        {
+          "hanzi": "资源",
+          "pinyin": "zīyuán",
+          "meaningVi": "tài nguyên"
         }
       ],
       "examples": [
@@ -609,6 +774,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 暴雨.",
+          "options": [
+            "thời tiết",
+            "mưa lớn",
+            "có gió"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 季节.",
+          "options": [
+            "mùa",
+            "mang ô",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 气候.",
+          "options": [
+            "ấm áp",
+            "lựa chọn",
+            "khí hậu"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 污染.",
+          "options": [
+            "mùa",
+            "ô nhiễm",
+            "thuận tiện"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 资源.",
+          "options": [
+            "tài nguyên",
+            "kết quả",
+            "dự báo thời tiết"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -698,6 +908,31 @@
           "hanzi": "结果",
           "pinyin": "jiéguǒ",
           "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "词典",
+          "pinyin": "cídiǎn",
+          "meaningVi": "từ điển"
+        },
+        {
+          "hanzi": "发音",
+          "pinyin": "fāyīn",
+          "meaningVi": "phát âm"
+        },
+        {
+          "hanzi": "语法",
+          "pinyin": "yǔfǎ",
+          "meaningVi": "ngữ pháp"
+        },
+        {
+          "hanzi": "笔记",
+          "pinyin": "bǐjì",
+          "meaningVi": "ghi chép"
+        },
+        {
+          "hanzi": "课程",
+          "pinyin": "kèchéng",
+          "meaningVi": "khóa học"
         }
       ],
       "examples": [
@@ -812,6 +1047,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 词典.",
+          "options": [
+            "từ điển",
+            "ôn tập",
+            "nghiêm túc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 发音.",
+          "options": [
+            "từ mới",
+            "thuận tiện",
+            "phát âm"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 语法.",
+          "options": [
+            "kết quả",
+            "ngữ pháp",
+            "cần"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 笔记.",
+          "options": [
+            "ghi chép",
+            "kế hoạch",
+            "ngữ pháp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 课程.",
+          "options": [
+            "từ điển",
+            "thành tích / điểm số",
+            "khóa học"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -901,6 +1181,31 @@
           "hanzi": "选择",
           "pinyin": "xuǎnzé",
           "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "效果",
+          "pinyin": "xiàoguǒ",
+          "meaningVi": "hiệu quả"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "重点",
+          "pinyin": "zhòngdiǎn",
+          "meaningVi": "trọng điểm"
+        },
+        {
+          "hanzi": "方式",
+          "pinyin": "fāngshì",
+          "meaningVi": "phương thức"
         }
       ],
       "examples": [
@@ -1015,6 +1320,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 效果.",
+          "options": [
+            "tăng ca",
+            "đồng ý",
+            "hiệu quả"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 条件.",
+          "options": [
+            "thuận tiện",
+            "điều kiện",
+            "báo cáo"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 过程.",
+          "options": [
+            "quá trình",
+            "cần",
+            "hiệu quả"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 重点.",
+          "options": [
+            "kế hoạch",
+            "phương thức",
+            "trọng điểm"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方式.",
+          "options": [
+            "phụ trách",
+            "phương thức",
+            "điều kiện"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -1104,6 +1454,31 @@
           "hanzi": "计划",
           "pinyin": "jìhuà",
           "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "症状",
+          "pinyin": "zhèngzhuàng",
+          "meaningVi": "triệu chứng"
+        },
+        {
+          "hanzi": "治疗",
+          "pinyin": "zhìliáo",
+          "meaningVi": "điều trị"
+        },
+        {
+          "hanzi": "预防",
+          "pinyin": "yùfáng",
+          "meaningVi": "phòng ngừa"
+        },
+        {
+          "hanzi": "体检",
+          "pinyin": "tǐjiǎn",
+          "meaningVi": "khám sức khỏe"
+        },
+        {
+          "hanzi": "顺利",
+          "pinyin": "shùnlì",
+          "meaningVi": "thuận lợi"
         }
       ],
       "examples": [
@@ -1218,6 +1593,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 症状.",
+          "options": [
+            "nghỉ ngơi",
+            "triệu chứng",
+            "bị sốt"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 治疗.",
+          "options": [
+            "điều trị",
+            "đau",
+            "thuận tiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 预防.",
+          "options": [
+            "cần",
+            "điều trị",
+            "phòng ngừa"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 体检.",
+          "options": [
+            "sức khỏe",
+            "khám sức khỏe",
+            "kế hoạch"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 顺利.",
+          "options": [
+            "thuận lợi",
+            "phòng ngừa",
+            "kiểm tra"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1307,6 +1727,31 @@
           "hanzi": "计划",
           "pinyin": "jìhuà",
           "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "方式",
+          "pinyin": "fāngshì",
+          "meaningVi": "phương thức"
+        },
+        {
+          "hanzi": "实际",
+          "pinyin": "shíjì",
+          "meaningVi": "thực tế"
+        },
+        {
+          "hanzi": "态度",
+          "pinyin": "tàidu",
+          "meaningVi": "thái độ"
+        },
+        {
+          "hanzi": "顺利",
+          "pinyin": "shùnlì",
+          "meaningVi": "thuận lợi"
+        },
+        {
+          "hanzi": "及时",
+          "pinyin": "jíshí",
+          "meaningVi": "kịp thời"
         }
       ],
       "examples": [
@@ -1421,6 +1866,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方式.",
+          "options": [
+            "phương thức",
+            "xin lỗi",
+            "cần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 实际.",
+          "options": [
+            "kiên nhẫn",
+            "kế hoạch",
+            "thực tế"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 态度.",
+          "options": [
+            "thuận lợi",
+            "thái độ",
+            "chuẩn bị"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 顺利.",
+          "options": [
+            "thuận lợi",
+            "phương thức",
+            "thân thiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 及时.",
+          "options": [
+            "thuận lợi",
+            "tha thứ",
+            "kịp thời"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -1510,6 +2000,31 @@
           "hanzi": "选择",
           "pinyin": "xuǎnzé",
           "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "行程",
+          "pinyin": "xíngchéng",
+          "meaningVi": "lịch trình"
+        },
+        {
+          "hanzi": "顺利",
+          "pinyin": "shùnlì",
+          "meaningVi": "thuận lợi"
+        },
+        {
+          "hanzi": "及时",
+          "pinyin": "jíshí",
+          "meaningVi": "kịp thời"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
         }
       ],
       "examples": [
@@ -1624,6 +2139,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 行程.",
+          "options": [
+            "hành lý",
+            "thuận tiện",
+            "lịch trình"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 顺利.",
+          "options": [
+            "lịch trình",
+            "thuận lợi",
+            "cần"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 及时.",
+          "options": [
+            "kịp thời",
+            "kế hoạch",
+            "sắp xếp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适应.",
+          "options": [
+            "thuận lợi",
+            "hướng dẫn viên",
+            "thích nghi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 安排.",
+          "options": [
+            "du lịch",
+            "sắp xếp",
+            "phong cảnh"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -1713,6 +2273,31 @@
           "hanzi": "选择",
           "pinyin": "xuǎnzé",
           "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "及时",
+          "pinyin": "jíshí",
+          "meaningVi": "kịp thời"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "负责",
+          "pinyin": "fùzé",
+          "meaningVi": "chịu trách nhiệm"
+        },
+        {
+          "hanzi": "提供",
+          "pinyin": "tígōng",
+          "meaningVi": "cung cấp"
         }
       ],
       "examples": [
@@ -1827,6 +2412,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 及时.",
+          "options": [
+            "kế hoạch",
+            "kịp thời",
+            "kích cỡ"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适应.",
+          "options": [
+            "thích nghi",
+            "chuẩn bị",
+            "sắp xếp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 安排.",
+          "options": [
+            "lựa chọn",
+            "chất lượng",
+            "sắp xếp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 负责.",
+          "options": [
+            "biên lai",
+            "chịu trách nhiệm",
+            "sắp xếp"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 提供.",
+          "options": [
+            "cung cấp",
+            "phù hợp",
+            "hoàn tiền"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -1916,6 +2546,31 @@
           "hanzi": "计划",
           "pinyin": "jìhuà",
           "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "负责",
+          "pinyin": "fùzé",
+          "meaningVi": "chịu trách nhiệm"
+        },
+        {
+          "hanzi": "提供",
+          "pinyin": "tígōng",
+          "meaningVi": "cung cấp"
+        },
+        {
+          "hanzi": "保持",
+          "pinyin": "bǎochí",
+          "meaningVi": "duy trì"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
         }
       ],
       "examples": [
@@ -2030,6 +2685,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 安排.",
+          "options": [
+            "sắp xếp",
+            "văn phòng dịch vụ",
+            "kế hoạch"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 负责.",
+          "options": [
+            "cần",
+            "duy trì",
+            "chịu trách nhiệm"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 提供.",
+          "options": [
+            "siêu thị",
+            "cung cấp",
+            "sắp xếp"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 保持.",
+          "options": [
+            "duy trì",
+            "cải thiện",
+            "thuận tiện"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 改善.",
+          "options": [
+            "bưu điện",
+            "trung tâm thành phố",
+            "cải thiện"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -2119,6 +2819,31 @@
           "hanzi": "选择",
           "pinyin": "xuǎnzé",
           "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "提供",
+          "pinyin": "tígōng",
+          "meaningVi": "cung cấp"
+        },
+        {
+          "hanzi": "保持",
+          "pinyin": "bǎochí",
+          "meaningVi": "duy trì"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
+        },
+        {
+          "hanzi": "效果",
+          "pinyin": "xiàoguǒ",
+          "meaningVi": "hiệu quả"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
         }
       ],
       "examples": [
@@ -2233,6 +2958,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 提供.",
+          "options": [
+            "cần",
+            "duy trì",
+            "cung cấp"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 保持.",
+          "options": [
+            "điều kiện",
+            "duy trì",
+            "kế hoạch"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 改善.",
+          "options": [
+            "cải thiện",
+            "duy trì",
+            "tài xế"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 效果.",
+          "options": [
+            "kẹt xe",
+            "chuyển tuyến",
+            "hiệu quả"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 条件.",
+          "options": [
+            "ngã đường",
+            "điều kiện",
+            "cẩn thận"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -2322,6 +3092,31 @@
           "hanzi": "方便",
           "pinyin": "fāngbiàn",
           "meaningVi": "thuận tiện"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
+        },
+        {
+          "hanzi": "效果",
+          "pinyin": "xiàoguǒ",
+          "meaningVi": "hiệu quả"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "重点",
+          "pinyin": "zhòngdiǎn",
+          "meaningVi": "trọng điểm"
         }
       ],
       "examples": [
@@ -2436,6 +3231,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 改善.",
+          "options": [
+            "điều kiện",
+            "cải thiện",
+            "liên hệ"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 效果.",
+          "options": [
+            "hiệu quả",
+            "thuận tiện",
+            "nhà bếp"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 条件.",
+          "options": [
+            "quá trình",
+            "hỏng",
+            "điều kiện"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 过程.",
+          "options": [
+            "máy nước nóng",
+            "quá trình",
+            "nhà vệ sinh"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 重点.",
+          "options": [
+            "trọng điểm",
+            "sửa",
+            "đèn điện"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -2525,6 +3365,31 @@
           "hanzi": "计划",
           "pinyin": "jìhuà",
           "meaningVi": "kế hoạch"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "重点",
+          "pinyin": "zhòngdiǎn",
+          "meaningVi": "trọng điểm"
+        },
+        {
+          "hanzi": "方式",
+          "pinyin": "fāngshì",
+          "meaningVi": "phương thức"
+        },
+        {
+          "hanzi": "实际",
+          "pinyin": "shíjì",
+          "meaningVi": "thực tế"
         }
       ],
       "examples": [
@@ -2639,6 +3504,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 条件.",
+          "options": [
+            "điều kiện",
+            "chuẩn bị",
+            "phương thức"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 过程.",
+          "options": [
+            "điều kiện",
+            "mật khẩu",
+            "quá trình"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 重点.",
+          "options": [
+            "trang web",
+            "trọng điểm",
+            "thực tế"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方式.",
+          "options": [
+            "phương thức",
+            "tin nhắn SMS",
+            "gửi"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 实际.",
+          "options": [
+            "tín hiệu",
+            "kết nối",
+            "thực tế"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -2728,6 +3638,31 @@
           "hanzi": "影响",
           "pinyin": "yǐngxiǎng",
           "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "重点",
+          "pinyin": "zhòngdiǎn",
+          "meaningVi": "trọng điểm"
+        },
+        {
+          "hanzi": "方式",
+          "pinyin": "fāngshì",
+          "meaningVi": "phương thức"
+        },
+        {
+          "hanzi": "实际",
+          "pinyin": "shíjì",
+          "meaningVi": "thực tế"
+        },
+        {
+          "hanzi": "态度",
+          "pinyin": "tàidu",
+          "meaningVi": "thái độ"
+        },
+        {
+          "hanzi": "顺利",
+          "pinyin": "shùnlì",
+          "meaningVi": "thuận lợi"
         }
       ],
       "examples": [
@@ -2842,6 +3777,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 重点.",
+          "options": [
+            "kết quả",
+            "thuận lợi",
+            "trọng điểm"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方式.",
+          "options": [
+            "náo nhiệt",
+            "phương thức",
+            "thực tế"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 实际.",
+          "options": [
+            "thực tế",
+            "biểu diễn",
+            "vé vào cửa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 态度.",
+          "options": [
+            "văn hóa",
+            "cần",
+            "thái độ"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 顺利.",
+          "options": [
+            "kế hoạch",
+            "thuận lợi",
+            "hoạt động"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -2931,6 +3911,31 @@
           "hanzi": "影响",
           "pinyin": "yǐngxiǎng",
           "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "实际",
+          "pinyin": "shíjì",
+          "meaningVi": "thực tế"
+        },
+        {
+          "hanzi": "态度",
+          "pinyin": "tàidu",
+          "meaningVi": "thái độ"
+        },
+        {
+          "hanzi": "顺利",
+          "pinyin": "shùnlì",
+          "meaningVi": "thuận lợi"
+        },
+        {
+          "hanzi": "及时",
+          "pinyin": "jíshí",
+          "meaningVi": "kịp thời"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
         }
       ],
       "examples": [
@@ -3045,6 +4050,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 实际.",
+          "options": [
+            "tính cách",
+            "thực tế",
+            "ảnh hưởng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 态度.",
+          "options": [
+            "thái độ",
+            "kịp thời",
+            "yên tĩnh / trầm tính"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 顺利.",
+          "options": [
+            "nghiêm túc",
+            "vẻ ngoài",
+            "thuận lợi"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 及时.",
+          "options": [
+            "chuẩn bị",
+            "kịp thời",
+            "kiên nhẫn"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适应.",
+          "options": [
+            "thích nghi",
+            "hòa hợp, chung sống",
+            "lựa chọn"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -3134,6 +4184,31 @@
           "hanzi": "选择",
           "pinyin": "xuǎnzé",
           "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "顺利",
+          "pinyin": "shùnlì",
+          "meaningVi": "thuận lợi"
+        },
+        {
+          "hanzi": "及时",
+          "pinyin": "jíshí",
+          "meaningVi": "kịp thời"
+        },
+        {
+          "hanzi": "适应",
+          "pinyin": "shìyìng",
+          "meaningVi": "thích nghi"
+        },
+        {
+          "hanzi": "安排",
+          "pinyin": "ānpái",
+          "meaningVi": "sắp xếp"
+        },
+        {
+          "hanzi": "负责",
+          "pinyin": "fùzé",
+          "meaningVi": "chịu trách nhiệm"
         }
       ],
       "examples": [
@@ -3248,6 +4323,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 顺利.",
+          "options": [
+            "thuận lợi",
+            "kịp thời",
+            "sốt ruột"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 及时.",
+          "options": [
+            "chịu trách nhiệm",
+            "cách / biện pháp",
+            "kịp thời"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 适应.",
+          "options": [
+            "hiểu lầm",
+            "thích nghi",
+            "yên tâm"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 安排.",
+          "options": [
+            "sắp xếp",
+            "lo lắng",
+            "cần"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 负责.",
+          "options": [
+            "giải thích",
+            "kế hoạch",
+            "chịu trách nhiệm"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -3337,6 +4457,31 @@
           "hanzi": "结果",
           "pinyin": "jiéguǒ",
           "meaningVi": "kết quả"
+        },
+        {
+          "hanzi": "晴朗",
+          "pinyin": "qínglǎng",
+          "meaningVi": "quang đãng"
+        },
+        {
+          "hanzi": "阴天",
+          "pinyin": "yīntiān",
+          "meaningVi": "trời âm u"
+        },
+        {
+          "hanzi": "暴雨",
+          "pinyin": "bàoyǔ",
+          "meaningVi": "mưa lớn"
+        },
+        {
+          "hanzi": "刮风",
+          "pinyin": "guāfēng",
+          "meaningVi": "có gió"
+        },
+        {
+          "hanzi": "季节",
+          "pinyin": "jìjié",
+          "meaningVi": "mùa"
         }
       ],
       "examples": [
@@ -3451,6 +4596,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 晴朗.",
+          "options": [
+            "mưa lớn",
+            "tiết kiệm",
+            "quang đãng"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 阴天.",
+          "options": [
+            "túi nhựa",
+            "trời âm u",
+            "môi trường"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 暴雨.",
+          "options": [
+            "mưa lớn",
+            "lãng phí",
+            "giảm bớt"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 刮风.",
+          "options": [
+            "phân loại rác",
+            "thuận tiện",
+            "có gió"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 季节.",
+          "options": [
+            "kết quả",
+            "mùa",
+            "cần"
+          ],
+          "answerIndex": 1
         }
       ]
     },
@@ -3540,6 +4730,31 @@
           "hanzi": "帮助",
           "pinyin": "bāngzhù",
           "meaningVi": "giúp đỡ"
+        },
+        {
+          "hanzi": "负责",
+          "pinyin": "fùzé",
+          "meaningVi": "chịu trách nhiệm"
+        },
+        {
+          "hanzi": "提供",
+          "pinyin": "tígōng",
+          "meaningVi": "cung cấp"
+        },
+        {
+          "hanzi": "保持",
+          "pinyin": "bǎochí",
+          "meaningVi": "duy trì"
+        },
+        {
+          "hanzi": "改善",
+          "pinyin": "gǎishàn",
+          "meaningVi": "cải thiện"
+        },
+        {
+          "hanzi": "效果",
+          "pinyin": "xiàoguǒ",
+          "meaningVi": "hiệu quả"
         }
       ],
       "examples": [
@@ -3654,6 +4869,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 负责.",
+          "options": [
+            "nỗ lực",
+            "chịu trách nhiệm",
+            "cải thiện"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 提供.",
+          "options": [
+            "cung cấp",
+            "lựa chọn",
+            "kinh nghiệm"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 保持.",
+          "options": [
+            "thành công",
+            "chuẩn bị",
+            "duy trì"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 改善.",
+          "options": [
+            "kết quả",
+            "cải thiện",
+            "tiếp tục"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 效果.",
+          "options": [
+            "hiệu quả",
+            "thuận tiện",
+            "chịu trách nhiệm"
+          ],
+          "answerIndex": 0
         }
       ]
     },
@@ -3743,6 +5003,31 @@
           "hanzi": "影响",
           "pinyin": "yǐngxiǎng",
           "meaningVi": "ảnh hưởng"
+        },
+        {
+          "hanzi": "讨论",
+          "pinyin": "tǎolùn",
+          "meaningVi": "thảo luận"
+        },
+        {
+          "hanzi": "回答",
+          "pinyin": "huídá",
+          "meaningVi": "trả lời"
+        },
+        {
+          "hanzi": "提问",
+          "pinyin": "tíwèn",
+          "meaningVi": "đặt câu hỏi"
+        },
+        {
+          "hanzi": "误会",
+          "pinyin": "wùhuì",
+          "meaningVi": "hiểu lầm"
+        },
+        {
+          "hanzi": "道歉",
+          "pinyin": "dàoqiàn",
+          "meaningVi": "xin lỗi"
         }
       ],
       "examples": [
@@ -3857,6 +5142,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 讨论.",
+          "options": [
+            "thảo luận",
+            "xin lỗi",
+            "tiếp tục"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 回答.",
+          "options": [
+            "rõ ràng",
+            "lý do",
+            "trả lời"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 提问.",
+          "options": [
+            "thuận tiện",
+            "đặt câu hỏi",
+            "ý kiến"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 误会.",
+          "options": [
+            "hiểu lầm",
+            "cần",
+            "kết quả"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 道歉.",
+          "options": [
+            "kế hoạch",
+            "trả lời",
+            "xin lỗi"
+          ],
+          "answerIndex": 2
         }
       ]
     },
@@ -3946,6 +5276,31 @@
           "hanzi": "选择",
           "pinyin": "xuǎnzé",
           "meaningVi": "lựa chọn"
+        },
+        {
+          "hanzi": "效果",
+          "pinyin": "xiàoguǒ",
+          "meaningVi": "hiệu quả"
+        },
+        {
+          "hanzi": "条件",
+          "pinyin": "tiáojiàn",
+          "meaningVi": "điều kiện"
+        },
+        {
+          "hanzi": "过程",
+          "pinyin": "guòchéng",
+          "meaningVi": "quá trình"
+        },
+        {
+          "hanzi": "重点",
+          "pinyin": "zhòngdiǎn",
+          "meaningVi": "trọng điểm"
+        },
+        {
+          "hanzi": "方式",
+          "pinyin": "fāngshì",
+          "meaningVi": "phương thức"
         }
       ],
       "examples": [
@@ -4060,6 +5415,51 @@
             "我喜欢苹果。"
           ],
           "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 效果.",
+          "options": [
+            "cuộc họp",
+            "trước tiên",
+            "hiệu quả"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 条件.",
+          "options": [
+            "phân công",
+            "điều kiện",
+            "thảo luận"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 过程.",
+          "options": [
+            "quá trình",
+            "tiếp theo",
+            "chuẩn bị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 重点.",
+          "options": [
+            "tài liệu",
+            "lựa chọn",
+            "trọng điểm"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方式.",
+          "options": [
+            "quá trình",
+            "phương thức",
+            "thuận tiện"
+          ],
+          "answerIndex": 1
         }
       ]
     }

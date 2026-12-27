@@ -36,11 +36,53 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
       if(s.hasError)return _message('Không tải được bộ câu hỏi.');
       if(!s.hasData)return const Center(child:CircularProgressIndicator(color:_wine));
       return ListView(padding:const EdgeInsets.all(16),children:[
-        Container(padding:const EdgeInsets.all(22),decoration:BoxDecoration(borderRadius:BorderRadius.circular(23),gradient:const LinearGradient(colors:[_wine,Color(0xFF5C2934)])),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-          Text('MINAMI · DRIVING IN JAPAN',style:TextStyle(color:Colors.white70,fontSize:11,letterSpacing:1.3,fontWeight:FontWeight.w800)),
-          SizedBox(height:12),Text('Tự tin thi bằng lái\\ntại Nhật Bản.',style:TextStyle(color:Colors.white,fontSize:27,height:1.2,fontWeight:FontWeight.w900)),
-          SizedBox(height:9),Text('Học luật giao thông bằng tiếng Việt, đối chiếu thuật ngữ tiếng Nhật và luyện câu hỏi theo từng loại bằng.',style:TextStyle(color:Colors.white,height:1.45))
-        ])),
+        Container(
+          padding: const EdgeInsets.all(22),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [_wine, Color(0xFF5C2934), Color(0xFF38232E)],
+            ),
+            boxShadow: [
+              BoxShadow(color: _wine.withValues(alpha: .20), blurRadius: 18, offset: const Offset(0, 8)),
+            ],
+          ),
+          child: Stack(
+            children: [
+              Positioned(
+                right: -10,
+                top: 4,
+                child: Icon(Icons.directions_car_filled_rounded, size: 112, color: Colors.white.withValues(alpha: .09)),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(color: Colors.white.withValues(alpha: .13), borderRadius: BorderRadius.circular(30)),
+                    child: const Text('MINAMI  ·  DRIVING IN JAPAN', style: TextStyle(color: Colors.white, fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w900)),
+                  ),
+                  const SizedBox(height: 15),
+                  const Text('Chinh phục bằng lái\\ntại Nhật Bản.', style: TextStyle(color: Colors.white, fontSize: 27, height: 1.15, fontWeight: FontWeight.w900)),
+                  const SizedBox(height: 9),
+                  const Text('Học luật bằng tiếng Việt · Hiểu thuật ngữ tiếng Nhật · Luyện thi từng bước.', style: TextStyle(color: Colors.white, height: 1.45, fontSize: 13)),
+                  const SizedBox(height: 17),
+                  Wrap(
+                    spacing: 7,
+                    runSpacing: 7,
+                    children: [
+                      _heroTag(Icons.menu_book_rounded, 'Bài học dễ hiểu'),
+                      _heroTag(Icons.quiz_rounded, 'Thi thử'),
+                      _heroTag(Icons.school_rounded, 'Tìm trường gần bạn'),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
         const SizedBox(height:18),_section('CHỌN LOẠI BẰNG'),
         ..._types.entries.map((e){
           final n=s.data!.questions.where((q)=>q.category==e.key&&q.status=='active').length;
@@ -434,7 +476,83 @@ class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen> {
       );
 }
 
-Widget _card(String title,String subtitle,String foot,IconData icon,VoidCallback onTap)=>Card(elevation:0,color:Colors.white,margin:const EdgeInsets.only(bottom:9),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16),side:const BorderSide(color:Color(0xFFEAE4E0))),child:ListTile(onTap:onTap,leading:CircleAvatar(backgroundColor:const Color(0xFFF7EDEE),child:Icon(icon,color:_wine)),title:Text(title,style:const TextStyle(fontWeight:FontWeight.w800)),subtitle:Text('$subtitle\n$foot',style:const TextStyle(fontSize:12,height:1.4)),isThreeLine:true,trailing:const Icon(Icons.chevron_right_rounded)));
+Widget _card(String title, String subtitle, String foot, IconData icon, VoidCallback onTap) {
+  return Card(
+    elevation: 0,
+    color: Colors.white,
+    margin: const EdgeInsets.only(bottom: 11),
+    clipBehavior: Clip.antiAlias,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(19),
+      side: const BorderSide(color: Color(0xFFECE5E1)),
+    ),
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(15),
+        child: Row(
+          children: [
+            Container(
+              width: 54,
+              height: 54,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFFFFF2F1), Color(0xFFF3E4E2)],
+                ),
+                borderRadius: BorderRadius.circular(17),
+              ),
+              child: Icon(icon, color: _wine, size: 28),
+            ),
+            const SizedBox(width: 13),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF302A29))),
+                  const SizedBox(height: 4),
+                  Text(subtitle, style: const TextStyle(fontSize: 12, height: 1.35, color: Color(0xFF716966))),
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                    decoration: BoxDecoration(color: const Color(0xFFF8F1EF), borderRadius: BorderRadius.circular(30)),
+                    child: Text(foot, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: _wine)),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 5),
+            Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(color: const Color(0xFFF8F5F3), borderRadius: BorderRadius.circular(30)),
+              child: const Icon(Icons.arrow_forward_rounded, size: 17, color: _wine),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+Widget _heroTag(IconData icon, String label) => Container(
+  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
+  decoration: BoxDecoration(
+    color: Colors.white.withValues(alpha: .13),
+    borderRadius: BorderRadius.circular(30),
+    border: Border.all(color: Colors.white.withValues(alpha: .16)),
+  ),
+  child: Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, size: 13, color: Colors.white),
+      const SizedBox(width: 5),
+      Text(label, style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700)),
+    ],
+  ),
+);
+
 Widget _lesson(IconData icon,String title,String subtitle) {
   final detail = switch(title) {
     'Biển báo và tín hiệu' => 'Đèn đỏ: dừng trước vạch dừng. Đèn vàng: dừng nếu có thể dừng an toàn; không cố tăng tốc vượt giao lộ. Biển 止まれ yêu cầu dừng hẳn và quan sát trước khi đi tiếp.',

@@ -187,7 +187,6 @@ class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen> {
   bool locating = false;
   bool openingAffiliate = false;
   String? message;
-  String? nearbyQuery;
 
   bool get _hasValidA8Link {
     final raw = _a8DrivingSchoolUrl.trim();
@@ -223,7 +222,6 @@ class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen> {
     final area = '${prefecture} ${city.text.trim()}'.trim();
     final query = '${area} 自動車教習所 合宿免許';
     setState(() {
-      nearbyQuery = query;
       message = 'Đã tạo tìm kiếm theo khu vực bạn chọn. Bạn có thể mở bản đồ hoặc tiếp tục đến trang đăng ký A8.';
     });
     await _openMap(query);
@@ -251,7 +249,6 @@ class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen> {
       final position = await Geolocator.getCurrentPosition();
       final query = '自動車教習所 合宿免許 near ${position.latitude},${position.longitude}';
       setState(() {
-        nearbyQuery = query;
         message = 'Đã xác định vị trí. Danh sách trường gần bạn đang được mở trên bản đồ; đăng ký khóa học vẫn đi qua link A8 bên dưới.';
       });
       await _openMap(query);

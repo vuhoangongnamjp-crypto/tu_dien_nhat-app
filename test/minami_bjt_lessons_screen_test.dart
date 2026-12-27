@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tu_dien_nhat/screens/minami_bjt_lessons_screen.dart';
@@ -9,13 +10,16 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   Future<void> loadBjtScreen(WidgetTester tester) async {
+    // Warm the real asset bundle outside the widget test's fake-async zone.
+    // This avoids intermittent platform-I/O timing failures when each test
+    // creates a fresh screen and independently reads the same JSON asset.
+    await tester.runAsync(() async {
+      await rootBundle.loadString('assets/bjt/business_japanese_lessons.json');
+    });
     await tester.pumpWidget(const MaterialApp(home: MinamiBjtLessonsScreen()));
-    // rootBundle asset reads use platform I/O. Advance real async time,
-    // as the existing Chinese lesson widget tests do, before pumping the
-    // completed FutureBuilder state back into the widget tree.
     await tester.pump();
     await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 500));
+      await Future<void>.delayed(const Duration(milliseconds: 250));
     });
     await tester.pump();
     expect(find.byType(ListView), findsOneWidget);

@@ -12,7 +12,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: MinamiBjtLessonsScreen()));
     // Wait for the async asset load to finish before looking for the
     // ListView. A fixed wall-clock delay is flaky on slower CI runners.
-    final hero = find.text('Tiếng Nhật dùng được\\nngay tại nơi làm việc.');
+    final hero = find.textContaining('Tiếng Nhật dùng được');
     var attempts = 0;
     while (hero.evaluate().isEmpty && attempts < 60) {
       await tester.pump(const Duration(milliseconds: 100));

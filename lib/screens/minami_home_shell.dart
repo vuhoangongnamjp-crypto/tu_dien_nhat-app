@@ -11,6 +11,7 @@ import '../tts_reader.dart';
 import 'dokkai_screen.dart';
 import 'minami_chinese_dictionary_screen.dart';
 import 'minami_chinese_lessons_screen.dart';
+import 'minami_bjt_lessons_screen.dart';
 import 'minami_voice_translate_screen.dart';
 import 'minami_3d_studio_screen.dart';
 
@@ -250,6 +251,13 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           onTap: _openDictionary,
         ),
         _featureCard(
+          icon: Icons.business_center_rounded,
+          title: 'Học tiếng Nhật thương mại BJT',
+          subtitle: 'Luyện giao tiếp công sở, kính ngữ, nghe hiểu và đọc tài liệu',
+          color: const Color(0xFF3D5368),
+          onTap: () => _open(const MinamiBjtLessonsScreen()),
+        ),
+        _featureCard(
           icon: Icons.translate_rounded,
           title: 'Từ điển Trung – Việt',
           subtitle: 'Tra chữ Hán, Pinyin và nghĩa tiếng Việt',
@@ -344,7 +352,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           onPressed: () => _open(DokkaiScreen(level: level)),
         )).toList(),
       ),
-      _featureCard(icon: Icons.business_center_rounded, title: 'BJT – tiếng Nhật công việc', subtitle: 'Định hướng mô-đun công sở; nội dung chuyên biệt đang phát triển', color: const Color(0xFF76506C), onTap: _openDictionary),
+      _featureCard(icon: Icons.business_center_rounded, title: 'BJT – tiếng Nhật thương mại', subtitle: '12 bài học thực tế: kính ngữ, email, họp, khách hàng và đàm phán', color: const Color(0xFF3D5368), onTap: () => _open(const MinamiBjtLessonsScreen())),
       _featureCard(icon: Icons.chat_rounded, title: 'Giao tiếp tiếng Nhật', subtitle: 'Luyện tình huống thực tế tại Nhật', color: const Color(0xFFB56B35), onTap: () => _open(const MinamiVoiceTranslateScreen())),
       _featureCard(icon: Icons.school_rounded, title: 'HSK 1–6', subtitle: 'Lộ trình tiếng Trung theo cấp độ', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseLessonsScreen())),
       const SizedBox(height: 8),

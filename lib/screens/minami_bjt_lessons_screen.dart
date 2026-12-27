@@ -128,14 +128,16 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
                 Text(entry.key.toUpperCase(), style: const TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
                 const SizedBox(height: 8),
                 for (final lesson in entry.value)
-                  Card(
-                    elevation: 0,
-                    margin: const EdgeInsets.only(bottom: 9),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      side: const BorderSide(color: Color(0xFFE8E5E2)),
-                    ),
-                    child: ListTile(
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 9),
+                    child: Material(
+                      color: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: const BorderSide(color: Color(0xFFE8E5E2)),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: ListTile(
                       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                       leading: CircleAvatar(
                         backgroundColor: _completed.contains(lesson.id) ? const Color(0xFFE3F1E8) : const Color(0xFFE8EDF1),
@@ -146,6 +148,7 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
                       subtitle: Text('20 từ vựng · 3 cấu trúc · nghe/đọc/tình huống', style: const TextStyle(fontSize: 11.5)),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => _openLesson(lesson),
+                      ),
                     ),
                   ),
                 const SizedBox(height: 10),

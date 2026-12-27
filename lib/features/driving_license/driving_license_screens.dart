@@ -213,8 +213,7 @@ class _DrivingLicenseProgressScreenState extends State<DrivingLicenseProgressScr
   );
 }
 
-// Configure with the exact A8 tracking URL for the driving-school campaign at build time:
- // --dart-define=MINAMI_A8_DRIVING_SCHOOL_URL=https://px.a8.net/svt/ejp?a8mat=...
+// Reuse the exact A8 Gasshuku campaign URL already published in the Japan-life lesson.
 const String _a8DrivingSchoolUrl = 'https://px.a8.net/svt/ejp?a8mat=45K45A+DXB04Y+2C9M+62ENL';
 
 class DrivingSchoolFinderScreen extends StatefulWidget {
@@ -455,7 +454,7 @@ class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen> {
                     const Padding(
                       padding: EdgeInsets.only(top: 9),
                       child: Text(
-                        'Chưa cấu hình link A8 dành riêng cho chương trình bằng lái. Nút đăng ký sẽ được bật khi thêm đúng URL tracking A8; link A8 của dịch vụ Wi‑Fi không được dùng ở đây.',
+                        'Liên kết này dùng đúng mã tracking A8 trong bài học 合宿免許 của mục Cuộc sống Nhật Bản.',
                         style: TextStyle(fontSize: 11, height: 1.4, color: Color(0xFF8A4B37)),
                       ),
                     ),
@@ -468,7 +467,7 @@ class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen> {
             _lesson(Icons.hotel, '合宿免許 · Học nội trú tập trung', 'Kiểm tra lịch học, chi phí, chỗ ở và điều kiện hủy.'),
             const SizedBox(height: 12),
             const Text(
-              'MINAMI không xác nhận hay bảo chứng chất lượng trường nào. Danh sách địa điểm được mở qua Google Maps. Khi link A8 hợp lệ được cấu hình, nút đăng ký sẽ dẫn thẳng đến URL tracking gốc.',
+              'MINAMI không xác nhận hay bảo chứng chất lượng trường nào. Danh sách địa điểm được mở qua Google Maps. Nút đăng ký sử dụng nguyên URL tracking A8 trong bài học 合宿免許 của mục Cuộc sống Nhật Bản.',
               style: TextStyle(fontSize: 11, color: Color(0xFF77716E), height: 1.5),
             ),
           ],

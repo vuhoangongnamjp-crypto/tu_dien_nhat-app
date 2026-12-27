@@ -7,7 +7,11 @@ import 'package:tu_dien_nhat/screens/minami_bjt_lessons_screen.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('flutter_tts'), (call) async => 1);
+  });
 
   Future<void> loadBjtScreen(WidgetTester tester) async {
     // Warm the real asset bundle outside the widget test's fake-async zone.
@@ -42,7 +46,8 @@ void main() {
     await tester.ensureVisible(lesson);
     await tester.pump();
     await tester.tap(lesson);
-    await tester.pump(const Duration(milliseconds: 450));
+    await tester.pumpAndSettle();
+    expect(find.text('NGỮ PHÁP VÀ KÍNH NGỮ'), findsOneWidget);
   }
 
   testWidgets('BJT learning path loads original business Japanese lessons', (tester) async {
@@ -92,11 +97,11 @@ void main() {
     for (final option in options) {
       await tester.ensureVisible(find.text(option));
       await tester.tap(find.text(option));
-      await tester.pump(const Duration(milliseconds: 120));
+      await tester.pumpAndSettle();
     }
     await tester.ensureVisible(find.text('Nộp bài và xem kết quả'));
     await tester.tap(find.text('Nộp bài và xem kết quả'));
-    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pumpAndSettle();
 
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('minami_bjt_lessons_completed_v1'), contains('bjt-01'));

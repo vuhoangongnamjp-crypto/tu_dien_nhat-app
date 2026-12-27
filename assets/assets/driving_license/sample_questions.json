@@ -49,6 +49,24 @@
       "accessed_at": "2026-12-27",
       "effective_date": null,
       "status": "active"
+    },
+    {
+      "id": "npa-residential-speed-2026",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "生活道路における自動車の法定速度が引き下げられます",
+      "url": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "accessed_at": "2026-12-28",
+      "effective_date": "2026-09-01",
+      "status": "active"
+    },
+    {
+      "id": "npa-bicycle-sidepass-2026",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "自転車ポータルサイト よくある質問・側方通過の規定",
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "accessed_at": "2026-12-28",
+      "effective_date": "2026-04-01",
+      "status": "active"
     }
   ],
   "questions": [
@@ -1427,6 +1445,282 @@
           "accessed_at": "2026-12-27",
           "effective_date": "2025-04-01",
           "law_effective_from": "2025-04-01",
+          "law_effective_to": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase3-karimen-011",
+      "category": "karimen",
+      "topic": "residential_speed_2026",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる。",
+      "question_vi": "Từ 01/09/2026, trên đường sinh hoạt không có vạch tim đường và cũng không được phân tách hai chiều bằng kết cấu, tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Quy định mới áp dụng với đường sinh hoạt thuộc điều kiện luật định. Đường có biển tốc độ riêng thì phải theo tốc độ ghi trên biển.",
+      "source_ids": [
+        "npa-residential-speed-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": "2026-09-01",
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "source_id": "npa-residential-speed-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "生活道路における自動車の法定速度が引き下げられます",
+          "url": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-09-01",
+          "law_effective_from": "2026-09-01",
+          "law_effective_to": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase3-karimen-012",
+      "category": "karimen",
+      "topic": "bicycle_sidepass_2026",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "自動車が自転車の右側を通過するとき、十分な間隔がなければ、間隔に応じた安全な速度で進行しなければならない。",
+      "question_vi": "Khi ô tô đi qua bên phải xe đạp mà không có đủ khoảng cách an toàn, ô tô phải chạy ở tốc độ an toàn tương ứng với khoảng cách thực tế.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Từ 01/04/2026, khi không có đủ khoảng cách, xe cơ giới phải điều chỉnh tốc độ an toàn theo khoảng cách; xe đạp phải đi sát bên trái trong phạm vi có thể.",
+      "source_ids": [
+        "npa-bicycle-sidepass-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": "2026-04-01",
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "source_id": "npa-bicycle-sidepass-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "自転車ポータルサイト よくある質問・側方通過の規定",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-04-01",
+          "law_effective_from": "2026-04-01",
+          "law_effective_to": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase3-honmen-011",
+      "category": "honmen",
+      "topic": "residential_speed_signs_2026",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "法定最高速度が30km/hとなる生活道路でも、道路標識等で40km/hと指定されている場合は、指定速度が最高速度となる。",
+      "question_vi": "Ngay cả trên đường sinh hoạt có tốc độ mặc định 30 km/h, nếu biển báo hoặc vạch báo quy định 40 km/h thì tốc độ tối đa là mức được chỉ định.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Tốc độ được chỉ định bằng biển báo/vạch báo là mức áp dụng; không tự động lấy 30 km/h cho mọi đường nhỏ.",
+      "source_ids": [
+        "npa-residential-speed-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": "2026-09-01",
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "source_id": "npa-residential-speed-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "生活道路における自動車の法定速度が引き下げられます",
+          "url": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-09-01",
+          "law_effective_from": "2026-09-01",
+          "law_effective_to": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase3-honmen-012",
+      "category": "honmen",
+      "topic": "bicycle_sidepass_2026",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "自転車との間隔を約1メートル確保できない場合でも、車は速度を落とさずに追い抜いてよい。",
+      "question_vi": "Ngay cả khi không thể giữ khoảng cách khoảng 1 mét với xe đạp, ô tô vẫn được vượt mà không cần giảm tốc.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "警察庁 nêu khoảng 1 mét là mốc tham khảo an toàn; nếu không thể giữ khoảng cách đó thì cần giảm tốc độ phù hợp, khoảng 20–30 km/h là ví dụ tham khảo chứ không phải con số cứng cho mọi tình huống.",
+      "source_ids": [
+        "npa-bicycle-sidepass-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": "2026-04-01",
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "source_id": "npa-bicycle-sidepass-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "自転車ポータルサイト よくある質問・側方通過の規定",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-04-01",
+          "law_effective_from": "2026-04-01",
+          "law_effective_to": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase3-gentsuki-011",
+      "category": "gentsuki",
+      "topic": "bicycle_sidepass_2026",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "一般原付が自転車の右側を通過し、十分な間隔を確保できないときは、自転車との間隔に応じた安全な速度で進行する。",
+      "question_vi": "Khi xe 一般原付 đi qua bên phải xe đạp mà không thể giữ đủ khoảng cách, người lái phải đi ở tốc độ an toàn tương ứng với khoảng cách.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Quy định về đi qua bên cạnh xe đạp áp dụng với xe cơ giới, trong đó có 一般原付; không được cố lách qua ở tốc độ không an toàn.",
+      "source_ids": [
+        "npa-bicycle-sidepass-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": "2026-04-01",
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "source_id": "npa-bicycle-sidepass-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "自転車ポータルサイト よくある質問・側方通過の規定",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-04-01",
+          "law_effective_from": "2026-04-01",
+          "law_effective_to": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase3-gentsuki-012",
+      "category": "gentsuki",
+      "topic": "bicycle_sidepass_2026",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "自転車は、車両が右側を通過するとき、できる限り道路の左側端に寄って通行する。",
+      "question_vi": "Khi có phương tiện đi qua bên phải, xe đạp phải đi sát mép trái phần đường trong phạm vi có thể.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Đây là nghĩa vụ tương ứng của xe đạp theo quy định về đi qua bên cạnh, khi điều kiện áp dụng được đáp ứng.",
+      "source_ids": [
+        "npa-bicycle-sidepass-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": "2026-04-01",
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "source_id": "npa-bicycle-sidepass-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "自転車ポータルサイト よくある質問・側方通過の規定",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-04-01",
+          "law_effective_from": "2026-04-01",
           "law_effective_to": null,
           "status": "active"
         }

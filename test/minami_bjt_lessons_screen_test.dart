@@ -22,15 +22,8 @@ void main() {
   Future<void> openFirstLesson(WidgetTester tester) async {
     final lesson = find.text('Chào hỏi và giới thiệu trong công ty');
 
-    // Wait for the actual lesson data to render. This is more reliable than
-    // matching hero copy, whose Text widget may be formatted differently.
-    var attempts = 0;
-    while (lesson.evaluate().isEmpty && attempts < 60) {
-      await tester.pump(const Duration(milliseconds: 100));
-      attempts++;
-    }
-    expect(lesson, findsOneWidget);
-
+    // Lesson cards are lazily built by ListView. Scroll first so Flutter
+    // materializes the off-screen item, then assert and open it.
     final scrollable = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(
       lesson,

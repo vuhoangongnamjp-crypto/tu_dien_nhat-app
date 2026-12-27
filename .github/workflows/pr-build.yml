@@ -2,7 +2,7 @@ name: Validate MINAMI Web
 
 on:
   push:
-    branches: [feature/minami-japanese-chinese-dictionary, feature/minami-driving-license-foundation]
+    branches: [feature/minami-japanese-chinese-dictionary, feature/minami-driving-license-foundation, feature/minami-driving-license-question-bank]
   pull_request:
     branches: [main]
     paths:

@@ -171,44 +171,270 @@ class _DrivingLicenseProgressScreenState extends State<DrivingLicenseProgressScr
   );
 }
 
-class DrivingSchoolFinderScreen extends StatefulWidget{const DrivingSchoolFinderScreen({super.key});@override State<DrivingSchoolFinderScreen> createState()=>_DrivingSchoolFinderScreenState();}
-class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen>{
-  String prefecture='東京都';final city=TextEditingController();bool locating=false;String? message;
-  @override void dispose(){city.dispose();super.dispose();}
-  Future<void> manual()async=>openMap('${prefecture} ${city.text.trim()} 自動車教習所 合宿免許');
-  Future<void> openMap(String query)async{final uri=Uri.https('www.google.com','/maps/search/',{'api':'1','query':query});if(!await launchUrl(uri,mode:LaunchMode.externalApplication)&&mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Không mở được bản đồ.')));}
-  Future<void> nearby()async{
-    setState(()=>locating=true);try{
-      if(!await Geolocator.isLocationServiceEnabled()){setState(()=>message='Vị trí đang tắt. Bạn có thể chọn khu vực thủ công.');return;}
-      var p=await Geolocator.checkPermission();if(p==LocationPermission.denied)p=await Geolocator.requestPermission();
-      if(p==LocationPermission.denied||p==LocationPermission.deniedForever){setState(()=>message='Bạn chưa cấp quyền vị trí. Chọn tỉnh/thành thủ công để tiếp tục.');return;}
-      final pos=await Geolocator.getCurrentPosition();
-      await openMap('自動車教習所 合宿免許 near ${pos.latitude},${pos.longitude}');
-    }catch(_){setState(()=>message='Không lấy được vị trí. Bạn có thể chọn khu vực thủ công.');}
-    finally{if(mounted)setState(()=>locating=false);}
+// Configure with the exact A8 tracking URL for the driving-school campaign at build time:
+ // --dart-define=MINAMI_A8_DRIVING_SCHOOL_URL=https://px.a8.net/svt/ejp?a8mat=...
+const String _a8DrivingSchoolUrl = String.fromEnvironment('MINAMI_A8_DRIVING_SCHOOL_URL');
+
+class DrivingSchoolFinderScreen extends StatefulWidget {
+  const DrivingSchoolFinderScreen({super.key});
+  @override
+  State<DrivingSchoolFinderScreen> createState() => _DrivingSchoolFinderScreenState();
+}
+
+class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen> {
+  String prefecture = '東京都';
+  final city = TextEditingController();
+  bool locating = false;
+  bool openingAffiliate = false;
+  String? message;
+  String? nearbyQuery;
+
+  bool get _hasValidA8Link {
+    final raw = _a8DrivingSchoolUrl.trim();
+    if (raw.isEmpty) return false;
+    final uri = Uri.tryParse(raw);
+    return uri != null &&
+        uri.scheme == 'https' &&
+        uri.host == 'px.a8.net' &&
+        uri.path.startsWith('/svt/ejp') &&
+        uri.queryParameters.containsKey('a8mat');
   }
-  @override Widget build(BuildContext context)=>Scaffold(
-    backgroundColor:_paper,appBar:AppBar(backgroundColor:_paper,title:const Text('Tìm trường lái xe')),
-    body:ListView(padding:const EdgeInsets.all(18),children:[
-      Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(color:const Color(0xFF293D43),borderRadius:BorderRadius.circular(20)),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-        Icon(Icons.location_on_rounded,color:Colors.white,size:30),SizedBox(height:9),
-        Text('Tìm trường phù hợp với nơi bạn sống',style:TextStyle(color:Colors.white,fontSize:21,fontWeight:FontWeight.w900)),
-        SizedBox(height:7),Text('Bật vị trí nếu muốn tìm trường gần bạn. Không muốn chia sẻ vị trí? Hãy chọn khu vực thủ công.',style:TextStyle(color:Colors.white70,height:1.4))
-      ])),
-      const SizedBox(height:14),
-      FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:_wine,padding:const EdgeInsets.symmetric(vertical:14)),onPressed:locating?null:nearby,icon:locating?const SizedBox(width:18,height:18,child:CircularProgressIndicator(strokeWidth:2,color:Colors.white)):const Icon(Icons.my_location),label:Text(locating?'Đang xác định vị trí...':'Tìm trường gần vị trí hiện tại')),
-      if(message!=null)Padding(padding:const EdgeInsets.only(top:8),child:Text(message!,style:const TextStyle(color:_wine,fontSize:12))),
-      const SizedBox(height:20),_section('HOẶC CHỌN KHU VỰC THỦ CÔNG'),
-      DropdownButtonFormField<String>(value:prefecture,isExpanded:true,decoration:const InputDecoration(labelText:'Tỉnh / thành phố',border:OutlineInputBorder()),items:_prefectures.map((p)=>DropdownMenuItem(value:p,child:Text(p))).toList(),onChanged:(v){if(v!=null)setState(()=>prefecture=v);}),
-      const SizedBox(height:10),TextField(controller:city,decoration:const InputDecoration(labelText:'Thành phố / khu vực (không bắt buộc)',hintText:'Ví dụ: Shinjuku, Kagoshima...',border:OutlineInputBorder())),
-      const SizedBox(height:12),OutlinedButton.icon(onPressed:manual,icon:const Icon(Icons.search),label:const Text('Tìm trường theo khu vực')),
-      const SizedBox(height:18),_section('LOẠI HÌNH ĐÀO TẠO'),
-      _lesson(Icons.apartment,'通学免許 · Học tại trường gần nhà','Học theo lịch tại địa phương.'),
-      _lesson(Icons.hotel,'合宿免許 · Học nội trú tập trung','Kiểm tra lịch học, chi phí, chỗ ở và điều kiện hủy.'),
-      const SizedBox(height:12),
-      const Text('MINAMI chưa xác nhận hay bảo chứng chất lượng trường nào. Liên kết affiliate chỉ được thêm sau khi xác minh đối tác, điều kiện và URL đăng ký. Hiện nút tìm kiếm mở bản đồ bên ngoài.',style:TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
-    ]),
-  );
+
+  @override
+  void dispose() {
+    city.dispose();
+    super.dispose();
+  }
+
+  Future<void> _openMap(String query) async {
+    final uri = Uri.https('www.google.com', '/maps/search/', {
+      'api': '1',
+      'query': query,
+    });
+    final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Không mở được bản đồ.')),
+      );
+    }
+  }
+
+  Future<void> _searchManual() async {
+    final area = '${prefecture} ${city.text.trim()}'.trim();
+    final query = '${area} 自動車教習所 合宿免許';
+    setState(() {
+      nearbyQuery = query;
+      message = 'Đã tạo tìm kiếm theo khu vực bạn chọn. Bạn có thể mở bản đồ hoặc tiếp tục đến trang đăng ký A8.';
+    });
+    await _openMap(query);
+  }
+
+  Future<void> _searchNearby() async {
+    setState(() {
+      locating = true;
+      message = null;
+    });
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) {
+        setState(() => message = 'Vị trí đang tắt. Bạn có thể chọn khu vực thủ công.');
+        return;
+      }
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        setState(() => message = 'Bạn chưa cấp quyền vị trí. Chọn tỉnh/thành thủ công để tiếp tục.');
+        return;
+      }
+      final position = await Geolocator.getCurrentPosition();
+      final query = '自動車教習所 合宿免許 near ${position.latitude},${position.longitude}';
+      setState(() {
+        nearbyQuery = query;
+        message = 'Đã xác định vị trí. Danh sách trường gần bạn đang được mở trên bản đồ; đăng ký khóa học vẫn đi qua link A8 bên dưới.';
+      });
+      await _openMap(query);
+    } catch (_) {
+      setState(() => message = 'Không lấy được vị trí. Bạn có thể chọn khu vực thủ công.');
+    } finally {
+      if (mounted) setState(() => locating = false);
+    }
+  }
+
+  Future<void> _openA8() async {
+    if (!_hasValidA8Link || openingAffiliate) return;
+    setState(() => openingAffiliate = true);
+    try {
+      // Launch the exact A8 URL as configured. Do not rebuild, append parameters,
+      // proxy, or replace the tracking URL.
+      final opened = await launchUrl(
+        Uri.parse(_a8DrivingSchoolUrl),
+        mode: LaunchMode.externalApplication,
+      );
+      if (!opened && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Không mở được trang đăng ký A8.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => openingAffiliate = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: _paper,
+        appBar: AppBar(
+          backgroundColor: _paper,
+          title: const Text('Tìm trường lái xe'),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+          children: [
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: const Color(0xFF293D43),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.location_on_rounded, color: Colors.white, size: 30),
+                  SizedBox(height: 9),
+                  Text(
+                    'Tìm trường phù hợp với nơi bạn sống',
+                    style: TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900),
+                  ),
+                  SizedBox(height: 7),
+                  Text(
+                    'Bật vị trí để tìm trường gần bạn. MINAMI chỉ dùng vị trí để tạo tìm kiếm bản đồ; không lưu hoặc gửi tọa độ cho trường.',
+                    style: TextStyle(color: Colors.white70, height: 1.4),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: _wine,
+                  padding: const EdgeInsets.symmetric(vertical: 15),
+                ),
+                onPressed: locating ? null : _searchNearby,
+                icon: locating
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      )
+                    : const Icon(Icons.my_location),
+                label: Text(locating ? 'Đang xác định vị trí...' : 'Tìm trường gần vị trí hiện tại'),
+              ),
+            ),
+            if (message != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text(message!, style: const TextStyle(color: _wine, fontSize: 12, height: 1.4)),
+              ),
+            const SizedBox(height: 20),
+            _section('HOẶC CHỌN KHU VỰC THỦ CÔNG'),
+            DropdownButtonFormField<String>(
+              value: prefecture,
+              isExpanded: true,
+              decoration: const InputDecoration(
+                labelText: 'Tỉnh / thành phố',
+                border: OutlineInputBorder(),
+              ),
+              items: _prefectures
+                  .map((value) => DropdownMenuItem(value: value, child: Text(value)))
+                  .toList(),
+              onChanged: (value) {
+                if (value != null) setState(() => prefecture = value);
+              },
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: city,
+              decoration: const InputDecoration(
+                labelText: 'Thành phố / khu vực (không bắt buộc)',
+                hintText: 'Ví dụ: Shinjuku, Kagoshima...',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: _searchManual,
+              icon: const Icon(Icons.search),
+              label: const Text('Tìm trường theo khu vực'),
+            ),
+            const SizedBox(height: 20),
+            _section('ĐĂNG KÝ KHÓA HỌC QUA A8'),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(17),
+                border: Border.all(color: const Color(0xFFEAE4E0)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(Icons.verified_outlined, color: _wine),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Giữ nguyên đường dẫn affiliate A8',
+                          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Sau khi tham khảo trường gần bạn, hãy tiếp tục đến trang chương trình để xem khóa học và đăng ký. MINAMI không thu form hay chuyển bạn sang đăng ký ngoài A8.',
+                    style: TextStyle(fontSize: 13, height: 1.45, color: Color(0xFF625B57)),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: _hasValidA8Link && !openingAffiliate ? _openA8 : null,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: _wine,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                      ),
+                      icon: const Icon(Icons.open_in_new_rounded),
+                      label: Text(openingAffiliate ? 'Đang mở A8...' : 'Xem khóa học / đăng ký qua A8'),
+                    ),
+                  ),
+                  if (!_hasValidA8Link)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 9),
+                      child: Text(
+                        'Chưa cấu hình link A8 dành riêng cho chương trình bằng lái. Nút đăng ký sẽ được bật khi thêm đúng URL tracking A8; link A8 của dịch vụ Wi‑Fi không được dùng ở đây.',
+                        style: TextStyle(fontSize: 11, height: 1.4, color: Color(0xFF8A4B37)),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+            _section('LOẠI HÌNH ĐÀO TẠO'),
+            _lesson(Icons.apartment, '通学免許 · Học tại trường gần nhà', 'Học theo lịch tại địa phương.'),
+            _lesson(Icons.hotel, '合宿免許 · Học nội trú tập trung', 'Kiểm tra lịch học, chi phí, chỗ ở và điều kiện hủy.'),
+            const SizedBox(height: 12),
+            const Text(
+              'MINAMI không xác nhận hay bảo chứng chất lượng trường nào. Danh sách địa điểm được mở qua Google Maps. Khi link A8 hợp lệ được cấu hình, nút đăng ký sẽ dẫn thẳng đến URL tracking gốc.',
+              style: TextStyle(fontSize: 11, color: Color(0xFF77716E), height: 1.5),
+            ),
+          ],
+        ),
+      );
 }
 
 Widget _card(String title,String subtitle,String foot,IconData icon,VoidCallback onTap)=>Card(elevation:0,color:Colors.white,margin:const EdgeInsets.only(bottom:9),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16),side:const BorderSide(color:Color(0xFFEAE4E0))),child:ListTile(onTap:onTap,leading:CircleAvatar(backgroundColor:const Color(0xFFF7EDEE),child:Icon(icon,color:_wine)),title:Text(title,style:const TextStyle(fontWeight:FontWeight.w800)),subtitle:Text('$subtitle\n$foot',style:const TextStyle(fontSize:12,height:1.4)),isThreeLine:true,trailing:const Icon(Icons.chevron_right_rounded)));

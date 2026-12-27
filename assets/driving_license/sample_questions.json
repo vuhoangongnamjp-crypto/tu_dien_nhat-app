@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "module": "minami_driving_license",
+  "language": "ja-VI",
+  "updated_at": "2026-12-27",
+  "source_policy": "Original MINAMI practice questions paraphrased from publicly available Japanese police and traffic-authority guidance. Not copied from protected examination papers or paid materials. Verify current law before publishing each question set.",
+  "sources": [
+    {
+      "id": "npa-traffic-rules-2026",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "交通の方法に関する教則（令和8年11月6日版）",
+      "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "accessed_at": "2026-12-27"
+    },
+    {
+      "id": "npa-crosswalk-priority",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "横断歩道は歩行者優先です",
+      "url": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "accessed_at": "2026-12-27"
+    },
+    {
+      "id": "npa-night-driving-lights",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "ハイビームの上手な活用で夜間の歩行者事故防止",
+      "url": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "accessed_at": "2026-12-27"
+    }
+  ],
+  "questions": [
+    {
+      "id": "sample-karimen-signal-001",
+      "category": "karimen",
+      "topic": "traffic_signals",
+      "difficulty": "basic",
+      "format": "single_choice",
+      "question_ja": "車で進行中、前方の信号機が赤色を示しているとき、停止位置を越えて進んでもよい。",
+      "question_vi": "Khi đang lái xe, nếu đèn tín hiệu phía trước màu đỏ thì có được vượt qua vạch dừng không?",
+      "choices": [
+        { "id": "a", "text_ja": "はい", "text_vi": "Có" },
+        { "id": "b", "text_ja": "いいえ", "text_vi": "Không" }
+      ],
+      "correct_answer": "b",
+      "explanation_vi": "Đèn đỏ có nghĩa xe không được đi qua vị trí dừng. Câu hỏi này là câu luyện tập do MINAMI biên soạn lại từ tài liệu công khai, không phải câu hỏi thi chính thức.",
+      "source_ids": ["npa-traffic-rules-2026"],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "sample-honmen-crosswalk-001",
+      "category": "honmen",
+      "topic": "pedestrian_priority",
+      "difficulty": "basic",
+      "format": "single_choice",
+      "question_ja": "横断歩道を横断中、または横断しようとしている歩行者がいるとき、車はその通行を妨げてはならない。",
+      "question_vi": "Khi có người đang qua đường hoặc chuẩn bị qua đường tại vạch sang đường, xe ô tô có được cản trở họ không?",
+      "choices": [
+        { "id": "a", "text_ja": "妨げてはならない", "text_vi": "Không được cản trở" },
+        { "id": "b", "text_ja": "徐行すれば妨げてもよい", "text_vi": "Có thể cản trở nếu đi chậm" }
+      ],
+      "correct_answer": "a",
+      "explanation_vi": "Người đi bộ được ưu tiên tại vạch sang đường. Khi có người đang qua hoặc định qua, người lái xe phải thực hiện nghĩa vụ dừng/nhường đường theo quy định.",
+      "source_ids": ["npa-crosswalk-priority"],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "sample-gentsuki-night-001",
+      "category": "gentsuki",
+      "topic": "night_driving",
+      "difficulty": "basic",
+      "format": "single_choice",
+      "question_ja": "夜間、対向車と行き違うときは、前照灯を上向きのままにしてよい。",
+      "question_vi": "Ban đêm khi tránh xe đi ngược chiều, có thể giữ đèn pha chiếu xa không?",
+      "choices": [
+        { "id": "a", "text_ja": "はい", "text_vi": "Có" },
+        { "id": "b", "text_ja": "いいえ。下向きに切り替える", "text_vi": "Không. Phải chuyển sang chiếu gần" }
+      ],
+      "correct_answer": "b",
+      "explanation_vi": "Đèn chiếu xa có thể làm chói mắt người đi ngược chiều. Khi gặp xe đối diện hoặc đi ngay sau xe khác, cần chuyển sang đèn chiếu gần.",
+      "source_ids": ["npa-night-driving-lights"],
+      "updated_at": "2026-12-27"
+    }
+  ]
+}

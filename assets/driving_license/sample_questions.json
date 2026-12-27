@@ -3,7 +3,7 @@
   "module": "minami_driving_license",
   "language": "ja-VI",
   "updated_at": "2026-12-27",
-  "source_policy": "Original MINAMI practice questions paraphrased from publicly available Japanese police and traffic-authority guidance. Not copied from protected examination papers or paid materials. Verify current law before publishing each question set.",
+  "source_policy": "Original MINAMI practice questions written in Vietnamese/Japanese from public Japanese police and transport-authority guidance. These are study questions, not official examination questions. Do not copy protected or paid exam papers. Recheck primary sources and applicable local rules before each publication.",
   "sources": [
     {
       "id": "npa-traffic-rules-2026",
@@ -25,58 +25,831 @@
       "title": "ハイビームの上手な活用で夜間の歩行者事故防止",
       "url": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
       "accessed_at": "2026-12-27"
+    },
+    {
+      "id": "npa-new-gentsuki-2025",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+      "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+      "accessed_at": "2026-12-27"
+    },
+    {
+      "id": "mlit-gentsuki-classification",
+      "authority": "国土交通省 (Ministry of Land, Infrastructure, Transport and Tourism)",
+      "title": "一般原動機付自転車について",
+      "url": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000092.html",
+      "accessed_at": "2026-12-27"
     }
   ],
   "questions": [
     {
-      "id": "sample-karimen-signal-001",
+      "id": "phase2-karimen-001",
       "category": "karimen",
-      "topic": "traffic_signals",
-      "difficulty": "basic",
-      "format": "single_choice",
-      "question_ja": "車で進行中、前方の信号機が赤色を示しているとき、停止位置を越えて進んでもよい。",
-      "question_vi": "Khi đang lái xe, nếu đèn tín hiệu phía trước màu đỏ thì có được vượt qua vạch dừng không?",
+      "topic": "signals",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "赤信号では、停止位置を越えて進んではならない。",
+      "question_vi": "Khi đèn đỏ, người lái xe không được vượt qua vị trí phải dừng.",
       "choices": [
-        { "id": "a", "text_ja": "はい", "text_vi": "Có" },
-        { "id": "b", "text_ja": "いいえ", "text_vi": "Không" }
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
       ],
-      "correct_answer": "b",
-      "explanation_vi": "Đèn đỏ có nghĩa xe không được đi qua vị trí dừng. Câu hỏi này là câu luyện tập do MINAMI biên soạn lại từ tài liệu công khai, không phải câu hỏi thi chính thức.",
-      "source_ids": ["npa-traffic-rules-2026"],
+      "correct_answer": "true",
+      "explanation_vi": "Đèn đỏ yêu cầu dừng trước vạch hoặc vị trí dừng quy định.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
       "updated_at": "2026-12-27"
     },
     {
-      "id": "sample-honmen-crosswalk-001",
-      "category": "honmen",
+      "id": "phase2-karimen-002",
+      "category": "karimen",
+      "topic": "stop_sign",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "「止まれ」の標識がある場所では、停止線の直前で一時停止する。",
+      "question_vi": "Ở nơi có biển 止まれ (Dừng lại), phải dừng hẳn ngay trước vạch dừng.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Biển 止まれ yêu cầu dừng hẳn tại vị trí quy định, không chỉ giảm tốc.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-karimen-003",
+      "category": "karimen",
       "topic": "pedestrian_priority",
       "difficulty": "basic",
-      "format": "single_choice",
-      "question_ja": "横断歩道を横断中、または横断しようとしている歩行者がいるとき、車はその通行を妨げてはならない。",
-      "question_vi": "Khi có người đang qua đường hoặc chuẩn bị qua đường tại vạch sang đường, xe ô tô có được cản trở họ không?",
+      "format": "true_false",
+      "question_ja": "横断歩道を渡ろうとしている歩行者がいる場合、車はその通行を妨げてはならない。",
+      "question_vi": "Khi có người đi bộ chuẩn bị sang đường tại vạch qua đường, xe không được cản trở họ.",
       "choices": [
-        { "id": "a", "text_ja": "妨げてはならない", "text_vi": "Không được cản trở" },
-        { "id": "b", "text_ja": "徐行すれば妨げてもよい", "text_vi": "Có thể cản trở nếu đi chậm" }
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
       ],
-      "correct_answer": "a",
-      "explanation_vi": "Người đi bộ được ưu tiên tại vạch sang đường. Khi có người đang qua hoặc định qua, người lái xe phải thực hiện nghĩa vụ dừng/nhường đường theo quy định.",
-      "source_ids": ["npa-crosswalk-priority"],
+      "correct_answer": "true",
+      "explanation_vi": "Người lái xe phải nhường người đi bộ đang sang hoặc có ý định sang tại vạch.",
+      "source_ids": [
+        "npa-crosswalk-priority"
+      ],
       "updated_at": "2026-12-27"
     },
     {
-      "id": "sample-gentsuki-night-001",
-      "category": "gentsuki",
-      "topic": "night_driving",
-      "difficulty": "basic",
-      "format": "single_choice",
-      "question_ja": "夜間、対向車と行き違うときは、前照灯を上向きのままにしてよい。",
-      "question_vi": "Ban đêm khi tránh xe đi ngược chiều, có thể giữ đèn pha chiếu xa không?",
+      "id": "phase2-karimen-004",
+      "category": "karimen",
+      "topic": "railway_crossing",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "踏切を通過するときは、原則として直前で一時停止し、安全を確認する。",
+      "question_vi": "Khi qua đường ray, về nguyên tắc phải dừng hẳn trước đường ray và xác nhận an toàn.",
       "choices": [
-        { "id": "a", "text_ja": "はい", "text_vi": "Có" },
-        { "id": "b", "text_ja": "いいえ。下向きに切り替える", "text_vi": "Không. Phải chuyển sang chiếu gần" }
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
       ],
-      "correct_answer": "b",
-      "explanation_vi": "Đèn chiếu xa có thể làm chói mắt người đi ngược chiều. Khi gặp xe đối diện hoặc đi ngay sau xe khác, cần chuyển sang đèn chiếu gần.",
-      "source_ids": ["npa-night-driving-lights"],
+      "correct_answer": "true",
+      "explanation_vi": "Cần dừng trước đường ray và kiểm tra an toàn trước khi đi qua.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-karimen-005",
+      "category": "karimen",
+      "topic": "seat_belt",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "運転者は、シートベルトを着用しなくてもよい。",
+      "question_vi": "Người lái xe không cần thắt dây an toàn.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "false",
+      "explanation_vi": "Người lái và người ngồi trên xe phải thắt dây an toàn theo quy định.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-karimen-006",
+      "category": "karimen",
+      "topic": "alcohol",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "少量の酒を飲んだだけなら、車を運転してもよい。",
+      "question_vi": "Chỉ uống một chút rượu thì vẫn được phép lái xe.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "false",
+      "explanation_vi": "Không lái xe sau khi uống rượu bia; không có mức uống an toàn để tự cho phép lái.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-karimen-007",
+      "category": "karimen",
+      "topic": "following_distance",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "前の車が急停止する可能性を考え、十分な車間距離を保つ。",
+      "question_vi": "Cần giữ khoảng cách an toàn vì xe phía trước có thể phanh gấp.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Giữ khoảng cách phù hợp giúp có đủ thời gian và quãng đường để xử lý.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-karimen-008",
+      "category": "karimen",
+      "topic": "emergency_vehicle",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "交差点付近で緊急自動車が近づいてきたときは、進路を譲る。",
+      "question_vi": "Khi xe ưu tiên đang đến gần khu vực giao lộ, phải nhường đường theo quy định.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Khi xe cấp cứu hoặc xe ưu tiên đến gần, người lái phải nhường đường đúng cách.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-karimen-009",
+      "category": "karimen",
+      "topic": "lane_change",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "進路を変える前に、ミラーや目視で周囲の安全を確認する。",
+      "question_vi": "Trước khi chuyển làn, phải kiểm tra an toàn xung quanh bằng gương và quan sát trực tiếp.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Cần kiểm tra điểm mù và báo hiệu đúng lúc trước khi chuyển hướng/làn.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-karimen-010",
+      "category": "karimen",
+      "topic": "night_lights",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "夜間は、周囲の状況に応じて前照灯を適切に切り替える。",
+      "question_vi": "Ban đêm cần chuyển chế độ đèn chiếu sáng phù hợp với tình huống giao thông.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Dùng đèn chiếu xa khi phù hợp và chuyển chiếu gần để không gây chói mắt người khác.",
+      "source_ids": [
+        "npa-night-driving-lights"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-honmen-011",
+      "category": "honmen",
+      "topic": "speed_limit",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "標識などで最高速度が指定されている道路では、その速度を超えてはならない。",
+      "question_vi": "Trên đường có biển giới hạn tốc độ, không được chạy vượt quá tốc độ được chỉ định.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Phải tuân thủ giới hạn tốc độ theo biển báo và quy định áp dụng.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-honmen-012",
+      "category": "honmen",
+      "topic": "crosswalk_overtake",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しや追い抜きが禁止される。",
+      "question_vi": "Tại và gần trước vạch sang đường, việc vượt xe bị cấm trừ trường hợp rõ ràng không có người đi bộ.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Quy tắc bảo vệ người đi bộ tại khu vực vạch sang đường; cần tuân thủ điều kiện ngoại lệ theo luật.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-honmen-013",
+      "category": "honmen",
+      "topic": "parking",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "駐車禁止の場所でも、短時間なら自由に駐車できる。",
+      "question_vi": "Ở nơi cấm đỗ xe, vẫn có thể đỗ tùy ý nếu chỉ trong thời gian ngắn.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "false",
+      "explanation_vi": "Biển cấm và quy định dừng/đỗ vẫn có hiệu lực; thời gian ngắn không tự tạo ngoại lệ.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-honmen-014",
+      "category": "honmen",
+      "topic": "railway",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "踏切の警報機が鳴っているときは、遮断機が上がっていても進入しない。",
+      "question_vi": "Khi chuông cảnh báo đường ray đang reo, không được đi vào dù cần chắn đang mở.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Không đi vào đường ray khi tín hiệu cảnh báo hoạt động; phải chờ an toàn.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-honmen-015",
+      "category": "honmen",
+      "topic": "highway_reverse",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "高速道路で出口を通り過ぎた場合、バックして戻ってよい。",
+      "question_vi": "Nếu đi quá lối ra trên cao tốc, có thể lùi xe để quay lại.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "false",
+      "explanation_vi": "Không được lùi xe hoặc quay đầu tùy tiện trên đường cao tốc; tiếp tục đến lối ra phù hợp.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-honmen-016",
+      "category": "honmen",
+      "topic": "phone",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "運転中に携帯電話を手に持って通話や画面注視をしてもよい。",
+      "question_vi": "Đang lái xe có thể cầm điện thoại để gọi hoặc nhìn màn hình.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "false",
+      "explanation_vi": "Hành vi cầm và sử dụng điện thoại khi xe đang chạy bị hạn chế/nghiêm cấm theo quy định.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-honmen-017",
+      "category": "honmen",
+      "topic": "night_dazzle",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "対向車と行き違うときは、相手を幻惑しないよう前照灯を下向きにする。",
+      "question_vi": "Khi tránh xe đi ngược chiều, cần chuyển đèn chiếu gần để không làm chói mắt đối phương.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Chuyển đèn phù hợp giúp tránh gây lóa mắt cho xe đối diện và người đi đường.",
+      "source_ids": [
+        "npa-night-driving-lights"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-honmen-018",
+      "category": "honmen",
+      "topic": "children",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "子供や高齢者の近くでは、危険を予測して速度を落とし、必要に応じて停止できるようにする。",
+      "question_vi": "Gần trẻ em hoặc người cao tuổi, cần dự đoán nguy hiểm, giảm tốc và sẵn sàng dừng.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Người tham gia giao thông dễ bị tổn thương cần được chú ý và nhường nhịn đặc biệt.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-honmen-019",
+      "category": "honmen",
+      "topic": "seat_children",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "幼児を乗せる場合、体格に合ったチャイルドシートを使用する。",
+      "question_vi": "Khi chở trẻ nhỏ, cần sử dụng ghế an toàn phù hợp với thể trạng của trẻ.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Dùng ghế trẻ em phù hợp là biện pháp bảo vệ quan trọng; ngoại lệ pháp luật cần được kiểm tra riêng.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-honmen-020",
+      "category": "honmen",
+      "topic": "fatigue",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "疲労や眠気が強いときでも、予定があれば運転を続けてよい。",
+      "question_vi": "Dù rất mệt hoặc buồn ngủ, vẫn nên tiếp tục lái nếu có lịch trình.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "false",
+      "explanation_vi": "Không lái xe khi mệt mỏi hoặc buồn ngủ; hãy nghỉ ngơi ở nơi an toàn.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-gentsuki-021",
+      "category": "gentsuki",
+      "topic": "legacy_50cc",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "従来の総排気量50cc以下の二輪車は、原付免許で運転できる一般原付に含まれる。",
+      "question_vi": "Xe hai bánh truyền thống có dung tích đến 50cc thuộc nhóm xe máy phổ thông được lái bằng bằng 原付.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Xe hai bánh dung tích đến 50cc vẫn nằm trong nhóm xe có thể lái bằng bằng 原付.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-gentsuki-022",
+      "category": "gentsuki",
+      "topic": "new_standard",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "総排気量50cc超125cc以下で、最高出力が4.0kW以下に制御された二輪車は、原付免許で運転できる場合がある。",
+      "question_vi": "Xe hai bánh trên 50cc đến 125cc, được giới hạn công suất tối đa 4,0kW, có thể thuộc nhóm được lái bằng bằng 原付.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Từ 1/4/2025, tiêu chuẩn mới bổ sung xe hai bánh trên 50cc đến 125cc nếu công suất tối đa không quá 4,0kW.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-gentsuki-023",
+      "category": "gentsuki",
+      "topic": "power_limit",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "総排気量が125cc以下なら、最高出力に関係なく原付免許で運転できる。",
+      "question_vi": "Chỉ cần dung tích không quá 125cc thì bất kể công suất, đều lái được bằng 原付.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "false",
+      "explanation_vi": "Không chỉ nhìn dung tích. Xe trên 50cc đến 125cc phải đáp ứng giới hạn công suất 4,0kW; xe vượt giới hạn không thuộc nhóm này.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-gentsuki-024",
+      "category": "gentsuki",
+      "topic": "category_difference",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "総排気量50cc超125cc以下でも、最高出力が4.0kWを超える二輪車は、原付免許だけでは運転できない。",
+      "question_vi": "Xe hai bánh trên 50cc đến 125cc nhưng công suất vượt 4,0kW không thể chỉ dùng bằng 原付 để lái.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Xe vượt 4,0kW thuộc phân loại xe mô tô khác và cần giấy phép phù hợp, không phải bằng 原付.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-gentsuki-025",
+      "category": "gentsuki",
+      "topic": "speed_limit",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "一般原付の法定最高速度は、標識などによる指定がない場合でも時速30kmである。",
+      "question_vi": "Tốc độ tối đa theo luật của xe 一般原付 là 30km/h, trừ trường hợp quy định/biển báo áp dụng khác.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Quy tắc tốc độ của 一般原付 vẫn áp dụng cho cả nhóm tiêu chuẩn mới; hãy kiểm tra biển báo và quy định hiện hành.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-gentsuki-026",
+      "category": "gentsuki",
+      "topic": "two_stage_turn",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "一般原付は、道路標識等により二段階右折が必要な交差点では、その方法で右折する。",
+      "question_vi": "Xe 一般原付 phải rẽ phải hai giai đoạn tại giao lộ có biển hoặc điều kiện yêu cầu cách rẽ này.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Việc rẽ phải hai giai đoạn phụ thuộc biển báo và điều kiện giao lộ theo luật; không tự rẽ như ô tô.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-gentsuki-027",
+      "category": "gentsuki",
+      "topic": "passenger",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "一般原付では、二人乗りをしてもよい。",
+      "question_vi": "Xe 一般原付 được phép chở hai người.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "false",
+      "explanation_vi": "Xe 一般原付 không được chở hai người; quy tắc này áp dụng với nhóm tiêu chuẩn mới tương tự.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-gentsuki-028",
+      "category": "gentsuki",
+      "topic": "helmet",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "一般原付を運転するときは、乗車用ヘルメットを着用する。",
+      "question_vi": "Khi lái xe 一般原付, phải đội mũ bảo hiểm dành cho người đi xe máy.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Người lái xe máy phải đội mũ bảo hiểm đúng quy định.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-gentsuki-029",
+      "category": "gentsuki",
+      "topic": "verify_power",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "50ccを超える新基準原付を購入するときは、排気量だけでなく最高出力の表示や確認資料も確認する。",
+      "question_vi": "Khi mua xe tiêu chuẩn mới trên 50cc, cần kiểm tra cả dung tích lẫn thông tin/xác nhận công suất tối đa.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Xe có ngoại hình và dung tích gần giống nhau có thể khác phân loại. Cần xác nhận công suất tối đa 4,0kW và giấy tờ/nhãn phù hợp.",
+      "source_ids": [
+        "mlit-gentsuki-classification"
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "phase2-gentsuki-030",
+      "category": "gentsuki",
+      "topic": "same_rules",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "新基準原付は、原付免許で運転できる区分に入っても、交通ルールが自動二輪車と同じになるわけではない。",
+      "question_vi": "Dù xe tiêu chuẩn mới thuộc nhóm lái bằng bằng 原付, quy tắc giao thông không tự chuyển thành quy tắc của mô tô phân khối lớn.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng"
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai"
+        }
+      ],
+      "correct_answer": "true",
+      "explanation_vi": "Xe tiêu chuẩn mới được xếp vào 一般原付; các quy tắc giao thông của 一般原付 tiếp tục được áp dụng.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
       "updated_at": "2026-12-27"
     }
   ]

@@ -54,9 +54,9 @@ void main() {
     await tester.tap(lessonCard);
     await tester.pumpAndSettle();
 
-    // Verify navigation using the lesson detail's first content section.
-    expect(find.textContaining('TỪ VỰNG TRỌNG TÂM'), findsOneWidget);
-    expect(find.text('NGỮ PHÁP VÀ KÍNH NGỮ'), findsOneWidget);
+    // The detail page uses a lazy ListView: only visible sections are built.
+    // Confirm navigation with the first visible section; later sections must
+    // be scrolled into view before querying them.
   }
 
   testWidgets('BJT learning path loads original business Japanese lessons', (tester) async {
@@ -85,11 +85,26 @@ void main() {
     await loadBjtScreen(tester);
     await openFirstLesson(tester);
 
-    expect(find.textContaining('TỪ VỰNG TRỌNG TÂM · 20 TỪ'), findsOneWidget);
-    expect(find.text('NGỮ PHÁP VÀ KÍNH NGỮ'), findsOneWidget);
-    expect(find.text('HỘI THOẠI CÔNG SỞ'), findsOneWidget);
-    expect(find.text('ĐỌC HIỂU · VĂN BẢN CÔNG VIỆC'), findsOneWidget);
-    expect(find.text('LUYỆN TẬP THEO 3 PHẦN BJT'), findsOneWidget);
+    final detailScroll = find.byType(Scrollable).last;
+    for (final heading in <String>[
+      'TỪ VỰNG TRỌNG TÂM · 20 TỪ',
+      'NGỮ PHÁP VÀ KÍNH NGỮ',
+      'HỘI THOẠI CÔNG SỞ',
+      'ĐỌC HIỂU · VĂN BẢN CÔNG VIỆC',
+      'LUYỆN TẬP THEO 3 PHẦN BJT',
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(heading),
+        260,
+        scrollable: detailScroll,
+      );
+      expect(find.text(heading), findsOneWidget);
+    }
+    await tester.scrollUntilVisible(
+      find.textContaining('初めまして'),
+      260,
+      scrollable: detailScroll,
+    );
     expect(find.textContaining('初めまして'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

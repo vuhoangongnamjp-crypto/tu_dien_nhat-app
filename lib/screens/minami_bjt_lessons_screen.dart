@@ -231,8 +231,18 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
 
   @override
   void dispose() {
-    _tts.stop();
+    // TTS is optional on web and may be unavailable in test or embedded
+    // browser environments. Never let cleanup throw during route disposal.
+    unawaited(_stopTtsSafely());
     super.dispose();
+  }
+
+  Future<void> _stopTtsSafely() async {
+    try {
+      await _tts.stop();
+    } catch (_) {
+      // Ignore missing platform TTS implementations during cleanup.
+    }
   }
 
   Future<void> _configureTts() async {

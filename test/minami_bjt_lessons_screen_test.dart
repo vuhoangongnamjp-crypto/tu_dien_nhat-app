@@ -10,18 +10,16 @@ void main() {
 
   Future<void> loadBjtScreen(WidgetTester tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiBjtLessonsScreen()));
-    // Wait for the async asset load to finish before looking for the
-    // ListView. A fixed wall-clock delay is flaky on slower CI runners.
-    final hero = find.textContaining('Tiếng Nhật dùng được');
-    var attempts = 0;
-    while (hero.evaluate().isEmpty && attempts < 60) {
-      await tester.pump(const Duration(milliseconds: 100));
-      attempts++;
-    }
-    expect(hero, findsOneWidget);
-    expect(find.byType(Scrollable), findsWidgets);
-    // Avoid pumpAndSettle because material animations may remain active.
-    await tester.pump(const Duration(milliseconds: 100));
+    // rootBundle asset reads use platform I/O. Advance real async time,
+    // as the existing Chinese lesson widget tests do, before pumping the
+    // completed FutureBuilder state back into the widget tree.
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    });
+    await tester.pump();
+    expect(find.byType(ListView), findsOneWidget);
+    expect(find.text('BJT · Tiếng Nhật thương mại'), findsOneWidget);
   }
 
   Future<void> openFirstLesson(WidgetTester tester) async {

@@ -11,6 +11,10 @@ void main() {
     final bank = await DrivingLicenseQuestionBank.load();
     expect(bank.schemaVersion, 2);
     expect(bank.questions, hasLength(36));
+    expect(bank.questions.where((q) => q.category == 'karimen'), hasLength(12));
+    expect(bank.questions.where((q) => q.category == 'honmen'), hasLength(12));
+    expect(bank.questions.where((q) => q.category == 'gentsuki'), hasLength(12));
+    expect(bank.questions.where((q) => q.id.contains('phase3-')), hasLength(6));
     final ids = bank.questions.map((q) => q.id).toSet();
     expect(ids.length, bank.questions.length);
     final sourceIds = bank.sources.map((s) => s.id).toSet();
@@ -82,10 +86,6 @@ void main() {
     final newStandard = (data['questions'] as List).where((q) =>
       ['phase2-gentsuki-022', 'phase2-gentsuki-023', 'phase2-gentsuki-024'].contains(q['id']));
     expect(newStandard, hasLength(3));
-    expect(bank.questions.where((q) => q.category == 'karimen'), hasLength(12));
-    expect(bank.questions.where((q) => q.category == 'honmen'), hasLength(12));
-    expect(bank.questions.where((q) => q.category == 'gentsuki'), hasLength(12));
-    expect(bank.questions.where((q) => q.id.contains('phase3-')), hasLength(6));
     for (final q in newStandard) {
       expect(q['law_effective_from'], '2025-04-01');
       expect(q['law_effective_to'], isNull);

@@ -58,6 +58,17 @@ void main() {
     expect(find.text('TỪ VỰNG TRỌNG TÂM · 20 TỪ'), findsOneWidget);
   }
 
+  Future<void> scrollToLessonContent(WidgetTester tester, Finder target) async {
+    final lessonList = find.byType(ListView).last;
+    for (var attempt = 0; attempt < 24 && target.evaluate().isEmpty; attempt++) {
+      await tester.drag(lessonList, const Offset(0, -420));
+      await tester.pumpAndSettle();
+    }
+    expect(target, findsOneWidget);
+    await tester.ensureVisible(target);
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('BJT learning path loads original business Japanese lessons', (tester) async {
     await loadBjtScreen(tester);
 
@@ -84,8 +95,6 @@ void main() {
     await loadBjtScreen(tester);
     await openFirstLesson(tester);
 
-    final detailScroll = find.byType(Scrollable);
-    expect(detailScroll, findsOneWidget);
     for (final heading in <String>[
       'TỪ VỰNG TRỌNG TÂM · 20 TỪ',
       'NGỮ PHÁP VÀ KÍNH NGỮ',
@@ -93,19 +102,9 @@ void main() {
       'ĐỌC HIỂU · VĂN BẢN CÔNG VIỆC',
       'LUYỆN TẬP THEO 3 PHẦN BJT',
     ]) {
-      await tester.scrollUntilVisible(
-        find.text(heading),
-        260,
-        scrollable: detailScroll,
-      );
-      expect(find.text(heading), findsOneWidget);
+      await scrollToLessonContent(tester, find.text(heading));
     }
-    await tester.scrollUntilVisible(
-      find.textContaining('初めまして'),
-      260,
-      scrollable: detailScroll,
-    );
-    expect(find.textContaining('初めまして'), findsOneWidget);
+    await scrollToLessonContent(tester, find.textContaining('初めまして'));
     expect(tester.takeException(), isNull);
   });
 
@@ -119,11 +118,7 @@ void main() {
       'リンさんは本日着任した',
     ];
     for (final option in options) {
-      await tester.scrollUntilVisible(
-        find.text(option),
-        260,
-        scrollable: find.byType(Scrollable),
-      );
+      await scrollToLessonContent(tester, find.text(option));
       await tester.tap(find.text(option));
       await tester.pumpAndSettle();
     }

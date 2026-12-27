@@ -130,7 +130,7 @@ void main() {
 
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('minami_bjt_lessons_completed_v1'), contains('bjt-01'));
-    expect(find.text('Đã lưu tiến độ hoàn thành bài học.'), findsOneWidget);
+    await scrollToLessonContent(tester, find.text('Đã lưu tiến độ hoàn thành bài học.'));
     expect(tester.takeException(), isNull);
   });
 }

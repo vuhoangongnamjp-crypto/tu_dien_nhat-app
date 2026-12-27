@@ -393,7 +393,9 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
         Text('${index + 1}. ${question.question}', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, height: 1.45)),
         const SizedBox(height: 5),
         for (var option = 0; option < question.options.length; option++)
-          RadioListTile<int>(
+          Material(
+            color: Colors.transparent,
+            child: RadioListTile<int>(
             value: option,
             groupValue: selected,
             onChanged: _submitted ? null : (value) => setState(() => _answers[index] = value!),
@@ -401,6 +403,7 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
             contentPadding: EdgeInsets.zero,
             visualDensity: VisualDensity.compact,
             title: Text(question.options[option], style: const TextStyle(fontSize: 12.5)),
+            ),
           ),
         if (_submitted) Container(
           width: double.infinity,

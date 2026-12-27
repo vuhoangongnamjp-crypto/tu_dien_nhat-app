@@ -22,14 +22,13 @@ void main() {
   Future<void> openFirstLesson(WidgetTester tester) async {
     final lesson = find.text('Chào hỏi và giới thiệu trong công ty');
 
-    // The lesson list is loaded asynchronously from the bundled JSON asset.
-    // Never call getRect/ensureVisible before the FutureBuilder has produced
-    // the list: those APIs throw when the finder has no matching widget.
-    var attempts = 0;
-    while (lesson.evaluate().isEmpty && attempts < 20) {
-      await tester.pump(const Duration(milliseconds: 100));
-      attempts++;
-    }
+    // ListView lazily builds off-screen lesson cards. Scroll until the
+    // first lesson is materialized before querying its geometry or tapping it.
+    await tester.scrollUntilVisible(
+      lesson,
+      280,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(lesson, findsOneWidget);
 
     await tester.ensureVisible(lesson);

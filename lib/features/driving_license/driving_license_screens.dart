@@ -333,22 +333,52 @@ class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: const Color(0xFF293D43),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(23),
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF293D43), Color(0xFF405C60), Color(0xFF6B4248)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x22293D43), blurRadius: 17, offset: Offset(0, 7)),
+                ],
               ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Stack(
                 children: [
-                  Icon(Icons.location_on_rounded, color: Colors.white, size: 30),
-                  SizedBox(height: 9),
-                  Text(
-                    'Tìm trường phù hợp với nơi bạn sống',
-                    style: TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900),
+                  const Positioned(
+                    right: -6,
+                    top: 2,
+                    child: Icon(Icons.location_on_rounded, color: Color(0x22FFFFFF), size: 108),
                   ),
-                  SizedBox(height: 7),
-                  Text(
-                    'Bật vị trí để tìm trường gần bạn. MINAMI chỉ dùng vị trí để tạo tìm kiếm bản đồ; không lưu hoặc gửi tọa độ cho trường.',
-                    style: TextStyle(color: Colors.white70, height: 1.4),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        decoration: BoxDecoration(color: Colors.white.withValues(alpha: .14), borderRadius: BorderRadius.circular(30)),
+                        child: const Text('MINAMI SCHOOL FINDER', style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+                      ),
+                      const SizedBox(height: 14),
+                      const Text(
+                        'Tìm trường lái xe\\ngay gần bạn',
+                        style: TextStyle(color: Colors.white, fontSize: 24, height: 1.18, fontWeight: FontWeight.w900),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Tìm trường 通学 hoặc khóa nội trú 合宿免許. Chọn vị trí hiện tại hoặc tự chọn tỉnh/thành — bạn luôn chủ động quyết định.',
+                        style: TextStyle(color: Colors.white70, height: 1.45, fontSize: 13),
+                      ),
+                      const SizedBox(height: 14),
+                      Wrap(
+                        spacing: 7,
+                        runSpacing: 7,
+                        children: [
+                          _heroTag(Icons.my_location_rounded, 'GPS tùy chọn'),
+                          _heroTag(Icons.map_outlined, 'Chọn khu vực'),
+                          _heroTag(Icons.verified_user_outlined, 'Đăng ký qua A8'),
+                        ],
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -411,11 +441,18 @@ class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen> {
             const SizedBox(height: 20),
             _section('ĐĂNG KÝ KHÓA HỌC QUA A8'),
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(17),
               decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(17),
-                border: Border.all(color: const Color(0xFFEAE4E0)),
+                gradient: const LinearGradient(
+                  colors: [Color(0xFFFFFBFB), Color(0xFFF7EEEE)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: const Color(0xFFEAD5D6)),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x10963D43), blurRadius: 12, offset: Offset(0, 4)),
+                ],
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

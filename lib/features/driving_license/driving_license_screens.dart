@@ -215,7 +215,7 @@ class _DrivingLicenseProgressScreenState extends State<DrivingLicenseProgressScr
 
 // Configure with the exact A8 tracking URL for the driving-school campaign at build time:
  // --dart-define=MINAMI_A8_DRIVING_SCHOOL_URL=https://px.a8.net/svt/ejp?a8mat=...
-const String _a8DrivingSchoolUrl = String.fromEnvironment('MINAMI_A8_DRIVING_SCHOOL_URL');
+const String _a8DrivingSchoolUrl = 'https://px.a8.net/svt/ejp?a8mat=45K45A+DXB04Y+2C9M+62ENL';
 
 class DrivingSchoolFinderScreen extends StatefulWidget {
   const DrivingSchoolFinderScreen({super.key});

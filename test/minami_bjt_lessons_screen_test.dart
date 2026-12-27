@@ -22,12 +22,22 @@ void main() {
   Future<void> openFirstLesson(WidgetTester tester) async {
     final lesson = find.text('Chào hỏi và giới thiệu trong công ty');
 
-    // ListView lazily builds off-screen lesson cards. Scroll until the
-    // first lesson is materialized before querying its geometry or tapping it.
+    // Wait for the FutureBuilder to replace its loading state before
+    // looking up the ListView. Its children are lazy, so scroll to materialize
+    // the first lesson before querying its geometry or tapping it.
+    final loadedHeading = find.text('BA KỸ NĂNG THEO ĐỊNH DẠNG BJT');
+    var attempts = 0;
+    while (loadedHeading.evaluate().isEmpty && attempts < 30) {
+      await tester.pump(const Duration(milliseconds: 100));
+      attempts++;
+    }
+    expect(loadedHeading, findsOneWidget);
+
+    final scrollable = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(
       lesson,
       280,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: scrollable,
     );
     expect(lesson, findsOneWidget);
 

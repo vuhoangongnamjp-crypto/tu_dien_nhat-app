@@ -61,6 +61,8 @@ jobs:
         run: flutter test test/minami_chinese_hsk_data_test.dart
       - name: Validate driving-license sample questions and official source references
         run: flutter test test/minami_driving_license_data_test.dart
+      - name: Test driving-license learning screens and manual school search fallback
+        run: flutter test test/driving_license_screens_test.dart
       - name: Test pure Dart driving-license exam engine and storage adapters
         run: flutter test test/driving_exam_engine_test.dart test/driving_license_storage_test.dart
       - name: Validate BJT lesson data and three-section coverage

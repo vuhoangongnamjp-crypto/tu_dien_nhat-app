@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -17,7 +18,7 @@ class _PrefsDrivingStore implements DrivingLicenseKeyValueStore {
   @override Future<void> write(String key,String value) async { if (!await (await prefs).setString(key,value)) throw StateError('Không lưu được dữ liệu'); }
   @override Future<void> delete(String key) async { await (await prefs).remove(key); }
 }
-DrivingLicenseStorageAdapter createDrivingLicenseStorage() => WebDrivingLicenseStorageAdapter(_PrefsDrivingStore());
+DrivingLicenseStorageAdapter createDrivingLicenseStorage() => kIsWeb ? WebDrivingLicenseStorageAdapter(_PrefsDrivingStore()) : MobileDrivingLicenseStorageAdapter(_PrefsDrivingStore());
 
 class DrivingLicenseHomeScreen extends StatefulWidget {
   const DrivingLicenseHomeScreen({super.key});
@@ -209,8 +210,23 @@ class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen>{
   );
 }
 
-Widget _card(String title,String subtitle,String foot,IconData icon,VoidCallback onTap)=>Card(elevation:0,color:Colors.white,margin:const EdgeInsets.only(bottom:9),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16),side:const BorderSide(color:Color(0xFFEAE4E0))),child:ListTile(onTap:onTap,leading:CircleAvatar(backgroundColor:const Color(0xFFF7EDEE),child:Icon(icon,color:_wine)),title:Text(title,style:const TextStyle(fontWeight:FontWeight.w800)),subtitle:Text('$subtitle\\n$foot',style:const TextStyle(fontSize:12,height:1.4)),isThreeLine:true,trailing:const Icon(Icons.chevron_right_rounded)));
-Widget _lesson(IconData icon,String title,String subtitle)=>ListTile(contentPadding:const EdgeInsets.symmetric(horizontal:4),leading:CircleAvatar(backgroundColor:const Color(0xFFF4E8E8),child:Icon(icon,color:_wine)),title:Text(title,style:const TextStyle(fontWeight:FontWeight.w700,fontSize:14)),subtitle:Text(subtitle,style:const TextStyle(fontSize:12)));
+Widget _card(String title,String subtitle,String foot,IconData icon,VoidCallback onTap)=>Card(elevation:0,color:Colors.white,margin:const EdgeInsets.only(bottom:9),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16),side:const BorderSide(color:Color(0xFFEAE4E0))),child:ListTile(onTap:onTap,leading:CircleAvatar(backgroundColor:const Color(0xFFF7EDEE),child:Icon(icon,color:_wine)),title:Text(title,style:const TextStyle(fontWeight:FontWeight.w800)),subtitle:Text('$subtitle\n$foot',style:const TextStyle(fontSize:12,height:1.4)),isThreeLine:true,trailing:const Icon(Icons.chevron_right_rounded)));
+Widget _lesson(IconData icon,String title,String subtitle) {
+  final detail = switch(title) {
+    'Biển báo và tín hiệu' => 'Đèn đỏ: dừng trước vạch dừng. Đèn vàng: dừng nếu có thể dừng an toàn; không cố tăng tốc vượt giao lộ. Biển 止まれ yêu cầu dừng hẳn và quan sát trước khi đi tiếp.',
+    'Người đi bộ và giao lộ' => 'Người lái xe phải nhường người đi bộ đang sang đường hoặc có ý định sang tại vạch qua đường. Giảm tốc và kiểm tra cả hai phía trước khi rẽ.',
+    'Tốc độ và khoảng cách' => 'Luôn tuân thủ biển giới hạn tốc độ. Từ 01/09/2026, tốc độ tối đa mặc định trên đường thông thường không có dải phân cách/đường phân làn theo quy định mới là 30 km/h; biển báo cụ thể vẫn cần được ưu tiên kiểm tra.',
+    'Xe máy và 原付' => 'Xe hai bánh trên 50cc đến 125cc chỉ thuộc nhóm 新基準原付 khi công suất tối đa không quá 4.0kW. Không suy luận chỉ từ dung tích xi-lanh; quy tắc 一般原付 vẫn áp dụng.',
+    'Lái xe ban đêm, thời tiết xấu' => 'Điều chỉnh tốc độ theo tầm nhìn và mặt đường. Dùng đèn chiếu xa khi phù hợp, chuyển sang đèn chiếu gần để không gây chói mắt cho xe đối diện hoặc xe phía trước.',
+    _ => 'Khi xảy ra tai nạn: dừng xe ở nơi an toàn, cứu giúp người bị nạn, gọi cảnh sát 110 và cấp cứu/cứu hỏa 119 khi cần. Không rời khỏi hiện trường.',
+  };
+  return ExpansionTile(
+    leading: CircleAvatar(backgroundColor:const Color(0xFFF4E8E8),child:Icon(icon,color:_wine)),
+    title:Text(title,style:const TextStyle(fontWeight:FontWeight.w700,fontSize:14)),
+    subtitle:Text(subtitle,style:const TextStyle(fontSize:12)),
+    children:[Padding(padding:const EdgeInsets.fromLTRB(16,0,16,14),child:Text(detail,style:const TextStyle(fontSize:13,height:1.5,color:Color(0xFF554D49))))],
+  );
+}
 Widget _section(String text)=>Padding(padding:const EdgeInsets.only(bottom:9),child:Text(text,style:const TextStyle(fontSize:12,letterSpacing:1,fontWeight:FontWeight.w800,color:Color(0xFF77716E))));
 Widget _answer(String label,String jp,bool selected,VoidCallback tap)=>Card(elevation:0,color:selected?const Color(0xFFF8EDEE):Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15),side:BorderSide(color:selected?_wine:const Color(0xFFEAE4E0),width:selected?1.5:1)),child:ListTile(onTap:tap,leading:Icon(selected?Icons.radio_button_checked:Icons.radio_button_off,color:selected?_wine:Colors.grey),title:Text(label,style:TextStyle(fontWeight:FontWeight.w900,color:selected?_wine:Colors.black87)),subtitle:Text(jp)));
 Widget _stat(String title,String value,IconData icon)=>Container(padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(15),border:Border.all(color:const Color(0xFFEAE4E0))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(icon,color:_wine),const SizedBox(height:8),Text(value,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w900)),Text(title,style:const TextStyle(fontSize:11,color:Color(0xFF77716E)))]));

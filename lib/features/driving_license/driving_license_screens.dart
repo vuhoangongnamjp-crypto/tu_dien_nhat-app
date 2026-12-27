@@ -52,6 +52,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         _lesson(Icons.directions_walk_rounded,'Người đi bộ và giao lộ','Ưu tiên người đi bộ, vạch qua đường và giao lộ.'),
         _lesson(Icons.speed_rounded,'Tốc độ và khoảng cách','Tốc độ theo loại đường, giữ khoảng cách và phanh.'),
         _lesson(Icons.two_wheeler_rounded,'Xe máy và 原付','Rẽ phải hai giai đoạn và tiêu chuẩn mới.'),
+        _lesson(Icons.pedal_bike_rounded,'Đi qua bên cạnh xe đạp','Quy tắc mới từ 01/04/2026 về khoảng cách và tốc độ an toàn.'),
         _lesson(Icons.cloud_rounded,'Lái xe ban đêm, thời tiết xấu','Đèn chiếu sáng, mưa tuyết và tầm nhìn.'),
         _lesson(Icons.car_crash_rounded,'Tai nạn và khẩn cấp','Dừng xe an toàn, cứu hộ và báo cảnh sát.'),
         const SizedBox(height:14),
@@ -215,8 +216,9 @@ Widget _lesson(IconData icon,String title,String subtitle) {
   final detail = switch(title) {
     'Biển báo và tín hiệu' => 'Đèn đỏ: dừng trước vạch dừng. Đèn vàng: dừng nếu có thể dừng an toàn; không cố tăng tốc vượt giao lộ. Biển 止まれ yêu cầu dừng hẳn và quan sát trước khi đi tiếp.',
     'Người đi bộ và giao lộ' => 'Người lái xe phải nhường người đi bộ đang sang đường hoặc có ý định sang tại vạch qua đường. Giảm tốc và kiểm tra cả hai phía trước khi rẽ.',
-    'Tốc độ và khoảng cách' => 'Luôn tuân thủ biển giới hạn tốc độ. Từ 01/09/2026, tốc độ tối đa mặc định trên đường thông thường không có dải phân cách/đường phân làn theo quy định mới là 30 km/h; biển báo cụ thể vẫn cần được ưu tiên kiểm tra.',
+    'Tốc độ và khoảng cách' => 'Luôn tuân thủ biển giới hạn tốc độ. Từ 01/09/2026, một số đường sinh hoạt không có vạch tim đường, làn xe hoặc phân tách hai chiều bằng kết cấu có tốc độ pháp định 30 km/h. Nếu có biển tốc độ riêng thì theo biển báo.',
     'Xe máy và 原付' => 'Xe hai bánh trên 50cc đến 125cc chỉ thuộc nhóm 新基準原付 khi công suất tối đa không quá 4.0kW. Không suy luận chỉ từ dung tích xi-lanh; quy tắc 一般原付 vẫn áp dụng.',
+    'Đi qua bên cạnh xe đạp' => 'Từ 01/04/2026, khi xe cơ giới đi qua bên phải xe đạp mà không đủ khoảng cách, xe cơ giới phải chạy ở tốc độ an toàn tương ứng; xe đạp phải đi sát trái trong phạm vi có thể. Khoảng 1 mét là mốc tham khảo an toàn, không phải quy tắc cứng cho mọi tình huống.',
     'Lái xe ban đêm, thời tiết xấu' => 'Điều chỉnh tốc độ theo tầm nhìn và mặt đường. Dùng đèn chiếu xa khi phù hợp, chuyển sang đèn chiếu gần để không gây chói mắt cho xe đối diện hoặc xe phía trước.',
     _ => 'Khi xảy ra tai nạn: dừng xe ở nơi an toàn, cứu giúp người bị nạn, gọi cảnh sát 110 và cấp cứu/cứu hỏa 119 khi cần. Không rời khỏi hiện trường.',
   };

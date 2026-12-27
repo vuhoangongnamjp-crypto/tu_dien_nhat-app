@@ -22,16 +22,16 @@ void main() {
   Future<void> openFirstLesson(WidgetTester tester) async {
     final lesson = find.text('Chào hỏi và giới thiệu trong công ty');
 
-    // Wait for the FutureBuilder to replace its loading state before
-    // looking up the ListView. Its children are lazy, so scroll to materialize
-    // the first lesson before querying its geometry or tapping it.
-    final loadedHeading = find.text('BA KỸ NĂNG THEO ĐỊNH DẠNG BJT');
+    // Wait for the FutureBuilder to replace its loading state. Use the hero
+    // copy near the top of the loaded page rather than a lower section title:
+    // that title may not be built yet by ListView's lazy child delegate.
+    final loadedHero = find.text('Tiếng Nhật dùng được\nngay tại nơi làm việc.');
     var attempts = 0;
-    while (loadedHeading.evaluate().isEmpty && attempts < 30) {
+    while (loadedHero.evaluate().isEmpty && attempts < 50) {
       await tester.pump(const Duration(milliseconds: 100));
       attempts++;
     }
-    expect(loadedHeading, findsOneWidget);
+    expect(loadedHero, findsOneWidget);
 
     final scrollable = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(

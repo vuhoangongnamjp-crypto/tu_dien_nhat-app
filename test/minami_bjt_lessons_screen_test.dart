@@ -22,16 +22,14 @@ void main() {
   Future<void> openFirstLesson(WidgetTester tester) async {
     final lesson = find.text('Chào hỏi và giới thiệu trong công ty');
 
-    // Wait for the FutureBuilder to replace its loading state. Use the hero
-    // copy near the top of the loaded page rather than a lower section title:
-    // that title may not be built yet by ListView's lazy child delegate.
-    final loadedHero = find.text('Tiếng Nhật dùng được\nngay tại nơi làm việc.');
+    // Wait for the actual lesson data to render. This is more reliable than
+    // matching hero copy, whose Text widget may be formatted differently.
     var attempts = 0;
-    while (loadedHero.evaluate().isEmpty && attempts < 50) {
+    while (lesson.evaluate().isEmpty && attempts < 60) {
       await tester.pump(const Duration(milliseconds: 100));
       attempts++;
     }
-    expect(loadedHero, findsOneWidget);
+    expect(lesson, findsOneWidget);
 
     final scrollable = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(

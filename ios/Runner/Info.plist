@@ -49,6 +49,8 @@
 	</dict>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>MINAMI chỉ sử dụng vị trí khi bạn chủ động chọn tìm trường lái xe gần mình. Bạn vẫn có thể chọn tỉnh/thành thủ công.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>MINAMI cần quyền micro để sử dụng máy phiên dịch giọng nói 2 chiều Việt - Nhật - Trung.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

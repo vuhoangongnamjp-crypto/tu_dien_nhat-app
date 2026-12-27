@@ -10,7 +10,11 @@ void main() {
   test('schema v2 bank has unique ids, valid statuses and traceable sources', () async {
     final bank = await DrivingLicenseQuestionBank.load();
     expect(bank.schemaVersion, 2);
-    expect(bank.questions, hasLength(30));
+    expect(bank.questions, hasLength(36));
+    expect(bank.questions.where((q) => q.category == 'karimen'), hasLength(12));
+    expect(bank.questions.where((q) => q.category == 'honmen'), hasLength(12));
+    expect(bank.questions.where((q) => q.category == 'gentsuki'), hasLength(12));
+    expect(bank.questions.where((q) => q.id.contains('phase3-')), hasLength(6));
     final ids = bank.questions.map((q) => q.id).toSet();
     expect(ids.length, bank.questions.length);
     final sourceIds = bank.sources.map((s) => s.id).toSet();

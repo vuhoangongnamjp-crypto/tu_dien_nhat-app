@@ -10,13 +10,18 @@ void main() {
 
   Future<void> loadBjtScreen(WidgetTester tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiBjtLessonsScreen()));
-    await tester.pump();
-    await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 250));
-    });
-    // Advance a bounded frame instead of pumpAndSettle: the page contains
-    // scrollable/animated material widgets that need not become idle.
-    await tester.pump(const Duration(milliseconds: 400));
+    // Wait for the async asset load to finish before looking for the
+    // ListView. A fixed wall-clock delay is flaky on slower CI runners.
+    final hero = find.text('Tiếng Nhật dùng được\\nngay tại nơi làm việc.');
+    var attempts = 0;
+    while (hero.evaluate().isEmpty && attempts < 60) {
+      await tester.pump(const Duration(milliseconds: 100));
+      attempts++;
+    }
+    expect(hero, findsOneWidget);
+    expect(find.byType(Scrollable), findsWidgets);
+    // Avoid pumpAndSettle because material animations may remain active.
+    await tester.pump(const Duration(milliseconds: 100));
   }
 
   Future<void> openFirstLesson(WidgetTester tester) async {

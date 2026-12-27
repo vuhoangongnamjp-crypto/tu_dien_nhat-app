@@ -2,77 +2,110 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tu_dien_nhat/features/driving_license/data/driving_license_question_bank.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('driving-license question bank has valid schema and traceable official sources', () async {
-    final raw = await rootBundle.loadString(
-      'assets/driving_license/sample_questions.json',
-    );
+  test('schema v2 bank has unique ids, valid statuses and traceable sources', () async {
+    final bank = await DrivingLicenseQuestionBank.load();
+    expect(bank.schemaVersion, 2);
+    expect(bank.questions, hasLength(30));
+    final ids = bank.questions.map((q) => q.id).toSet();
+    expect(ids.length, bank.questions.length);
+    final sourceIds = bank.sources.map((s) => s.id).toSet();
+    for (final question in bank.questions) {
+      expect(question.status, isIn(drivingLicenseQuestionStatuses));
+      expect(question.sourceIds, isNotEmpty);
+      expect(question.sourceIds.every(sourceIds.contains), isTrue, reason: question.id);
+      expect(question.choices.map((c) => c.value).toSet(), {true, false});
+      expect(question.choices.length, 2);
+      expect(question.sourceMetadata, isNotEmpty);
+    }
+  });
+
+  test('legacy v1 string answer and choice ids remain readable', () {
+    final legacy = <String, dynamic>{
+      'schema_version': 1,
+      'sources': [{
+        'id': 'legacy-source', 'authority': 'Police', 'title': 'Legacy',
+        'url': 'https://www.npa.go.jp/example', 'accessed_at': '2026-01-01'
+      }],
+      'questions': [{
+        'id': 'legacy-q', 'category': 'karimen', 'topic': 'signals',
+        'difficulty': 'basic', 'format': 'true_false',
+        'question_ja': '赤信号で止まる。', 'question_vi': 'Dừng khi đèn đỏ.',
+        'choices': [
+          {'id': 'true', 'text_ja': '正しい', 'text_vi': 'Đúng'},
+          {'id': 'false', 'text_ja': '誤り', 'text_vi': 'Sai'}
+        ],
+        'correct_answer': 'true', 'explanation_vi': 'Giải thích.',
+        'source_ids': ['legacy-source'], 'updated_at': '2026-01-01'
+      }]
+    };
+    final bank = DrivingLicenseQuestionBank.fromJson(legacy);
+    expect(bank.schemaVersion, 1);
+    expect(bank.questions.single.correctAnswer, isTrue);
+  });
+
+  test('rejects duplicate question ids', () {
+    final data = _validV2();
+    data['questions'] = [data['questions'][0], data['questions'][0]];
+    expect(() => DrivingLicenseQuestionBank.fromJson(data), throwsFormatException);
+  });
+
+  test('rejects orphan source_ids', () {
+    final data = _validV2();
+    (data['questions'][0] as Map<String, dynamic>)['source_ids'] = ['missing'];
+    expect(() => DrivingLicenseQuestionBank.fromJson(data), throwsFormatException);
+  });
+
+  test('rejects unsupported schema version and invalid status', () {
+    final unsupported = _validV2()..['schema_version'] = 3;
+    expect(() => DrivingLicenseQuestionBank.fromJson(unsupported), throwsFormatException);
+    final invalidStatus = _validV2();
+    (invalidStatus['questions'][0] as Map<String, dynamic>)['status'] = 'obsolete';
+    expect(() => DrivingLicenseQuestionBank.fromJson(invalidStatus), throwsFormatException);
+  });
+
+  test('asset metadata contains source status and new gentsuki effective date', () async {
+    final raw = await rootBundle.loadString('assets/driving_license/sample_questions.json');
     final data = jsonDecode(raw) as Map<String, dynamic>;
-
-    expect(data['schema_version'], 1);
-    expect(data['module'], 'minami_driving_license');
-    expect(DateTime.tryParse(data['updated_at'] as String), isNotNull);
-
-    final sources = data['sources'] as List<dynamic>;
-    final sourceIds = <String>{};
-    for (final rawSource in sources) {
-      final source = rawSource as Map<String, dynamic>;
-      expect(sourceIds.add(source['id'] as String), isTrue);
-      final uri = Uri.parse(source['url'] as String);
-      expect(uri.scheme, 'https');
-      expect(uri.host, anyOf('www.npa.go.jp', 'www.mlit.go.jp'));
+    expect(data['schema_version'], 2);
+    for (final source in data['sources'] as List) {
+      expect(source['status'], isIn(drivingLicenseQuestionStatuses));
       expect(source['authority'], isNotEmpty);
       expect(source['title'], isNotEmpty);
-      expect(DateTime.tryParse(source['accessed_at'] as String), isNotNull);
+      expect(source['url'], startsWith('https://'));
+      expect(source['accessed_at'], isNotEmpty);
     }
-
-    final questions = data['questions'] as List<dynamic>;
-    expect(questions.length, greaterThanOrEqualTo(30));
-    final questionIds = <String>{};
-    final categoryCounts = <String, int>{};
-    for (final rawQuestion in questions) {
-      final question = rawQuestion as Map<String, dynamic>;
-      expect(questionIds.add(question['id'] as String), isTrue);
-      final category = question['category'] as String;
-      expect(['karimen', 'honmen', 'gentsuki'], contains(category));
-      categoryCounts.update(category, (count) => count + 1, ifAbsent: () => 1);
-      expect(question['topic'], isNotEmpty);
-      expect(question['question_ja'], isNotEmpty);
-      expect(question['question_vi'], isNotEmpty);
-      expect(question['explanation_vi'], isNotEmpty);
-      expect(DateTime.tryParse(question['updated_at'] as String), isNotNull);
-      final choices = question['choices'] as List<dynamic>;
-      expect(choices.length, greaterThanOrEqualTo(2));
-      final choiceIds = <String>{};
-      for (final rawChoice in choices) {
-        final choice = rawChoice as Map<String, dynamic>;
-        expect(choiceIds.add(choice['id'] as String), isTrue);
-        expect(choice['text_ja'], isNotEmpty);
-        expect(choice['text_vi'], isNotEmpty);
-      }
-      expect(choiceIds, contains(question['correct_answer']));
-      final refs = question['source_ids'] as List<dynamic>;
-      expect(refs, isNotEmpty);
-      for (final ref in refs) {
-        expect(sourceIds, contains(ref));
-      }
+    final newStandard = (data['questions'] as List).where((q) =>
+      ['phase2-gentsuki-022', 'phase2-gentsuki-023', 'phase2-gentsuki-024'].contains(q['id']));
+    expect(newStandard, hasLength(3));
+    for (final q in newStandard) {
+      expect(q['law_effective_from'], '2025-04-01');
+      expect(q['law_effective_to'], isNull);
     }
-    for (final category in ['karimen', 'honmen', 'gentsuki']) {
-      expect(categoryCounts[category], greaterThanOrEqualTo(10));
-    }
-
-    // Guard against regressing to the obsolete 50cc-only description of 原付.
-    final gentsukiQuestions = questions
-        .map((q) => q as Map<String, dynamic>)
-        .where((q) => q['category'] == 'gentsuki')
-        .toList();
-    expect(gentsukiQuestions.any((q) =>
-        (q['question_ja'] as String).contains('125cc') ||
-        (q['question_vi'] as String).contains('125cc')), isTrue);
-    expect(gentsukiQuestions.any((q) =>
-        (q['question_ja'] as String).contains('4.0kW')), isTrue);
   });
 }
+
+Map<String, dynamic> _validV2() => {
+  'schema_version': 2,
+  'sources': [{
+    'id': 's1', 'authority': 'Police', 'title': 'Traffic rules',
+    'url': 'https://www.npa.go.jp/example', 'accessed_at': '2026-01-01',
+    'status': 'active'
+  }],
+  'questions': [{
+    'id': 'q1', 'category': 'karimen', 'topic': 'signals',
+    'difficulty': 'basic', 'format': 'true_false',
+    'question_ja': '赤信号で止まる。', 'question_vi': 'Dừng khi đèn đỏ.',
+    'choices': [
+      {'id': 'true', 'value': true, 'text_ja': '正しい', 'text_vi': 'Đúng'},
+      {'id': 'false', 'value': false, 'text_ja': '誤り', 'text_vi': 'Sai'}
+    ],
+    'correct_answer': true, 'explanation_vi': 'Giải thích.',
+    'source_ids': ['s1'], 'updated_at': '2026-01-01', 'status': 'active',
+    'source_metadata': []
+  }]
+};

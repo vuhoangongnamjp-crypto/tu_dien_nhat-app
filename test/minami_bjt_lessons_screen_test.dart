@@ -43,10 +43,19 @@ void main() {
     );
     expect(lesson, findsOneWidget);
 
-    await tester.ensureVisible(lesson);
+    final lessonCard = find.ancestor(
+      of: lesson,
+      matching: find.byType(ListTile),
+    );
+    expect(lessonCard, findsOneWidget);
+    await tester.ensureVisible(lessonCard);
     await tester.pump();
-    await tester.tap(lesson);
+    // Tap the complete ListTile hit target rather than the title Text alone.
+    await tester.tap(lessonCard);
     await tester.pumpAndSettle();
+
+    // Verify navigation using the lesson detail's first content section.
+    expect(find.textContaining('TỪ VỰNG TRỌNG TÂM'), findsOneWidget);
     expect(find.text('NGỮ PHÁP VÀ KÍNH NGỮ'), findsOneWidget);
   }
 

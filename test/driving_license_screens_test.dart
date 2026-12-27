@@ -28,11 +28,11 @@ void main() {
     expect(find.text('Tìm trường theo khu vực'), findsOneWidget);
     expect(find.text('Tìm trường gần vị trí hiện tại'), findsOneWidget);
     expect(find.text('ĐĂNG KÝ KHÓA HỌC QUA A8'), findsOneWidget);
-    expect(find.textContaining('Chưa cấu hình link A8 dành riêng cho chương trình bằng lái'), findsOneWidget);
+    expect(find.textContaining('Liên kết này dùng đúng mã tracking A8 trong bài học 合宿免許'), findsOneWidget);
     final affiliateButton = tester.widget<FilledButton>(
       find.widgetWithText(FilledButton, 'Xem khóa học / đăng ký qua A8'),
     );
-    expect(affiliateButton.onPressed, isNull,
-        reason: 'A8 CTA must stay disabled until the exact driving-school tracking URL is configured.');
+    expect(affiliateButton.onPressed, isNotNull,
+        reason: 'The exact A8 Gasshuku tracking URL already used in the Japan-life lesson must remain available.');
   });
 }

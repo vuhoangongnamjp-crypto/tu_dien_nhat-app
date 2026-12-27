@@ -84,10 +84,8 @@ void main() {
     await loadBjtScreen(tester);
     await openFirstLesson(tester);
 
-    final detailScroll = find.descendant(
-      of: find.byType(Scaffold).last,
-      matching: find.byType(Scrollable),
-    ).first;
+    final detailScroll = find.byType(Scrollable);
+    expect(detailScroll, findsOneWidget);
     for (final heading in <String>[
       'TỪ VỰNG TRỌNG TÂM · 20 TỪ',
       'NGỮ PHÁP VÀ KÍNH NGỮ',
@@ -124,10 +122,7 @@ void main() {
       await tester.scrollUntilVisible(
         find.text(option),
         260,
-        scrollable: find.descendant(
-          of: find.byType(Scaffold).last,
-          matching: find.byType(Scrollable),
-        ).first,
+        scrollable: find.byType(Scrollable),
       );
       await tester.tap(find.text(option));
       await tester.pumpAndSettle();

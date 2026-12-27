@@ -59,6 +59,8 @@ jobs:
         run: flutter test test/minami_chinese_lessons_screen_test.dart
       - name: Test Chinese HSK JSON loader and authored-level handling
         run: flutter test test/minami_chinese_hsk_data_test.dart
+      - name: Validate driving-license sample questions and official source references
+        run: flutter test test/minami_driving_license_data_test.dart
       - name: Validate BJT lesson data and three-section coverage
         run: flutter test test/minami_bjt_data_test.dart
       - name: Test BJT business Japanese learning module

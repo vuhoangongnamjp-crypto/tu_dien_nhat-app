@@ -54,9 +54,8 @@ void main() {
     await tester.tap(lessonCard);
     await tester.pumpAndSettle();
 
-    // The detail page uses a lazy ListView: only visible sections are built.
-    // Confirm navigation with the first visible section; later sections must
-    // be scrolled into view before querying them.
+    // Verify the pushed lesson route before querying its lazy content.
+    expect(find.text('TỪ VỰNG TRỌNG TÂM · 20 TỪ'), findsOneWidget);
   }
 
   testWidgets('BJT learning path loads original business Japanese lessons', (tester) async {
@@ -85,7 +84,10 @@ void main() {
     await loadBjtScreen(tester);
     await openFirstLesson(tester);
 
-    final detailScroll = find.byType(Scrollable).last;
+    final detailScroll = find.descendant(
+      of: find.byType(Scaffold).last,
+      matching: find.byType(Scrollable),
+    ).first;
     for (final heading in <String>[
       'TỪ VỰNG TRỌNG TÂM · 20 TỪ',
       'NGỮ PHÁP VÀ KÍNH NGỮ',
@@ -119,11 +121,25 @@ void main() {
       'リンさんは本日着任した',
     ];
     for (final option in options) {
-      await tester.ensureVisible(find.text(option));
+      await tester.scrollUntilVisible(
+        find.text(option),
+        260,
+        scrollable: find.descendant(
+          of: find.byType(Scaffold).last,
+          matching: find.byType(Scrollable),
+        ).first,
+      );
       await tester.tap(find.text(option));
       await tester.pumpAndSettle();
     }
-    await tester.ensureVisible(find.text('Nộp bài và xem kết quả'));
+    await tester.scrollUntilVisible(
+      find.text('Nộp bài và xem kết quả'),
+      260,
+      scrollable: find.descendant(
+        of: find.byType(Scaffold).last,
+        matching: find.byType(Scrollable),
+      ).first,
+    );
     await tester.tap(find.text('Nộp bài và xem kết quả'));
     await tester.pumpAndSettle();
 

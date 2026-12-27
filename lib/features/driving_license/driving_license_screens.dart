@@ -1,0 +1,217 @@
+import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'data/driving_license_question_bank.dart';
+import 'data/driving_license_storage.dart';
+import 'domain/driving_exam_engine.dart';
+
+const _wine = Color(0xFF963D43);
+const _paper = Color(0xFFFAF8F6);
+const _types = {'karimen':'仮免','honmen':'本免','gentsuki':'原付'};
+const _prefectures = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
+
+class _PrefsDrivingStore implements DrivingLicenseKeyValueStore {
+  Future<SharedPreferences> get prefs => SharedPreferences.getInstance();
+  @override Future<String?> read(String key) async => (await prefs).getString(key);
+  @override Future<void> write(String key,String value) async { if (!await (await prefs).setString(key,value)) throw StateError('Không lưu được dữ liệu'); }
+  @override Future<void> delete(String key) async { await (await prefs).remove(key); }
+}
+DrivingLicenseStorageAdapter createDrivingLicenseStorage() => WebDrivingLicenseStorageAdapter(_PrefsDrivingStore());
+
+class DrivingLicenseHomeScreen extends StatefulWidget {
+  const DrivingLicenseHomeScreen({super.key});
+  @override State<DrivingLicenseHomeScreen> createState()=>_DrivingLicenseHomeScreenState();
+}
+class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
+  late final Future<DrivingLicenseQuestionBank> bank=DrivingLicenseQuestionBank.load();
+  final storage=createDrivingLicenseStorage();
+  void exam(String category)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>DrivingLicenseExamScreen(category:category,storage:storage)));
+  void progress()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>DrivingLicenseProgressScreen(storage:storage)));
+  @override Widget build(BuildContext context)=>Scaffold(
+    backgroundColor:_paper,
+    appBar:AppBar(backgroundColor:_paper,title:const Text('Học bằng lái xe Nhật Bản',style:TextStyle(fontWeight:FontWeight.w800)),actions:[IconButton(onPressed:progress,icon:const Icon(Icons.insights_rounded))]),
+    body:FutureBuilder<DrivingLicenseQuestionBank>(future:bank,builder:(context,s){
+      if(s.hasError)return _message('Không tải được bộ câu hỏi.');
+      if(!s.hasData)return const Center(child:CircularProgressIndicator(color:_wine));
+      return ListView(padding:const EdgeInsets.all(16),children:[
+        Container(padding:const EdgeInsets.all(22),decoration:BoxDecoration(borderRadius:BorderRadius.circular(23),gradient:const LinearGradient(colors:[_wine,Color(0xFF5C2934)])),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+          Text('MINAMI · DRIVING IN JAPAN',style:TextStyle(color:Colors.white70,fontSize:11,letterSpacing:1.3,fontWeight:FontWeight.w800)),
+          SizedBox(height:12),Text('Tự tin thi bằng lái\\ntại Nhật Bản.',style:TextStyle(color:Colors.white,fontSize:27,height:1.2,fontWeight:FontWeight.w900)),
+          SizedBox(height:9),Text('Học luật giao thông bằng tiếng Việt, đối chiếu thuật ngữ tiếng Nhật và luyện câu hỏi theo từng loại bằng.',style:TextStyle(color:Colors.white,height:1.45))
+        ])),
+        const SizedBox(height:18),_section('CHỌN LOẠI BẰNG'),
+        ..._types.entries.map((e){
+          final n=s.data!.questions.where((q)=>q.category==e.key&&q.status=='active').length;
+          final subtitle=switch(e.key){'karimen'=>'Bằng tạm thời · kiến thức nền tảng','honmen'=>'Bằng chính thức · tình huống tổng hợp',_=>'Bằng xe máy 原付 · gồm quy định xe tiêu chuẩn mới'};
+          return _card(e.value,subtitle,'$n câu luyện tập hiện có',Icons.directions_car_filled_rounded,()=>exam(e.key));
+        }),
+        const SizedBox(height:12),_section('BÀI HỌC THEO CHỦ ĐỀ'),
+        _lesson(Icons.traffic_rounded,'Biển báo và tín hiệu','Biển cấm, biển chỉ dẫn và đèn tín hiệu.'),
+        _lesson(Icons.directions_walk_rounded,'Người đi bộ và giao lộ','Ưu tiên người đi bộ, vạch qua đường và giao lộ.'),
+        _lesson(Icons.speed_rounded,'Tốc độ và khoảng cách','Tốc độ theo loại đường, giữ khoảng cách và phanh.'),
+        _lesson(Icons.two_wheeler_rounded,'Xe máy và 原付','Rẽ phải hai giai đoạn và tiêu chuẩn mới.'),
+        _lesson(Icons.cloud_rounded,'Lái xe ban đêm, thời tiết xấu','Đèn chiếu sáng, mưa tuyết và tầm nhìn.'),
+        _lesson(Icons.car_crash_rounded,'Tai nạn và khẩn cấp','Dừng xe an toàn, cứu hộ và báo cảnh sát.'),
+        const SizedBox(height:14),
+        _card('Tìm trường lái xe gần bạn','Tìm trường 通学 hoặc khóa nội trú 合宿免許 theo tỉnh/thành.','Vị trí là tùy chọn; có chọn khu vực thủ công.',Icons.school_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const DrivingSchoolFinderScreen()))),
+        _card('Lịch sử và câu hỏi cần ôn','Theo dõi lượt thi thử, câu sai và tiến độ.','Lưu trên thiết bị',Icons.history_rounded,progress),
+        const SizedBox(height:10),
+        const Text('Đây là câu hỏi luyện tập MINAMI tự biên soạn, không phải đề thi chính thức. Bộ dữ liệu hiện có 10 câu mỗi hạng; sẽ được mở rộng và rà soát theo quy định mới nhất trước khi công bố thêm.',style:TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
+      ]);
+    }),
+  );
+}
+
+class DrivingLicenseExamScreen extends StatefulWidget {
+  final String category; final DrivingLicenseStorageAdapter storage;
+  const DrivingLicenseExamScreen({super.key,required this.category,required this.storage});
+  @override State<DrivingLicenseExamScreen> createState()=>_DrivingLicenseExamScreenState();
+}
+class _DrivingLicenseExamScreenState extends State<DrivingLicenseExamScreen>{
+  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.load().then((b)=>b.questions.where((q)=>q.category==widget.category&&q.status=='active').toList());
+  final answers=<String,bool>{}; int index=0; bool saving=false;
+  Future<void> submit(List<DrivingLicenseQuestion> qs) async {
+    if(answers.length!=qs.length){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Hãy trả lời tất cả câu hỏi trước khi nộp.')));return;}
+    setState(()=>saving=true);
+    try{
+      final domain=qs.map((q)=>DrivingExamQuestion(id:q.id,category:q.category,status:q.status,correctAnswer:q.correctAnswer,effectiveFrom:q.lawEffectiveFrom,effectiveTo:q.lawEffectiveTo)).toList();
+      final result=const DrivingExamEngine().score(domain,answers);
+      await widget.storage.saveHistory(DrivingExamHistoryRecord(id:'exam-${DateTime.now().microsecondsSinceEpoch}',category:widget.category,questionIds:qs.map((q)=>q.id).toList(),responses:Map.of(answers),correctCount:result.correctCount,total:result.total,completedAt:DateTime.now().toUtc()));
+      for(final a in result.answers){await widget.storage.recordAnswer(a.questionId,correct:a.correct);}
+      if(!mounted)return;
+      Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>DrivingLicenseResultScreen(questions:qs,answers:Map.of(answers),result:result)));
+    }catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text('Không lưu được kết quả: $e')));}
+    finally{if(mounted)setState(()=>saving=false);}
+  }
+  @override Widget build(BuildContext context)=>Scaffold(
+    backgroundColor:_paper,appBar:AppBar(backgroundColor:_paper,title:Text('Thi thử ${_types[widget.category]}')),
+    body:FutureBuilder<List<DrivingLicenseQuestion>>(future:questions,builder:(context,s){
+      if(s.hasError)return _message('Không tải được câu hỏi.');
+      if(!s.hasData)return const Center(child:CircularProgressIndicator(color:_wine));
+      final qs=s.data!;if(qs.isEmpty)return _message('Chưa có câu hỏi cho hạng bằng này.');
+      final q=qs[index];final selected=answers[q.id];
+      return Column(children:[
+        Padding(padding:const EdgeInsets.all(16),child:Column(children:[
+          Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[Text('Câu ${index+1}/${qs.length}',style:const TextStyle(fontWeight:FontWeight.w800)),Text('${answers.length}/${qs.length} đã trả lời',style:const TextStyle(color:_wine,fontWeight:FontWeight.w700))]),
+          const SizedBox(height:8),LinearProgressIndicator(value:(index+1)/qs.length,color:_wine,backgroundColor:const Color(0xFFE9DEDA),minHeight:6)
+        ])),
+        Expanded(child:ListView(padding:const EdgeInsets.all(18),children:[
+          Container(padding:const EdgeInsets.all(18),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(19),border:Border.all(color:const Color(0xFFEAE4E0))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+            Text(q.topic.replaceAll('_',' ').toUpperCase(),style:const TextStyle(color:_wine,fontSize:10,fontWeight:FontWeight.w800,letterSpacing:1)),
+            const SizedBox(height:12),Text(q.questionVi,style:const TextStyle(fontSize:18,fontWeight:FontWeight.w800,height:1.4)),
+            const SizedBox(height:9),Text(q.questionJa,style:const TextStyle(fontSize:14,color:Color(0xFF6C625E),height:1.45))
+          ])),
+          const SizedBox(height:16),
+          _answer('ĐÚNG','正しい',selected==true,()=>setState(()=>answers[q.id]=true)),
+          _answer('SAI','誤り',selected==false,()=>setState(()=>answers[q.id]=false))
+        ])),
+        SafeArea(top:false,child:Padding(padding:const EdgeInsets.all(14),child:Row(children:[
+          OutlinedButton(onPressed:index==0?null:()=>setState(()=>index--),child:const Text('Trước')),
+          const Spacer(),
+          if(index<qs.length-1)FilledButton(style:FilledButton.styleFrom(backgroundColor:_wine),onPressed:()=>setState(()=>index++),child:const Text('Câu tiếp'))
+          else FilledButton(style:FilledButton.styleFrom(backgroundColor:_wine),onPressed:saving?null:()=>submit(qs),child:Text(saving?'Đang lưu...':'Nộp bài'))
+        ])))
+      ]);
+    }),
+  );
+}
+
+class DrivingLicenseResultScreen extends StatelessWidget{
+  final List<DrivingLicenseQuestion> questions;final Map<String,bool> answers;final DrivingExamResult result;
+  const DrivingLicenseResultScreen({super.key,required this.questions,required this.answers,required this.result});
+  @override Widget build(BuildContext context)=>Scaffold(
+    backgroundColor:_paper,appBar:AppBar(backgroundColor:_paper,title:const Text('Kết quả thi thử')),
+    body:ListView(padding:const EdgeInsets.all(16),children:[
+      Container(padding:const EdgeInsets.all(22),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(20),border:Border.all(color:const Color(0xFFEAE4E0))),child:Column(children:[
+        Icon(result.passed?Icons.verified_rounded:Icons.menu_book_rounded,size:46,color:result.passed?Colors.green:_wine),
+        const SizedBox(height:8),Text(result.passed?'Bạn đã đạt bài luyện tập!':'Cần ôn tập thêm nhé!',style:const TextStyle(fontSize:20,fontWeight:FontWeight.w900)),
+        Text('${result.correctCount}/${result.total} câu đúng',style:const TextStyle(color:Color(0xFF625B57))),
+        Text('${result.scorePercent.toStringAsFixed(0)}%',style:const TextStyle(fontSize:42,fontWeight:FontWeight.w900,color:_wine)),
+        const Text('Ngưỡng luyện tập MINAMI: 90%',style:TextStyle(fontSize:11,color:Color(0xFF77716E)))
+      ])),
+      const SizedBox(height:16),_section('GIẢI THÍCH TỪNG CÂU'),
+      ...questions.map((q){final ok=answers[q.id]==q.correctAnswer;return Card(elevation:0,color:Colors.white,child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Row(children:[Icon(ok?Icons.check_circle:Icons.cancel,color:ok?Colors.green:_wine,size:18),const SizedBox(width:7),Text(ok?'Chính xác':'Chưa chính xác',style:TextStyle(color:ok?Colors.green:_wine,fontWeight:FontWeight.w800))]),
+        const SizedBox(height:7),Text(q.questionVi,style:const TextStyle(fontWeight:FontWeight.w700)),
+        Text('Đáp án: ${q.correctAnswer?'ĐÚNG':'SAI'}',style:const TextStyle(color:_wine,fontWeight:FontWeight.w800)),
+        Text(q.explanationVi,style:const TextStyle(fontSize:13,height:1.4))
+      ])));}),
+      FilledButton(style:FilledButton.styleFrom(backgroundColor:_wine),onPressed:()=>Navigator.popUntil(context,(r)=>r.isFirst),child:const Text('Về trang học bằng lái'))
+    ]),
+  );
+}
+
+class DrivingLicenseProgressScreen extends StatefulWidget{
+  final DrivingLicenseStorageAdapter storage;const DrivingLicenseProgressScreen({super.key,required this.storage});
+  @override State<DrivingLicenseProgressScreen> createState()=>_DrivingLicenseProgressScreenState();
+}
+class _DrivingLicenseProgressScreenState extends State<DrivingLicenseProgressScreen>{
+  late Future<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>)> data;
+  @override void initState(){super.initState();data=load();}
+  Future<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>)> load()async{await widget.storage.migrate();return(await widget.storage.readHistory(),await widget.storage.readWrongQuestions());}
+  @override Widget build(BuildContext context)=>Scaffold(
+    backgroundColor:_paper,appBar:AppBar(backgroundColor:_paper,title:const Text('Tiến độ học tập')),
+    body:FutureBuilder<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>)>(future:data,builder:(context,s){
+      if(s.hasError)return _message('Không đọc được lịch sử.');
+      if(!s.hasData)return const Center(child:CircularProgressIndicator(color:_wine));
+      final history=s.data!.$1.reversed.toList();final wrong=s.data!.$2.where((r)=>r.status=='active').toList();
+      return ListView(padding:const EdgeInsets.all(16),children:[
+        Row(children:[Expanded(child:_stat('Lượt luyện tập','${history.length}',Icons.assignment_turned_in)),const SizedBox(width:8),Expanded(child:_stat('Câu cần ôn','${wrong.length}',Icons.replay))]),
+        const SizedBox(height:18),_section('CÂU HỎI CẦN ÔN LẠI'),
+        if(wrong.isEmpty)const Text('Chưa có câu sai cần ôn.'),
+        ...wrong.map((r)=>Card(elevation:0,child:ListTile(title:Text('Mã câu: ${r.questionId}'),subtitle:Text('Sai ${r.wrongCount} lần'),trailing:TextButton(onPressed:()async{await widget.storage.closeWrongQuestion(r.questionId);setState(()=>data=load());},child:const Text('Đã ôn'))))),
+        const SizedBox(height:18),_section('LỊCH SỬ THI THỬ'),
+        if(history.isEmpty)const Text('Lịch sử sẽ xuất hiện sau bài luyện tập đầu tiên.'),
+        ...history.map((r)=>Card(elevation:0,child:ListTile(title:Text('${_types[r.category]} · ${r.correctCount}/${r.total} câu đúng'),subtitle:Text(r.completedAt.toLocal().toString()),trailing:Text('${(r.correctCount*100/(r.total==0?1:r.total)).toStringAsFixed(0)}%',style:const TextStyle(color:_wine,fontWeight:FontWeight.w900)))))
+      ]);
+    }),
+  );
+}
+
+class DrivingSchoolFinderScreen extends StatefulWidget{const DrivingSchoolFinderScreen({super.key});@override State<DrivingSchoolFinderScreen> createState()=>_DrivingSchoolFinderScreenState();}
+class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen>{
+  String prefecture='東京都';final city=TextEditingController();bool locating=false;String? message;
+  @override void dispose(){city.dispose();super.dispose();}
+  Future<void> manual()async=>openMap('${prefecture} ${city.text.trim()} 自動車教習所 合宿免許');
+  Future<void> openMap(String query)async{final uri=Uri.https('www.google.com','/maps/search/',{'api':'1','query':query});if(!await launchUrl(uri,mode:LaunchMode.externalApplication)&&mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Không mở được bản đồ.')));}
+  Future<void> nearby()async{
+    setState(()=>locating=true);try{
+      if(!await Geolocator.isLocationServiceEnabled()){setState(()=>message='Vị trí đang tắt. Bạn có thể chọn khu vực thủ công.');return;}
+      var p=await Geolocator.checkPermission();if(p==LocationPermission.denied)p=await Geolocator.requestPermission();
+      if(p==LocationPermission.denied||p==LocationPermission.deniedForever){setState(()=>message='Bạn chưa cấp quyền vị trí. Chọn tỉnh/thành thủ công để tiếp tục.');return;}
+      final pos=await Geolocator.getCurrentPosition();
+      await openMap('自動車教習所 合宿免許 near ${pos.latitude},${pos.longitude}');
+    }catch(_){setState(()=>message='Không lấy được vị trí. Bạn có thể chọn khu vực thủ công.');}
+    finally{if(mounted)setState(()=>locating=false);}
+  }
+  @override Widget build(BuildContext context)=>Scaffold(
+    backgroundColor:_paper,appBar:AppBar(backgroundColor:_paper,title:const Text('Tìm trường lái xe')),
+    body:ListView(padding:const EdgeInsets.all(18),children:[
+      Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(color:const Color(0xFF293D43),borderRadius:BorderRadius.circular(20)),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        Icon(Icons.location_on_rounded,color:Colors.white,size:30),SizedBox(height:9),
+        Text('Tìm trường phù hợp với nơi bạn sống',style:TextStyle(color:Colors.white,fontSize:21,fontWeight:FontWeight.w900)),
+        SizedBox(height:7),Text('Bật vị trí nếu muốn tìm trường gần bạn. Không muốn chia sẻ vị trí? Hãy chọn khu vực thủ công.',style:TextStyle(color:Colors.white70,height:1.4))
+      ])),
+      const SizedBox(height:14),
+      FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:_wine,padding:const EdgeInsets.symmetric(vertical:14)),onPressed:locating?null:nearby,icon:locating?const SizedBox(width:18,height:18,child:CircularProgressIndicator(strokeWidth:2,color:Colors.white)):const Icon(Icons.my_location),label:Text(locating?'Đang xác định vị trí...':'Tìm trường gần vị trí hiện tại')),
+      if(message!=null)Padding(padding:const EdgeInsets.only(top:8),child:Text(message!,style:const TextStyle(color:_wine,fontSize:12))),
+      const SizedBox(height:20),_section('HOẶC CHỌN KHU VỰC THỦ CÔNG'),
+      DropdownButtonFormField<String>(value:prefecture,isExpanded:true,decoration:const InputDecoration(labelText:'Tỉnh / thành phố',border:OutlineInputBorder()),items:_prefectures.map((p)=>DropdownMenuItem(value:p,child:Text(p))).toList(),onChanged:(v){if(v!=null)setState(()=>prefecture=v);}),
+      const SizedBox(height:10),TextField(controller:city,decoration:const InputDecoration(labelText:'Thành phố / khu vực (không bắt buộc)',hintText:'Ví dụ: Shinjuku, Kagoshima...',border:OutlineInputBorder())),
+      const SizedBox(height:12),OutlinedButton.icon(onPressed:manual,icon:const Icon(Icons.search),label:const Text('Tìm trường theo khu vực')),
+      const SizedBox(height:18),_section('LOẠI HÌNH ĐÀO TẠO'),
+      _lesson(Icons.apartment,'通学免許 · Học tại trường gần nhà','Học theo lịch tại địa phương.'),
+      _lesson(Icons.hotel,'合宿免許 · Học nội trú tập trung','Kiểm tra lịch học, chi phí, chỗ ở và điều kiện hủy.'),
+      const SizedBox(height:12),
+      const Text('MINAMI chưa xác nhận hay bảo chứng chất lượng trường nào. Liên kết affiliate chỉ được thêm sau khi xác minh đối tác, điều kiện và URL đăng ký. Hiện nút tìm kiếm mở bản đồ bên ngoài.',style:TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
+    ]),
+  );
+}
+
+Widget _card(String title,String subtitle,String foot,IconData icon,VoidCallback onTap)=>Card(elevation:0,color:Colors.white,margin:const EdgeInsets.only(bottom:9),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(16),side:const BorderSide(color:Color(0xFFEAE4E0))),child:ListTile(onTap:onTap,leading:CircleAvatar(backgroundColor:const Color(0xFFF7EDEE),child:Icon(icon,color:_wine)),title:Text(title,style:const TextStyle(fontWeight:FontWeight.w800)),subtitle:Text('$subtitle\\n$foot',style:const TextStyle(fontSize:12,height:1.4)),isThreeLine:true,trailing:const Icon(Icons.chevron_right_rounded)));
+Widget _lesson(IconData icon,String title,String subtitle)=>ListTile(contentPadding:const EdgeInsets.symmetric(horizontal:4),leading:CircleAvatar(backgroundColor:const Color(0xFFF4E8E8),child:Icon(icon,color:_wine)),title:Text(title,style:const TextStyle(fontWeight:FontWeight.w700,fontSize:14)),subtitle:Text(subtitle,style:const TextStyle(fontSize:12)));
+Widget _section(String text)=>Padding(padding:const EdgeInsets.only(bottom:9),child:Text(text,style:const TextStyle(fontSize:12,letterSpacing:1,fontWeight:FontWeight.w800,color:Color(0xFF77716E))));
+Widget _answer(String label,String jp,bool selected,VoidCallback tap)=>Card(elevation:0,color:selected?const Color(0xFFF8EDEE):Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(15),side:BorderSide(color:selected?_wine:const Color(0xFFEAE4E0),width:selected?1.5:1)),child:ListTile(onTap:tap,leading:Icon(selected?Icons.radio_button_checked:Icons.radio_button_off,color:selected?_wine:Colors.grey),title:Text(label,style:TextStyle(fontWeight:FontWeight.w900,color:selected?_wine:Colors.black87)),subtitle:Text(jp)));
+Widget _stat(String title,String value,IconData icon)=>Container(padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(15),border:Border.all(color:const Color(0xFFEAE4E0))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(icon,color:_wine),const SizedBox(height:8),Text(value,style:const TextStyle(fontSize:25,fontWeight:FontWeight.w900)),Text(title,style:const TextStyle(fontSize:11,color:Color(0xFF77716E)))]));
+Widget _message(String text)=>Center(child:Padding(padding:const EdgeInsets.all(24),child:Text(text,textAlign:TextAlign.center)));

@@ -14,6 +14,7 @@ import 'minami_chinese_lessons_screen.dart';
 import 'minami_bjt_lessons_screen.dart';
 import 'minami_voice_translate_screen.dart';
 import 'minami_3d_studio_screen.dart';
+import '../features/driving_license/driving_license_screens.dart';
 
 /// New, additive MINAMI information architecture. Existing feature screens
 /// remain intact and are opened through their established widgets/routes.
@@ -330,6 +331,13 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           subtitle: 'SIM, Internet, nhà ở, bằng lái và thủ tục',
           color: const Color(0xFFB56B35),
           onTap: () => _open(const _MinamiLifePage()),
+        ),
+        _featureCard(
+          icon: Icons.directions_car_filled_rounded,
+          title: 'Thi bằng lái xe Nhật Bản',
+          subtitle: '仮免・本免・原付, thi thử, ôn câu sai và tìm trường lái xe',
+          color: const Color(0xFF293D43),
+          onTap: () => _open(const DrivingLicenseHomeScreen()),
         ),
       ],
     );

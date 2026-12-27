@@ -103,8 +103,10 @@ void main() {
       'LUYỆN TẬP THEO 3 PHẦN BJT',
     ]) {
       await scrollToLessonContent(tester, find.text(heading));
+      if (heading == 'HỘI THOẠI CÔNG SỞ') {
+        expect(find.textContaining('初めまして'), findsOneWidget);
+      }
     }
-    await scrollToLessonContent(tester, find.textContaining('初めまして'));
     expect(tester.takeException(), isNull);
   });
 
@@ -122,14 +124,7 @@ void main() {
       await tester.tap(find.text(option));
       await tester.pumpAndSettle();
     }
-    await tester.scrollUntilVisible(
-      find.text('Nộp bài và xem kết quả'),
-      260,
-      scrollable: find.descendant(
-        of: find.byType(Scaffold).last,
-        matching: find.byType(Scrollable),
-      ).first,
-    );
+    await scrollToLessonContent(tester, find.text('Nộp bài và xem kết quả'));
     await tester.tap(find.text('Nộp bài và xem kết quả'));
     await tester.pumpAndSettle();
 

@@ -30480,8 +30480,8 @@
       "topic": "roundabout",
       "difficulty": "intermediate",
       "format": "true_false",
-      "question_ja": "環状交差点に入るときは、環状交差点内を通行する車両の進行を妨げない。",
-      "question_vi": "Khi đi vào vòng xuyến, không được cản trở xe đang lưu thông bên trong vòng xuyến.",
+      "question_ja": "環状交差点へ進入する車両は、すでに環状交差点内を通行している車両を優先させる。",
+      "question_vi": "Xe chuẩn bị đi vào vòng xuyến phải nhường xe đang lưu thông bên trong vòng xuyến.",
       "choices": [
         {
           "id": "true",
@@ -30497,7 +30497,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Xe vào vòng xuyến phải nhường phương tiện đang đi trong vòng xuyến theo quy tắc giao thông.",
+      "explanation_vi": "Xe đang lưu thông trong vòng xuyến được ưu tiên; xe chuẩn bị đi vào phải quan sát và nhường đường.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],

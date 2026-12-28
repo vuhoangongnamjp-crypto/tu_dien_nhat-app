@@ -185,8 +185,56 @@ class RakutenSimGuideScreen extends StatelessWidget{
   ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.open_in_new,color:Color(0xFF1D4ED8)),title:const Text('Hướng dẫn đăng ký online'),subtitle:const Text('Các bước đăng ký, xác minh và nhận SIM'),onTap:()=>_official('https://network.mobile.rakuten.co.jp/guide/procedure/online-application/')),
   ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.open_in_new,color:Color(0xFF1D4ED8)),title:const Text('Giấy tờ xác minh dành cho người nước ngoài'),subtitle:const Text('在留カード / 特別永住者証明書'),onTap:()=>_official('https://network.mobile.rakuten.co.jp/guide/verify/')),
   ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.open_in_new,color:Color(0xFF1D4ED8)),title:const Text('Hướng dẫn eSIM'),subtitle:const Text('Điều kiện thiết bị và cách kích hoạt'),onTap:()=>_official('https://network.mobile.rakuten.co.jp/product/sim/esim/')),
+  const SizedBox(height:14),const Text('4. Hướng dẫn liên quan',style:TextStyle(fontWeight:FontWeight.w900,fontSize:17)),
+  ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.flight_land_rounded,color:Color(0xFF1D4ED8)),title:const Text('SIM cho người mới sang Nhật'),subtitle:const Text('Chuẩn bị thẻ cư trú, điện thoại và phương thức thanh toán'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const RakutenNewArrivalGuideScreen()))),
+  ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.swap_horiz_rounded,color:Color(0xFF1D4ED8)),title:const Text('Chuyển mạng giữ số MNP'),subtitle:const Text('Đổi nhà mạng mà vẫn giữ số điện thoại đang dùng'),onTap:()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const RakutenMnpGuideScreen()))),
   const SizedBox(height:8),
   FilledButton.icon(onPressed:()=>_open(context),icon:const Icon(Icons.open_in_new_rounded),label:const Text('Xem gói và đăng ký SIM qua liên kết MINAMI'),style:FilledButton.styleFrom(backgroundColor:const Color(0xFF1D4ED8),padding:const EdgeInsets.symmetric(vertical:15))),
   const SizedBox(height:8),const Text('Liên kết đăng ký được chuyển qua A8 để ghi nhận lượt giới thiệu. Giá và điều kiện cuối cùng do Rakuten Mobile quyết định.',textAlign:TextAlign.center,style:TextStyle(fontSize:11.5,height:1.45,color:Color(0xFF64748B))),
  ]));
+}
+
+
+class RakutenNewArrivalGuideScreen extends StatelessWidget {
+ const RakutenNewArrivalGuideScreen({super.key});
+ Future<void> _open(BuildContext context) async {
+  final ok=await launchUrl(Uri.parse(minamiRakutenA8Url),mode:LaunchMode.externalApplication);
+  if(!ok&&context.mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Không mở được trang đăng ký SIM.')));
+ }
+ Widget _step(String title,String detail)=>Card(elevation:0,color:Colors.white,margin:const EdgeInsets.only(bottom:10),child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.w800)),const SizedBox(height:5),Text(detail,style:const TextStyle(fontSize:12.5,height:1.5,color:Color(0xFF4B5563)))])));
+ @override Widget build(BuildContext context)=>Scaffold(backgroundColor:const Color(0xFFF8FAFC),appBar:AppBar(title:const Text('SIM cho người mới sang Nhật')),body:ListView(padding:const EdgeInsets.all(16),children:[
+  Container(padding:const EdgeInsets.all(18),decoration:BoxDecoration(borderRadius:BorderRadius.circular(18),gradient:const LinearGradient(colors:[Color(0xFF172554),Color(0xFF1D4ED8)])),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('NHẬP CẢNH • SIM / eSIM',style:TextStyle(color:Color(0xFFBFDBFE),fontWeight:FontWeight.w800,fontSize:11)),SizedBox(height:8),Text('Có số điện thoại Nhật ngay từ những bước đầu',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:22,height:1.2)),SizedBox(height:8),Text('Hướng dẫn chuẩn bị giấy tờ và chọn SIM để liên lạc, nhận mã xác minh và sử dụng dịch vụ tại Nhật.',style:TextStyle(color:Colors.white,fontSize:13,height:1.5))])),
+  const SizedBox(height:14),const Text('Checklist trước khi đăng ký',style:TextStyle(fontWeight:FontWeight.w900,fontSize:17)),
+  _step('1. Chuẩn bị 在留カード','Đợi có thẻ cư trú và kiểm tra thời hạn, địa chỉ. Tên, ngày sinh và địa chỉ trên hồ sơ phải khớp với giấy tờ được nhà mạng chấp nhận.'),
+  _step('2. Có địa chỉ nhận SIM','Nếu chọn SIM vật lý, cần địa chỉ nhận thư/bưu phẩm có thể nhận được. Với eSIM, kiểm tra điện thoại có hỗ trợ eSIM và không bị khóa mạng.'),
+  _step('3. Chuẩn bị Rakuten ID và thanh toán','Kiểm tra thông tin tài khoản, thẻ tín dụng hoặc phương thức thanh toán được nhà cung cấp chấp nhận.'),
+  _step('4. Chọn số mới hay chuyển số','新規契約 là đăng ký số mới. MNP là chuyển mạng và giữ số cũ; người mới chưa có số Nhật thường chọn đăng ký số mới.'),
+  _step('5. Xác minh và kích hoạt','Làm theo hướng dẫn xác minh danh tính hiện tại của nhà mạng. Chỉ gửi hồ sơ qua trang chính thức; không gửi ảnh thẻ cư trú cho MINAMI.'),
+  Container(padding:const EdgeInsets.all(13),decoration:BoxDecoration(color:const Color(0xFFFFF7ED),borderRadius:BorderRadius.circular(12)),child:const Text('Lưu ý: một số dịch vụ có thể yêu cầu thời gian cư trú, địa chỉ hoặc phương thức thanh toán phù hợp. Điều kiện xác minh thay đổi theo nhà mạng; hãy kiểm tra điều kiện mới nhất trước khi đăng ký.',style:TextStyle(fontSize:12,height:1.5,color:Color(0xFF7C2D12)))),
+  const SizedBox(height:14),FilledButton.icon(onPressed:()=>_open(context),icon:const Icon(Icons.open_in_new_rounded),label:const Text('Xem gói SIM và đăng ký qua MINAMI'),style:FilledButton.styleFrom(backgroundColor:const Color(0xFF1D4ED8),padding:const EdgeInsets.symmetric(vertical:15))),
+  const SizedBox(height:7),const Text('Liên kết đăng ký đi qua A8 để ghi nhận lượt giới thiệu. MINAMI có thể nhận hoa hồng nếu bạn đăng ký thành công; chi phí của bạn không tăng.',textAlign:TextAlign.center,style:TextStyle(fontSize:11.5,height:1.45,color:Color(0xFF64748B)))
+ ]));
+ }
+}
+
+class RakutenMnpGuideScreen extends StatelessWidget {
+ const RakutenMnpGuideScreen({super.key});
+ Future<void> _open(BuildContext context) async {
+  final ok=await launchUrl(Uri.parse(minamiRakutenA8Url),mode:LaunchMode.externalApplication);
+  if(!ok&&context.mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Không mở được trang đăng ký SIM.')));
+ }
+ Widget _step(String title,String detail)=>Card(elevation:0,color:Colors.white,margin:const EdgeInsets.only(bottom:10),child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontWeight:FontWeight.w800)),const SizedBox(height:5),Text(detail,style:const TextStyle(fontSize:12.5,height:1.5,color:Color(0xFF4B5563)))])));
+ @override Widget build(BuildContext context)=>Scaffold(backgroundColor:const Color(0xFFF8FAFC),appBar:AppBar(title:const Text('Chuyển mạng giữ số MNP tại Nhật')),body:ListView(padding:const EdgeInsets.all(16),children:[
+  Container(padding:const EdgeInsets.all(18),decoration:BoxDecoration(borderRadius:BorderRadius.circular(18),gradient:const LinearGradient(colors:[Color(0xFF064E3B),Color(0xFF0F766E)])),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('MNP • MOBILE NUMBER PORTABILITY',style:TextStyle(color:Color(0xFFA7F3D0),fontWeight:FontWeight.w800,fontSize:11)),SizedBox(height:8),Text('Đổi nhà mạng, giữ nguyên số điện thoại',style:TextStyle(color:Colors.white,fontWeight:FontWeight.w900,fontSize:22,height:1.2)),SizedBox(height:8),Text('MNP giúp bạn chuyển sang gói cước khác mà không phải thông báo số mới cho mọi người.',style:TextStyle(color:Colors.white,fontSize:13,height:1.5))])),
+  const SizedBox(height:14),const Text('Các bước cần kiểm tra',style:TextStyle(fontWeight:FontWeight.w900,fontSize:17)),
+  _step('1. Kiểm tra hợp đồng hiện tại','Xem thời hạn, phí còn nợ, thiết bị trả góp và điều kiện hủy dịch vụ. Không hủy số cũ trước khi hoàn tất chuyển mạng.'),
+  _step('2. Chọn cách làm MNP','Một số nhà mạng hỗ trợ MNPワンストップ để làm thủ tục trực tiếp trong quá trình đăng ký ở nhà mạng mới. Nếu không hỗ trợ, hãy xin MNP予約番号 theo hướng dẫn của nhà mạng hiện tại.'),
+  _step('3. Kiểm tra thời hạn mã MNP','Nếu được cấp MNP予約番号, hãy kiểm tra hạn sử dụng và đăng ký trước khi hết hạn. Thời hạn còn lại tối thiểu có thể khác nhau theo nhà mạng mới.'),
+  _step('4. Nhập thông tin chính xác','Họ tên, ngày sinh và thông tin thuê bao phải khớp với hợp đồng hiện tại. Nếu tên viết khác hoặc hồ sơ không khớp, yêu cầu chuyển mạng có thể bị từ chối.'),
+  _step('5. Chờ chuyển mạng hoàn tất','Thực hiện kích hoạt SIM/eSIM theo chỉ dẫn. Dịch vụ cũ thường được xử lý theo quy trình chuyển mạng; kiểm tra trạng thái trước khi bỏ SIM cũ.'),
+  Container(padding:const EdgeInsets.all(13),decoration:BoxDecoration(color:const Color(0xFFFFF7ED),borderRadius:BorderRadius.circular(12)),child:const Text('Lưu ý: MNPワンストップ không áp dụng đồng nhất cho mọi nhà mạng và mọi trường hợp. Hãy xác nhận nhà mạng hiện tại và nhà mạng mới có hỗ trợ hay không; không tự ý hủy hợp đồng trước khi chuyển số thành công.',style:TextStyle(fontSize:12,height:1.5,color:Color(0xFF7C2D12)))),
+  const SizedBox(height:14),FilledButton.icon(onPressed:()=>_open(context),icon:const Icon(Icons.open_in_new_rounded),label:const Text('Xem gói SIM và đăng ký qua MINAMI'),style:FilledButton.styleFrom(backgroundColor:const Color(0xFF0F766E),padding:const EdgeInsets.symmetric(vertical:15))),
+  const SizedBox(height:7),const Text('Liên kết đăng ký đi qua A8 để ghi nhận lượt giới thiệu. MINAMI có thể nhận hoa hồng nếu bạn đăng ký thành công; chi phí của bạn không tăng.',textAlign:TextAlign.center,style:TextStyle(fontSize:11.5,height:1.45,color:Color(0xFF64748B)))
+ ]));
+ }
 }

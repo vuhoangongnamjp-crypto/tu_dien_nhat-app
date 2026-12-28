@@ -17,7 +17,7 @@ void main() {
     expect(find.text('仮免'), findsOneWidget);
     expect(find.text('本免'), findsOneWidget);
     expect(find.text('原付'), findsOneWidget);
-    expect(find.textContaining('12 câu luyện tập hiện có'), findsNWidgets(3));
+    expect(find.textContaining('30 câu luyện tập hiện có'), findsNWidgets(3));
   });
 
   testWidgets('school finder keeps manual area selection available', (tester) async {

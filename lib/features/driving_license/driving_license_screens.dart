@@ -101,7 +101,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         _card('Tìm trường lái xe gần bạn','Tìm trường 通学 hoặc khóa nội trú 合宿免許 theo tỉnh/thành.','Vị trí là tùy chọn; có chọn khu vực thủ công.',Icons.school_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const DrivingSchoolFinderScreen()))),
         _card('Lịch sử và câu hỏi cần ôn','Theo dõi lượt thi thử, câu sai và tiến độ.','Lưu trên thiết bị',Icons.history_rounded,progress),
         const SizedBox(height:10),
-        const Text('Đây là câu hỏi luyện tập MINAMI tự biên soạn, không phải đề thi chính thức. Bộ dữ liệu hiện có 10 câu mỗi hạng; sẽ được mở rộng và rà soát theo quy định mới nhất trước khi công bố thêm.',style:TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
+        const Text('Đây là câu hỏi luyện tập MINAMI tự biên soạn từ tài liệu công khai của cơ quan chức năng Nhật Bản, không phải đề thi chính thức hay đề thi quá khứ. Bộ câu hỏi hiện có 30 câu mỗi hạng và sẽ tiếp tục được mở rộng, rà soát theo nguồn pháp luật mới nhất.',style:TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
       ]);
     }),
   );

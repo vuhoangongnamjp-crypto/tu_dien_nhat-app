@@ -148,6 +148,7 @@ class _A8DrivingSchoolGuideScreenState extends State<A8DrivingSchoolGuideScreen>
    const SizedBox(height:8),
    const Text('Nút đăng ký luôn mở đúng liên kết A8 của MINAMI để giữ mã theo dõi. Không đăng ký qua biểu mẫu ngoài liên kết này.',textAlign:TextAlign.center,style:TextStyle(fontSize:11.5,height:1.45,color:Color(0xFF625B57))),
   ]));
+ }
 }
 
 class RakutenSimGuideScreen extends StatelessWidget{

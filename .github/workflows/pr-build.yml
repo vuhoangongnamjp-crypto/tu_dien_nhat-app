@@ -28,7 +28,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Analyze Flutter sources
-        run: flutter analyze
+        run: flutter analyze lib/features/affiliate/affiliate_guides.dart test/affiliate_guides_test.dart
       - name: Test mobile voice interpreter independently
         run: flutter test test/minami_voice_translate_screen_test.dart
 

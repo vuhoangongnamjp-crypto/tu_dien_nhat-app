@@ -20,6 +20,7 @@ import 'social/minami_profile_page.dart';
 import 'social/supabase_social_service.dart';
 import 'user_account_auth.dart';
 import 'screens/minami_home_shell.dart';
+import 'screens/minami_section_navigation.dart';
 
 typedef WordItem = Map<String, String>;
 
@@ -159,6 +160,15 @@ class JapaneseDictionaryApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF963D43)),
         useMaterial3: true,
+      ),
+      builder: (context, child) => Column(
+        children: [
+          Expanded(child: child ?? const SizedBox.shrink()),
+          MinamiSectionNavigation(
+            navigatorKey: minamiNavigatorKey,
+            initialIndex: MinamiSectionNavigation.initialIndexForUri(Uri.base),
+          ),
+        ],
       ),
       home: const MinamiHomeShell(),
       onGenerateRoute: (settings) {

@@ -10,13 +10,14 @@ void main() {
   test('schema v2 bank has unique ids, valid statuses and traceable sources', () async {
     final bank = await DrivingLicenseQuestionBank.load();
     expect(bank.schemaVersion, 2);
-    expect(bank.questions, hasLength(135));
-    expect(bank.questions.where((q) => q.category == 'karimen'), hasLength(45));
+    expect(bank.questions, hasLength(180));
+    expect(bank.questions.where((q) => q.category == 'karimen'), hasLength(60));
     expect(bank.questions.where((q) => q.category == 'honmen'), hasLength(45));
     expect(bank.questions.where((q) => q.category == 'gentsuki'), hasLength(45));
     expect(bank.questions.where((q) => q.id.contains('phase3-')), hasLength(6));
     expect(bank.questions.where((q) => q.id.contains('phase4-')), hasLength(54));
     expect(bank.questions.where((q) => q.id.contains('phase5-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase6-')), hasLength(45));
     final ids = bank.questions.map((q) => q.id).toSet();
     expect(ids.length, bank.questions.length);
     final sourceIds = bank.sources.map((s) => s.id).toSet();

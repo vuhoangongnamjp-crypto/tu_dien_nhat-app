@@ -26,7 +26,7 @@ _PartnerSchool('秋田県','第二北部自動車学校','東北','https://www.d
 _PartnerSchool('秋田県','秋田北部自動車学校','東北','https://www.drivers-license.jp/school/akita_hokubu/'),
 _PartnerSchool('福島県','湯本自動車学校','東北','https://www.drivers-license.jp/school/yumoto/'),
 _PartnerSchool('福島県','南湖自動車学校','東北','https://www.drivers-license.jp/school/nanko/'),
-_PartnerSchool('埼玉県','大宮自動車教習所','関東','https://www.drivers-license.jp/school/omiya/'),
+_PartnerSchool('茨城県','大宮自動車教習所','関東','https://www.drivers-license.jp/school/omiya/'),
 _PartnerSchool('茨城県','友部自動車学校','関東','https://www.drivers-license.jp/school/tomobe/'),
 _PartnerSchool('千葉県','海上（うなかみ）中央自動車教習所','関東','https://www.drivers-license.jp/school/unakami/'),
 _PartnerSchool('埼玉県','かごはら自動車学校','関東','https://www.drivers-license.jp/school/kagohara/'),

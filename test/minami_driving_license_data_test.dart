@@ -23,6 +23,8 @@ void main() {
     expect(bank.questions.where((q) => q.id.contains('phase9-')), hasLength(45));
     expect(bank.questions.where((q) => q.id.contains('phase10-')), hasLength(45));
     expect(bank.questions.where((q) => q.id.contains('phase11-')), hasLength(45));
+    final prompts = bank.questions.map((q) => '${q.category}|${q.questionJa}').toSet();
+    expect(prompts.length, bank.questions.length, reason: 'Question prompts must be unique within each licence category');
     final ids = bank.questions.map((q) => q.id).toSet();
     expect(ids.length, bank.questions.length);
     final sourceIds = bank.sources.map((s) => s.id).toSet();

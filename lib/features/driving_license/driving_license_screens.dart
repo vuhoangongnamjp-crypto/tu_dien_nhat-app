@@ -593,7 +593,6 @@ Widget _heroTag(IconData icon, String label) => Container(
 
 Widget _lesson(IconData icon,String title,String subtitle) {
   final detail = switch(title) {
-    'Biển báo và tín hiệu' => 'Đèn đỏ: dừng trước vạch dừng. Đèn vàng: dừng nếu có thể dừng an toàn; không cố tăng tốc vượt giao lộ. Biển 止まれ yêu cầu dừng hẳn và quan sát trước khi đi tiếp.',
     'Người đi bộ và giao lộ' => 'Người lái xe phải nhường người đi bộ đang sang đường hoặc có ý định sang tại vạch qua đường. Giảm tốc và kiểm tra cả hai phía trước khi rẽ.',
     'Tốc độ và khoảng cách' => 'Luôn tuân thủ biển giới hạn tốc độ. Từ 01/09/2026, một số đường sinh hoạt không có vạch tim đường, làn xe hoặc phân tách hai chiều bằng kết cấu có tốc độ pháp định 30 km/h. Nếu có biển tốc độ riêng thì theo biển báo.',
     'Xe máy và 原付' => 'Xe hai bánh trên 50cc đến 125cc chỉ thuộc nhóm 新基準原付 khi công suất tối đa không quá 4.0kW. Không suy luận chỉ từ dung tích xi-lanh; quy tắc 一般原付 vẫn áp dụng.',

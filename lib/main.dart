@@ -230,9 +230,11 @@ class JapaneseDictionaryApp extends StatelessWidget {
             );
           case '/':
           default:
+            final requestedTab = int.tryParse(query['tab'] ?? '') ?? 0;
+            final initialTab = requestedTab.clamp(0, 4);
             return MaterialPageRoute(
               settings: settings,
-              builder: (_) => const MinamiHomeShell(),
+              builder: (_) => MinamiHomeShell(initialIndex: initialTab),
             );
         }
       },

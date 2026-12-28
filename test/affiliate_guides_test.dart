@@ -45,7 +45,7 @@ void main() {
   testWidgets('MNP guide explains one-stop and preserves A8 registration route', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: RakutenMnpGuideScreen()));
     expect(find.text('Chuyển mạng giữ số MNP tại Nhật'), findsOneWidget);
-    expect(find.textContaining('MNPワンストップ'), findsOneWidget);
+    expect(find.textContaining('MNPワンストップ'), findsNWidgets(2));
     expect(find.text('Xem gói SIM và đăng ký qua MINAMI'), findsOneWidget);
   });
 

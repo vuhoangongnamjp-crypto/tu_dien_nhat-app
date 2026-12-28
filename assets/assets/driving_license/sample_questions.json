@@ -2,7 +2,7 @@
   "schema_version": 2,
   "module": "minami_driving_license",
   "language": "ja-VI",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "source_policy": "Original MINAMI practice questions written in Vietnamese/Japanese from public Japanese police and transport-authority guidance. These are study questions, not official examination questions. Do not copy protected or paid exam papers. Recheck primary sources and applicable local rules before each publication.",
   "sources": [
     {
@@ -1725,6 +1725,2383 @@
           "status": "active"
         }
       ]
+    },
+    {
+      "id": "phase4-karimen-001",
+      "category": "karimen",
+      "topic": "signals_yellow",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "黄色信号では、停止位置を越えて進んではならない。ただし、安全に停止できない場合を除く。",
+      "question_vi": "Khi đèn vàng, phải dừng trước vị trí dừng, trừ trường hợp không thể dừng an toàn.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Đèn vàng yêu cầu dừng; nếu đã quá gần và phanh gấp gây nguy hiểm thì có thể tiếp tục.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-002",
+      "category": "karimen",
+      "topic": "signals_flashing_red",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "赤色の点滅信号では、車は停止位置で一時停止してから進む。",
+      "question_vi": "Khi đèn đỏ nhấp nháy, xe phải dừng hẳn tại vị trí dừng rồi mới đi tiếp.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Đèn đỏ nhấp nháy yêu cầu dừng hẳn và xác nhận an toàn.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-003",
+      "category": "karimen",
+      "topic": "signals_flashing_yellow",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "黄色の点滅信号では、周囲に注意して進行できる。",
+      "question_vi": "Khi đèn vàng nhấp nháy, có thể đi tiếp nhưng phải chú ý các phương tiện và người đi đường.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Đèn vàng nhấp nháy cho phép đi tiếp thận trọng.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-004",
+      "category": "karimen",
+      "topic": "railway_crossing_sound",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "踏切では、警報機が鳴っていなければ安全確認をせずに通過してよい。",
+      "question_vi": "Ở đường ray, nếu chuông chưa reo thì có thể đi qua mà không cần kiểm tra an toàn.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Ngay cả khi chuông chưa reo, người lái vẫn phải dừng và xác nhận an toàn trước khi qua đường ray.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-005",
+      "category": "karimen",
+      "topic": "crosswalk_approach",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "横断歩道に近づくとき、歩行者がいないことが明らかでない場合は、停止できる速度に減速する。",
+      "question_vi": "Khi đến gần vạch sang đường, nếu chưa chắc chắn không có người đi bộ thì phải giảm tốc độ để có thể dừng.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Phải tiếp cận vạch sang đường với tốc độ có thể dừng nếu có người đi bộ.",
+      "source_ids": [
+        "npa-crosswalk-priority"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-crosswalk-priority",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "横断歩道は歩行者優先です",
+          "url": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-006",
+      "category": "karimen",
+      "topic": "crosswalk_overtake",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しをしてよい。",
+      "question_vi": "Tại vạch sang đường và ngay trước vạch, được phép vượt xe trừ khi nhìn thấy rõ không có người đi bộ.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Không được vượt xe tại hoặc ngay trước vạch sang đường theo các điều kiện cấm luật định.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-007",
+      "category": "karimen",
+      "topic": "seat_child",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "６歳未満の幼児を自動車に乗せるときは、原則としてチャイルドシートを使用する。",
+      "question_vi": "Khi chở trẻ dưới 6 tuổi bằng ô tô, về nguyên tắc phải sử dụng ghế an toàn trẻ em.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Quy tắc ghế trẻ em áp dụng với trẻ dưới 6 tuổi, trừ ngoại lệ pháp luật quy định.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-008",
+      "category": "karimen",
+      "topic": "phone_handheld",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "運転中、手に持った携帯電話で通話したり画面を注視したりしてはならない。",
+      "question_vi": "Khi lái xe, không được cầm điện thoại để gọi hoặc nhìn chăm chú vào màn hình.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Sử dụng điện thoại cầm tay hoặc nhìn màn hình gây mất tập trung bị nghiêm cấm theo quy định.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-009",
+      "category": "karimen",
+      "topic": "seatbelt_passenger",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "シートベルトは運転者だけが着用すればよく、後部座席の人には必要ない。",
+      "question_vi": "Chỉ người lái cần thắt dây an toàn, người ngồi ghế sau không cần.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Người lái và hành khách phải thắt dây an toàn theo quy định.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-010",
+      "category": "karimen",
+      "topic": "emergency_vehicle",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "交差点付近で緊急自動車が近づいたときは、交差点を避けて進路を譲るなど、状況に応じて優先させる。",
+      "question_vi": "Khi xe ưu tiên đến gần giao lộ, cần tránh giao lộ và nhường đường theo tình huống.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Cần nhường đường đúng cách, đặc biệt không cản trở khu vực giao lộ.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-011",
+      "category": "karimen",
+      "topic": "night_highbeam",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "夜間は、対向車や前方車がいる場合でも、常にハイビームのまま走行する。",
+      "question_vi": "Ban đêm phải luôn bật đèn pha xa kể cả khi có xe ngược chiều hoặc xe phía trước.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Đèn chiếu xa/cốt phải chuyển phù hợp để không làm chói mắt người khác; dùng đèn xa khi điều kiện cho phép.",
+      "source_ids": [
+        "npa-night-driving-lights"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-night-driving-lights",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "ハイビームの上手な活用で夜間の歩行者事故防止",
+          "url": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-012",
+      "category": "karimen",
+      "topic": "rain_distance",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "雨で路面がぬれているときは、乾燥した道路と同じ車間距離でよい。",
+      "question_vi": "Khi đường ướt do mưa, có thể giữ khoảng cách như khi đường khô.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Đường ướt làm tăng quãng đường phanh; cần giảm tốc và tăng khoảng cách.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-013",
+      "category": "karimen",
+      "topic": "alcohol_next_morning",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "前夜に酒を飲んでも、翌朝に酔いが残っていなければ必ず運転してよい。",
+      "question_vi": "Dù uống rượu tối hôm trước, sáng hôm sau nếu cảm thấy tỉnh thì chắc chắn được lái xe.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Không lái xe nếu còn ảnh hưởng của rượu; cảm giác chủ quan không đủ để xác nhận an toàn.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-014",
+      "category": "karimen",
+      "topic": "lane_signal",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "進路変更をするときは、周囲の安全を確認し、合図を出してから行う。",
+      "question_vi": "Khi chuyển hướng hoặc chuyển làn, phải kiểm tra an toàn xung quanh và bật tín hiệu trước.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Quan sát, báo hiệu đúng lúc và chỉ chuyển hướng khi an toàn.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-015",
+      "category": "karimen",
+      "topic": "stop_line",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "一時停止の標識がある場所では、停止線の直前で車輪が完全に止まるまで停止する。",
+      "question_vi": "Ở nơi có biển dừng hẳn, phải dừng hoàn toàn ngay trước vạch dừng.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "一時停止 là dừng hẳn, không phải chỉ giảm tốc.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-016",
+      "category": "karimen",
+      "topic": "expressway_shoulder",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "高速道路で渋滞しているときは、路肩を走って前に進んでもよい。",
+      "question_vi": "Khi tắc đường trên cao tốc, được phép chạy trên lề đường để vượt lên.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Không sử dụng lề đường cao tốc để vượt dòng xe, trừ tình huống khẩn cấp được phép.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-017",
+      "category": "karimen",
+      "topic": "pedestrian_blind",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "見通しの悪い交差点では、速度を落とし、左右の安全を確認する。",
+      "question_vi": "Ở giao lộ tầm nhìn kém, phải giảm tốc và kiểm tra an toàn hai bên.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Tầm nhìn hạn chế đòi hỏi giảm tốc và xác nhận an toàn.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-karimen-018",
+      "category": "karimen",
+      "topic": "door_open",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "道路上でドアを開けるときは、後方から来る自転車や車などに注意する。",
+      "question_vi": "Khi mở cửa xe trên đường, phải chú ý xe đạp và phương tiện đi tới từ phía sau.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Trước khi mở cửa cần kiểm tra phía sau để tránh va chạm với người đi xe đạp hoặc xe khác.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-001",
+      "category": "honmen",
+      "topic": "residential_speed_sign",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "標識などで別の最高速度が指定されている道路では、その指定速度に従う。",
+      "question_vi": "Trên đường có biển báo hoặc chỉ dẫn tốc độ tối đa riêng, phải tuân theo tốc độ được chỉ định.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Tốc độ theo biển báo cụ thể được ưu tiên áp dụng thay vì tự suy đoán theo loại đường.",
+      "source_ids": [
+        "npa-residential-speed-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": "2026-09-01",
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-residential-speed-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "生活道路における自動車の法定速度が引き下げられます",
+          "url": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-09-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-002",
+      "category": "honmen",
+      "topic": "residential_speed_unmarked",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "中央線などがなく、法令上の生活道路の条件を満たす道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる。",
+      "question_vi": "Trên đường sinh hoạt đáp ứng điều kiện pháp luật và không có vạch tim đường, từ 01/09/2026 tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Quy tắc 30 km/h chỉ áp dụng với nhóm đường đáp ứng điều kiện pháp luật; phải chú ý biển báo và ngoại lệ.",
+      "source_ids": [
+        "npa-residential-speed-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": "2026-09-01",
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-residential-speed-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "生活道路における自動車の法定速度が引き下げられます",
+          "url": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-09-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-003",
+      "category": "honmen",
+      "topic": "bicycle_sidepass",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "自転車の右側を通過するとき、十分な間隔を確保できない場合は、安全な速度に減速する。",
+      "question_vi": "Khi ô tô đi qua bên phải xe đạp mà không đủ khoảng cách, phải giảm tốc độ phù hợp để bảo đảm an toàn.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Khi không thể giữ khoảng cách đủ an toàn, người lái phải điều chỉnh tốc độ an toàn theo quy định mới.",
+      "source_ids": [
+        "npa-bicycle-sidepass-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": "2026-04-01",
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-bicycle-sidepass-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "自転車ポータルサイト よくある質問・側方通過の規定",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-004",
+      "category": "honmen",
+      "topic": "bicycle_left",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "自転車は、車道と歩道の区別がある道路では、原則として車道の左側を通行する。",
+      "question_vi": "Trên đường có phân biệt lòng đường và vỉa hè, xe đạp về nguyên tắc đi phía trái phần đường xe chạy.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Xe đạp là phương tiện đi bên trái; việc đi trên vỉa hè chỉ trong trường hợp được phép.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-005",
+      "category": "honmen",
+      "topic": "overtake_left",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "前の車を追い越すときは、原則としてその車の左側を通過する。",
+      "question_vi": "Khi vượt xe phía trước, về nguyên tắc phải vượt bên trái xe đó.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Nguyên tắc vượt xe cơ giới là vượt bên phải, trừ các ngoại lệ luật định.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-006",
+      "category": "honmen",
+      "topic": "railway_queue",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "踏切の先に自車が入れる余地がないときは、踏切内に進入してはならない。",
+      "question_vi": "Nếu phía bên kia đường ray không còn chỗ cho xe đi qua, không được tiến vào đường ray.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Không đi vào đường ray khi không thể thoát khỏi khu vực đường ray an toàn.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-007",
+      "category": "honmen",
+      "topic": "parking_intersection",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "交差点付近では、交通の妨げにならないよう、法令で定められた駐停車禁止場所を避ける。",
+      "question_vi": "Gần giao lộ phải tránh các vị trí cấm dừng/đỗ theo luật để không cản trở giao thông.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Cần tuân thủ các khu vực cấm dừng, cấm đỗ theo luật và biển báo.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-008",
+      "category": "honmen",
+      "topic": "tunnel_stop",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "トンネル内では、危険防止などやむを得ない場合を除き、駐車や停車をしない。",
+      "question_vi": "Trong hầm, không được dừng hoặc đỗ xe trừ trường hợp bất khả kháng để phòng tránh nguy hiểm.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Dừng xe trong hầm gây nguy hiểm và bị hạn chế nghiêm ngặt.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-009",
+      "category": "honmen",
+      "topic": "expressway_reverse",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "高速道路の出口を通り過ぎた場合、バックして戻ってもよい。",
+      "question_vi": "Nếu đi quá lối ra cao tốc, có thể lùi xe quay lại.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Không lùi xe hoặc quay đầu trên cao tốc; tiếp tục đến lối ra kế tiếp.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-010",
+      "category": "honmen",
+      "topic": "load_secure",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "荷物を積むときは、走行中に落下したり視界を妨げたりしないよう固定する。",
+      "question_vi": "Khi chở hàng, phải cố định để hàng không rơi và không cản trở tầm nhìn khi chạy.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Hàng hóa phải được cố định và không che khuất tầm nhìn hoặc gây nguy hiểm.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-011",
+      "category": "honmen",
+      "topic": "fatigue",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "疲労や眠気を感じても、予定を優先して休まず運転を続けるべきである。",
+      "question_vi": "Dù mệt hoặc buồn ngủ, vẫn nên ưu tiên lịch trình và tiếp tục lái mà không nghỉ.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Khi mệt hoặc buồn ngủ phải dừng ở nơi an toàn để nghỉ ngơi.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-012",
+      "category": "honmen",
+      "topic": "fog_lights",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "霧などで視界が悪いときは、速度を落とし、必要に応じて適切な灯火を使用する。",
+      "question_vi": "Khi sương mù làm giảm tầm nhìn, phải giảm tốc và sử dụng đèn phù hợp khi cần.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Tầm nhìn kém cần giảm tốc, tăng khoảng cách và dùng đèn phù hợp.",
+      "source_ids": [
+        "npa-night-driving-lights"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-night-driving-lights",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "ハイビームの上手な活用で夜間の歩行者事故防止",
+          "url": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-013",
+      "category": "honmen",
+      "topic": "accident_stop",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "交通事故を起こしたときは、負傷者の救護や危険防止など必要な措置をとり、警察へ報告する。",
+      "question_vi": "Khi xảy ra tai nạn giao thông, phải cứu giúp người bị thương, phòng ngừa nguy hiểm và báo cảnh sát.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Người liên quan phải thực hiện nghĩa vụ cứu hộ, ngăn nguy hiểm và báo cáo theo luật.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-014",
+      "category": "honmen",
+      "topic": "warning_triangle",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "高速道路で故障などにより停止したときは、後続車に危険を知らせる措置をとる。",
+      "question_vi": "Khi xe hỏng và phải dừng trên cao tốc, cần thực hiện biện pháp cảnh báo nguy hiểm cho xe phía sau.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Cần bật đèn cảnh báo và đặt thiết bị cảnh báo phù hợp, đồng thời tránh xa làn xe.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-015",
+      "category": "honmen",
+      "topic": "roundabout",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "環状交差点に入るときは、環状交差点内を通行する車両の進行を妨げない。",
+      "question_vi": "Khi vào vòng xuyến, không được cản trở xe đang lưu thông bên trong vòng xuyến.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Phải nhường xe đang đi trong vòng xuyến và tuân thủ biển báo.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-016",
+      "category": "honmen",
+      "topic": "railway_emergency",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "踏切内で車が動かなくなった場合は、列車に知らせるなど、直ちに危険を知らせる措置をとる。",
+      "question_vi": "Nếu xe chết máy trên đường ray, phải lập tức báo nguy hiểm cho tàu và thực hiện biện pháp khẩn cấp.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Ưu tiên báo hiệu cho tàu và gọi hỗ trợ; không cố xử lý khiến bản thân gặp nguy hiểm.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-017",
+      "category": "honmen",
+      "topic": "motorway_merge",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "高速道路に合流するときは、本線を走る車の流れを確認し、安全な速度で合流する。",
+      "question_vi": "Khi nhập làn cao tốc, phải quan sát dòng xe trên làn chính và nhập làn với tốc độ an toàn.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Sử dụng làn tăng tốc, quan sát và nhập làn khi đủ khoảng trống.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-honmen-018",
+      "category": "honmen",
+      "topic": "pedestrian_night",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "夜間に歩行者を見つけたときは、速度を調整し、安全な間隔を保って通過する。",
+      "question_vi": "Khi phát hiện người đi bộ vào ban đêm, phải điều chỉnh tốc độ và giữ khoảng cách an toàn khi đi qua.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Ban đêm tầm nhìn hạn chế, cần chủ động giảm tốc và chú ý người đi bộ.",
+      "source_ids": [
+        "npa-night-driving-lights"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-night-driving-lights",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "ハイビームの上手な活用で夜間の歩行者事故防止",
+          "url": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-001",
+      "category": "gentsuki",
+      "topic": "helmet",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "一般原動機付自転車を運転するときは、乗車用ヘルメットを着用する。",
+      "question_vi": "Khi lái xe máy 原付, phải đội mũ bảo hiểm dành cho người đi xe máy.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Người điều khiển 原付 phải đội mũ bảo hiểm đạt yêu cầu.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-new-gentsuki-2025",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+          "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": "2025-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-002",
+      "category": "gentsuki",
+      "topic": "gentsuki_sidewalk",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "一般原動機付自転車は、歩道を自由に走行してよい。",
+      "question_vi": "Xe 原付 được tự do chạy trên vỉa hè.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "原付 là phương tiện cơ giới; không được tùy tiện chạy trên vỉa hè dành cho người đi bộ.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-new-gentsuki-2025",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+          "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": "2025-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-003",
+      "category": "gentsuki",
+      "topic": "gentsuki_passenger",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "一般原動機付自転車には、原則として二人乗りをしてよい。",
+      "question_vi": "Về nguyên tắc, xe 原付 được phép chở hai người.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Nguyên tắc chung với 原付 là không chở hai người, trừ ngoại lệ luật định rất hẹp.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-new-gentsuki-2025",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+          "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": "2025-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-004",
+      "category": "gentsuki",
+      "topic": "gentsuki_expressway",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "一般原動機付自転車で高速自動車国道を走行してよい。",
+      "question_vi": "Xe 原付 được phép chạy trên đường cao tốc dành cho ô tô.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "原付 không được lưu thông trên đường cao tốc dành cho ô tô.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-new-gentsuki-2025",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+          "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": "2025-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-005",
+      "category": "gentsuki",
+      "topic": "gentsuki_speed",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "一般原動機付自転車の法定最高速度は、標識による指定がない場合、原則として時速30キロメートルである。",
+      "question_vi": "Khi không có biển báo tốc độ khác, tốc độ tối đa theo luật của xe 原付 về nguyên tắc là 30 km/h.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Xe 原付 thuộc nhóm có giới hạn tốc độ pháp định riêng; vẫn phải giảm tốc khi điều kiện yêu cầu.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-new-gentsuki-2025",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+          "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": "2025-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-006",
+      "category": "gentsuki",
+      "topic": "gentsuki_two_step",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "二段階右折の標識がある交差点では、一般原動機付自転車は標識に従って二段階右折をする。",
+      "question_vi": "Ở giao lộ có biển yêu cầu rẽ phải hai giai đoạn, xe 原付 phải làm theo biển báo.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Phải tuân thủ biển báo và quy tắc rẽ phải hai giai đoạn áp dụng cho 原付.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-new-gentsuki-2025",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+          "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": "2025-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-007",
+      "category": "gentsuki",
+      "topic": "gentsuki_signal",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "二段階右折をする場合、右折の合図を出さずに交差点を直進してよい。",
+      "question_vi": "Khi rẽ phải hai giai đoạn, có thể đi thẳng qua giao lộ mà không cần bật tín hiệu rẽ phải.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Cần báo hiệu rẽ phải đúng lúc và thực hiện từng giai đoạn theo quy tắc.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-new-gentsuki-2025",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+          "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": "2025-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-008",
+      "category": "gentsuki",
+      "topic": "gentsuki_left_edge",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "一般原動機付自転車は、道路の左側に寄って通行することを基本とする。",
+      "question_vi": "Xe 原付 về cơ bản phải đi sát phía trái phần đường xe chạy.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Phải đi đúng phần đường và giữ vị trí bên trái theo quy tắc giao thông.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-new-gentsuki-2025",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+          "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": "2025-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-009",
+      "category": "gentsuki",
+      "topic": "gentsuki_crosswalk",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "横断歩道を渡ろうとする歩行者がいるとき、原付は歩行者の通行を妨げてはならない。",
+      "question_vi": "Khi có người đi bộ chuẩn bị qua vạch, xe 原付 không được cản trở họ.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Người đi bộ được ưu tiên tại vạch sang đường.",
+      "source_ids": [
+        "npa-crosswalk-priority"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-crosswalk-priority",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "横断歩道は歩行者優先です",
+          "url": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-010",
+      "category": "gentsuki",
+      "topic": "gentsuki_phone",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "原付の運転中は、片手で携帯電話を操作しても安全なら問題ない。",
+      "question_vi": "Khi lái 原付, nếu thấy an toàn thì có thể dùng một tay thao tác điện thoại.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Không sử dụng điện thoại cầm tay khi đang điều khiển phương tiện.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-011",
+      "category": "gentsuki",
+      "topic": "gentsuki_alcohol",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "少しでも酒を飲んだ場合、原付なら自動車より小さいので運転してよい。",
+      "question_vi": "Nếu chỉ uống một chút rượu thì vẫn được lái 原付 vì xe nhỏ hơn ô tô.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Cấm lái xe sau khi uống rượu áp dụng cả với 原付.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-012",
+      "category": "gentsuki",
+      "topic": "gentsuki_passenger_helmet",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "原付に同乗者を乗せることが認められる例外の場合でも、同乗者はヘルメットを着用する。",
+      "question_vi": "Ngay cả trong trường hợp ngoại lệ được phép chở người trên 原付, người ngồi sau cũng phải đội mũ bảo hiểm.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Khi trường hợp pháp luật cho phép chở người, người ngồi sau cũng phải đội mũ bảo hiểm.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-new-gentsuki-2025",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+          "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": "2025-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-013",
+      "category": "gentsuki",
+      "topic": "gentsuki_brakes",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "出発前には、ブレーキや灯火類などの状態を確認する。",
+      "question_vi": "Trước khi xuất phát, cần kiểm tra phanh và hệ thống đèn.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Kiểm tra phương tiện trước khi chạy giúp phát hiện hỏng hóc nguy hiểm.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-014",
+      "category": "gentsuki",
+      "topic": "gentsuki_rain",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "雨天時は、原付でも乾燥路面と同じ速度で走行してよい。",
+      "question_vi": "Khi trời mưa, xe 原付 vẫn có thể chạy cùng tốc độ như khi đường khô.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": false,
+      "explanation_vi": "Đường trơn làm giảm độ bám; cần giảm tốc, tăng khoảng cách và tránh phanh gấp.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-015",
+      "category": "gentsuki",
+      "topic": "gentsuki_night",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "夜間は、原付の前照灯を点灯して走行する。",
+      "question_vi": "Khi chạy xe 原付 vào ban đêm, phải bật đèn chiếu sáng phía trước.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Đèn giúp người lái quan sát và giúp phương tiện khác nhận biết xe.",
+      "source_ids": [
+        "npa-night-driving-lights"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-night-driving-lights",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "ハイビームの上手な活用で夜間の歩行者事故防止",
+          "url": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-016",
+      "category": "gentsuki",
+      "topic": "gentsuki_railway",
+      "difficulty": "basic",
+      "format": "true_false",
+      "question_ja": "踏切を通過するときは、原付も一時停止して安全を確認する。",
+      "question_vi": "Khi qua đường ray, xe 原付 cũng phải dừng hẳn và kiểm tra an toàn.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Quy tắc dừng và xác nhận an toàn ở đường ray áp dụng cho cả 原付.",
+      "source_ids": [
+        "npa-traffic-rules-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-traffic-rules-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "交通の方法に関する教則（令和8年11月6日版）",
+          "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+          "accessed_at": "2026-12-27",
+          "effective_date": null,
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-017",
+      "category": "gentsuki",
+      "topic": "gentsuki_bicycle_pass",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "自転車の横を通過するとき、十分な間隔がなければ原付も安全な速度に調整する。",
+      "question_vi": "Khi đi qua bên cạnh xe đạp mà không đủ khoảng cách, xe 原付 cũng phải điều chỉnh tốc độ an toàn.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Quy tắc khoảng cách và tốc độ an toàn khi vượt qua xe đạp áp dụng với xe cơ giới theo quy định.",
+      "source_ids": [
+        "npa-bicycle-sidepass-2026"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": "2026-04-01",
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-bicycle-sidepass-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "自転車ポータルサイト よくある質問・側方通過の規定",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-04-01",
+          "status": "active"
+        }
+      ]
+    },
+    {
+      "id": "phase4-gentsuki-018",
+      "category": "gentsuki",
+      "topic": "gentsuki_license",
+      "difficulty": "intermediate",
+      "format": "true_false",
+      "question_ja": "一般原動機付自転車を運転するには、該当する運転資格・免許が必要である。",
+      "question_vi": "Để lái xe 原付, phải có giấy phép hoặc tư cách lái xe phù hợp.",
+      "choices": [
+        {
+          "id": "true",
+          "text_ja": "正しい",
+          "text_vi": "Đúng",
+          "value": true
+        },
+        {
+          "id": "false",
+          "text_ja": "誤り",
+          "text_vi": "Sai",
+          "value": false
+        }
+      ],
+      "correct_answer": true,
+      "explanation_vi": "Cần có giấy phép phù hợp với loại phương tiện; không được lái chỉ vì xe có dung tích nhỏ.",
+      "source_ids": [
+        "npa-new-gentsuki-2025"
+      ],
+      "updated_at": "2026-12-28",
+      "scene_group_id": null,
+      "status": "active",
+      "law_effective_from": null,
+      "law_effective_to": null,
+      "source_metadata": [
+        {
+          "id": "npa-new-gentsuki-2025",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+          "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+          "accessed_at": "2026-12-27",
+          "effective_date": "2025-04-01",
+          "status": "active"
+        }
+      ]
     }
-  ]
+  ],
+  "dataset_note": "Phase 4 adds original Japanese/Vietnamese practice items based on official NPA traffic rules and topic guidance. These are not official past exam questions. Check source references and current local exam-centre guidance before study or test booking."
 }

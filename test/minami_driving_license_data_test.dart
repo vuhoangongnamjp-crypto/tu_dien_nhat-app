@@ -10,10 +10,10 @@ void main() {
   test('schema v2 bank has unique ids, valid statuses and traceable sources', () async {
     final bank = await DrivingLicenseQuestionBank.load();
     expect(bank.schemaVersion, 2);
-    expect(bank.questions, hasLength(616));
-    expect(bank.questions.where((q) => q.category == 'karimen'), hasLength(205));
-    expect(bank.questions.where((q) => q.category == 'honmen'), hasLength(206));
-    expect(bank.questions.where((q) => q.category == 'gentsuki'), hasLength(205));
+    expect(bank.questions, hasLength(646));
+    expect(bank.questions.where((q) => q.category == 'karimen'), hasLength(215));
+    expect(bank.questions.where((q) => q.category == 'honmen'), hasLength(216));
+    expect(bank.questions.where((q) => q.category == 'gentsuki'), hasLength(215));
     expect(bank.questions.where((q) => q.id.contains('phase3-')), hasLength(6));
     expect(bank.questions.where((q) => q.id.contains('phase4-')), hasLength(54));
     expect(bank.questions.where((q) => q.id.contains('phase5-')), hasLength(45));
@@ -28,6 +28,7 @@ void main() {
     expect(bank.questions.where((q) => q.id.contains('phase14-')), hasLength(45));
     expect(bank.questions.where((q) => q.id.contains('phase15-')), hasLength(45));
     expect(bank.questions.where((q) => q.id.contains('phase16-')), hasLength(31));
+    expect(bank.questions.where((q) => q.id.contains('phase17-')), hasLength(30));
     final prompts = bank.questions.map((q) => '${q.category}|${q.questionJa}').toSet();
     expect(prompts.length, bank.questions.length, reason: 'Question prompts must be unique within each licence category');
     final ids = bank.questions.map((q) => q.id).toSet();

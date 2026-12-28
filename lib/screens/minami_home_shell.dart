@@ -19,14 +19,16 @@ import '../features/driving_license/driving_license_screens.dart';
 /// New, additive MINAMI information architecture. Existing feature screens
 /// remain intact and are opened through their established widgets/routes.
 class MinamiHomeShell extends StatefulWidget {
-  const MinamiHomeShell({super.key});
+  const MinamiHomeShell({super.key, this.initialIndex = 0});
+
+  final int initialIndex;
 
   @override
   State<MinamiHomeShell> createState() => _MinamiHomeShellState();
 }
 
 class _MinamiHomeShellState extends State<MinamiHomeShell> {
-  int _selectedIndex = 0;
+  late int _selectedIndex = widget.initialIndex.clamp(0, 4);
   bool _googleLoginLoading = false;
   bool _socialInitializationComplete = false;
   // OAuth redirects reload Flutter Web. Supabase restores the session as

@@ -12,7 +12,7 @@ void main() {
 
   testWidgets('driving guide shows partner directory and tracked CTA', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: A8DrivingSchoolGuideScreen()));
-    expect(find.text('Trường nội trú đối tác A8'), findsOneWidget);
+    expect(find.text('Danh sách trường của đối tác'), findsOneWidget);
     expect(find.text('Xem khóa học & đăng ký qua A8'), findsOneWidget);
     expect(find.text('Tất cả vùng'), findsOneWidget);
     await tester.tap(find.byType(DropdownButtonFormField<String>));

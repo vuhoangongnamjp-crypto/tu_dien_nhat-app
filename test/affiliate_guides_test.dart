@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tu_dien_nhat/features/affiliate/affiliate_guides.dart';
+
+void main() {
+  test('affiliate destinations remain the configured A8 tracking URLs', () {
+    expect(minamiDrivingA8Url, startsWith('https://px.a8.net/svt/ejp?a8mat='));
+    expect(minamiRakutenA8Url, startsWith('https://px.a8.net/svt/ejp?a8mat='));
+    expect(Uri.parse(minamiDrivingA8Url).queryParameters['a8mat'], isNotEmpty);
+    expect(Uri.parse(minamiRakutenA8Url).queryParameters['a8mat'], isNotEmpty);
+  });
+
+  testWidgets('driving guide shows partner directory and tracked CTA', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: A8DrivingSchoolGuideScreen()));
+    expect(find.text('Trường nội trú đối tác A8'), findsOneWidget);
+    expect(find.text('Xem khóa học & đăng ký qua A8'), findsOneWidget);
+    expect(find.text('人吉自動車学校'), findsOneWidget);
+    expect(find.text('共立自動車学校・日野'), findsOneWidget);
+    expect(find.text('Tất cả vùng'), findsOneWidget);
+  });
+
+  testWidgets('SIM guide provides Vietnamese registration instructions', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: RakutenSimGuideScreen()));
+    expect(find.text('Hướng dẫn đăng ký SIM Rakuten'), findsOneWidget);
+    expect(find.text('在留カード'), findsOneWidget);
+    expect(find.textContaining('MNP'), findsOneWidget);
+    expect(find.text('Xem gói và đăng ký SIM qua liên kết MINAMI'), findsOneWidget);
+    expect(find.text('Giấy tờ xác minh dành cho người nước ngoài'), findsOneWidget);
+  });
+}

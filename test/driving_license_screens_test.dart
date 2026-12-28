@@ -23,6 +23,30 @@ void main() {
     expect(find.textContaining('48 câu · 30 phút'), findsOneWidget);
   });
 
+  testWidgets('karimen practice selects a 50-question attempt', (tester) async {
+    await tester.pumpWidget(MaterialApp(home: DrivingLicenseExamScreen(
+      category: 'karimen', storage: createDrivingLicenseStorage(),
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('Câu 1/50'), findsOneWidget);
+  });
+
+  testWidgets('honmen practice selects a 100-question extended attempt', (tester) async {
+    await tester.pumpWidget(MaterialApp(home: DrivingLicenseExamScreen(
+      category: 'honmen', storage: createDrivingLicenseStorage(),
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('Câu 1/100'), findsOneWidget);
+  });
+
+  testWidgets('gentsuki practice selects a 48-question attempt', (tester) async {
+    await tester.pumpWidget(MaterialApp(home: DrivingLicenseExamScreen(
+      category: 'gentsuki', storage: createDrivingLicenseStorage(),
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('Câu 1/48'), findsOneWidget);
+  });
+
   testWidgets('school finder keeps manual area selection available', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: DrivingSchoolFinderScreen()));
     await tester.pumpAndSettle();

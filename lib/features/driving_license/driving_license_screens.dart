@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:geolocator/geolocator.dart';
@@ -115,7 +117,7 @@ class DrivingLicenseExamScreen extends StatefulWidget {
   @override State<DrivingLicenseExamScreen> createState()=>_DrivingLicenseExamScreenState();
 }
 class _DrivingLicenseExamScreenState extends State<DrivingLicenseExamScreen>{
-  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.load().then((b)=>b.questions.where((q)=>q.category==widget.category&&q.status=='active').toList());
+  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.load().then((b){final pool=b.questions.where((q)=>q.category==widget.category&&q.status=='active').toList();pool.shuffle(math.Random.secure());return pool;});
   final answers=<String,bool>{}; int index=0; bool saving=false;
   Future<void> submit(List<DrivingLicenseQuestion> qs) async {
     if(answers.length!=qs.length){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Hãy trả lời tất cả câu hỏi trước khi nộp.')));return;}

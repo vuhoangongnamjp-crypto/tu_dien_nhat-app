@@ -20,6 +20,8 @@ import 'social/minami_profile_page.dart';
 import 'social/supabase_social_service.dart';
 import 'user_account_auth.dart';
 import 'screens/minami_home_shell.dart';
+import 'screens/minami_bjt_lessons_screen.dart';
+import 'features/driving_license/driving_license_screens.dart';
 import 'screens/minami_section_navigation.dart';
 
 typedef WordItem = Map<String, String>;
@@ -170,7 +172,9 @@ class JapaneseDictionaryApp extends StatelessWidget {
           ),
         ],
       ),
-      home: const MinamiHomeShell(),
+      home: MinamiHomeShell(
+        initialIndex: MinamiSectionNavigation.initialIndexForUri(Uri.base),
+      ),
       onGenerateRoute: (settings) {
         final rawName = settings.name ?? '/';
         final uri = Uri.tryParse(rawName);
@@ -212,6 +216,22 @@ class JapaneseDictionaryApp extends StatelessWidget {
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => const ChineseVietnameseReaderScreen(),
+            );
+          case '/bjt':
+          case '/bjt-lessons':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const MinamiBjtLessonsScreen(),
+            );
+          case '/driving-license':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const DrivingLicenseHomeScreen(),
+            );
+          case '/japan-life':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const MinamiHomeShell(initialIndex: 3),
             );
           case '/social':
             return MaterialPageRoute(

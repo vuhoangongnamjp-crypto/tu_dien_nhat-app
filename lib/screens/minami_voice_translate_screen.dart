@@ -7,7 +7,6 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../services/minami_translation_service.dart';
 import '../tts_reader.dart';
-import '../utils/browser_environment.dart';
 
 /// Web Speech API expects BCP-47 locale tags (for example, vi-VN).
 /// Native speech recognizers keep their platform-specific locale identifiers.
@@ -223,7 +222,8 @@ class MinamiVoiceTranslateScreen extends StatefulWidget {
 }
 
 class _MinamiVoiceTranslateScreenState
-    extends State<MinamiVoiceTranslateScreen> {
+    extends State<MinamiVoiceTranslateScreen>
+    with WidgetsBindingObserver {
   static const _viLocale = 'vi-VN';
   static const _viSttLocale = 'vi_VN';
 
@@ -235,8 +235,6 @@ class _MinamiVoiceTranslateScreenState
   String _manualSourceLocale = _viLocale;
   String? _activeMicLocale; // 'vi-VN' or partner locale ('ja-JP' / 'zh-CN')
 
-  final bool _facebookEmbeddedBrowser = isFacebookInAppBrowser;
-
   bool _speechInitializing = true;
   bool _speechAvailable = false;
   bool _listening = false;
@@ -246,6 +244,22 @@ class _MinamiVoiceTranslateScreenState
   bool _autoSpeak = true;
 
   int _sessionToken = 0;
+  bool _userStopped = true;
+  bool _isSpeakingTts = false;
+  bool _isStarting = false;
+  bool _recognitionSuspended = false;
+  bool _recognitionBlocked = false;
+  int _recognitionSessionId = 0;
+  int _recognitionRetryCount = 0;
+  Timer? _recognitionRestartTimer;
+  Timer? _ttsResumeTimer;
+  String? _resumeLocaleAfterTts;
+  static const _recognitionRetryDelays = <Duration>[
+    Duration(milliseconds: 400),
+    Duration(milliseconds: 1000),
+    Duration(milliseconds: 2000),
+  ];
+
   String _lastProcessedUtterance = '';
   DateTime? _lastProcessedAt;
 
@@ -258,6 +272,7 @@ class _MinamiVoiceTranslateScreenState
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _pair = widget.initialPair;
     _speech = widget.speechController ?? _DeviceSpeechController();
     _initSpeech();
@@ -265,12 +280,44 @@ class _MinamiVoiceTranslateScreenState
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _sessionToken++;
+    _recognitionRestartTimer?.cancel();
+    _ttsResumeTimer?.cancel();
+    _userStopped = true;
+    _recognitionSessionId++;
     _inputController.dispose();
     _historyScroll.dispose();
     _speech.cancel();
     _stopSpeakingSafely();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final paused = state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden;
+    if (paused) {
+      _recognitionSuspended = true;
+      _recognitionRestartTimer?.cancel();
+      if (_listening || _speech.isListening) unawaited(_speech.stop());
+      if (mounted) {
+        setState(() {
+          _listening = false;
+          _activeMicLocale = null;
+          if (!_translating && !_speaking) {
+            _status = 'Micro đã tạm dừng khi ứng dụng ở chế độ nền. Nhấn micro để nghe lại.';
+          }
+        });
+      }
+    } else if (state == AppLifecycleState.resumed) {
+      _recognitionSuspended = false;
+      if (mounted && !_userStopped) {
+        setState(() => _status =
+            'Ứng dụng đã hoạt động lại. Nhấn micro để tiếp tục nghe.');
+      }
+    }
   }
 
   Future<void> _stopSpeakingSafely() async {
@@ -285,7 +332,11 @@ class _MinamiVoiceTranslateScreenState
 
   Future<void> _speakSafely(String text, String langCode, String keyId) async {
     if (text.trim().isEmpty) return;
-    // Always stop STT before TTS playback to prevent microphone feedback loops.
+    _resumeLocaleAfterTts ??= _activeMicLocale;
+    _isSpeakingTts = true;
+    _ttsResumeTimer?.cancel();
+    _recognitionRestartTimer?.cancel();
+    // Stop recognition before TTS to prevent microphone echo.
     if (_listening || _speech.isListening) {
       await _speech.stop();
       if (mounted) {
@@ -311,23 +362,21 @@ class _MinamiVoiceTranslateScreenState
         });
       }
     } finally {
-      if (mounted) {
-        setState(() => _speaking = false);
+      _isSpeakingTts = false;
+      final resumeLocale = _resumeLocaleAfterTts;
+      _resumeLocaleAfterTts = null;
+      if (mounted) setState(() => _speaking = false);
+      if (resumeLocale != null && !_userStopped &&
+          !_recognitionSuspended && !_recognitionBlocked) {
+        final id = _recognitionSessionId;
+        _ttsResumeTimer = Timer(const Duration(milliseconds: 300), () {
+          _startRecognition(id, resumeLocale);
+        });
       }
     }
   }
 
   Future<void> _initSpeech({bool userTriggered = false}) async {
-    if (_facebookEmbeddedBrowser) {
-      if (!mounted) return;
-      setState(() {
-        _speechInitializing = false;
-        _speechAvailable = false;
-        _speechNotice = 'Trình duyệt mở bên trong Facebook trên điện thoại không cung cấp nhận diện giọng nói cho trang web. Hãy mở menu của Facebook (⋯) và chọn “Mở bằng Safari”. Bạn vẫn có thể nhập chữ để dịch và nghe phát âm ngay tại đây.';
-        _status = 'Hãy mở MINAMI bằng Safari để dùng micro.';
-      });
-      return;
-    }
     if (mounted) {
       setState(() {
         _speechInitializing = true;
@@ -363,6 +412,7 @@ class _MinamiVoiceTranslateScreenState
     if (!mounted) return;
     final lower = status.toLowerCase();
     if (lower == 'listening') {
+      if (_userStopped || _recognitionSuspended) return;
       setState(() {
         _listening = true;
         final label = _activeMicLocale == _viLocale
@@ -371,49 +421,149 @@ class _MinamiVoiceTranslateScreenState
         _status = 'Đang nghe $label… Nói xong sẽ tự động dịch.';
       });
     } else if (lower == 'notlistening' || lower == 'done') {
-      setState(() {
-        _listening = false;
-        _activeMicLocale = null;
-        if (!_translating && !_speaking) {
-          _status = 'Đã dừng nghe. Nhấn micro để nói lượt tiếp theo.';
-        }
-      });
+      if (mounted) {
+        setState(() {
+          _listening = false;
+          if (!_translating && !_speaking && !_isSpeakingTts) {
+            _status = 'Đang khôi phục kết nối micro…';
+          }
+        });
+      }
+      if (!_userStopped && !_isSpeakingTts && !_recognitionSuspended &&
+          !_translating && !_recognitionBlocked && _activeMicLocale != null) {
+        _queueRecognitionRestart(_recognitionSessionId, _activeMicLocale!);
+      }
     }
   }
 
   void _handleSpeechError(String errorMsg) {
     if (!mounted) return;
     final normalized = errorMsg.toLowerCase();
-    String friendly;
-    if (normalized.contains('permission') ||
-        normalized.contains('not-allowed') ||
-        normalized.contains('notallowed')) {
-      friendly =
-          'Chưa có quyền truy cập micro. Hãy cho phép micro trong trình duyệt/cài đặt máy, hoặc dùng ô nhập văn bản bên dưới.';
-    } else if (normalized.contains('no-speech') ||
+    final permissionDenied = normalized.contains('not-allowed') ||
+        normalized.contains('notallowed') ||
+        normalized.contains('service-not-allowed') ||
+        normalized.contains('permission');
+    final noSpeech = normalized.contains('no-speech') ||
         normalized.contains('no_match') ||
-        normalized.contains('error_no_match')) {
-      friendly = 'Chưa nghe rõ lời nói. Bạn hãy nói lại gần micro hơn.';
-    } else if (normalized.contains('network')) {
-      friendly = 'Nhận diện giọng nói gặp lỗi mạng. Vui lòng kiểm tra kết nối.';
-    } else if (normalized == 'aborted' ||
-        normalized.contains('aborted')) {
-      friendly =
-          'Trình duyệt đã tự hủy phiên nghe. Hãy tải lại trang rồi thử bấm micro lại; nếu vẫn gặp lỗi, hãy mở trang trực tiếp bằng Safari thay vì trình duyệt bên trong ứng dụng.';
-    } else {
-      friendly =
-          'Không nhận diện được giọng nói ($errorMsg). Bạn vẫn có thể gõ văn bản bên dưới.';
+        normalized.contains('error_no_match');
+    final network = normalized.contains('network');
+    final aborted = normalized.contains('aborted');
+
+    // These are expected while the recognizer is handed over to TTS or the
+    // browser is backgrounded; they must not cancel the next listening turn.
+    if (_isSpeakingTts || _recognitionSuspended) return;
+    if (permissionDenied) {
+      _recognitionBlocked = true;
+      _recognitionRestartTimer?.cancel();
+      setState(() {
+        _listening = false;
+        _error = kIsWeb
+            ? 'Trình duyệt đang chặn micro. Hãy cấp quyền micro và mở MINAMI trực tiếp bằng Safari trên iPhone hoặc Chrome trên Android (không dùng trình duyệt bên trong Facebook/Instagram).'
+            : 'Thiết bị chưa cấp quyền micro. Hãy kiểm tra quyền micro trong cài đặt ứng dụng.';
+        _status = 'Micro chưa được cấp quyền.';
+      });
+      return;
+    }
+    if (aborted) {
+      if (_userStopped || _translating) return;
+      if (_activeMicLocale != null) {
+        _queueRecognitionRestart(_recognitionSessionId, _activeMicLocale!);
+      }
+      return;
+    }
+    if (noSpeech || network) {
+      setState(() {
+        _listening = false;
+        _error = noSpeech
+            ? 'Chưa nghe rõ lời nói. MINAMI đang thử kết nối lại micro…'
+            : 'Kết nối nhận diện giọng nói bị gián đoạn. MINAMI đang thử lại…';
+        _status = 'Đang thử kết nối lại micro…';
+      });
+      if (!_userStopped && !_translating && _activeMicLocale != null) {
+        _queueRecognitionRestart(_recognitionSessionId, _activeMicLocale!);
+      }
+      return;
     }
     setState(() {
       _listening = false;
-      _activeMicLocale = null;
-      _error = friendly;
+      _error = 'Không nhận diện được giọng nói ($errorMsg). Bạn vẫn có thể gõ văn bản bên dưới.';
       _status = 'Micro tạm dừng. Bạn có thể thử lại hoặc nhập chữ.';
     });
   }
 
+  void _queueRecognitionRestart(int sessionId, String locale) {
+    if (!mounted || _userStopped || _isSpeakingTts ||
+        _recognitionSuspended || _recognitionBlocked || _translating ||
+        sessionId != _recognitionSessionId || _isStarting) return;
+    if (_recognitionRetryCount >= _recognitionRetryDelays.length) {
+      setState(() {
+        _listening = false;
+        _error = 'Micro tạm mất kết nối sau nhiều lần thử. Hãy nhấn micro để bắt đầu phiên nghe mới.';
+        _status = 'Đã tạm dừng micro.';
+      });
+      return;
+    }
+    _recognitionRestartTimer?.cancel();
+    final delay = _recognitionRetryDelays[_recognitionRetryCount++];
+    _recognitionRestartTimer = Timer(delay, () {
+      _startRecognition(sessionId, locale);
+    });
+  }
+
+  Future<void> _startRecognition(int sessionId, String sourceLocale) async {
+    if (!mounted || _userStopped || _isSpeakingTts ||
+        _recognitionSuspended || _recognitionBlocked || _translating ||
+        sessionId != _recognitionSessionId || _isStarting ||
+        _speech.isListening) return;
+    _recognitionRestartTimer?.cancel();
+    _isStarting = true;
+    final sttLocale =
+        sourceLocale == _viLocale ? _viSttLocale : _pair.partnerSttLocale;
+    try {
+      await _speech.listen(
+        localeId: sttLocale,
+        onResult: (recognizedText, isFinal) {
+          if (!mounted || _userStopped ||
+              sessionId != _recognitionSessionId) return;
+          final cleaned = recognizedText.trim();
+          if (cleaned.isNotEmpty) _recognitionRetryCount = 0;
+          setState(() {
+            _listening = true;
+            _inputController.text = cleaned;
+            _inputController.selection =
+                TextSelection.collapsed(offset: cleaned.length);
+          });
+          if (isFinal && cleaned.isNotEmpty) {
+            final now = DateTime.now();
+            final isDuplicate = cleaned == _lastProcessedUtterance &&
+                _lastProcessedAt != null &&
+                now.difference(_lastProcessedAt!) < const Duration(seconds: 2);
+            if (!isDuplicate) {
+              _lastProcessedUtterance = cleaned;
+              _lastProcessedAt = now;
+              _translateAndSpeak(
+                cleaned,
+                explicitSourceLocale: sourceLocale,
+              );
+            }
+          }
+        },
+      );
+    } catch (error) {
+      if (mounted && sessionId == _recognitionSessionId &&
+          !_userStopped && !_isSpeakingTts) {
+        _handleSpeechError(error.toString());
+      }
+    } finally {
+      _isStarting = false;
+    }
+  }
+
   void _switchPair(VoiceInterpreterPair nextPair) {
     if (_pair == nextPair) return;
+    _recognitionRestartTimer?.cancel();
+    _ttsResumeTimer?.cancel();
+    _recognitionSessionId++;
     _sessionToken++;
     _speech.stop();
     _stopSpeakingSafely();
@@ -443,12 +593,6 @@ class _MinamiVoiceTranslateScreenState
   }
 
   Future<void> _toggleMic(String sourceLocale) async {
-    if (_facebookEmbeddedBrowser) {
-      setState(() {
-        _error = 'Micro chưa dùng được trong trình duyệt Facebook. Hãy mở menu ⋯ → “Mở bằng Safari”; chức năng nhập chữ và dịch vẫn hoạt động.';
-      });
-      return;
-    }
     if (_listening && _activeMicLocale == sourceLocale) {
       await _stopListening();
       return;
@@ -485,9 +629,11 @@ class _MinamiVoiceTranslateScreenState
       return;
     }
 
-    final token = ++_sessionToken;
-    final sttLocale =
-        sourceLocale == _viLocale ? _viSttLocale : _pair.partnerSttLocale;
+    _recognitionRestartTimer?.cancel();
+    _userStopped = false;
+    _recognitionBlocked = false;
+    _recognitionRetryCount = 0;
+    final sessionId = ++_recognitionSessionId;
     final label =
         sourceLocale == _viLocale ? 'Tiếng Việt' : _pair.partnerLabel;
 
@@ -499,48 +645,18 @@ class _MinamiVoiceTranslateScreenState
       _status = 'Đang khởi động micro $label…';
     });
 
-    // Do not await anything before this call. The web implementation reaches
-    // SpeechRecognition.start() synchronously, while the tap is still active.
-    final listenFuture = _speech.listen(
-      localeId: sttLocale,
-      onResult: (recognizedText, isFinal) {
-        if (!mounted || token != _sessionToken) return;
-        final cleaned = recognizedText.trim();
-        setState(() {
-          _inputController.text = cleaned;
-          _inputController.selection =
-              TextSelection.collapsed(offset: cleaned.length);
-        });
-        if (isFinal && cleaned.isNotEmpty) {
-          final now = DateTime.now();
-          final isDuplicate = cleaned == _lastProcessedUtterance &&
-              _lastProcessedAt != null &&
-              now.difference(_lastProcessedAt!) < const Duration(seconds: 2);
-          if (!isDuplicate) {
-            _lastProcessedUtterance = cleaned;
-            _lastProcessedAt = now;
-            _translateAndSpeak(
-              cleaned,
-              explicitSourceLocale: sourceLocale,
-            );
-          }
-        }
-      },
-    );
-
-    unawaited(listenFuture.catchError((Object error) {
-      if (!mounted || token != _sessionToken) return;
-      setState(() {
-        _listening = false;
-        _activeMicLocale = null;
-        _error =
-            'Không bật được micro. Hãy kiểm tra quyền micro của trình duyệt; nếu đang mở trong Facebook, thử cấp quyền micro cho Facebook rồi mở lại trang.';
-        _status = 'Chưa bật được micro.';
-      });
-    }));
+    // Start synchronously from the tap before any asynchronous hand-off.
+    _startRecognition(sessionId, sourceLocale);
   }
 
   Future<void> _stopListening() async {
+    // Only the explicit user stop/cancel action marks the session cancelled.
+    _userStopped = true;
+    _recognitionSessionId++;
+    _recognitionRetryCount = 0;
+    _recognitionRestartTimer?.cancel();
+    _ttsResumeTimer?.cancel();
+    _resumeLocaleAfterTts = null;
     _sessionToken++;
     await _speech.stop();
     if (!mounted) return;
@@ -576,6 +692,10 @@ class _MinamiVoiceTranslateScreenState
     // Invalidate earlier requests before awaiting audio shutdown, so a slow
     // previous request cannot overwrite a newer translation or pair switch.
     final token = ++_sessionToken;
+    if (_activeMicLocale != null && !_userStopped) {
+      _resumeLocaleAfterTts = _activeMicLocale;
+    }
+    _recognitionRestartTimer?.cancel();
     // Stop listening before translating/speaking to prevent any TTS feedback loop.
     if (_listening || _speech.isListening) {
       await _speech.stop();
@@ -659,6 +779,8 @@ class _MinamiVoiceTranslateScreenState
           turn.targetLocale,
           'interp_${turn.id}',
         );
+      } else {
+        _resumeLocaleAfterTts = null;
       }
     } catch (e) {
       if (!mounted || token != _sessionToken) return;
@@ -850,11 +972,10 @@ class _MinamiVoiceTranslateScreenState
                               ),
                             ),
                           ),
-                          if (!_facebookEmbeddedBrowser)
-                            TextButton(
-                              onPressed: () => _initSpeech(userTriggered: true),
-                              child: const Text('Thử lại'),
-                            ),
+                          TextButton(
+                            onPressed: () => _initSpeech(userTriggered: true),
+                            child: const Text('Thử lại'),
+                          ),
                         ],
                       ),
                     ),
@@ -1167,7 +1288,7 @@ class _MinamiVoiceTranslateScreenState
                           label: viListening ? 'Đang nghe Việt…' : 'Nói tiếng Việt',
                           sublabel: '→ ${_pair.partnerShortLabel}',
                           active: viListening,
-                          enabled: !_translating && !_facebookEmbeddedBrowser,
+                          enabled: !_translating,
                           color: const Color(0xFF963D43),
                           onPressed: () => _toggleMic(_viLocale),
                         ),

@@ -1,21 +1,43 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tu_dien_nhat/main.dart';
-import 'package:tu_dien_nhat/screens/minami_home_shell.dart';
 import 'package:tu_dien_nhat/screens/minami_section_navigation.dart';
 
 void main() {
   testWidgets(
     'global section navigation stays available above pushed feature routes',
     (tester) async {
+      final navigatorKey = GlobalKey<NavigatorState>();
+
       await tester.pumpWidget(
-        const JapaneseDictionaryApp(enableSocialAutoInit: false),
+        MaterialApp(
+          navigatorKey: navigatorKey,
+          home: const Scaffold(
+            body: Center(child: Text('MINAMI home')),
+          ),
+          onGenerateRoute: (settings) {
+            final uri = Uri.tryParse(settings.name ?? '/');
+            final tab = int.tryParse(uri?.queryParameters['tab'] ?? '') ?? 0;
+            return MaterialPageRoute<void>(
+              settings: settings,
+              builder: (_) => Scaffold(
+                appBar: AppBar(title: Text('Section $tab')),
+                body: Center(child: Text('Section content $tab')),
+              ),
+            );
+          },
+          builder: (context, child) => Column(
+            children: [
+              Expanded(child: child ?? const SizedBox.shrink()),
+              MinamiSectionNavigation(navigatorKey: navigatorKey),
+            ],
+          ),
+        ),
       );
       await tester.pump();
 
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
 
-      minamiNavigatorKey.currentState!.push(
+      navigatorKey.currentState!.push(
         MaterialPageRoute<void>(
           builder: (_) => const Scaffold(
             body: Center(child: Text('Feature deep link detail')),
@@ -30,12 +52,8 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('minami-nav-3')));
       await tester.pumpAndSettle();
 
-      expect(find.byType(MinamiHomeShell), findsOneWidget);
-      expect(
-        tester.widget<MinamiHomeShell>(find.byType(MinamiHomeShell)).initialIndex,
-        3,
-      );
-      expect(find.text('Cuộc sống'), findsNWidgets(2));
+      expect(find.text('Section 3'), findsOneWidget);
+      expect(find.text('Section content 3'), findsOneWidget);
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

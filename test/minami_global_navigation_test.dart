@@ -95,6 +95,12 @@ void main() {
     );
     expect(
       MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/driving-license/'),
+      ),
+      3,
+    );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
         Uri.parse('https://tudien.nhatnguminami.online/social'),
       ),
       4,

@@ -28,10 +28,14 @@ class MinamiSectionNavigation extends StatefulWidget {
       case '/chinese-reader':
       case '/bjt':
       case '/bjt-lessons':
+      case '/studio-3d':
         return 1;
       case '/driving-license':
       case '/japan-life':
         return 3;
+      case '/interpreter':
+      case '/voice-translate':
+        return 2;
       case '/social':
       case '/register':
         return 4;

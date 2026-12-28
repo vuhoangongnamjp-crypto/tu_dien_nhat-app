@@ -179,7 +179,10 @@ class JapaneseDictionaryApp extends StatelessWidget {
         final rawName = settings.name ?? '/';
         final uri = Uri.tryParse(rawName);
         final rawPath = uri?.path ?? rawName;
-        final path = rawPath == '/' ? '/' : rawPath.replaceFirst(RegExp(r'/+
+        var path = rawPath;
+        while (path.length > 1 && path.endsWith('/')) {
+          path = path.substring(0, path.length - 1);
+        }
         final query = uri?.queryParameters ?? const <String, String>{};
         final q = (query['q'] ?? '').trim();
 

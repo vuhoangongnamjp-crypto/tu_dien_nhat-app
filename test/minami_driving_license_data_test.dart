@@ -39,6 +39,26 @@ void main() {
     }
   });
 
+  test('official exam formats are distinct from MINAMI extended practice targets', () async {
+    final raw = await rootBundle.loadString('assets/driving_license/sample_questions.json');
+    final data = jsonDecode(raw) as Map<String, dynamic>;
+    final official = data['official_exam_formats'] as Map<String, dynamic>;
+    expect((official['karimen'] as Map)['question_count'], 50);
+    expect((official['karimen'] as Map)['minutes'], 30);
+    expect((official['honmen'] as Map)['question_count'], 95);
+    expect((official['honmen'] as Map)['text_question_count'], 90);
+    expect((official['honmen'] as Map)['illustration_question_count'], 5);
+    expect((official['gentsuki'] as Map)['question_count'], 48);
+    expect((official['gentsuki'] as Map)['text_question_count'], 46);
+    expect((official['gentsuki'] as Map)['illustration_question_count'], 2);
+    final targets = data['minami_practice_sets'] as Map<String, dynamic>;
+    expect((targets['karimen'] as Map)['total_questions'], 300);
+    expect((targets['honmen'] as Map)['total_questions'], 600);
+    expect((targets['honmen'] as Map)['mode'], 'extended_practice');
+    expect((targets['gentsuki'] as Map)['total_questions'], 288);
+    expect(targets['total_questions'], 1188);
+  });
+
   test('legacy v1 string answer and choice ids remain readable', () {
     final legacy = <String, dynamic>{
       'schema_version': 1,

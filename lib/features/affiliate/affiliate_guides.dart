@@ -148,7 +148,6 @@ class _A8DrivingSchoolGuideScreenState extends State<A8DrivingSchoolGuideScreen>
    const SizedBox(height:8),
    const Text('Nút đăng ký luôn mở đúng liên kết A8 của MINAMI để giữ mã theo dõi. Không đăng ký qua biểu mẫu ngoài liên kết này.',textAlign:TextAlign.center,style:TextStyle(fontSize:11.5,height:1.45,color:Color(0xFF625B57))),
   ]));
- }
 }
 
 class RakutenSimGuideScreen extends StatelessWidget{
@@ -214,7 +213,6 @@ class RakutenNewArrivalGuideScreen extends StatelessWidget {
   const SizedBox(height:14),FilledButton.icon(onPressed:()=>_open(context),icon:const Icon(Icons.open_in_new_rounded),label:const Text('Xem gói SIM và đăng ký qua MINAMI'),style:FilledButton.styleFrom(backgroundColor:const Color(0xFF1D4ED8),padding:const EdgeInsets.symmetric(vertical:15))),
   const SizedBox(height:7),const Text('Liên kết đăng ký đi qua A8 để ghi nhận lượt giới thiệu. MINAMI có thể nhận hoa hồng nếu bạn đăng ký thành công; chi phí của bạn không tăng.',textAlign:TextAlign.center,style:TextStyle(fontSize:11.5,height:1.45,color:Color(0xFF64748B)))
  ]));
- }
 }
 
 class RakutenMnpGuideScreen extends StatelessWidget {

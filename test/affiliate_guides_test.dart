@@ -14,10 +14,14 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: A8DrivingSchoolGuideScreen()));
     expect(find.text('Trường nội trú đối tác A8'), findsOneWidget);
     expect(find.text('Xem khóa học & đăng ký qua A8'), findsOneWidget);
+    expect(find.text('Tất cả vùng'), findsOneWidget);
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('九州').last);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('熊本県'));
     await tester.pumpAndSettle();
     expect(find.text('人吉自動車学校'), findsOneWidget);
-    expect(find.text('Tất cả vùng'), findsOneWidget);
   });
 
   testWidgets('SIM guide provides Vietnamese registration instructions', (tester) async {

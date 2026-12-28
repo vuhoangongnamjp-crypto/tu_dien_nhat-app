@@ -13,8 +13,6 @@ void main() {
   testWidgets('driving guide shows partner directory and tracked CTA', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: A8DrivingSchoolGuideScreen()));
     expect(find.text('Danh sách trường của đối tác'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Xem khóa học & đăng ký qua A8'), 420, scrollable: find.byType(Scrollable).first);
-    expect(find.text('Xem khóa học & đăng ký qua A8'), findsOneWidget);
     expect(find.text('Tất cả vùng'), findsOneWidget);
     await tester.tap(find.byType(DropdownButtonFormField<String>));
     await tester.pumpAndSettle();
@@ -23,6 +21,8 @@ void main() {
     await tester.tap(find.text('熊本県'));
     await tester.pumpAndSettle();
     expect(find.text('人吉自動車学校'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Xem khóa học & đăng ký qua A8'), 420, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Xem khóa học & đăng ký qua A8'), findsOneWidget);
   });
 
   testWidgets('SIM guide provides Vietnamese registration instructions', (tester) async {
@@ -31,8 +31,9 @@ void main() {
     expect(find.textContaining('在留カード'), findsOneWidget);
     await tester.scrollUntilVisible(find.textContaining('MNP'), 320, scrollable: find.byType(Scrollable).first);
     expect(find.textContaining('MNP'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Giấy tờ xác minh dành cho người nước ngoài'), 420, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Giấy tờ xác minh dành cho người nước ngoài'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Xem gói và đăng ký SIM qua liên kết MINAMI'), 420, scrollable: find.byType(Scrollable).first);
     expect(find.text('Xem gói và đăng ký SIM qua liên kết MINAMI'), findsOneWidget);
-    expect(find.text('Giấy tờ xác minh dành cho người nước ngoài'), findsOneWidget);
   });
 }

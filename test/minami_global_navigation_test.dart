@@ -26,7 +26,7 @@ void main() {
       expect(find.text('Feature deep link detail'), findsOneWidget);
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
 
-      await tester.tap(find.text('Cuộc sống'));
+      await tester.tap(find.byIcon(Icons.explore_outlined));
       await tester.pumpAndSettle();
 
       expect(find.text('Sống tốt hơn tại Nhật'), findsOneWidget);

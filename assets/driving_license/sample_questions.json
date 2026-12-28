@@ -67,6 +67,24 @@
       "accessed_at": "2026-12-28",
       "effective_date": "2026-04-01",
       "status": "active"
+    },
+    {
+      "id": "hiroshima-police-exam-format",
+      "authority": "広島県警察 (Hiroshima Prefectural Police)",
+      "title": "学科試験の試験範囲・問題数・試験時間・合格基準",
+      "url": "https://www.pref.hiroshima.lg.jp/site/police1/061-u-jyuken-309sikensyubetu2.html",
+      "accessed_at": "2026-12-28",
+      "effective_date": null,
+      "status": "active"
+    },
+    {
+      "id": "kanagawa-police-gentsuki-format",
+      "authority": "神奈川県警察 (Kanagawa Prefectural Police)",
+      "title": "原付免許・小型特殊免許の運転免許試験手続について",
+      "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83009.html",
+      "accessed_at": "2026-12-28",
+      "effective_date": null,
+      "status": "active"
     }
   ],
   "questions": [
@@ -20663,5 +20681,58 @@
       ]
     }
   ],
-  "dataset_note": "Phase 12 adds 45 original Japanese–Vietnamese questions. Total bank: 450 active questions, 150 per category. All items are authored study questions based on public official guidance, not official past exam papers."
+  "dataset_note": "The bank currently contains 450 original bilingual questions (150 per category). Official exam formats are separately documented from prefectural police sources; MINAMI's 100-question honmen practice is explicitly an extended format, not the official 95-question exam.",
+  "official_exam_formats": {
+    "karimen": {
+      "question_count": 50,
+      "minutes": 30,
+      "pass_percent": 90,
+      "question_types": "text_true_false",
+      "source_ids": [
+        "hiroshima-police-exam-format"
+      ]
+    },
+    "honmen": {
+      "question_count": 95,
+      "minutes": 50,
+      "pass_percent": 90,
+      "text_question_count": 90,
+      "illustration_question_count": 5,
+      "source_ids": [
+        "hiroshima-police-exam-format"
+      ]
+    },
+    "gentsuki": {
+      "question_count": 48,
+      "minutes": 30,
+      "pass_percent": 90,
+      "text_question_count": 46,
+      "illustration_question_count": 2,
+      "source_ids": [
+        "hiroshima-police-exam-format",
+        "kanagawa-police-gentsuki-format"
+      ]
+    }
+  },
+  "minami_practice_sets": {
+    "karimen": {
+      "set_count": 6,
+      "questions_per_set": 50,
+      "total_questions": 300
+    },
+    "honmen": {
+      "set_count": 6,
+      "questions_per_set": 100,
+      "total_questions": 600,
+      "mode": "extended_practice",
+      "note": "100問はMINAMI独自の拡張練習形式。実際の本免学科試験は95問。"
+    },
+    "gentsuki": {
+      "set_count": 6,
+      "questions_per_set": 48,
+      "total_questions": 288
+    },
+    "total_questions": 1188,
+    "note": "各セットは公式の出題形式を参考にしたMINAMI独自の練習セット。公開前に問題数と出題形式の実装を照合すること。"
+  }
 }

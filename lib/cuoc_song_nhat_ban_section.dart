@@ -801,47 +801,6 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
               ),
             ],
           ),
-          _buildGuideCard(
-            context: context,
-            badgeIcon: Icons.traffic,
-            assetPath: 'assets/life/traffic_signs_jp.png',
-            illustrationHeading: 'Minh họa biển báo & giao thông Nhật Bản',
-            illustrationSummary:
-                '止まれ (Dừng hẳn) • 徐行 (Đi chậm) • 一方通行 • 踏切 • 駐車禁止',
-            title: 'Từ vựng biển báo & thuật ngữ giao thông Nhật Bản',
-            subtitle:
-                'Tổng hợp biển báo và cụm từ giao thông thường gặp khi học lý thuyết, thực hành lái xe và đi lại tại Nhật.',
-            prepItems: const [
-              _BilingualReadSegment(
-                jaText: '止まれ（とまれ）・一時停止（いちじていし）',
-                viText:
-                    'Dừng lại / dừng tạm thời — dừng hẳn xe hoàn toàn trước vạch dừng.',
-              ),
-              _BilingualReadSegment(
-                jaText: '徐行（じょこう）・通行止め（つうこうどめ）',
-                viText:
-                    'Đi chậm an toàn và cấm lưu thông qua đoạn đường đóng/cấm.',
-              ),
-            ],
-            stepItems: const [
-              _BilingualReadSegment(
-                jaText: '一方通行（いっぽうつうこう）・駐車禁止（ちゅうしゃきんし）',
-                viText: 'Đường một chiều và khu vực cấm đỗ xe theo biển báo.',
-              ),
-              _BilingualReadSegment(
-                jaText: '踏切（ふみきり）・優先道路（ゆうせんどうろ）',
-                viText:
-                    'Đường ngang đường sắt phải dừng quan sát kỹ và đường ưu tiên.',
-              ),
-            ],
-            tipItems: const [
-              _BilingualReadSegment(
-                jaText: '安全確認を徹底し、飲酒運転やながら運転は厳禁です',
-                viText:
-                    'Luôn tuân thủ biển báo, quan sát điểm mù và tuyệt đối không lái xe khi có rượu bia hoặc dùng điện thoại.',
-              ),
-            ],
-          ),
           const SizedBox(height: 4),
           Container(
             width: double.infinity,

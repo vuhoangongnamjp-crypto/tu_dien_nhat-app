@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+/// Shared selected section so the app shell and the persistent bar stay in sync.
+final ValueNotifier<int> minamiSelectedSection = ValueNotifier<int>(0);
+
 /// App-wide section navigation rendered outside the route Navigator. Keeping
 /// it here means every feature page and every deep link retains navigation,
 /// including links opened inside Facebook, Instagram and other in-app browsers.
@@ -50,7 +53,19 @@ class MinamiSectionNavigation extends StatefulWidget {
 }
 
 class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
-  late int _selectedIndex = widget.initialIndex.clamp(0, 4);
+  @override
+  void initState() {
+    super.initState();
+    minamiSelectedSection.value = widget.initialIndex.clamp(0, 4);
+  }
+
+  @override
+  void didUpdateWidget(covariant MinamiSectionNavigation oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialIndex != widget.initialIndex) {
+      minamiSelectedSection.value = widget.initialIndex.clamp(0, 4);
+    }
+  }
 
   static const _items = <({IconData icon, IconData selectedIcon, String label})>[
     (icon: Icons.home_outlined, selectedIcon: Icons.home_rounded, label: 'Trang chủ'),
@@ -62,7 +77,7 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
 
   void _selectSection(int index) {
     if (index < 0 || index >= _items.length) return;
-    setState(() => _selectedIndex = index);
+    minamiSelectedSection.value = index;
 
     // Replace the feature/deep-link stack with the requested home section.
     // This avoids stale Facebook in-app-browser history trapping the learner
@@ -82,11 +97,13 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
         elevation: 8,
         child: SizedBox(
           height: 64,
-          child: Row(
-            children: List.generate(_items.length, (index) {
-              final item = _items[index];
-              final selected = _selectedIndex == index;
-              return Expanded(
+          child: ValueListenableBuilder<int>(
+            valueListenable: minamiSelectedSection,
+            builder: (context, selectedIndex, _) => Row(
+              children: List.generate(_items.length, (index) {
+                final item = _items[index];
+                final selected = selectedIndex == index;
+                return Expanded(
                 child: Semantics(
                   button: true,
                   selected: selected,
@@ -129,7 +146,8 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
                   ),
                 ),
               );
-            }),
+              }),
+            ),
           ),
         ),
       ),

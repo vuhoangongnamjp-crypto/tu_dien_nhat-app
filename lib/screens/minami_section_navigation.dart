@@ -99,55 +99,62 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
           height: 64,
           child: ValueListenableBuilder<int>(
             valueListenable: minamiSelectedSection,
-            builder: (context, selectedIndex, _) => Row(
-              children: List.generate(_items.length, (index) {
-                final item = _items[index];
-                final selected = selectedIndex == index;
-                return Expanded(
-                child: Semantics(
-                  button: true,
-                  selected: selected,
-                  label: item.label,
-                  child: InkWell(
-                    key: ValueKey('minami-nav-$index'),
-                    borderRadius: BorderRadius.circular(10),
-                    onTap: () => _selectSection(index),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 5),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            selected ? item.selectedIcon : item.icon,
-                            size: 20,
-                            color: selected
-                                ? const Color(0xFF963D43)
-                                : const Color(0xFF77716E),
+            builder: (context, selectedIndex, _) {
+              return Row(
+                children: List.generate(_items.length, (index) {
+                  final item = _items[index];
+                  final selected = selectedIndex == index;
+                  return Expanded(
+                    child: Semantics(
+                      button: true,
+                      selected: selected,
+                      label: item.label,
+                      child: InkWell(
+                        key: ValueKey('minami-nav-$index'),
+                        borderRadius: BorderRadius.circular(10),
+                        onTap: () => _selectSection(index),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 2,
+                            vertical: 5,
                           ),
-                          const SizedBox(height: 3),
-                          Text(
-                            item.label,
-                            maxLines: 1,
-                            softWrap: false,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 10,
-                              height: 1.1,
-                              fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-                              color: selected
-                                  ? const Color(0xFF963D43)
-                                  : const Color(0xFF77716E),
-                            ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                selected ? item.selectedIcon : item.icon,
+                                size: 20,
+                                color: selected
+                                    ? const Color(0xFF963D43)
+                                    : const Color(0xFF77716E),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                item.label,
+                                maxLines: 1,
+                                softWrap: false,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  height: 1.1,
+                                  fontWeight: selected
+                                      ? FontWeight.w800
+                                      : FontWeight.w600,
+                                  color: selected
+                                      ? const Color(0xFF963D43)
+                                      : const Color(0xFF77716E),
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
-                  ),
-                ),
+                  );
+                }),
               );
-              }),
-            ),
+            },
           ),
         ),
       ),

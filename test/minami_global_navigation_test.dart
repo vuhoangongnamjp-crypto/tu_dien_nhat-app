@@ -26,7 +26,13 @@ void main() {
       expect(find.text('Feature deep link detail'), findsOneWidget);
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.explore_outlined));
+      final navigationBar = find.byType(NavigationBar);
+      expect(navigationBar, findsOneWidget);
+      final navigationRect = tester.getRect(navigationBar);
+      await tester.tapAt(
+        Offset(navigationRect.left + navigationRect.width * 0.7,
+            navigationRect.center.dy),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Sống tốt hơn tại Nhật'), findsOneWidget);

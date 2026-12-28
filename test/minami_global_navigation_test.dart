@@ -35,7 +35,13 @@ void main() {
         tester.widget<MinamiHomeShell>(find.byType(MinamiHomeShell)).initialIndex,
         3,
       );
-      expect(find.text('Cuộc sống'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AppBar),
+          matching: find.text('Cuộc sống'),
+        ),
+        findsOneWidget,
+      );
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

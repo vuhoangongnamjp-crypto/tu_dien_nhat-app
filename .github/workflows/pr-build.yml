@@ -27,6 +27,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Analyze Flutter sources
+        run: flutter analyze
       - name: Test mobile voice interpreter independently
         run: flutter test test/minami_voice_translate_screen_test.dart
 

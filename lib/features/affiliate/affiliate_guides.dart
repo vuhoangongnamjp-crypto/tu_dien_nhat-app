@@ -52,7 +52,7 @@ class _A8DrivingSchoolGuideScreenState extends State<A8DrivingSchoolGuideScreen>
    if(perm==LocationPermission.denied)perm=await Geolocator.requestPermission();
    if(perm==LocationPermission.denied||perm==LocationPermission.deniedForever){setState(()=>notice='Bạn chưa cấp quyền vị trí. Hãy chọn vùng thủ công.');return;}
    final p=await Geolocator.getCurrentPosition(), detected=_regionFor(p);
-   setState(() { currentPosition=p; region=detected; notice=detected=='すべて'?'Đã lấy vị trí nhưng chưa phân loại được vùng đối tác; đang hiển thị tất cả trường.':'Đã nhận vị trí. Đang lọc trường đối tác ở vùng $detected. Đây là lọc vùng gần đúng, không phải khoảng cách chính xác tới từng trường.'; });
+   setState(() { currentPosition=p; region=detected; notice=detected=='すべて'?'Đã lấy vị trí nhưng chưa phân loại được vùng đối tác; đang hiển thị tất cả trường.':'Đã nhận vị trí. Đang lọc trường được nhà cung cấp liệt kê ở vùng $detected. Đây là lọc vùng gần đúng, không phải khoảng cách chính xác tới từng trường.'; });
   }catch(_){setState(()=>notice='Không lấy được vị trí. Bạn có thể chọn vùng thủ công.');}
   finally{if(mounted)setState(()=>locating=false);}
  }
@@ -83,7 +83,7 @@ class _A8DrivingSchoolGuideScreenState extends State<A8DrivingSchoolGuideScreen>
  @override Widget build(BuildContext context){
   final grouped=<String,List<_PartnerSchool>>{};
   for(final s in visible){grouped.putIfAbsent(s.prefecture,()=>[]).add(s);}
-  return Scaffold(backgroundColor:const Color(0xFFFAF8F6),appBar:AppBar(title:const Text('Trường nội trú đối tác A8')),body:ListView(padding:const EdgeInsets.all(16),children:[
+  return Scaffold(backgroundColor:const Color(0xFFFAF8F6),appBar:AppBar(title:const Text('Danh sách trường của đối tác')),body:ListView(padding:const EdgeInsets.all(16),children:[
    Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(borderRadius:BorderRadius.circular(22),gradient:const LinearGradient(colors:[Color(0xFF243B53),Color(0xFF405C60),Color(0xFF963D43)])),child:const Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
     Text('MINAMI × 合宿免許',style:TextStyle(color:Colors.white70,fontWeight:FontWeight.w800,letterSpacing:1)),SizedBox(height:12),
     Text('Tìm trường nội trú trong danh sách đối tác',style:TextStyle(color:Colors.white,fontSize:23,height:1.2,fontWeight:FontWeight.w900)),SizedBox(height:8),
@@ -95,7 +95,7 @@ class _A8DrivingSchoolGuideScreenState extends State<A8DrivingSchoolGuideScreen>
    DropdownButtonFormField<String>(initialValue:region,decoration:const InputDecoration(labelText:'Hoặc chọn vùng muốn tìm',border:OutlineInputBorder(),filled:true,fillColor:Colors.white),items:_regions.map((r)=>DropdownMenuItem(value:r,child:Text(r=='すべて'?'Tất cả vùng':r))).toList(),onChanged:(v){if(v!=null)setState(()=>region=v);}),
    if(notice!=null)Padding(padding:const EdgeInsets.only(top:10),child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:const Color(0xFFEFF6FF),borderRadius:BorderRadius.circular(12)),child:Text(notice!,style:const TextStyle(fontSize:12.5,height:1.45)))),
    const SizedBox(height:14),
-   Row(children:[Expanded(child:Text('${visible.length} trường trong danh sách đối tác',style:const TextStyle(fontWeight:FontWeight.w800))),TextButton.icon(onPressed:openMap,icon:const Icon(Icons.map_outlined,size:18),label:const Text('Xem bản đồ'))]),
+   Row(children:[Expanded(child:Text('${visible.length} trường trong danh sách của nhà cung cấp',style:const TextStyle(fontWeight:FontWeight.w800))),TextButton.icon(onPressed:openMap,icon:const Icon(Icons.map_outlined,size:18),label:const Text('Xem bản đồ'))]),
    ...grouped.entries.map((e)=>Card(color:Colors.white,elevation:0,margin:const EdgeInsets.only(bottom:9),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(14)),child:ExpansionTile(initiallyExpanded:region!='すべて',leading:const Icon(Icons.school_rounded,color:Color(0xFF963D43)),title:Text(e.key,style:const TextStyle(fontWeight:FontWeight.w800)),subtitle:Text('${e.value.length} trường đối tác'),children:e.value.map((s)=>ListTile(dense:true,title:Text(s.name,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w600)),subtitle:Text(s.prefecture),trailing:IconButton(tooltip:'Chỉ đường tới trường đối tác',onPressed:()=>openSchool(s),icon:const Icon(Icons.directions_rounded,color:Color(0xFF27845A),size:22)))).toList()))),
    const SizedBox(height:8),
    Container(padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:const Color(0xFFFFF7ED),borderRadius:BorderRadius.circular(14),border:Border.all(color:const Color(0xFFF3D5B5))),child:const Text('GPS chỉ lọc vùng địa lý gần đúng, không tính khoảng cách tới từng trường. Bản đồ là công cụ tham khảo; hãy đối chiếu tên trường trong danh sách đối tác. Giá, ngày nhập học, chỗ trống và điều kiện có thể thay đổi.',style:TextStyle(fontSize:12,height:1.5,color:Color(0xFF7C2D12)))),

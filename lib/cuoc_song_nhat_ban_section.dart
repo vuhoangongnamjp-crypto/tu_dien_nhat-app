@@ -32,8 +32,6 @@ class _BilingualReadSegment {
 class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
   static const String _rakutenUrl =
       'https://px.a8.net/svt/ejp?a8mat=4B3R35+54KEB6+5W58+5YZ75';
-  static const String _adminFacebookUrl =
-      'https://www.facebook.com/Vuhoangongnam/?locale=vi_VN';
   static const String _gasshukuUrl =
       'https://px.a8.net/svt/ejp?a8mat=45K45A+DXB04Y+2C9M+62ENL';
 
@@ -549,6 +547,119 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     );
   }
 
+  Widget _buildLifeTopicCard({
+    required BuildContext context,
+    required String assetPath,
+    required IconData icon,
+    required String eyebrow,
+    required String title,
+    required String summary,
+    required String buttonLabel,
+    required String url,
+  }) {
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE5E7EB)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0D111827),
+            blurRadius: 12,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: 132,
+            width: double.infinity,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset(
+                  assetPath,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Container(
+                    color: const Color(0xFFEFF6FF),
+                    child: Icon(icon, size: 48, color: const Color(0xFF1D4ED8)),
+                  ),
+                ),
+                Positioned(
+                  left: 10,
+                  top: 10,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.94),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      eyebrow,
+                      style: const TextStyle(
+                        color: Color(0xFF1E3A8A),
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFF111827),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  summary,
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    height: 1.45,
+                    color: Color(0xFF4B5563),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () => _openExternalUrl(context, url),
+                    icon: const Icon(Icons.arrow_outward_rounded, size: 17),
+                    label: Text(buttonLabel),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF1D4ED8),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _openAccountDialog() async {
     await showDialog<bool>(
       context: context,
@@ -603,11 +714,6 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
               icon: const Icon(Icons.logout, size: 16),
               label: const Text('Đăng xuất'),
             ),
-          OutlinedButton.icon(
-            onPressed: () => _openExternalUrl(context, _adminFacebookUrl),
-            icon: const Icon(Icons.support_agent, size: 18),
-            label: const Text('Liên hệ với Admin'),
-          ),
         ],
       ),
     );
@@ -643,40 +749,6 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             ),
           ),
           _buildLifeSupportActionsBar(context),
-          _buildGuideCard(
-            context: context,
-            badgeIcon: Icons.support_agent,
-            assetPath: 'assets/life/sim_housing_vocab_jp.png',
-            illustrationHeading: 'Hỏi đáp trực tiếp Admin • Vũ Hoàng Ông Nam',
-            illustrationSummary:
-                'Chưa rõ thủ tục SIM, nhà ở, bằng lái hay cách dùng app? Nhắn tin hỏi trực tiếp',
-            title: 'Nhắn tin hỏi trực tiếp Admin (Vũ Hoàng Ông Nam)',
-            subtitle:
-                'Nếu trong quá trình đăng ký SIM, thuê nhà, học lái xe hoặc sử dụng từ điển có chỗ chưa hiểu, bấm nút bên dưới để mở trang cá nhân Facebook và nhắn tin hỏi trực tiếp.',
-            buttonLabel: 'Nhắn tin hỏi Admin trên Facebook ngay',
-            url: _adminFacebookUrl,
-            prepItems: const [
-              _BilingualReadSegment(
-                jaText: 'わからない点があれば、いつでも管理者に質問してください',
-                viText:
-                    'Chuẩn bị câu hỏi cụ thể hoặc ảnh chụp màn hình chỗ bạn đang vướng mắc để trao đổi nhanh.',
-              ),
-            ],
-            stepItems: const [
-              _BilingualReadSegment(
-                jaText: '公式ページを開いて、メッセージを送信してください',
-                viText:
-                    'Nhấn nút mở trang cá nhân Facebook của Admin rồi gửi tin nhắn nêu rõ mục bạn cần hỗ trợ.',
-              ),
-            ],
-            tipItems: const [
-              _BilingualReadSegment(
-                jaText: '最新の手順や条件は必要に応じて直接ご確認ください',
-                viText:
-                    'Lưu ý: thông tin chi tiết về hồ sơ, gói cước hoặc lịch khóa học có thể thay đổi theo thời điểm.',
-              ),
-            ],
-          ),
           _buildGuideCard(
             context: context,
             badgeIcon: Icons.home_work,
@@ -770,123 +842,92 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
               ),
             ],
           ),
-          _buildGuideCard(
-            context: context,
-            badgeIcon: Icons.directions_car,
-            assetPath: 'assets/life/driving_license_jp.png',
-            illustrationHeading: 'Minh họa học & thi bằng lái 合宿免許',
-            illustrationSummary:
-                'Giai đoạn 1 (第1段階) • 仮免許 • Giai đoạn 2 (第2段階) • 本免許 / 運転免許証',
-            title: 'Lộ trình học & thi bằng lái xe 合宿免許 tại Nhật',
-            subtitle:
-                'Bài hướng dẫn dành cho người Việt muốn học bằng lái theo hình thức 合宿免許: hiểu cách học tập trung, chuẩn bị giấy tờ, chọn trường, dự trù chi phí và các bước từ 仮免許 đến bằng chính thức.',
-            buttonLabel: 'Mở trang đăng ký 合宿免許 ngay',
-            url: _gasshukuUrl,
-            prepItems: const [
-              _BilingualReadSegment(
-                jaText: '合宿免許とは？短期間で教習所に通い、宿泊しながら免許取得を目指すプランです。',
-                viText: '合宿免許 là hình thức học lái xe tập trung: học viên ở tại hoặc gần trường dạy lái, học lý thuyết và thực hành theo lịch dày trong một khoảng thời gian liên tục. Đây là lựa chọn đáng cân nhắc nếu bạn có thể nghỉ làm/nghỉ học trong thời gian khóa học.',
+          const SizedBox(height: 4),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(18),
+              gradient: const LinearGradient(
+                colors: [Color(0xFF172554), Color(0xFF1D4ED8)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
-              _BilingualReadSegment(
-                jaText: '申込み前に在留カード・本人確認書類・住所・滞在可能期間を確認しましょう。',
-                viText: 'Trước khi đăng ký, hãy kiểm tra tư cách lưu trú, giấy tờ tùy thân, địa chỉ hiện tại và khoảng thời gian bạn có thể ở lại địa điểm học.',
-              ),
-              _BilingualReadSegment(
-                jaText: '料金には教習費・宿泊費・食事代などが含まれる場合があります。',
-                viText: 'Một số gói có thể bao gồm học phí, chỗ ở và bữa ăn; phạm vi bao gồm, phí phát sinh và điều kiện hoàn tiền tùy từng trường.',
-              ),
-            ],
-            stepItems: const [
-              _BilingualReadSegment(
-                jaText: '希望地域・入校日・部屋タイプ・予算を選びます。',
-                viText: 'Chọn khu vực, ngày nhập học, loại phòng và ngân sách. Nếu chưa tự tin tiếng Nhật, hãy hỏi trước trường về khả năng hỗ trợ học viên nước ngoài.',
-              ),
-              _BilingualReadSegment(
-                jaText: '申込条件・追加料金・キャンセル規定を確認して予約します。',
-                viText: 'Đọc kỹ điều kiện đăng ký, phí bổ sung, quy định hủy/đổi lịch và giấy tờ cần nộp trước khi xác nhận đặt chỗ.',
-              ),
-              _BilingualReadSegment(
-                jaText: '第1段階で学科・所内技能を学び、仮免許試験を受けます。',
-                viText: 'Giai đoạn 1 học luật giao thông và thực hành trong sân tập, sau đó tham gia kỳ thi lấy bằng tạm thời (仮免許).',
-              ),
-              _BilingualReadSegment(
-                jaText: '第2段階で路上教習を行い、卒業検定・本免許手続きへ進みます。',
-                viText: 'Giai đoạn 2 thực hành ngoài đường, thi tốt nghiệp tại trường rồi hoàn tất thủ tục thi/nhận bằng chính thức theo quy định.',
-              ),
-            ],
-            tipItems: const [
-              _BilingualReadSegment(
-                jaText: '最短日数は目安です。試験結果や延長条件によって変わることがあります。',
-                viText: 'Thời gian quảng cáo là dự kiến; có thể kéo dài nếu trượt bài thi, cần học bổ sung hoặc phát sinh ngày nghỉ.',
-              ),
-              _BilingualReadSegment(
-                jaText: '外国語サポート・教材の言語・試験言語を事前に確認してください。',
-                viText: 'Hỏi rõ ngôn ngữ giáo trình, ngôn ngữ thi, hỗ trợ tiếng Việt và yêu cầu trình độ tiếng Nhật. Không phải trường nào cũng có hỗ trợ giống nhau.',
-              ),
-              _BilingualReadSegment(
-                jaText: '最新の料金・空室・入校条件は申込先の公式情報で確認しましょう。',
-                viText: 'Giá, lịch còn chỗ, điều kiện độ tuổi/cư trú và chính sách hoàn tiền thay đổi theo trường và thời điểm. Hãy xác nhận trực tiếp trước khi thanh toán.',
-              ),
-            ],
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '暮らしをもっと便利に',
+                  style: TextStyle(
+                    color: Color(0xFFBFDBFE),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  'Cuộc sống Nhật Bản',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  'Chọn tiện ích bạn đang cần — hướng dẫn ngắn gọn, dễ xem trên điện thoại.',
+                  style: TextStyle(
+                    color: Color(0xFFE0E7FF),
+                    fontSize: 13,
+                    height: 1.45,
+                  ),
+                ),
+              ],
+            ),
           ),
-          _buildGuideCard(
-            context: context,
-            badgeIcon: Icons.sim_card,
-            assetPath: 'assets/life/rakuten_sim_jp.png',
-            illustrationHeading: 'Minh họa đăng ký SIM 楽天モバイル',
-            illustrationSummary:
-                '新規 / MNP • SIMカード / eSIM • 本人確認 • Kích hoạt nhanh',
-            title: 'Đăng ký SIM 楽天モバイル (Rakuten Mobile) tại Nhật',
-            subtitle:
-                'Bài giới thiệu dành cho người Việt đang sống tại Nhật: tìm hiểu Rakuten Mobile, phân biệt SIM và eSIM, chuẩn bị giấy tờ, đăng ký số mới hoặc MNP và tự kiểm tra điều kiện trước khi ký hợp đồng.',
-            buttonLabel: 'Mở trang đăng ký SIM 楽天モバイル ngay',
-            url: _rakutenUrl,
-            prepItems: const [
-              _BilingualReadSegment(
-                jaText: '楽天モバイルは、スマートフォン向けの携帯電話サービスです。',
-                viText: 'Rakuten Mobile là nhà mạng di động tại Nhật. Người dùng có thể tìm hiểu gói cước, vùng phủ sóng, SIM vật lý và eSIM trên trang chính thức trước khi quyết định.',
-              ),
-              _BilingualReadSegment(
-                jaText: '在留カード・本人確認書類・支払い方法・対応端末を準備します。',
-                viText: 'Chuẩn bị thẻ cư trú/giấy tờ xác minh hợp lệ, phương thức thanh toán và kiểm tra điện thoại có hỗ trợ băng tần, SIM hoặc eSIM tương ứng.',
-              ),
-              _BilingualReadSegment(
-                jaText: '新しい電話番号を取得するか、MNPで現在の番号を引き継ぐか決めます。',
-                viText: 'Xác định bạn muốn đăng ký số mới hay chuyển mạng giữ số (MNP). Nếu chuyển mạng, hãy kiểm tra thông tin thuê bao hiện tại phải trùng khớp giấy tờ.',
-              ),
-            ],
-            stepItems: const [
-              _BilingualReadSegment(
-                jaText: '公式ページで料金プラン・通信エリア・注意事項を確認します。',
-                viText: 'Đọc kỹ giá cước, khu vực phủ sóng, điều kiện sử dụng và các khoản phí có thể phát sinh tại trang chính thức.',
-              ),
-              _BilingualReadSegment(
-                jaText: 'SIMカードまたはeSIMを選び、契約者情報を入力します。',
-                viText: 'Chọn SIM vật lý hoặc eSIM, nhập họ tên, ngày sinh, địa chỉ và thông tin liên hệ chính xác theo giấy tờ.',
-              ),
-              _BilingualReadSegment(
-                jaText: '本人確認を完了し、申込み内容を送信します。',
-                viText: 'Hoàn tất xác minh danh tính, kiểm tra lại gói cước và toàn bộ thông tin trước khi gửi đơn đăng ký.',
-              ),
-              _BilingualReadSegment(
-                jaText: 'SIM到着またはeSIM開通後、案内に従って初期設定を行います。',
-                viText: 'Khi SIM được giao hoặc eSIM sẵn sàng, làm theo hướng dẫn kích hoạt, cài đặt APN nếu cần và thử gọi/nhắn tin/dữ liệu di động.',
-              ),
-            ],
-            tipItems: const [
-              _BilingualReadSegment(
-                jaText: '通信エリアや速度は場所・建物・時間帯・端末によって異なります。',
-                viText: 'Chất lượng sóng và tốc độ có thể khác nhau theo địa điểm, trong nhà/ngoài trời, thời điểm và thiết bị. Hãy kiểm tra khu vực bạn thường sinh sống và làm việc.',
-              ),
-              _BilingualReadSegment(
-                jaText: 'キャンペーンには適用条件・期間・対象者の制限があります。',
-                viText: 'Khuyến mãi/điểm thưởng có thể có thời hạn, điều kiện áp dụng và yêu cầu đăng ký riêng. Không mặc định mọi khách hàng đều nhận được ưu đãi.',
-              ),
-              _BilingualReadSegment(
-                jaText: '最新の料金・対応端末・本人確認条件は公式サイトで確認してください。',
-                viText: 'Thông tin giá, thiết bị tương thích, giấy tờ và quy trình có thể thay đổi. Hãy xem thông tin mới nhất từ Rakuten trước khi đăng ký; MINAMI không đảm bảo điều kiện của nhà mạng.',
-              ),
-            ],
+          const SizedBox(height: 14),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final cardWidth = constraints.maxWidth >= 680
+                  ? (constraints.maxWidth - 12) / 2
+                  : constraints.maxWidth;
+              return Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  SizedBox(
+                    width: cardWidth,
+                    child: _buildLifeTopicCard(
+                      context: context,
+                      assetPath: 'assets/life/rakuten_sim_jp.png',
+                      icon: Icons.sim_card_rounded,
+                      eyebrow: 'SIM / eSIM',
+                      title: 'Chọn SIM tại Nhật',
+                      summary:
+                          'Tìm hiểu SIM vật lý, eSIM, đăng ký số mới và chuyển mạng giữ số MNP.',
+                      buttonLabel: 'Xem gói SIM',
+                      url: _rakutenUrl,
+                    ),
+                  ),
+                  SizedBox(
+                    width: cardWidth,
+                    child: _buildLifeTopicCard(
+                      context: context,
+                      assetPath: 'assets/life/driving_license_jp.png',
+                      icon: Icons.directions_car_filled_rounded,
+                      eyebrow: '合宿免許 • HỌC LÁI XE',
+                      title: 'Tìm khóa học lái xe',
+                      summary:
+                          'Khám phá hình thức học tập trung, chọn trường, thời gian và nơi học phù hợp.',
+                      buttonLabel: 'Tìm khóa học',
+                      url: _gasshukuUrl,
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ],
       ],

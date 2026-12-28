@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'minami_section_navigation.dart';
 
 const String _bjtProgressKey = 'minami_bjt_lessons_completed_v1';
 
@@ -63,6 +64,7 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
+      bottomNavigationBar: const MinamiSectionNavigation(),
       appBar: AppBar(
         title: const Text('BJT · Tiếng Nhật thương mại', style: TextStyle(fontWeight: FontWeight.w800)),
         backgroundColor: const Color(0xFFFAF8F6),
@@ -287,6 +289,7 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
     final correct = lesson.questions.asMap().entries.where((entry) => _answers[entry.key] == entry.value.answer).length;
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
+      bottomNavigationBar: const MinamiSectionNavigation(),
       appBar: AppBar(title: Text(lesson.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)), backgroundColor: const Color(0xFFFAF8F6), surfaceTintColor: Colors.transparent),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 28),

@@ -6,6 +6,7 @@ import 'tts_reader.dart';
 import 'user_account_auth.dart';
 import 'social/japanese_social_hub.dart';
 import 'social/supabase_social_service.dart';
+import 'features/driving_license/driving_license_screens.dart';
 
 class CuocSongNhatBanSection extends StatefulWidget {
   final bool initiallyExpanded;
@@ -660,6 +661,98 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     );
   }
 
+  Widget _buildDrivingEntryCard({
+    required BuildContext context,
+    required IconData icon,
+    required String eyebrow,
+    required String title,
+    required String summary,
+    required String buttonLabel,
+    required VoidCallback onPressed,
+    required List<Color> colors,
+  }) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: colors,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: colors.first.withValues(alpha: 0.16),
+            blurRadius: 14,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: Colors.white, size: 25),
+              const SizedBox(width: 9),
+              Expanded(
+                child: Text(
+                  eyebrow,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            title,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              height: 1.2,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 7),
+          Text(
+            summary,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 13,
+              height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: onPressed,
+              icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+              label: Text(
+                buttonLabel,
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: colors.first,
+                padding: const EdgeInsets.symmetric(vertical: 13),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _openAccountDialog() async {
     await showDialog<bool>(
       context: context,
@@ -749,57 +842,38 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             ),
           ),
           _buildLifeSupportActionsBar(context),
-          _buildGuideCard(
+          _buildDrivingEntryCard(
             context: context,
-            badgeIcon: Icons.home_work,
-            assetPath: 'assets/life/sim_housing_vocab_jp.png',
-            illustrationHeading: 'Minh họa thủ tục SIM & nhà ở Nhật Bản',
-            illustrationSummary:
-                '新規契約 • MNP/のりかえ • 本人確認書類 • 賃貸契約 • 敷金/礼金 • 転入/転居届',
-            title: 'Từ vựng thủ tục đăng ký SIM & nhà ở tại Nhật',
-            subtitle:
-                'Tổng hợp thuật ngữ tiếng Nhật thường gặp khi đăng ký SIM điện thoại, thuê nhà và khai báo chuyển địa chỉ.',
-            prepItems: const [
-              _BilingualReadSegment(
-                jaText: '新規契約（しんきけいやく）と MNP・のりかえ',
-                viText:
-                    'Đăng ký hợp đồng số mới và chuyển mạng giữ số điện thoại cũ.',
+            icon: Icons.quiz_rounded,
+            eyebrow: 'THI THỬ • 仮免 / 本免 / 原付',
+            title: 'Thi thử bằng lái xe tại Nhật',
+            summary:
+                'Chọn hạng bằng, luyện câu hỏi tiếng Việt kèm thuật ngữ Nhật, xem kết quả và lưu tiến độ ôn tập.',
+            buttonLabel: 'Vào khu vực thi thử',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const DrivingLicenseHomeScreen(),
               ),
-              _BilingualReadSegment(
-                jaText: '本人確認書類（在留カード・運転免許証）',
-                viText:
-                    'Giấy tờ xác thực danh tính còn hạn và khớp địa chỉ hiện tại.',
+            ),
+            colors: const [Color(0xFF963D43), Color(0xFF5C2934)],
+          ),
+          const SizedBox(height: 12),
+          _buildDrivingEntryCard(
+            context: context,
+            icon: Icons.location_on_rounded,
+            eyebrow: 'GPS • 通学 / 合宿免許',
+            title: 'Tìm trường lái xe gần bạn',
+            summary:
+                'Bật vị trí để gợi ý trường phù hợp hoặc tự chọn tỉnh/thành. Xem lựa chọn học đi về và học nội trú.',
+            buttonLabel: 'Tìm trường phù hợp',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const DrivingSchoolFinderScreen(),
               ),
-              _BilingualReadSegment(
-                jaText: 'プラン変更（ぷらんへんこう）と 解約（かいやく）',
-                viText:
-                    'Đổi gói cước dịch vụ và hủy hợp đồng khi không còn nhu cầu.',
-              ),
-            ],
-            stepItems: const [
-              _BilingualReadSegment(
-                jaText: '賃貸契約（ちんたいけいやく）と 入居審査（にゅうきょしんさ）',
-                viText:
-                    'Hợp đồng thuê nhà ở và bước xét duyệt hồ sơ đăng ký vào ở.',
-              ),
-              _BilingualReadSegment(
-                jaText: '敷金（しききん）と 礼金（れいきん）',
-                viText:
-                    'Tiền đặt cọc và tiền cảm ơn chủ nhà khi thuê nhà tại Nhật.',
-              ),
-              _BilingualReadSegment(
-                jaText: '転入届（てんにゅうとどけ）・転居届（てんきょとどけ）',
-                viText:
-                    'Khai báo chuyển đến hoặc chuyển địa chỉ khi đổi nơi ở.',
-              ),
-            ],
-            tipItems: const [
-              _BilingualReadSegment(
-                jaText: '住所と氏名は本人確認書類と一致させてください',
-                viText:
-                    'Họ tên và địa chỉ trên hồ sơ phải khớp giấy tờ tùy thân; kiểm tra kỹ phí ban đầu và điều khoản trước khi ký.',
-              ),
-            ],
+            ),
+            colors: const [Color(0xFF1D4ED8), Color(0xFF172554)],
           ),
           const SizedBox(height: 4),
           Container(

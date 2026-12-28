@@ -85,5 +85,35 @@ void main() {
       ),
       4,
     );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/bjt-lessons'),
+      ),
+      1,
+    );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/voice-translate?pair=zh'),
+      ),
+      2,
+    );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/japan-life'),
+      ),
+      3,
+    );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/studio-3d'),
+      ),
+      1,
+    );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/?tab=4'),
+      ),
+      4,
+    );
   });
 }

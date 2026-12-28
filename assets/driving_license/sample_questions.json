@@ -13995,11 +13995,11 @@
     {
       "id": "phase9-gentsuki-006",
       "category": "gentsuki",
-      "topic": "gentsuki_night_light",
+      "topic": "gentsuki_reflector",
       "difficulty": "basic",
       "format": "true_false",
-      "question_ja": "夜間は、原付の前照灯を点灯して走行する。",
-      "question_vi": "Ban đêm phải bật đèn trước của xe 原付 khi lưu thông.",
+      "question_ja": "夜間に備え、原付の反射器材が汚れたり破損したりしていないか点検する。",
+      "question_vi": "Để chuẩn bị chạy ban đêm, cần kiểm tra bộ phận phản quang của xe 原付 không bị bẩn hoặc hư hỏng.",
       "choices": [
         {
           "id": "true",
@@ -14015,7 +14015,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Đèn trước giúp quan sát và để phương tiện khác nhận biết xe.",
+      "explanation_vi": "Bộ phận phản quang giúp phương tiện khác nhận biết xe; cần giữ sạch và nguyên vẹn.",
       "source_ids": [
         "npa-night-driving-lights"
       ],

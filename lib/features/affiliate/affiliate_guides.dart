@@ -37,11 +37,11 @@ class _A8DrivingSchoolGuideScreenState extends State<A8DrivingSchoolGuideScreen>
   if(a>=32&&a<=35&&o>=132&&o<=135)return '四国';
   if(a>=33&&a<=36&&o>=130&&o<=135)return '中国';
   if(a>=33&&a<=36.5&&o>=135&&o<=138)return '関西';
-  if(a>=33.5&&a<=36.5&&o>=136&&o<=140)return '東海';
-  if(a>=34&&a<=38&&o>=137&&o<=141)return '関東';
-  if(a>=35&&a<=38.5&&o>=136&&o<=140)return '甲信越';
-  if(a>=35&&a<=38&&o>=135&&o<=138)return '北陸';
-  if(a>=36&&a<=42&&o>=138&&o<=142)return '東北';
+  if(a>=36.5&&a<=39&&o>=137&&o<=140)return '甲信越';
+  if(a>=35&&a<=38.5&&o>=135.5&&o<=138.5)return '北陸';
+  if(a>=35&&a<=37.5&&o>=139.3&&o<=141.5)return '関東';
+  if(a>=33.5&&a<=36.5&&o>=136&&o<139.3)return '東海';
+  if(a>=37&&a<=42&&o>=139&&o<=142.5)return '東北';
   return 'すべて';
  }
  Future<void> useLocation()async{

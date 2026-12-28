@@ -62,7 +62,7 @@ class _A8DrivingSchoolGuideScreenState extends State<A8DrivingSchoolGuideScreen>
   if(!ok&&mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Không mở được bản đồ.')));
  }
  Future<void> openSchool(_PartnerSchool school) async {
-  final destination = Uri.encodeComponent('${school.name}, ${school.prefecture}, Japan');
+  final destination = '${school.name}, ${school.prefecture}, Japan';
   final origin = currentPosition == null
       ? null
       : '${currentPosition!.latitude},${currentPosition!.longitude}';

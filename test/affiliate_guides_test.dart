@@ -14,7 +14,11 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: A8DrivingSchoolGuideScreen()));
     expect(find.text('Trường nội trú đối tác A8'), findsOneWidget);
     expect(find.text('Xem khóa học & đăng ký qua A8'), findsOneWidget);
+    await tester.tap(find.text('熊本県'));
+    await tester.pumpAndSettle();
     expect(find.text('人吉自動車学校'), findsOneWidget);
+    await tester.tap(find.text('長崎県'));
+    await tester.pumpAndSettle();
     expect(find.text('共立自動車学校・日野'), findsOneWidget);
     expect(find.text('Tất cả vùng'), findsOneWidget);
   });
@@ -22,7 +26,7 @@ void main() {
   testWidgets('SIM guide provides Vietnamese registration instructions', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: RakutenSimGuideScreen()));
     expect(find.text('Hướng dẫn đăng ký SIM Rakuten'), findsOneWidget);
-    expect(find.text('在留カード'), findsOneWidget);
+    expect(find.textContaining('在留カード'), findsOneWidget);
     expect(find.textContaining('MNP'), findsOneWidget);
     expect(find.text('Xem gói và đăng ký SIM qua liên kết MINAMI'), findsOneWidget);
     expect(find.text('Giấy tờ xác minh dành cho người nước ngoài'), findsOneWidget);

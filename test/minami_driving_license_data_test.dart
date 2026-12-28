@@ -12,8 +12,8 @@ void main() {
     expect(bank.schemaVersion, 2);
     expect(bank.questions, hasLength(180));
     expect(bank.questions.where((q) => q.category == 'karimen'), hasLength(60));
-    expect(bank.questions.where((q) => q.category == 'honmen'), hasLength(45));
-    expect(bank.questions.where((q) => q.category == 'gentsuki'), hasLength(45));
+    expect(bank.questions.where((q) => q.category == 'honmen'), hasLength(60));
+    expect(bank.questions.where((q) => q.category == 'gentsuki'), hasLength(60));
     expect(bank.questions.where((q) => q.id.contains('phase3-')), hasLength(6));
     expect(bank.questions.where((q) => q.id.contains('phase4-')), hasLength(54));
     expect(bank.questions.where((q) => q.id.contains('phase5-')), hasLength(45));

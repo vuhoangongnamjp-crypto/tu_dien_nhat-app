@@ -52,7 +52,7 @@ class _A8DrivingSchoolGuideScreenState extends State<A8DrivingSchoolGuideScreen>
    if(perm==LocationPermission.denied)perm=await Geolocator.requestPermission();
    if(perm==LocationPermission.denied||perm==LocationPermission.deniedForever){setState(()=>notice='Bạn chưa cấp quyền vị trí. Hãy chọn vùng thủ công.');return;}
    final p=await Geolocator.getCurrentPosition(), detected=_regionFor(p);
-   setState(()=>{region=detected,notice=detected=='すべて'?'Đã lấy vị trí nhưng chưa phân loại được vùng đối tác; đang hiển thị tất cả trường.':'Đã nhận vị trí. Đang lọc trường đối tác ở vùng $detected. Đây là lọc vùng gần đúng, không phải khoảng cách chính xác tới từng trường.'});
+   setState(() { region=detected; notice=detected=='すべて'?'Đã lấy vị trí nhưng chưa phân loại được vùng đối tác; đang hiển thị tất cả trường.':'Đã nhận vị trí. Đang lọc trường đối tác ở vùng $detected. Đây là lọc vùng gần đúng, không phải khoảng cách chính xác tới từng trường.'; });
   }catch(_){setState(()=>notice='Không lấy được vị trí. Bạn có thể chọn vùng thủ công.');}
   finally{if(mounted)setState(()=>locating=false);}
  }

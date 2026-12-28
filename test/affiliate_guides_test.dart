@@ -35,4 +35,18 @@ void main() {
     await tester.scrollUntilVisible(find.text('Xem gói và đăng ký SIM qua liên kết MINAMI'), 420, scrollable: find.byType(Scrollable).first);
     expect(find.text('Xem gói và đăng ký SIM qua liên kết MINAMI'), findsOneWidget);
   });
+  testWidgets('new-arrival SIM guide explains resident-card preparation and uses A8', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: RakutenNewArrivalGuideScreen()));
+    expect(find.text('SIM cho người mới sang Nhật'), findsOneWidget);
+    expect(find.textContaining('在留カード'), findsOneWidget);
+    expect(find.text('Xem gói SIM và đăng ký qua MINAMI'), findsOneWidget);
+  });
+
+  testWidgets('MNP guide explains one-stop and preserves A8 registration route', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: RakutenMnpGuideScreen()));
+    expect(find.text('Chuyển mạng giữ số MNP tại Nhật'), findsOneWidget);
+    expect(find.textContaining('MNPワンストップ'), findsOneWidget);
+    expect(find.text('Xem gói SIM và đăng ký qua MINAMI'), findsOneWidget);
+  });
+
 }

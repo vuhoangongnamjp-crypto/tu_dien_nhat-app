@@ -47,6 +47,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: RakutenMnpGuideScreen()));
     expect(find.text('Chuyển mạng giữ số MNP tại Nhật'), findsOneWidget);
     expect(find.textContaining('MNPワンストップ'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Xem gói SIM và đăng ký qua MINAMI'), 320, scrollable: find.byType(Scrollable).first);
     expect(find.text('Xem gói SIM và đăng ký qua MINAMI'), findsOneWidget);
   });
 

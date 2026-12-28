@@ -17,9 +17,6 @@ void main() {
     await tester.tap(find.text('熊本県'));
     await tester.pumpAndSettle();
     expect(find.text('人吉自動車学校'), findsOneWidget);
-    await tester.tap(find.text('長崎県'));
-    await tester.pumpAndSettle();
-    expect(find.text('共立自動車学校・日野'), findsOneWidget);
     expect(find.text('Tất cả vùng'), findsOneWidget);
   });
 

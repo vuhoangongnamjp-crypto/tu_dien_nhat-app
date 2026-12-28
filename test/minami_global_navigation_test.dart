@@ -6,6 +6,10 @@ void main() {
   testWidgets(
     'global section navigation stays available above pushed feature routes',
     (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
       final navigatorKey = GlobalKey<NavigatorState>();
 
       await tester.pumpWidget(
@@ -36,6 +40,9 @@ void main() {
       await tester.pump();
 
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
+      for (final label in ['Trang chủ', 'Học tập', 'Từ điển', 'Cuộc sống', 'Cá nhân']) {
+        expect(find.text(label), findsOneWidget, reason: 'Missing mobile tab: $label');
+      }
 
       navigatorKey.currentState!.push(
         MaterialPageRoute<void>(

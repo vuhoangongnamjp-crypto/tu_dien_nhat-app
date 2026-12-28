@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tu_dien_nhat/main.dart';
+import 'package:tu_dien_nhat/screens/minami_home_shell.dart';
 import 'package:tu_dien_nhat/screens/minami_section_navigation.dart';
 
 void main() {
@@ -26,16 +27,15 @@ void main() {
       expect(find.text('Feature deep link detail'), findsOneWidget);
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
 
-      final navigationBar = find.byType(NavigationBar);
-      expect(navigationBar, findsOneWidget);
-      final navigationRect = tester.getRect(navigationBar);
-      await tester.tapAt(
-        Offset(navigationRect.left + navigationRect.width * 0.7,
-            navigationRect.center.dy),
-      );
+      await tester.tap(find.byKey(const ValueKey('minami-nav-3')));
       await tester.pumpAndSettle();
 
-      expect(find.text('Sống tốt hơn tại Nhật'), findsOneWidget);
+      expect(find.byType(MinamiHomeShell), findsOneWidget);
+      expect(
+        tester.widget<MinamiHomeShell>(find.byType(MinamiHomeShell)).initialIndex,
+        3,
+      );
+      expect(find.text('Cuộc sống'), findsOneWidget);
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

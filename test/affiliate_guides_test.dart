@@ -14,7 +14,7 @@ void main() {
     await tester.pumpWidget(const MaterialApp(home: A8DrivingSchoolGuideScreen()));
     expect(find.text('Danh sách trường của đối tác'), findsOneWidget);
     expect(find.text('Tất cả vùng'), findsOneWidget);
-    expect(find.text('52 trường trong danh sách của nhà cung cấp'), findsOneWidget);
+    expect(find.text('52 trường trong danh sách của nhà cung cấp'), findsNWidgets(2));
     await tester.tap(find.byType(DropdownButtonFormField<String>));
     await tester.pumpAndSettle();
     await tester.tap(find.text('九州').last);

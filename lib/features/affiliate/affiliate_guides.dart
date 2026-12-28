@@ -6,21 +6,64 @@ const String minamiDrivingA8Url='https://px.a8.net/svt/ejp?a8mat=45K45A+DXB04Y+2
 const String minamiRakutenA8Url='https://px.a8.net/svt/ejp?a8mat=4B3R35+54KEB6+5W58+5YZ75';
 
 class _PartnerSchool {
-  final String prefecture,name,region;
-  const _PartnerSchool(this.prefecture,this.name,this.region);
+  final String prefecture,name,region,url;
+  const _PartnerSchool(this.prefecture,this.name,this.region,this.url);
 }
-// Synced with the provider's public 取り扱い教習所一覧.
+// School pages supplied by the user from the provider's public directory.
+// Registration CTA remains the exact MINAMI A8 tracking URL below.
 const _schools=< _PartnerSchool>[
-_PartnerSchool('岩手県','陸前高田ドライビングスクール','東北'),_PartnerSchool('岩手県','遠野ドライビングスクール','東北'),_PartnerSchool('岩手県','平泉ドライビングスクール','東北'),
-_PartnerSchool('山形県','山形最上ドライビングスクール','東北'),_PartnerSchool('山形県','マツキドライビングスクール 米沢松岬校','東北'),_PartnerSchool('山形県','マツキドライビングスクール太陽校','東北'),_PartnerSchool('山形県','マツキドライビングスクール さくらんぼ校','東北'),_PartnerSchool('山形県','マツキドライビングスクール 村山校','東北'),_PartnerSchool('山形県','マツキドライビングスクール長井校','東北'),_PartnerSchool('山形県','マツキドライビングスクール赤湯校','東北'),
-_PartnerSchool('秋田県','能代モータースクール','東北'),_PartnerSchool('秋田県','第二北部自動車学校','東北'),_PartnerSchool('秋田県','秋田北部自動車学校','東北'),_PartnerSchool('福島県','湯本自動車学校','東北'),_PartnerSchool('福島県','南湖自動車学校','東北'),
-_PartnerSchool('茨城県','大宮自動車教習所','関東'),_PartnerSchool('茨城県','友部自動車学校','関東'),_PartnerSchool('千葉県','海上（うなかみ）中央自動車教習所','関東'),_PartnerSchool('埼玉県','かごはら自動車学校','関東'),_PartnerSchool('栃木県','那須自動車学校','関東'),_PartnerSchool('栃木県','さくら那須モータースクール','関東'),_PartnerSchool('栃木県','宇都宮岡本台自動車学校','関東'),
-_PartnerSchool('山梨県','都留自動車教習所','甲信越'),_PartnerSchool('山梨県','上野原自動車教習所','甲信越'),_PartnerSchool('新潟県','マツキドライビングスクール新潟西しばた校','甲信越'),_PartnerSchool('新潟県','水原自動車学校','甲信越'),_PartnerSchool('新潟県','白根中央自動車学校','甲信越'),_PartnerSchool('新潟県','新潟関屋自動車学校','甲信越'),_PartnerSchool('新潟県','田上自動車学校','甲信越'),_PartnerSchool('新潟県','東新潟自動車学校','甲信越'),_PartnerSchool('新潟県','つばめ中央自動車学校','甲信越'),_PartnerSchool('長野県','南信州天竜自動車学校','甲信越'),_PartnerSchool('長野県','MAXドライビングスクール千曲','甲信越'),
-_PartnerSchool('福井県','敦賀自動車学校','北陸'),_PartnerSchool('福井県','小浜自動車学校','北陸'),_PartnerSchool('石川県','こまつ自動車学校','北陸'),
-_PartnerSchool('静岡県','すその中央自動車学校','東海'),_PartnerSchool('静岡県','静岡県セイブ自動車学校','東海'),_PartnerSchool('静岡県','掛川自動車学校','東海'),_PartnerSchool('和歌山県','マジオドライバーズスクール和歌山校','関西'),
-_PartnerSchool('鳥取県','山陰中央自動車学校','中国'),_PartnerSchool('鳥取県','鳥取県東部自動車学校','中国'),_PartnerSchool('島根県','安来ドライビングスクール','中国'),_PartnerSchool('島根県','松江・島根自動車学校','中国'),_PartnerSchool('広島県','備南自動車学校','中国'),
-_PartnerSchool('香川県','観音寺自動車学校EAST','四国'),_PartnerSchool('香川県','観音寺自動車学校WEST','四国'),_PartnerSchool('高知県','宿毛（すくも）自動車学校','四国'),
-_PartnerSchool('熊本県','中球磨モータースクール','九州'),_PartnerSchool('熊本県','人吉自動車学校','九州'),_PartnerSchool('長崎県','共立自動車学校・江迎','九州'),_PartnerSchool('長崎県','共立自動車学校・大野','九州'),_PartnerSchool('長崎県','共立自動車学校・日野','九州'),
+_PartnerSchool('岩手県','陸前高田ドライビングスクール','東北','https://www.drivers-license.jp/school/rikuzentakata/'),
+_PartnerSchool('岩手県','遠野ドライビングスクール','東北','https://www.drivers-license.jp/school/tono/'),
+_PartnerSchool('岩手県','平泉ドライビングスクール','東北','https://www.drivers-license.jp/school/hiraizumi/'),
+_PartnerSchool('山形県','山形最上ドライビングスクール','東北','https://www.drivers-license.jp/school/mogami/'),
+_PartnerSchool('山形県','マツキドライビングスクール村山校','東北','https://www.drivers-license.jp/school/matsuki_murayama/'),
+_PartnerSchool('山形県','マツキドライビングスクール 米沢松岬校','東北','https://www.drivers-license.jp/school/matsuki_yonezawa/'),
+_PartnerSchool('山形県','マツキドライビングスクール太陽校','東北','https://www.drivers-license.jp/school/matsuki_taiyo/'),
+_PartnerSchool('山形県','マツキドライビングスクール さくらんぼ校','東北','https://www.drivers-license.jp/school/matsuki_sakuranbo/'),
+_PartnerSchool('山形県','マツキドライビングスクール長井校','東北','https://www.drivers-license.jp/school/matsuki_nagai/'),
+_PartnerSchool('秋田県','能代モータースクール','東北','https://www.drivers-license.jp/school/akita_noshiro/'),
+_PartnerSchool('秋田県','第二北部自動車学校','東北','https://www.drivers-license.jp/school/akita_nihoku/'),
+_PartnerSchool('秋田県','秋田北部自動車学校','東北','https://www.drivers-license.jp/school/akita_hokubu/'),
+_PartnerSchool('福島県','湯本自動車学校','東北','https://www.drivers-license.jp/school/yumoto/'),
+_PartnerSchool('福島県','南湖自動車学校','東北','https://www.drivers-license.jp/school/nanko/'),
+_PartnerSchool('埼玉県','大宮自動車教習所','関東','https://www.drivers-license.jp/school/omiya/'),
+_PartnerSchool('茨城県','友部自動車学校','関東','https://www.drivers-license.jp/school/tomobe/'),
+_PartnerSchool('千葉県','海上（うなかみ）中央自動車教習所','関東','https://www.drivers-license.jp/school/unakami/'),
+_PartnerSchool('埼玉県','かごはら自動車学校','関東','https://www.drivers-license.jp/school/kagohara/'),
+_PartnerSchool('栃木県','那須自動車学校','関東','https://www.drivers-license.jp/school/nasu/'),
+_PartnerSchool('栃木県','さくら那須モータースクール','関東','https://www.drivers-license.jp/school/sakuranasu/'),
+_PartnerSchool('栃木県','宇都宮岡本台自動車学校','関東','https://www.drivers-license.jp/school/okamotodai/'),
+_PartnerSchool('山梨県','都留自動車教習所','甲信越','https://www.drivers-license.jp/school/tsuru/'),
+_PartnerSchool('山梨県','上野原自動車教習所','甲信越','https://www.drivers-license.jp/school/uenohara/'),
+_PartnerSchool('新潟県','マツキドライビングスクール新潟西しばた校','甲信越','https://www.drivers-license.jp/school/nishishibata/'),
+_PartnerSchool('新潟県','水原自動車学校','甲信越','https://www.drivers-license.jp/school/suibara/'),
+_PartnerSchool('新潟県','白根中央自動車学校','甲信越','https://www.drivers-license.jp/school/shirone/'),
+_PartnerSchool('新潟県','新潟関屋自動車学校','甲信越','https://www.drivers-license.jp/school/sekiya/'),
+_PartnerSchool('新潟県','田上自動車学校','甲信越','https://www.drivers-license.jp/school/tagami/'),
+_PartnerSchool('長野県','南信州天竜自動車学校','甲信越','https://www.drivers-license.jp/school/tenryu/'),
+_PartnerSchool('新潟県','つばめ中央自動車学校','甲信越','https://www.drivers-license.jp/school/tsubame/'),
+_PartnerSchool('新潟県','東新潟自動車学校','甲信越','https://www.drivers-license.jp/school/higashi_niigata/'),
+_PartnerSchool('福井県','敦賀自動車学校','北陸','https://www.drivers-license.jp/school/tsuruga/'),
+_PartnerSchool('福井県','小浜自動車学校','北陸','https://www.drivers-license.jp/school/obama/'),
+_PartnerSchool('石川県','こまつ自動車学校','北陸','https://www.drivers-license.jp/school/komatsu/'),
+_PartnerSchool('長野県','MAXドライビングスクール千曲','北陸','https://www.drivers-license.jp/school/maxchikuma/'),
+_PartnerSchool('静岡県','すその中央自動車学校','東海','https://www.drivers-license.jp/school/susochu/'),
+_PartnerSchool('静岡県','静岡県セイブ自動車学校','東海','https://www.drivers-license.jp/school/sizuokaken_seibu/'),
+_PartnerSchool('静岡県','掛川自動車学校','東海','https://www.drivers-license.jp/school/kakegawa/'),
+_PartnerSchool('和歌山県','マジオドライバーズスクール和歌山校','関西','https://www.drivers-license.jp/school/magio_wakayama/'),
+_PartnerSchool('鳥取県','山陰中央自動車学校','中国','https://www.drivers-license.jp/school/sanin_chuou/'),
+_PartnerSchool('鳥取県','鳥取県東部自動車学校','中国','https://www.drivers-license.jp/school/tottori_tobu/'),
+_PartnerSchool('島根県','安来ドライビングスクール','中国','https://www.drivers-license.jp/school/yasugi/'),
+_PartnerSchool('島根県','松江・島根自動車学校','中国','https://www.drivers-license.jp/school/matsueshimane/'),
+_PartnerSchool('広島県','備南自動車学校','中国','https://www.drivers-license.jp/school/binan/'),
+_PartnerSchool('香川県','観音寺自動車学校EAST','四国','https://www.drivers-license.jp/school/kanonji/'),
+_PartnerSchool('香川県','観音寺自動車学校WEST','四国','https://www.drivers-license.jp/school/kanonjiwest/'),
+_PartnerSchool('高知県','宿毛（すくも）自動車学校','四国','https://www.drivers-license.jp/school/sukumo/'),
+_PartnerSchool('熊本県','中球磨モータースクール','九州','https://www.drivers-license.jp/school/nakakuma/'),
+_PartnerSchool('熊本県','人吉自動車学校','九州','https://www.drivers-license.jp/school/hitoyoshi/'),
+_PartnerSchool('長崎県','共立自動車学校・江迎','九州','https://www.drivers-license.jp/school/kyoritsu_emukae/'),
+_PartnerSchool('長崎県','共立自動車学校・大野','九州','https://www.drivers-license.jp/school/kyoritsu_ono/'),
+_PartnerSchool('長崎県','共立自動車学校・日野','九州','https://www.drivers-license.jp/school/kyoritsu_hino/'),
 ];
 const _regions=['すべて','東北','関東','甲信越','北陸','東海','関西','中国','四国','九州'];
 
@@ -96,7 +139,7 @@ class _A8DrivingSchoolGuideScreenState extends State<A8DrivingSchoolGuideScreen>
    if(notice!=null)Padding(padding:const EdgeInsets.only(top:10),child:Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:const Color(0xFFEFF6FF),borderRadius:BorderRadius.circular(12)),child:Text(notice!,style:const TextStyle(fontSize:12.5,height:1.45)))),
    const SizedBox(height:14),
    Row(children:[Expanded(child:Text('${visible.length} trường trong danh sách của nhà cung cấp',style:const TextStyle(fontWeight:FontWeight.w800))),TextButton.icon(onPressed:openMap,icon:const Icon(Icons.map_outlined,size:18),label:const Text('Xem bản đồ'))]),
-   ...grouped.entries.map((e)=>Card(color:Colors.white,elevation:0,margin:const EdgeInsets.only(bottom:9),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(14)),child:ExpansionTile(key:PageStorageKey<String>('$region-${e.key}'),initiallyExpanded:region!='すべて',leading:const Icon(Icons.school_rounded,color:Color(0xFF963D43)),title:Text(e.key,style:const TextStyle(fontWeight:FontWeight.w800)),subtitle:Text('${e.value.length} trường đối tác'),children:e.value.map((s)=>ListTile(dense:true,title:Text(s.name,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w600)),subtitle:Text(s.prefecture),trailing:IconButton(tooltip:'Chỉ đường tới trường đối tác',onPressed:()=>openSchool(s),icon:const Icon(Icons.directions_rounded,color:Color(0xFF27845A),size:22)))).toList()))),
+   ...grouped.entries.map((e)=>Card(color:Colors.white,elevation:0,margin:const EdgeInsets.only(bottom:9),shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(14)),child:ExpansionTile(key:PageStorageKey<String>('$region-${e.key}'),initiallyExpanded:region!='すべて',leading:const Icon(Icons.school_rounded,color:Color(0xFF963D43)),title:Text(e.key,style:const TextStyle(fontWeight:FontWeight.w800)),subtitle:Text('${e.value.length} trường đối tác'),children:e.value.map((s)=>ListTile(dense:true,title:Text(s.name,style:const TextStyle(fontSize:13,fontWeight:FontWeight.w600)),subtitle:Text('${s.prefecture} • Xem thông tin trường'),onTap:()=>launchUrl(Uri.parse(s.url),mode:LaunchMode.externalApplication),trailing:IconButton(tooltip:'Chỉ đường tới trường đối tác',onPressed:()=>openSchool(s),icon:const Icon(Icons.directions_rounded,color:Color(0xFF27845A),size:22)))).toList()))),
    const SizedBox(height:8),
    Container(padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:const Color(0xFFFFF7ED),borderRadius:BorderRadius.circular(14),border:Border.all(color:const Color(0xFFF3D5B5))),child:const Text('GPS chỉ lọc vùng địa lý gần đúng, không tính khoảng cách tới từng trường. Bản đồ là công cụ tham khảo; hãy đối chiếu tên trường trong danh sách đối tác. Giá, ngày nhập học, chỗ trống và điều kiện có thể thay đổi.',style:TextStyle(fontSize:12,height:1.5,color:Color(0xFF7C2D12)))),
    const SizedBox(height:12),

@@ -83,6 +83,8 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
             ],
           ),
         ),
+        const SizedBox(height:14),
+        _card('Bật vị trí để tìm trường lái xe phù hợp','Cho phép MINAMI xác định khu vực hiện tại để gợi ý trường 通学 và khóa nội trú 合宿免許 gần bạn.','Vị trí chỉ dùng khi bạn chủ động bấm nút; không lưu tọa độ. Bạn vẫn có thể chọn tỉnh/thành thủ công.',Icons.my_location_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const DrivingSchoolFinderScreen()))),
         const SizedBox(height:18),_section('CHỌN LOẠI BẰNG'),
         ..._types.entries.map((e){
           final n=s.data!.questions.where((q)=>q.category==e.key&&q.status=='active').length;
@@ -90,7 +92,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
           return _card(e.value,subtitle,'$n câu luyện tập hiện có',Icons.directions_car_filled_rounded,()=>exam(e.key));
         }),
         const SizedBox(height:12),_section('BÀI HỌC THEO CHỦ ĐỀ'),
-        _lesson(Icons.traffic_rounded,'Biển báo và tín hiệu','Biển cấm, biển chỉ dẫn và đèn tín hiệu.'),
+
         _lesson(Icons.directions_walk_rounded,'Người đi bộ và giao lộ','Ưu tiên người đi bộ, vạch qua đường và giao lộ.'),
         _lesson(Icons.speed_rounded,'Tốc độ và khoảng cách','Tốc độ theo loại đường, giữ khoảng cách và phanh.'),
         _lesson(Icons.two_wheeler_rounded,'Xe máy và 原付','Rẽ phải hai giai đoạn và tiêu chuẩn mới.'),

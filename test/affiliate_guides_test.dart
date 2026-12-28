@@ -18,8 +18,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('九州').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('熊本県'));
-    await tester.pumpAndSettle();
     expect(find.text('人吉自動車学校'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Xem khóa học & đăng ký qua A8'), 420, scrollable: find.byType(Scrollable).first);
     expect(find.text('Xem khóa học & đăng ký qua A8'), findsOneWidget);

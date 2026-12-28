@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../affiliate/affiliate_guides.dart';
 import 'data/driving_license_question_bank.dart';
 import 'data/driving_license_storage.dart';
 import 'domain/driving_exam_engine.dart';
@@ -84,7 +85,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
           ),
         ),
         const SizedBox(height:14),
-        _card('Bật vị trí để tìm trường lái xe phù hợp','Cho phép MINAMI xác định khu vực hiện tại để gợi ý trường 通学 và khóa nội trú 合宿免許 gần bạn.','Vị trí chỉ dùng khi bạn chủ động bấm nút; không lưu tọa độ. Bạn vẫn có thể chọn tỉnh/thành thủ công.',Icons.my_location_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const DrivingSchoolFinderScreen()))),
+        _card('Bật vị trí để tìm trường lái xe phù hợp','Cho phép MINAMI xác định khu vực hiện tại để gợi ý trường 通学 và khóa nội trú 合宿免許 gần bạn.','Vị trí chỉ dùng khi bạn chủ động bấm nút; không lưu tọa độ. Bạn vẫn có thể chọn tỉnh/thành thủ công.',Icons.my_location_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const A8DrivingSchoolGuideScreen()))),
         const SizedBox(height:18),_section('CHỌN LOẠI BẰNG'),
         ..._types.entries.map((e){
           final n=s.data!.questions.where((q)=>q.category==e.key&&q.status=='active').length;
@@ -100,7 +101,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         _lesson(Icons.cloud_rounded,'Lái xe ban đêm, thời tiết xấu','Đèn chiếu sáng, mưa tuyết và tầm nhìn.'),
         _lesson(Icons.car_crash_rounded,'Tai nạn và khẩn cấp','Dừng xe an toàn, cứu hộ và báo cảnh sát.'),
         const SizedBox(height:14),
-        _card('Tìm trường lái xe gần bạn','Tìm trường 通学 hoặc khóa nội trú 合宿免許 theo tỉnh/thành.','Vị trí là tùy chọn; có chọn khu vực thủ công.',Icons.school_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const DrivingSchoolFinderScreen()))),
+        _card('Tìm trường lái xe gần bạn','Tìm trường 通学 hoặc khóa nội trú 合宿免許 theo tỉnh/thành.','Vị trí là tùy chọn; có chọn khu vực thủ công.',Icons.school_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const A8DrivingSchoolGuideScreen()))),
         _card('Lịch sử và câu hỏi cần ôn','Theo dõi lượt thi thử, câu sai và tiến độ.','Lưu trên thiết bị',Icons.history_rounded,progress),
         const SizedBox(height:10),
         const Text('Đây là câu hỏi luyện tập MINAMI tự biên soạn từ tài liệu công khai của cơ quan chức năng Nhật Bản, không phải đề thi chính thức hay đề thi quá khứ. Bộ câu hỏi hiện có 30 câu mỗi hạng và sẽ tiếp tục được mở rộng, rà soát theo nguồn pháp luật mới nhất.',style:TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))

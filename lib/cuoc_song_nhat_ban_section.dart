@@ -7,6 +7,7 @@ import 'user_account_auth.dart';
 import 'social/japanese_social_hub.dart';
 import 'social/supabase_social_service.dart';
 import 'features/driving_license/driving_license_screens.dart';
+import 'features/affiliate/affiliate_guides.dart';
 
 class CuocSongNhatBanSection extends StatefulWidget {
   final bool initiallyExpanded;
@@ -557,6 +558,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     required String summary,
     required String buttonLabel,
     required String url,
+    VoidCallback? onPressedOverride,
   }) {
     return Container(
       clipBehavior: Clip.antiAlias,
@@ -640,7 +642,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
-                    onPressed: () => _openExternalUrl(context, url),
+                    onPressed: onPressedOverride ?? () => _openExternalUrl(context, url),
                     icon: const Icon(Icons.arrow_outward_rounded, size: 17),
                     label: Text(buttonLabel),
                     style: FilledButton.styleFrom(
@@ -870,7 +872,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => const DrivingSchoolFinderScreen(),
+                builder: (_) => const A8DrivingSchoolGuideScreen(),
               ),
             ),
             colors: const [Color(0xFF1D4ED8), Color(0xFF172554)],
@@ -942,6 +944,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                           'Tìm hiểu SIM vật lý, eSIM, đăng ký số mới và chuyển mạng giữ số MNP.',
                       buttonLabel: 'Xem gói SIM',
                       url: _rakutenUrl,
+                      onPressedOverride: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RakutenSimGuideScreen())),
                     ),
                   ),
                   SizedBox(
@@ -956,6 +959,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                           'Khám phá hình thức học tập trung, chọn trường, thời gian và nơi học phù hợp.',
                       buttonLabel: 'Tìm khóa học',
                       url: _gasshukuUrl,
+                      onPressedOverride: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const A8DrivingSchoolGuideScreen())),
                     ),
                   ),
                 ],

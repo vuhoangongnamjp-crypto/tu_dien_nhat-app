@@ -4039,7 +4039,7 @@
       "correct_answer": true,
       "explanation_vi": "Quy tắc khoảng cách và tốc độ an toàn khi vượt qua xe đạp áp dụng với xe cơ giới theo quy định.",
       "source_ids": [
-        "npa-bicycle-sidepass"
+        "npa-bicycle-sidepass-2026"
       ],
       "updated_at": "2026-12-28",
       "scene_group_id": null,
@@ -4047,7 +4047,15 @@
       "law_effective_from": "2026-04-01",
       "law_effective_to": null,
       "source_metadata": [
-        null
+        {
+          "id": "npa-bicycle-sidepass-2026",
+          "authority": "警察庁 (National Police Agency, Japan)",
+          "title": "自転車ポータルサイト よくある質問・側方通過の規定",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+          "accessed_at": "2026-12-28",
+          "effective_date": "2026-04-01",
+          "status": "active"
+        }
       ]
     },
     {

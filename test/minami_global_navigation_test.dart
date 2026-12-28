@@ -62,6 +62,13 @@ void main() {
       expect(find.text('Section 3'), findsOneWidget);
       expect(find.text('Section content 3'), findsOneWidget);
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
+      expect(minamiSelectedSection.value, 3);
+
+      // A shell-level tab change (for example the app-bar search shortcut)
+      // must update the persistent bar rather than leaving a stale highlight.
+      minamiSelectedSection.value = 2;
+      await tester.pump();
+      expect(find.byIcon(Icons.search_rounded), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

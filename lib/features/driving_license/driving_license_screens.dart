@@ -90,7 +90,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         const SizedBox(height:18),_section('CHỌN LOẠI BẰNG'),
         ..._types.entries.map((e){
           final n=s.data!.questions.where((q)=>q.category==e.key&&q.status=='active').length;
-          final subtitle=switch(e.key){'karimen'=>'Bằng tạm thời · 50 câu · 30 phút','honmen'=>'Luyện mở rộng 100 câu · đề thi chính thức 95 câu','gentsuki'=>'Bằng xe máy 原付 · 48 câu · 30 phút'};
+          final subtitle=switch(e.key){'karimen'=>'Bằng tạm thời · 50 câu · 30 phút','honmen'=>'Luyện mở rộng 100 câu · đề thi chính thức 95 câu','gentsuki'=>'Bằng xe máy 原付 · 48 câu · 30 phút',_=>'Luyện thi bằng lái xe Nhật Bản'};
           return _card(e.value,subtitle,'$n câu luyện tập hiện có',Icons.directions_car_filled_rounded,()=>exam(e.key));
         }),
         const SizedBox(height:12),_section('BÀI HỌC THEO CHỦ ĐỀ'),

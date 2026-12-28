@@ -14,6 +14,7 @@ import 'minami_chinese_lessons_screen.dart';
 import 'minami_bjt_lessons_screen.dart';
 import 'minami_voice_translate_screen.dart';
 import 'minami_3d_studio_screen.dart';
+import 'minami_section_navigation.dart';
 import '../features/driving_license/driving_license_screens.dart';
 
 /// New, additive MINAMI information architecture. Existing feature screens
@@ -45,6 +46,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     // exchanges the PKCE code and cleans the browser URL.
     final isOAuthCallback = _isOAuthCallback;
     debugPrint('MINAMI OAuth callback detected: $isOAuthCallback');
+    minamiSelectedSection.value = _selectedIndex;
     _prepareSocialAuth();
   }
 
@@ -79,7 +81,10 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           if (navigator.canPop()) {
             navigator.popUntil((route) => route.isFirst);
           }
-          if (mounted) setState(() => _selectedIndex = 0);
+          if (mounted) {
+            setState(() => _selectedIndex = 0);
+            minamiSelectedSection.value = 0;
+          }
           return;
         }
 
@@ -282,7 +287,10 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           title: 'Tiếng Nhật JLPT & đọc hiểu',
           subtitle: 'Từ vựng, Kanji, ngữ pháp N5–N1 và đọc hiểu theo cấp độ',
           color: const Color(0xFF963D43),
-          onTap: () => setState(() => _selectedIndex = 1),
+          onTap: () {
+            setState(() => _selectedIndex = 1);
+            minamiSelectedSection.value = 1;
+          },
         ),
         const SizedBox(height: 10),
         const Text('ĐỌC HIỂU JLPT THEO CẤP ĐỘ',
@@ -420,7 +428,10 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           IconButton(
             tooltip: 'Tìm kiếm từ điển',
             icon: const Icon(Icons.search_rounded),
-            onPressed: () => setState(() => _selectedIndex = 2),
+            onPressed: () {
+              setState(() => _selectedIndex = 2);
+              minamiSelectedSection.value = 2;
+            },
           ),
         ],
       ),

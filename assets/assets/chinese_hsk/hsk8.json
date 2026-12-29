@@ -1,0 +1,271 @@
+{
+  "level": 8,
+  "script": "Hans",
+  "locale": "vi",
+  "lessons": [
+    {
+      "id": "zh-hsk8-01",
+      "level": 8,
+      "script": "Hans",
+      "titleVi": "Quản trị toàn cầu và phát triển",
+      "introduction": "Bài học nâng cao HSK 8: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề quản trị toàn cầu và phát triển. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "grammarNotes": [
+        "随着……，……：cùng với… thì…",
+        "鉴于……：xét thấy…",
+        "无论……还是……，都……：dù… hay… đều…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "可持续发展",
+          "pinyin": "kě chíxù fāzhǎn",
+          "meaningVi": "phát triển bền vững"
+        },
+        {
+          "hanzi": "全球治理",
+          "pinyin": "quánqiú zhìlǐ",
+          "meaningVi": "quản trị toàn cầu"
+        },
+        {
+          "hanzi": "地缘政治",
+          "pinyin": "dìyuán zhèngzhì",
+          "meaningVi": "địa chính trị"
+        },
+        {
+          "hanzi": "产业转型",
+          "pinyin": "chǎnyè zhuǎnxíng",
+          "meaningVi": "chuyển đổi ngành công nghiệp"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "可持续发展需要政府、企业和社会共同参与。",
+          "pinyin": "Kě chíxù fāzhǎn xūyào zhèngfǔ, qǐyè hé shèhuì gòngtóng cānyù.",
+          "meaningVi": "Phát triển bền vững cần sự tham gia chung của chính phủ, doanh nghiệp và xã hội."
+        },
+        {
+          "hanzi": "政策制定应充分考虑不同群体的利益。",
+          "pinyin": "Zhèngcè zhìdìng yīng chōngfèn kǎolǜ bùtóng qúntǐ de lìyì.",
+          "meaningVi": "Việc hoạch định chính sách cần cân nhắc đầy đủ lợi ích của các nhóm khác nhau."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "可持续发展 có nghĩa là gì?",
+          "options": [
+            "phát triển bền vững",
+            "quản trị toàn cầu",
+            "địa chính trị"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 全球治理.",
+          "options": [
+            "địa chính trị",
+            "quản trị toàn cầu",
+            "chuyển đổi ngành công nghiệp"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Pinyin nào đúng với 地缘政治?",
+          "options": [
+            "kě chíxù fāzhǎn",
+            "dìyuán zhèngzhì",
+            "chǎnyè zhuǎnxíng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 产业转型.",
+          "options": [
+            "chuyển đổi ngành công nghiệp",
+            "quản trị toàn cầu",
+            "phát triển bền vững"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "zh-hsk8-02",
+      "level": 8,
+      "script": "Hans",
+      "titleVi": "Kinh tế, chính sách và xã hội",
+      "introduction": "Bài học nâng cao HSK 8: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề kinh tế, chính sách và xã hội. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "grammarNotes": [
+        "随着……，……：cùng với… thì…",
+        "鉴于……：xét thấy…",
+        "无论……还是……，都……：dù… hay… đều…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "资源配置",
+          "pinyin": "zīyuán pèizhì",
+          "meaningVi": "phân bổ nguồn lực"
+        },
+        {
+          "hanzi": "风险评估",
+          "pinyin": "fēngxiǎn pínggū",
+          "meaningVi": "đánh giá rủi ro"
+        },
+        {
+          "hanzi": "社会保障",
+          "pinyin": "shèhuì bǎozhàng",
+          "meaningVi": "an sinh xã hội"
+        },
+        {
+          "hanzi": "人口结构",
+          "pinyin": "rénkǒu jiégòu",
+          "meaningVi": "cơ cấu dân số"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "可持续发展需要政府、企业和社会共同参与。",
+          "pinyin": "Kě chíxù fāzhǎn xūyào zhèngfǔ, qǐyè hé shèhuì gòngtóng cānyù.",
+          "meaningVi": "Phát triển bền vững cần sự tham gia chung của chính phủ, doanh nghiệp và xã hội."
+        },
+        {
+          "hanzi": "政策制定应充分考虑不同群体的利益。",
+          "pinyin": "Zhèngcè zhìdìng yīng chōngfèn kǎolǜ bùtóng qúntǐ de lìyì.",
+          "meaningVi": "Việc hoạch định chính sách cần cân nhắc đầy đủ lợi ích của các nhóm khác nhau."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "资源配置 có nghĩa là gì?",
+          "options": [
+            "phân bổ nguồn lực",
+            "đánh giá rủi ro",
+            "an sinh xã hội"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 风险评估.",
+          "options": [
+            "an sinh xã hội",
+            "đánh giá rủi ro",
+            "cơ cấu dân số"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Pinyin nào đúng với 社会保障?",
+          "options": [
+            "zīyuán pèizhì",
+            "shèhuì bǎozhàng",
+            "rénkǒu jiégòu"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 人口结构.",
+          "options": [
+            "cơ cấu dân số",
+            "đánh giá rủi ro",
+            "phân bổ nguồn lực"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "zh-hsk8-03",
+      "level": 8,
+      "script": "Hans",
+      "titleVi": "Công nghệ và chuyển đổi",
+      "introduction": "Bài học nâng cao HSK 8: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề công nghệ và chuyển đổi. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "grammarNotes": [
+        "随着……，……：cùng với… thì…",
+        "鉴于……：xét thấy…",
+        "无论……还是……，都……：dù… hay… đều…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "技术创新",
+          "pinyin": "jìshù chuàngxīn",
+          "meaningVi": "đổi mới công nghệ"
+        },
+        {
+          "hanzi": "政策制定",
+          "pinyin": "zhèngcè zhìdìng",
+          "meaningVi": "hoạch định chính sách"
+        },
+        {
+          "hanzi": "利益相关者",
+          "pinyin": "lìyì xiāngguānzhě",
+          "meaningVi": "các bên liên quan"
+        },
+        {
+          "hanzi": "国际合作",
+          "pinyin": "guójì hézuò",
+          "meaningVi": "hợp tác quốc tế"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "可持续发展需要政府、企业和社会共同参与。",
+          "pinyin": "Kě chíxù fāzhǎn xūyào zhèngfǔ, qǐyè hé shèhuì gòngtóng cānyù.",
+          "meaningVi": "Phát triển bền vững cần sự tham gia chung của chính phủ, doanh nghiệp và xã hội."
+        },
+        {
+          "hanzi": "政策制定应充分考虑不同群体的利益。",
+          "pinyin": "Zhèngcè zhìdìng yīng chōngfèn kǎolǜ bùtóng qúntǐ de lìyì.",
+          "meaningVi": "Việc hoạch định chính sách cần cân nhắc đầy đủ lợi ích của các nhóm khác nhau."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "技术创新 có nghĩa là gì?",
+          "options": [
+            "đổi mới công nghệ",
+            "hoạch định chính sách",
+            "các bên liên quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 政策制定.",
+          "options": [
+            "các bên liên quan",
+            "hoạch định chính sách",
+            "hợp tác quốc tế"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Pinyin nào đúng với 利益相关者?",
+          "options": [
+            "jìshù chuàngxīn",
+            "lìyì xiāngguānzhě",
+            "guójì hézuò"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 国际合作.",
+          "options": [
+            "hợp tác quốc tế",
+            "hoạch định chính sách",
+            "đổi mới công nghệ"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+    }
+  ]
+}

@@ -422,7 +422,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       }
       final ranked = byLegacyId.values
           .take(100)
-          .map((result) => Map<String, String>.from(result.entry.record))
+          .map((result) => result.entry.toRecord())
           .toList(growable: false);
 
       if (_generalQueryCache.length >= _maxQueryCacheEntries) {

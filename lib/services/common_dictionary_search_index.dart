@@ -7,14 +7,20 @@ import 'dart:async';
 class CommonDictionarySearchIndex {
   CommonDictionarySearchIndex._({
     required this.entries,
-    required this._headwordExact,
-    required this._headwordSorted,
-    required this._headwordTrigrams,
-    required this._headwordBigrams,
-    required this._meaningTokens,
-    required this._meaningTokenSorted,
-    required this._entryHeadwords,
-  });
+    required Map<String, List<int>> headwordExact,
+    required List<String> headwordSorted,
+    required Map<String, List<int>> headwordTrigrams,
+    required Map<String, List<int>> headwordBigrams,
+    required Map<String, List<int>> meaningTokens,
+    required List<String> meaningTokenSorted,
+    required List<String> entryHeadwords,
+  })  : _headwordExact = headwordExact,
+        _headwordSorted = headwordSorted,
+        _headwordTrigrams = headwordTrigrams,
+        _headwordBigrams = headwordBigrams,
+        _meaningTokens = meaningTokens,
+        _meaningTokenSorted = meaningTokenSorted,
+        _entryHeadwords = entryHeadwords;
 
   final List<Map<String, String>> entries;
   final Map<String, List<int>> _headwordExact;
@@ -104,13 +110,13 @@ class CommonDictionarySearchIndex {
 
     return CommonDictionarySearchIndex._(
       entries: entries,
-      _headwordExact: headwordExact,
-      _headwordSorted: headwordExact.keys.toList()..sort(),
-      _headwordTrigrams: headwordTrigrams,
-      _headwordBigrams: headwordBigrams,
-      _meaningTokens: meaningTokens,
-      _meaningTokenSorted: meaningTokens.keys.toList()..sort(),
-      _entryHeadwords: entryHeadwords,
+      headwordExact: headwordExact,
+      headwordSorted: headwordExact.keys.toList()..sort(),
+      headwordTrigrams: headwordTrigrams,
+      headwordBigrams: headwordBigrams,
+      meaningTokens: meaningTokens,
+      meaningTokenSorted: meaningTokens.keys.toList()..sort(),
+      entryHeadwords: entryHeadwords,
     );
   }
 

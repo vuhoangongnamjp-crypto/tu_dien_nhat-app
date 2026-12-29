@@ -134,12 +134,13 @@ void main() {
       expect(source['url'], startsWith('https://'));
       expect(source['accessed_at'], isNotEmpty);
     }
-    final newStandard = (data['questions'] as List).where((q) =>
-      ['phase2-gentsuki-022', 'phase2-gentsuki-023', 'phase2-gentsuki-024'].contains(q['id']));
+    final gentsuki = await DrivingLicenseQuestionBank.loadCategory(category: 'gentsuki');
+    final newStandard = gentsuki.questions.where((q) =>
+      ['phase2-gentsuki-022', 'phase2-gentsuki-023', 'phase2-gentsuki-024'].contains(q.id));
     expect(newStandard, hasLength(3));
     for (final q in newStandard) {
-      expect(q['law_effective_from'], '2025-04-01');
-      expect(q['law_effective_to'], isNull);
+      expect(q.lawEffectiveFrom?.toIso8601String().substring(0, 10), '2025-04-01');
+      expect(q.lawEffectiveTo, isNull);
     }
   });
 }

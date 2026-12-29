@@ -17,7 +17,7 @@ Official syllabus entry point: https://www.chinesetest.cn/syllabus
 
 - Source: [CVDICT](https://github.com/ph0ngp/CVDICT), based on CC-CEDICT.
 - License: [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/).
-- Meanings were matched by simplified Hanzi and exact pinyin reading. The first Vietnamese gloss is retained. This dictionary attribution and share-alike license apply to the derived Vietnamese gloss data.
+- Meanings were matched by simplified Hanzi and exact pinyin reading. Up to the first three Vietnamese glosses are retained; cross-reference, variant-only, pronunciation-note and measure-word-note fragments are excluded. This dictionary attribution and share-alike license apply to the derived Vietnamese gloss data.
 
 ## Grammar
 

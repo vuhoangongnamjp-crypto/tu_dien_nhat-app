@@ -217,12 +217,67 @@ class DrivingLicenseQuestionBank {
     return DrivingLicenseQuestionBank(schemaVersion: version, sources: sourceRecords, questions: questions);
   }
 
-  static Future<DrivingLicenseQuestionBank> load({AssetBundle? bundle, String assetPath = assetPathDefault}) async {
-    final raw = await (bundle ?? rootBundle).loadString(assetPath);
+  static final Map<String, Future<DrivingLicenseQuestionBank>> _defaultCategoryCache = {};
+
+  /// Loads only the small catalog manifest; question payloads remain unloaded.
+  static Future<Map<String, dynamic>> loadCatalog({AssetBundle? bundle}) async {
+    final raw = await (bundle ?? rootBundle).loadString(catalogAssetPath);
     final decoded = jsonDecode(raw);
-    if (decoded is! Map) throw const FormatException('Invalid driving-license question bank root');
-    return DrivingLicenseQuestionBank.fromJson(Map<String, dynamic>.from(decoded));
+    if (decoded is! Map) throw const FormatException('Invalid driving-license catalog');
+    return Map<String, dynamic>.from(decoded);
   }
 
+  /// Loads and parses only the selected licence category.
+  static Future<DrivingLicenseQuestionBank> loadCategory({
+    AssetBundle? bundle,
+    required String category,
+  }) {
+    final path = categoryAssetPaths[category];
+    if (path == null) throw ArgumentError.value(category, 'category', 'Unsupported licence category');
+    if (bundle != null) return _loadCategory(bundle, path);
+    return _defaultCategoryCache.putIfAbsent(category, () => _loadCategory(rootBundle, path));
+  }
+
+  static Future<DrivingLicenseQuestionBank> _loadCategory(AssetBundle bundle, String path) async {
+    final catalog = await loadCatalog(bundle: bundle);
+    final raw = await bundle.loadString(path);
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map) throw const FormatException('Invalid driving-license category chunk');
+    final chunk = Map<String, dynamic>.from(decoded);
+    final combined = <String, dynamic>{
+      'schema_version': chunk['schema_version'] ?? catalog['schema_version'],
+      'sources': catalog['sources'] ?? const [],
+      'questions': chunk['questions'] ?? const [],
+    };
+    return DrivingLicenseQuestionBank.fromJson(combined);
+  }
+
+  /// Backward-compatible full-bank loader for existing callers and regression tests.
+  /// Normal app navigation should use loadCatalog() or loadCategory().
+  static Future<DrivingLicenseQuestionBank> load({AssetBundle? bundle, String? assetPath}) async {
+    if (assetPath != null) {
+      final raw = await (bundle ?? rootBundle).loadString(assetPath);
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map) throw const FormatException('Invalid driving-license question bank root');
+      return DrivingLicenseQuestionBank.fromJson(Map<String, dynamic>.from(decoded));
+    }
+    final catalog = await loadCatalog(bundle: bundle);
+    final categories = await Future.wait(categoryAssetPaths.keys.map(
+      (category) => loadCategory(bundle: bundle, category: category),
+    ));
+    return DrivingLicenseQuestionBank(
+      schemaVersion: (catalog['schema_version'] as num?)?.toInt() ?? 1,
+      sources: categories.first.sources,
+      questions: categories.expand((bank) => bank.questions).toList(growable: false),
+    );
+  }
+
+  static const catalogAssetPath = 'assets/driving_license/manifest.json';
+  static const categoryAssetPaths = <String, String>{
+    'karimen': 'assets/driving_license/karimen.json',
+    'honmen': 'assets/driving_license/honmen.json',
+    'gentsuki': 'assets/driving_license/gentsuki.json',
+  };
+  /// Retained for callers that explicitly need to read the archived monolithic v2 asset.
   static const assetPathDefault = 'assets/driving_license/sample_questions.json';
 }

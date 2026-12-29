@@ -132,7 +132,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "traffic_signal_red",
+      "explanation_ja_short": "赤色の灯火では、車は停止位置を越えて進むことができません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase2-karimen-002",
@@ -178,7 +184,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_sign_tomare_no_image_attached",
+      "explanation_ja_short": "「止まれ」の標識がある場所では、停止位置の直前で一時停止し、安全を確認します。",
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "標識画像と停止線の有無を含む具体的な状況を追加確認すること。"
     },
     {
       "id": "phase2-karimen-003",
@@ -224,7 +236,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_crosswalk",
+      "explanation_ja_short": "横断中または横断しようとする歩行者がいる場合、車両は横断歩道の直前で一時停止し、通行を妨げてはいけません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase2-karimen-004",
@@ -270,7 +288,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_level_crossing",
+      "explanation_ja_short": "踏切では、列車の接近や警報機の作動を確認し、安全を確かめてから通過します。",
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "一時停止の位置、例外、警報機や遮断機の条件を現行教則の該当箇所と照合すること。"
     },
     {
       "id": "phase2-karimen-005",
@@ -316,7 +340,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seat_belt",
+      "explanation_ja_short": "運転者と同乗者のシートベルト着用義務について、対象者と例外を区別して確認します。",
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "全座席の着用義務と法令上の例外を確認してから確定すること。"
     },
     {
       "id": "phase2-karimen-006",
@@ -362,7 +392,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "alcohol_driving",
+      "explanation_ja_short": "酒気を帯びているときは、飲酒量にかかわらず運転してはいけません。翌朝も酒の影響が残る場合があります。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase2-karimen-007",
@@ -408,7 +444,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "following_distance",
+      "explanation_ja_short": "前車の急停止に備え、道路や天候、速度に応じた安全な車間距離を保ちます。",
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "安全な車間距離の条件を具体化し、単なる一般論と試験上の正誤を区別すること。"
     },
     {
       "id": "phase2-karimen-008",
@@ -454,7 +496,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_vehicle_intersection",
+      "explanation_ja_short": "緊急自動車が接近した場合は、交差点付近かそれ以外かに応じて、進路を譲る必要があります。",
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "交差点内・交差点付近・その他の道路での具体的な譲り方を照合すること。"
     },
     {
       "id": "phase2-karimen-009",
@@ -500,7 +548,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "lane_change",
+      "explanation_ja_short": "進路を変更するときは、周囲の安全を確認し、合図を適切な時期に出してから行います。",
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "合図の時期、目視確認、変更禁止標示などの条件を追加確認すること。"
     },
     {
       "id": "phase2-karimen-010",
@@ -546,7 +600,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_headlight_high_low_beam",
+      "explanation_ja_short": "夜間は、対向車や先行車の有無、道路の状況に応じてハイビームとロービームを切り替えます。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase2-honmen-011",
@@ -1512,7 +1572,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_speed_2026",
+      "explanation_ja_short": "中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase3-karimen-012",
@@ -1558,7 +1624,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_sidepass_2026",
+      "explanation_ja_short": "自動車が自転車の右側を通過するとき、十分な間隔がなければ、間隔に応じた安全な速度で進行しなければならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase3-honmen-011",
@@ -1786,7 +1858,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_yellow",
+      "explanation_ja_short": "黄色信号では、停止位置を越えて進んではならない。ただし、安全に停止できない場合を除く。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-002",
@@ -1830,7 +1908,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_flashing_red",
+      "explanation_ja_short": "赤色の点滅信号では、車は停止位置で一時停止してから進む。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-003",
@@ -1874,7 +1958,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_flashing_yellow",
+      "explanation_ja_short": "黄色の点滅信号では、周囲に注意して進行できる。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-004",
@@ -1918,7 +2008,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_crossing_sound",
+      "explanation_ja_short": "踏切では警報機が鳴っていなくても、必ず一時停止して安全を確認してから通過します。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-005",
@@ -1962,7 +2058,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_approach",
+      "explanation_ja_short": "横断歩道に近づくとき、歩行者がいないことが明らかでない場合は、停止できる速度に減速する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-006",
@@ -2006,7 +2108,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_overtake",
+      "explanation_ja_short": "横断歩道とその手前では、原則として他の車両を追い越してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-007",
@@ -2050,7 +2158,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seat_child",
+      "explanation_ja_short": "６歳未満の幼児を自動車に乗せるときは、原則としてチャイルドシートを使用する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-008",
@@ -2094,7 +2208,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "phone_handheld",
+      "explanation_ja_short": "運転中、手に持った携帯電話で通話したり画面を注視したりしてはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-009",
@@ -2138,7 +2258,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seatbelt_passenger",
+      "explanation_ja_short": "後部座席を含め、すべての座席の乗車員にシートベルト着用義務があります（法令上の例外を除く）。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-010",
@@ -2182,7 +2308,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_vehicle",
+      "explanation_ja_short": "交差点付近で緊急自動車が近づいたときは、交差点を避けて進路を譲るなど、状況に応じて優先させる。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-011",
@@ -2226,7 +2358,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_highbeam",
+      "explanation_ja_short": "対向車や前方車がいるときは、相手を幻惑しないようロービームに切り替えます。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-012",
@@ -2270,7 +2408,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "rain_distance",
+      "explanation_ja_short": "雨で路面がぬれているときは停止距離が延びるため、乾燥時より車間距離を十分にとります。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-013",
@@ -2314,7 +2458,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "alcohol_next_morning",
+      "explanation_ja_short": "翌朝でも体内にアルコールが残っている場合は酒気帯び運転となるため、運転してはいけません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-014",
@@ -2358,7 +2508,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "lane_signal",
+      "explanation_ja_short": "進路変更をするときは、周囲の安全を確認し、合図を出してから行う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-015",
@@ -2402,7 +2558,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_line",
+      "explanation_ja_short": "一時停止の標識がある場所では、停止線の直前で車輪が完全に止まるまで停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-016",
@@ -2446,7 +2608,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "expressway_shoulder",
+      "explanation_ja_short": "高速道路の路肩は原則として通行禁止であり、渋滞時でも走行してはいけません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-017",
@@ -2490,7 +2658,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_blind",
+      "explanation_ja_short": "見通しの悪い交差点では、速度を落とし、左右の安全を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-karimen-018",
@@ -2534,7 +2708,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "door_open",
+      "explanation_ja_short": "道路上でドアを開けるときは、後方から来る自転車や車などに注意する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase4-honmen-001",
@@ -4164,7 +4344,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "intersection_priority",
+      "explanation_ja_short": "交差点で左方から来る車がある場合は、標識や信号による指定がなければ、左方の車の進行を妨げない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-002",
@@ -4210,7 +4396,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "turn_signal_timing",
+      "explanation_ja_short": "右左折の合図は、原則として右左折しようとする地点の30メートル手前で行う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-003",
@@ -4256,7 +4448,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "lane_change_signal",
+      "explanation_ja_short": "進路変更の合図は、その行為をしようとする約3秒前に出します。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-004",
@@ -4302,7 +4500,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "school_zone",
+      "explanation_ja_short": "子供の通学路では、子供の動きに注意し、必要に応じて徐行または停止できる速度で進む。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-005",
@@ -4348,7 +4552,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "overtake_intersection",
+      "explanation_ja_short": "交差点とその手前30メートル以内では、原則として追越しをしてはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-006",
@@ -4394,7 +4604,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "parking_bus_stop",
+      "explanation_ja_short": "バス停の標示板から10メートル以内は、運行時間中は原則として駐停車禁止です。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-007",
@@ -4440,7 +4656,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_pedestrian",
+      "explanation_ja_short": "夜間、対向車や先行車がいない暗い道路では、状況に応じてハイビームを活用する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-008",
@@ -4486,7 +4708,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_gate",
+      "explanation_ja_short": "警報機が鳴り始めた後は、遮断機が下りていなくても踏切に入ってはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-009",
@@ -4532,7 +4760,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "rain_braking",
+      "explanation_ja_short": "雨で路面がぬれているときは、乾燥時より停止距離が長くなることがある。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-010",
@@ -4578,7 +4812,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "blind_spot",
+      "explanation_ja_short": "バックミラーに映らない場所は、目視で確認する必要がある。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-011",
@@ -4624,7 +4864,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "tunnel_lights",
+      "explanation_ja_short": "トンネル内では、昼間であっても必要な灯火を点灯し、前方を見やすくする。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-012",
@@ -4670,7 +4916,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_vehicle_intersection",
+      "explanation_ja_short": "交差点またはその付近で緊急自動車が近づいたときは、交差点を避けて道路の左側に寄り、一時停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-013",
@@ -4716,7 +4968,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "expressway_stopping",
+      "explanation_ja_short": "高速道路で故障などによりやむを得ず停止した場合は、後続車への合図と安全確保を行う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-014",
@@ -4762,7 +5020,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_no_pedestrian",
+      "explanation_ja_short": "歩行者がいないことが明らかな場合でも、周囲の安全確認をして通過します。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-karimen-015",
@@ -4808,7 +5072,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "speed_sign",
+      "explanation_ja_short": "標識で最高速度が指定されている道路では、その指定速度を守る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase5-honmen-001",
@@ -6234,7 +6504,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "left_turn_position",
+      "explanation_ja_short": "左折するときは、あらかじめ道路の左端に寄り、交差点の側端に沿って徐行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-002",
@@ -6280,7 +6556,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "right_turn_position",
+      "explanation_ja_short": "右折するときは、あらかじめ道路の中央に寄り、交差点の中心の内側を徐行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-003",
@@ -6326,7 +6608,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bus_lane",
+      "explanation_ja_short": "バス専用通行帯がある道路では、一般車は標識などの規制に従わなければならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-004",
@@ -6372,7 +6660,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "police_signal",
+      "explanation_ja_short": "警察官の手信号と信号機の表示が異なるときは、警察官の指示に従う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-005",
@@ -6418,7 +6712,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "green_arrow",
+      "explanation_ja_short": "前方の信号が赤でも、左向きの青矢印が表示されていれば、周囲に注意して左折できる。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-006",
@@ -6464,7 +6764,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "road_marking_stop",
+      "explanation_ja_short": "停止線がある場合は、その直前で停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-007",
@@ -6510,7 +6816,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_queue",
+      "explanation_ja_short": "踏切の先に自分の車が入れる余地がないときは、踏切に入ってはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-008",
@@ -6556,7 +6868,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_slow",
+      "explanation_ja_short": "歩行者のそばを通るときは、安全な間隔を保つか、徐行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-009",
@@ -6602,7 +6920,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "children_play",
+      "explanation_ja_short": "子供が道路で遊んでいるのを見たときは、飛び出しに備えて速度を落とす。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-010",
@@ -6648,7 +6972,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "turn_signal_cancel",
+      "explanation_ja_short": "右左折や進路変更が終わったら、合図を速やかにやめる。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-011",
@@ -6694,7 +7024,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "parking_crossing",
+      "explanation_ja_short": "横断歩道や自転車横断帯の上と、その手前5メートル以内は、原則として駐停車禁止である。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-012",
@@ -6740,7 +7076,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_dazzle",
+      "explanation_ja_short": "対向車と行き違うときは、相手を幻惑しないよう前照灯を切り替える。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-013",
@@ -6786,7 +7128,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_speed",
+      "explanation_ja_short": "中央線や車両通行帯のない一般道路では、法定速度と標識による指定速度の両方を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-014",
@@ -6832,7 +7180,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_sidepass",
+      "explanation_ja_short": "自転車の右側を通過するときは、側方間隔が十分でない場合、安全な速度に落とす。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-karimen-015",
@@ -6878,7 +7232,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_engine",
+      "explanation_ja_short": "踏切や長い下り坂では、状況に応じてエンジンブレーキを活用する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase6-honmen-001",
@@ -8304,7 +8664,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "yellow_signal",
+      "explanation_ja_short": "黄色の灯火に変わったとき、安全に停止できない場合を除き、停止位置を越えて進んではならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-002",
@@ -8350,7 +8716,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "flashing_red",
+      "explanation_ja_short": "赤色の点滅信号では、停止位置で一時停止して安全を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-003",
@@ -8396,7 +8768,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "flashing_yellow",
+      "explanation_ja_short": "黄色の点滅信号では、他の交通に注意して進むことができる。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-004",
@@ -8442,7 +8820,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_overtake",
+      "explanation_ja_short": "横断歩道の手前で停止している車の側方を通過するときは、歩行者の有無を確認するため一時停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-005",
@@ -8488,7 +8872,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "intersection_block",
+      "explanation_ja_short": "交差点の先が混雑しているときは、交差点内に停止するおそれがあれば進入しない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-006",
@@ -8534,7 +8924,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "school_bus_stop",
+      "explanation_ja_short": "通学通園バスのそばを通るときは、子供の乗降や飛び出しに注意する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-007",
@@ -8580,7 +8976,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roundabout_entry",
+      "explanation_ja_short": "環状交差点に入るときは、環状交差点内を通行する車の進行を妨げない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-008",
@@ -8626,7 +9028,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roundabout_exit",
+      "explanation_ja_short": "環状交差点から出るときは、合図を出して周囲の安全を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-009",
@@ -8672,7 +9080,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roadside_children",
+      "explanation_ja_short": "駐車車両の陰から子供が飛び出すことを予測して運転する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-010",
@@ -8718,7 +9132,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roadwork",
+      "explanation_ja_short": "道路工事の標識がある場所では、作業員や工事車両に注意して通行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-011",
@@ -8764,7 +9184,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "door_opening",
+      "explanation_ja_short": "車を降りる前に、後方から来る自転車や車がないか確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-012",
@@ -8810,7 +9236,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "parking_fire_hydrant",
+      "explanation_ja_short": "消火栓や消防用防火水槽の出入口付近には、駐車してはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-013",
@@ -8856,7 +9288,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_street_lighting",
+      "explanation_ja_short": "夜間は街灯の有無にかかわらず、原則として前照灯を点灯する必要があります。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-014",
@@ -8902,7 +9340,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_overtake_gap",
+      "explanation_ja_short": "自転車の側方を通過するときは、十分な間隔を確保できない場合に速度を調整する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-karimen-015",
@@ -8948,7 +9392,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "speed_residential",
+      "explanation_ja_short": "生活道路の法定速度に関する改正後も、標識による速度指定があれば標識を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase7-honmen-001",
@@ -10374,7 +10824,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_intersection",
+      "explanation_ja_short": "交差点の側端から5メートル以内の場所は、原則として駐停車してはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-002",
@@ -10420,7 +10876,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bus_stop_distance",
+      "explanation_ja_short": "バス停の標示板から10メートル以内は、運行時間中、原則として駐停車禁止である。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-003",
@@ -10466,7 +10928,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "curve_overtake",
+      "explanation_ja_short": "見通しの悪いカーブでは、対向車を確認できないため追越しを避ける。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-004",
@@ -10512,7 +10980,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "steep_downhill",
+      "explanation_ja_short": "急な下り坂では、速度を落として安全に走行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-005",
@@ -10558,7 +11032,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "steep_uphill",
+      "explanation_ja_short": "上り坂の頂上付近や見通しの悪い場所では、追い越しをしてはいけません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-006",
@@ -10604,7 +11084,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "fire_engine",
+      "explanation_ja_short": "消防車などの緊急自動車が近づいたときは、進路を譲る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-007",
@@ -10650,7 +11136,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_signal",
+      "explanation_ja_short": "歩行者用信号が青でも、車両用信号に従う車は歩行者の横断を妨げてはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-008",
@@ -10696,7 +11188,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "no_entry_sign",
+      "explanation_ja_short": "車両通行止めの標識がある道路には、標識の対象となる車両は進入できない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-009",
@@ -10742,7 +11240,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "school_crossing",
+      "explanation_ja_short": "横断歩道の近くに子供がいるときは、横断する可能性を考えて速度を落とす。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-010",
@@ -10788,7 +11292,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "lane_reversible",
+      "explanation_ja_short": "道路標識や標示で通行方向が指定されている車線では、その指定に従う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-011",
@@ -10834,7 +11344,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "fog_speed",
+      "explanation_ja_short": "霧で前が見えにくいときは、速度を落として車間距離を長くする。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-012",
@@ -10880,7 +11396,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "rain_crosswalk",
+      "explanation_ja_short": "雨の日は歩行者が傘で周囲を見にくいことがあるため、横断歩道付近で注意する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-013",
@@ -10926,7 +11448,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signal_ahead",
+      "explanation_ja_short": "横の道路の信号ではなく、自分が進む方向の信号表示を確実に確認して判断します。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-014",
@@ -10972,7 +11500,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_pedestrian_reflective",
+      "explanation_ja_short": "夜間に歩行者を見つけたときは、速度を落として安全な間隔を取る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-karimen-015",
@@ -11018,7 +11552,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_stop",
+      "explanation_ja_short": "踏切では、警報機が鳴っていなくても、原則として直前で一時停止して安全を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase8-honmen-001",
@@ -12444,7 +12984,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_wait",
+      "explanation_ja_short": "横断歩道の近くに歩行者が立っているときは、渡る意思があるか確認し、必要なら停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-002",
@@ -12490,7 +13036,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "left_turn_bicycle",
+      "explanation_ja_short": "左折するときは、左側を進む自転車や歩行者に注意する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-003",
@@ -12536,7 +13088,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "road_centerline",
+      "explanation_ja_short": "道路の中央線を越えて通行するときは、標識や標示による規制を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-004",
@@ -12582,7 +13140,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_sign_no_line",
+      "explanation_ja_short": "一時停止の標識がある場所に停止線がない場合は、交差点の直前で停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-005",
@@ -12628,7 +13192,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "police_priority",
+      "explanation_ja_short": "警察官の手信号や指示と信号機の表示が異なるときは、警察官の指示を優先します。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-006",
@@ -12674,7 +13244,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "turning_pedestrian",
+      "explanation_ja_short": "右左折するとき、横断中の歩行者がいればその通行を妨げてはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-007",
@@ -12720,7 +13296,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "overtake_bridge",
+      "explanation_ja_short": "見通しの悪い橋の上では、対向車の有無を確認できないため追越しをしない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-008",
@@ -12766,7 +13348,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "parking_curve",
+      "explanation_ja_short": "道路の曲がり角から5メートル以内は、原則として駐停車してはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-009",
@@ -12812,7 +13400,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signal_arrow",
+      "explanation_ja_short": "青色の矢印信号は、矢印が示す方向に進むことができることを示す。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-010",
@@ -12858,7 +13452,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "highbeam_pedestrian",
+      "explanation_ja_short": "夜間に歩行者を早く発見するため、周囲の状況に応じてハイビームを使う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-011",
@@ -12904,7 +13504,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "rain_braking_distance",
+      "explanation_ja_short": "雨の日は路面が滑りやすくなるため、車間距離を長めに取る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-012",
@@ -12950,7 +13556,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_side_rule",
+      "explanation_ja_short": "自転車の側方を通過するときは、十分な間隔または安全な速度を確保する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-013",
@@ -12996,7 +13608,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_30",
+      "explanation_ja_short": "生活道路の法定速度の見直しは、2026年9月1日から施行されている。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-014",
@@ -13042,7 +13660,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_engine",
+      "explanation_ja_short": "踏切を通過するときは、窓を開けるなどして左右の音も確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-karimen-015",
@@ -13088,7 +13712,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "children_school",
+      "explanation_ja_short": "学校や幼稚園の近くでは、子供が急に道路へ出ることを予測する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase9-honmen-001",
@@ -14514,7 +15144,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "traffic_sign_supplement",
+      "explanation_ja_short": "補助標識がある場合は、本標識だけでなく補助標識の内容も確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-002",
@@ -14560,7 +15196,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_safety_island",
+      "explanation_ja_short": "安全地帯の標示がある場所では、歩行者などの安全を妨げないように通行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-003",
@@ -14606,7 +15248,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bus_lane_time",
+      "explanation_ja_short": "バス専用通行帯の規制時間外であっても、道路標識や標示を確認して通行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-004",
@@ -14652,7 +15300,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_gate_closed",
+      "explanation_ja_short": "踏切の遮断機が下り始めたら、無理に進入してはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-005",
@@ -14698,7 +15352,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roadside_snow",
+      "explanation_ja_short": "雪が道路脇に積もっているときは、車道が狭くなっていることを考えて速度を落とす。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-006",
@@ -14744,7 +15404,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_overtake_stop",
+      "explanation_ja_short": "横断歩道の手前で止まっている車の前に出て、歩行者を確認せず通過してはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-007",
@@ -14790,7 +15456,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "left_edge_parking",
+      "explanation_ja_short": "駐車するときは、道路の左端に寄せ、他の交通の妨げにならないようにする。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-008",
@@ -14836,7 +15508,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_reflective_pedestrian",
+      "explanation_ja_short": "夜間、反射材を身に付けた歩行者でも、車から必ず見えるとは限らない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-009",
@@ -14882,7 +15560,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signal_green_arrow",
+      "explanation_ja_short": "青色の右向き矢印が出ているときは、右折できるが周囲の安全確認は必要である。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-010",
@@ -14928,7 +15612,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_bus_school",
+      "explanation_ja_short": "子供の乗降のため停止している通学通園バスのそばでは、子供の動きに注意する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-011",
@@ -14974,7 +15664,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bike_side_speed",
+      "explanation_ja_short": "自転車の側方を通過するときは、状況に応じて十分な間隔を取るか速度を落とす。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-012",
@@ -15020,7 +15716,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_speed_sign",
+      "explanation_ja_short": "生活道路であっても、標識で最高速度が指定されていればその速度を守る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-013",
@@ -15066,7 +15768,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "tunnel_following",
+      "explanation_ja_short": "トンネル内では、前の車との距離を十分に保つ。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-014",
@@ -15112,7 +15820,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_lane",
+      "explanation_ja_short": "緊急自動車に進路を譲るときは、急停止や急な進路変更で周囲を危険にしない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-karimen-015",
@@ -15158,7 +15872,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_night_crossing",
+      "explanation_ja_short": "夜間に横断歩道へ近づくときは、歩行者を見落とさないよう速度を調整する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase10-honmen-001",
@@ -16584,7 +17304,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "turn_signal_30m",
+      "explanation_ja_short": "右左折の合図は、原則として曲がる地点の30メートル手前から行う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-002",
@@ -16630,7 +17356,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "lane_change_3sec",
+      "explanation_ja_short": "進路変更の合図は、進路を変えようとする約3秒前に行う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-003",
@@ -16676,7 +17408,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "parking_fire_station",
+      "explanation_ja_short": "消防署の出入口から5メートル以内は、原則として駐車してはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-004",
@@ -16722,7 +17460,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "parking_bus_lane",
+      "explanation_ja_short": "バス停の標示板から10メートル以内でも、バスの運行時間外なら駐停車できる場合がある。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-005",
@@ -16768,7 +17512,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_stop_car",
+      "explanation_ja_short": "踏切の手前では、停止線があればその直前で一時停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-006",
@@ -16814,7 +17564,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "green_signal_turn",
+      "explanation_ja_short": "青信号でも、交差点の先が混雑している場合は進入を控える。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-007",
@@ -16860,7 +17616,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "left_turn_pedestrian",
+      "explanation_ja_short": "左折時に横断歩道を渡る歩行者がいる場合は、歩行者を優先する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-008",
@@ -16906,7 +17668,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roadside_bicycle",
+      "explanation_ja_short": "自転車の側方を通過するときは、相手のふらつきに備えて安全な間隔を取る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-009",
@@ -16952,7 +17720,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_highbeam_switch",
+      "explanation_ja_short": "前方に車がいるときは、相手を幻惑しないようロービームに切り替えます。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-010",
@@ -16998,7 +17772,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "speed_limit_residential",
+      "explanation_ja_short": "生活道路の速度規制は、道路標識による指定速度を確認して運転する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-011",
@@ -17044,7 +17824,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_school",
+      "explanation_ja_short": "学校の近くでは、登下校中の子供の動きに注意して運転する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-012",
@@ -17090,7 +17876,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "road_sign_shape",
+      "explanation_ja_short": "標識の形や色には意味があるため、標識の種類を理解しておく。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-013",
@@ -17136,7 +17928,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "rain_wet_brakes",
+      "explanation_ja_short": "雨の中を走行した後は、ブレーキの効きが通常と異なることがある。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-014",
@@ -17182,7 +17980,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_vehicle_left",
+      "explanation_ja_short": "緊急自動車が近づいたときは、道路の状況に応じて安全に進路を譲る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-karimen-015",
@@ -17228,7 +18032,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_exit_space",
+      "explanation_ja_short": "踏切の先に十分な空間がない場合は、踏切に進入しない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase11-honmen-001",
@@ -18654,7 +19464,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "intersection_left_priority",
+      "explanation_ja_short": "信号機や標識による指定がない交差点では、左方から来る車に注意して通行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-002",
@@ -18700,7 +19516,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_approach_stop",
+      "explanation_ja_short": "横断歩道に近づくときは、歩行者がいないことが明らかでない限り、停止できる速度で進む。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-003",
@@ -18746,7 +19568,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "no_overtake_curve",
+      "explanation_ja_short": "見通しの悪い曲がり角では、追越しをしない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-004",
@@ -18792,7 +19620,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "parking_tunnel",
+      "explanation_ja_short": "トンネル内は、原則として駐車や停車をしてはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-005",
@@ -18838,7 +19672,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bus_stop_exception",
+      "explanation_ja_short": "バス停付近の駐停車禁止は、バスの運行時間など法令で定められた条件を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-006",
@@ -18884,7 +19724,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signal_police",
+      "explanation_ja_short": "警察官の手信号が信号機と異なるときは、警察官の手信号に従う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-007",
@@ -18930,7 +19776,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "yellow_signal_stop",
+      "explanation_ja_short": "黄色信号では、安全に停止できる場合は停止位置で止まる。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-008",
@@ -18976,7 +19828,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "flashing_red_stop",
+      "explanation_ja_short": "赤色点滅信号では、停止して安全を確認してから進む。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-009",
@@ -19022,7 +19880,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_dazzle_following",
+      "explanation_ja_short": "先行車の後ろを走るときは、ハイビームで先行車の運転者をまぶしくさせない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-010",
@@ -19068,7 +19932,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roadside_obstruction",
+      "explanation_ja_short": "道路に落下物を見つけたときは、急ハンドルを避けて安全に対応する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-011",
@@ -19114,7 +19984,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_side_gap",
+      "explanation_ja_short": "自転車の側方を通過するときは、十分な間隔を取れない場合に安全な速度まで落とす。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-012",
@@ -19160,7 +20036,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_limit",
+      "explanation_ja_short": "生活道路では、法定速度の変更後も標識の最高速度を必ず確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-013",
@@ -19206,7 +20088,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_no_entry",
+      "explanation_ja_short": "踏切の警報機が鳴っているときは、遮断機が上がっていても進入しない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-014",
@@ -19252,7 +20140,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_night",
+      "explanation_ja_short": "夜間は歩行者の発見が遅れることがあるため、見通しの悪い場所で速度を落とす。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-karimen-015",
@@ -19298,7 +20192,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "school_bus_stop",
+      "explanation_ja_short": "通学バスが停車している場所では、子供が道路を横断する可能性に注意する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase12-honmen-001",
@@ -20724,7 +21624,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "road_sign_time",
+      "explanation_ja_short": "補助標識に時間帯が示されている場合は、その時間帯に応じて規制に従う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-002",
@@ -20770,7 +21676,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "road_marking_stop",
+      "explanation_ja_short": "停止線は、車両が停止すべき位置を示している。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-003",
@@ -20816,7 +21728,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_safety",
+      "explanation_ja_short": "歩行者のそばを通るときは、歩行者との間隔を十分に取るか徐行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-004",
@@ -20862,7 +21780,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "intersection_left_turn",
+      "explanation_ja_short": "左折するときは、左側を通行する自転車や歩行者を巻き込まないよう確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-005",
@@ -20908,7 +21832,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "intersection_right_turn",
+      "explanation_ja_short": "右折するときは、対向車や横断歩行者の動きを確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-006",
@@ -20954,7 +21884,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_no_stop",
+      "explanation_ja_short": "踏切内は列車が見えなくても、原則として駐停車禁止です。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-007",
@@ -21000,7 +21936,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_headlights",
+      "explanation_ja_short": "夜間は、周囲の明るさにかかわらず必要な前照灯を点灯する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-008",
@@ -21046,7 +21988,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "highbeam_meeting",
+      "explanation_ja_short": "対向車とすれ違うときは、前照灯を下向きに切り替える。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-009",
@@ -21092,7 +22040,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "speed_sign_obey",
+      "explanation_ja_short": "最高速度の標識がある道路では、その速度を超えて走行してはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-010",
@@ -21138,7 +22092,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "school_zone_slow",
+      "explanation_ja_short": "学校や幼稚園の付近では、子供の飛び出しに備えて速度を落とす。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-011",
@@ -21184,7 +22144,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_sidepass_2026",
+      "explanation_ja_short": "自転車の側方を通過する際は、十分な間隔を取るか安全な速度に調整する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-012",
@@ -21230,7 +22196,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_speed_2026",
+      "explanation_ja_short": "2026年9月1日以降の生活道路でも、標識による速度指定があれば従う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-013",
@@ -21276,7 +22248,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_siren",
+      "explanation_ja_short": "緊急自動車のサイレンが聞こえたら、周囲を確認して進路を譲る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-014",
@@ -21322,7 +22300,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "overtake_crosswalk",
+      "explanation_ja_short": "横断歩道の手前で停止している車があるときは、その前に出る前に安全確認をする。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-karimen-015",
@@ -21368,7 +22352,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "rain_visibility",
+      "explanation_ja_short": "雨で視界が悪いときは、速度を落として車間距離を確保する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase13-honmen-001",
@@ -22794,7 +23784,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_visibility",
+      "explanation_ja_short": "横断歩道の手前で歩行者が見えにくいときは、速度を落として安全を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-002",
@@ -22840,7 +23836,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "left_turn_signal",
+      "explanation_ja_short": "左折の合図を出した後も、左側の自転車や歩行者を確認し続ける。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-003",
@@ -22886,7 +23888,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "right_turn_wait",
+      "explanation_ja_short": "右折待ちをするときは、対向車の進行を妨げない位置で待つ。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-004",
@@ -22932,7 +23940,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_sign_full",
+      "explanation_ja_short": "一時停止の標識では、車輪が完全に止まるまで停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-005",
@@ -22978,7 +23992,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_escape",
+      "explanation_ja_short": "踏切内で動けなくなった場合は、非常ボタンなどで列車に知らせる。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-006",
@@ -23024,7 +24044,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_blind",
+      "explanation_ja_short": "駐車車両の陰から歩行者が出る可能性がある場所では、徐行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-007",
@@ -23070,7 +24096,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "road_sign_temp",
+      "explanation_ja_short": "工事などで仮設標識が設置されている場合は、その標識の指示に従う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-008",
@@ -23116,7 +24148,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_light_switch",
+      "explanation_ja_short": "前方に歩行者がいるときは、ハイビームを下向きに切り替える。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-009",
@@ -23162,7 +24200,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "rain_spray",
+      "explanation_ja_short": "雨天時に大型車の水しぶきで視界が悪くなったら、速度を落とす。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-010",
@@ -23208,7 +24252,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_side_law",
+      "explanation_ja_short": "自転車の側方を通過する際は、道路幅に応じて安全な間隔を取る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-011",
@@ -23254,7 +24304,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_speed_sign",
+      "explanation_ja_short": "生活道路で速度標識がある場合は、法定速度の一般原則より標識の指定を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-012",
@@ -23300,7 +24356,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_vehicle_lane",
+      "explanation_ja_short": "緊急自動車に道を譲るときは、周囲の車や歩行者の安全も確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-013",
@@ -23346,7 +24408,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_wait",
+      "explanation_ja_short": "横断歩道を渡り終えた歩行者がいる場合でも、周囲を確認してから発進する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-014",
@@ -23392,7 +24460,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_overtake",
+      "explanation_ja_short": "自転車を追い越すときは、相手の進路をふさがないようにする。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-karimen-015",
@@ -23438,7 +24512,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roadside_fog",
+      "explanation_ja_short": "霧が濃い場所では、前方の車が急停止することを考えて車間距離を取る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase14-honmen-001",
@@ -24864,7 +25944,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_signal_change",
+      "explanation_ja_short": "歩行者用信号が点滅し始めたときは、歩行者が渡り始めないよう注意する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-002",
@@ -24910,7 +25996,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "turning_signal_cancel",
+      "explanation_ja_short": "右左折が終わったら、方向指示器を速やかに戻す。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-003",
@@ -24956,7 +26048,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_line_position",
+      "explanation_ja_short": "停止線がある場所では、車の前端が停止線を越えないように停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-004",
@@ -25002,7 +26100,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_warning",
+      "explanation_ja_short": "踏切の警報機が鳴っている間は、遮断機が上がっていても進入しない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-005",
@@ -25048,7 +26152,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_umbrella",
+      "explanation_ja_short": "雨の日は傘で周囲が見えにくい歩行者がいるため、横断歩道付近で注意する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-006",
@@ -25094,7 +26204,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_glare",
+      "explanation_ja_short": "対向車のライトがまぶしいときは、速度を落として視線を適切に保つ。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-007",
@@ -25140,7 +26256,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roadwork_lane",
+      "explanation_ja_short": "工事現場で誘導員が通行方法を指示しているときは、その指示に従う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-008",
@@ -25186,7 +26308,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_sidepass",
+      "explanation_ja_short": "自転車の側方を通過するときは、相手が転倒する可能性も考えて速度を調整する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-009",
@@ -25232,7 +26360,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_speed",
+      "explanation_ja_short": "生活道路の法定速度の変更後も、道路標識の規制内容を確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-010",
@@ -25278,7 +26412,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_vehicle",
+      "explanation_ja_short": "緊急自動車が近づいたら、周囲を確認しながら安全に道を譲る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-011",
@@ -25324,7 +26464,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "school_child",
+      "explanation_ja_short": "子供が道路の近くにいるときは、急に飛び出すことを予測する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-012",
@@ -25370,7 +26516,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "rain_puddle",
+      "explanation_ja_short": "水たまりの近くでは、歩行者に水をはねないよう速度を落とす。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-013",
@@ -25416,7 +26568,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "intersection_turn_lane",
+      "explanation_ja_short": "進行方向別の通行区分がある交差点では、あらかじめ指定された車線に入る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-014",
@@ -25462,7 +26620,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_priority",
+      "explanation_ja_short": "横断歩道を渡ろうとする歩行者がいるときは、車両はその通行を妨げない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-karimen-015",
@@ -25508,7 +26672,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_reflector",
+      "explanation_ja_short": "夜間は、反射材を身に付けた歩行者でも見落とすことがある。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase15-honmen-001",
@@ -26932,7 +28102,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals",
+      "explanation_ja_short": "赤色の点滅信号では、停止線の直前で一時停止し、安全を確認してから進む。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase16-karimen-002",
@@ -26976,7 +28152,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals",
+      "explanation_ja_short": "黄色の点滅信号では、他の交通に注意しながら徐行して進むことができる。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase16-karimen-003",
@@ -27020,7 +28202,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "intersection_right_turn",
+      "explanation_ja_short": "交差点で右折するとき、対向する直進車や左折車の進行を妨げてはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase16-karimen-004",
@@ -27064,7 +28252,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "left_turn_bicycle",
+      "explanation_ja_short": "左折するときは、左側を通行する自転車などを巻き込まないように確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase16-karimen-005",
@@ -27108,7 +28302,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_crossing",
+      "explanation_ja_short": "踏切では、警報機が鳴っていなくても、左右の安全を確かめてから通過する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase16-karimen-006",
@@ -27152,7 +28352,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_vehicle",
+      "explanation_ja_short": "狭い道路で緊急自動車が近づいたときは、左側に寄って一時停止し、進路を譲る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase16-karimen-007",
@@ -27196,7 +28402,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seatbelt_passenger",
+      "explanation_ja_short": "後部座席の同乗者にも、シートベルトを着用させなければならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase16-karimen-008",
@@ -27240,7 +28452,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "phone_handheld",
+      "explanation_ja_short": "運転中、携帯電話を手に持って通話したり画面を注視したりしてはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase16-karimen-009",
@@ -27284,7 +28502,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "overtake_curve",
+      "explanation_ja_short": "見通しの悪いカーブでは、他の車両を追い越してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase16-karimen-010",
@@ -27328,7 +28552,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_priority",
+      "explanation_ja_short": "横断歩道に近づいたとき、歩行者が渡るかもしれない場合は、すぐ停止できる速度で進む。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase16-honmen-011",
@@ -28316,7 +29546,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "turn_signal_30m",
+      "explanation_ja_short": "車で右左折するときは、交差点の手前おおむね30メートルの地点で合図を始める。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase17-karimen-002",
@@ -28360,7 +29596,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "lane_change_3sec",
+      "explanation_ja_short": "進路を変えるときは、進路変更を始める約3秒前に合図を出す。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase17-karimen-003",
@@ -28404,7 +29646,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "yellow_signal_stop",
+      "explanation_ja_short": "黄色信号になったとき、安全に停止できる場合は停止位置を越えて進んではならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase17-karimen-004",
@@ -28448,7 +29696,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_parking",
+      "explanation_ja_short": "横断歩道の前後5メートル以内は、原則として駐停車してはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase17-karimen-005",
@@ -28492,7 +29746,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "intersection_overtake",
+      "explanation_ja_short": "交差点とその手前30メートル以内では、優先道路を通行している場合などを除き、追い越しをしてはならない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase17-karimen-006",
@@ -28536,7 +29796,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "school_zone_slow",
+      "explanation_ja_short": "学校や幼稚園の近くで子供が道路に出るおそれがあるときは、徐行して安全を確かめる。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase17-karimen-007",
@@ -28580,7 +29846,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "police_signal",
+      "explanation_ja_short": "信号機が故障して警察官が交通整理をしているときは、警察官の手信号などに従う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase17-karimen-008",
@@ -28624,7 +29896,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "no_entry_sign",
+      "explanation_ja_short": "進入禁止の標識がある道路には、短い距離であっても進入してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase17-karimen-009",
@@ -28668,7 +29946,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "following_distance",
+      "explanation_ja_short": "後続車に接近されても急ブレーキは危険なため、車間距離を保ち冷静に対応します。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase17-karimen-010",
@@ -28712,7 +29996,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roadside_obstruction",
+      "explanation_ja_short": "道路上に障害物があるときは、対向車や歩行者の安全を確認し、必要に応じて一時停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase17-honmen-011",
@@ -29636,7 +30926,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_sign_no_line",
+      "explanation_ja_short": "停止線がない「止まれ」の標識では、交差点の直前で一時停止する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-002",
@@ -29680,7 +30976,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "traffic_jam_intersection",
+      "explanation_ja_short": "前方の渋滞で交差点内に止まるおそれがあるときは、青信号でも交差点に進入しない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-003",
@@ -29724,7 +31026,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "green_arrow",
+      "explanation_ja_short": "右向きの青色矢印信号では右折のみ可能であり、直進はできません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-004",
@@ -29768,7 +31076,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "left_turn_position",
+      "explanation_ja_short": "左折するときは、あらかじめできるだけ道路の左端に寄って進行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-005",
@@ -29812,7 +31126,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "right_turn_position",
+      "explanation_ja_short": "右折するときは、あらかじめ道路の中央または中央線に寄って進行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-006",
@@ -29856,7 +31176,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "start_signal",
+      "explanation_ja_short": "道路の端から発進するときは、周囲の安全を確認し、合図をしてから発進する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-007",
@@ -29900,7 +31226,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_highbeam_switch",
+      "explanation_ja_short": "対向車と行き違うときは、相手をまぶしくさせないよう前照灯を下向きに切り替える。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-008",
@@ -29944,7 +31276,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "alcohol_driving",
+      "explanation_ja_short": "少しでも飲酒した場合は、絶対に車を運転してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-009",
@@ -29988,7 +31326,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "parking_intersection",
+      "explanation_ja_short": "交差点の側端から5メートル以内は、原則として駐停車が禁止されている。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-010",
@@ -30032,7 +31376,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bridge_overtake",
+      "explanation_ja_short": "見通しの悪い橋の上では、他の車両を追い越してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-011",
@@ -30076,7 +31426,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "tunnel_stop",
+      "explanation_ja_short": "トンネル内で前方が混雑しているときは、車間距離を保ち、不要な急停止を避ける。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-012",
@@ -30120,7 +31476,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_turning",
+      "explanation_ja_short": "交差点で左折するとき、横断歩道を渡る歩行者がいれば、その通行を妨げない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-013",
@@ -30164,7 +31526,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_blindspot",
+      "explanation_ja_short": "交差点で左折する前は、左後方の自転車や二輪車を目視で確認する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-014",
@@ -30208,7 +31576,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_intersection",
+      "explanation_ja_short": "交差点付近で緊急自動車が近づいたときは、交差点を避けて左側に寄り、進路を譲る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-015",
@@ -30252,7 +31626,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "rain_following_distance",
+      "explanation_ja_short": "雨の日は路面が滑りやすくなるため、晴天時より車間距離を長く取る。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-karimen-016",
@@ -30296,7 +31676,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seatbelt_all",
+      "explanation_ja_short": "運転者だけでなく、同乗者にもシートベルトの着用義務があります（法令上の例外を除く）。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase18-honmen-017",
@@ -31724,7 +33110,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "one_way_wrong_direction",
+      "explanation_ja_short": "一方通行の道路では、反対方向から車が来なくても逆走してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase19-karimen-002",
@@ -31768,7 +33160,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "u_turn_prohibited",
+      "explanation_ja_short": "転回禁止の標識がある場所では、交通量が少なくても転回してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase19-karimen-003",
@@ -31812,7 +33210,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "horn_danger",
+      "explanation_ja_short": "警音器は、危険を避けるためやむを得ない場合など、定められた場面で使用する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase19-karimen-004",
@@ -31856,7 +33260,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "roadwork_sign",
+      "explanation_ja_short": "道路工事の標識や誘導員の指示があるときは、表示や指示に従って安全に通行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase19-karimen-005",
@@ -31900,7 +33310,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "traffic_control_police",
+      "explanation_ja_short": "信号機と警察官の手信号が異なる場合は、警察官の指示に従う。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase19-karimen-006",
@@ -31944,7 +33360,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_no_shift",
+      "explanation_ja_short": "踏切を通過中は、途中で変速せず、前方の出口まで一気に通過する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase19-karimen-007",
@@ -31988,7 +33410,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "school_bus_stop",
+      "explanation_ja_short": "通学通園バスが児童などの乗降のため停車しているときは、周囲の安全を確認し、徐行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase19-karimen-008",
@@ -32032,7 +33460,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "slippery_metal",
+      "explanation_ja_short": "雨の日のマンホールや道路標示の上では、急な加速や急ブレーキを避ける。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase19-karimen-009",
@@ -32076,7 +33510,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "narrow_road_yield",
+      "explanation_ja_short": "幅の狭い道路で対向車とすれ違うときは、必要に応じて安全な場所で待ち、無理に進まない。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase19-karimen-010",
@@ -32120,7 +33560,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_island",
+      "explanation_ja_short": "安全地帯のある停留所で路面電車に乗り降りする人がいるときは、安全地帯の側方を徐行する。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase19-honmen-011",
@@ -33046,7 +34492,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「赤信号では、停止位置を越えて進んではならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-002",
@@ -33092,7 +34544,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「赤信号では、停止位置を越えて進んではならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-003",
@@ -33138,7 +34596,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「赤信号では、停止位置を越えて進んではならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-004",
@@ -33184,7 +34648,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_sign",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「「止まれ」の標識がある場所では、停止線の直前で一時停止する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-005",
@@ -33230,7 +34700,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_sign",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「「止まれ」の標識がある場所では、停止線の直前で一時停止する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-006",
@@ -33276,7 +34752,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "stop_sign",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「「止まれ」の標識がある場所では、停止線の直前で一時停止する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-007",
@@ -33322,7 +34804,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_priority",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「横断歩道を渡ろうとしている歩行者がいる場合、車はその通行を妨げてはならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-008",
@@ -33368,7 +34856,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_priority",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「横断歩道を渡ろうとしている歩行者がいる場合、車はその通行を妨げてはならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-009",
@@ -33414,7 +34908,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "pedestrian_priority",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「横断歩道を渡ろうとしている歩行者がいる場合、車はその通行を妨げてはならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-010",
@@ -33460,7 +34960,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_crossing",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「踏切を通過するときは、原則として直前で一時停止し、安全を確認する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-011",
@@ -33506,7 +35012,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_crossing",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「踏切を通過するときは、原則として直前で一時停止し、安全を確認する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-012",
@@ -33552,7 +35064,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_crossing",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「踏切を通過するときは、原則として直前で一時停止し、安全を確認する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-013",
@@ -33598,7 +35116,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seat_belt",
+      "explanation_ja_short": "運転者は原則としてシートベルトを着用する義務があります。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-014",
@@ -33644,7 +35168,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seat_belt",
+      "explanation_ja_short": "運転者は原則としてシートベルトを着用する義務があります。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-015",
@@ -33690,7 +35220,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seat_belt",
+      "explanation_ja_short": "運転者は原則としてシートベルトを着用する義務があります。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-016",
@@ -33736,7 +35272,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "alcohol",
+      "explanation_ja_short": "少量の飲酒であっても、車を運転してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-017",
@@ -33782,7 +35324,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "alcohol",
+      "explanation_ja_short": "少量の飲酒であっても、車を運転してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-018",
@@ -33828,7 +35376,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "alcohol",
+      "explanation_ja_short": "少量の飲酒であっても、車を運転してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-019",
@@ -33874,7 +35428,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "following_distance",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「前の車が急停止する可能性を考え、十分な車間距離を保つ」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-020",
@@ -33920,7 +35480,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "following_distance",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「前の車が急停止する可能性を考え、十分な車間距離を保つ」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-021",
@@ -33966,7 +35532,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "following_distance",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「前の車が急停止する可能性を考え、十分な車間距離を保つ」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-022",
@@ -34012,7 +35584,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_vehicle",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「交差点付近で緊急自動車が近づいてきたときは、進路を譲る」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-023",
@@ -34058,7 +35636,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_vehicle",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「交差点付近で緊急自動車が近づいてきたときは、進路を譲る」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-024",
@@ -34104,7 +35688,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "emergency_vehicle",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「交差点付近で緊急自動車が近づいてきたときは、進路を譲る」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-025",
@@ -34150,7 +35740,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "lane_change",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「進路を変える前に、ミラーや目視で周囲の安全を確認する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-026",
@@ -34196,7 +35792,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "lane_change",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「進路を変える前に、ミラーや目視で周囲の安全を確認する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-027",
@@ -34242,7 +35844,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "lane_change",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「進路を変える前に、ミラーや目視で周囲の安全を確認する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-028",
@@ -34288,7 +35896,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_lights",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「夜間は、周囲の状況に応じて前照灯を適切に切り替える」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-029",
@@ -34334,7 +35948,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_lights",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「夜間は、周囲の状況に応じて前照灯を適切に切り替える」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-030",
@@ -34380,7 +36000,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "night_lights",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「夜間は、周囲の状況に応じて前照灯を適切に切り替える」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-031",
@@ -34426,7 +36052,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_speed_2026",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-032",
@@ -34472,7 +36104,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_speed_2026",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-033",
@@ -34518,7 +36156,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "residential_speed_2026",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-034",
@@ -34564,7 +36208,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_sidepass_2026",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「自動車が自転車の右側を通過するとき、十分な間隔がなければ、間隔に応じた安全な速度で進行しなければならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-035",
@@ -34610,7 +36260,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_sidepass_2026",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「自動車が自転車の右側を通過するとき、十分な間隔がなければ、間隔に応じた安全な速度で進行しなければならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-036",
@@ -34656,7 +36312,13 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "bicycle_sidepass_2026",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「自動車が自転車の右側を通過するとき、十分な間隔がなければ、間隔に応じた安全な速度で進行しなければならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-037",
@@ -34700,7 +36362,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_yellow",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「黄色信号では、停止位置を越えて進んではならない。ただし、安全に停止できない場合を除く」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-038",
@@ -34744,7 +36412,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_yellow",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「黄色信号では、停止位置を越えて進んではならない。ただし、安全に停止できない場合を除く」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-039",
@@ -34788,7 +36462,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_yellow",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「黄色信号では、停止位置を越えて進んではならない。ただし、安全に停止できない場合を除く」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-040",
@@ -34832,7 +36512,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_flashing_red",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「赤色の点滅信号では、車は停止位置で一時停止してから進む」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-041",
@@ -34876,7 +36562,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_flashing_red",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「赤色の点滅信号では、車は停止位置で一時停止してから進む」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-042",
@@ -34920,7 +36612,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_flashing_red",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「赤色の点滅信号では、車は停止位置で一時停止してから進む」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-043",
@@ -34964,7 +36662,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_flashing_yellow",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「黄色の点滅信号では、周囲に注意して進行できる」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-044",
@@ -35008,7 +36712,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_flashing_yellow",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「黄色の点滅信号では、周囲に注意して進行できる」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-045",
@@ -35052,7 +36762,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "signals_flashing_yellow",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「黄色の点滅信号では、周囲に注意して進行できる」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-046",
@@ -35096,7 +36812,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_crossing_sound",
+      "explanation_ja_short": "踏切では警報機が鳴っていなくても、必ず一時停止して安全を確認してから通過します。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-047",
@@ -35140,7 +36862,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_crossing_sound",
+      "explanation_ja_short": "踏切では警報機が鳴っていなくても、必ず一時停止して安全を確認してから通過します。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-048",
@@ -35184,7 +36912,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "railway_crossing_sound",
+      "explanation_ja_short": "踏切では警報機が鳴っていなくても、必ず一時停止して安全を確認してから通過します。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-049",
@@ -35228,7 +36962,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_approach",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「横断歩道に近づくとき、歩行者がいないことが明らかでない場合は、停止できる速度に減速する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-050",
@@ -35272,7 +37012,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_approach",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「横断歩道に近づくとき、歩行者がいないことが明らかでない場合は、停止できる速度に減速する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-051",
@@ -35316,7 +37062,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_approach",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「横断歩道に近づくとき、歩行者がいないことが明らかでない場合は、停止できる速度に減速する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-052",
@@ -35360,7 +37112,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_overtake",
+      "explanation_ja_short": "横断歩道とその手前では、原則として他の車両を追い越してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-053",
@@ -35404,7 +37162,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_overtake",
+      "explanation_ja_short": "横断歩道とその手前では、原則として他の車両を追い越してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-054",
@@ -35448,7 +37212,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "crosswalk_overtake",
+      "explanation_ja_short": "横断歩道とその手前では、原則として他の車両を追い越してはなりません。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-055",
@@ -35492,7 +37262,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seat_child",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「６歳未満の幼児を自動車に乗せるときは、原則としてチャイルドシートを使用する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-056",
@@ -35536,7 +37312,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seat_child",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「６歳未満の幼児を自動車に乗せるときは、原則としてチャイルドシートを使用する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-057",
@@ -35580,7 +37362,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "seat_child",
+      "explanation_ja_short": "安全運転の判断として、次の記述は正しい。「６歳未満の幼児を自動車に乗せるときは、原則としてチャイルドシートを使用する」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-058",
@@ -35624,7 +37412,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "phone_handheld",
+      "explanation_ja_short": "教習で確認する次の記述は正しい。「運転中、手に持った携帯電話で通話したり画面を注視したりしてはならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-karimen-059",
@@ -35668,7 +37462,13 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "sign_or_context": "phone_handheld",
+      "explanation_ja_short": "実際の道路で守るべき次の説明は正しい。「運転中、手に持った携帯電話で通話したり画面を注視したりしてはならない」。",
+      "verified": false,
+      "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "needs_review": true,
+      "review_note": "Chưa xác minh trực tiếp nội dung câu hỏi và đáp án gốc với điều khoản tương ứng trong tài liệu chính thức."
     },
     {
       "id": "phase20-honmen-001",

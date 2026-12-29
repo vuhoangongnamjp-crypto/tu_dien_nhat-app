@@ -34,6 +34,9 @@ void main() {
     expect(bank.questions.where((q) => q.id.startsWith('phase20-karimen-')), hasLength(59));
     expect(bank.questions.where((q) => q.id.startsWith('phase20-honmen-')), hasLength(357));
     expect(bank.questions.where((q) => q.id.startsWith('phase20-gentsuki-')), hasLength(49));
+    expect(bank.questions.where((q) => q.category == 'karimen').map((q) => q.topic).toSet().length, greaterThanOrEqualTo(50));
+    expect(bank.questions.where((q) => q.category == 'honmen').map((q) => q.topic).toSet().length, greaterThanOrEqualTo(100));
+    expect(bank.questions.where((q) => q.category == 'gentsuki').map((q) => q.topic).toSet().length, greaterThanOrEqualTo(48));
     final prompts = bank.questions.map((q) => '${q.category}|${q.questionJa}').toSet();
     expect(prompts.length, bank.questions.length, reason: 'Question prompts must be unique within each licence category');
     final ids = bank.questions.map((q) => q.id).toSet();

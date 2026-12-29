@@ -15,7 +15,7 @@ flutter build web --release --base-href "/" \
   --dart-define=MINAMI_3D_API_BASE_URL=https://api.example.com
 ```
 
-For a subpath deployment, keep the existing build's matching `--base-href "/your-subpath/"`; the API base URL remains the backend origin and is independent of Flutter asset paths. Do not replace the existing `<base href="$FLUTTER_BASE_HREF">` placeholder. The model-viewer script is referenced relative to that base in both `web/index.html` and `web/404.html`.
+For a subpath deployment, set the GitHub Actions repository variable `MINAMI_WEB_BASE_HREF` to `/your-subpath/`; the deployment workflow uses it for `flutter build web --base-href` and substitutes the same value into the generated `404.html` SPA fallback. The default is `/`. The API base URL remains the backend origin and is independent of Flutter asset paths. Do not replace the source `<base href="$FLUTTER_BASE_HREF">` placeholders manually. The model-viewer script is referenced relative to that base in both `web/index.html` and `web/404.html`.
 
 ## API contract
 

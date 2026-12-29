@@ -91,11 +91,20 @@ jobs:
       - name: Test 3D Studio screen and deep links independently
         run: flutter test test/minami_3d_studio_screen_test.dart test/minami_global_navigation_test.dart
       - name: Build web without changing the configured base href
-        run: flutter build web --release --base-href "/"
+        run: |
+          flutter build web --release --base-href "/"
+          python - <<'PY'
+          from pathlib import Path
+          fallback = Path("build/web/404.html")
+          if fallback.exists():
+              html = fallback.read_text(encoding="utf-8")
+              fallback.write_text(html.replace("$FLUTTER_BASE_HREF", "/"), encoding="utf-8")
+          PY
       - name: Verify model viewer asset and SPA fallback output
         run: |
           test -f build/web/assets/packages/model_viewer_plus/assets/model-viewer.min.js
           test -f build/web/404.html
           grep -q '<base href="/">' build/web/index.html
+          grep -q '<base href="/">' build/web/404.html
           grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/index.html
           grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/404.html

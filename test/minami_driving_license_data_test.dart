@@ -53,8 +53,7 @@ void main() {
   });
 
   test('official exam formats are distinct from MINAMI extended practice targets', () async {
-    final raw = await rootBundle.loadString('assets/driving_license/sample_questions.json');
-    final data = jsonDecode(raw) as Map<String, dynamic>;
+    final data = await DrivingLicenseQuestionBank.loadCatalog();
     final official = data['official_exam_formats'] as Map<String, dynamic>;
     expect((official['karimen'] as Map)['question_count'], 50);
     expect((official['karimen'] as Map)['minutes'], 30);
@@ -70,6 +69,17 @@ void main() {
     expect((targets['honmen'] as Map)['mode'], 'extended_practice');
     expect((targets['gentsuki'] as Map)['total_questions'], 288);
     expect(targets['total_questions'], 1188);
+  });
+
+
+  test('category loader reads only the selected question chunk', () async {
+    final karimen = await DrivingLicenseQuestionBank.loadCategory(category: 'karimen');
+    expect(karimen.questions, hasLength(300));
+    expect(karimen.questions.every((q) => q.category == 'karimen'), isTrue);
+    final gentsuki = await DrivingLicenseQuestionBank.loadCategory(category: 'gentsuki');
+    expect(gentsuki.questions, hasLength(288));
+    expect(gentsuki.questions.every((q) => q.category == 'gentsuki'), isTrue);
+    expect(() => DrivingLicenseQuestionBank.loadCategory(category: 'unknown'), throwsArgumentError);
   });
 
   test('legacy v1 string answer and choice ids remain readable', () {
@@ -117,8 +127,7 @@ void main() {
   });
 
   test('asset metadata contains source status and new gentsuki effective date', () async {
-    final raw = await rootBundle.loadString('assets/driving_license/sample_questions.json');
-    final data = jsonDecode(raw) as Map<String, dynamic>;
+    final data = await DrivingLicenseQuestionBank.loadCatalog();
     expect(data['schema_version'], 2);
     for (final source in data['sources'] as List) {
       expect(source['status'], isIn(drivingLicenseQuestionStatuses));

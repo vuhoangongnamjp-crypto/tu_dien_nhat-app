@@ -334,3 +334,85 @@ int _compareScored(ScoredDictionaryEntry a, ScoredDictionaryEntry b) {
   if (byFrequency != 0) return byFrequency;
   return a.entry.word.length.compareTo(b.entry.word.length);
 }
+
+
+/// Parse the current Bunchaway common CSV format. It has no header row and
+/// meanings may contain quoted commas/newlines. Parsing yields to the event
+/// loop in short batches so Flutter Web remains responsive.
+Future<List<DictionaryEntry>> parseCommonDictionaryCsvAsync(
+  String csv, {
+  required String Function(String kana) kanaToRomaji,
+  void Function(double progress)? onProgress,
+}) async {
+  final parsed = <DictionaryEntry>[];
+  final fields = <String>[];
+  var field = StringBuffer();
+  var quoted = false;
+  var i = 0;
+  final stopwatch = Stopwatch()..start();
+
+  void finishRow() {
+    fields.add(field.toString());
+    field = StringBuffer();
+    if (fields.length >= 2) {
+      final word = fields[0].trim();
+      final meaning = fields[1].trim();
+      if (word.isNotEmpty) {
+        parsed.add(
+          DictionaryEntry.fromRecord(
+            <String, String>{
+              'level': 'Phổ thông',
+              'type': 'vocab',
+              'kanji': word,
+              'hiragana': '',
+              'romaji': '',
+              'meaning': meaning,
+              'example': '',
+            },
+            kanaToRomaji: kanaToRomaji,
+          ),
+        );
+      }
+    }
+    fields.clear();
+  }
+
+  while (i < csv.length) {
+    final ch = csv[i];
+    if (quoted) {
+      if (ch == '"') {
+        if (i + 1 < csv.length && csv[i + 1] == '"') {
+          field.write('"');
+          i++;
+        } else {
+          quoted = false;
+        }
+      } else {
+        field.write(ch);
+      }
+    } else if (ch == '"' && field.isEmpty) {
+      quoted = true;
+    } else if (ch == ',') {
+      fields.add(field.toString());
+      field = StringBuffer();
+    } else if (ch == '\n') {
+      finishRow();
+    } else if (ch != '\r') {
+      field.write(ch);
+    }
+    i++;
+    if (i % 20000 == 0 && stopwatch.elapsedMilliseconds >= 8) {
+      onProgress?.call(i / csv.length);
+      await Future<void>.delayed(Duration.zero);
+      stopwatch.reset();
+    }
+  }
+  if (quoted) {
+    throw const FormatException('CSV kết thúc khi trường trích dẫn chưa đóng.');
+  }
+  if (i >= csv.length && (field.isNotEmpty || fields.isNotEmpty)) {
+    finishRow();
+  }
+  onProgress?.call(1);
+  return parsed;
+}

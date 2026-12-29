@@ -47,7 +47,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-gentsuki-022",
@@ -94,7 +95,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-gentsuki-023",
@@ -141,7 +143,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-gentsuki-024",
@@ -188,7 +191,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-gentsuki-025",
@@ -235,7 +239,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-gentsuki-026",
@@ -282,7 +287,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-gentsuki-027",
@@ -329,7 +335,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-gentsuki-028",
@@ -376,7 +383,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-gentsuki-029",
@@ -423,7 +431,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-gentsuki-030",
@@ -470,7 +479,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase3-gentsuki-011",
@@ -517,7 +527,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase3-gentsuki-012",
@@ -564,7 +575,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-001",
@@ -609,7 +621,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-002",
@@ -654,7 +667,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-003",
@@ -699,7 +713,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-004",
@@ -744,7 +759,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-005",
@@ -789,7 +805,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-006",
@@ -834,7 +851,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-007",
@@ -879,7 +897,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-008",
@@ -924,7 +943,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-009",
@@ -969,7 +989,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-010",
@@ -1014,7 +1035,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-011",
@@ -1059,7 +1081,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-012",
@@ -1104,7 +1127,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-013",
@@ -1149,7 +1173,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-014",
@@ -1194,7 +1219,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-015",
@@ -1239,7 +1265,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-016",
@@ -1284,7 +1311,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-017",
@@ -1329,7 +1357,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-gentsuki-018",
@@ -1374,7 +1403,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-001",
@@ -1421,7 +1451,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-002",
@@ -1468,7 +1499,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-003",
@@ -1515,7 +1547,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-004",
@@ -1562,7 +1595,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-005",
@@ -1609,7 +1643,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-006",
@@ -1656,7 +1691,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-007",
@@ -1703,7 +1739,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-008",
@@ -1750,7 +1787,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-009",
@@ -1797,7 +1835,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-010",
@@ -1844,7 +1883,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-011",
@@ -1891,7 +1931,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-012",
@@ -1938,7 +1979,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-013",
@@ -1985,7 +2027,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-014",
@@ -2032,7 +2075,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-gentsuki-015",
@@ -2079,7 +2123,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-001",
@@ -2126,7 +2171,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-002",
@@ -2173,7 +2219,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-003",
@@ -2220,7 +2267,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-004",
@@ -2267,7 +2315,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-005",
@@ -2314,7 +2363,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-006",
@@ -2361,7 +2411,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-007",
@@ -2408,7 +2459,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-008",
@@ -2455,7 +2507,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-009",
@@ -2502,7 +2555,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-010",
@@ -2549,7 +2603,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-011",
@@ -2596,7 +2651,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-012",
@@ -2643,7 +2699,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-013",
@@ -2690,7 +2747,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-014",
@@ -2737,7 +2795,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-gentsuki-015",
@@ -2784,7 +2843,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-001",
@@ -2831,7 +2891,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-002",
@@ -2878,7 +2939,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-003",
@@ -2925,7 +2987,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-004",
@@ -2972,7 +3035,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-005",
@@ -3019,7 +3083,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-006",
@@ -3066,7 +3131,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-007",
@@ -3113,7 +3179,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-008",
@@ -3160,7 +3227,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-009",
@@ -3207,7 +3275,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-010",
@@ -3254,7 +3323,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-011",
@@ -3301,7 +3371,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-012",
@@ -3348,7 +3419,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-013",
@@ -3395,7 +3467,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-014",
@@ -3442,7 +3515,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-gentsuki-015",
@@ -3489,7 +3563,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-001",
@@ -3536,7 +3611,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-002",
@@ -3583,7 +3659,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-003",
@@ -3630,7 +3707,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-004",
@@ -3677,7 +3755,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-005",
@@ -3724,7 +3803,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-006",
@@ -3771,7 +3851,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-007",
@@ -3818,7 +3899,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-008",
@@ -3865,7 +3947,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-009",
@@ -3912,7 +3995,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-010",
@@ -3959,7 +4043,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-011",
@@ -4006,7 +4091,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-012",
@@ -4053,7 +4139,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-013",
@@ -4100,7 +4187,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-014",
@@ -4147,7 +4235,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-gentsuki-015",
@@ -4194,7 +4283,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-001",
@@ -4241,7 +4331,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-002",
@@ -4288,7 +4379,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-003",
@@ -4335,7 +4427,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-004",
@@ -4382,7 +4475,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-005",
@@ -4429,7 +4523,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-006",
@@ -4476,7 +4571,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-007",
@@ -4523,7 +4619,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-008",
@@ -4570,7 +4667,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-009",
@@ -4617,7 +4715,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-010",
@@ -4664,7 +4763,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-011",
@@ -4711,7 +4811,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-012",
@@ -4758,7 +4859,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-013",
@@ -4805,7 +4907,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-014",
@@ -4852,7 +4955,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-gentsuki-015",
@@ -4899,7 +5003,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-001",
@@ -4946,7 +5051,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-002",
@@ -4993,7 +5099,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-003",
@@ -5040,7 +5147,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-004",
@@ -5087,7 +5195,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-005",
@@ -5134,7 +5243,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-006",
@@ -5181,7 +5291,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-007",
@@ -5228,7 +5339,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-008",
@@ -5275,7 +5387,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-009",
@@ -5322,7 +5435,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-010",
@@ -5369,7 +5483,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-011",
@@ -5416,7 +5531,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-012",
@@ -5463,7 +5579,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-013",
@@ -5510,7 +5627,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-014",
@@ -5557,7 +5675,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-gentsuki-015",
@@ -5604,7 +5723,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-001",
@@ -5651,7 +5771,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-002",
@@ -5698,7 +5819,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-003",
@@ -5745,7 +5867,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-004",
@@ -5792,7 +5915,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-005",
@@ -5839,7 +5963,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-006",
@@ -5886,7 +6011,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-007",
@@ -5933,7 +6059,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-008",
@@ -5980,7 +6107,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-009",
@@ -6027,7 +6155,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-010",
@@ -6074,7 +6203,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-011",
@@ -6121,7 +6251,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-012",
@@ -6168,7 +6299,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-013",
@@ -6215,7 +6347,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-014",
@@ -6262,7 +6395,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-gentsuki-015",
@@ -6309,7 +6443,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-001",
@@ -6356,7 +6491,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-002",
@@ -6403,7 +6539,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-003",
@@ -6450,7 +6587,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-004",
@@ -6497,7 +6635,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-005",
@@ -6544,7 +6683,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-006",
@@ -6591,7 +6731,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-007",
@@ -6638,7 +6779,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-008",
@@ -6685,7 +6827,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-009",
@@ -6732,7 +6875,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-010",
@@ -6779,7 +6923,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-011",
@@ -6826,7 +6971,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-012",
@@ -6873,7 +7019,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-013",
@@ -6920,7 +7067,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-014",
@@ -6967,7 +7115,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-gentsuki-015",
@@ -7014,7 +7163,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-001",
@@ -7061,7 +7211,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-002",
@@ -7108,7 +7259,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-003",
@@ -7155,7 +7307,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-004",
@@ -7202,7 +7355,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-005",
@@ -7249,7 +7403,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-006",
@@ -7296,7 +7451,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-007",
@@ -7343,7 +7499,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-008",
@@ -7390,7 +7547,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-009",
@@ -7437,7 +7595,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-010",
@@ -7484,7 +7643,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-011",
@@ -7531,7 +7691,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-012",
@@ -7578,7 +7739,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-013",
@@ -7625,7 +7787,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-014",
@@ -7672,7 +7835,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-gentsuki-015",
@@ -7719,7 +7883,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-001",
@@ -7766,7 +7931,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-002",
@@ -7813,7 +7979,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-003",
@@ -7860,7 +8027,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-004",
@@ -7907,7 +8075,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-005",
@@ -7954,7 +8123,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-006",
@@ -8001,7 +8171,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-007",
@@ -8048,7 +8219,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-008",
@@ -8095,7 +8267,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-009",
@@ -8142,7 +8315,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-010",
@@ -8189,7 +8363,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-011",
@@ -8236,7 +8411,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-012",
@@ -8283,7 +8459,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-013",
@@ -8330,7 +8507,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-014",
@@ -8377,7 +8555,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-gentsuki-015",
@@ -8424,7 +8603,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-001",
@@ -8471,7 +8651,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-002",
@@ -8518,7 +8699,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-003",
@@ -8565,7 +8747,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-004",
@@ -8612,7 +8795,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-005",
@@ -8659,7 +8843,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-006",
@@ -8706,7 +8891,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-007",
@@ -8753,7 +8939,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-008",
@@ -8800,7 +8987,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-009",
@@ -8847,7 +9035,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-010",
@@ -8894,7 +9083,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-011",
@@ -8941,7 +9131,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-012",
@@ -8988,7 +9179,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-013",
@@ -9035,7 +9227,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-014",
@@ -9082,7 +9275,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-gentsuki-015",
@@ -9129,7 +9323,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-gentsuki-022",
@@ -9184,7 +9379,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-gentsuki-023",
@@ -9229,7 +9425,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-gentsuki-024",
@@ -9274,7 +9471,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-gentsuki-025",
@@ -9319,7 +9517,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-gentsuki-026",
@@ -9364,7 +9563,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-gentsuki-027",
@@ -9409,7 +9609,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-gentsuki-028",
@@ -9454,7 +9655,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-gentsuki-029",
@@ -9499,7 +9701,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-gentsuki-030",
@@ -9554,7 +9757,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-gentsuki-031",
@@ -9599,7 +9803,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-gentsuki-021",
@@ -9644,7 +9849,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-gentsuki-022",
@@ -9689,7 +9895,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-gentsuki-023",
@@ -9734,7 +9941,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-gentsuki-024",
@@ -9779,7 +9987,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-gentsuki-025",
@@ -9824,7 +10033,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-gentsuki-026",
@@ -9869,7 +10079,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-gentsuki-027",
@@ -9914,7 +10125,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-gentsuki-028",
@@ -9959,7 +10171,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-gentsuki-029",
@@ -10004,7 +10217,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-gentsuki-030",
@@ -10049,7 +10263,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-034",
@@ -10104,7 +10319,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-035",
@@ -10159,7 +10375,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-036",
@@ -10204,7 +10421,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-037",
@@ -10249,7 +10467,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-038",
@@ -10294,7 +10513,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-039",
@@ -10339,7 +10559,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-040",
@@ -10384,7 +10605,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-041",
@@ -10429,7 +10651,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-042",
@@ -10474,7 +10697,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-043",
@@ -10519,7 +10743,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-044",
@@ -10564,7 +10789,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-045",
@@ -10609,7 +10835,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-046",
@@ -10654,7 +10881,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-gentsuki-047",
@@ -10699,7 +10927,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-gentsuki-021",
@@ -10744,7 +10973,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-gentsuki-022",
@@ -10789,7 +11019,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-gentsuki-023",
@@ -10834,7 +11065,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-gentsuki-024",
@@ -10879,7 +11111,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-gentsuki-025",
@@ -10924,7 +11157,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-gentsuki-026",
@@ -10969,7 +11203,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-gentsuki-027",
@@ -11014,7 +11249,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-gentsuki-028",
@@ -11059,7 +11295,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-gentsuki-029",
@@ -11104,7 +11341,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-gentsuki-030",
@@ -11149,7 +11387,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-001",
@@ -11196,7 +11435,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-002",
@@ -11243,7 +11483,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-003",
@@ -11290,7 +11531,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-004",
@@ -11337,7 +11579,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-005",
@@ -11384,7 +11627,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-006",
@@ -11431,7 +11675,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-007",
@@ -11478,7 +11723,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-008",
@@ -11525,7 +11771,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-009",
@@ -11572,7 +11819,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-010",
@@ -11619,7 +11867,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-011",
@@ -11666,7 +11915,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-012",
@@ -11713,7 +11963,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-013",
@@ -11760,7 +12011,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-014",
@@ -11807,7 +12059,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-015",
@@ -11854,7 +12107,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-016",
@@ -11901,7 +12155,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-017",
@@ -11948,7 +12203,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-018",
@@ -11995,7 +12251,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-019",
@@ -12042,7 +12299,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-020",
@@ -12089,7 +12347,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-021",
@@ -12136,7 +12395,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-022",
@@ -12183,7 +12443,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-023",
@@ -12230,7 +12491,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-024",
@@ -12277,7 +12539,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-025",
@@ -12324,7 +12587,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-026",
@@ -12371,7 +12635,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-027",
@@ -12418,7 +12683,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-028",
@@ -12465,7 +12731,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-029",
@@ -12512,7 +12779,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-030",
@@ -12559,7 +12827,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-031",
@@ -12606,7 +12875,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-032",
@@ -12653,7 +12923,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-033",
@@ -12700,7 +12971,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-034",
@@ -12745,7 +13017,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-035",
@@ -12790,7 +13063,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-036",
@@ -12835,7 +13109,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-037",
@@ -12880,7 +13155,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-038",
@@ -12925,7 +13201,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-039",
@@ -12970,7 +13247,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-040",
@@ -13015,7 +13293,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-041",
@@ -13060,7 +13339,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-042",
@@ -13105,7 +13385,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-043",
@@ -13150,7 +13431,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-044",
@@ -13195,7 +13477,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-045",
@@ -13240,7 +13523,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-046",
@@ -13285,7 +13569,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-047",
@@ -13330,7 +13615,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-048",
@@ -13375,7 +13661,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-gentsuki-049",
@@ -13420,7 +13707,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     }
   ]
 }

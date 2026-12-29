@@ -825,7 +825,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
                   alignment: WrapAlignment.center,
                   children: [
                     FilledButton.icon(
-                      onPressed: _loadGeneralDictionary,
+                      onPressed: () => _loadGeneralDictionary(forceRetry: true),
                       icon: const Icon(Icons.refresh),
                       label: const Text('Thử lại'),
                       style: FilledButton.styleFrom(

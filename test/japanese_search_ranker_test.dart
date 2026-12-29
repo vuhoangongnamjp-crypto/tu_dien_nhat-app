@@ -30,6 +30,15 @@ void main() {
     expect(JapaneseSearchRanker.score(taberu, 'taberu'), 900);
   });
 
+  test('prolonged katakana marks repeat the preceding vowel', () {
+    expect(JapaneseSearchRanker.kanaToRomaji('コーヒー'), 'koohii');
+    expect(JapaneseSearchRanker.kanaToRomaji('スーパー'), 'suupaa');
+    expect(JapaneseSearchRanker.kanaToRomaji('ラーメン'), 'raamen');
+    expect(JapaneseSearchRanker.normalizeRomaji('gakkou'), 'gakko');
+    expect(JapaneseSearchRanker.normalizeRomaji('gakkō'), 'gakko');
+    expect(JapaneseSearchRanker.normalizeRomaji('gakkoo'), 'gakko');
+  });
+
   test('short romaji ni prefers exact reading over longer prefix', () {
     const exact = <String, String>{
       'level': 'N5', 'kanji': '二', 'hiragana': 'に', 'meaning': 'hai',

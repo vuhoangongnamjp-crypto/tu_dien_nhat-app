@@ -57,7 +57,13 @@ class CommonDictionarySearchIndex {
       out.writeCharCode(kana);
     }
     final normalized = out.toString().replaceAll(RegExp(r'\s+'), '');
-    if (RegExp(r'^[a-z0-9āēīōūâêîôû]+
+    final isRomaji = normalized.isNotEmpty &&
+        normalized.runes.every((rune) =>
+            (rune >= 0x61 && rune <= 0x7A) ||
+            (rune >= 0x30 && rune <= 0x39) ||
+            'āēīōūâêîôû'.runes.contains(rune));
+    if (isRomaji) return JapaneseSearchRanker.normalizeRomaji(normalized);
+    return normalized;
   }
 
   static String normalizeVietnamese(String input) {

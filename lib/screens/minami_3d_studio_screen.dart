@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,8 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   static const _apiBase = String.fromEnvironment('MINAMI_3D_API_BASE_URL');
 
   PlatformFile? _image;
+  Uint8List? _imageBytes;
+  int _imageSize = 0;
   bool _busy = false;
   bool _notifying = false;
   String _status = 'Chọn một ảnh để bắt đầu tạo mô hình 3D.';
@@ -71,20 +74,21 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   Future<void> _chooseImage() async {
     if (_busy) return;
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final file = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: const ['jpg', 'jpeg', 'png', 'webp', 'tif', 'tiff'],
-        withData: true,
-        allowMultiple: false,
       );
-      if (result == null || result.files.isEmpty) return;
-      final file = result.files.single;
-      if (file.bytes == null || file.bytes!.isEmpty) {
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      if (bytes.isEmpty) {
         setState(() => _error = 'Không đọc được ảnh. Hãy thử chọn lại tệp.');
         return;
       }
+      final size = await file.length() ?? bytes.length;
       setState(() {
         _image = file;
+        _imageBytes = bytes;
+        _imageSize = size;
         _error = null;
         _jobId = null;
         _previewUrl = null;
@@ -92,7 +96,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         _objUrl = null;
         _orderCode = null;
         _progress = null;
-        _status = file.size > _softLimitBytes
+        _status = size > _softLimitBytes
             ? 'Ảnh lớn hơn 100 MB. Đây là giới hạn mềm; hãy cân nhắc nén ảnh trước khi tải lên.'
             : 'Đã chọn ảnh. Kiểm tra ảnh rồi nhấn “Tạo mô hình 3D”.';
       });
@@ -131,7 +135,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
 
   Future<void> _generate() async {
     final image = _image;
-    if (image == null || image.bytes == null || _busy) return;
+    if (image == null || _imageBytes == null || _busy) return;
     if (_baseUri == null) {
       setState(() => _error = 'MINAMI 3D API URL chưa hợp lệ.');
       return;
@@ -156,7 +160,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       request.fields['content_type'] = _mimeFor(image.name);
       request.files.add(http.MultipartFile.fromBytes(
         'image',
-        image.bytes!,
+        _imageBytes!,
         filename: image.name,
       ));
       final streamed = await request.send().timeout(const Duration(minutes: 3));
@@ -324,13 +328,13 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(color: const Color(0xFFE7D9D6)),
               ),
-              child: _image?.bytes != null
+              child: _imageBytes != null
                   ? Column(
                       children: [
                         if (_canPreviewImage(_image!.name))
                           ClipRRect(
                             borderRadius: BorderRadius.circular(12),
-                            child: Image.memory(_image!.bytes!, height: 210, fit: BoxFit.contain),
+                            child: Image.memory(_imageBytes!, height: 210, fit: BoxFit.contain),
                           )
                         else
                           const Padding(
@@ -338,7 +342,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                             child: Icon(Icons.image_outlined, size: 52, color: _brand),
                           ),
                         const SizedBox(height: 8),
-                        Text('${_image!.name} • ${(_image!.size / (1024 * 1024)).toStringAsFixed(1)} MB',
+                        Text('${_image!.name} • ${(_imageSize / (1024 * 1024)).toStringAsFixed(1)} MB',
                             textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w600)),
                         TextButton.icon(
                           onPressed: _busy ? null : _chooseImage,

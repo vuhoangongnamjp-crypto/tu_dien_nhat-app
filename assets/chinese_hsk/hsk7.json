@@ -143,14 +143,14 @@
       ],
       "examples": [
         {
-          "hanzi": "严谨的研究方法有助于提高结论的可信度。",
-          "pinyin": "Yánjǐn de yánjiū fāngfǎ yǒuzhù yú tígāo jiélùn de kěxìndù.",
-          "meaningVi": "Phương pháp nghiên cứu chặt chẽ giúp nâng cao độ tin cậy của kết luận。"
+          "hanzi": "志愿者们正在尽力安抚受灾群众的情绪。",
+          "pinyin": "Zhìyuànzhěmen zhèngzài jìnlì ānfǔ shòuzāi qúnzhòng de qíngxù.",
+          "meaningVi": "Các tình nguyện viên đang cố gắng trấn an tinh thần người dân vùng thiên tai."
         },
         {
-          "hanzi": "引用文献时，应当注明准确的出处。",
-          "pinyin": "Yǐnyòng wénxiàn shí, yīngdāng zhùmíng zhǔnquè de chūchù.",
-          "meaningVi": "Khi trích dẫn tài liệu, cần ghi rõ nguồn chính xác."
+          "hanzi": "经过警方仔细调查，这起案件终于水落石出。",
+          "pinyin": "Jīngguò jǐngfāng zǐxì diàochá, zhè qǐ ànjiàn zhōngyú shuǐluòshíchū.",
+          "meaningVi": "Sau khi cảnh sát điều tra kỹ lưỡng, vụ án này cuối cùng đã sáng tỏ."
         }
       ],
       "exercises": [
@@ -194,7 +194,7 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Sáu câu ví dụ được bổ sung theo nội dung do người dùng cung cấp; pinyin và nghĩa đã rà soát nội bộ, nhưng câu ví dụ chưa có nguồn giáo trình/nguồn ngôn ngữ độc lập để xác minh biên tập. Giữ verified=false và chờ duyệt."
     },
     {
       "id": "zh-hsk7-02",
@@ -336,14 +336,14 @@
       ],
       "examples": [
         {
-          "hanzi": "严谨的研究方法有助于提高结论的可信度。",
-          "pinyin": "Yánjǐn de yánjiū fāngfǎ yǒuzhù yú tígāo jiélùn de kěxìndù.",
-          "meaningVi": "Phương pháp nghiên cứu chặt chẽ giúp nâng cao độ tin cậy của kết luận。"
+          "hanzi": "面对各种不实传闻，相关部门迅速发布了声明。",
+          "pinyin": "Miànduì gèzhǒng bùshí chuánwén, xiāngguān bùmén xùnsù fābùle shēngmíng.",
+          "meaningVi": "Trước những tin đồn thất thiệt, cơ quan liên quan đã nhanh chóng ra thông báo."
         },
         {
-          "hanzi": "引用文献时，应当注明准确的出处。",
-          "pinyin": "Yǐnyòng wénxiàn shí, yīngdāng zhùmíng zhǔnquè de chūchù.",
-          "meaningVi": "Khi trích dẫn tài liệu, cần ghi rõ nguồn chính xác."
+          "hanzi": "经历了长时间的失败，他并没有垂头丧气。",
+          "pinyin": "Jīnglìle cháng shíjiān de shībài, tā bìng méiyǒu chuítóu-sàngqì.",
+          "meaningVi": "Sau thời gian dài thất bại, anh ấy vẫn không nản lòng."
         }
       ],
       "exercises": [
@@ -387,7 +387,7 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Sáu câu ví dụ được bổ sung theo nội dung do người dùng cung cấp; pinyin và nghĩa đã rà soát nội bộ, nhưng câu ví dụ chưa có nguồn giáo trình/nguồn ngôn ngữ độc lập để xác minh biên tập. Giữ verified=false và chờ duyệt."
     },
     {
       "id": "zh-hsk7-03",
@@ -529,14 +529,14 @@
       ],
       "examples": [
         {
-          "hanzi": "严谨的研究方法有助于提高结论的可信度。",
-          "pinyin": "Yánjǐn de yánjiū fāngfǎ yǒuzhù yú tígāo jiélùn de kěxìndù.",
-          "meaningVi": "Phương pháp nghiên cứu chặt chẽ giúp nâng cao độ tin cậy của kết luận。"
+          "hanzi": "医生建议他三个月后回医院复查。",
+          "pinyin": "Yīshēng jiànyì tā sān ge yuè hòu huí yīyuàn fùchá.",
+          "meaningVi": "Bác sĩ khuyên anh ấy ba tháng sau quay lại bệnh viện tái khám."
         },
         {
-          "hanzi": "引用文献时，应当注明准确的出处。",
-          "pinyin": "Yǐnyòng wénxiàn shí, yīngdāng zhùmíng zhǔnquè de chūchù.",
-          "meaningVi": "Khi trích dẫn tài liệu, cần ghi rõ nguồn chính xác."
+          "hanzi": "这种水果富含维生素，非常适合日常食用。",
+          "pinyin": "Zhè zhǒng shuǐguǒ fùhán wéishēngsù, fēicháng shìhé rìcháng shíyòng.",
+          "meaningVi": "Loại trái cây này giàu vitamin, rất thích hợp ăn hằng ngày."
         }
       ],
       "exercises": [
@@ -580,7 +580,7 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Sáu câu ví dụ được bổ sung theo nội dung do người dùng cung cấp; pinyin và nghĩa đã rà soát nội bộ, nhưng câu ví dụ chưa có nguồn giáo trình/nguồn ngôn ngữ độc lập để xác minh biên tập. Giữ verified=false và chờ duyệt."
     }
   ]
 }

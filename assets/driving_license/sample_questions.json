@@ -33005,7 +33005,7 @@
     {
       "id": "phase20-karimen-001",
       "category": "karimen",
-      "topic": "review_signals",
+      "topic": "signals",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「赤信号では、停止位置を越えて進んではならない」。",
@@ -33051,7 +33051,7 @@
     {
       "id": "phase20-karimen-002",
       "category": "karimen",
-      "topic": "review_signals",
+      "topic": "signals",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「赤信号では、停止位置を越えて進んではならない」。",
@@ -33097,7 +33097,7 @@
     {
       "id": "phase20-karimen-003",
       "category": "karimen",
-      "topic": "review_signals",
+      "topic": "signals",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「赤信号では、停止位置を越えて進んではならない」。",
@@ -33143,7 +33143,7 @@
     {
       "id": "phase20-karimen-004",
       "category": "karimen",
-      "topic": "review_stop_sign",
+      "topic": "stop_sign",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「「止まれ」の標識がある場所では、停止線の直前で一時停止する」。",
@@ -33189,7 +33189,7 @@
     {
       "id": "phase20-karimen-005",
       "category": "karimen",
-      "topic": "review_stop_sign",
+      "topic": "stop_sign",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「「止まれ」の標識がある場所では、停止線の直前で一時停止する」。",
@@ -33235,7 +33235,7 @@
     {
       "id": "phase20-karimen-006",
       "category": "karimen",
-      "topic": "review_stop_sign",
+      "topic": "stop_sign",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「「止まれ」の標識がある場所では、停止線の直前で一時停止する」。",
@@ -33281,7 +33281,7 @@
     {
       "id": "phase20-karimen-007",
       "category": "karimen",
-      "topic": "review_pedestrian_priority",
+      "topic": "pedestrian_priority",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「横断歩道を渡ろうとしている歩行者がいる場合、車はその通行を妨げてはならない」。",
@@ -33327,7 +33327,7 @@
     {
       "id": "phase20-karimen-008",
       "category": "karimen",
-      "topic": "review_pedestrian_priority",
+      "topic": "pedestrian_priority",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「横断歩道を渡ろうとしている歩行者がいる場合、車はその通行を妨げてはならない」。",
@@ -33373,7 +33373,7 @@
     {
       "id": "phase20-karimen-009",
       "category": "karimen",
-      "topic": "review_pedestrian_priority",
+      "topic": "pedestrian_priority",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「横断歩道を渡ろうとしている歩行者がいる場合、車はその通行を妨げてはならない」。",
@@ -33419,7 +33419,7 @@
     {
       "id": "phase20-karimen-010",
       "category": "karimen",
-      "topic": "review_railway_crossing",
+      "topic": "railway_crossing",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切を通過するときは、原則として直前で一時停止し、安全を確認する」。",
@@ -33465,7 +33465,7 @@
     {
       "id": "phase20-karimen-011",
       "category": "karimen",
-      "topic": "review_railway_crossing",
+      "topic": "railway_crossing",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切を通過するときは、原則として直前で一時停止し、安全を確認する」。",
@@ -33511,7 +33511,7 @@
     {
       "id": "phase20-karimen-012",
       "category": "karimen",
-      "topic": "review_railway_crossing",
+      "topic": "railway_crossing",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切を通過するときは、原則として直前で一時停止し、安全を確認する」。",
@@ -33557,7 +33557,7 @@
     {
       "id": "phase20-karimen-013",
       "category": "karimen",
-      "topic": "review_seat_belt",
+      "topic": "seat_belt",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「運転者は、シートベルトを着用しなくてもよい」。",
@@ -33603,7 +33603,7 @@
     {
       "id": "phase20-karimen-014",
       "category": "karimen",
-      "topic": "review_seat_belt",
+      "topic": "seat_belt",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「運転者は、シートベルトを着用しなくてもよい」。",
@@ -33649,7 +33649,7 @@
     {
       "id": "phase20-karimen-015",
       "category": "karimen",
-      "topic": "review_seat_belt",
+      "topic": "seat_belt",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「運転者は、シートベルトを着用しなくてもよい」。",
@@ -33695,7 +33695,7 @@
     {
       "id": "phase20-karimen-016",
       "category": "karimen",
-      "topic": "review_alcohol",
+      "topic": "alcohol",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「少量の酒を飲んだだけなら、車を運転してもよい」。",
@@ -33741,7 +33741,7 @@
     {
       "id": "phase20-karimen-017",
       "category": "karimen",
-      "topic": "review_alcohol",
+      "topic": "alcohol",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「少量の酒を飲んだだけなら、車を運転してもよい」。",
@@ -33787,7 +33787,7 @@
     {
       "id": "phase20-karimen-018",
       "category": "karimen",
-      "topic": "review_alcohol",
+      "topic": "alcohol",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「少量の酒を飲んだだけなら、車を運転してもよい」。",
@@ -33833,7 +33833,7 @@
     {
       "id": "phase20-karimen-019",
       "category": "karimen",
-      "topic": "review_following_distance",
+      "topic": "following_distance",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「前の車が急停止する可能性を考え、十分な車間距離を保つ」。",
@@ -33879,7 +33879,7 @@
     {
       "id": "phase20-karimen-020",
       "category": "karimen",
-      "topic": "review_following_distance",
+      "topic": "following_distance",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「前の車が急停止する可能性を考え、十分な車間距離を保つ」。",
@@ -33925,7 +33925,7 @@
     {
       "id": "phase20-karimen-021",
       "category": "karimen",
-      "topic": "review_following_distance",
+      "topic": "following_distance",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「前の車が急停止する可能性を考え、十分な車間距離を保つ」。",
@@ -33971,7 +33971,7 @@
     {
       "id": "phase20-karimen-022",
       "category": "karimen",
-      "topic": "review_emergency_vehicle",
+      "topic": "emergency_vehicle",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「交差点付近で緊急自動車が近づいてきたときは、進路を譲る」。",
@@ -34017,7 +34017,7 @@
     {
       "id": "phase20-karimen-023",
       "category": "karimen",
-      "topic": "review_emergency_vehicle",
+      "topic": "emergency_vehicle",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「交差点付近で緊急自動車が近づいてきたときは、進路を譲る」。",
@@ -34063,7 +34063,7 @@
     {
       "id": "phase20-karimen-024",
       "category": "karimen",
-      "topic": "review_emergency_vehicle",
+      "topic": "emergency_vehicle",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「交差点付近で緊急自動車が近づいてきたときは、進路を譲る」。",
@@ -34109,7 +34109,7 @@
     {
       "id": "phase20-karimen-025",
       "category": "karimen",
-      "topic": "review_lane_change",
+      "topic": "lane_change",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「進路を変える前に、ミラーや目視で周囲の安全を確認する」。",
@@ -34155,7 +34155,7 @@
     {
       "id": "phase20-karimen-026",
       "category": "karimen",
-      "topic": "review_lane_change",
+      "topic": "lane_change",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「進路を変える前に、ミラーや目視で周囲の安全を確認する」。",
@@ -34201,7 +34201,7 @@
     {
       "id": "phase20-karimen-027",
       "category": "karimen",
-      "topic": "review_lane_change",
+      "topic": "lane_change",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「進路を変える前に、ミラーや目視で周囲の安全を確認する」。",
@@ -34247,7 +34247,7 @@
     {
       "id": "phase20-karimen-028",
       "category": "karimen",
-      "topic": "review_night_lights",
+      "topic": "night_lights",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「夜間は、周囲の状況に応じて前照灯を適切に切り替える」。",
@@ -34293,7 +34293,7 @@
     {
       "id": "phase20-karimen-029",
       "category": "karimen",
-      "topic": "review_night_lights",
+      "topic": "night_lights",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「夜間は、周囲の状況に応じて前照灯を適切に切り替える」。",
@@ -34339,7 +34339,7 @@
     {
       "id": "phase20-karimen-030",
       "category": "karimen",
-      "topic": "review_night_lights",
+      "topic": "night_lights",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「夜間は、周囲の状況に応じて前照灯を適切に切り替える」。",
@@ -34385,7 +34385,7 @@
     {
       "id": "phase20-karimen-031",
       "category": "karimen",
-      "topic": "review_residential_speed_2026",
+      "topic": "residential_speed_2026",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
@@ -34431,7 +34431,7 @@
     {
       "id": "phase20-karimen-032",
       "category": "karimen",
-      "topic": "review_residential_speed_2026",
+      "topic": "residential_speed_2026",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
@@ -34477,7 +34477,7 @@
     {
       "id": "phase20-karimen-033",
       "category": "karimen",
-      "topic": "review_residential_speed_2026",
+      "topic": "residential_speed_2026",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
@@ -34523,7 +34523,7 @@
     {
       "id": "phase20-karimen-034",
       "category": "karimen",
-      "topic": "review_bicycle_sidepass_2026",
+      "topic": "bicycle_sidepass_2026",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自動車が自転車の右側を通過するとき、十分な間隔がなければ、間隔に応じた安全な速度で進行しなければならない」。",
@@ -34569,7 +34569,7 @@
     {
       "id": "phase20-karimen-035",
       "category": "karimen",
-      "topic": "review_bicycle_sidepass_2026",
+      "topic": "bicycle_sidepass_2026",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自動車が自転車の右側を通過するとき、十分な間隔がなければ、間隔に応じた安全な速度で進行しなければならない」。",
@@ -34615,7 +34615,7 @@
     {
       "id": "phase20-karimen-036",
       "category": "karimen",
-      "topic": "review_bicycle_sidepass_2026",
+      "topic": "bicycle_sidepass_2026",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自動車が自転車の右側を通過するとき、十分な間隔がなければ、間隔に応じた安全な速度で進行しなければならない」。",
@@ -34661,7 +34661,7 @@
     {
       "id": "phase20-karimen-037",
       "category": "karimen",
-      "topic": "review_signals_yellow",
+      "topic": "signals_yellow",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「黄色信号では、停止位置を越えて進んではならない。ただし、安全に停止できない場合を除く」。",
@@ -34705,7 +34705,7 @@
     {
       "id": "phase20-karimen-038",
       "category": "karimen",
-      "topic": "review_signals_yellow",
+      "topic": "signals_yellow",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「黄色信号では、停止位置を越えて進んではならない。ただし、安全に停止できない場合を除く」。",
@@ -34749,7 +34749,7 @@
     {
       "id": "phase20-karimen-039",
       "category": "karimen",
-      "topic": "review_signals_yellow",
+      "topic": "signals_yellow",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「黄色信号では、停止位置を越えて進んではならない。ただし、安全に停止できない場合を除く」。",
@@ -34793,7 +34793,7 @@
     {
       "id": "phase20-karimen-040",
       "category": "karimen",
-      "topic": "review_signals_flashing_red",
+      "topic": "signals_flashing_red",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「赤色の点滅信号では、車は停止位置で一時停止してから進む」。",
@@ -34837,7 +34837,7 @@
     {
       "id": "phase20-karimen-041",
       "category": "karimen",
-      "topic": "review_signals_flashing_red",
+      "topic": "signals_flashing_red",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「赤色の点滅信号では、車は停止位置で一時停止してから進む」。",
@@ -34881,7 +34881,7 @@
     {
       "id": "phase20-karimen-042",
       "category": "karimen",
-      "topic": "review_signals_flashing_red",
+      "topic": "signals_flashing_red",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「赤色の点滅信号では、車は停止位置で一時停止してから進む」。",
@@ -34925,7 +34925,7 @@
     {
       "id": "phase20-karimen-043",
       "category": "karimen",
-      "topic": "review_signals_flashing_yellow",
+      "topic": "signals_flashing_yellow",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「黄色の点滅信号では、周囲に注意して進行できる」。",
@@ -34969,7 +34969,7 @@
     {
       "id": "phase20-karimen-044",
       "category": "karimen",
-      "topic": "review_signals_flashing_yellow",
+      "topic": "signals_flashing_yellow",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「黄色の点滅信号では、周囲に注意して進行できる」。",
@@ -35013,7 +35013,7 @@
     {
       "id": "phase20-karimen-045",
       "category": "karimen",
-      "topic": "review_signals_flashing_yellow",
+      "topic": "signals_flashing_yellow",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「黄色の点滅信号では、周囲に注意して進行できる」。",
@@ -35057,7 +35057,7 @@
     {
       "id": "phase20-karimen-046",
       "category": "karimen",
-      "topic": "review_railway_crossing_sound",
+      "topic": "railway_crossing_sound",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切では、警報機が鳴っていなければ安全確認をせずに通過してよい」。",
@@ -35101,7 +35101,7 @@
     {
       "id": "phase20-karimen-047",
       "category": "karimen",
-      "topic": "review_railway_crossing_sound",
+      "topic": "railway_crossing_sound",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切では、警報機が鳴っていなければ安全確認をせずに通過してよい」。",
@@ -35145,7 +35145,7 @@
     {
       "id": "phase20-karimen-048",
       "category": "karimen",
-      "topic": "review_railway_crossing_sound",
+      "topic": "railway_crossing_sound",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切では、警報機が鳴っていなければ安全確認をせずに通過してよい」。",
@@ -35189,7 +35189,7 @@
     {
       "id": "phase20-karimen-049",
       "category": "karimen",
-      "topic": "review_crosswalk_approach",
+      "topic": "crosswalk_approach",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「横断歩道に近づくとき、歩行者がいないことが明らかでない場合は、停止できる速度に減速する」。",
@@ -35233,7 +35233,7 @@
     {
       "id": "phase20-karimen-050",
       "category": "karimen",
-      "topic": "review_crosswalk_approach",
+      "topic": "crosswalk_approach",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「横断歩道に近づくとき、歩行者がいないことが明らかでない場合は、停止できる速度に減速する」。",
@@ -35277,7 +35277,7 @@
     {
       "id": "phase20-karimen-051",
       "category": "karimen",
-      "topic": "review_crosswalk_approach",
+      "topic": "crosswalk_approach",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「横断歩道に近づくとき、歩行者がいないことが明らかでない場合は、停止できる速度に減速する」。",
@@ -35321,7 +35321,7 @@
     {
       "id": "phase20-karimen-052",
       "category": "karimen",
-      "topic": "review_crosswalk_overtake",
+      "topic": "crosswalk_overtake",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しをしてよい」。",
@@ -35365,7 +35365,7 @@
     {
       "id": "phase20-karimen-053",
       "category": "karimen",
-      "topic": "review_crosswalk_overtake",
+      "topic": "crosswalk_overtake",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しをしてよい」。",
@@ -35409,7 +35409,7 @@
     {
       "id": "phase20-karimen-054",
       "category": "karimen",
-      "topic": "review_crosswalk_overtake",
+      "topic": "crosswalk_overtake",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しをしてよい」。",
@@ -35453,7 +35453,7 @@
     {
       "id": "phase20-karimen-055",
       "category": "karimen",
-      "topic": "review_seat_child",
+      "topic": "seat_child",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「６歳未満の幼児を自動車に乗せるときは、原則としてチャイルドシートを使用する」。",
@@ -35497,7 +35497,7 @@
     {
       "id": "phase20-karimen-056",
       "category": "karimen",
-      "topic": "review_seat_child",
+      "topic": "seat_child",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「６歳未満の幼児を自動車に乗せるときは、原則としてチャイルドシートを使用する」。",
@@ -35541,7 +35541,7 @@
     {
       "id": "phase20-karimen-057",
       "category": "karimen",
-      "topic": "review_seat_child",
+      "topic": "seat_child",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「６歳未満の幼児を自動車に乗せるときは、原則としてチャイルドシートを使用する」。",
@@ -35585,7 +35585,7 @@
     {
       "id": "phase20-karimen-058",
       "category": "karimen",
-      "topic": "review_phone_handheld",
+      "topic": "phone_handheld",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「運転中、手に持った携帯電話で通話したり画面を注視したりしてはならない」。",
@@ -35629,7 +35629,7 @@
     {
       "id": "phase20-karimen-059",
       "category": "karimen",
-      "topic": "review_phone_handheld",
+      "topic": "phone_handheld",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「運転中、手に持った携帯電話で通話したり画面を注視したりしてはならない」。",
@@ -35673,7 +35673,7 @@
     {
       "id": "phase20-honmen-001",
       "category": "honmen",
-      "topic": "review_speed_limit",
+      "topic": "speed_limit",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「標識などで最高速度が指定されている道路では、その速度を超えてはならない」。",
@@ -35719,7 +35719,7 @@
     {
       "id": "phase20-honmen-002",
       "category": "honmen",
-      "topic": "review_speed_limit",
+      "topic": "speed_limit",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「標識などで最高速度が指定されている道路では、その速度を超えてはならない」。",
@@ -35765,7 +35765,7 @@
     {
       "id": "phase20-honmen-003",
       "category": "honmen",
-      "topic": "review_speed_limit",
+      "topic": "speed_limit",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「標識などで最高速度が指定されている道路では、その速度を超えてはならない」。",
@@ -35811,7 +35811,7 @@
     {
       "id": "phase20-honmen-004",
       "category": "honmen",
-      "topic": "review_crosswalk_overtake",
+      "topic": "crosswalk_overtake",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しや追い抜きが禁止される」。",
@@ -35857,7 +35857,7 @@
     {
       "id": "phase20-honmen-005",
       "category": "honmen",
-      "topic": "review_crosswalk_overtake",
+      "topic": "crosswalk_overtake",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しや追い抜きが禁止される」。",
@@ -35903,7 +35903,7 @@
     {
       "id": "phase20-honmen-006",
       "category": "honmen",
-      "topic": "review_crosswalk_overtake",
+      "topic": "crosswalk_overtake",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しや追い抜きが禁止される」。",
@@ -35949,7 +35949,7 @@
     {
       "id": "phase20-honmen-007",
       "category": "honmen",
-      "topic": "review_parking",
+      "topic": "parking",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「駐車禁止の場所でも、短時間なら自由に駐車できる」。",
@@ -35995,7 +35995,7 @@
     {
       "id": "phase20-honmen-008",
       "category": "honmen",
-      "topic": "review_parking",
+      "topic": "parking",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「駐車禁止の場所でも、短時間なら自由に駐車できる」。",
@@ -36041,7 +36041,7 @@
     {
       "id": "phase20-honmen-009",
       "category": "honmen",
-      "topic": "review_parking",
+      "topic": "parking",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「駐車禁止の場所でも、短時間なら自由に駐車できる」。",
@@ -36087,7 +36087,7 @@
     {
       "id": "phase20-honmen-010",
       "category": "honmen",
-      "topic": "review_railway",
+      "topic": "railway",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切の警報機が鳴っているときは、遮断機が上がっていても進入しない」。",
@@ -36133,7 +36133,7 @@
     {
       "id": "phase20-honmen-011",
       "category": "honmen",
-      "topic": "review_railway",
+      "topic": "railway",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切の警報機が鳴っているときは、遮断機が上がっていても進入しない」。",
@@ -36179,7 +36179,7 @@
     {
       "id": "phase20-honmen-012",
       "category": "honmen",
-      "topic": "review_railway",
+      "topic": "railway",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切の警報機が鳴っているときは、遮断機が上がっていても進入しない」。",
@@ -36225,7 +36225,7 @@
     {
       "id": "phase20-honmen-013",
       "category": "honmen",
-      "topic": "review_highway_reverse",
+      "topic": "highway_reverse",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路で出口を通り過ぎた場合、バックして戻ってよい」。",
@@ -36271,7 +36271,7 @@
     {
       "id": "phase20-honmen-014",
       "category": "honmen",
-      "topic": "review_highway_reverse",
+      "topic": "highway_reverse",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路で出口を通り過ぎた場合、バックして戻ってよい」。",
@@ -36317,7 +36317,7 @@
     {
       "id": "phase20-honmen-015",
       "category": "honmen",
-      "topic": "review_highway_reverse",
+      "topic": "highway_reverse",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路で出口を通り過ぎた場合、バックして戻ってよい」。",
@@ -36363,7 +36363,7 @@
     {
       "id": "phase20-honmen-016",
       "category": "honmen",
-      "topic": "review_phone",
+      "topic": "phone",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「運転中に携帯電話を手に持って通話や画面注視をしてもよい」。",
@@ -36409,7 +36409,7 @@
     {
       "id": "phase20-honmen-017",
       "category": "honmen",
-      "topic": "review_phone",
+      "topic": "phone",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「運転中に携帯電話を手に持って通話や画面注視をしてもよい」。",
@@ -36455,7 +36455,7 @@
     {
       "id": "phase20-honmen-018",
       "category": "honmen",
-      "topic": "review_phone",
+      "topic": "phone",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「運転中に携帯電話を手に持って通話や画面注視をしてもよい」。",
@@ -36501,7 +36501,7 @@
     {
       "id": "phase20-honmen-019",
       "category": "honmen",
-      "topic": "review_night_dazzle",
+      "topic": "night_dazzle",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「対向車と行き違うときは、相手を幻惑しないよう前照灯を下向きにする」。",
@@ -36547,7 +36547,7 @@
     {
       "id": "phase20-honmen-020",
       "category": "honmen",
-      "topic": "review_night_dazzle",
+      "topic": "night_dazzle",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「対向車と行き違うときは、相手を幻惑しないよう前照灯を下向きにする」。",
@@ -36593,7 +36593,7 @@
     {
       "id": "phase20-honmen-021",
       "category": "honmen",
-      "topic": "review_night_dazzle",
+      "topic": "night_dazzle",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「対向車と行き違うときは、相手を幻惑しないよう前照灯を下向きにする」。",
@@ -36639,7 +36639,7 @@
     {
       "id": "phase20-honmen-022",
       "category": "honmen",
-      "topic": "review_children",
+      "topic": "children",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「子供や高齢者の近くでは、危険を予測して速度を落とし、必要に応じて停止できるようにする」。",
@@ -36685,7 +36685,7 @@
     {
       "id": "phase20-honmen-023",
       "category": "honmen",
-      "topic": "review_children",
+      "topic": "children",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「子供や高齢者の近くでは、危険を予測して速度を落とし、必要に応じて停止できるようにする」。",
@@ -36731,7 +36731,7 @@
     {
       "id": "phase20-honmen-024",
       "category": "honmen",
-      "topic": "review_children",
+      "topic": "children",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「子供や高齢者の近くでは、危険を予測して速度を落とし、必要に応じて停止できるようにする」。",
@@ -36777,7 +36777,7 @@
     {
       "id": "phase20-honmen-025",
       "category": "honmen",
-      "topic": "review_seat_children",
+      "topic": "seat_children",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「幼児を乗せる場合、体格に合ったチャイルドシートを使用する」。",
@@ -36823,7 +36823,7 @@
     {
       "id": "phase20-honmen-026",
       "category": "honmen",
-      "topic": "review_seat_children",
+      "topic": "seat_children",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「幼児を乗せる場合、体格に合ったチャイルドシートを使用する」。",
@@ -36869,7 +36869,7 @@
     {
       "id": "phase20-honmen-027",
       "category": "honmen",
-      "topic": "review_seat_children",
+      "topic": "seat_children",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「幼児を乗せる場合、体格に合ったチャイルドシートを使用する」。",
@@ -36915,7 +36915,7 @@
     {
       "id": "phase20-honmen-028",
       "category": "honmen",
-      "topic": "review_fatigue",
+      "topic": "fatigue",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「疲労や眠気が強いときでも、予定があれば運転を続けてよい」。",
@@ -36961,7 +36961,7 @@
     {
       "id": "phase20-honmen-029",
       "category": "honmen",
-      "topic": "review_fatigue",
+      "topic": "fatigue",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「疲労や眠気が強いときでも、予定があれば運転を続けてよい」。",
@@ -37007,7 +37007,7 @@
     {
       "id": "phase20-honmen-030",
       "category": "honmen",
-      "topic": "review_fatigue",
+      "topic": "fatigue",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「疲労や眠気が強いときでも、予定があれば運転を続けてよい」。",
@@ -37053,7 +37053,7 @@
     {
       "id": "phase20-honmen-031",
       "category": "honmen",
-      "topic": "review_residential_speed_signs_2026",
+      "topic": "residential_speed_signs_2026",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「法定最高速度が30km/hとなる生活道路でも、道路標識等で40km/hと指定されている場合は、指定速度が最高速度となる」。",
@@ -37099,7 +37099,7 @@
     {
       "id": "phase20-honmen-032",
       "category": "honmen",
-      "topic": "review_residential_speed_signs_2026",
+      "topic": "residential_speed_signs_2026",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「法定最高速度が30km/hとなる生活道路でも、道路標識等で40km/hと指定されている場合は、指定速度が最高速度となる」。",
@@ -37145,7 +37145,7 @@
     {
       "id": "phase20-honmen-033",
       "category": "honmen",
-      "topic": "review_residential_speed_signs_2026",
+      "topic": "residential_speed_signs_2026",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「法定最高速度が30km/hとなる生活道路でも、道路標識等で40km/hと指定されている場合は、指定速度が最高速度となる」。",
@@ -37191,7 +37191,7 @@
     {
       "id": "phase20-honmen-034",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass_2026",
+      "topic": "bicycle_sidepass_2026",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自転車との間隔を約1メートル確保できない場合でも、車は速度を落とさずに追い抜いてよい」。",
@@ -37237,7 +37237,7 @@
     {
       "id": "phase20-honmen-035",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass_2026",
+      "topic": "bicycle_sidepass_2026",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自転車との間隔を約1メートル確保できない場合でも、車は速度を落とさずに追い抜いてよい」。",
@@ -37283,7 +37283,7 @@
     {
       "id": "phase20-honmen-036",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass_2026",
+      "topic": "bicycle_sidepass_2026",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自転車との間隔を約1メートル確保できない場合でも、車は速度を落とさずに追い抜いてよい」。",
@@ -37329,7 +37329,7 @@
     {
       "id": "phase20-honmen-037",
       "category": "honmen",
-      "topic": "review_residential_speed_sign",
+      "topic": "residential_speed_sign",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「標識などで別の最高速度が指定されている道路では、その指定速度に従う」。",
@@ -37373,7 +37373,7 @@
     {
       "id": "phase20-honmen-038",
       "category": "honmen",
-      "topic": "review_residential_speed_sign",
+      "topic": "residential_speed_sign",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「標識などで別の最高速度が指定されている道路では、その指定速度に従う」。",
@@ -37417,7 +37417,7 @@
     {
       "id": "phase20-honmen-039",
       "category": "honmen",
-      "topic": "review_residential_speed_sign",
+      "topic": "residential_speed_sign",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「標識などで別の最高速度が指定されている道路では、その指定速度に従う」。",
@@ -37461,7 +37461,7 @@
     {
       "id": "phase20-honmen-040",
       "category": "honmen",
-      "topic": "review_residential_speed_unmarked",
+      "topic": "residential_speed_unmarked",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「中央線などがなく、法令上の生活道路の条件を満たす道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
@@ -37505,7 +37505,7 @@
     {
       "id": "phase20-honmen-041",
       "category": "honmen",
-      "topic": "review_residential_speed_unmarked",
+      "topic": "residential_speed_unmarked",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「中央線などがなく、法令上の生活道路の条件を満たす道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
@@ -37549,7 +37549,7 @@
     {
       "id": "phase20-honmen-042",
       "category": "honmen",
-      "topic": "review_residential_speed_unmarked",
+      "topic": "residential_speed_unmarked",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「中央線などがなく、法令上の生活道路の条件を満たす道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
@@ -37593,7 +37593,7 @@
     {
       "id": "phase20-honmen-043",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass",
+      "topic": "bicycle_sidepass",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自転車の右側を通過するとき、十分な間隔を確保できない場合は、安全な速度に減速する」。",
@@ -37637,7 +37637,7 @@
     {
       "id": "phase20-honmen-044",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass",
+      "topic": "bicycle_sidepass",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自転車の右側を通過するとき、十分な間隔を確保できない場合は、安全な速度に減速する」。",
@@ -37681,7 +37681,7 @@
     {
       "id": "phase20-honmen-045",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass",
+      "topic": "bicycle_sidepass",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自転車の右側を通過するとき、十分な間隔を確保できない場合は、安全な速度に減速する」。",
@@ -37725,7 +37725,7 @@
     {
       "id": "phase20-honmen-046",
       "category": "honmen",
-      "topic": "review_bicycle_left",
+      "topic": "bicycle_left",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自転車は、車道と歩道の区別がある道路では、原則として車道の左側を通行する」。",
@@ -37769,7 +37769,7 @@
     {
       "id": "phase20-honmen-047",
       "category": "honmen",
-      "topic": "review_bicycle_left",
+      "topic": "bicycle_left",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自転車は、車道と歩道の区別がある道路では、原則として車道の左側を通行する」。",
@@ -37813,7 +37813,7 @@
     {
       "id": "phase20-honmen-048",
       "category": "honmen",
-      "topic": "review_bicycle_left",
+      "topic": "bicycle_left",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自転車は、車道と歩道の区別がある道路では、原則として車道の左側を通行する」。",
@@ -37857,7 +37857,7 @@
     {
       "id": "phase20-honmen-049",
       "category": "honmen",
-      "topic": "review_overtake_left",
+      "topic": "overtake_left",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「前の車を追い越すときは、原則としてその車の左側を通過する」。",
@@ -37901,7 +37901,7 @@
     {
       "id": "phase20-honmen-050",
       "category": "honmen",
-      "topic": "review_overtake_left",
+      "topic": "overtake_left",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「前の車を追い越すときは、原則としてその車の左側を通過する」。",
@@ -37945,7 +37945,7 @@
     {
       "id": "phase20-honmen-051",
       "category": "honmen",
-      "topic": "review_overtake_left",
+      "topic": "overtake_left",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「前の車を追い越すときは、原則としてその車の左側を通過する」。",
@@ -37989,7 +37989,7 @@
     {
       "id": "phase20-honmen-052",
       "category": "honmen",
-      "topic": "review_railway_queue",
+      "topic": "railway_queue",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切の先に自車が入れる余地がないときは、踏切内に進入してはならない」。",
@@ -38033,7 +38033,7 @@
     {
       "id": "phase20-honmen-053",
       "category": "honmen",
-      "topic": "review_railway_queue",
+      "topic": "railway_queue",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切の先に自車が入れる余地がないときは、踏切内に進入してはならない」。",
@@ -38077,7 +38077,7 @@
     {
       "id": "phase20-honmen-054",
       "category": "honmen",
-      "topic": "review_railway_queue",
+      "topic": "railway_queue",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切の先に自車が入れる余地がないときは、踏切内に進入してはならない」。",
@@ -38121,7 +38121,7 @@
     {
       "id": "phase20-honmen-055",
       "category": "honmen",
-      "topic": "review_parking_intersection",
+      "topic": "parking_intersection",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「交差点付近では、交通の妨げにならないよう、法令で定められた駐停車禁止場所を避ける」。",
@@ -38165,7 +38165,7 @@
     {
       "id": "phase20-honmen-056",
       "category": "honmen",
-      "topic": "review_parking_intersection",
+      "topic": "parking_intersection",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「交差点付近では、交通の妨げにならないよう、法令で定められた駐停車禁止場所を避ける」。",
@@ -38209,7 +38209,7 @@
     {
       "id": "phase20-honmen-057",
       "category": "honmen",
-      "topic": "review_parking_intersection",
+      "topic": "parking_intersection",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「交差点付近では、交通の妨げにならないよう、法令で定められた駐停車禁止場所を避ける」。",
@@ -38253,7 +38253,7 @@
     {
       "id": "phase20-honmen-058",
       "category": "honmen",
-      "topic": "review_tunnel_stop",
+      "topic": "tunnel_stop",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「トンネル内では、危険防止などやむを得ない場合を除き、駐車や停車をしない」。",
@@ -38297,7 +38297,7 @@
     {
       "id": "phase20-honmen-059",
       "category": "honmen",
-      "topic": "review_tunnel_stop",
+      "topic": "tunnel_stop",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「トンネル内では、危険防止などやむを得ない場合を除き、駐車や停車をしない」。",
@@ -38341,7 +38341,7 @@
     {
       "id": "phase20-honmen-060",
       "category": "honmen",
-      "topic": "review_tunnel_stop",
+      "topic": "tunnel_stop",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「トンネル内では、危険防止などやむを得ない場合を除き、駐車や停車をしない」。",
@@ -38385,7 +38385,7 @@
     {
       "id": "phase20-honmen-061",
       "category": "honmen",
-      "topic": "review_expressway_reverse",
+      "topic": "expressway_reverse",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路の出口を通り過ぎた場合、バックして戻ってもよい」。",
@@ -38429,7 +38429,7 @@
     {
       "id": "phase20-honmen-062",
       "category": "honmen",
-      "topic": "review_expressway_reverse",
+      "topic": "expressway_reverse",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路の出口を通り過ぎた場合、バックして戻ってもよい」。",
@@ -38473,7 +38473,7 @@
     {
       "id": "phase20-honmen-063",
       "category": "honmen",
-      "topic": "review_expressway_reverse",
+      "topic": "expressway_reverse",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路の出口を通り過ぎた場合、バックして戻ってもよい」。",
@@ -38517,7 +38517,7 @@
     {
       "id": "phase20-honmen-064",
       "category": "honmen",
-      "topic": "review_load_secure",
+      "topic": "load_secure",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「荷物を積むときは、走行中に落下したり視界を妨げたりしないよう固定する」。",
@@ -38561,7 +38561,7 @@
     {
       "id": "phase20-honmen-065",
       "category": "honmen",
-      "topic": "review_load_secure",
+      "topic": "load_secure",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「荷物を積むときは、走行中に落下したり視界を妨げたりしないよう固定する」。",
@@ -38605,7 +38605,7 @@
     {
       "id": "phase20-honmen-066",
       "category": "honmen",
-      "topic": "review_load_secure",
+      "topic": "load_secure",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「荷物を積むときは、走行中に落下したり視界を妨げたりしないよう固定する」。",
@@ -38649,7 +38649,7 @@
     {
       "id": "phase20-honmen-067",
       "category": "honmen",
-      "topic": "review_fog_lights",
+      "topic": "fog_lights",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「霧などで視界が悪いときは、速度を落とし、必要に応じて適切な灯火を使用する」。",
@@ -38693,7 +38693,7 @@
     {
       "id": "phase20-honmen-068",
       "category": "honmen",
-      "topic": "review_fog_lights",
+      "topic": "fog_lights",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「霧などで視界が悪いときは、速度を落とし、必要に応じて適切な灯火を使用する」。",
@@ -38737,7 +38737,7 @@
     {
       "id": "phase20-honmen-069",
       "category": "honmen",
-      "topic": "review_fog_lights",
+      "topic": "fog_lights",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「霧などで視界が悪いときは、速度を落とし、必要に応じて適切な灯火を使用する」。",
@@ -38781,7 +38781,7 @@
     {
       "id": "phase20-honmen-070",
       "category": "honmen",
-      "topic": "review_accident_stop",
+      "topic": "accident_stop",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「交通事故を起こしたときは、負傷者の救護や危険防止など必要な措置をとり、警察へ報告する」。",
@@ -38825,7 +38825,7 @@
     {
       "id": "phase20-honmen-071",
       "category": "honmen",
-      "topic": "review_accident_stop",
+      "topic": "accident_stop",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「交通事故を起こしたときは、負傷者の救護や危険防止など必要な措置をとり、警察へ報告する」。",
@@ -38869,7 +38869,7 @@
     {
       "id": "phase20-honmen-072",
       "category": "honmen",
-      "topic": "review_accident_stop",
+      "topic": "accident_stop",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「交通事故を起こしたときは、負傷者の救護や危険防止など必要な措置をとり、警察へ報告する」。",
@@ -38913,7 +38913,7 @@
     {
       "id": "phase20-honmen-073",
       "category": "honmen",
-      "topic": "review_warning_triangle",
+      "topic": "warning_triangle",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路で故障などにより停止したときは、後続車に危険を知らせる措置をとる」。",
@@ -38957,7 +38957,7 @@
     {
       "id": "phase20-honmen-074",
       "category": "honmen",
-      "topic": "review_warning_triangle",
+      "topic": "warning_triangle",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路で故障などにより停止したときは、後続車に危険を知らせる措置をとる」。",
@@ -39001,7 +39001,7 @@
     {
       "id": "phase20-honmen-075",
       "category": "honmen",
-      "topic": "review_warning_triangle",
+      "topic": "warning_triangle",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路で故障などにより停止したときは、後続車に危険を知らせる措置をとる」。",
@@ -39045,7 +39045,7 @@
     {
       "id": "phase20-honmen-076",
       "category": "honmen",
-      "topic": "review_roundabout",
+      "topic": "roundabout",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「環状交差点に入るときは、環状交差点内を通行する車両の進行を妨げない」。",
@@ -39089,7 +39089,7 @@
     {
       "id": "phase20-honmen-077",
       "category": "honmen",
-      "topic": "review_roundabout",
+      "topic": "roundabout",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「環状交差点に入るときは、環状交差点内を通行する車両の進行を妨げない」。",
@@ -39133,7 +39133,7 @@
     {
       "id": "phase20-honmen-078",
       "category": "honmen",
-      "topic": "review_roundabout",
+      "topic": "roundabout",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「環状交差点に入るときは、環状交差点内を通行する車両の進行を妨げない」。",
@@ -39177,7 +39177,7 @@
     {
       "id": "phase20-honmen-079",
       "category": "honmen",
-      "topic": "review_railway_emergency",
+      "topic": "railway_emergency",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切内で車が動かなくなった場合は、列車に知らせるなど、直ちに危険を知らせる措置をとる」。",
@@ -39221,7 +39221,7 @@
     {
       "id": "phase20-honmen-080",
       "category": "honmen",
-      "topic": "review_railway_emergency",
+      "topic": "railway_emergency",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切内で車が動かなくなった場合は、列車に知らせるなど、直ちに危険を知らせる措置をとる」。",
@@ -39265,7 +39265,7 @@
     {
       "id": "phase20-honmen-081",
       "category": "honmen",
-      "topic": "review_railway_emergency",
+      "topic": "railway_emergency",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切内で車が動かなくなった場合は、列車に知らせるなど、直ちに危険を知らせる措置をとる」。",
@@ -39309,7 +39309,7 @@
     {
       "id": "phase20-honmen-082",
       "category": "honmen",
-      "topic": "review_motorway_merge",
+      "topic": "motorway_merge",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路に合流するときは、本線を走る車の流れを確認し、安全な速度で合流する」。",
@@ -39353,7 +39353,7 @@
     {
       "id": "phase20-honmen-083",
       "category": "honmen",
-      "topic": "review_motorway_merge",
+      "topic": "motorway_merge",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路に合流するときは、本線を走る車の流れを確認し、安全な速度で合流する」。",
@@ -39397,7 +39397,7 @@
     {
       "id": "phase20-honmen-084",
       "category": "honmen",
-      "topic": "review_motorway_merge",
+      "topic": "motorway_merge",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路に合流するときは、本線を走る車の流れを確認し、安全な速度で合流する」。",
@@ -39441,7 +39441,7 @@
     {
       "id": "phase20-honmen-085",
       "category": "honmen",
-      "topic": "review_pedestrian_night",
+      "topic": "pedestrian_night",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「夜間に歩行者を見つけたときは、速度を調整し、安全な間隔を保って通過する」。",
@@ -39485,7 +39485,7 @@
     {
       "id": "phase20-honmen-086",
       "category": "honmen",
-      "topic": "review_pedestrian_night",
+      "topic": "pedestrian_night",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「夜間に歩行者を見つけたときは、速度を調整し、安全な間隔を保って通過する」。",
@@ -39529,7 +39529,7 @@
     {
       "id": "phase20-honmen-087",
       "category": "honmen",
-      "topic": "review_pedestrian_night",
+      "topic": "pedestrian_night",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「夜間に歩行者を見つけたときは、速度を調整し、安全な間隔を保って通過する」。",
@@ -39573,7 +39573,7 @@
     {
       "id": "phase20-honmen-088",
       "category": "honmen",
-      "topic": "review_highway_distance",
+      "topic": "highway_distance",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路では、速度が高いほど十分な車間距離を確保する必要がある」。",
@@ -39619,7 +39619,7 @@
     {
       "id": "phase20-honmen-089",
       "category": "honmen",
-      "topic": "review_highway_distance",
+      "topic": "highway_distance",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路では、速度が高いほど十分な車間距離を確保する必要がある」。",
@@ -39665,7 +39665,7 @@
     {
       "id": "phase20-honmen-090",
       "category": "honmen",
-      "topic": "review_highway_distance",
+      "topic": "highway_distance",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路では、速度が高いほど十分な車間距離を確保する必要がある」。",
@@ -39711,7 +39711,7 @@
     {
       "id": "phase20-honmen-091",
       "category": "honmen",
-      "topic": "review_highway_shoulder",
+      "topic": "highway_shoulder",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路の路肩は、渋滞を避けるために走行してよい」。",
@@ -39757,7 +39757,7 @@
     {
       "id": "phase20-honmen-092",
       "category": "honmen",
-      "topic": "review_highway_shoulder",
+      "topic": "highway_shoulder",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路の路肩は、渋滞を避けるために走行してよい」。",
@@ -39803,7 +39803,7 @@
     {
       "id": "phase20-honmen-093",
       "category": "honmen",
-      "topic": "review_highway_shoulder",
+      "topic": "highway_shoulder",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路の路肩は、渋滞を避けるために走行してよい」。",
@@ -39849,7 +39849,7 @@
     {
       "id": "phase20-honmen-094",
       "category": "honmen",
-      "topic": "review_merge_signal",
+      "topic": "merge_signal",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路の合流では、本線を走る車の流れを確認し、安全な速度で合流する」。",
@@ -39895,7 +39895,7 @@
     {
       "id": "phase20-honmen-095",
       "category": "honmen",
-      "topic": "review_merge_signal",
+      "topic": "merge_signal",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路の合流では、本線を走る車の流れを確認し、安全な速度で合流する」。",
@@ -39941,7 +39941,7 @@
     {
       "id": "phase20-honmen-096",
       "category": "honmen",
-      "topic": "review_merge_signal",
+      "topic": "merge_signal",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路の合流では、本線を走る車の流れを確認し、安全な速度で合流する」。",
@@ -39987,7 +39987,7 @@
     {
       "id": "phase20-honmen-097",
       "category": "honmen",
-      "topic": "review_tire_blowout",
+      "topic": "tire_blowout",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「走行中にタイヤが破裂したときは、急ブレーキや急ハンドルを避け、徐々に速度を落とす」。",
@@ -40033,7 +40033,7 @@
     {
       "id": "phase20-honmen-098",
       "category": "honmen",
-      "topic": "review_tire_blowout",
+      "topic": "tire_blowout",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「走行中にタイヤが破裂したときは、急ブレーキや急ハンドルを避け、徐々に速度を落とす」。",
@@ -40079,7 +40079,7 @@
     {
       "id": "phase20-honmen-099",
       "category": "honmen",
-      "topic": "review_tire_blowout",
+      "topic": "tire_blowout",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「走行中にタイヤが破裂したときは、急ブレーキや急ハンドルを避け、徐々に速度を落とす」。",
@@ -40125,7 +40125,7 @@
     {
       "id": "phase20-honmen-100",
       "category": "honmen",
-      "topic": "review_aquaplaning",
+      "topic": "aquaplaning",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「水たまりを高速で通過すると、タイヤが路面から浮く現象が起きることがある」。",
@@ -40171,7 +40171,7 @@
     {
       "id": "phase20-honmen-101",
       "category": "honmen",
-      "topic": "review_aquaplaning",
+      "topic": "aquaplaning",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「水たまりを高速で通過すると、タイヤが路面から浮く現象が起きることがある」。",
@@ -40217,7 +40217,7 @@
     {
       "id": "phase20-honmen-102",
       "category": "honmen",
-      "topic": "review_aquaplaning",
+      "topic": "aquaplaning",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「水たまりを高速で通過すると、タイヤが路面から浮く現象が起きることがある」。",
@@ -40263,7 +40263,7 @@
     {
       "id": "phase20-honmen-103",
       "category": "honmen",
-      "topic": "review_fatigue_break",
+      "topic": "fatigue_break",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「長時間運転で疲れを感じたときは、休憩を取ってから運転を続ける」。",
@@ -40309,7 +40309,7 @@
     {
       "id": "phase20-honmen-104",
       "category": "honmen",
-      "topic": "review_fatigue_break",
+      "topic": "fatigue_break",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「長時間運転で疲れを感じたときは、休憩を取ってから運転を続ける」。",
@@ -40355,7 +40355,7 @@
     {
       "id": "phase20-honmen-105",
       "category": "honmen",
-      "topic": "review_fatigue_break",
+      "topic": "fatigue_break",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「長時間運転で疲れを感じたときは、休憩を取ってから運転を続ける」。",
@@ -40401,7 +40401,7 @@
     {
       "id": "phase20-honmen-106",
       "category": "honmen",
-      "topic": "review_medicine_driving",
+      "topic": "medicine_driving",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「眠気を起こす薬を服用した場合でも、本人が慣れていれば運転してよい」。",
@@ -40447,7 +40447,7 @@
     {
       "id": "phase20-honmen-107",
       "category": "honmen",
-      "topic": "review_medicine_driving",
+      "topic": "medicine_driving",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「眠気を起こす薬を服用した場合でも、本人が慣れていれば運転してよい」。",
@@ -40493,7 +40493,7 @@
     {
       "id": "phase20-honmen-108",
       "category": "honmen",
-      "topic": "review_medicine_driving",
+      "topic": "medicine_driving",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「眠気を起こす薬を服用した場合でも、本人が慣れていれば運転してよい」。",
@@ -40539,7 +40539,7 @@
     {
       "id": "phase20-honmen-109",
       "category": "honmen",
-      "topic": "review_accident_report",
+      "topic": "accident_report",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「交通事故を起こしたときは、負傷者の救護と危険防止を行い、警察に報告する」。",
@@ -40585,7 +40585,7 @@
     {
       "id": "phase20-honmen-110",
       "category": "honmen",
-      "topic": "review_accident_report",
+      "topic": "accident_report",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「交通事故を起こしたときは、負傷者の救護と危険防止を行い、警察に報告する」。",
@@ -40631,7 +40631,7 @@
     {
       "id": "phase20-honmen-111",
       "category": "honmen",
-      "topic": "review_accident_report",
+      "topic": "accident_report",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「交通事故を起こしたときは、負傷者の救護と危険防止を行い、警察に報告する」。",
@@ -40677,7 +40677,7 @@
     {
       "id": "phase20-honmen-112",
       "category": "honmen",
-      "topic": "review_accident_move_vehicle",
+      "topic": "accident_move_vehicle",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「事故車両が交通の妨げになる場合は、安全を確認して可能な範囲で移動させる」。",
@@ -40723,7 +40723,7 @@
     {
       "id": "phase20-honmen-113",
       "category": "honmen",
-      "topic": "review_accident_move_vehicle",
+      "topic": "accident_move_vehicle",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「事故車両が交通の妨げになる場合は、安全を確認して可能な範囲で移動させる」。",
@@ -40769,7 +40769,7 @@
     {
       "id": "phase20-honmen-114",
       "category": "honmen",
-      "topic": "review_accident_move_vehicle",
+      "topic": "accident_move_vehicle",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「事故車両が交通の妨げになる場合は、安全を確認して可能な範囲で移動させる」。",
@@ -40815,7 +40815,7 @@
     {
       "id": "phase20-honmen-115",
       "category": "honmen",
-      "topic": "review_child_seat",
+      "topic": "child_seat",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「幼児を自動車に乗せるときは、原則として年齢に応じたチャイルドシートを使用する」。",
@@ -40861,7 +40861,7 @@
     {
       "id": "phase20-honmen-116",
       "category": "honmen",
-      "topic": "review_child_seat",
+      "topic": "child_seat",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「幼児を自動車に乗せるときは、原則として年齢に応じたチャイルドシートを使用する」。",
@@ -40907,7 +40907,7 @@
     {
       "id": "phase20-honmen-117",
       "category": "honmen",
-      "topic": "review_child_seat",
+      "topic": "child_seat",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「幼児を自動車に乗せるときは、原則として年齢に応じたチャイルドシートを使用する」。",
@@ -40953,7 +40953,7 @@
     {
       "id": "phase20-honmen-118",
       "category": "honmen",
-      "topic": "review_cargo_secure",
+      "topic": "cargo_secure",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「荷物を積むときは、運転者の視界やハンドル操作を妨げないよう固定する」。",
@@ -40999,7 +40999,7 @@
     {
       "id": "phase20-honmen-119",
       "category": "honmen",
-      "topic": "review_cargo_secure",
+      "topic": "cargo_secure",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「荷物を積むときは、運転者の視界やハンドル操作を妨げないよう固定する」。",
@@ -41045,7 +41045,7 @@
     {
       "id": "phase20-honmen-120",
       "category": "honmen",
-      "topic": "review_cargo_secure",
+      "topic": "cargo_secure",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「荷物を積むときは、運転者の視界やハンドル操作を妨げないよう固定する」。",
@@ -41091,7 +41091,7 @@
     {
       "id": "phase20-honmen-121",
       "category": "honmen",
-      "topic": "review_fog_distance",
+      "topic": "fog_distance",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「濃霧のときは、速度を落とし、必要に応じて前照灯や霧灯を使う」。",
@@ -41137,7 +41137,7 @@
     {
       "id": "phase20-honmen-122",
       "category": "honmen",
-      "topic": "review_fog_distance",
+      "topic": "fog_distance",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「濃霧のときは、速度を落とし、必要に応じて前照灯や霧灯を使う」。",
@@ -41183,7 +41183,7 @@
     {
       "id": "phase20-honmen-123",
       "category": "honmen",
-      "topic": "review_fog_distance",
+      "topic": "fog_distance",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「濃霧のときは、速度を落とし、必要に応じて前照灯や霧灯を使う」。",
@@ -41229,7 +41229,7 @@
     {
       "id": "phase20-honmen-124",
       "category": "honmen",
-      "topic": "review_motorcycle_helmet",
+      "topic": "motorcycle_helmet",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「二輪車を運転するときは、あごひもを確実に締めたヘルメットを着用する」。",
@@ -41275,7 +41275,7 @@
     {
       "id": "phase20-honmen-125",
       "category": "honmen",
-      "topic": "review_motorcycle_helmet",
+      "topic": "motorcycle_helmet",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「二輪車を運転するときは、あごひもを確実に締めたヘルメットを着用する」。",
@@ -41321,7 +41321,7 @@
     {
       "id": "phase20-honmen-126",
       "category": "honmen",
-      "topic": "review_motorcycle_helmet",
+      "topic": "motorcycle_helmet",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「二輪車を運転するときは、あごひもを確実に締めたヘルメットを着用する」。",
@@ -41367,7 +41367,7 @@
     {
       "id": "phase20-honmen-127",
       "category": "honmen",
-      "topic": "review_automatic_hill",
+      "topic": "automatic_hill",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「オートマチック車を坂道に駐車するときは、パーキングブレーキを確実にかける」。",
@@ -41413,7 +41413,7 @@
     {
       "id": "phase20-honmen-128",
       "category": "honmen",
-      "topic": "review_automatic_hill",
+      "topic": "automatic_hill",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「オートマチック車を坂道に駐車するときは、パーキングブレーキを確実にかける」。",
@@ -41459,7 +41459,7 @@
     {
       "id": "phase20-honmen-129",
       "category": "honmen",
-      "topic": "review_automatic_hill",
+      "topic": "automatic_hill",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「オートマチック車を坂道に駐車するときは、パーキングブレーキを確実にかける」。",
@@ -41505,7 +41505,7 @@
     {
       "id": "phase20-honmen-130",
       "category": "honmen",
-      "topic": "review_automatic_neutral",
+      "topic": "automatic_neutral",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「走行中に長い下り坂を下るとき、オートマチック車をNにすれば安全性が高まる」。",
@@ -41551,7 +41551,7 @@
     {
       "id": "phase20-honmen-131",
       "category": "honmen",
-      "topic": "review_automatic_neutral",
+      "topic": "automatic_neutral",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「走行中に長い下り坂を下るとき、オートマチック車をNにすれば安全性が高まる」。",
@@ -41597,7 +41597,7 @@
     {
       "id": "phase20-honmen-132",
       "category": "honmen",
-      "topic": "review_automatic_neutral",
+      "topic": "automatic_neutral",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「走行中に長い下り坂を下るとき、オートマチック車をNにすれば安全性が高まる」。",
@@ -41643,7 +41643,7 @@
     {
       "id": "phase20-honmen-133",
       "category": "honmen",
-      "topic": "review_abs_braking",
+      "topic": "abs_braking",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「ABSが作動したときは、ブレーキペダルを強く踏み続け、ハンドルで進路を調整する」。",
@@ -41689,7 +41689,7 @@
     {
       "id": "phase20-honmen-134",
       "category": "honmen",
-      "topic": "review_abs_braking",
+      "topic": "abs_braking",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「ABSが作動したときは、ブレーキペダルを強く踏み続け、ハンドルで進路を調整する」。",
@@ -41735,7 +41735,7 @@
     {
       "id": "phase20-honmen-135",
       "category": "honmen",
-      "topic": "review_abs_braking",
+      "topic": "abs_braking",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「ABSが作動したときは、ブレーキペダルを強く踏み続け、ハンドルで進路を調整する」。",
@@ -41781,7 +41781,7 @@
     {
       "id": "phase20-honmen-136",
       "category": "honmen",
-      "topic": "review_winter_tires",
+      "topic": "winter_tires",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「雪道や凍結路では、乾燥した道路と同じ感覚で急加速や急ブレーキをしてよい」。",
@@ -41827,7 +41827,7 @@
     {
       "id": "phase20-honmen-137",
       "category": "honmen",
-      "topic": "review_winter_tires",
+      "topic": "winter_tires",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「雪道や凍結路では、乾燥した道路と同じ感覚で急加速や急ブレーキをしてよい」。",
@@ -41873,7 +41873,7 @@
     {
       "id": "phase20-honmen-138",
       "category": "honmen",
-      "topic": "review_winter_tires",
+      "topic": "winter_tires",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「雪道や凍結路では、乾燥した道路と同じ感覚で急加速や急ブレーキをしてよい」。",
@@ -41919,7 +41919,7 @@
     {
       "id": "phase20-honmen-139",
       "category": "honmen",
-      "topic": "review_curve_braking",
+      "topic": "curve_braking",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「カーブに入る前に十分減速し、カーブの途中で急ブレーキをかけないようにする」。",
@@ -41965,7 +41965,7 @@
     {
       "id": "phase20-honmen-140",
       "category": "honmen",
-      "topic": "review_curve_braking",
+      "topic": "curve_braking",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「カーブに入る前に十分減速し、カーブの途中で急ブレーキをかけないようにする」。",
@@ -42011,7 +42011,7 @@
     {
       "id": "phase20-honmen-141",
       "category": "honmen",
-      "topic": "review_curve_braking",
+      "topic": "curve_braking",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「カーブに入る前に十分減速し、カーブの途中で急ブレーキをかけないようにする」。",
@@ -42057,7 +42057,7 @@
     {
       "id": "phase20-honmen-142",
       "category": "honmen",
-      "topic": "review_downhill_engine",
+      "topic": "downhill_engine",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「長い下り坂では、低いギアを使うなどしてエンジンブレーキを活用する」。",
@@ -42103,7 +42103,7 @@
     {
       "id": "phase20-honmen-143",
       "category": "honmen",
-      "topic": "review_downhill_engine",
+      "topic": "downhill_engine",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「長い下り坂では、低いギアを使うなどしてエンジンブレーキを活用する」。",
@@ -42149,7 +42149,7 @@
     {
       "id": "phase20-honmen-144",
       "category": "honmen",
-      "topic": "review_downhill_engine",
+      "topic": "downhill_engine",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「長い下り坂では、低いギアを使うなどしてエンジンブレーキを活用する」。",
@@ -42195,7 +42195,7 @@
     {
       "id": "phase20-honmen-145",
       "category": "honmen",
-      "topic": "review_tunnel_entry",
+      "topic": "tunnel_entry",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「明るい場所から暗いトンネルに入るときは、目が慣れるまで速度を落として注意する」。",
@@ -42241,7 +42241,7 @@
     {
       "id": "phase20-honmen-146",
       "category": "honmen",
-      "topic": "review_tunnel_entry",
+      "topic": "tunnel_entry",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「明るい場所から暗いトンネルに入るときは、目が慣れるまで速度を落として注意する」。",
@@ -42287,7 +42287,7 @@
     {
       "id": "phase20-honmen-147",
       "category": "honmen",
-      "topic": "review_tunnel_entry",
+      "topic": "tunnel_entry",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「明るい場所から暗いトンネルに入るときは、目が慣れるまで速度を落として注意する」。",
@@ -42333,7 +42333,7 @@
     {
       "id": "phase20-honmen-148",
       "category": "honmen",
-      "topic": "review_load_overhang",
+      "topic": "load_overhang",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「積載物が車体からはみ出す場合は、法律上の制限や必要な表示を確認する」。",
@@ -42379,7 +42379,7 @@
     {
       "id": "phase20-honmen-149",
       "category": "honmen",
-      "topic": "review_load_overhang",
+      "topic": "load_overhang",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「積載物が車体からはみ出す場合は、法律上の制限や必要な表示を確認する」。",
@@ -42425,7 +42425,7 @@
     {
       "id": "phase20-honmen-150",
       "category": "honmen",
-      "topic": "review_load_overhang",
+      "topic": "load_overhang",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「積載物が車体からはみ出す場合は、法律上の制限や必要な表示を確認する」。",
@@ -42471,7 +42471,7 @@
     {
       "id": "phase20-honmen-151",
       "category": "honmen",
-      "topic": "review_vehicle_inspection",
+      "topic": "vehicle_inspection",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「日常点検で異常を見つけた場合は、必要な整備を行ってから運転する」。",
@@ -42517,7 +42517,7 @@
     {
       "id": "phase20-honmen-152",
       "category": "honmen",
-      "topic": "review_vehicle_inspection",
+      "topic": "vehicle_inspection",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「日常点検で異常を見つけた場合は、必要な整備を行ってから運転する」。",
@@ -42563,7 +42563,7 @@
     {
       "id": "phase20-honmen-153",
       "category": "honmen",
-      "topic": "review_vehicle_inspection",
+      "topic": "vehicle_inspection",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「日常点検で異常を見つけた場合は、必要な整備を行ってから運転する」。",
@@ -42609,7 +42609,7 @@
     {
       "id": "phase20-honmen-154",
       "category": "honmen",
-      "topic": "review_insurance_responsibility",
+      "topic": "insurance_responsibility",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自動車を運行する場合は、自賠責保険など法律で義務付けられた備えを確認する」。",
@@ -42655,7 +42655,7 @@
     {
       "id": "phase20-honmen-155",
       "category": "honmen",
-      "topic": "review_insurance_responsibility",
+      "topic": "insurance_responsibility",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自動車を運行する場合は、自賠責保険など法律で義務付けられた備えを確認する」。",
@@ -42701,7 +42701,7 @@
     {
       "id": "phase20-honmen-156",
       "category": "honmen",
-      "topic": "review_insurance_responsibility",
+      "topic": "insurance_responsibility",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自動車を運行する場合は、自賠責保険など法律で義務付けられた備えを確認する」。",
@@ -42747,7 +42747,7 @@
     {
       "id": "phase20-honmen-157",
       "category": "honmen",
-      "topic": "review_fire_vehicle",
+      "topic": "fire_vehicle",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「消防車や救急車が近づいたときは、進路を譲り、通行を妨げない」。",
@@ -42793,7 +42793,7 @@
     {
       "id": "phase20-honmen-158",
       "category": "honmen",
-      "topic": "review_fire_vehicle",
+      "topic": "fire_vehicle",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「消防車や救急車が近づいたときは、進路を譲り、通行を妨げない」。",
@@ -42839,7 +42839,7 @@
     {
       "id": "phase20-honmen-159",
       "category": "honmen",
-      "topic": "review_fire_vehicle",
+      "topic": "fire_vehicle",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「消防車や救急車が近づいたときは、進路を譲り、通行を妨げない」。",
@@ -42885,7 +42885,7 @@
     {
       "id": "phase20-honmen-160",
       "category": "honmen",
-      "topic": "review_night_stop",
+      "topic": "night_stop",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「夜間にやむを得ず道路上に停止するときは、非常点滅表示灯などで後続車に知らせる」。",
@@ -42931,7 +42931,7 @@
     {
       "id": "phase20-honmen-161",
       "category": "honmen",
-      "topic": "review_night_stop",
+      "topic": "night_stop",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「夜間にやむを得ず道路上に停止するときは、非常点滅表示灯などで後続車に知らせる」。",
@@ -42977,7 +42977,7 @@
     {
       "id": "phase20-honmen-162",
       "category": "honmen",
-      "topic": "review_night_stop",
+      "topic": "night_stop",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「夜間にやむを得ず道路上に停止するときは、非常点滅表示灯などで後続車に知らせる」。",
@@ -43023,7 +43023,7 @@
     {
       "id": "phase20-honmen-163",
       "category": "honmen",
-      "topic": "review_crosswind_bridge",
+      "topic": "crosswind_bridge",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「橋の上やトンネル出口では横風を受けることがあるため、ハンドルをしっかり保持する」。",
@@ -43069,7 +43069,7 @@
     {
       "id": "phase20-honmen-164",
       "category": "honmen",
-      "topic": "review_crosswind_bridge",
+      "topic": "crosswind_bridge",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「橋の上やトンネル出口では横風を受けることがあるため、ハンドルをしっかり保持する」。",
@@ -43115,7 +43115,7 @@
     {
       "id": "phase20-honmen-165",
       "category": "honmen",
-      "topic": "review_crosswind_bridge",
+      "topic": "crosswind_bridge",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「橋の上やトンネル出口では横風を受けることがあるため、ハンドルをしっかり保持する」。",
@@ -43161,7 +43161,7 @@
     {
       "id": "phase20-honmen-166",
       "category": "honmen",
-      "topic": "review_pedestrian_blind_truck",
+      "topic": "pedestrian_blind_truck",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「大型車の直前や直後を横断する歩行者は、運転席から見えにくいことがある」。",
@@ -43207,7 +43207,7 @@
     {
       "id": "phase20-honmen-167",
       "category": "honmen",
-      "topic": "review_pedestrian_blind_truck",
+      "topic": "pedestrian_blind_truck",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「大型車の直前や直後を横断する歩行者は、運転席から見えにくいことがある」。",
@@ -43253,7 +43253,7 @@
     {
       "id": "phase20-honmen-168",
       "category": "honmen",
-      "topic": "review_pedestrian_blind_truck",
+      "topic": "pedestrian_blind_truck",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「大型車の直前や直後を横断する歩行者は、運転席から見えにくいことがある」。",
@@ -43299,7 +43299,7 @@
     {
       "id": "phase20-honmen-169",
       "category": "honmen",
-      "topic": "review_accident_witness",
+      "topic": "accident_witness",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「交通事故を目撃した場合、負傷者の救護や警察への連絡に協力することが望ましい」。",
@@ -43345,7 +43345,7 @@
     {
       "id": "phase20-honmen-170",
       "category": "honmen",
-      "topic": "review_accident_witness",
+      "topic": "accident_witness",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「交通事故を目撃した場合、負傷者の救護や警察への連絡に協力することが望ましい」。",
@@ -43391,7 +43391,7 @@
     {
       "id": "phase20-honmen-171",
       "category": "honmen",
-      "topic": "review_accident_witness",
+      "topic": "accident_witness",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「交通事故を目撃した場合、負傷者の救護や警察への連絡に協力することが望ましい」。",
@@ -43437,7 +43437,7 @@
     {
       "id": "phase20-honmen-172",
       "category": "honmen",
-      "topic": "review_brake_failure",
+      "topic": "brake_failure",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「走行中にブレーキが効かなくなったときは、低いギアやエンジンブレーキなどを利用して安全に減速する」。",
@@ -43483,7 +43483,7 @@
     {
       "id": "phase20-honmen-173",
       "category": "honmen",
-      "topic": "review_brake_failure",
+      "topic": "brake_failure",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「走行中にブレーキが効かなくなったときは、低いギアやエンジンブレーキなどを利用して安全に減速する」。",
@@ -43529,7 +43529,7 @@
     {
       "id": "phase20-honmen-174",
       "category": "honmen",
-      "topic": "review_brake_failure",
+      "topic": "brake_failure",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「走行中にブレーキが効かなくなったときは、低いギアやエンジンブレーキなどを利用して安全に減速する」。",
@@ -43575,7 +43575,7 @@
     {
       "id": "phase20-honmen-175",
       "category": "honmen",
-      "topic": "review_engine_overheat",
+      "topic": "engine_overheat",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「エンジンが異常に熱くなったときは、安全な場所に停止して原因を確認する」。",
@@ -43621,7 +43621,7 @@
     {
       "id": "phase20-honmen-176",
       "category": "honmen",
-      "topic": "review_engine_overheat",
+      "topic": "engine_overheat",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「エンジンが異常に熱くなったときは、安全な場所に停止して原因を確認する」。",
@@ -43667,7 +43667,7 @@
     {
       "id": "phase20-honmen-177",
       "category": "honmen",
-      "topic": "review_engine_overheat",
+      "topic": "engine_overheat",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「エンジンが異常に熱くなったときは、安全な場所に停止して原因を確認する」。",
@@ -43713,7 +43713,7 @@
     {
       "id": "phase20-honmen-178",
       "category": "honmen",
-      "topic": "review_tire_pressure",
+      "topic": "tire_pressure",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「タイヤの空気圧は、指定された基準を目安に定期的に点検する」。",
@@ -43759,7 +43759,7 @@
     {
       "id": "phase20-honmen-179",
       "category": "honmen",
-      "topic": "review_tire_pressure",
+      "topic": "tire_pressure",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「タイヤの空気圧は、指定された基準を目安に定期的に点検する」。",
@@ -43805,7 +43805,7 @@
     {
       "id": "phase20-honmen-180",
       "category": "honmen",
-      "topic": "review_tire_pressure",
+      "topic": "tire_pressure",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「タイヤの空気圧は、指定された基準を目安に定期的に点検する」。",
@@ -43851,7 +43851,7 @@
     {
       "id": "phase20-honmen-181",
       "category": "honmen",
-      "topic": "review_trailer_distance",
+      "topic": "trailer_distance",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「けん引しているときは、通常より停止距離が長くなることを考えて運転する」。",
@@ -43897,7 +43897,7 @@
     {
       "id": "phase20-honmen-182",
       "category": "honmen",
-      "topic": "review_trailer_distance",
+      "topic": "trailer_distance",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「けん引しているときは、通常より停止距離が長くなることを考えて運転する」。",
@@ -43943,7 +43943,7 @@
     {
       "id": "phase20-honmen-183",
       "category": "honmen",
-      "topic": "review_trailer_distance",
+      "topic": "trailer_distance",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「けん引しているときは、通常より停止距離が長くなることを考えて運転する」。",
@@ -43989,7 +43989,7 @@
     {
       "id": "phase20-honmen-184",
       "category": "honmen",
-      "topic": "review_fog_following",
+      "topic": "fog_following",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「霧の中では、前の車の尾灯だけを頼りに接近して走行する」。",
@@ -44035,7 +44035,7 @@
     {
       "id": "phase20-honmen-185",
       "category": "honmen",
-      "topic": "review_fog_following",
+      "topic": "fog_following",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「霧の中では、前の車の尾灯だけを頼りに接近して走行する」。",
@@ -44081,7 +44081,7 @@
     {
       "id": "phase20-honmen-186",
       "category": "honmen",
-      "topic": "review_fog_following",
+      "topic": "fog_following",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「霧の中では、前の車の尾灯だけを頼りに接近して走行する」。",
@@ -44127,7 +44127,7 @@
     {
       "id": "phase20-honmen-187",
       "category": "honmen",
-      "topic": "review_emergency_triangle",
+      "topic": "emergency_triangle",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路でやむを得ず停止した場合は、後続車に停止車両を知らせる措置を取る」。",
@@ -44173,7 +44173,7 @@
     {
       "id": "phase20-honmen-188",
       "category": "honmen",
-      "topic": "review_emergency_triangle",
+      "topic": "emergency_triangle",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路でやむを得ず停止した場合は、後続車に停止車両を知らせる措置を取る」。",
@@ -44219,7 +44219,7 @@
     {
       "id": "phase20-honmen-189",
       "category": "honmen",
-      "topic": "review_emergency_triangle",
+      "topic": "emergency_triangle",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路でやむを得ず停止した場合は、後続車に停止車両を知らせる措置を取る」。",
@@ -44265,7 +44265,7 @@
     {
       "id": "phase20-honmen-190",
       "category": "honmen",
-      "topic": "review_first_aid_scene",
+      "topic": "first_aid_scene",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「交通事故の現場では、二次事故を防ぐため周囲の安全を確保してから救護する」。",
@@ -44311,7 +44311,7 @@
     {
       "id": "phase20-honmen-191",
       "category": "honmen",
-      "topic": "review_first_aid_scene",
+      "topic": "first_aid_scene",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「交通事故の現場では、二次事故を防ぐため周囲の安全を確保してから救護する」。",
@@ -44357,7 +44357,7 @@
     {
       "id": "phase20-honmen-192",
       "category": "honmen",
-      "topic": "review_first_aid_scene",
+      "topic": "first_aid_scene",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「交通事故の現場では、二次事故を防ぐため周囲の安全を確保してから救護する」。",
@@ -44403,7 +44403,7 @@
     {
       "id": "phase20-honmen-193",
       "category": "honmen",
-      "topic": "review_seatbelt_rear",
+      "topic": "seatbelt_rear",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「後部座席の同乗者も、シートベルトを着用する」。",
@@ -44449,7 +44449,7 @@
     {
       "id": "phase20-honmen-194",
       "category": "honmen",
-      "topic": "review_seatbelt_rear",
+      "topic": "seatbelt_rear",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「後部座席の同乗者も、シートベルトを着用する」。",
@@ -44495,7 +44495,7 @@
     {
       "id": "phase20-honmen-195",
       "category": "honmen",
-      "topic": "review_seatbelt_rear",
+      "topic": "seatbelt_rear",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「後部座席の同乗者も、シートベルトを着用する」。",
@@ -44541,7 +44541,7 @@
     {
       "id": "phase20-honmen-196",
       "category": "honmen",
-      "topic": "review_child_front_airbag",
+      "topic": "child_front_airbag",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「チャイルドシートを助手席に取り付ける場合、エアバッグの影響など車両の取扱説明書を確認する」。",
@@ -44587,7 +44587,7 @@
     {
       "id": "phase20-honmen-197",
       "category": "honmen",
-      "topic": "review_child_front_airbag",
+      "topic": "child_front_airbag",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「チャイルドシートを助手席に取り付ける場合、エアバッグの影響など車両の取扱説明書を確認する」。",
@@ -44633,7 +44633,7 @@
     {
       "id": "phase20-honmen-198",
       "category": "honmen",
-      "topic": "review_child_front_airbag",
+      "topic": "child_front_airbag",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「チャイルドシートを助手席に取り付ける場合、エアバッグの影響など車両の取扱説明書を確認する」。",
@@ -44679,7 +44679,7 @@
     {
       "id": "phase20-honmen-199",
       "category": "honmen",
-      "topic": "review_night_highbeam_switch",
+      "topic": "night_highbeam_switch",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「前方に歩行者や自転車がいるときは、ハイビームで相手を幻惑しないようにする」。",
@@ -44725,7 +44725,7 @@
     {
       "id": "phase20-honmen-200",
       "category": "honmen",
-      "topic": "review_night_highbeam_switch",
+      "topic": "night_highbeam_switch",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「前方に歩行者や自転車がいるときは、ハイビームで相手を幻惑しないようにする」。",
@@ -44771,7 +44771,7 @@
     {
       "id": "phase20-honmen-201",
       "category": "honmen",
-      "topic": "review_night_highbeam_switch",
+      "topic": "night_highbeam_switch",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「前方に歩行者や自転車がいるときは、ハイビームで相手を幻惑しないようにする」。",
@@ -44817,7 +44817,7 @@
     {
       "id": "phase20-honmen-202",
       "category": "honmen",
-      "topic": "review_rain_wipers",
+      "topic": "rain_wipers",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「雨天時は、ワイパーや窓の曇り取りを適切に使い、視界を確保する」。",
@@ -44863,7 +44863,7 @@
     {
       "id": "phase20-honmen-203",
       "category": "honmen",
-      "topic": "review_rain_wipers",
+      "topic": "rain_wipers",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「雨天時は、ワイパーや窓の曇り取りを適切に使い、視界を確保する」。",
@@ -44909,7 +44909,7 @@
     {
       "id": "phase20-honmen-204",
       "category": "honmen",
-      "topic": "review_rain_wipers",
+      "topic": "rain_wipers",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「雨天時は、ワイパーや窓の曇り取りを適切に使い、視界を確保する」。",
@@ -44955,7 +44955,7 @@
     {
       "id": "phase20-honmen-205",
       "category": "honmen",
-      "topic": "review_bicycle_lane_change",
+      "topic": "bicycle_lane_change",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自転車の近くで進路変更するときは、ミラーと目視で安全を確認する」。",
@@ -45001,7 +45001,7 @@
     {
       "id": "phase20-honmen-206",
       "category": "honmen",
-      "topic": "review_bicycle_lane_change",
+      "topic": "bicycle_lane_change",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自転車の近くで進路変更するときは、ミラーと目視で安全を確認する」。",
@@ -45047,7 +45047,7 @@
     {
       "id": "phase20-honmen-207",
       "category": "honmen",
-      "topic": "review_bicycle_lane_change",
+      "topic": "bicycle_lane_change",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自転車の近くで進路変更するときは、ミラーと目視で安全を確認する」。",
@@ -45093,7 +45093,7 @@
     {
       "id": "phase20-honmen-208",
       "category": "honmen",
-      "topic": "review_residential_limit_change",
+      "topic": "residential_limit_change",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「2026年9月1日以降、中央線や車両通行帯のない一般道路の法定速度は、原則として時速30キロメートルとなる」。",
@@ -45139,7 +45139,7 @@
     {
       "id": "phase20-honmen-209",
       "category": "honmen",
-      "topic": "review_residential_limit_change",
+      "topic": "residential_limit_change",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「2026年9月1日以降、中央線や車両通行帯のない一般道路の法定速度は、原則として時速30キロメートルとなる」。",
@@ -45185,7 +45185,7 @@
     {
       "id": "phase20-honmen-210",
       "category": "honmen",
-      "topic": "review_residential_limit_change",
+      "topic": "residential_limit_change",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「2026年9月1日以降、中央線や車両通行帯のない一般道路の法定速度は、原則として時速30キロメートルとなる」。",
@@ -45231,7 +45231,7 @@
     {
       "id": "phase20-honmen-211",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass_rule",
+      "topic": "bicycle_sidepass_rule",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自動車が自転車の側方を通過する際の規定は、2026年4月1日から施行された」。",
@@ -45277,7 +45277,7 @@
     {
       "id": "phase20-honmen-212",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass_rule",
+      "topic": "bicycle_sidepass_rule",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自動車が自転車の側方を通過する際の規定は、2026年4月1日から施行された」。",
@@ -45323,7 +45323,7 @@
     {
       "id": "phase20-honmen-213",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass_rule",
+      "topic": "bicycle_sidepass_rule",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自動車が自転車の側方を通過する際の規定は、2026年4月1日から施行された」。",
@@ -45369,7 +45369,7 @@
     {
       "id": "phase20-honmen-214",
       "category": "honmen",
-      "topic": "review_vehicle_owner_check",
+      "topic": "vehicle_owner_check",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自動車の使用者は、車両を安全な状態に保つため必要な点検整備を行う」。",
@@ -45415,7 +45415,7 @@
     {
       "id": "phase20-honmen-215",
       "category": "honmen",
-      "topic": "review_vehicle_owner_check",
+      "topic": "vehicle_owner_check",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自動車の使用者は、車両を安全な状態に保つため必要な点検整備を行う」。",
@@ -45461,7 +45461,7 @@
     {
       "id": "phase20-honmen-216",
       "category": "honmen",
-      "topic": "review_vehicle_owner_check",
+      "topic": "vehicle_owner_check",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自動車の使用者は、車両を安全な状態に保つため必要な点検整備を行う」。",
@@ -45507,7 +45507,7 @@
     {
       "id": "phase20-honmen-217",
       "category": "honmen",
-      "topic": "review_alcohol_next_day",
+      "topic": "alcohol_next_day",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「前夜に飲酒した場合でも、翌朝に酒気が残っていれば運転してはならない」。",
@@ -45553,7 +45553,7 @@
     {
       "id": "phase20-honmen-218",
       "category": "honmen",
-      "topic": "review_alcohol_next_day",
+      "topic": "alcohol_next_day",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「前夜に飲酒した場合でも、翌朝に酒気が残っていれば運転してはならない」。",
@@ -45599,7 +45599,7 @@
     {
       "id": "phase20-honmen-219",
       "category": "honmen",
-      "topic": "review_alcohol_next_day",
+      "topic": "alcohol_next_day",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「前夜に飲酒した場合でも、翌朝に酒気が残っていれば運転してはならない」。",
@@ -45645,7 +45645,7 @@
     {
       "id": "phase20-honmen-220",
       "category": "honmen",
-      "topic": "review_drowsy_driving",
+      "topic": "drowsy_driving",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「眠気を感じたときは、窓を開ければ必ず安全に運転を続けられる」。",
@@ -45691,7 +45691,7 @@
     {
       "id": "phase20-honmen-221",
       "category": "honmen",
-      "topic": "review_drowsy_driving",
+      "topic": "drowsy_driving",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「眠気を感じたときは、窓を開ければ必ず安全に運転を続けられる」。",
@@ -45737,7 +45737,7 @@
     {
       "id": "phase20-honmen-222",
       "category": "honmen",
-      "topic": "review_drowsy_driving",
+      "topic": "drowsy_driving",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「眠気を感じたときは、窓を開ければ必ず安全に運転を続けられる」。",
@@ -45783,7 +45783,7 @@
     {
       "id": "phase20-honmen-223",
       "category": "honmen",
-      "topic": "review_fog_lights_rear",
+      "topic": "fog_lights_rear",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「濃霧では、前照灯などを適切に使い、速度を落として走行する」。",
@@ -45829,7 +45829,7 @@
     {
       "id": "phase20-honmen-224",
       "category": "honmen",
-      "topic": "review_fog_lights_rear",
+      "topic": "fog_lights_rear",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「濃霧では、前照灯などを適切に使い、速度を落として走行する」。",
@@ -45875,7 +45875,7 @@
     {
       "id": "phase20-honmen-225",
       "category": "honmen",
-      "topic": "review_fog_lights_rear",
+      "topic": "fog_lights_rear",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「濃霧では、前照灯などを適切に使い、速度を落として走行する」。",
@@ -45921,7 +45921,7 @@
     {
       "id": "phase20-honmen-226",
       "category": "honmen",
-      "topic": "review_winter_chain",
+      "topic": "winter_chain",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「積雪や凍結のおそれがある道路では、タイヤチェーンなど必要な装備を準備する」。",
@@ -45967,7 +45967,7 @@
     {
       "id": "phase20-honmen-227",
       "category": "honmen",
-      "topic": "review_winter_chain",
+      "topic": "winter_chain",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「積雪や凍結のおそれがある道路では、タイヤチェーンなど必要な装備を準備する」。",
@@ -46013,7 +46013,7 @@
     {
       "id": "phase20-honmen-228",
       "category": "honmen",
-      "topic": "review_winter_chain",
+      "topic": "winter_chain",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「積雪や凍結のおそれがある道路では、タイヤチェーンなど必要な装備を準備する」。",
@@ -46059,7 +46059,7 @@
     {
       "id": "phase20-honmen-229",
       "category": "honmen",
-      "topic": "review_brake_fade",
+      "topic": "brake_fade",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「長い下り坂でブレーキを使い続けると、ブレーキの効きが悪くなることがある」。",
@@ -46105,7 +46105,7 @@
     {
       "id": "phase20-honmen-230",
       "category": "honmen",
-      "topic": "review_brake_fade",
+      "topic": "brake_fade",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「長い下り坂でブレーキを使い続けると、ブレーキの効きが悪くなることがある」。",
@@ -46151,7 +46151,7 @@
     {
       "id": "phase20-honmen-231",
       "category": "honmen",
-      "topic": "review_brake_fade",
+      "topic": "brake_fade",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「長い下り坂でブレーキを使い続けると、ブレーキの効きが悪くなることがある」。",
@@ -46197,7 +46197,7 @@
     {
       "id": "phase20-honmen-232",
       "category": "honmen",
-      "topic": "review_tire_blowout_highway",
+      "topic": "tire_blowout_highway",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速走行中にタイヤが破裂したときは、急にハンドルを切らず、安定を保って減速する」。",
@@ -46243,7 +46243,7 @@
     {
       "id": "phase20-honmen-233",
       "category": "honmen",
-      "topic": "review_tire_blowout_highway",
+      "topic": "tire_blowout_highway",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速走行中にタイヤが破裂したときは、急にハンドルを切らず、安定を保って減速する」。",
@@ -46289,7 +46289,7 @@
     {
       "id": "phase20-honmen-234",
       "category": "honmen",
-      "topic": "review_tire_blowout_highway",
+      "topic": "tire_blowout_highway",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速走行中にタイヤが破裂したときは、急にハンドルを切らず、安定を保って減速する」。",
@@ -46335,7 +46335,7 @@
     {
       "id": "phase20-honmen-235",
       "category": "honmen",
-      "topic": "review_accident_leave",
+      "topic": "accident_leave",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「交通事故を起こした運転者は、負傷者がいないように見えれば警察に報告しなくてもよい」。",
@@ -46381,7 +46381,7 @@
     {
       "id": "phase20-honmen-236",
       "category": "honmen",
-      "topic": "review_accident_leave",
+      "topic": "accident_leave",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「交通事故を起こした運転者は、負傷者がいないように見えれば警察に報告しなくてもよい」。",
@@ -46427,7 +46427,7 @@
     {
       "id": "phase20-honmen-237",
       "category": "honmen",
-      "topic": "review_accident_leave",
+      "topic": "accident_leave",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「交通事故を起こした運転者は、負傷者がいないように見えれば警察に報告しなくてもよい」。",
@@ -46473,7 +46473,7 @@
     {
       "id": "phase20-honmen-238",
       "category": "honmen",
-      "topic": "review_emergency_shelter",
+      "topic": "emergency_shelter",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「地震などの災害時は、道路状況と警察などの指示に従って安全に行動する」。",
@@ -46519,7 +46519,7 @@
     {
       "id": "phase20-honmen-239",
       "category": "honmen",
-      "topic": "review_emergency_shelter",
+      "topic": "emergency_shelter",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「地震などの災害時は、道路状況と警察などの指示に従って安全に行動する」。",
@@ -46565,7 +46565,7 @@
     {
       "id": "phase20-honmen-240",
       "category": "honmen",
-      "topic": "review_emergency_shelter",
+      "topic": "emergency_shelter",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「地震などの災害時は、道路状況と警察などの指示に従って安全に行動する」。",
@@ -46611,7 +46611,7 @@
     {
       "id": "phase20-honmen-241",
       "category": "honmen",
-      "topic": "review_vehicle_fire",
+      "topic": "vehicle_fire",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「車両火災が発生したときは、安全な場所に避難し、消防へ通報する」。",
@@ -46657,7 +46657,7 @@
     {
       "id": "phase20-honmen-242",
       "category": "honmen",
-      "topic": "review_vehicle_fire",
+      "topic": "vehicle_fire",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「車両火災が発生したときは、安全な場所に避難し、消防へ通報する」。",
@@ -46703,7 +46703,7 @@
     {
       "id": "phase20-honmen-243",
       "category": "honmen",
-      "topic": "review_vehicle_fire",
+      "topic": "vehicle_fire",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「車両火災が発生したときは、安全な場所に避難し、消防へ通報する」。",
@@ -46749,7 +46749,7 @@
     {
       "id": "phase20-honmen-244",
       "category": "honmen",
-      "topic": "review_cargo_fall",
+      "topic": "cargo_fall",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「積載物が落下したときは、後続車に注意し、可能な範囲で危険を防止する」。",
@@ -46795,7 +46795,7 @@
     {
       "id": "phase20-honmen-245",
       "category": "honmen",
-      "topic": "review_cargo_fall",
+      "topic": "cargo_fall",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「積載物が落下したときは、後続車に注意し、可能な範囲で危険を防止する」。",
@@ -46841,7 +46841,7 @@
     {
       "id": "phase20-honmen-246",
       "category": "honmen",
-      "topic": "review_cargo_fall",
+      "topic": "cargo_fall",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「積載物が落下したときは、後続車に注意し、可能な範囲で危険を防止する」。",
@@ -46887,7 +46887,7 @@
     {
       "id": "phase20-honmen-247",
       "category": "honmen",
-      "topic": "review_pedestrian_priority_turn",
+      "topic": "pedestrian_priority_turn",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「左折時に横断歩道を横断する歩行者がいる場合は、その通行を妨げてはならない」。",
@@ -46933,7 +46933,7 @@
     {
       "id": "phase20-honmen-248",
       "category": "honmen",
-      "topic": "review_pedestrian_priority_turn",
+      "topic": "pedestrian_priority_turn",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「左折時に横断歩道を横断する歩行者がいる場合は、その通行を妨げてはならない」。",
@@ -46979,7 +46979,7 @@
     {
       "id": "phase20-honmen-249",
       "category": "honmen",
-      "topic": "review_pedestrian_priority_turn",
+      "topic": "pedestrian_priority_turn",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「左折時に横断歩道を横断する歩行者がいる場合は、その通行を妨げてはならない」。",
@@ -47025,7 +47025,7 @@
     {
       "id": "phase20-honmen-250",
       "category": "honmen",
-      "topic": "review_new_speed_rule",
+      "topic": "new_speed_rule",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「2026年9月1日施行の生活道路の速度見直しは、標識による指定速度を無視してよいという意味ではない」。",
@@ -47071,7 +47071,7 @@
     {
       "id": "phase20-honmen-251",
       "category": "honmen",
-      "topic": "review_new_speed_rule",
+      "topic": "new_speed_rule",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「2026年9月1日施行の生活道路の速度見直しは、標識による指定速度を無視してよいという意味ではない」。",
@@ -47117,7 +47117,7 @@
     {
       "id": "phase20-honmen-252",
       "category": "honmen",
-      "topic": "review_new_speed_rule",
+      "topic": "new_speed_rule",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「2026年9月1日施行の生活道路の速度見直しは、標識による指定速度を無視してよいという意味ではない」。",
@@ -47163,7 +47163,7 @@
     {
       "id": "phase20-honmen-253",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass_speed",
+      "topic": "bicycle_sidepass_speed",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自転車との側方間隔を十分に取れない場合は、安全な速度で通過する必要がある」。",
@@ -47209,7 +47209,7 @@
     {
       "id": "phase20-honmen-254",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass_speed",
+      "topic": "bicycle_sidepass_speed",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自転車との側方間隔を十分に取れない場合は、安全な速度で通過する必要がある」。",
@@ -47255,7 +47255,7 @@
     {
       "id": "phase20-honmen-255",
       "category": "honmen",
-      "topic": "review_bicycle_sidepass_speed",
+      "topic": "bicycle_sidepass_speed",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自転車との側方間隔を十分に取れない場合は、安全な速度で通過する必要がある」。",
@@ -47301,7 +47301,7 @@
     {
       "id": "phase20-honmen-256",
       "category": "honmen",
-      "topic": "review_motorcycle_visibility",
+      "topic": "motorcycle_visibility",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「二輪車は車体が小さく見落とされやすいため、他車の死角に長く入らないようにする」。",
@@ -47347,7 +47347,7 @@
     {
       "id": "phase20-honmen-257",
       "category": "honmen",
-      "topic": "review_motorcycle_visibility",
+      "topic": "motorcycle_visibility",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「二輪車は車体が小さく見落とされやすいため、他車の死角に長く入らないようにする」。",
@@ -47393,7 +47393,7 @@
     {
       "id": "phase20-honmen-258",
       "category": "honmen",
-      "topic": "review_motorcycle_visibility",
+      "topic": "motorcycle_visibility",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「二輪車は車体が小さく見落とされやすいため、他車の死角に長く入らないようにする」。",
@@ -47439,7 +47439,7 @@
     {
       "id": "phase20-honmen-259",
       "category": "honmen",
-      "topic": "review_pedestrian_blind_corner",
+      "topic": "pedestrian_blind_corner",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「見通しの悪い交差点では、歩行者や自転車が現れることを予測して徐行する」。",
@@ -47485,7 +47485,7 @@
     {
       "id": "phase20-honmen-260",
       "category": "honmen",
-      "topic": "review_pedestrian_blind_corner",
+      "topic": "pedestrian_blind_corner",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「見通しの悪い交差点では、歩行者や自転車が現れることを予測して徐行する」。",
@@ -47531,7 +47531,7 @@
     {
       "id": "phase20-honmen-261",
       "category": "honmen",
-      "topic": "review_pedestrian_blind_corner",
+      "topic": "pedestrian_blind_corner",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「見通しの悪い交差点では、歩行者や自転車が現れることを予測して徐行する」。",
@@ -47577,7 +47577,7 @@
     {
       "id": "phase20-honmen-262",
       "category": "honmen",
-      "topic": "review_driving_after_medicine",
+      "topic": "driving_after_medicine",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「薬の注意書きに運転を控えるよう記載がある場合は、その指示に従う」。",
@@ -47623,7 +47623,7 @@
     {
       "id": "phase20-honmen-263",
       "category": "honmen",
-      "topic": "review_driving_after_medicine",
+      "topic": "driving_after_medicine",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「薬の注意書きに運転を控えるよう記載がある場合は、その指示に従う」。",
@@ -47669,7 +47669,7 @@
     {
       "id": "phase20-honmen-264",
       "category": "honmen",
-      "topic": "review_driving_after_medicine",
+      "topic": "driving_after_medicine",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「薬の注意書きに運転を控えるよう記載がある場合は、その指示に従う」。",
@@ -47715,7 +47715,7 @@
     {
       "id": "phase20-honmen-265",
       "category": "honmen",
-      "topic": "review_sleep_before_drive",
+      "topic": "sleep_before_drive",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「睡眠不足の状態で運転すると、判断力や注意力が低下することがある」。",
@@ -47761,7 +47761,7 @@
     {
       "id": "phase20-honmen-266",
       "category": "honmen",
-      "topic": "review_sleep_before_drive",
+      "topic": "sleep_before_drive",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「睡眠不足の状態で運転すると、判断力や注意力が低下することがある」。",
@@ -47807,7 +47807,7 @@
     {
       "id": "phase20-honmen-267",
       "category": "honmen",
-      "topic": "review_sleep_before_drive",
+      "topic": "sleep_before_drive",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「睡眠不足の状態で運転すると、判断力や注意力が低下することがある」。",
@@ -47853,7 +47853,7 @@
     {
       "id": "phase20-honmen-268",
       "category": "honmen",
-      "topic": "review_emergency_vehicle_red",
+      "topic": "emergency_vehicle_red",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「赤信号で停止中に緊急自動車が近づいた場合も、周囲の安全を確認して進路を譲る」。",
@@ -47899,7 +47899,7 @@
     {
       "id": "phase20-honmen-269",
       "category": "honmen",
-      "topic": "review_emergency_vehicle_red",
+      "topic": "emergency_vehicle_red",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「赤信号で停止中に緊急自動車が近づいた場合も、周囲の安全を確認して進路を譲る」。",
@@ -47945,7 +47945,7 @@
     {
       "id": "phase20-honmen-270",
       "category": "honmen",
-      "topic": "review_emergency_vehicle_red",
+      "topic": "emergency_vehicle_red",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「赤信号で停止中に緊急自動車が近づいた場合も、周囲の安全を確認して進路を譲る」。",
@@ -47991,7 +47991,7 @@
     {
       "id": "phase20-honmen-271",
       "category": "honmen",
-      "topic": "review_bicycle_new_rule_date",
+      "topic": "bicycle_new_rule_date",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自転車の側方通過に関する新しい規定は、2026年4月1日から施行されている」。",
@@ -48037,7 +48037,7 @@
     {
       "id": "phase20-honmen-272",
       "category": "honmen",
-      "topic": "review_bicycle_new_rule_date",
+      "topic": "bicycle_new_rule_date",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自転車の側方通過に関する新しい規定は、2026年4月1日から施行されている」。",
@@ -48083,7 +48083,7 @@
     {
       "id": "phase20-honmen-273",
       "category": "honmen",
-      "topic": "review_bicycle_new_rule_date",
+      "topic": "bicycle_new_rule_date",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自転車の側方通過に関する新しい規定は、2026年4月1日から施行されている」。",
@@ -48129,7 +48129,7 @@
     {
       "id": "phase20-honmen-274",
       "category": "honmen",
-      "topic": "review_residential_speed_date",
+      "topic": "residential_speed_date",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「生活道路の法定速度の改正は、2026年9月1日施行である」。",
@@ -48175,7 +48175,7 @@
     {
       "id": "phase20-honmen-275",
       "category": "honmen",
-      "topic": "review_residential_speed_date",
+      "topic": "residential_speed_date",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「生活道路の法定速度の改正は、2026年9月1日施行である」。",
@@ -48221,7 +48221,7 @@
     {
       "id": "phase20-honmen-276",
       "category": "honmen",
-      "topic": "review_residential_speed_date",
+      "topic": "residential_speed_date",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「生活道路の法定速度の改正は、2026年9月1日施行である」。",
@@ -48267,7 +48267,7 @@
     {
       "id": "phase20-honmen-277",
       "category": "honmen",
-      "topic": "review_car_maintenance",
+      "topic": "car_maintenance",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「タイヤの亀裂や異常な摩耗を見つけた場合は、点検整備を行う」。",
@@ -48313,7 +48313,7 @@
     {
       "id": "phase20-honmen-278",
       "category": "honmen",
-      "topic": "review_car_maintenance",
+      "topic": "car_maintenance",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「タイヤの亀裂や異常な摩耗を見つけた場合は、点検整備を行う」。",
@@ -48359,7 +48359,7 @@
     {
       "id": "phase20-honmen-279",
       "category": "honmen",
-      "topic": "review_car_maintenance",
+      "topic": "car_maintenance",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「タイヤの亀裂や異常な摩耗を見つけた場合は、点検整備を行う」。",
@@ -48405,7 +48405,7 @@
     {
       "id": "phase20-honmen-280",
       "category": "honmen",
-      "topic": "review_lane_change_bicycle",
+      "topic": "lane_change_bicycle",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「進路変更の前には、後方の自転車や二輪車も確認する」。",
@@ -48451,7 +48451,7 @@
     {
       "id": "phase20-honmen-281",
       "category": "honmen",
-      "topic": "review_lane_change_bicycle",
+      "topic": "lane_change_bicycle",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「進路変更の前には、後方の自転車や二輪車も確認する」。",
@@ -48497,7 +48497,7 @@
     {
       "id": "phase20-honmen-282",
       "category": "honmen",
-      "topic": "review_lane_change_bicycle",
+      "topic": "lane_change_bicycle",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「進路変更の前には、後方の自転車や二輪車も確認する」。",
@@ -48543,7 +48543,7 @@
     {
       "id": "phase20-honmen-283",
       "category": "honmen",
-      "topic": "review_rain_hydroplane",
+      "topic": "rain_hydroplane",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「水深のある場所を高速で通過すると、ハイドロプレーニング現象が起きるおそれがある」。",
@@ -48589,7 +48589,7 @@
     {
       "id": "phase20-honmen-284",
       "category": "honmen",
-      "topic": "review_rain_hydroplane",
+      "topic": "rain_hydroplane",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「水深のある場所を高速で通過すると、ハイドロプレーニング現象が起きるおそれがある」。",
@@ -48635,7 +48635,7 @@
     {
       "id": "phase20-honmen-285",
       "category": "honmen",
-      "topic": "review_rain_hydroplane",
+      "topic": "rain_hydroplane",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「水深のある場所を高速で通過すると、ハイドロプレーニング現象が起きるおそれがある」。",
@@ -48681,7 +48681,7 @@
     {
       "id": "phase20-honmen-286",
       "category": "honmen",
-      "topic": "review_railway_stop_car",
+      "topic": "railway_stop_car",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切の手前では、停止線がなくても安全確認のため一時停止する」。",
@@ -48727,7 +48727,7 @@
     {
       "id": "phase20-honmen-287",
       "category": "honmen",
-      "topic": "review_railway_stop_car",
+      "topic": "railway_stop_car",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切の手前では、停止線がなくても安全確認のため一時停止する」。",
@@ -48773,7 +48773,7 @@
     {
       "id": "phase20-honmen-288",
       "category": "honmen",
-      "topic": "review_railway_stop_car",
+      "topic": "railway_stop_car",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切の手前では、停止線がなくても安全確認のため一時停止する」。",
@@ -48819,7 +48819,7 @@
     {
       "id": "phase20-honmen-289",
       "category": "honmen",
-      "topic": "review_hazard_warning",
+      "topic": "hazard_warning",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路で故障車を発見した場合は、急な進路変更をせず安全な距離を保つ」。",
@@ -48865,7 +48865,7 @@
     {
       "id": "phase20-honmen-290",
       "category": "honmen",
-      "topic": "review_hazard_warning",
+      "topic": "hazard_warning",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路で故障車を発見した場合は、急な進路変更をせず安全な距離を保つ」。",
@@ -48911,7 +48911,7 @@
     {
       "id": "phase20-honmen-291",
       "category": "honmen",
-      "topic": "review_hazard_warning",
+      "topic": "hazard_warning",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路で故障車を発見した場合は、急な進路変更をせず安全な距離を保つ」。",
@@ -48957,7 +48957,7 @@
     {
       "id": "phase20-honmen-292",
       "category": "honmen",
-      "topic": "review_seatbelt_child",
+      "topic": "seatbelt_child",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「チャイルドシートは、子供の体格に合ったものを正しく取り付ける」。",
@@ -49003,7 +49003,7 @@
     {
       "id": "phase20-honmen-293",
       "category": "honmen",
-      "topic": "review_seatbelt_child",
+      "topic": "seatbelt_child",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「チャイルドシートは、子供の体格に合ったものを正しく取り付ける」。",
@@ -49049,7 +49049,7 @@
     {
       "id": "phase20-honmen-294",
       "category": "honmen",
-      "topic": "review_seatbelt_child",
+      "topic": "seatbelt_child",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「チャイルドシートは、子供の体格に合ったものを正しく取り付ける」。",
@@ -49095,7 +49095,7 @@
     {
       "id": "phase20-honmen-295",
       "category": "honmen",
-      "topic": "review_parking_visibility",
+      "topic": "parking_visibility",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「夜間に道路上で駐停車するときは、他の車から見えやすい場所と方法を選ぶ」。",
@@ -49141,7 +49141,7 @@
     {
       "id": "phase20-honmen-296",
       "category": "honmen",
-      "topic": "review_parking_visibility",
+      "topic": "parking_visibility",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「夜間に道路上で駐停車するときは、他の車から見えやすい場所と方法を選ぶ」。",
@@ -49187,7 +49187,7 @@
     {
       "id": "phase20-honmen-297",
       "category": "honmen",
-      "topic": "review_parking_visibility",
+      "topic": "parking_visibility",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「夜間に道路上で駐停車するときは、他の車から見えやすい場所と方法を選ぶ」。",
@@ -49233,7 +49233,7 @@
     {
       "id": "phase20-honmen-298",
       "category": "honmen",
-      "topic": "review_accident_police",
+      "topic": "accident_police",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「物損事故であっても、必要な警察への報告を行う」。",
@@ -49279,7 +49279,7 @@
     {
       "id": "phase20-honmen-299",
       "category": "honmen",
-      "topic": "review_accident_police",
+      "topic": "accident_police",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「物損事故であっても、必要な警察への報告を行う」。",
@@ -49325,7 +49325,7 @@
     {
       "id": "phase20-honmen-300",
       "category": "honmen",
-      "topic": "review_accident_police",
+      "topic": "accident_police",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「物損事故であっても、必要な警察への報告を行う」。",
@@ -49371,7 +49371,7 @@
     {
       "id": "phase20-honmen-301",
       "category": "honmen",
-      "topic": "review_highway_entry_speed",
+      "topic": "highway_entry_speed",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路の加速車線では、本線の交通状況を見ながら安全に速度を合わせる」。",
@@ -49417,7 +49417,7 @@
     {
       "id": "phase20-honmen-302",
       "category": "honmen",
-      "topic": "review_highway_entry_speed",
+      "topic": "highway_entry_speed",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路の加速車線では、本線の交通状況を見ながら安全に速度を合わせる」。",
@@ -49463,7 +49463,7 @@
     {
       "id": "phase20-honmen-303",
       "category": "honmen",
-      "topic": "review_highway_entry_speed",
+      "topic": "highway_entry_speed",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路の加速車線では、本線の交通状況を見ながら安全に速度を合わせる」。",
@@ -49509,7 +49509,7 @@
     {
       "id": "phase20-honmen-304",
       "category": "honmen",
-      "topic": "review_autonomous_driver_attention",
+      "topic": "autonomous_driver_attention",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「運転支援システムを使用していても、運転者は周囲の状況を確認する責任がある」。",
@@ -49555,7 +49555,7 @@
     {
       "id": "phase20-honmen-305",
       "category": "honmen",
-      "topic": "review_autonomous_driver_attention",
+      "topic": "autonomous_driver_attention",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「運転支援システムを使用していても、運転者は周囲の状況を確認する責任がある」。",
@@ -49601,7 +49601,7 @@
     {
       "id": "phase20-honmen-306",
       "category": "honmen",
-      "topic": "review_autonomous_driver_attention",
+      "topic": "autonomous_driver_attention",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「運転支援システムを使用していても、運転者は周囲の状況を確認する責任がある」。",
@@ -49647,7 +49647,7 @@
     {
       "id": "phase20-honmen-307",
       "category": "honmen",
-      "topic": "review_autonomous_system_limits",
+      "topic": "autonomous_system_limits",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「運転支援機能が作動していれば、どのような道路状況でも車両に任せてよい」。",
@@ -49693,7 +49693,7 @@
     {
       "id": "phase20-honmen-308",
       "category": "honmen",
-      "topic": "review_autonomous_system_limits",
+      "topic": "autonomous_system_limits",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「運転支援機能が作動していれば、どのような道路状況でも車両に任せてよい」。",
@@ -49739,7 +49739,7 @@
     {
       "id": "phase20-honmen-309",
       "category": "honmen",
-      "topic": "review_autonomous_system_limits",
+      "topic": "autonomous_system_limits",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「運転支援機能が作動していれば、どのような道路状況でも車両に任せてよい」。",
@@ -49785,7 +49785,7 @@
     {
       "id": "phase20-honmen-310",
       "category": "honmen",
-      "topic": "review_electric_vehicle_quiet",
+      "topic": "electric_vehicle_quiet",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「電気自動車などは走行音が小さいことがあるため、歩行者の近くでは特に注意する」。",
@@ -49831,7 +49831,7 @@
     {
       "id": "phase20-honmen-311",
       "category": "honmen",
-      "topic": "review_electric_vehicle_quiet",
+      "topic": "electric_vehicle_quiet",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「電気自動車などは走行音が小さいことがあるため、歩行者の近くでは特に注意する」。",
@@ -49877,7 +49877,7 @@
     {
       "id": "phase20-honmen-312",
       "category": "honmen",
-      "topic": "review_electric_vehicle_quiet",
+      "topic": "electric_vehicle_quiet",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「電気自動車などは走行音が小さいことがあるため、歩行者の近くでは特に注意する」。",
@@ -49923,7 +49923,7 @@
     {
       "id": "phase20-honmen-313",
       "category": "honmen",
-      "topic": "review_large_vehicle_inner_wheel",
+      "topic": "large_vehicle_inner_wheel",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「大型車が左折するときは、内輪差により後輪が前輪より内側を通ることがある」。",
@@ -49969,7 +49969,7 @@
     {
       "id": "phase20-honmen-314",
       "category": "honmen",
-      "topic": "review_large_vehicle_inner_wheel",
+      "topic": "large_vehicle_inner_wheel",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「大型車が左折するときは、内輪差により後輪が前輪より内側を通ることがある」。",
@@ -50015,7 +50015,7 @@
     {
       "id": "phase20-honmen-315",
       "category": "honmen",
-      "topic": "review_large_vehicle_inner_wheel",
+      "topic": "large_vehicle_inner_wheel",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「大型車が左折するときは、内輪差により後輪が前輪より内側を通ることがある」。",
@@ -50061,7 +50061,7 @@
     {
       "id": "phase20-honmen-316",
       "category": "honmen",
-      "topic": "review_large_vehicle_rear",
+      "topic": "large_vehicle_rear",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「大型車の後方は前方より見通しがよいので、近づいて走行しても安全である」。",
@@ -50107,7 +50107,7 @@
     {
       "id": "phase20-honmen-317",
       "category": "honmen",
-      "topic": "review_large_vehicle_rear",
+      "topic": "large_vehicle_rear",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「大型車の後方は前方より見通しがよいので、近づいて走行しても安全である」。",
@@ -50153,7 +50153,7 @@
     {
       "id": "phase20-honmen-318",
       "category": "honmen",
-      "topic": "review_large_vehicle_rear",
+      "topic": "large_vehicle_rear",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「大型車の後方は前方より見通しがよいので、近づいて走行しても安全である」。",
@@ -50199,7 +50199,7 @@
     {
       "id": "phase20-honmen-319",
       "category": "honmen",
-      "topic": "review_motorcycle_wet_marking",
+      "topic": "motorcycle_wet_marking",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「二輪車で雨の日に道路標示の上を通るときは、滑りやすさに注意する」。",
@@ -50245,7 +50245,7 @@
     {
       "id": "phase20-honmen-320",
       "category": "honmen",
-      "topic": "review_motorcycle_wet_marking",
+      "topic": "motorcycle_wet_marking",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「二輪車で雨の日に道路標示の上を通るときは、滑りやすさに注意する」。",
@@ -50291,7 +50291,7 @@
     {
       "id": "phase20-honmen-321",
       "category": "honmen",
-      "topic": "review_motorcycle_wet_marking",
+      "topic": "motorcycle_wet_marking",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「二輪車で雨の日に道路標示の上を通るときは、滑りやすさに注意する」。",
@@ -50337,7 +50337,7 @@
     {
       "id": "phase20-honmen-322",
       "category": "honmen",
-      "topic": "review_highway_emergency_phone",
+      "topic": "highway_emergency_phone",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路で故障したときは、安全を確保したうえで非常電話などを利用して連絡する」。",
@@ -50383,7 +50383,7 @@
     {
       "id": "phase20-honmen-323",
       "category": "honmen",
-      "topic": "review_highway_emergency_phone",
+      "topic": "highway_emergency_phone",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路で故障したときは、安全を確保したうえで非常電話などを利用して連絡する」。",
@@ -50429,7 +50429,7 @@
     {
       "id": "phase20-honmen-324",
       "category": "honmen",
-      "topic": "review_highway_emergency_phone",
+      "topic": "highway_emergency_phone",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路で故障したときは、安全を確保したうえで非常電話などを利用して連絡する」。",
@@ -50475,7 +50475,7 @@
     {
       "id": "phase20-honmen-325",
       "category": "honmen",
-      "topic": "review_seatbelt_airbag",
+      "topic": "seatbelt_airbag",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「シートベルトを着用していれば、エアバッグがある車では安全確認を省略できる」。",
@@ -50521,7 +50521,7 @@
     {
       "id": "phase20-honmen-326",
       "category": "honmen",
-      "topic": "review_seatbelt_airbag",
+      "topic": "seatbelt_airbag",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「シートベルトを着用していれば、エアバッグがある車では安全確認を省略できる」。",
@@ -50567,7 +50567,7 @@
     {
       "id": "phase20-honmen-327",
       "category": "honmen",
-      "topic": "review_seatbelt_airbag",
+      "topic": "seatbelt_airbag",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「シートベルトを着用していれば、エアバッグがある車では安全確認を省略できる」。",
@@ -50613,7 +50613,7 @@
     {
       "id": "phase20-honmen-328",
       "category": "honmen",
-      "topic": "review_child_near_parked_car",
+      "topic": "child_near_parked_car",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「駐車車両の間から歩行者が出てくる可能性を考えて運転する」。",
@@ -50659,7 +50659,7 @@
     {
       "id": "phase20-honmen-329",
       "category": "honmen",
-      "topic": "review_child_near_parked_car",
+      "topic": "child_near_parked_car",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「駐車車両の間から歩行者が出てくる可能性を考えて運転する」。",
@@ -50705,7 +50705,7 @@
     {
       "id": "phase20-honmen-330",
       "category": "honmen",
-      "topic": "review_child_near_parked_car",
+      "topic": "child_near_parked_car",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「駐車車両の間から歩行者が出てくる可能性を考えて運転する」。",
@@ -50751,7 +50751,7 @@
     {
       "id": "phase20-honmen-331",
       "category": "honmen",
-      "topic": "review_storm_wind",
+      "topic": "storm_wind",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「強風時は、橋や建物の切れ目で横風が急に強くなることがある」。",
@@ -50797,7 +50797,7 @@
     {
       "id": "phase20-honmen-332",
       "category": "honmen",
-      "topic": "review_storm_wind",
+      "topic": "storm_wind",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「強風時は、橋や建物の切れ目で横風が急に強くなることがある」。",
@@ -50843,7 +50843,7 @@
     {
       "id": "phase20-honmen-333",
       "category": "honmen",
-      "topic": "review_storm_wind",
+      "topic": "storm_wind",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「強風時は、橋や建物の切れ目で横風が急に強くなることがある」。",
@@ -50889,7 +50889,7 @@
     {
       "id": "phase20-honmen-334",
       "category": "honmen",
-      "topic": "review_brake_wet",
+      "topic": "brake_wet",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「水たまりを通過した後は、ブレーキの効き具合を確認する」。",
@@ -50935,7 +50935,7 @@
     {
       "id": "phase20-honmen-335",
       "category": "honmen",
-      "topic": "review_brake_wet",
+      "topic": "brake_wet",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「水たまりを通過した後は、ブレーキの効き具合を確認する」。",
@@ -50981,7 +50981,7 @@
     {
       "id": "phase20-honmen-336",
       "category": "honmen",
-      "topic": "review_brake_wet",
+      "topic": "brake_wet",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「水たまりを通過した後は、ブレーキの効き具合を確認する」。",
@@ -51027,7 +51027,7 @@
     {
       "id": "phase20-honmen-337",
       "category": "honmen",
-      "topic": "review_fire_extinguisher",
+      "topic": "fire_extinguisher",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「車両から煙や火が出たときは、乗員を安全な場所へ避難させる」。",
@@ -51073,7 +51073,7 @@
     {
       "id": "phase20-honmen-338",
       "category": "honmen",
-      "topic": "review_fire_extinguisher",
+      "topic": "fire_extinguisher",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「車両から煙や火が出たときは、乗員を安全な場所へ避難させる」。",
@@ -51119,7 +51119,7 @@
     {
       "id": "phase20-honmen-339",
       "category": "honmen",
-      "topic": "review_fire_extinguisher",
+      "topic": "fire_extinguisher",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「車両から煙や火が出たときは、乗員を安全な場所へ避難させる」。",
@@ -51165,7 +51165,7 @@
     {
       "id": "phase20-honmen-340",
       "category": "honmen",
-      "topic": "review_bicycle_side_rule",
+      "topic": "bicycle_side_rule",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自転車の側方を通過する際は、道路状況に応じて安全な間隔か速度を確保する」。",
@@ -51211,7 +51211,7 @@
     {
       "id": "phase20-honmen-341",
       "category": "honmen",
-      "topic": "review_bicycle_side_rule",
+      "topic": "bicycle_side_rule",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自転車の側方を通過する際は、道路状況に応じて安全な間隔か速度を確保する」。",
@@ -51257,7 +51257,7 @@
     {
       "id": "phase20-honmen-342",
       "category": "honmen",
-      "topic": "review_bicycle_side_rule",
+      "topic": "bicycle_side_rule",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自転車の側方を通過する際は、道路状況に応じて安全な間隔か速度を確保する」。",
@@ -51303,7 +51303,7 @@
     {
       "id": "phase20-honmen-343",
       "category": "honmen",
-      "topic": "review_law_speed_effective",
+      "topic": "law_speed_effective",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「生活道路の法定速度の見直し後も、道路標識による指定速度が優先して適用される」。",
@@ -51349,7 +51349,7 @@
     {
       "id": "phase20-honmen-344",
       "category": "honmen",
-      "topic": "review_law_speed_effective",
+      "topic": "law_speed_effective",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「生活道路の法定速度の見直し後も、道路標識による指定速度が優先して適用される」。",
@@ -51395,7 +51395,7 @@
     {
       "id": "phase20-honmen-345",
       "category": "honmen",
-      "topic": "review_law_speed_effective",
+      "topic": "law_speed_effective",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「生活道路の法定速度の見直し後も、道路標識による指定速度が優先して適用される」。",
@@ -51441,7 +51441,7 @@
     {
       "id": "phase20-honmen-346",
       "category": "honmen",
-      "topic": "review_accident_rescue_priority",
+      "topic": "accident_rescue_priority",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「交通事故で負傷者がいる場合は、二次事故を防ぎながら救護と通報を行う」。",
@@ -51487,7 +51487,7 @@
     {
       "id": "phase20-honmen-347",
       "category": "honmen",
-      "topic": "review_accident_rescue_priority",
+      "topic": "accident_rescue_priority",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「交通事故で負傷者がいる場合は、二次事故を防ぎながら救護と通報を行う」。",
@@ -51533,7 +51533,7 @@
     {
       "id": "phase20-honmen-348",
       "category": "honmen",
-      "topic": "review_accident_rescue_priority",
+      "topic": "accident_rescue_priority",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「交通事故で負傷者がいる場合は、二次事故を防ぎながら救護と通報を行う」。",
@@ -51579,7 +51579,7 @@
     {
       "id": "phase20-honmen-349",
       "category": "honmen",
-      "topic": "review_vehicle_towing_license",
+      "topic": "vehicle_towing_license",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「車をけん引するときは、車両やけん引方法に応じた免許条件を確認する」。",
@@ -51625,7 +51625,7 @@
     {
       "id": "phase20-honmen-350",
       "category": "honmen",
-      "topic": "review_vehicle_towing_license",
+      "topic": "vehicle_towing_license",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「車をけん引するときは、車両やけん引方法に応じた免許条件を確認する」。",
@@ -51671,7 +51671,7 @@
     {
       "id": "phase20-honmen-351",
       "category": "honmen",
-      "topic": "review_vehicle_towing_license",
+      "topic": "vehicle_towing_license",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「車をけん引するときは、車両やけん引方法に応じた免許条件を確認する」。",
@@ -51717,7 +51717,7 @@
     {
       "id": "phase20-honmen-352",
       "category": "honmen",
-      "topic": "review_cargo_weight",
+      "topic": "cargo_weight",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「積載重量が制限を超える場合でも、短い距離なら運転してよい」。",
@@ -51763,7 +51763,7 @@
     {
       "id": "phase20-honmen-353",
       "category": "honmen",
-      "topic": "review_cargo_weight",
+      "topic": "cargo_weight",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「積載重量が制限を超える場合でも、短い距離なら運転してよい」。",
@@ -51809,7 +51809,7 @@
     {
       "id": "phase20-honmen-354",
       "category": "honmen",
-      "topic": "review_cargo_weight",
+      "topic": "cargo_weight",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「積載重量が制限を超える場合でも、短い距離なら運転してよい」。",
@@ -51855,7 +51855,7 @@
     {
       "id": "phase20-honmen-355",
       "category": "honmen",
-      "topic": "review_roadworks_speed",
+      "topic": "roadworks_speed",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「道路工事のため仮設標識が設置されているときは、その指示に従う」。",
@@ -51901,7 +51901,7 @@
     {
       "id": "phase20-honmen-356",
       "category": "honmen",
-      "topic": "review_roadworks_speed",
+      "topic": "roadworks_speed",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「道路工事のため仮設標識が設置されているときは、その指示に従う」。",
@@ -51947,7 +51947,7 @@
     {
       "id": "phase20-honmen-357",
       "category": "honmen",
-      "topic": "review_roadworks_speed",
+      "topic": "roadworks_speed",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「道路工事のため仮設標識が設置されているときは、その指示に従う」。",
@@ -51993,7 +51993,7 @@
     {
       "id": "phase20-gentsuki-001",
       "category": "gentsuki",
-      "topic": "review_legacy_50cc",
+      "topic": "legacy_50cc",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「従来の総排気量50cc以下の二輪車は、原付免許で運転できる一般原付に含まれる」。",
@@ -52039,7 +52039,7 @@
     {
       "id": "phase20-gentsuki-002",
       "category": "gentsuki",
-      "topic": "review_legacy_50cc",
+      "topic": "legacy_50cc",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「従来の総排気量50cc以下の二輪車は、原付免許で運転できる一般原付に含まれる」。",
@@ -52085,7 +52085,7 @@
     {
       "id": "phase20-gentsuki-003",
       "category": "gentsuki",
-      "topic": "review_legacy_50cc",
+      "topic": "legacy_50cc",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「従来の総排気量50cc以下の二輪車は、原付免許で運転できる一般原付に含まれる」。",
@@ -52131,7 +52131,7 @@
     {
       "id": "phase20-gentsuki-004",
       "category": "gentsuki",
-      "topic": "review_new_standard",
+      "topic": "new_standard",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「総排気量50cc超125cc以下で、最高出力が4.0kW以下に制御された二輪車は、原付免許で運転できる場合がある」。",
@@ -52177,7 +52177,7 @@
     {
       "id": "phase20-gentsuki-005",
       "category": "gentsuki",
-      "topic": "review_new_standard",
+      "topic": "new_standard",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「総排気量50cc超125cc以下で、最高出力が4.0kW以下に制御された二輪車は、原付免許で運転できる場合がある」。",
@@ -52223,7 +52223,7 @@
     {
       "id": "phase20-gentsuki-006",
       "category": "gentsuki",
-      "topic": "review_new_standard",
+      "topic": "new_standard",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「総排気量50cc超125cc以下で、最高出力が4.0kW以下に制御された二輪車は、原付免許で運転できる場合がある」。",
@@ -52269,7 +52269,7 @@
     {
       "id": "phase20-gentsuki-007",
       "category": "gentsuki",
-      "topic": "review_power_limit",
+      "topic": "power_limit",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「総排気量が125cc以下なら、最高出力に関係なく原付免許で運転できる」。",
@@ -52315,7 +52315,7 @@
     {
       "id": "phase20-gentsuki-008",
       "category": "gentsuki",
-      "topic": "review_power_limit",
+      "topic": "power_limit",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「総排気量が125cc以下なら、最高出力に関係なく原付免許で運転できる」。",
@@ -52361,7 +52361,7 @@
     {
       "id": "phase20-gentsuki-009",
       "category": "gentsuki",
-      "topic": "review_power_limit",
+      "topic": "power_limit",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「総排気量が125cc以下なら、最高出力に関係なく原付免許で運転できる」。",
@@ -52407,7 +52407,7 @@
     {
       "id": "phase20-gentsuki-010",
       "category": "gentsuki",
-      "topic": "review_category_difference",
+      "topic": "category_difference",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「総排気量50cc超125cc以下でも、最高出力が4.0kWを超える二輪車は、原付免許だけでは運転できない」。",
@@ -52453,7 +52453,7 @@
     {
       "id": "phase20-gentsuki-011",
       "category": "gentsuki",
-      "topic": "review_category_difference",
+      "topic": "category_difference",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「総排気量50cc超125cc以下でも、最高出力が4.0kWを超える二輪車は、原付免許だけでは運転できない」。",
@@ -52499,7 +52499,7 @@
     {
       "id": "phase20-gentsuki-012",
       "category": "gentsuki",
-      "topic": "review_category_difference",
+      "topic": "category_difference",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「総排気量50cc超125cc以下でも、最高出力が4.0kWを超える二輪車は、原付免許だけでは運転できない」。",
@@ -52545,7 +52545,7 @@
     {
       "id": "phase20-gentsuki-013",
       "category": "gentsuki",
-      "topic": "review_speed_limit",
+      "topic": "speed_limit",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原付の法定最高速度は、標識などによる指定がない場合でも時速30kmである」。",
@@ -52591,7 +52591,7 @@
     {
       "id": "phase20-gentsuki-014",
       "category": "gentsuki",
-      "topic": "review_speed_limit",
+      "topic": "speed_limit",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原付の法定最高速度は、標識などによる指定がない場合でも時速30kmである」。",
@@ -52637,7 +52637,7 @@
     {
       "id": "phase20-gentsuki-015",
       "category": "gentsuki",
-      "topic": "review_speed_limit",
+      "topic": "speed_limit",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原付の法定最高速度は、標識などによる指定がない場合でも時速30kmである」。",
@@ -52683,7 +52683,7 @@
     {
       "id": "phase20-gentsuki-016",
       "category": "gentsuki",
-      "topic": "review_two_stage_turn",
+      "topic": "two_stage_turn",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原付は、道路標識等により二段階右折が必要な交差点では、その方法で右折する」。",
@@ -52729,7 +52729,7 @@
     {
       "id": "phase20-gentsuki-017",
       "category": "gentsuki",
-      "topic": "review_two_stage_turn",
+      "topic": "two_stage_turn",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原付は、道路標識等により二段階右折が必要な交差点では、その方法で右折する」。",
@@ -52775,7 +52775,7 @@
     {
       "id": "phase20-gentsuki-018",
       "category": "gentsuki",
-      "topic": "review_two_stage_turn",
+      "topic": "two_stage_turn",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原付は、道路標識等により二段階右折が必要な交差点では、その方法で右折する」。",
@@ -52821,7 +52821,7 @@
     {
       "id": "phase20-gentsuki-019",
       "category": "gentsuki",
-      "topic": "review_passenger",
+      "topic": "passenger",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原付では、二人乗りをしてもよい」。",
@@ -52867,7 +52867,7 @@
     {
       "id": "phase20-gentsuki-020",
       "category": "gentsuki",
-      "topic": "review_passenger",
+      "topic": "passenger",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原付では、二人乗りをしてもよい」。",
@@ -52913,7 +52913,7 @@
     {
       "id": "phase20-gentsuki-021",
       "category": "gentsuki",
-      "topic": "review_passenger",
+      "topic": "passenger",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原付では、二人乗りをしてもよい」。",
@@ -52959,7 +52959,7 @@
     {
       "id": "phase20-gentsuki-022",
       "category": "gentsuki",
-      "topic": "review_helmet",
+      "topic": "helmet",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原付を運転するときは、乗車用ヘルメットを着用する」。",
@@ -53005,7 +53005,7 @@
     {
       "id": "phase20-gentsuki-023",
       "category": "gentsuki",
-      "topic": "review_helmet",
+      "topic": "helmet",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原付を運転するときは、乗車用ヘルメットを着用する」。",
@@ -53051,7 +53051,7 @@
     {
       "id": "phase20-gentsuki-024",
       "category": "gentsuki",
-      "topic": "review_helmet",
+      "topic": "helmet",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原付を運転するときは、乗車用ヘルメットを着用する」。",
@@ -53097,7 +53097,7 @@
     {
       "id": "phase20-gentsuki-025",
       "category": "gentsuki",
-      "topic": "review_verify_power",
+      "topic": "verify_power",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「50ccを超える新基準原付を購入するときは、排気量だけでなく最高出力の表示や確認資料も確認する」。",
@@ -53143,7 +53143,7 @@
     {
       "id": "phase20-gentsuki-026",
       "category": "gentsuki",
-      "topic": "review_verify_power",
+      "topic": "verify_power",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「50ccを超える新基準原付を購入するときは、排気量だけでなく最高出力の表示や確認資料も確認する」。",
@@ -53189,7 +53189,7 @@
     {
       "id": "phase20-gentsuki-027",
       "category": "gentsuki",
-      "topic": "review_verify_power",
+      "topic": "verify_power",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「50ccを超える新基準原付を購入するときは、排気量だけでなく最高出力の表示や確認資料も確認する」。",
@@ -53235,7 +53235,7 @@
     {
       "id": "phase20-gentsuki-028",
       "category": "gentsuki",
-      "topic": "review_same_rules",
+      "topic": "same_rules",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「新基準原付は、原付免許で運転できる区分に入っても、交通ルールが自動二輪車と同じになるわけではない」。",
@@ -53281,7 +53281,7 @@
     {
       "id": "phase20-gentsuki-029",
       "category": "gentsuki",
-      "topic": "review_same_rules",
+      "topic": "same_rules",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「新基準原付は、原付免許で運転できる区分に入っても、交通ルールが自動二輪車と同じになるわけではない」。",
@@ -53327,7 +53327,7 @@
     {
       "id": "phase20-gentsuki-030",
       "category": "gentsuki",
-      "topic": "review_same_rules",
+      "topic": "same_rules",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「新基準原付は、原付免許で運転できる区分に入っても、交通ルールが自動二輪車と同じになるわけではない」。",
@@ -53373,7 +53373,7 @@
     {
       "id": "phase20-gentsuki-031",
       "category": "gentsuki",
-      "topic": "review_bicycle_sidepass_2026",
+      "topic": "bicycle_sidepass_2026",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原付が自転車の右側を通過し、十分な間隔を確保できないときは、自転車との間隔に応じた安全な速度で進行する」。",
@@ -53419,7 +53419,7 @@
     {
       "id": "phase20-gentsuki-032",
       "category": "gentsuki",
-      "topic": "review_bicycle_sidepass_2026",
+      "topic": "bicycle_sidepass_2026",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原付が自転車の右側を通過し、十分な間隔を確保できないときは、自転車との間隔に応じた安全な速度で進行する」。",
@@ -53465,7 +53465,7 @@
     {
       "id": "phase20-gentsuki-033",
       "category": "gentsuki",
-      "topic": "review_bicycle_sidepass_2026",
+      "topic": "bicycle_sidepass_2026",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原付が自転車の右側を通過し、十分な間隔を確保できないときは、自転車との間隔に応じた安全な速度で進行する」。",
@@ -53511,7 +53511,7 @@
     {
       "id": "phase20-gentsuki-034",
       "category": "gentsuki",
-      "topic": "review_gentsuki_sidewalk",
+      "topic": "gentsuki_sidewalk",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原動機付自転車は、歩道を自由に走行してよい」。",
@@ -53555,7 +53555,7 @@
     {
       "id": "phase20-gentsuki-035",
       "category": "gentsuki",
-      "topic": "review_gentsuki_sidewalk",
+      "topic": "gentsuki_sidewalk",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原動機付自転車は、歩道を自由に走行してよい」。",
@@ -53599,7 +53599,7 @@
     {
       "id": "phase20-gentsuki-036",
       "category": "gentsuki",
-      "topic": "review_gentsuki_sidewalk",
+      "topic": "gentsuki_sidewalk",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原動機付自転車は、歩道を自由に走行してよい」。",
@@ -53643,7 +53643,7 @@
     {
       "id": "phase20-gentsuki-037",
       "category": "gentsuki",
-      "topic": "review_gentsuki_passenger",
+      "topic": "gentsuki_passenger",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原動機付自転車には、原則として二人乗りをしてよい」。",
@@ -53687,7 +53687,7 @@
     {
       "id": "phase20-gentsuki-038",
       "category": "gentsuki",
-      "topic": "review_gentsuki_passenger",
+      "topic": "gentsuki_passenger",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原動機付自転車には、原則として二人乗りをしてよい」。",
@@ -53731,7 +53731,7 @@
     {
       "id": "phase20-gentsuki-039",
       "category": "gentsuki",
-      "topic": "review_gentsuki_passenger",
+      "topic": "gentsuki_passenger",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原動機付自転車には、原則として二人乗りをしてよい」。",
@@ -53775,7 +53775,7 @@
     {
       "id": "phase20-gentsuki-040",
       "category": "gentsuki",
-      "topic": "review_gentsuki_expressway",
+      "topic": "gentsuki_expressway",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原動機付自転車で高速自動車国道を走行してよい」。",
@@ -53819,7 +53819,7 @@
     {
       "id": "phase20-gentsuki-041",
       "category": "gentsuki",
-      "topic": "review_gentsuki_expressway",
+      "topic": "gentsuki_expressway",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原動機付自転車で高速自動車国道を走行してよい」。",
@@ -53863,7 +53863,7 @@
     {
       "id": "phase20-gentsuki-042",
       "category": "gentsuki",
-      "topic": "review_gentsuki_expressway",
+      "topic": "gentsuki_expressway",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原動機付自転車で高速自動車国道を走行してよい」。",
@@ -53907,7 +53907,7 @@
     {
       "id": "phase20-gentsuki-043",
       "category": "gentsuki",
-      "topic": "review_gentsuki_speed",
+      "topic": "gentsuki_speed",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原動機付自転車の法定最高速度は、標識による指定がない場合、原則として時速30キロメートルである」。",
@@ -53951,7 +53951,7 @@
     {
       "id": "phase20-gentsuki-044",
       "category": "gentsuki",
-      "topic": "review_gentsuki_speed",
+      "topic": "gentsuki_speed",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原動機付自転車の法定最高速度は、標識による指定がない場合、原則として時速30キロメートルである」。",
@@ -53995,7 +53995,7 @@
     {
       "id": "phase20-gentsuki-045",
       "category": "gentsuki",
-      "topic": "review_gentsuki_speed",
+      "topic": "gentsuki_speed",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原動機付自転車の法定最高速度は、標識による指定がない場合、原則として時速30キロメートルである」。",
@@ -54039,7 +54039,7 @@
     {
       "id": "phase20-gentsuki-046",
       "category": "gentsuki",
-      "topic": "review_gentsuki_two_step",
+      "topic": "gentsuki_two_step",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「二段階右折の標識がある交差点では、一般原動機付自転車は標識に従って二段階右折をする」。",
@@ -54083,7 +54083,7 @@
     {
       "id": "phase20-gentsuki-047",
       "category": "gentsuki",
-      "topic": "review_gentsuki_two_step",
+      "topic": "gentsuki_two_step",
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「二段階右折の標識がある交差点では、一般原動機付自転車は標識に従って二段階右折をする」。",
@@ -54127,7 +54127,7 @@
     {
       "id": "phase20-gentsuki-048",
       "category": "gentsuki",
-      "topic": "review_gentsuki_two_step",
+      "topic": "gentsuki_two_step",
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「二段階右折の標識がある交差点では、一般原動機付自転車は標識に従って二段階右折をする」。",
@@ -54171,7 +54171,7 @@
     {
       "id": "phase20-gentsuki-049",
       "category": "gentsuki",
-      "topic": "review_gentsuki_signal",
+      "topic": "gentsuki_signal",
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「二段階右折をする場合、右折の合図を出さずに交差点を直進してよい」。",

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 /// Preserve the existing identity: level|type|kanji|hiragana.
-/// The original record remains available to existing UI/detail flows.
+/// Materialize the original UI record only for the small displayed result set.
 class DictionaryEntry {
   const DictionaryEntry({
     required this.id,

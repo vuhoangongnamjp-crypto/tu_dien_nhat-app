@@ -93,9 +93,9 @@ void main() {
     expect(JapaneseSearchRanker.kanaToRomaji('コーヒー'), 'koohii');
     expect(JapaneseSearchRanker.kanaToRomaji('スーパー'), 'suupaa');
     expect(JapaneseSearchRanker.kanaToRomaji('ラーメン'), 'raamen');
-    expect(JapaneseSearchRanker.normalizeRomaji('gakkou'), 'gako');
-    expect(JapaneseSearchRanker.normalizeRomaji('gakkō'), 'gako');
-    expect(JapaneseSearchRanker.normalizeRomaji('gakkoo'), 'gako');
+    expect(JapaneseSearchRanker.normalizeRomaji('gakkou'), 'gakko');
+    expect(JapaneseSearchRanker.normalizeRomaji('gakkō'), 'gakko');
+    expect(JapaneseSearchRanker.normalizeRomaji('gakkoo'), 'gakko');
   });
 
   test('multiword Vietnamese meanings match by tokens with or without accents', () async {

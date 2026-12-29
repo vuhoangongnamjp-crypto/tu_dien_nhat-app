@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:geolocator/geolocator.dart';
@@ -89,7 +91,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         const SizedBox(height:18),_section('CHỌN LOẠI BẰNG'),
         ..._types.entries.map((e){
           final n=s.data!.questions.where((q)=>q.category==e.key&&q.status=='active').length;
-          final subtitle=switch(e.key){'karimen'=>'Bằng tạm thời · kiến thức nền tảng','honmen'=>'Bằng chính thức · tình huống tổng hợp',_=>'Bằng xe máy 原付 · gồm quy định xe tiêu chuẩn mới'};
+          final subtitle=switch(e.key){'karimen'=>'Bằng tạm thời · 50 câu · 30 phút','honmen'=>'Luyện mở rộng 100 câu · đề thi chính thức 95 câu','gentsuki'=>'Bằng xe máy 原付 · 48 câu · 30 phút',_=>'Luyện thi bằng lái xe Nhật Bản'};
           return _card(e.value,subtitle,'$n câu luyện tập hiện có',Icons.directions_car_filled_rounded,()=>exam(e.key));
         }),
         const SizedBox(height:12),_section('BÀI HỌC THEO CHỦ ĐỀ'),
@@ -104,7 +106,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         _card('Tìm trường lái xe gần bạn','Tìm trường 通学 hoặc khóa nội trú 合宿免許 theo tỉnh/thành.','Vị trí là tùy chọn; có chọn khu vực thủ công.',Icons.school_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const A8DrivingSchoolGuideScreen()))),
         _card('Lịch sử và câu hỏi cần ôn','Theo dõi lượt thi thử, câu sai và tiến độ.','Lưu trên thiết bị',Icons.history_rounded,progress),
         const SizedBox(height:10),
-        const Text('Đây là câu hỏi luyện tập MINAMI tự biên soạn từ tài liệu công khai của cơ quan chức năng Nhật Bản, không phải đề thi chính thức hay đề thi quá khứ. Bộ câu hỏi hiện có 30 câu mỗi hạng và sẽ tiếp tục được mở rộng, rà soát theo nguồn pháp luật mới nhất.',style:TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
+        Text('Đây là câu hỏi luyện tập MINAMI tự biên soạn từ tài liệu công khai của cơ quan chức năng Nhật Bản, không phải đề thi chính thức hay đề thi quá khứ. 本免 chính thức có 95 câu; MINAMI cung cấp chế độ luyện mở rộng 100 câu. Ngân hàng câu hỏi được rà soát và bổ sung theo nguồn pháp luật mới nhất.',style:const TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
       ]);
     }),
   );
@@ -116,7 +118,7 @@ class DrivingLicenseExamScreen extends StatefulWidget {
   @override State<DrivingLicenseExamScreen> createState()=>_DrivingLicenseExamScreenState();
 }
 class _DrivingLicenseExamScreenState extends State<DrivingLicenseExamScreen>{
-  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.load().then((b)=>b.questions.where((q)=>q.category==widget.category&&q.status=='active').toList());
+  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.load().then((b){final pool=b.questions.where((q)=>q.category==widget.category&&q.status=='active').toList();pool.shuffle(math.Random.secure());final count=switch(widget.category){'karimen'=>50,'honmen'=>100,'gentsuki'=>48,_=>pool.length};return pool.length>count?pool.take(count).toList():pool;});
   final answers=<String,bool>{}; int index=0; bool saving=false;
   Future<void> submit(List<DrivingLicenseQuestion> qs) async {
     if(answers.length!=qs.length){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Hãy trả lời tất cả câu hỏi trước khi nộp.')));return;}

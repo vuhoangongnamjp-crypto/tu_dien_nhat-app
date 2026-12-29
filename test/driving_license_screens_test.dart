@@ -17,7 +17,34 @@ void main() {
     expect(find.text('仮免'), findsOneWidget);
     expect(find.text('本免'), findsOneWidget);
     expect(find.text('原付'), findsOneWidget);
-    expect(find.textContaining('30 câu luyện tập hiện có'), findsNWidgets(3));
+    expect(find.textContaining('150 câu luyện tập hiện có'), findsNWidgets(3));
+    expect(find.textContaining('Luyện mở rộng 100 câu · đề thi chính thức 95 câu'), findsOneWidget);
+    expect(find.textContaining('50 câu · 30 phút'), findsOneWidget);
+    expect(find.textContaining('48 câu · 30 phút'), findsOneWidget);
+  });
+
+  testWidgets('karimen practice selects a 50-question attempt', (tester) async {
+    await tester.pumpWidget(MaterialApp(home: DrivingLicenseExamScreen(
+      category: 'karimen', storage: createDrivingLicenseStorage(),
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('Câu 1/50'), findsOneWidget);
+  });
+
+  testWidgets('honmen practice selects a 100-question extended attempt', (tester) async {
+    await tester.pumpWidget(MaterialApp(home: DrivingLicenseExamScreen(
+      category: 'honmen', storage: createDrivingLicenseStorage(),
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('Câu 1/100'), findsOneWidget);
+  });
+
+  testWidgets('gentsuki practice selects a 48-question attempt', (tester) async {
+    await tester.pumpWidget(MaterialApp(home: DrivingLicenseExamScreen(
+      category: 'gentsuki', storage: createDrivingLicenseStorage(),
+    )));
+    await tester.pumpAndSettle();
+    expect(find.text('Câu 1/48'), findsOneWidget);
   });
 
   testWidgets('school finder keeps manual area selection available', (tester) async {

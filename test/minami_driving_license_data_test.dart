@@ -10,12 +10,29 @@ void main() {
   test('schema v2 bank has unique ids, valid statuses and traceable sources', () async {
     final bank = await DrivingLicenseQuestionBank.load();
     expect(bank.schemaVersion, 2);
-    expect(bank.questions, hasLength(90));
-    expect(bank.questions.where((q) => q.category == 'karimen'), hasLength(30));
-    expect(bank.questions.where((q) => q.category == 'honmen'), hasLength(30));
-    expect(bank.questions.where((q) => q.category == 'gentsuki'), hasLength(30));
+    expect(bank.questions, hasLength(723));
+    expect(bank.questions.where((q) => q.category == 'karimen'), hasLength(241));
+    expect(bank.questions.where((q) => q.category == 'honmen'), hasLength(243));
+    expect(bank.questions.where((q) => q.category == 'gentsuki'), hasLength(239));
     expect(bank.questions.where((q) => q.id.contains('phase3-')), hasLength(6));
     expect(bank.questions.where((q) => q.id.contains('phase4-')), hasLength(54));
+    expect(bank.questions.where((q) => q.id.contains('phase5-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase6-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase7-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase8-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase9-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase10-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase11-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase12-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase13-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase14-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase15-')), hasLength(45));
+    expect(bank.questions.where((q) => q.id.contains('phase16-')), hasLength(31));
+    expect(bank.questions.where((q) => q.id.contains('phase17-')), hasLength(30));
+    expect(bank.questions.where((q) => q.id.contains('phase18-')), hasLength(47));
+    expect(bank.questions.where((q) => q.id.contains('phase19-')), hasLength(30));
+    final prompts = bank.questions.map((q) => '${q.category}|${q.questionJa}').toSet();
+    expect(prompts.length, bank.questions.length, reason: 'Question prompts must be unique within each licence category');
     final ids = bank.questions.map((q) => q.id).toSet();
     expect(ids.length, bank.questions.length);
     final sourceIds = bank.sources.map((s) => s.id).toSet();
@@ -27,6 +44,26 @@ void main() {
       expect(question.choices.length, 2);
       expect(question.sourceMetadata, isNotEmpty);
     }
+  });
+
+  test('official exam formats are distinct from MINAMI extended practice targets', () async {
+    final raw = await rootBundle.loadString('assets/driving_license/sample_questions.json');
+    final data = jsonDecode(raw) as Map<String, dynamic>;
+    final official = data['official_exam_formats'] as Map<String, dynamic>;
+    expect((official['karimen'] as Map)['question_count'], 50);
+    expect((official['karimen'] as Map)['minutes'], 30);
+    expect((official['honmen'] as Map)['question_count'], 95);
+    expect((official['honmen'] as Map)['text_question_count'], 90);
+    expect((official['honmen'] as Map)['illustration_question_count'], 5);
+    expect((official['gentsuki'] as Map)['question_count'], 48);
+    expect((official['gentsuki'] as Map)['text_question_count'], 46);
+    expect((official['gentsuki'] as Map)['illustration_question_count'], 2);
+    final targets = data['minami_practice_sets'] as Map<String, dynamic>;
+    expect((targets['karimen'] as Map)['total_questions'], 300);
+    expect((targets['honmen'] as Map)['total_questions'], 600);
+    expect((targets['honmen'] as Map)['mode'], 'extended_practice');
+    expect((targets['gentsuki'] as Map)['total_questions'], 288);
+    expect(targets['total_questions'], 1188);
   });
 
   test('legacy v1 string answer and choice ids remain readable', () {

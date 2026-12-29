@@ -106,9 +106,8 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   }
 
   String _newOrderCode() {
-    final suffix = DateTime.now().millisecondsSinceEpoch.toString();
     final random = Random.secure().nextInt(9000) + 1000;
-    return 'MINAMI-3D-${suffix.substring(suffix.length - 6)}$random';
+    return 'MINAMI-3D-$random';
   }
 
   Map<String, dynamic> _decode(http.Response response) {

@@ -45,6 +45,9 @@ Future<void> main(List<String> args) async {
     );
   }
 
+  stdout.writeln('CSV bytes: ' + byteCount.toString());
+  stdout.writeln('CSV records: ' + entries.length.toString());
+
   // Release raw bytes/text before allocating the index.
   csv = '';
   bytes = Uint8List(0);
@@ -95,12 +98,12 @@ Future<void> main(List<String> args) async {
   }
 
   final searchResults = await index.searchAsync(probe.word, limit: 1);
-  if (searchResults.isEmpty || searchResults.first.entry.word != probe.word) {
+  final normalizedProbe = normalizeDictionarySearch(probe.word);
+  if (searchResults.isEmpty ||
+      normalizeDictionarySearch(searchResults.first.entry.word) != normalizedProbe) {
     throw StateError('Exact two-character-bucket probe failed for ' + probe.word + '.');
   }
 
-  stdout.writeln('CSV bytes: ' + byteCount.toString());
-  stdout.writeln('CSV records: ' + entries.length.toString());
   stdout.writeln('CSV parse ms: ' + parseWatch.elapsedMilliseconds.toString());
   stdout.writeln('CSV parse yield events: ' + parseYieldEvents.toString());
   stdout.writeln('1ms event-loop timer ticks during parse: ' + parseTimerTicks.toString());

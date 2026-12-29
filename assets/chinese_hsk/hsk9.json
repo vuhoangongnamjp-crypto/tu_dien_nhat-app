@@ -1,0 +1,271 @@
+{
+  "level": 9,
+  "script": "Hans",
+  "locale": "vi",
+  "lessons": [
+    {
+      "id": "zh-hsk9-01",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Tư duy liên ngành và hệ hình",
+      "introduction": "Bài học nâng cao HSK 9: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề tư duy liên ngành và hệ hình. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "grammarNotes": [
+        "与其……不如……：thà… còn hơn…",
+        "并非……而是……：không phải… mà là…",
+        "从……角度来看：xét từ góc độ…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "范式转变",
+          "pinyin": "fànshì zhuǎnbiàn",
+          "meaningVi": "sự chuyển đổi hệ hình"
+        },
+        {
+          "hanzi": "跨领域整合",
+          "pinyin": "kuà lǐngyù zhěnghé",
+          "meaningVi": "tích hợp liên lĩnh vực"
+        },
+        {
+          "hanzi": " epistemology",
+          "pinyin": "yìshí lùn",
+          "meaningVi": "nhận thức luận"
+        },
+        {
+          "hanzi": "不确定性",
+          "pinyin": "bù quèdìngxìng",
+          "meaningVi": "tính bất định"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "面对复杂问题，不能仅凭单一因素作出判断。",
+          "pinyin": "Miànduì fùzá wèntí, bùnéng jǐn píng dānyī yīnsù zuòchū pànduàn.",
+          "meaningVi": "Trước vấn đề phức tạp, không thể chỉ dựa vào một yếu tố để đưa ra phán đoán."
+        },
+        {
+          "hanzi": "任何理论框架都有其适用范围和局限性。",
+          "pinyin": "Rènhé lǐlùn kuàngjià dōu yǒu qí shìyòng fànwéi hé júxiànxìng.",
+          "meaningVi": "Bất kỳ khung lý thuyết nào cũng có phạm vi áp dụng và hạn chế riêng."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "范式转变 có nghĩa là gì?",
+          "options": [
+            "sự chuyển đổi hệ hình",
+            "tích hợp liên lĩnh vực",
+            "nhận thức luận"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 跨领域整合.",
+          "options": [
+            "nhận thức luận",
+            "tích hợp liên lĩnh vực",
+            "tính bất định"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Pinyin nào đúng với  epistemology?",
+          "options": [
+            "fànshì zhuǎnbiàn",
+            "yìshí lùn",
+            "bù quèdìngxìng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 不确定性.",
+          "options": [
+            "tính bất định",
+            "tích hợp liên lĩnh vực",
+            "sự chuyển đổi hệ hình"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "zh-hsk9-02",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Phương pháp luận và suy luận",
+      "introduction": "Bài học nâng cao HSK 9: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề phương pháp luận và suy luận. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "grammarNotes": [
+        "与其……不如……：thà… còn hơn…",
+        "并非……而是……：không phải… mà là…",
+        "从……角度来看：xét từ góc độ…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "因果推断",
+          "pinyin": "yīnguǒ tuīduàn",
+          "meaningVi": "suy luận nhân quả"
+        },
+        {
+          "hanzi": "系统性风险",
+          "pinyin": "xìtǒngxìng fēngxiǎn",
+          "meaningVi": "rủi ro mang tính hệ thống"
+        },
+        {
+          "hanzi": "规范性",
+          "pinyin": "guīfànxìng",
+          "meaningVi": "tính chuẩn tắc"
+        },
+        {
+          "hanzi": "方法论",
+          "pinyin": "fāngfǎlùn",
+          "meaningVi": "phương pháp luận"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "面对复杂问题，不能仅凭单一因素作出判断。",
+          "pinyin": "Miànduì fùzá wèntí, bùnéng jǐn píng dānyī yīnsù zuòchū pànduàn.",
+          "meaningVi": "Trước vấn đề phức tạp, không thể chỉ dựa vào một yếu tố để đưa ra phán đoán."
+        },
+        {
+          "hanzi": "任何理论框架都有其适用范围和局限性。",
+          "pinyin": "Rènhé lǐlùn kuàngjià dōu yǒu qí shìyòng fànwéi hé júxiànxìng.",
+          "meaningVi": "Bất kỳ khung lý thuyết nào cũng có phạm vi áp dụng và hạn chế riêng."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "因果推断 có nghĩa là gì?",
+          "options": [
+            "suy luận nhân quả",
+            "rủi ro mang tính hệ thống",
+            "tính chuẩn tắc"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 系统性风险.",
+          "options": [
+            "tính chuẩn tắc",
+            "rủi ro mang tính hệ thống",
+            "phương pháp luận"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Pinyin nào đúng với 规范性?",
+          "options": [
+            "yīnguǒ tuīduàn",
+            "guīfànxìng",
+            "fāngfǎlùn"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 方法论.",
+          "options": [
+            "phương pháp luận",
+            "rủi ro mang tính hệ thống",
+            "suy luận nhân quả"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "zh-hsk9-03",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Đánh giá vấn đề phức hợp",
+      "introduction": "Bài học nâng cao HSK 9: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề đánh giá vấn đề phức hợp. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "grammarNotes": [
+        "与其……不如……：thà… còn hơn…",
+        "并非……而是……：không phải… mà là…",
+        "从……角度来看：xét từ góc độ…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "复杂性",
+          "pinyin": "fùzáxìng",
+          "meaningVi": "tính phức hợp"
+        },
+        {
+          "hanzi": "可证伪性",
+          "pinyin": "kě zhèngwěixìng",
+          "meaningVi": "khả năng bị bác bỏ"
+        },
+        {
+          "hanzi": "多维度",
+          "pinyin": "duō wéidù",
+          "meaningVi": "đa chiều"
+        },
+        {
+          "hanzi": "综合研判",
+          "pinyin": "zōnghé yánpàn",
+          "meaningVi": "đánh giá tổng hợp"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "面对复杂问题，不能仅凭单一因素作出判断。",
+          "pinyin": "Miànduì fùzá wèntí, bùnéng jǐn píng dānyī yīnsù zuòchū pànduàn.",
+          "meaningVi": "Trước vấn đề phức tạp, không thể chỉ dựa vào một yếu tố để đưa ra phán đoán."
+        },
+        {
+          "hanzi": "任何理论框架都有其适用范围和局限性。",
+          "pinyin": "Rènhé lǐlùn kuàngjià dōu yǒu qí shìyòng fànwéi hé júxiànxìng.",
+          "meaningVi": "Bất kỳ khung lý thuyết nào cũng có phạm vi áp dụng và hạn chế riêng."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "复杂性 có nghĩa là gì?",
+          "options": [
+            "tính phức hợp",
+            "khả năng bị bác bỏ",
+            "đa chiều"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 可证伪性.",
+          "options": [
+            "đa chiều",
+            "khả năng bị bác bỏ",
+            "đánh giá tổng hợp"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Pinyin nào đúng với 多维度?",
+          "options": [
+            "fùzáxìng",
+            "duō wéidù",
+            "zōnghé yánpàn"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 综合研判.",
+          "options": [
+            "đánh giá tổng hợp",
+            "khả năng bị bác bỏ",
+            "tính phức hợp"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+    }
+  ]
+}

@@ -90,7 +90,8 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         _card('Bật vị trí để tìm trường lái xe phù hợp','Cho phép MINAMI xác định khu vực hiện tại để gợi ý trường 通学 và khóa nội trú 合宿免許 gần bạn.','Vị trí chỉ dùng khi bạn chủ động bấm nút; không lưu tọa độ. Bạn vẫn có thể chọn tỉnh/thành thủ công.',Icons.my_location_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const A8DrivingSchoolGuideScreen()))),
         const SizedBox(height:18),_section('CHỌN LOẠI BẰNG'),
         ..._types.entries.map((e){
-          final counts=Map<String, dynamic>.from(s.data!['category_counts'] as Map? ?? const {});\n          final n=(counts[e.key] as num?)?.toInt() ?? 0;
+          final counts=Map<String, dynamic>.from(s.data!['category_counts'] as Map? ?? const {});
+          final n=(counts[e.key] as num?)?.toInt() ?? 0;
           final subtitle=switch(e.key){'karimen'=>'Bằng tạm thời · 50 câu · 30 phút','honmen'=>'Luyện mở rộng 100 câu · đề thi chính thức 95 câu','gentsuki'=>'Bằng xe máy 原付 · 48 câu · 30 phút',_=>'Luyện thi bằng lái xe Nhật Bản'};
           return _card(e.value,subtitle,'$n câu luyện tập hiện có',Icons.directions_car_filled_rounded,()=>exam(e.key));
         }),

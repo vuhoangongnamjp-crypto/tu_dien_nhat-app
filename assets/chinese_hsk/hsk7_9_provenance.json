@@ -48,7 +48,7 @@
   "lessons": [
     {
       "id": "zh-hsk7-01",
-      "titleVi": "Từ vựng nâng cao A–A",
+      "titleVi": "Từ vựng nâng cao · Nhóm A",
       "sourceIdRange": [
         5401,
         5428
@@ -259,26 +259,23 @@
         {
           "pattern": "后—",
           "source_row": 460,
-          "translation": "hòu-",
-          "editorial_explanation": "Tiền tố chỉ thời kỳ hoặc giai đoạn sau một mốc/sự kiện."
+          "vietnamese_explanation": "Tiền tố chỉ thời kỳ hoặc giai đoạn sau một mốc/sự kiện."
         },
         {
           "pattern": "—观",
           "source_row": 461,
-          "translation": "-guān",
-          "editorial_explanation": "Hậu tố tạo danh từ chỉ quan điểm hoặc cách nhìn nhận."
+          "vietnamese_explanation": "Hậu tố tạo danh từ chỉ quan điểm hoặc cách nhìn nhận."
         },
         {
           "pattern": "—界",
           "source_row": 461,
-          "translation": "-jiè",
-          "editorial_explanation": "Hậu tố chỉ giới, lĩnh vực hoặc cộng đồng nghề nghiệp."
+          "vietnamese_explanation": "Hậu tố chỉ giới, lĩnh vực hoặc cộng đồng nghề nghiệp."
         }
       ]
     },
     {
       "id": "zh-hsk7-02",
-      "titleVi": "Từ vựng nâng cao C–C",
+      "titleVi": "Từ vựng nâng cao · Nhóm C",
       "sourceIdRange": [
         6023,
         6048
@@ -489,26 +486,23 @@
         {
           "pattern": "巴不得",
           "source_row": 462,
-          "translation": "bābude",
-          "editorial_explanation": "Rất mong, nóng lòng muốn điều gì xảy ra."
+          "vietnamese_explanation": "Rất mong, nóng lòng muốn điều gì xảy ra."
         },
         {
           "pattern": "并非",
           "source_row": 462,
-          "translation": "bìngfēi",
-          "editorial_explanation": "Không phải là; phủ định có sắc thái nhấn mạnh."
+          "vietnamese_explanation": "Không phải là; phủ định có sắc thái nhấn mạnh."
         },
         {
           "pattern": "免不了",
           "source_row": 462,
-          "translation": "miǎnbuliǎo",
-          "editorial_explanation": "Khó tránh khỏi; không thể tránh được."
+          "vietnamese_explanation": "Khó tránh khỏi; không thể tránh được."
         }
       ]
     },
     {
       "id": "zh-hsk7-03",
-      "titleVi": "Từ vựng nâng cao F–F",
+      "titleVi": "Từ vựng nâng cao · Nhóm F",
       "sourceIdRange": [
         6645,
         6669
@@ -719,26 +713,23 @@
         {
           "pattern": "若干",
           "source_row": 466,
-          "translation": "ruògān",
-          "editorial_explanation": "Một số; một lượng không xác định."
+          "vietnamese_explanation": "Một số; một lượng không xác định."
         },
         {
           "pattern": "大为",
           "source_row": 470,
-          "translation": "dàwéi",
-          "editorial_explanation": "Rất; ở mức độ đáng kể, thường đứng trước động từ/tính từ."
+          "vietnamese_explanation": "Rất; ở mức độ đáng kể, thường đứng trước động từ hoặc tính từ."
         },
         {
           "pattern": "略微",
           "source_row": 470,
-          "translation": "lüèwēi",
-          "editorial_explanation": "Hơi; một chút, biểu thị mức độ nhẹ."
+          "vietnamese_explanation": "Hơi; một chút, biểu thị mức độ nhẹ."
         }
       ]
     },
     {
       "id": "zh-hsk8-01",
-      "titleVi": "Từ vựng nâng cao J–J",
+      "titleVi": "Từ vựng nâng cao · Nhóm J",
       "sourceIdRange": [
         7267,
         7291
@@ -949,26 +940,23 @@
         {
           "pattern": "姑且",
           "source_row": 472,
-          "translation": "gūqiě",
-          "editorial_explanation": "Tạm thời; cứ tạm chấp nhận hoặc thực hiện như vậy."
+          "vietnamese_explanation": "Tạm thời; cứ tạm chấp nhận hoặc thực hiện như vậy."
         },
         {
           "pattern": "即时",
           "source_row": 472,
-          "translation": "jíshí",
-          "editorial_explanation": "Ngay lập tức; xảy ra hoặc được thực hiện tức thời."
+          "vietnamese_explanation": "Ngay lập tức; xảy ra hoặc được thực hiện tức thời."
         },
         {
           "pattern": "尽早",
           "source_row": 472,
-          "translation": "jǐnzǎo",
-          "editorial_explanation": "Càng sớm càng tốt; sớm nhất có thể."
+          "vietnamese_explanation": "Càng sớm càng tốt; sớm nhất có thể."
         }
       ]
     },
     {
       "id": "zh-hsk8-02",
-      "titleVi": "Từ vựng nâng cao L–L",
+      "titleVi": "Từ vựng nâng cao · Nhóm L",
       "sourceIdRange": [
         7889,
         7916
@@ -1179,26 +1167,23 @@
         {
           "pattern": "屡次",
           "source_row": 473,
-          "translation": "lǚcì",
-          "editorial_explanation": "Nhiều lần; lặp lại nhiều lần."
+          "vietnamese_explanation": "Nhiều lần; lặp lại nhiều lần."
         },
         {
           "pattern": "趁机",
           "source_row": 474,
-          "translation": "chènjī",
-          "editorial_explanation": "Nhân cơ hội; tranh thủ thời cơ."
+          "vietnamese_explanation": "Nhân cơ hội; tranh thủ thời cơ."
         },
         {
           "pattern": "不见得",
           "source_row": 475,
-          "translation": "bújiàndé",
-          "editorial_explanation": "Chưa chắc; không nhất thiết là như vậy."
+          "vietnamese_explanation": "Chưa chắc; không nhất thiết là như vậy."
         }
       ]
     },
     {
       "id": "zh-hsk8-03",
-      "titleVi": "Từ vựng nâng cao P–P",
+      "titleVi": "Từ vựng nâng cao · Nhóm P",
       "sourceIdRange": [
         8512,
         8537
@@ -1409,26 +1394,23 @@
         {
           "pattern": "无须",
           "source_row": 475,
-          "translation": "wúxū",
-          "editorial_explanation": "Không cần; không nhất thiết phải làm."
+          "vietnamese_explanation": "Không cần; không nhất thiết phải làm."
         },
         {
           "pattern": "必定",
           "source_row": 476,
-          "translation": "bìdìng",
-          "editorial_explanation": "Nhất định; chắc chắn sẽ xảy ra."
+          "vietnamese_explanation": "Nhất định; chắc chắn sẽ xảy ra."
         },
         {
           "pattern": "不妨",
           "source_row": 476,
-          "translation": "bùfáng",
-          "editorial_explanation": "Không ngại; có thể thử hoặc cứ làm xem sao."
+          "vietnamese_explanation": "Không ngại; có thể thử hoặc cứ làm xem sao."
         }
       ]
     },
     {
       "id": "zh-hsk9-01",
-      "titleVi": "Từ vựng nâng cao S–S",
+      "titleVi": "Từ vựng nâng cao · Nhóm S",
       "sourceIdRange": [
         9134,
         9158
@@ -1639,26 +1621,23 @@
         {
           "pattern": "反倒",
           "source_row": 476,
-          "translation": "fǎndào",
-          "editorial_explanation": "Ngược lại; trái với điều dự đoán."
+          "vietnamese_explanation": "Ngược lại; trái với điều dự đoán."
         },
         {
           "pattern": "乃至",
           "source_row": 482,
-          "translation": "nǎizhì",
-          "editorial_explanation": "Thậm chí; cho đến cả."
+          "vietnamese_explanation": "Thậm chí; cho đến cả."
         },
         {
           "pattern": "罢了",
           "source_row": 483,
-          "translation": "bàle",
-          "editorial_explanation": "Mà thôi; chỉ vậy thôi."
+          "vietnamese_explanation": "Mà thôi; chỉ vậy thôi."
         }
       ]
     },
     {
       "id": "zh-hsk9-02",
-      "titleVi": "Từ vựng nâng cao W–X",
+      "titleVi": "Từ vựng nâng cao · Nhóm W–X",
       "sourceIdRange": [
         9756,
         9780
@@ -1869,26 +1848,23 @@
         {
           "pattern": "归根到底",
           "source_row": 504,
-          "translation": "guīgēn-dàodǐ",
-          "editorial_explanation": "Suy cho cùng; xét đến tận gốc."
+          "vietnamese_explanation": "Suy cho cùng; xét đến tận gốc."
         },
         {
           "pattern": "换句话说",
           "source_row": 507,
-          "translation": "huànjùhuàshuō",
-          "editorial_explanation": "Nói cách khác; diễn đạt lại."
+          "vietnamese_explanation": "Nói cách khác; diễn đạt lại."
         },
         {
           "pattern": "综上所述",
           "source_row": 521,
-          "translation": "zōngshàng-suǒshù",
-          "editorial_explanation": "Tổng kết lại; căn cứ vào những điều đã nêu ở trên."
+          "vietnamese_explanation": "Tổng kết lại; căn cứ vào những điều đã nêu ở trên."
         }
       ]
     },
     {
       "id": "zh-hsk9-03",
-      "titleVi": "Từ vựng nâng cao Y–Y",
+      "titleVi": "Từ vựng nâng cao · Nhóm Y",
       "sourceIdRange": [
         10378,
         10403
@@ -2099,20 +2075,17 @@
         {
           "pattern": "与其……，宁愿/宁可……",
           "source_row": 562,
-          "translation": "yǔqí…, nìngyuàn/nìngkě…",
-          "editorial_explanation": "Thà chọn phương án sau còn hơn chọn phương án trước."
+          "vietnamese_explanation": "Thà chọn phương án sau còn hơn chọn phương án trước."
         },
         {
           "pattern": "宁可……，也不……",
           "source_row": 561,
-          "translation": "nìngkě…, yě bù…",
-          "editorial_explanation": "Thà… cũng không…; nhấn mạnh lựa chọn kiên quyết."
+          "vietnamese_explanation": "Thà… cũng không…; nhấn mạnh lựa chọn kiên quyết."
         },
         {
           "pattern": "视……而定",
           "source_row": 545,
-          "translation": "shì… ér dìng",
-          "editorial_explanation": "Tùy vào… mà quyết định."
+          "vietnamese_explanation": "Tùy vào… mà quyết định."
         }
       ]
     }

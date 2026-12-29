@@ -31,7 +31,7 @@ class _MinamiChineseLessonsScreenState
   void initState() {
     super.initState();
     _loadProgress();
-    _loadHskLevel(widget.initialLevel.clamp(1, 6).toInt());
+    _loadHskLevel(widget.initialLevel.clamp(1, 9).toInt());
   }
 
   Future<void> _loadProgress() async {
@@ -113,10 +113,10 @@ class _MinamiChineseLessonsScreenState
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('Lộ trình tiếng Trung cơ bản', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
-              const Text('HSK 1–6 · 120 bài học · Chữ Hán giản thể · Giải thích tiếng Việt'),
+              const Text('HSK 1–9 · Chữ Hán giản thể · Giải thích tiếng Việt'),
               const SizedBox(height: 14),
               Wrap(spacing: 8, runSpacing: 8, children: [
-                for (var level = 1; level <= 6; level++)
+                for (var level = 1; level <= 9; level++)
                   ChoiceChip(
                     label: Text('HSK ' + level.toString()),
                     selected: _selectedLevel == level,

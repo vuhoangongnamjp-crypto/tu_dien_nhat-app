@@ -212,7 +212,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         DateTime.now().isBefore(_generalRetryAfter!)) {
       return;
     }
-    if (_generalCsvCache != null) {
+    if (_generalParsedCache != null || _generalCsvCache != null) {
       setState(() {
         _generalLoaded = true;
         _generalError = null;
@@ -291,7 +291,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         final meaning = fields[1].trim();
         if (word.isNotEmpty) {
           parsed.add(
-            JapaneseSearchRanker.prepare(<String, String>{
+            <String, String>{
               'level': 'Phổ thông',
               'type': 'vocab',
               'kanji': word,
@@ -340,6 +340,9 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     }
     _generalParsedCache = parsed;
     _generalSearchIndex = await CommonDictionarySearchIndex.build(parsed);
+    // Release the 30 MB CSV string after parsing and indexing; keep only the
+    // parsed entries and indexes for the remainder of this browser session.
+    _generalCsvCache = null;
     if (!mounted || token != _generalSearchToken) return const [];
     return parsed;
   }
@@ -348,7 +351,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     final csv = _generalCsvCache;
     final query = _search.text.trim().toLowerCase();
     final token = ++_generalSearchToken;
-    if (csv == null || query.isEmpty) {
+    if ((csv == null && _generalParsedCache == null) || query.isEmpty) {
       if (mounted) {
         setState(() {
           _generalResults = [];

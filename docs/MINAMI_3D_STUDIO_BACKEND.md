@@ -76,6 +76,7 @@ The backend should verify the job/order association, then send the notification 
 
 Set these in the backend host's secret manager, never in Flutter `--dart-define`, GitHub Pages, or browser JavaScript:
 
+- `MINAMI_3D_PROVIDER_BASE_URL`: server-side API origin for the chosen image-to-3D provider.
 - `MINAMI_3D_PROVIDER_API_KEY`: secret key for the chosen image-to-3D provider.
 - `MINAMI_3D_WEBHOOK_SECRET`: secret used to authenticate internal notification/webhook calls.
 - `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`: only if Telegram is the notification target.

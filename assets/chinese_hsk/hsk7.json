@@ -33,7 +33,7 @@
         {
           "hanzi": "癌",
           "pinyin": "ái",
-          "meaningVi": "ung thư; bệnh ung thư; cũng đọc là [yan2]"
+          "meaningVi": "ung thư; bệnh ung thư"
         },
         {
           "hanzi": "癌症",
@@ -83,7 +83,7 @@
         {
           "hanzi": "安眠药",
           "pinyin": "ānmiányào",
-          "meaningVi": "thuốc ngủ; LT:粒[li4]"
+          "meaningVi": "thuốc ngủ"
         },
         {
           "hanzi": "安宁",
@@ -118,7 +118,7 @@
         {
           "hanzi": "案件",
           "pinyin": "ànjiàn",
-          "meaningVi": "vụ án; trường hợp; LT:宗[zong1],樁|桩[zhuang1],起[qi3]"
+          "meaningVi": "vụ án; trường hợp"
         },
         {
           "hanzi": "按理",
@@ -184,7 +184,7 @@
         {
           "prompt": "“癌” có nghĩa là gì?",
           "options": [
-            "ung thư; bệnh ung thư; cũng đọc là [yan2]",
+            "ung thư; bệnh ung thư",
             "theo thứ tự; theo trình tự; gần; kế cận",
             "đi từng nhà một"
           ],
@@ -424,7 +424,7 @@
         {
           "hanzi": "斧子",
           "pinyin": "fǔzi",
-          "meaningVi": "cái rìu; rìu nhỏ; LT:把[ba3]"
+          "meaningVi": "cái rìu; rìu nhỏ"
         },
         {
           "hanzi": "负",

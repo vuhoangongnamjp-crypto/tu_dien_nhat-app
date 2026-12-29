@@ -47,6 +47,8 @@ jobs:
         run: flutter test test/chinese_vietnamese_reader_test.dart
       - name: Test Japanese and Vietnamese search ranking
         run: flutter test test/japanese_search_ranker_test.dart
+      - name: Test memory-efficient dictionary index v2
+        run: flutter test test/dictionary_search_index_test.dart
       - name: Test JLPT Dokkai level switching
         run: flutter test test/dokkai_screen_test.dart
       - name: Test stable OAuth callback URL

@@ -31,6 +31,20 @@ Future<DictionaryIndex> indexOf(List<DictionaryEntry> entries) {
 }
 
 void main() {
+  test('CSV parser preserves the first row and quoted multi-line meanings', () async {
+    const csv = '〇,"dòng thứ nhất\ndòng thứ hai"\n学校,"trường học"\n';
+    final parsed = await parseCommonDictionaryCsvAsync(
+      csv,
+      kanaToRomaji: JapaneseSearchRanker.kanaToRomaji,
+    );
+    expect(parsed, hasLength(2));
+    expect(parsed.first.word, '〇');
+    expect(parsed.first.meaningVi, 'dòng thứ nhất\ndòng thứ hai');
+    expect(parsed.last.word, '学校');
+    expect(parsed.last.reading, isNull);
+    expect(parsed.last.romaji, isNull);
+  });
+
   test('legacy ID is preserved exactly and does not collapse different readings', () async {
     final first = entry(word: '食べる', reading: 'たべる', meaning: 'ăn');
     final second = entry(word: '食べる', reading: 'たべもの', meaning: 'thức ăn');

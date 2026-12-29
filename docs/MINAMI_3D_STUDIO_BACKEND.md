@@ -95,6 +95,8 @@ The actual provider/model endpoint and storage policy must be selected and confi
 
 - Existing `<base href="$FLUTTER_BASE_HREF">` placeholders are intentionally unchanged.
 - Existing `flutter_bootstrap.js` loading is retained.
+- Android allows cleartext only for the local WebView bridge hosts (`localhost` and `127.0.0.1`); remote API and model URLs must use HTTPS.
+- iOS embedded-view support is enabled for the model viewer.
 - The model-viewer package script is added to both the normal entry page and the existing 404/SPA fallback.
 - `/studio-3d` remains as a backward-compatible alias; `/3d-studio` is the new route.
 - Verify the final built `index.html` and `404.html` for root and subpath builds. Static GitHub Pages does not host API routes; configure `MINAMI_3D_API_BASE_URL` to a separate HTTPS backend or a reverse proxy.

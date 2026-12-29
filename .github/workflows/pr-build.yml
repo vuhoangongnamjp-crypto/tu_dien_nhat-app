@@ -41,6 +41,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Install backend test dependencies
+        run: python -m pip install -r backend/minami_3d_api/requirements.txt
       - name: Test Pinyin build script
         run: python -m unittest discover -s tests -p 'test_*.py'
       - name: Test Chinese-Vietnamese reader
@@ -93,34 +95,37 @@ jobs:
       - name: Build web without changing the configured base href
         run: |
           flutter build web --release --base-href "/"
+          cp web/404.html build/web/404.html
           python - <<'PY'
           from pathlib import Path
           fallback = Path("build/web/404.html")
-          if fallback.exists():
-              html = fallback.read_text(encoding="utf-8")
-              fallback.write_text(html.replace("$FLUTTER_BASE_HREF", "/"), encoding="utf-8")
+          html = fallback.read_text(encoding="utf-8")
+          fallback.write_text(html.replace("$FLUTTER_BASE_HREF", "/"), encoding="utf-8")
           PY
       - name: Verify model viewer asset and SPA fallback output
         run: |
-          test -f build/web/assets/packages/model_viewer_plus/assets/model-viewer.min.js
-          test -f build/web/404.html
-          grep -q '<base href="/">' build/web/index.html
-          grep -q '<base href="/">' build/web/404.html
-          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/index.html
-          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/404.html
+          test -f build/web/assets/packages/model_viewer_plus/assets/model-viewer.min.js || { echo "Missing model-viewer.min.js in root build"; exit 1; }
+          test -f build/web/404.html || { echo "Missing 404.html in root build"; exit 1; }
+          grep -Fq '<base href="/">' build/web/index.html || { echo "Missing root base href in index.html"; exit 1; }
+          grep -Fq '<base href="/">' build/web/404.html || { echo "Missing root base href in 404.html"; exit 1; }
+          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/index.html || { echo "Missing model-viewer script tag in index.html"; exit 1; }
+          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/404.html || { echo "Missing model-viewer script tag in 404.html"; exit 1; }
 
       - name: Verify subpath base href and 404 fallback
         run: |
-          flutter build web --release --base-href "/minami/"
+          rm -rf "$PWD/build/web-subpath"
+          flutter build web --release --base-href "/minami/" --output "$PWD/build/web-subpath"
+          cp web/404.html "$PWD/build/web-subpath/404.html"
           python - <<'PY'
+          import os
           from pathlib import Path
-          fallback = Path("build/web/404.html")
-          if fallback.exists():
-              html = fallback.read_text(encoding="utf-8")
-              fallback.write_text(html.replace("$FLUTTER_BASE_HREF", "/minami/"), encoding="utf-8")
+          fallback = Path(os.environ["PWD"]) / "build" / "web-subpath" / "404.html"
+          html = fallback.read_text(encoding="utf-8")
+          fallback.write_text(html.replace("$FLUTTER_BASE_HREF", "/minami/"), encoding="utf-8")
           PY
-          grep -q '<base href="/minami/">' build/web/index.html
-          grep -q '<base href="/minami/">' build/web/404.html
-          test -f build/web/assets/packages/model_viewer_plus/assets/model-viewer.min.js
-          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/index.html
-          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/404.html
+          test -f "$PWD/build/web-subpath/assets/packages/model_viewer_plus/assets/model-viewer.min.js" || { echo "Missing model-viewer.min.js in subpath build"; exit 1; }
+          test -f "$PWD/build/web-subpath/404.html" || { echo "Missing 404.html in subpath build"; exit 1; }
+          grep -Fq '<base href="/minami/">' "$PWD/build/web-subpath/index.html" || { echo "Missing subpath base href in index.html"; exit 1; }
+          grep -Fq '<base href="/minami/">' "$PWD/build/web-subpath/404.html" || { echo "Missing subpath base href in 404.html"; exit 1; }
+          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' "$PWD/build/web-subpath/index.html" || { echo "Missing model-viewer script tag in subpath index.html"; exit 1; }
+          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' "$PWD/build/web-subpath/404.html" || { echo "Missing model-viewer script tag in subpath 404.html"; exit 1; }

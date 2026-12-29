@@ -46,7 +46,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-karimen-002",
@@ -92,7 +93,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-karimen-003",
@@ -138,7 +140,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-karimen-004",
@@ -184,7 +187,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-karimen-005",
@@ -230,7 +234,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-karimen-006",
@@ -276,7 +281,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-karimen-007",
@@ -322,7 +328,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-karimen-008",
@@ -368,7 +375,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-karimen-009",
@@ -414,7 +422,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-karimen-010",
@@ -460,7 +469,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase3-karimen-011",
@@ -506,7 +516,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase3-karimen-012",
@@ -552,7 +563,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-001",
@@ -596,7 +608,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-002",
@@ -640,7 +653,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-003",
@@ -684,7 +698,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-004",
@@ -728,7 +743,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-005",
@@ -772,7 +788,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-006",
@@ -816,7 +833,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-007",
@@ -860,7 +878,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-008",
@@ -904,7 +923,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-009",
@@ -948,7 +968,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-010",
@@ -992,7 +1013,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-011",
@@ -1036,7 +1058,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-012",
@@ -1080,7 +1103,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-013",
@@ -1124,7 +1148,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-014",
@@ -1168,7 +1193,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-015",
@@ -1212,7 +1238,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-016",
@@ -1256,7 +1283,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-017",
@@ -1300,7 +1328,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-karimen-018",
@@ -1344,7 +1373,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-001",
@@ -1390,7 +1420,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-002",
@@ -1436,7 +1467,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-003",
@@ -1482,7 +1514,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-004",
@@ -1528,7 +1561,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-005",
@@ -1574,7 +1608,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-006",
@@ -1620,7 +1655,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-007",
@@ -1666,7 +1702,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-008",
@@ -1712,7 +1749,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-009",
@@ -1758,7 +1796,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-010",
@@ -1804,7 +1843,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-011",
@@ -1850,7 +1890,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-012",
@@ -1896,7 +1937,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-013",
@@ -1942,7 +1984,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-014",
@@ -1988,7 +2031,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-karimen-015",
@@ -2034,7 +2078,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-001",
@@ -2080,7 +2125,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-002",
@@ -2126,7 +2172,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-003",
@@ -2172,7 +2219,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-004",
@@ -2218,7 +2266,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-005",
@@ -2264,7 +2313,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-006",
@@ -2310,7 +2360,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-007",
@@ -2356,7 +2407,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-008",
@@ -2402,7 +2454,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-009",
@@ -2448,7 +2501,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-010",
@@ -2494,7 +2548,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-011",
@@ -2540,7 +2595,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-012",
@@ -2586,7 +2642,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-013",
@@ -2632,7 +2689,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-014",
@@ -2678,7 +2736,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-karimen-015",
@@ -2724,7 +2783,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-001",
@@ -2770,7 +2830,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-002",
@@ -2816,7 +2877,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-003",
@@ -2862,7 +2924,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-004",
@@ -2908,7 +2971,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-005",
@@ -2954,7 +3018,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-006",
@@ -3000,7 +3065,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-007",
@@ -3046,7 +3112,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-008",
@@ -3092,7 +3159,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-009",
@@ -3138,7 +3206,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-010",
@@ -3184,7 +3253,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-011",
@@ -3230,7 +3300,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-012",
@@ -3276,7 +3347,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-013",
@@ -3322,7 +3394,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-014",
@@ -3368,7 +3441,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-karimen-015",
@@ -3414,7 +3488,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-001",
@@ -3460,7 +3535,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-002",
@@ -3506,7 +3582,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-003",
@@ -3552,7 +3629,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-004",
@@ -3598,7 +3676,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-005",
@@ -3644,7 +3723,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-006",
@@ -3690,7 +3770,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-007",
@@ -3736,7 +3817,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-008",
@@ -3782,7 +3864,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-009",
@@ -3828,7 +3911,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-010",
@@ -3874,7 +3958,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-011",
@@ -3920,7 +4005,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-012",
@@ -3966,7 +4052,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-013",
@@ -4012,7 +4099,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-014",
@@ -4058,7 +4146,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-karimen-015",
@@ -4104,7 +4193,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-001",
@@ -4150,7 +4240,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-002",
@@ -4196,7 +4287,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-003",
@@ -4242,7 +4334,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-004",
@@ -4288,7 +4381,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-005",
@@ -4334,7 +4428,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-006",
@@ -4380,7 +4475,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-007",
@@ -4426,7 +4522,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-008",
@@ -4472,7 +4569,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-009",
@@ -4518,7 +4616,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-010",
@@ -4564,7 +4663,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-011",
@@ -4610,7 +4710,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-012",
@@ -4656,7 +4757,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-013",
@@ -4702,7 +4804,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-014",
@@ -4748,7 +4851,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-karimen-015",
@@ -4794,7 +4898,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-001",
@@ -4840,7 +4945,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-002",
@@ -4886,7 +4992,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-003",
@@ -4932,7 +5039,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-004",
@@ -4978,7 +5086,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-005",
@@ -5024,7 +5133,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-006",
@@ -5070,7 +5180,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-007",
@@ -5116,7 +5227,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-008",
@@ -5162,7 +5274,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-009",
@@ -5208,7 +5321,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-010",
@@ -5254,7 +5368,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-011",
@@ -5300,7 +5415,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-012",
@@ -5346,7 +5462,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-013",
@@ -5392,7 +5509,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-014",
@@ -5438,7 +5556,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-karimen-015",
@@ -5484,7 +5603,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-001",
@@ -5530,7 +5650,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-002",
@@ -5576,7 +5697,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-003",
@@ -5622,7 +5744,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-004",
@@ -5668,7 +5791,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-005",
@@ -5714,7 +5838,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-006",
@@ -5760,7 +5885,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-007",
@@ -5806,7 +5932,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-008",
@@ -5852,7 +5979,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-009",
@@ -5898,7 +6026,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-010",
@@ -5944,7 +6073,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-011",
@@ -5990,7 +6120,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-012",
@@ -6036,7 +6167,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-013",
@@ -6082,7 +6214,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-014",
@@ -6128,7 +6261,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-karimen-015",
@@ -6174,7 +6308,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-001",
@@ -6220,7 +6355,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-002",
@@ -6266,7 +6402,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-003",
@@ -6312,7 +6449,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-004",
@@ -6358,7 +6496,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-005",
@@ -6404,7 +6543,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-006",
@@ -6450,7 +6590,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-007",
@@ -6496,7 +6637,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-008",
@@ -6542,7 +6684,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-009",
@@ -6588,7 +6731,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-010",
@@ -6634,7 +6778,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-011",
@@ -6680,7 +6825,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-012",
@@ -6726,7 +6872,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-013",
@@ -6772,7 +6919,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-014",
@@ -6818,7 +6966,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-karimen-015",
@@ -6864,7 +7013,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-001",
@@ -6910,7 +7060,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-002",
@@ -6956,7 +7107,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-003",
@@ -7002,7 +7154,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-004",
@@ -7048,7 +7201,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-005",
@@ -7094,7 +7248,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-006",
@@ -7140,7 +7295,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-007",
@@ -7186,7 +7342,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-008",
@@ -7232,7 +7389,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-009",
@@ -7278,7 +7436,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-010",
@@ -7324,7 +7483,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-011",
@@ -7370,7 +7530,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-012",
@@ -7416,7 +7577,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-013",
@@ -7462,7 +7624,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-014",
@@ -7508,7 +7671,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-karimen-015",
@@ -7554,7 +7718,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-001",
@@ -7600,7 +7765,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-002",
@@ -7646,7 +7812,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-003",
@@ -7692,7 +7859,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-004",
@@ -7738,7 +7906,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-005",
@@ -7784,7 +7953,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-006",
@@ -7830,7 +8000,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-007",
@@ -7876,7 +8047,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-008",
@@ -7922,7 +8094,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-009",
@@ -7968,7 +8141,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-010",
@@ -8014,7 +8188,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-011",
@@ -8060,7 +8235,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-012",
@@ -8106,7 +8282,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-013",
@@ -8152,7 +8329,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-014",
@@ -8198,7 +8376,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-karimen-015",
@@ -8244,7 +8423,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-001",
@@ -8290,7 +8470,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-002",
@@ -8336,7 +8517,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-003",
@@ -8382,7 +8564,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-004",
@@ -8428,7 +8611,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-005",
@@ -8474,7 +8658,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-006",
@@ -8520,7 +8705,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-007",
@@ -8566,7 +8752,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-008",
@@ -8612,7 +8799,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-009",
@@ -8658,7 +8846,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-010",
@@ -8704,7 +8893,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-011",
@@ -8750,7 +8940,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-012",
@@ -8796,7 +8987,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-013",
@@ -8842,7 +9034,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-014",
@@ -8888,7 +9081,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-karimen-015",
@@ -8934,7 +9128,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-karimen-001",
@@ -8978,7 +9173,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-karimen-002",
@@ -9022,7 +9218,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-karimen-003",
@@ -9066,7 +9263,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-karimen-004",
@@ -9110,7 +9308,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-karimen-005",
@@ -9154,7 +9353,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-karimen-006",
@@ -9198,7 +9398,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-karimen-007",
@@ -9242,7 +9443,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-karimen-008",
@@ -9286,7 +9488,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-karimen-009",
@@ -9330,7 +9533,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-karimen-010",
@@ -9374,7 +9578,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-karimen-001",
@@ -9418,7 +9623,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-karimen-002",
@@ -9462,7 +9668,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-karimen-003",
@@ -9506,7 +9713,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-karimen-004",
@@ -9550,7 +9758,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-karimen-005",
@@ -9594,7 +9803,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-karimen-006",
@@ -9638,7 +9848,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-karimen-007",
@@ -9682,7 +9893,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-karimen-008",
@@ -9726,7 +9938,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-karimen-009",
@@ -9770,7 +9983,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-karimen-010",
@@ -9814,7 +10028,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-001",
@@ -9858,7 +10073,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-002",
@@ -9902,7 +10118,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-003",
@@ -9946,7 +10163,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-004",
@@ -9990,7 +10208,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-005",
@@ -10034,7 +10253,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-006",
@@ -10078,7 +10298,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-007",
@@ -10122,7 +10343,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-008",
@@ -10166,7 +10388,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-009",
@@ -10210,7 +10433,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-010",
@@ -10254,7 +10478,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-011",
@@ -10298,7 +10523,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-012",
@@ -10342,7 +10568,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-013",
@@ -10386,7 +10613,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-014",
@@ -10430,7 +10658,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-015",
@@ -10474,7 +10703,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-karimen-016",
@@ -10518,7 +10748,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-karimen-001",
@@ -10562,7 +10793,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-karimen-002",
@@ -10606,7 +10838,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-karimen-003",
@@ -10650,7 +10883,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-karimen-004",
@@ -10694,7 +10928,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-karimen-005",
@@ -10738,7 +10973,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-karimen-006",
@@ -10782,7 +11018,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-karimen-007",
@@ -10826,7 +11063,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-karimen-008",
@@ -10870,7 +11108,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-karimen-009",
@@ -10914,7 +11153,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-karimen-010",
@@ -10958,7 +11198,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-001",
@@ -11004,7 +11245,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-002",
@@ -11050,7 +11292,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-003",
@@ -11096,7 +11339,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-004",
@@ -11142,7 +11386,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-005",
@@ -11188,7 +11433,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-006",
@@ -11234,7 +11480,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-007",
@@ -11280,7 +11527,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-008",
@@ -11326,7 +11574,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-009",
@@ -11372,7 +11621,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-010",
@@ -11418,7 +11668,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-011",
@@ -11464,7 +11715,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-012",
@@ -11510,7 +11762,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-013",
@@ -11556,7 +11809,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-014",
@@ -11602,7 +11856,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-015",
@@ -11648,7 +11903,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-016",
@@ -11694,7 +11950,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-017",
@@ -11740,7 +11997,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-018",
@@ -11786,7 +12044,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-019",
@@ -11832,7 +12091,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-020",
@@ -11878,7 +12138,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-021",
@@ -11924,7 +12185,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-022",
@@ -11970,7 +12232,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-023",
@@ -12016,7 +12279,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-024",
@@ -12062,7 +12326,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-025",
@@ -12108,7 +12373,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-026",
@@ -12154,7 +12420,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-027",
@@ -12200,7 +12467,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-028",
@@ -12246,7 +12514,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-029",
@@ -12292,7 +12561,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-030",
@@ -12338,7 +12608,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-031",
@@ -12384,7 +12655,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-032",
@@ -12430,7 +12702,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-033",
@@ -12476,7 +12749,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-034",
@@ -12522,7 +12796,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-035",
@@ -12568,7 +12843,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-036",
@@ -12614,7 +12890,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-037",
@@ -12658,7 +12935,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-038",
@@ -12702,7 +12980,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-039",
@@ -12746,7 +13025,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-040",
@@ -12790,7 +13070,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-041",
@@ -12834,7 +13115,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-042",
@@ -12878,7 +13160,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-043",
@@ -12922,7 +13205,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-044",
@@ -12966,7 +13250,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-045",
@@ -13010,7 +13295,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-046",
@@ -13054,7 +13340,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-047",
@@ -13098,7 +13385,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-048",
@@ -13142,7 +13430,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-049",
@@ -13186,7 +13475,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-050",
@@ -13230,7 +13520,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-051",
@@ -13274,7 +13565,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-052",
@@ -13318,7 +13610,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-053",
@@ -13362,7 +13655,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-054",
@@ -13406,7 +13700,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-055",
@@ -13450,7 +13745,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-056",
@@ -13494,7 +13790,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-057",
@@ -13538,7 +13835,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-058",
@@ -13582,7 +13880,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-karimen-059",
@@ -13626,7 +13925,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     }
   ]
 }

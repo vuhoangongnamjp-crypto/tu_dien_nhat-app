@@ -1,0 +1,314 @@
+"""FastAPI backend proxy for MINAMI 3D Studio.
+
+Routes:
+  GET  /health
+  POST /api/3d/uploads/sign    -> short-lived signed/presigned PUT URL (R2 / Supabase)
+  POST /api/3d/generate        -> enqueue Human/Portrait 3D job using storage_key(s)
+  GET  /api/3d/jobs/{job_id}   -> normalized polling status + .glb/.obj download URLs
+  POST /api/3d/orders/notify   -> send MINAMI-3D-XXXX + storage_key to Telegram/webhook
+
+Never commit real secrets. Copy .env.example to .env or inject via host secret manager.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import os
+from typing import Dict, List, Literal, Optional
+
+import httpx
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from .providers import (
+    GenerationJobInput,
+    Human3DProviderAdapter,
+    create_provider_adapter,
+)
+from .storage import (
+    StorageBackend,
+    build_storage_key,
+    validate_content_type,
+    validate_order_code,
+    validate_storage_key,
+)
+
+load_dotenv()
+
+MAX_UPLOAD_BYTES = int(os.getenv("MINAMI_3D_MAX_UPLOAD_BYTES", str(120 * 1024 * 1024)))
+DEFAULT_ALLOWED_ORIGIN = "https://tudien.nhatnguminami.online"
+
+
+def parse_allowed_origins(raw: Optional[str] = None) -> List[str]:
+    source = raw if raw is not None else os.getenv("MINAMI_3D_ALLOWED_ORIGINS", DEFAULT_ALLOWED_ORIGIN)
+    origins = [item.strip().rstrip("/") for item in source.split(",") if item.strip()]
+    return origins or [DEFAULT_ALLOWED_ORIGIN]
+
+
+class SignUploadRequest(BaseModel):
+    order_code: str
+    role: Literal["primary", "secondary"] = "primary"
+    file_name: str
+    content_type: str
+    file_size: int = Field(gt=0)
+    angle: Optional[Literal["side_45", "back"]] = None
+
+
+class GenerateRequest(BaseModel):
+    order_code: str
+    storage_key: Optional[str] = None
+    primary_storage_key: Optional[str] = None
+    secondary_storage_key: Optional[str] = None
+    secondary_angle: Optional[Literal["side_45", "back"]] = None
+    height_cm: Literal[12, 15, 20] = 15
+    style: Literal["photorealistic_human", "stylized"] = "photorealistic_human"
+    notes: Optional[str] = Field(default=None, max_length=2000)
+    contact_channel: Optional[str] = Field(default=None, max_length=40)
+    contact_value: Optional[str] = Field(default=None, max_length=200)
+
+
+class NotifyOrderRequest(BaseModel):
+    order_code: str
+    job_id: str
+    storage_key: Optional[str] = None
+    primary_storage_key: Optional[str] = None
+    secondary_storage_key: Optional[str] = None
+    secondary_angle: Optional[Literal["side_45", "back"]] = None
+    height_cm: Optional[int] = None
+    style: Optional[str] = None
+    notes: Optional[str] = Field(default=None, max_length=2000)
+    contact_channel: Optional[str] = None
+    contact_value: Optional[str] = None
+    glb_url: Optional[str] = None
+    obj_url: Optional[str] = None
+    message: Optional[str] = None
+
+
+def format_order_message(payload: NotifyOrderRequest) -> str:
+    primary_key = payload.primary_storage_key or payload.storage_key or "(none)"
+    lines = [
+        f"🆕 Đơn MINAMI 3D: {payload.order_code}",
+        f"Job ID: {payload.job_id}",
+        f"Primary storage_key: {primary_key}",
+    ]
+    if payload.secondary_storage_key:
+        angle = payload.secondary_angle or "secondary"
+        lines.append(f"Secondary storage_key ({angle}): {payload.secondary_storage_key}")
+    if payload.height_cm:
+        lines.append(f"Chiều cao: {payload.height_cm}cm")
+    if payload.style:
+        lines.append(f"Phong cách: {payload.style}")
+    if payload.contact_channel or payload.contact_value:
+        lines.append(f"Liên hệ: {payload.contact_channel or '-'} / {payload.contact_value or '-'}")
+    if payload.notes:
+        lines.append(f"Ghi chú: {payload.notes}")
+    if payload.glb_url:
+        lines.append(f"GLB: {payload.glb_url}")
+    if payload.obj_url:
+        lines.append(f"OBJ: {payload.obj_url}")
+    if payload.message:
+        lines.append(payload.message)
+    return "\n".join(lines)
+
+
+def create_app(
+    *,
+    storage: Optional[StorageBackend] = None,
+    provider: Optional[Human3DProviderAdapter] = None,
+) -> FastAPI:
+    app = FastAPI(title="MINAMI 3D Studio API Proxy", version="1.0.0")
+    allowed_origins = parse_allowed_origins()
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=allowed_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "Authorization"],
+    )
+
+    # In-memory job metadata map for attaching storage_key references during polling.
+    # Replace with Redis/Postgres in multi-instance production deployments.
+    job_metadata: Dict[str, Dict[str, Optional[str]]] = {}
+
+    def _storage() -> StorageBackend:
+        return storage or StorageBackend()
+
+    def _provider() -> Human3DProviderAdapter:
+        return provider or create_provider_adapter()
+
+    @app.get("/health")
+    async def health() -> Dict[str, object]:
+        st = _storage()
+        return {
+            "status": "ok",
+            "storage_backend": st.backend,
+            "provider": os.getenv("MINAMI_3D_PROVIDER", "tripo"),
+            "missing_storage_env": st.missing_env_vars(),
+            "allowed_origins": allowed_origins,
+        }
+
+    @app.post("/api/3d/uploads/sign")
+    async def sign_upload(payload: SignUploadRequest) -> Dict[str, object]:
+        if payload.file_size > MAX_UPLOAD_BYTES:
+            raise HTTPException(
+                status_code=413,
+                detail=(
+                    f"Tệp vượt giới hạn an toàn máy chủ ({MAX_UPLOAD_BYTES // (1024 * 1024)} MB)."
+                ),
+            )
+        try:
+            order_code = validate_order_code(payload.order_code)
+            content_type = validate_content_type(payload.content_type)
+            storage_key = build_storage_key(order_code, payload.role, payload.file_name)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        try:
+            signed = await _storage().sign_upload(
+                storage_key=storage_key,
+                content_type=content_type,
+            )
+        except RuntimeError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+        return {
+            "storage_key": signed.storage_key,
+            "upload_url": signed.upload_url,
+            "method": signed.method,
+            "headers": signed.headers,
+            "expires_in": signed.expires_in,
+        }
+
+    @app.post("/api/3d/generate")
+    async def generate_3d(payload: GenerateRequest) -> Dict[str, object]:
+        raw_primary = payload.primary_storage_key or payload.storage_key
+        if not raw_primary:
+            raise HTTPException(status_code=400, detail="primary_storage_key is required")
+
+        try:
+            order_code = validate_order_code(payload.order_code)
+            primary_key = validate_storage_key(raw_primary)
+            secondary_key = (
+                validate_storage_key(payload.secondary_storage_key)
+                if payload.secondary_storage_key
+                else None
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        st = _storage()
+        try:
+            primary_url = await st.sign_download(primary_key)
+            secondary_url = await st.sign_download(secondary_key) if secondary_key else None
+            job = await _provider().submit(
+                GenerationJobInput(
+                    order_code=order_code,
+                    primary_image_url=primary_url,
+                    primary_storage_key=primary_key,
+                    secondary_image_url=secondary_url,
+                    secondary_storage_key=secondary_key,
+                    secondary_angle=payload.secondary_angle if secondary_key else None,
+                    height_cm=payload.height_cm,
+                    style=payload.style,
+                    notes=payload.notes,
+                )
+            )
+        except RuntimeError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        except httpx.HTTPError as exc:
+            raise HTTPException(status_code=502, detail=f"Upstream 3D error: {exc}") from exc
+
+        job_metadata[job.job_id] = {
+            "order_code": order_code,
+            "primary_storage_key": primary_key,
+            "secondary_storage_key": secondary_key,
+        }
+        response = job.to_dict()
+        response["order_code"] = order_code
+        response["primary_storage_key"] = primary_key
+        if secondary_key:
+            response["secondary_storage_key"] = secondary_key
+        return response
+
+    @app.get("/api/3d/jobs/{job_id}")
+    async def get_job_status(job_id: str) -> Dict[str, object]:
+        try:
+            status = await _provider().poll(job_id)
+        except RuntimeError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        except httpx.HTTPError as exc:
+            raise HTTPException(status_code=502, detail=f"Upstream status error: {exc}") from exc
+
+        result = status.to_dict()
+        meta = job_metadata.get(job_id)
+        if meta:
+            if meta.get("primary_storage_key"):
+                result["primary_storage_key"] = meta["primary_storage_key"]
+            if meta.get("secondary_storage_key"):
+                result["secondary_storage_key"] = meta["secondary_storage_key"]
+        return result
+
+    @app.post("/api/3d/orders/notify")
+    async def notify_order(payload: NotifyOrderRequest) -> Dict[str, object]:
+        try:
+            order_code = validate_order_code(payload.order_code)
+            raw_primary = payload.primary_storage_key or payload.storage_key
+            if not raw_primary:
+                raise HTTPException(status_code=400, detail="storage_key is required")
+            validate_storage_key(raw_primary)
+            if payload.secondary_storage_key:
+                validate_storage_key(payload.secondary_storage_key)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        webhook_url = os.getenv("MINAMI_3D_WEBHOOK_URL", "").strip()
+        webhook_secret = os.getenv("MINAMI_3D_WEBHOOK_SECRET", "").strip()
+        telegram_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+        telegram_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+
+        if not webhook_url and not (telegram_token and telegram_chat_id):
+            raise HTTPException(
+                status_code=503,
+                detail="Chưa cấu hình MINAMI_3D_WEBHOOK_URL hoặc TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID.",
+            )
+
+        delivered: List[str] = []
+        message_text = format_order_message(payload)
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            if webhook_url:
+                body_bytes = json.dumps(payload.model_dump(), ensure_ascii=False).encode("utf-8")
+                headers = {"Content-Type": "application/json"}
+                if webhook_secret:
+                    signature = hmac.new(
+                        webhook_secret.encode("utf-8"),
+                        body_bytes,
+                        hashlib.sha256,
+                    ).hexdigest()
+                    headers["X-Minami-Signature"] = f"sha256={signature}"
+                resp = await client.post(webhook_url, content=body_bytes, headers=headers)
+                resp.raise_for_status()
+                delivered.append("webhook")
+
+            if telegram_token and telegram_chat_id:
+                tg_url = f"https://api.telegram.org/bot{telegram_token}/sendMessage"
+                resp = await client.post(
+                    tg_url,
+                    json={
+                        "chat_id": telegram_chat_id,
+                        "text": message_text,
+                        "disable_web_page_preview": True,
+                    },
+                )
+                resp.raise_for_status()
+                delivered.append("telegram")
+
+        return {"status": "sent", "order_code": order_code, "delivered": delivered}
+
+    return app
+
+
+app = create_app()

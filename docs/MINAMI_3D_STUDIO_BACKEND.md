@@ -1,45 +1,96 @@
-# MINAMI 3D Studio — backend contract and deployment
+# MINAMI 3D Studio — backend contract, CORS, and deployment
 
-The Flutter client adds the `/3d-studio` route (the legacy `/studio-3d` route remains). The client does not contain provider credentials and does not implement a generation provider itself. A separately deployed backend/proxy is required before generation and Telegram notifications can work.
+The Flutter client serves `/3d-studio` (the legacy `/studio-3d` alias remains). The client **never** embeds provider API keys, storage secrets, or Telegram bot tokens, and **never** sends base64 images through the API server.
+
+A reference FastAPI backend adapter is provided at [backend/minami_3d_api/](../backend/minami_3d_api/) with its env template at [backend/minami_3d_api/.env.example](../backend/minami_3d_api/.env.example).
 
 ## Client build configuration
 
 Public, non-secret build-time variable:
 
-- `MINAMI_3D_API_BASE_URL`: HTTPS origin of the backend, for example `https://api.example.com`. If omitted, the client calls same-origin `/api/...`; this only works when the web host reverse-proxies that path. GitHub Pages is static and cannot implement the API.
+- `MINAMI_3D_API_BASE_URL`: HTTPS origin of the backend proxy (e.g. `https://api.example.com`). If omitted, the client calls same-origin `/api/...`; this only works behind a reverse proxy. Static GitHub Pages cannot host API routes.
 
-Example:
+Example build:
 
 ```sh
 flutter build web --release --base-href "/" \
   --dart-define=MINAMI_3D_API_BASE_URL=https://api.example.com
 ```
 
-For a subpath deployment, set the GitHub Actions repository variable `MINAMI_WEB_BASE_HREF` to `/your-subpath/`; the deployment workflow uses it for `flutter build web --base-href` and substitutes the same value into the generated `404.html` SPA fallback. The default is `/`. The API base URL remains the backend origin and is independent of Flutter asset paths. Do not replace the source `<base href="$FLUTTER_BASE_HREF">` placeholders manually. The model-viewer script is referenced relative to that base in both `web/index.html` and `web/404.html`.
+Keep `<base href="$FLUTTER_BASE_HREF">` untouched in `web/index.html` and `web/404.html`. For subpath deploys, set GitHub Actions variable `MINAMI_WEB_BASE_HREF` (default `/`); the workflow passes it to `flutter build web --base-href` and replaces `$FLUTTER_BASE_HREF` in `build/web/404.html`.
 
-## API contract
+## End-to-end direct upload & generation contract
 
-All endpoints must use HTTPS and return JSON.
-
-### POST /api/3d/generate
-
-Accept either multipart form data with one `image` file (the current client sends this) plus `order_code`, `file_name`, and `content_type`, OR JSON containing an already-uploaded `storage_key` plus `order_code`. Supported source formats: JPG/JPEG, PNG, WEBP, TIFF. 100 MB is a client-side soft guidance threshold, not a hard rejection; enforce a configurable server-side safety limit and return HTTP 413 with a useful message if exceeded.
-
-Response:
-
-```json
-{ "job_id": "provider-job-id", "status": "queued" }
+```
+Browser/App
+  1. POST /api/3d/uploads/sign  ──►  Backend returns { storage_key, upload_url, method: "PUT", headers }
+  2. PUT  upload_url (binary)   ──►  Supabase Storage / Cloudflare R2 (progress bar 0–100%, no base64)
+  3. POST /api/3d/generate      ──►  Backend signs GET URLs for storage_key(s) & calls Human 3D provider
+  4. GET  /api/3d/jobs/{job_id} ──►  Polls until completed with .glb (and optional .obj) URLs
+  5. POST /api/3d/orders/notify ──►  Sends MINAMI-3D-XXXX + storage_key(s) to Telegram / webhook
 ```
 
-The backend must validate file signatures (not only extensions), authenticate/authorize the request, apply rate limits, store uploads privately, and enqueue the generation job.
+### 1. POST /api/3d/uploads/sign
 
-### GET /api/3d/jobs/{job_id}
-
-Queued/running response:
+Request JSON:
 
 ```json
-{ "job_id": "provider-job-id", "status": "processing", "progress": 42, "message": "Đang dựng mô hình" }
+{
+  "order_code": "MINAMI-3D-1234",
+  "role": "primary",
+  "file_name": "portrait.jpg",
+  "content_type": "image/jpeg",
+  "file_size": 4194304,
+  "angle": "side_45"
+}
 ```
+
+- Supported formats: `jpg`, `jpeg`, `png`, `webp`, `tif`, `tiff`.
+- 100 MB is a client-side soft threshold with warning; server enforces `MINAMI_3D_MAX_UPLOAD_BYTES` (default 120 MB) and returns HTTP `413` if exceeded.
+- Response JSON:
+
+```json
+{
+  "storage_key": "uploads/MINAMI-3D-1234/primary_abc123def456_portrait.jpg",
+  "upload_url": "https://<signed-or-presigned-put-url>",
+  "method": "PUT",
+  "headers": { "Content-Type": "image/jpeg" },
+  "expires_in": 900
+}
+```
+
+### 2. POST /api/3d/generate
+
+Request JSON (no raw bytes, no base64):
+
+```json
+{
+  "order_code": "MINAMI-3D-1234",
+  "storage_key": "uploads/MINAMI-3D-1234/primary_abc123def456_portrait.jpg",
+  "primary_storage_key": "uploads/MINAMI-3D-1234/primary_abc123def456_portrait.jpg",
+  "secondary_storage_key": "uploads/MINAMI-3D-1234/secondary_987654fedcba_side.jpg",
+  "secondary_angle": "side_45",
+  "height_cm": 15,
+  "style": "photorealistic_human",
+  "notes": "Giữ dáng tóc sau gáy",
+  "contact_channel": "zalo",
+  "contact_value": "090-1234-5678"
+}
+```
+
+Response JSON:
+
+```json
+{
+  "job_id": "provider-job-id",
+  "status": "queued",
+  "progress": 10,
+  "order_code": "MINAMI-3D-1234",
+  "primary_storage_key": "uploads/MINAMI-3D-1234/primary_abc123def456_portrait.jpg"
+}
+```
+
+### 3. GET /api/3d/jobs/{job_id}
 
 Completed response:
 
@@ -48,60 +99,102 @@ Completed response:
   "job_id": "provider-job-id",
   "status": "completed",
   "progress": 100,
-  "glb_url": "https://signed-or-cors-enabled-host/model.glb",
-  "preview_url": "https://signed-or-cors-enabled-host/model.glb",
-  "obj_url": "https://signed-or-cors-enabled-host/model.obj"
+  "glb_url": "https://signed-host/model.glb",
+  "preview_url": "https://signed-host/model.glb",
+  "obj_url": "https://signed-host/model.obj",
+  "primary_storage_key": "uploads/MINAMI-3D-1234/primary_...",
+  "secondary_storage_key": "uploads/MINAMI-3D-1234/secondary_..."
 }
 ```
 
-Failure response should use `status: "failed"` and a safe user-facing `message`. File URLs must be short-lived signed URLs or otherwise access-controlled; do not expose a private bucket. GLB/OBJ download responses should set `Content-Disposition: attachment; filename="minami-model.glb"` (and the matching `.obj` name) so the shop's download buttons save the original file instead of relying on browser inline display.
+GLB/OBJ download responses should include `Content-Disposition: attachment; filename="minami-model.glb"` (and `.obj`) so the shop owner downloads original files directly. The reference `StorageBackend.sign_download(..., attachment_filename=...)` helper sets this automatically for both R2 and Supabase.
 
-### POST /api/3d/orders/notify
+### 4. POST /api/3d/orders/notify
 
-JSON request:
+Request JSON:
 
 ```json
 {
-  "order_code": "MINAMI-3D-1234561234",
+  "order_code": "MINAMI-3D-1234",
   "job_id": "provider-job-id",
+  "storage_key": "uploads/MINAMI-3D-1234/primary_...",
+  "primary_storage_key": "uploads/MINAMI-3D-1234/primary_...",
+  "secondary_storage_key": "uploads/MINAMI-3D-1234/secondary_...",
+  "secondary_angle": "side_45",
+  "height_cm": 15,
+  "style": "photorealistic_human",
+  "notes": "Giữ dáng tóc sau gáy",
+  "contact_channel": "zalo",
+  "contact_value": "090-1234-5678",
   "glb_url": "https://...",
   "obj_url": "https://...",
-  "message": "Yêu cầu MINAMI 3D cần được chủ shop kiểm tra."
+  "message": "Yêu cầu MINAMI 3D cần được chủ shop kiểm tra trước khi in resin."
 }
 ```
 
-The backend should verify the job/order association, then send the notification to the configured Telegram chat or webhook. Return 2xx only after the notification is accepted; never send the Telegram bot token to the browser.
+## Human/Portrait 3D provider adapters
 
-## Backend-only environment variables
+Configured via `MINAMI_3D_PROVIDER`:
 
-Set these in the backend host's secret manager, never in Flutter `--dart-define`, GitHub Pages, or browser JavaScript:
+- `tripo` (default): Uses Tripo3D OpenAPI v2 (`v3.1-20260211`) tuned for photorealistic fidelity with `texture: true`, `pbr: true`, `export_uv: true`, and `detailed` quality for `photorealistic_human`. Automatically switches to `multiview_to_model` when a secondary `side_45` or `back` photo is supplied.
+- `custom_human_gpu`: Forwards `{ order_code, mode, primary_image_url, secondary_image_url, secondary_angle, height_cm, export_formats: ["glb", "obj"], texture_resolution }` to your dedicated GPU human/portrait 3D service (`POST /v1/human-3d/jobs`, `GET /v1/human-3d/jobs/{job_id}`).
+- `mock`: Explicit offline mock adapter for automated tests / staging UI smoke tests only.
 
-- `MINAMI_3D_PROVIDER_BASE_URL`: server-side API origin for the chosen image-to-3D provider.
-- `MINAMI_3D_PROVIDER_API_KEY`: secret key for the chosen image-to-3D provider.
-- `MINAMI_3D_WEBHOOK_SECRET`: secret used to authenticate internal notification/webhook calls.
-- `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`: only if Telegram is the notification target.
-- If using Supabase Storage: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (server only), and a private bucket name such as `MINAMI_3D_BUCKET`.
-- If using Cloudflare R2: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, and optionally `R2_PUBLIC_BASE_URL` if deliberately serving public assets. Prefer private objects and signed URLs.
+## Required backend environment variables
 
-The actual provider/model endpoint and storage policy must be selected and configured by the backend operator. No provider key or Telegram token is required by the Flutter app.
+Copy [backend/minami_3d_api/.env.example](../backend/minami_3d_api/.env.example) to `.env` or set in your secret manager (never in Flutter `--dart-define`):
 
-## CORS and storage
+| Variable | Purpose |
+| --- | --- |
+| `MINAMI_3D_ALLOWED_ORIGINS` | Comma-separated exact origins, e.g. `https://tudien.nhatnguminami.online,http://localhost:8080` |
+| `MINAMI_3D_MAX_UPLOAD_BYTES` | Server safety limit (default `125829120` = 120 MB) |
+| `MINAMI_3D_SIGNED_URL_TTL_SECONDS` | TTL for signed upload/download URLs (default `900`) |
+| `MINAMI_3D_STORAGE_BACKEND` | `r2` or `supabase` |
+| `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Required when `MINAMI_3D_STORAGE_BACKEND=r2` |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `MINAMI_3D_BUCKET` | Required when `MINAMI_3D_STORAGE_BACKEND=supabase` |
+| `MINAMI_3D_PROVIDER` | `tripo`, `custom_human_gpu`, or `mock` |
+| `MINAMI_3D_PROVIDER_BASE_URL` | Upstream Tripo or GPU API base URL |
+| `MINAMI_3D_PROVIDER_API_KEY` | Secret key for upstream 3D provider |
+| `TRIPO_MODEL_VERSION` | Optional override (default `v3.1-20260211`) |
+| `MINAMI_3D_WEBHOOK_URL` | Optional order webhook URL (receives `X-Minami-Signature` HMAC-SHA256 if secret set) |
+| `MINAMI_3D_WEBHOOK_SECRET` | Optional HMAC signing secret for webhook |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Optional Telegram Bot notification target |
 
-- Backend API CORS: allow only the production MINAMI origin (currently `https://tudien.nhatnguminami.online`) and explicit development origins. Allow `POST, GET, OPTIONS`; allow request headers `Content-Type, Authorization` as needed; expose only required response headers. Do not use wildcard origins with credentials.
-- Supabase Storage: keep the bucket private. Generate short-lived signed download URLs on the server. Configure bucket/storage policies so each job can access only its own upload/output. The service-role key stays server-side. If the browser uploads directly to Supabase, configure Storage CORS for the exact MINAMI origin and required methods/headers; the current implementation uploads to the API proxy instead.
-- Cloudflare R2: configure the bucket CORS AllowedOrigins to the exact MINAMI origin(s), AllowedMethods `GET, HEAD, PUT` only if direct browser upload is enabled, and AllowedHeaders for the headers actually sent (for example `Content-Type`). Expose `ETag` only if the upload flow needs it. The current proxy-upload flow does not require browser PUT to R2. Serve model files with correct GLB MIME type and `Access-Control-Allow-Origin` for the MINAMI site so the 3D viewer can fetch them.
-- Never make user uploads or generated customer models publicly listable. Set retention/deletion policy for source photos and generated files.
+## CORS configuration
+
+### Backend API CORS
+
+Allow only exact production/dev origins (`MINAMI_3D_ALLOWED_ORIGINS`), methods `GET, POST, OPTIONS`, headers `Content-Type, Authorization`. Do not combine wildcard `*` with credentials.
+
+### Cloudflare R2 bucket CORS (required for direct browser PUT)
+
+Apply this CORS policy to your private R2 bucket (replace dev origin as needed):
+
+```json
+[
+  {
+    "AllowedOrigins": [
+      "https://tudien.nhatnguminami.online",
+      "http://localhost:8080"
+    ],
+    "AllowedMethods": ["GET", "HEAD", "PUT"],
+    "AllowedHeaders": ["Content-Type"],
+    "ExposeHeaders": ["ETag"],
+    "MaxAgeSeconds": 3600
+  }
+]
+```
+
+### Supabase Storage CORS & policy
+
+- Keep the bucket (`MINAMI_3D_BUCKET`) **private**; never make customer photos or generated models publicly listable.
+- Keep `SUPABASE_SERVICE_ROLE_KEY` strictly on the backend.
+- Allow direct browser `PUT` from `https://tudien.nhatnguminami.online` with header `Content-Type` and `x-upsert` (Supabase signed upload URLs handle scoped authorization).
+- Configure lifecycle/retention deletion for uploaded customer photos and finished `.glb`/`.obj` outputs.
 
 ## Route, base href, and fallback safeguards
 
-- Existing `<base href="$FLUTTER_BASE_HREF">` placeholders are intentionally unchanged.
-- Existing `flutter_bootstrap.js` loading is retained.
-- Android allows cleartext only for the local WebView bridge hosts (`localhost` and `127.0.0.1`); remote API and model URLs must use HTTPS.
-- iOS embedded-view support is enabled for the model viewer.
-- The model-viewer package script is added to both the normal entry page and the existing 404/SPA fallback.
-- `/studio-3d` remains as a backward-compatible alias; `/3d-studio` is the new route.
-- Verify the final built `index.html` and `404.html` for root and subpath builds. Static GitHub Pages does not host API routes; configure `MINAMI_3D_API_BASE_URL` to a separate HTTPS backend or a reverse proxy.
-
-## Current implementation boundary
-
-The Flutter route, upload UI, job polling, 360-degree GLB preview, GLB/OBJ download links, and order-notification request are implemented in the app. The backend endpoints, generation provider, storage bucket, Telegram webhook, CORS policy, and production secrets are external deployment prerequisites; they are not created by a Flutter/GitHub Pages build.
+- `<base href="$FLUTTER_BASE_HREF">` remains intact in both `web/index.html` and `web/404.html`.
+- `assets/packages/model_viewer_plus/assets/model-viewer.min.js` is loaded in both entry pages.
+- `/studio-3d` stays as a backward-compatible alias; `/3d-studio` is the primary route.
+- Verify both root (`/`) and subpath (`/minami/`) builds produce valid `index.html`, `404.html`, and model-viewer assets.

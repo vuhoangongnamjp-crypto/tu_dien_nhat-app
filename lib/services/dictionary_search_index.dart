@@ -30,10 +30,11 @@ class DictionaryEntry {
       id: '$level|$type|$word|$reading',
       word: word,
       reading: validReading,
+      romaji: validReading == null ? null : kanaToRomaji(validReading),
       meaningVi: (record['meaningVi'] ?? record['meaning'] ?? '').trim(),
       jlptLevel: level,
       source: level == 'Phổ thông' ? 'common' : 'jlpt',
-      record: Map<String, String>.unmodifiable(record),
+      record: record,
     );
   }
 

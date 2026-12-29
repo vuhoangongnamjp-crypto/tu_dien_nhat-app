@@ -6,10 +6,11 @@ class DictionaryEntry {
   const DictionaryEntry({
     required this.id,
     required this.word,
-    required this.record,
+    required this.type,
     this.reading,
     this.romaji,
     this.meaningVi,
+    this.example,
     this.jlptLevel,
     required this.source,
     this.frequencyRank,
@@ -29,24 +30,36 @@ class DictionaryEntry {
     return DictionaryEntry(
       id: '$level|$type|$word|$reading',
       word: word,
+      type: type,
       reading: validReading,
       romaji: validReading == null ? null : kanaToRomaji(validReading),
       meaningVi: (record['meaningVi'] ?? record['meaning'] ?? '').trim(),
+      example: (record['example'] ?? '').trim(),
       jlptLevel: level,
       source: level == 'Phổ thông' ? 'common' : 'jlpt',
-      record: record,
     );
   }
 
   final String id;
   final String word;
+  final String type;
   final String? reading;
   final String? romaji;
   final String? meaningVi;
+  final String? example;
   final String? jlptLevel;
   final String source;
   final int? frequencyRank;
-  final Map<String, String> record;
+
+  Map<String, String> toRecord() => <String, String>{
+        'level': jlptLevel ?? '',
+        'type': type,
+        'kanji': word,
+        'hiragana': reading ?? '',
+        'romaji': romaji ?? '',
+        'meaning': meaningVi ?? '',
+        'example': example ?? '',
+      };
 }
 
 class ScoredDictionaryEntry {

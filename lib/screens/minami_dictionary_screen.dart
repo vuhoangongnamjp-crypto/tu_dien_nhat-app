@@ -444,6 +444,10 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       });
     } catch (error) {
       if (!mounted || token != _generalSearchToken) return;
+      if (_generalIndexCache == null && _generalCsvCache == null) {
+        _generalLoaded = false;
+        _generalRetryAfter = DateTime.now().add(const Duration(seconds: 10));
+      }
       setState(() {
         _generalSearching = false;
         _generalError =

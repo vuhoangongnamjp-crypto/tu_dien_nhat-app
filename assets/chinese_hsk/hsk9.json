@@ -7,33 +7,138 @@
       "id": "zh-hsk9-01",
       "level": 9,
       "script": "Hans",
-      "titleVi": "Tư duy liên ngành và hệ hình",
-      "introduction": "Bài học nâng cao HSK 9: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề tư duy liên ngành và hệ hình. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "titleVi": "Từ vựng nâng cao S–S",
+      "introduction": "Bộ từ vựng thuộc dải HSK 7–9 nâng cao. MINAMI chia nội dung thành các chặng học nội bộ để dễ ôn tập; đề cương HSK 3.0 chính thức gộp cấp 7–9 thành một dải chung. Pinyin đối chiếu danh sách đề cương; nghĩa tiếng Việt đối chiếu CVDICT theo đúng cách đọc. Phần ngữ pháp, mẫu câu và diễn giải vẫn cần rà soát biên tập trước khi đánh dấu xác minh.",
       "grammarNotes": [
-        "与其……不如……：thà… còn hơn…",
-        "并非……而是……：không phải… mà là…",
-        "从……角度来看：xét từ góc độ…"
+        "反倒：fǎndào",
+        "乃至：nǎizhì",
+        "罢了：bàle"
       ],
       "vocabulary": [
         {
-          "hanzi": "范式转变",
-          "pinyin": "fànshì zhuǎnbiàn",
-          "meaningVi": "sự chuyển đổi hệ hình"
+          "hanzi": "守护",
+          "pinyin": "shǒuhù",
+          "meaningVi": "bảo vệ"
         },
         {
-          "hanzi": "跨领域整合",
-          "pinyin": "kuà lǐngyù zhěnghé",
-          "meaningVi": "tích hợp liên lĩnh vực"
+          "hanzi": "手脚",
+          "pinyin": "shǒujiǎo",
+          "meaningVi": "tay chân"
         },
         {
-          "hanzi": "认识论",
-          "pinyin": "rènshìlùn",
-          "meaningVi": "nhận thức luận"
+          "hanzi": "首脑",
+          "pinyin": "shǒunǎo",
+          "meaningVi": "người đứng đầu (nhà nước)"
         },
         {
-          "hanzi": "不确定性",
-          "pinyin": "bù quèdìngxìng",
-          "meaningVi": "tính bất định"
+          "hanzi": "手帕",
+          "pinyin": "shǒupà",
+          "meaningVi": "khăn tay"
+        },
+        {
+          "hanzi": "首批",
+          "pinyin": "shǒupī",
+          "meaningVi": "lô đầu tiên"
+        },
+        {
+          "hanzi": "手枪",
+          "pinyin": "shǒuqiāng",
+          "meaningVi": "súng lục"
+        },
+        {
+          "hanzi": "首饰",
+          "pinyin": "shǒushì",
+          "meaningVi": "trang sức"
+        },
+        {
+          "hanzi": "手头",
+          "pinyin": "shǒutóu",
+          "meaningVi": "trong tay"
+        },
+        {
+          "hanzi": "手腕",
+          "pinyin": "shǒuwàn",
+          "meaningVi": "cổ tay"
+        },
+        {
+          "hanzi": "首席",
+          "pinyin": "shǒuxí",
+          "meaningVi": "trưởng (đại diện, phóng viên v.v.)"
+        },
+        {
+          "hanzi": "守信",
+          "pinyin": "shǒuxìn",
+          "meaningVi": "giữ lời hứa"
+        },
+        {
+          "hanzi": "手艺",
+          "pinyin": "shǒuyì",
+          "meaningVi": "sự khéo léo"
+        },
+        {
+          "hanzi": "手掌",
+          "pinyin": "shǒuzhǎng",
+          "meaningVi": "lòng bàn tay"
+        },
+        {
+          "hanzi": "守株待兔",
+          "pinyin": "shǒuzhū-dàitù",
+          "meaningVi": "nghĩa đen: canh gốc cây đợi thỏ (thành ngữ)"
+        },
+        {
+          "hanzi": "受宠若惊",
+          "pinyin": "shòuchǒng-ruòjīng",
+          "meaningVi": "quá bất ngờ vì được cấp trên ưu ái (cách nói khiêm tốn)"
+        },
+        {
+          "hanzi": "受挫",
+          "pinyin": "shòucuò",
+          "meaningVi": "bị cản trở"
+        },
+        {
+          "hanzi": "受害",
+          "pinyin": "shòuhài",
+          "meaningVi": "bị thiệt hại, bị thương v.v."
+        },
+        {
+          "hanzi": "受害人",
+          "pinyin": "shòuhàirén",
+          "meaningVi": "nạn nhân"
+        },
+        {
+          "hanzi": "受贿",
+          "pinyin": "shòuhuì",
+          "meaningVi": "nhận hối lộ"
+        },
+        {
+          "hanzi": "受惊",
+          "pinyin": "shòujīng",
+          "meaningVi": "giật mình"
+        },
+        {
+          "hanzi": "受苦",
+          "pinyin": "shòukǔ",
+          "meaningVi": "chịu khổ"
+        },
+        {
+          "hanzi": "受理",
+          "pinyin": "shòulǐ",
+          "meaningVi": "tiếp nhận xử lý vụ án"
+        },
+        {
+          "hanzi": "受骗",
+          "pinyin": "shòupiàn",
+          "meaningVi": "bị lừa"
+        },
+        {
+          "hanzi": "授权",
+          "pinyin": "shòuquán",
+          "meaningVi": "ủy quyền"
+        },
+        {
+          "hanzi": "受益",
+          "pinyin": "shòuyì",
+          "meaningVi": "hưởng lợi từ"
         }
       ],
       "examples": [
@@ -50,38 +155,38 @@
       ],
       "exercises": [
         {
-          "prompt": "范式转变 có nghĩa là gì?",
+          "prompt": "“守护” có nghĩa là gì?",
           "options": [
-            "sự chuyển đổi hệ hình",
-            "tích hợp liên lĩnh vực",
-            "nhận thức luận"
+            "bảo vệ",
+            "tay chân",
+            "người đứng đầu (nhà nước)"
           ],
           "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 跨领域整合.",
+          "prompt": "“手脚” có nghĩa là gì?",
           "options": [
-            "nhận thức luận",
-            "tích hợp liên lĩnh vực",
-            "tính bất định"
+            "tay chân",
+            "bảo vệ",
+            "người đứng đầu (nhà nước)"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Pinyin nào đúng với 认识论?",
+          "prompt": "“首脑” có nghĩa là gì?",
           "options": [
-            "fànshì zhuǎnbiàn",
-            "rènshìlùn",
-            "bù quèdìngxìng"
+            "người đứng đầu (nhà nước)",
+            "bảo vệ",
+            "tay chân"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 不确定性.",
+          "prompt": "“手帕” có nghĩa là gì?",
           "options": [
-            "tính bất định",
-            "tích hợp liên lĩnh vực",
-            "sự chuyển đổi hệ hình"
+            "khăn tay",
+            "bảo vệ",
+            "tay chân"
           ],
           "answerIndex": 0
         }
@@ -89,39 +194,144 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
     },
     {
       "id": "zh-hsk9-02",
       "level": 9,
       "script": "Hans",
-      "titleVi": "Phương pháp luận và suy luận",
-      "introduction": "Bài học nâng cao HSK 9: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề phương pháp luận và suy luận. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "titleVi": "Từ vựng nâng cao W–X",
+      "introduction": "Bộ từ vựng thuộc dải HSK 7–9 nâng cao. MINAMI chia nội dung thành các chặng học nội bộ để dễ ôn tập; đề cương HSK 3.0 chính thức gộp cấp 7–9 thành một dải chung. Pinyin đối chiếu danh sách đề cương; nghĩa tiếng Việt đối chiếu CVDICT theo đúng cách đọc. Phần ngữ pháp, mẫu câu và diễn giải vẫn cần rà soát biên tập trước khi đánh dấu xác minh.",
       "grammarNotes": [
-        "与其……不如……：thà… còn hơn…",
-        "并非……而是……：không phải… mà là…",
-        "从……角度来看：xét từ góc độ…"
+        "归根到底：guīgēn-dàodǐ",
+        "换句话说：huànjùhuàshuō",
+        "综上所述：zōngshàng-suǒshù"
       ],
       "vocabulary": [
         {
-          "hanzi": "因果推断",
-          "pinyin": "yīnguǒ tuīduàn",
-          "meaningVi": "suy luận nhân quả"
+          "hanzi": "物美价廉",
+          "pinyin": "wùměi-jiàlián",
+          "meaningVi": "chất lượng tốt và giá rẻ"
         },
         {
-          "hanzi": "系统性风险",
-          "pinyin": "xìtǒngxìng fēngxiǎn",
-          "meaningVi": "rủi ro mang tính hệ thống"
+          "hanzi": "误区",
+          "pinyin": "wùqū",
+          "meaningVi": "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm"
         },
         {
-          "hanzi": "规范性",
-          "pinyin": "guīfànxìng",
-          "meaningVi": "tính chuẩn tắc"
+          "hanzi": "物色",
+          "pinyin": "wùsè",
+          "meaningVi": "tìm kiếm; chọn lựa"
         },
         {
-          "hanzi": "方法论",
-          "pinyin": "fāngfǎlùn",
-          "meaningVi": "phương pháp luận"
+          "hanzi": "务实",
+          "pinyin": "wùshí",
+          "meaningVi": "giải quyết vấn đề cụ thể"
+        },
+        {
+          "hanzi": "物证",
+          "pinyin": "wùzhèng",
+          "meaningVi": "bằng chứng vật chất"
+        },
+        {
+          "hanzi": "物种",
+          "pinyin": "wùzhǒng",
+          "meaningVi": "loài"
+        },
+        {
+          "hanzi": "物资",
+          "pinyin": "wùzī",
+          "meaningVi": "hàng hóa"
+        },
+        {
+          "hanzi": "稀",
+          "pinyin": "xī",
+          "meaningVi": "hiếm"
+        },
+        {
+          "hanzi": "溪",
+          "pinyin": "xī",
+          "meaningVi": "con suối"
+        },
+        {
+          "hanzi": "吸毒",
+          "pinyin": "xīdú",
+          "meaningVi": "sử dụng ma túy"
+        },
+        {
+          "hanzi": "膝盖",
+          "pinyin": "xīgài",
+          "meaningVi": "đầu gối"
+        },
+        {
+          "hanzi": "稀罕",
+          "pinyin": "xīhan",
+          "meaningVi": "hiếm; không phổ biến"
+        },
+        {
+          "hanzi": "熄火",
+          "pinyin": "xīhuǒ",
+          "meaningVi": "(lửa, đèn, v.v.) tắt"
+        },
+        {
+          "hanzi": "犀利",
+          "pinyin": "xīlì",
+          "meaningVi": "sắc sảo"
+        },
+        {
+          "hanzi": "奚落",
+          "pinyin": "xīluò",
+          "meaningVi": "chế nhạo"
+        },
+        {
+          "hanzi": "熄灭",
+          "pinyin": "xīmiè",
+          "meaningVi": "ngừng cháy"
+        },
+        {
+          "hanzi": "吸纳",
+          "pinyin": "xīnà",
+          "meaningVi": "tiếp nhận"
+        },
+        {
+          "hanzi": "稀奇",
+          "pinyin": "xīqí",
+          "meaningVi": "hiếm"
+        },
+        {
+          "hanzi": "昔日",
+          "pinyin": "xīrì",
+          "meaningVi": "những ngày trước"
+        },
+        {
+          "hanzi": "稀少",
+          "pinyin": "xīshǎo",
+          "meaningVi": "thưa thớt"
+        },
+        {
+          "hanzi": "牺牲",
+          "pinyin": "xīshēng",
+          "meaningVi": "hy sinh tính mạng"
+        },
+        {
+          "hanzi": "嬉笑",
+          "pinyin": "xīxiào",
+          "meaningVi": "cười đùa"
+        },
+        {
+          "hanzi": "熙熙攘攘",
+          "pinyin": "xīxī-rǎngrǎng",
+          "meaningVi": "náo nhiệt (thành ngữ)"
+        },
+        {
+          "hanzi": "息息相关",
+          "pinyin": "xīxī-xiāngguān",
+          "meaningVi": "gắn bó mật thiết (thành ngữ); quan hệ mật thiết"
+        },
+        {
+          "hanzi": "夕阳",
+          "pinyin": "xīyáng",
+          "meaningVi": "hoàng hôn"
         }
       ],
       "examples": [
@@ -138,38 +348,38 @@
       ],
       "exercises": [
         {
-          "prompt": "因果推断 có nghĩa là gì?",
+          "prompt": "“物美价廉” có nghĩa là gì?",
           "options": [
-            "suy luận nhân quả",
-            "rủi ro mang tính hệ thống",
-            "tính chuẩn tắc"
+            "chất lượng tốt và giá rẻ",
+            "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm",
+            "tìm kiếm; chọn lựa"
           ],
           "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 系统性风险.",
+          "prompt": "“误区” có nghĩa là gì?",
           "options": [
-            "tính chuẩn tắc",
-            "rủi ro mang tính hệ thống",
-            "phương pháp luận"
+            "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm",
+            "chất lượng tốt và giá rẻ",
+            "tìm kiếm; chọn lựa"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Pinyin nào đúng với 规范性?",
+          "prompt": "“物色” có nghĩa là gì?",
           "options": [
-            "yīnguǒ tuīduàn",
-            "guīfànxìng",
-            "fāngfǎlùn"
+            "tìm kiếm; chọn lựa",
+            "chất lượng tốt và giá rẻ",
+            "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 方法论.",
+          "prompt": "“务实” có nghĩa là gì?",
           "options": [
-            "phương pháp luận",
-            "rủi ro mang tính hệ thống",
-            "suy luận nhân quả"
+            "giải quyết vấn đề cụ thể",
+            "chất lượng tốt và giá rẻ",
+            "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm"
           ],
           "answerIndex": 0
         }
@@ -177,39 +387,144 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
     },
     {
       "id": "zh-hsk9-03",
       "level": 9,
       "script": "Hans",
-      "titleVi": "Đánh giá vấn đề phức hợp",
-      "introduction": "Bài học nâng cao HSK 9: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề đánh giá vấn đề phức hợp. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "titleVi": "Từ vựng nâng cao Y–Y",
+      "introduction": "Bộ từ vựng thuộc dải HSK 7–9 nâng cao. MINAMI chia nội dung thành các chặng học nội bộ để dễ ôn tập; đề cương HSK 3.0 chính thức gộp cấp 7–9 thành một dải chung. Pinyin đối chiếu danh sách đề cương; nghĩa tiếng Việt đối chiếu CVDICT theo đúng cách đọc. Phần ngữ pháp, mẫu câu và diễn giải vẫn cần rà soát biên tập trước khi đánh dấu xác minh.",
       "grammarNotes": [
-        "与其……不如……：thà… còn hơn…",
-        "并非……而是……：không phải… mà là…",
-        "从……角度来看：xét từ góc độ…"
+        "与其……，宁愿/宁可……：yǔqí…, nìngyuàn/nìngkě…",
+        "宁可……，也不……：nìngkě…, yě bù…",
+        "视……而定：shì… ér dìng"
       ],
       "vocabulary": [
         {
-          "hanzi": "复杂性",
-          "pinyin": "fùzáxìng",
-          "meaningVi": "tính phức hợp"
+          "hanzi": "游行",
+          "pinyin": "yóuxíng",
+          "meaningVi": "diễu hành; biểu tình"
         },
         {
-          "hanzi": "可证伪性",
-          "pinyin": "kě zhèngwěixìng",
-          "meaningVi": "khả năng bị bác bỏ"
+          "hanzi": "犹豫不决",
+          "pinyin": "yóuyù-bùjué",
+          "meaningVi": "sự do dự"
         },
         {
-          "hanzi": "多维度",
-          "pinyin": "duō wéidù",
-          "meaningVi": "đa chiều"
+          "hanzi": "邮政",
+          "pinyin": "yóuzhèng",
+          "meaningVi": "dịch vụ bưu chính"
         },
         {
-          "hanzi": "综合研判",
-          "pinyin": "zōnghé yánpàn",
-          "meaningVi": "đánh giá tổng hợp"
+          "hanzi": "由衷",
+          "pinyin": "yóuzhōng",
+          "meaningVi": "chân thành"
+        },
+        {
+          "hanzi": "有待",
+          "pinyin": "yǒudài",
+          "meaningVi": "chưa (làm) xong"
+        },
+        {
+          "hanzi": "有的放矢",
+          "pinyin": "yǒudì-fàngshǐ",
+          "meaningVi": "nghĩa đen: có mục tiêu rõ ràng khi bắn tên (thành ngữ)"
+        },
+        {
+          "hanzi": "友人",
+          "pinyin": "yǒurén",
+          "meaningVi": "bạn"
+        },
+        {
+          "hanzi": "友善",
+          "pinyin": "yǒushàn",
+          "meaningVi": "thân thiện"
+        },
+        {
+          "hanzi": "有声有色",
+          "pinyin": "yǒushēng-yǒusè",
+          "meaningVi": "có thanh có sắc (thành ngữ); sống động"
+        },
+        {
+          "hanzi": "有条不紊",
+          "pinyin": "yǒutiáo-bùwěn",
+          "meaningVi": "chu đáo và kỹ lưỡng (thành ngữ); sắp xếp một cách có phương pháp"
+        },
+        {
+          "hanzi": "有望",
+          "pinyin": "yǒuwàng",
+          "meaningVi": "đầy hy vọng"
+        },
+        {
+          "hanzi": "有幸",
+          "pinyin": "yǒuxìng",
+          "meaningVi": "may mắn thay"
+        },
+        {
+          "hanzi": "有意",
+          "pinyin": "yǒuyì",
+          "meaningVi": "có ý định"
+        },
+        {
+          "hanzi": "诱饵",
+          "pinyin": "yòu’ěr",
+          "meaningVi": "mồi"
+        },
+        {
+          "hanzi": "诱发",
+          "pinyin": "yòufā",
+          "meaningVi": "gây ra"
+        },
+        {
+          "hanzi": "诱惑",
+          "pinyin": "yòuhuò",
+          "meaningVi": "lôi cuốn"
+        },
+        {
+          "hanzi": "诱人",
+          "pinyin": "yòurén",
+          "meaningVi": "hấp dẫn; quyến rũ; mê hoặc"
+        },
+        {
+          "hanzi": "幼稚",
+          "pinyin": "yòuzhì",
+          "meaningVi": "trẻ con"
+        },
+        {
+          "hanzi": "淤泥",
+          "pinyin": "yūní",
+          "meaningVi": "bùn lắng"
+        },
+        {
+          "hanzi": "余",
+          "pinyin": "yú",
+          "meaningVi": "(văn viết) tôi"
+        },
+        {
+          "hanzi": "渔船",
+          "pinyin": "yúchuán",
+          "meaningVi": "thuyền đánh cá"
+        },
+        {
+          "hanzi": "愚蠢",
+          "pinyin": "yúchǔn",
+          "meaningVi": "ngớ ngẩn"
+        },
+        {
+          "hanzi": "余地",
+          "pinyin": "yúdì",
+          "meaningVi": "dư địa"
+        },
+        {
+          "hanzi": "愚公移山",
+          "pinyin": "yúgōng-yíshān",
+          "meaningVi": "ông lão dời núi (thành ngữ); nghĩa là có chí thì nên"
+        },
+        {
+          "hanzi": "舆论",
+          "pinyin": "yúlùn",
+          "meaningVi": "dư luận"
         }
       ],
       "examples": [
@@ -226,38 +541,38 @@
       ],
       "exercises": [
         {
-          "prompt": "复杂性 có nghĩa là gì?",
+          "prompt": "“游行” có nghĩa là gì?",
           "options": [
-            "tính phức hợp",
-            "khả năng bị bác bỏ",
-            "đa chiều"
+            "diễu hành; biểu tình",
+            "sự do dự",
+            "dịch vụ bưu chính"
           ],
           "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 可证伪性.",
+          "prompt": "“犹豫不决” có nghĩa là gì?",
           "options": [
-            "đa chiều",
-            "khả năng bị bác bỏ",
-            "đánh giá tổng hợp"
+            "sự do dự",
+            "diễu hành; biểu tình",
+            "dịch vụ bưu chính"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Pinyin nào đúng với 多维度?",
+          "prompt": "“邮政” có nghĩa là gì?",
           "options": [
-            "fùzáxìng",
-            "duō wéidù",
-            "zōnghé yánpàn"
+            "dịch vụ bưu chính",
+            "diễu hành; biểu tình",
+            "sự do dự"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 综合研判.",
+          "prompt": "“由衷” có nghĩa là gì?",
           "options": [
-            "đánh giá tổng hợp",
-            "khả năng bị bác bỏ",
-            "tính phức hợp"
+            "chân thành",
+            "diễu hành; biểu tình",
+            "sự do dự"
           ],
           "answerIndex": 0
         }
@@ -265,7 +580,7 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
     }
   ]
 }

@@ -1,6 +1,6 @@
 part of 'minami_chinese_lessons_screen.dart';
 
-// Stable curriculum map: six HSK levels, twenty lesson slots per level.
+// Stable curriculum map: HSK levels 1–9; advanced HSK 7–9 stages.
 // Authored lesson data is loaded from the matching assets/chinese_hsk/hskN.json file.
 const Map<int, List<String>> _hskRoadmap = {
   1: ['Chào hỏi','Giới thiệu bản thân','Số đếm cơ bản','Gia đình','Quốc tịch và ngôn ngữ','Nghề nghiệp','Đồ ăn và thức uống','Ngày tháng và thời gian','Các ngày trong tuần','Trường học','Hoạt động thường ngày','Sở thích','Mua sắm và giá cả','Phương tiện đi lại','Thời tiết','Địa điểm và vị trí','Hỏi đường đơn giản','Sức khỏe cơ bản','Kế hoạch và lời mời','Ôn tập giao tiếp HSK 1'],
@@ -9,4 +9,7 @@ const Map<int, List<String>> _hskRoadmap = {
   4: ['Quan điểm và lập luận','Giáo dục và phát triển','Nghề nghiệp chuyên môn','Kinh tế đời sống','Văn hóa và phong tục','Khoa học thường thức','Môi trường và đô thị','Truyền thông và internet','Sức khỏe cộng đồng','Quan hệ và ứng xử','Thành công và thử thách','Cảm xúc tinh tế','So sánh và đánh giá','Giải thích vấn đề','Thảo luận nhóm','Thuyết trình ngắn','Đọc bài báo','Viết đoạn văn','Nghe hội thoại dài','Ôn tập giao tiếp HSK 4'],
   5: ['Xã hội đương đại','Văn hóa Trung Hoa','Lịch sử và di sản','Kinh doanh và thương mại','Khoa học và đổi mới','Giáo dục và nghiên cứu','Môi trường toàn cầu','Y tế và chăm sóc','Tâm lý và hành vi','Truyền thông đại chúng','Nghệ thuật và văn học','Du lịch chuyên sâu','Phân tích số liệu','Trình bày quan điểm','Tranh luận có căn cứ','Tóm tắt văn bản','Viết thư trang trọng','Đọc hiểu chuyên đề','Nghe nội dung học thuật','Ôn tập giao tiếp HSK 5'],
   6: ['Tư duy phản biện','Triết học và tư tưởng','Kinh tế vĩ mô','Quan hệ quốc tế','Khoa học chuyên sâu','Công nghệ tương lai','Biến đổi khí hậu','Chính sách xã hội','Văn hóa và bản sắc','Văn học và phê bình','Ngôn ngữ và tu từ','Thành ngữ nâng cao','Phân tích diễn ngôn','Lập luận đa chiều','Thuyết trình học thuật','Viết luận nghị luận','Dịch và diễn giải','Đọc văn bản chuyên ngành','Nghe bài giảng dài','Tổng ôn và mô phỏng HSK 6'],
+  7: ['Nghiên cứu và học thuật','Phân tích dữ liệu và lập luận','Đọc hiểu văn bản chuyên sâu'],
+  8: ['Quản trị toàn cầu và phát triển','Kinh tế, chính sách và xã hội','Công nghệ và chuyển đổi'],
+  9: ['Tư duy liên ngành và hệ hình','Phương pháp luận và suy luận','Đánh giá vấn đề phức hợp'],
 };

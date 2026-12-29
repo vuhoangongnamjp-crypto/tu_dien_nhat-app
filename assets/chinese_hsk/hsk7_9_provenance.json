@@ -15,7 +15,7 @@
       "title": "CVDICT Chinese–Vietnamese Dictionary",
       "url": "https://github.com/ph0ngp/CVDICT",
       "license": "CC BY-SA 4.0",
-      "use": "Vietnamese gloss matched by simplified Hanzi and exact pinyin reading; first gloss retained."
+      "use": "Vietnamese glosses matched by simplified Hanzi and exact pinyin reading; up to the first three valid glosses are retained, excluding cross-reference, variant-only, pronunciation-note and measure-word-note fragments."
     },
     "grammar": {
       "title": "HSK 3.0 official query-system mirror — grammar",

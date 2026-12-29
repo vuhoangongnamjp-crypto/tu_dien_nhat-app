@@ -18,12 +18,12 @@
         {
           "hanzi": "籍贯",
           "pinyin": "jíguàn",
-          "meaningVi": "nguyên quán"
+          "meaningVi": "nguyên quán; nơi tổ tiên; sinh quán được đăng ký"
         },
         {
           "hanzi": "集会",
           "pinyin": "jíhuì",
-          "meaningVi": "tập hợp"
+          "meaningVi": "tập hợp; hội họp; cuộc họp"
         },
         {
           "hanzi": "急剧",
@@ -33,22 +33,22 @@
         {
           "hanzi": "即可",
           "pinyin": "jíkě",
-          "meaningVi": "tương đương với 就可以"
+          "meaningVi": "tương đương với 就可以; có thể làm gì đó ngay; có thể lập tức làm gì đó"
         },
         {
           "hanzi": "吉利",
           "pinyin": "jílì",
-          "meaningVi": "cát tường"
+          "meaningVi": "cát tường; may mắn; thuận lợi"
         },
         {
           "hanzi": "极力",
           "pinyin": "jílì",
-          "meaningVi": "nỗ lực hết sức"
+          "meaningVi": "nỗ lực hết sức; bằng mọi giá"
         },
         {
           "hanzi": "急迫",
           "pinyin": "jípò",
-          "meaningVi": "khẩn cấp"
+          "meaningVi": "khẩn cấp; cấp bách; bắt buộc"
         },
         {
           "hanzi": "汲取",
@@ -58,7 +58,7 @@
         {
           "hanzi": "即日",
           "pinyin": "jírì",
-          "meaningVi": "ngày hôm đó hoặc ngày hôm ấy"
+          "meaningVi": "ngày hôm đó hoặc ngày hôm ấy; trong vài ngày tới"
         },
         {
           "hanzi": "即时",
@@ -73,22 +73,22 @@
         {
           "hanzi": "棘手",
           "pinyin": "jíshǒu",
-          "meaningVi": "nan giải (vấn đề)"
+          "meaningVi": "nan giải (vấn đề); khó xử"
         },
         {
           "hanzi": "集思广益",
           "pinyin": "jísī-guǎngyì",
-          "meaningVi": "thu thập ý kiến sẽ có lợi ích rộng rãi (thành ngữ); tập hợp trí tuệ vì lợi ích chung"
+          "meaningVi": "thu thập ý kiến sẽ có lợi ích rộng rãi (thành ngữ); tập hợp trí tuệ vì lợi ích chung; lĩnh hội ý kiến rộng rãi"
         },
         {
           "hanzi": "吉他",
           "pinyin": "jítā",
-          "meaningVi": "đàn guitar (từ mượn)"
+          "meaningVi": "đàn guitar (từ mượn); LT:把[ba3]"
         },
         {
           "hanzi": "极限",
           "pinyin": "jíxiàn",
-          "meaningVi": "giới hạn"
+          "meaningVi": "giới hạn; ranh giới cực đại"
         },
         {
           "hanzi": "吉祥物",
@@ -103,17 +103,17 @@
         {
           "hanzi": "急于",
           "pinyin": "jíyú",
-          "meaningVi": "nóng lòng"
+          "meaningVi": "nóng lòng; muốn nhanh chóng"
         },
         {
           "hanzi": "急于求成",
           "pinyin": "jíyú-qiúchéng",
-          "meaningVi": "nóng vội đạt kết quả (thành ngữ); muốn thành công ngay lập tức"
+          "meaningVi": "nóng vội đạt kết quả (thành ngữ); muốn thành công ngay lập tức; nôn nóng kết quả; nóng vội"
         },
         {
           "hanzi": "急躁",
           "pinyin": "jízào",
-          "meaningVi": "cáu kỉnh; dễ cáu"
+          "meaningVi": "cáu kỉnh; dễ cáu; nóng nảy"
         },
         {
           "hanzi": "及早",
@@ -123,7 +123,7 @@
         {
           "hanzi": "急中生智",
           "pinyin": "jízhōng-shēngzhì",
-          "meaningVi": "nhanh trí trong tình huống khẩn cấp"
+          "meaningVi": "nhanh trí trong tình huống khẩn cấp; có thể phản ứng một cách linh hoạt"
         },
         {
           "hanzi": "集装箱",
@@ -133,12 +133,12 @@
         {
           "hanzi": "集资",
           "pinyin": "jízī",
-          "meaningVi": "gây quỹ"
+          "meaningVi": "gây quỹ; tích lũy vốn"
         },
         {
           "hanzi": "脊梁",
           "pinyin": "jǐliáng",
-          "meaningVi": "xương sống"
+          "meaningVi": "xương sống; cột sống; tiếng Đài Loan đọc là [ji3 liang5]"
         }
       ],
       "examples": [
@@ -157,8 +157,8 @@
         {
           "prompt": "“籍贯” có nghĩa là gì?",
           "options": [
-            "nguyên quán",
-            "tập hợp",
+            "nguyên quán; nơi tổ tiên; sinh quán được đăng ký",
+            "tập hợp; hội họp; cuộc họp",
             "nhanh chóng; đột ngột"
           ],
           "answerIndex": 0
@@ -166,8 +166,8 @@
         {
           "prompt": "“集会” có nghĩa là gì?",
           "options": [
-            "tập hợp",
-            "nguyên quán",
+            "tập hợp; hội họp; cuộc họp",
+            "nguyên quán; nơi tổ tiên; sinh quán được đăng ký",
             "nhanh chóng; đột ngột"
           ],
           "answerIndex": 0
@@ -176,17 +176,17 @@
           "prompt": "“急剧” có nghĩa là gì?",
           "options": [
             "nhanh chóng; đột ngột",
-            "nguyên quán",
-            "tập hợp"
+            "nguyên quán; nơi tổ tiên; sinh quán được đăng ký",
+            "tập hợp; hội họp; cuộc họp"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“即可” có nghĩa là gì?",
           "options": [
-            "tương đương với 就可以",
-            "nguyên quán",
-            "tập hợp"
+            "tương đương với 就可以; có thể làm gì đó ngay; có thể lập tức làm gì đó",
+            "nguyên quán; nơi tổ tiên; sinh quán được đăng ký",
+            "tập hợp; hội họp; cuộc họp"
           ],
           "answerIndex": 0
         }
@@ -211,37 +211,37 @@
         {
           "hanzi": "牢固",
           "pinyin": "láogù",
-          "meaningVi": "chắc chắn"
+          "meaningVi": "chắc chắn; an toàn"
         },
         {
           "hanzi": "牢记",
           "pinyin": "láojì",
-          "meaningVi": "ghi nhớ"
+          "meaningVi": "ghi nhớ; nhớ"
         },
         {
           "hanzi": "劳驾",
           "pinyin": "láojià",
-          "meaningVi": "làm ơn"
+          "meaningVi": "làm ơn; xin phép"
         },
         {
           "hanzi": "牢牢",
           "pinyin": "láoláo",
-          "meaningVi": "một cách chắc chắn"
+          "meaningVi": "một cách chắc chắn; một cách an toàn"
         },
         {
           "hanzi": "劳累",
           "pinyin": "láolèi",
-          "meaningVi": "mệt mỏi"
+          "meaningVi": "mệt mỏi; kiệt sức; rã rời"
         },
         {
           "hanzi": "牢骚",
           "pinyin": "láosāo",
-          "meaningVi": "bất mãn"
+          "meaningVi": "bất mãn; phàn nàn"
         },
         {
           "hanzi": "劳务",
           "pinyin": "láowù",
-          "meaningVi": "dịch vụ (công việc làm để kiếm tiền)"
+          "meaningVi": "dịch vụ (công việc làm để kiếm tiền); dịch vụ (như trong \"hàng hóa và dịch vụ\")"
         },
         {
           "hanzi": "老伴儿",
@@ -251,12 +251,12 @@
         {
           "hanzi": "老大",
           "pinyin": "lǎodà",
-          "meaningVi": "tuổi già"
+          "meaningVi": "tuổi già; rất; con cả trong gia đình"
         },
         {
           "hanzi": "老化",
           "pinyin": "lǎohuà",
-          "meaningVi": "(về người, dân số hoặc vật liệu) lão hóa"
+          "meaningVi": "(về người, dân số hoặc vật liệu) lão hóa; (về kiến thức) trở nên lỗi thời"
         },
         {
           "hanzi": "老乡",
@@ -276,7 +276,7 @@
         {
           "hanzi": "乐意",
           "pinyin": "lèyì",
-          "meaningVi": "sẵn sàng làm gì đó"
+          "meaningVi": "sẵn sàng làm gì đó; sẵn lòng làm gì đó; vui vẻ làm gì đó"
         },
         {
           "hanzi": "乐园",
@@ -286,7 +286,7 @@
         {
           "hanzi": "勒",
           "pinyin": "lēi",
-          "meaningVi": "buộc chặt"
+          "meaningVi": "buộc chặt; ràng buộc"
         },
         {
           "hanzi": "雷达",
@@ -296,12 +296,12 @@
         {
           "hanzi": "雷同",
           "pinyin": "léitóng",
-          "meaningVi": "bắt chước người khác"
+          "meaningVi": "bắt chước người khác; giống hệt"
         },
         {
           "hanzi": "累计",
           "pinyin": "lěijì",
-          "meaningVi": "tính tổng tích lũy"
+          "meaningVi": "tính tổng tích lũy; tích lũy; tổng cộng"
         },
         {
           "hanzi": "累积",
@@ -311,17 +311,17 @@
         {
           "hanzi": "棱角",
           "pinyin": "léngjiǎo",
-          "meaningVi": "cạnh và góc"
+          "meaningVi": "cạnh và góc; phần nhô ra; sự sắc nét (của phần nhô ra)"
         },
         {
           "hanzi": "冷淡",
           "pinyin": "lěngdàn",
-          "meaningVi": "lạnh lùng"
+          "meaningVi": "lạnh lùng; thờ ơ"
         },
         {
           "hanzi": "冷冻",
           "pinyin": "lěngdòng",
-          "meaningVi": "đông lạnh (thực phẩm,...)"
+          "meaningVi": "đông lạnh (thực phẩm,...); (thời tiết) lạnh đóng băng"
         },
         {
           "hanzi": "冷酷",
@@ -331,7 +331,7 @@
         {
           "hanzi": "冷落",
           "pinyin": "lěngluò",
-          "meaningVi": "hoang vắng"
+          "meaningVi": "hoang vắng; ít người qua lại; đối xử lạnh nhạt"
         }
       ],
       "examples": [
@@ -350,36 +350,36 @@
         {
           "prompt": "“牢固” có nghĩa là gì?",
           "options": [
-            "chắc chắn",
-            "ghi nhớ",
-            "làm ơn"
+            "chắc chắn; an toàn",
+            "ghi nhớ; nhớ",
+            "làm ơn; xin phép"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“牢记” có nghĩa là gì?",
           "options": [
-            "ghi nhớ",
-            "chắc chắn",
-            "làm ơn"
+            "ghi nhớ; nhớ",
+            "chắc chắn; an toàn",
+            "làm ơn; xin phép"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“劳驾” có nghĩa là gì?",
           "options": [
-            "làm ơn",
-            "chắc chắn",
-            "ghi nhớ"
+            "làm ơn; xin phép",
+            "chắc chắn; an toàn",
+            "ghi nhớ; nhớ"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“牢牢” có nghĩa là gì?",
           "options": [
-            "một cách chắc chắn",
-            "chắc chắn",
-            "ghi nhớ"
+            "một cách chắc chắn; một cách an toàn",
+            "chắc chắn; an toàn",
+            "ghi nhớ; nhớ"
           ],
           "answerIndex": 0
         }
@@ -404,17 +404,17 @@
         {
           "hanzi": "平行",
           "pinyin": "píngxíng",
-          "meaningVi": "song song"
+          "meaningVi": "song song; cùng cấp; đồng thời"
         },
         {
           "hanzi": "平庸",
           "pinyin": "píngyōng",
-          "meaningVi": "tầm thường"
+          "meaningVi": "tầm thường; không nổi bật; bình thường"
         },
         {
           "hanzi": "平原",
           "pinyin": "píngyuán",
-          "meaningVi": "cánh đồng"
+          "meaningVi": "cánh đồng; đồng bằng; LT:個|个[ge4]"
         },
         {
           "hanzi": "屏障",
@@ -424,32 +424,32 @@
         {
           "hanzi": "凭证",
           "pinyin": "píngzhèng",
-          "meaningVi": "bằng chứng"
+          "meaningVi": "bằng chứng; chứng chỉ; biên lai"
         },
         {
           "hanzi": "颇",
           "pinyin": "pō",
-          "meaningVi": "khá"
+          "meaningVi": "khá; tương đối; đáng kể"
         },
         {
           "hanzi": "泼冷水",
           "pinyin": "pō lěngshuǐ",
-          "meaningVi": "dội gáo nước lạnh"
+          "meaningVi": "dội gáo nước lạnh; (nghĩa bóng) làm giảm hứng thú của ai đó"
         },
         {
           "hanzi": "破案",
           "pinyin": "pò’àn",
-          "meaningVi": "phá án"
+          "meaningVi": "phá án; bàn cũ tồi tàn"
         },
         {
           "hanzi": "迫不及待",
           "pinyin": "pòbùjídài",
-          "meaningVi": "nóng lòng (thành ngữ); vội vàng"
+          "meaningVi": "nóng lòng (thành ngữ); vội vàng; không thể chờ đợi được"
         },
         {
           "hanzi": "破除",
           "pinyin": "pòchú",
-          "meaningVi": "loại bỏ"
+          "meaningVi": "loại bỏ; xóa bỏ; thoát khỏi"
         },
         {
           "hanzi": "迫害",
@@ -459,7 +459,7 @@
         {
           "hanzi": "破解",
           "pinyin": "pòjiě",
-          "meaningVi": "phá vỡ (một ràng buộc, hạn chế, v.v.)"
+          "meaningVi": "phá vỡ (một ràng buộc, hạn chế, v.v.); giải thích; khám phá"
         },
         {
           "hanzi": "破旧",
@@ -474,17 +474,17 @@
         {
           "hanzi": "魄力",
           "pinyin": "pòlì",
-          "meaningVi": "can đảm"
+          "meaningVi": "can đảm; táo bạo; sự quyết đoán"
         },
         {
           "hanzi": "破裂",
           "pinyin": "pòliè",
-          "meaningVi": "vỡ; rạn nứt"
+          "meaningVi": "vỡ; rạn nứt; (mối quan hệ, v.v.) đổ vỡ"
         },
         {
           "hanzi": "破灭",
           "pinyin": "pòmiè",
-          "meaningVi": "bị tan vỡ"
+          "meaningVi": "bị tan vỡ; bị tiêu hủy (hy vọng, ảo tưởng v.v.)"
         },
         {
           "hanzi": "迫使",
@@ -494,32 +494,32 @@
         {
           "hanzi": "破碎",
           "pinyin": "pòsuì",
-          "meaningVi": "đập vỡ thành mảnh"
+          "meaningVi": "đập vỡ thành mảnh; vỡ tan"
         },
         {
           "hanzi": "扑克",
           "pinyin": "pūkè",
-          "meaningVi": "bài poker (từ mượn)"
+          "meaningVi": "bài poker (từ mượn); bài tú lơ khơ"
         },
         {
           "hanzi": "铺路",
           "pinyin": "pūlù",
-          "meaningVi": "lát (bằng đá lát)"
+          "meaningVi": "lát (bằng đá lát); làm đường; (nghĩa bóng) đặt nền móng (cho việc gì)"
         },
         {
           "hanzi": "扑面而来",
           "pinyin": "pūmiàn’érlái",
-          "meaningVi": "nghĩa đen, cái gì đó đập vào mặt"
+          "meaningVi": "nghĩa đen, cái gì đó đập vào mặt; trực tiếp vào mặt; gây ấn tượng mạnh"
         },
         {
           "hanzi": "谱",
           "pinyin": "pǔ",
-          "meaningVi": "biểu đồ"
+          "meaningVi": "biểu đồ; danh sách; bảng"
         },
         {
           "hanzi": "朴实",
           "pinyin": "pǔshí",
-          "meaningVi": "mộc mạc"
+          "meaningVi": "mộc mạc; giản dị; chân thật"
         },
         {
           "hanzi": "瀑布",
@@ -543,27 +543,27 @@
         {
           "prompt": "“平行” có nghĩa là gì?",
           "options": [
-            "song song",
-            "tầm thường",
-            "cánh đồng"
+            "song song; cùng cấp; đồng thời",
+            "tầm thường; không nổi bật; bình thường",
+            "cánh đồng; đồng bằng; LT:個|个[ge4]"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“平庸” có nghĩa là gì?",
           "options": [
-            "tầm thường",
-            "song song",
-            "cánh đồng"
+            "tầm thường; không nổi bật; bình thường",
+            "song song; cùng cấp; đồng thời",
+            "cánh đồng; đồng bằng; LT:個|个[ge4]"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“平原” có nghĩa là gì?",
           "options": [
-            "cánh đồng",
-            "song song",
-            "tầm thường"
+            "cánh đồng; đồng bằng; LT:個|个[ge4]",
+            "song song; cùng cấp; đồng thời",
+            "tầm thường; không nổi bật; bình thường"
           ],
           "answerIndex": 0
         },
@@ -571,8 +571,8 @@
           "prompt": "“屏障” có nghĩa là gì?",
           "options": [
             "rào cản",
-            "song song",
-            "tầm thường"
+            "song song; cùng cấp; đồng thời",
+            "tầm thường; không nổi bật; bình thường"
           ],
           "answerIndex": 0
         }

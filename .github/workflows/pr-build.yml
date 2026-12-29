@@ -108,3 +108,19 @@ jobs:
           grep -q '<base href="/">' build/web/404.html
           grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/index.html
           grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/404.html
+
+      - name: Verify subpath base href and 404 fallback
+        run: |
+          flutter build web --release --base-href "/minami/"
+          python - <<'PY'
+          from pathlib import Path
+          fallback = Path("build/web/404.html")
+          if fallback.exists():
+              html = fallback.read_text(encoding="utf-8")
+              fallback.write_text(html.replace("$FLUTTER_BASE_HREF", "/minami/"), encoding="utf-8")
+          PY
+          grep -q '<base href="/minami/">' build/web/index.html
+          grep -q '<base href="/minami/">' build/web/404.html
+          test -f build/web/assets/packages/model_viewer_plus/assets/model-viewer.min.js
+          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/index.html
+          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/404.html

@@ -17,11 +17,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Học tiếng Trung'), findsOneWidget);
     expect(find.text('Lộ trình tiếng Trung cơ bản'), findsOneWidget);
-    expect(find.text('HSK 1–6 · 120 bài học · Chữ Hán giản thể · Giải thích tiếng Việt'), findsOneWidget);
+    expect(find.text('HSK 1–9 · Chữ Hán giản thể · Giải thích tiếng Việt'), findsOneWidget);
     expect(find.text('HSK 1'), findsOneWidget);
     expect(find.text('HSK 6'), findsOneWidget);
     expect(find.text('Bài 1 · Chào hỏi'), findsOneWidget);
     expect(find.text('Bài 2 · Giới thiệu bản thân'), findsOneWidget);
+    expect(find.text('Bài 3 · Số đếm cơ bản'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Bài 4 · Gia đình'), 250);
+    await tester.pumpAndSettle();
+    expect(find.text('Bài 4 · Gia đình'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Bài 20 · Ôn tập giao tiếp HSK 1'), 250);
     await tester.pumpAndSettle();
     expect(find.text('Bài 20 · Ôn tập giao tiếp HSK 1'), findsOneWidget);

@@ -7,81 +7,186 @@
       "id": "zh-hsk8-01",
       "level": 8,
       "script": "Hans",
-      "titleVi": "Quản trị toàn cầu và phát triển",
-      "introduction": "Bài học nâng cao HSK 8: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề quản trị toàn cầu và phát triển. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "titleVi": "Từ vựng nâng cao · Nhóm J",
+      "introduction": "Bộ từ vựng thuộc dải HSK 7–9 nâng cao. MINAMI chia nội dung thành các chặng học nội bộ để dễ ôn tập; đề cương HSK 3.0 chính thức gộp cấp 7–9 thành một dải chung. Pinyin đối chiếu danh sách đề cương; nghĩa tiếng Việt đối chiếu CVDICT theo đúng cách đọc. Phần ngữ pháp, mẫu câu và diễn giải vẫn cần rà soát biên tập trước khi đánh dấu xác minh.",
       "grammarNotes": [
-        "随着……，……：cùng với… thì…",
-        "鉴于……：xét thấy…",
-        "无论……还是……，都……：dù… hay… đều…"
+        "姑且：Tạm thời; cứ tạm chấp nhận hoặc thực hiện như vậy.",
+        "即时：Ngay lập tức; xảy ra hoặc được thực hiện tức thời.",
+        "尽早：Càng sớm càng tốt; sớm nhất có thể."
       ],
       "vocabulary": [
         {
-          "hanzi": "可持续发展",
-          "pinyin": "kě chíxù fāzhǎn",
-          "meaningVi": "phát triển bền vững"
+          "hanzi": "籍贯",
+          "pinyin": "jíguàn",
+          "meaningVi": "nguyên quán; nơi tổ tiên; sinh quán được đăng ký"
         },
         {
-          "hanzi": "全球治理",
-          "pinyin": "quánqiú zhìlǐ",
-          "meaningVi": "quản trị toàn cầu"
+          "hanzi": "集会",
+          "pinyin": "jíhuì",
+          "meaningVi": "tập hợp; hội họp; cuộc họp"
         },
         {
-          "hanzi": "地缘政治",
-          "pinyin": "dìyuán zhèngzhì",
-          "meaningVi": "địa chính trị"
+          "hanzi": "急剧",
+          "pinyin": "jíjù",
+          "meaningVi": "nhanh chóng; đột ngột"
         },
         {
-          "hanzi": "产业转型",
-          "pinyin": "chǎnyè zhuǎnxíng",
-          "meaningVi": "chuyển đổi ngành công nghiệp"
+          "hanzi": "即可",
+          "pinyin": "jíkě",
+          "meaningVi": "tương đương với 就可以; có thể làm gì đó ngay; có thể lập tức làm gì đó"
+        },
+        {
+          "hanzi": "吉利",
+          "pinyin": "jílì",
+          "meaningVi": "cát tường; may mắn; thuận lợi"
+        },
+        {
+          "hanzi": "极力",
+          "pinyin": "jílì",
+          "meaningVi": "nỗ lực hết sức; bằng mọi giá"
+        },
+        {
+          "hanzi": "急迫",
+          "pinyin": "jípò",
+          "meaningVi": "khẩn cấp; cấp bách; bắt buộc"
+        },
+        {
+          "hanzi": "汲取",
+          "pinyin": "jíqǔ",
+          "meaningVi": "rút ra; lấy được; hấp thụ"
+        },
+        {
+          "hanzi": "即日",
+          "pinyin": "jírì",
+          "meaningVi": "ngày hôm đó hoặc ngày hôm ấy; trong vài ngày tới"
+        },
+        {
+          "hanzi": "即时",
+          "pinyin": "jíshí",
+          "meaningVi": "ngay lập tức"
+        },
+        {
+          "hanzi": "集市",
+          "pinyin": "jíshì",
+          "meaningVi": "chợ; hội chợ"
+        },
+        {
+          "hanzi": "棘手",
+          "pinyin": "jíshǒu",
+          "meaningVi": "nan giải (vấn đề); khó xử"
+        },
+        {
+          "hanzi": "集思广益",
+          "pinyin": "jísī-guǎngyì",
+          "meaningVi": "thu thập ý kiến sẽ có lợi ích rộng rãi (thành ngữ); tập hợp trí tuệ vì lợi ích chung; lĩnh hội ý kiến rộng rãi"
+        },
+        {
+          "hanzi": "吉他",
+          "pinyin": "jítā",
+          "meaningVi": "đàn guitar (từ mượn)"
+        },
+        {
+          "hanzi": "极限",
+          "pinyin": "jíxiàn",
+          "meaningVi": "giới hạn; ranh giới cực đại"
+        },
+        {
+          "hanzi": "吉祥物",
+          "pinyin": "jíxiángwù",
+          "meaningVi": "linh vật"
+        },
+        {
+          "hanzi": "急性",
+          "pinyin": "jíxìng",
+          "meaningVi": "cấp tính"
+        },
+        {
+          "hanzi": "急于",
+          "pinyin": "jíyú",
+          "meaningVi": "nóng lòng; muốn nhanh chóng"
+        },
+        {
+          "hanzi": "急于求成",
+          "pinyin": "jíyú-qiúchéng",
+          "meaningVi": "nóng vội đạt kết quả (thành ngữ); muốn thành công ngay lập tức; nôn nóng kết quả; nóng vội"
+        },
+        {
+          "hanzi": "急躁",
+          "pinyin": "jízào",
+          "meaningVi": "cáu kỉnh; dễ cáu; nóng nảy"
+        },
+        {
+          "hanzi": "及早",
+          "pinyin": "jízǎo",
+          "meaningVi": "càng sớm càng tốt; sớm nhất có thể"
+        },
+        {
+          "hanzi": "急中生智",
+          "pinyin": "jízhōng-shēngzhì",
+          "meaningVi": "nhanh trí trong tình huống khẩn cấp; có thể phản ứng một cách linh hoạt"
+        },
+        {
+          "hanzi": "集装箱",
+          "pinyin": "jízhuāngxiāng",
+          "meaningVi": "container (vận chuyển)"
+        },
+        {
+          "hanzi": "集资",
+          "pinyin": "jízī",
+          "meaningVi": "gây quỹ; tích lũy vốn"
+        },
+        {
+          "hanzi": "脊梁",
+          "pinyin": "jǐliáng",
+          "meaningVi": "xương sống; cột sống; tiếng Đài Loan đọc là [ji3 liang5]"
         }
       ],
       "examples": [
         {
-          "hanzi": "可持续发展需要政府、企业和社会共同参与。",
-          "pinyin": "Kě chíxù fāzhǎn xūyào zhèngfǔ, qǐyè hé shèhuì gòngtóng cānyù.",
-          "meaningVi": "Phát triển bền vững cần sự tham gia chung của chính phủ, doanh nghiệp và xã hội."
+          "hanzi": "面对这个棘手的问题，大家决定集思广益，极力寻找解决办法。",
+          "pinyin": "Miànduì zhège jíshǒu de wèntí, dàjiā juédìng jísīguǎngyì, jílì xúnzhǎo jiějué bànfǎ.",
+          "meaningVi": "Trước vấn đề hóc búa này, mọi người quyết định tập hợp trí tuệ tập thể, cố gắng hết sức tìm cách giải quyết."
         },
         {
-          "hanzi": "政策制定应充分考虑不同群体的利益。",
-          "pinyin": "Zhèngcè zhìdìng yīng chōngfèn kǎolǜ bùtóng qúntǐ de lìyì.",
-          "meaningVi": "Việc hoạch định chính sách cần cân nhắc đầy đủ lợi ích của các nhóm khác nhau."
+          "hanzi": "鉴于资金需求十分急迫，团队决定及早启动公开集资。",
+          "pinyin": "Jiànyú zījīn xūqiú shífēn jípò, tuánduì juédìng jízǎo qǐdòng gōngkāi jízī.",
+          "meaningVi": "Xét thấy nhu cầu vốn rất cấp bách, nhóm quyết định sớm khởi động việc huy động vốn công khai."
         }
       ],
       "exercises": [
         {
-          "prompt": "可持续发展 có nghĩa là gì?",
+          "prompt": "“籍贯” có nghĩa là gì?",
           "options": [
-            "phát triển bền vững",
-            "quản trị toàn cầu",
-            "địa chính trị"
+            "nguyên quán; nơi tổ tiên; sinh quán được đăng ký",
+            "tập hợp; hội họp; cuộc họp",
+            "nhanh chóng; đột ngột"
           ],
           "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 全球治理.",
+          "prompt": "“集会” có nghĩa là gì?",
           "options": [
-            "địa chính trị",
-            "quản trị toàn cầu",
-            "chuyển đổi ngành công nghiệp"
+            "tập hợp; hội họp; cuộc họp",
+            "nguyên quán; nơi tổ tiên; sinh quán được đăng ký",
+            "nhanh chóng; đột ngột"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Pinyin nào đúng với 地缘政治?",
+          "prompt": "“急剧” có nghĩa là gì?",
           "options": [
-            "kě chíxù fāzhǎn",
-            "dìyuán zhèngzhì",
-            "chǎnyè zhuǎnxíng"
+            "nhanh chóng; đột ngột",
+            "nguyên quán; nơi tổ tiên; sinh quán được đăng ký",
+            "tập hợp; hội họp; cuộc họp"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 产业转型.",
+          "prompt": "“即可” có nghĩa là gì?",
           "options": [
-            "chuyển đổi ngành công nghiệp",
-            "quản trị toàn cầu",
-            "phát triển bền vững"
+            "tương đương với 就可以; có thể làm gì đó ngay; có thể lập tức làm gì đó",
+            "nguyên quán; nơi tổ tiên; sinh quán được đăng ký",
+            "tập hợp; hội họp; cuộc họp"
           ],
           "answerIndex": 0
         }
@@ -89,87 +194,192 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
     },
     {
       "id": "zh-hsk8-02",
       "level": 8,
       "script": "Hans",
-      "titleVi": "Kinh tế, chính sách và xã hội",
-      "introduction": "Bài học nâng cao HSK 8: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề kinh tế, chính sách và xã hội. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "titleVi": "Từ vựng nâng cao · Nhóm L",
+      "introduction": "Bộ từ vựng thuộc dải HSK 7–9 nâng cao. MINAMI chia nội dung thành các chặng học nội bộ để dễ ôn tập; đề cương HSK 3.0 chính thức gộp cấp 7–9 thành một dải chung. Pinyin đối chiếu danh sách đề cương; nghĩa tiếng Việt đối chiếu CVDICT theo đúng cách đọc. Phần ngữ pháp, mẫu câu và diễn giải vẫn cần rà soát biên tập trước khi đánh dấu xác minh.",
       "grammarNotes": [
-        "随着……，……：cùng với… thì…",
-        "鉴于……：xét thấy…",
-        "无论……还是……，都……：dù… hay… đều…"
+        "屡次：Nhiều lần; lặp lại nhiều lần.",
+        "趁机：Nhân cơ hội; tranh thủ thời cơ.",
+        "不见得：Chưa chắc; không nhất thiết là như vậy."
       ],
       "vocabulary": [
         {
-          "hanzi": "资源配置",
-          "pinyin": "zīyuán pèizhì",
-          "meaningVi": "phân bổ nguồn lực"
+          "hanzi": "牢固",
+          "pinyin": "láogù",
+          "meaningVi": "chắc chắn; an toàn"
         },
         {
-          "hanzi": "风险评估",
-          "pinyin": "fēngxiǎn pínggū",
-          "meaningVi": "đánh giá rủi ro"
+          "hanzi": "牢记",
+          "pinyin": "láojì",
+          "meaningVi": "ghi nhớ; nhớ"
         },
         {
-          "hanzi": "社会保障",
-          "pinyin": "shèhuì bǎozhàng",
-          "meaningVi": "an sinh xã hội"
+          "hanzi": "劳驾",
+          "pinyin": "láojià",
+          "meaningVi": "làm ơn; xin phép"
         },
         {
-          "hanzi": "人口结构",
-          "pinyin": "rénkǒu jiégòu",
-          "meaningVi": "cơ cấu dân số"
+          "hanzi": "牢牢",
+          "pinyin": "láoláo",
+          "meaningVi": "một cách chắc chắn; một cách an toàn"
+        },
+        {
+          "hanzi": "劳累",
+          "pinyin": "láolèi",
+          "meaningVi": "mệt mỏi; kiệt sức; rã rời"
+        },
+        {
+          "hanzi": "牢骚",
+          "pinyin": "láosāo",
+          "meaningVi": "bất mãn; phàn nàn"
+        },
+        {
+          "hanzi": "劳务",
+          "pinyin": "láowù",
+          "meaningVi": "dịch vụ (công việc làm để kiếm tiền); dịch vụ (như trong \"hàng hóa và dịch vụ\")"
+        },
+        {
+          "hanzi": "老大",
+          "pinyin": "lǎodà",
+          "meaningVi": "tuổi già; rất; con cả trong gia đình"
+        },
+        {
+          "hanzi": "老化",
+          "pinyin": "lǎohuà",
+          "meaningVi": "(về người, dân số hoặc vật liệu) lão hóa; (về kiến thức) trở nên lỗi thời"
+        },
+        {
+          "hanzi": "老乡",
+          "pinyin": "lǎoxiāng",
+          "meaningVi": "người cùng thị trấn; người cùng làng; người cùng quê"
+        },
+        {
+          "hanzi": "涝",
+          "pinyin": "lào",
+          "meaningVi": "ngập lụt"
+        },
+        {
+          "hanzi": "乐此不疲",
+          "pinyin": "lècǐ-bùpí",
+          "meaningVi": "rất thích điều gì đó và không bao giờ chán (thành ngữ)"
+        },
+        {
+          "hanzi": "乐意",
+          "pinyin": "lèyì",
+          "meaningVi": "sẵn sàng làm gì đó; sẵn lòng làm gì đó; vui vẻ làm gì đó"
+        },
+        {
+          "hanzi": "乐园",
+          "pinyin": "lèyuán",
+          "meaningVi": "thiên đường"
+        },
+        {
+          "hanzi": "勒",
+          "pinyin": "lēi",
+          "meaningVi": "buộc chặt; ràng buộc"
+        },
+        {
+          "hanzi": "雷达",
+          "pinyin": "léidá",
+          "meaningVi": "ra đa (từ mượn)"
+        },
+        {
+          "hanzi": "雷同",
+          "pinyin": "léitóng",
+          "meaningVi": "bắt chước người khác; giống hệt"
+        },
+        {
+          "hanzi": "累计",
+          "pinyin": "lěijì",
+          "meaningVi": "tính tổng tích lũy; tích lũy; tổng cộng"
+        },
+        {
+          "hanzi": "累积",
+          "pinyin": "lěijī",
+          "meaningVi": "tích lũy"
+        },
+        {
+          "hanzi": "棱角",
+          "pinyin": "léngjiǎo",
+          "meaningVi": "cạnh và góc; phần nhô ra; sự sắc nét (của phần nhô ra)"
+        },
+        {
+          "hanzi": "冷淡",
+          "pinyin": "lěngdàn",
+          "meaningVi": "lạnh lùng; thờ ơ"
+        },
+        {
+          "hanzi": "冷冻",
+          "pinyin": "lěngdòng",
+          "meaningVi": "đông lạnh (thực phẩm,...); (thời tiết) lạnh đóng băng"
+        },
+        {
+          "hanzi": "冷酷",
+          "pinyin": "lěngkù",
+          "meaningVi": "vô cảm; nhẫn tâm"
+        },
+        {
+          "hanzi": "冷落",
+          "pinyin": "lěngluò",
+          "meaningVi": "hoang vắng; ít người qua lại; đối xử lạnh nhạt"
+        },
+        {
+          "hanzi": "冷门",
+          "pinyin": "lěngmén",
+          "meaningVi": "một nhánh ít được chú ý (của nghệ thuật, khoa học, thể thao, v.v.); nghĩa bóng: một người hoàn toàn không được biết đến nhưng thắng trong một cuộc thi"
         }
       ],
       "examples": [
         {
-          "hanzi": "可持续发展需要政府、企业和社会共同参与。",
-          "pinyin": "Kě chíxù fāzhǎn xūyào zhèngfǔ, qǐyè hé shèhuì gòngtóng cānyù.",
-          "meaningVi": "Phát triển bền vững cần sự tham gia chung của chính phủ, doanh nghiệp và xã hội."
+          "hanzi": "虽然劳务工作十分劳累，但他始终牢记师傅教给他的经验。",
+          "pinyin": "Suīrán láowù gōngzuò shífēn láolèi, dàn tā shǐzhōng láojì shīfu jiāo gěi tā de jīngyàn.",
+          "meaningVi": "Dù công việc lao động rất vất vả, anh ấy vẫn luôn ghi nhớ những kinh nghiệm mà người thầy truyền dạy."
         },
         {
-          "hanzi": "政策制定应充分考虑不同群体的利益。",
-          "pinyin": "Zhèngcè zhìdìng yīng chōngfèn kǎolǜ bùtóng qúntǐ de lìyì.",
-          "meaningVi": "Việc hoạch định chính sách cần cân nhắc đầy đủ lợi ích của các nhóm khác nhau."
+          "hanzi": "通过多年来不断累积经验，他累计完成了上百个项目，打下了牢固的基础。",
+          "pinyin": "Tōngguò duōniánlái bùduàn lěijī jīngyàn, tā lěijì wánchéngle shàng bǎi gè xiàngmù, dǎxiàle láogù de jīchǔ.",
+          "meaningVi": "Nhờ nhiều năm không ngừng tích lũy kinh nghiệm, anh ấy đã hoàn thành tổng cộng hơn một trăm dự án và xây dựng được nền tảng vững chắc."
         }
       ],
       "exercises": [
         {
-          "prompt": "资源配置 có nghĩa là gì?",
+          "prompt": "“牢固” có nghĩa là gì?",
           "options": [
-            "phân bổ nguồn lực",
-            "đánh giá rủi ro",
-            "an sinh xã hội"
+            "chắc chắn; an toàn",
+            "ghi nhớ; nhớ",
+            "làm ơn; xin phép"
           ],
           "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 风险评估.",
+          "prompt": "“牢记” có nghĩa là gì?",
           "options": [
-            "an sinh xã hội",
-            "đánh giá rủi ro",
-            "cơ cấu dân số"
+            "ghi nhớ; nhớ",
+            "chắc chắn; an toàn",
+            "làm ơn; xin phép"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Pinyin nào đúng với 社会保障?",
+          "prompt": "“劳驾” có nghĩa là gì?",
           "options": [
-            "zīyuán pèizhì",
-            "shèhuì bǎozhàng",
-            "rénkǒu jiégòu"
+            "làm ơn; xin phép",
+            "chắc chắn; an toàn",
+            "ghi nhớ; nhớ"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 人口结构.",
+          "prompt": "“牢牢” có nghĩa là gì?",
           "options": [
-            "cơ cấu dân số",
-            "đánh giá rủi ro",
-            "phân bổ nguồn lực"
+            "một cách chắc chắn; một cách an toàn",
+            "chắc chắn; an toàn",
+            "ghi nhớ; nhớ"
           ],
           "answerIndex": 0
         }
@@ -177,87 +387,192 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
     },
     {
       "id": "zh-hsk8-03",
       "level": 8,
       "script": "Hans",
-      "titleVi": "Công nghệ và chuyển đổi",
-      "introduction": "Bài học nâng cao HSK 8: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề công nghệ và chuyển đổi. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "titleVi": "Từ vựng nâng cao · Nhóm P",
+      "introduction": "Bộ từ vựng thuộc dải HSK 7–9 nâng cao. MINAMI chia nội dung thành các chặng học nội bộ để dễ ôn tập; đề cương HSK 3.0 chính thức gộp cấp 7–9 thành một dải chung. Pinyin đối chiếu danh sách đề cương; nghĩa tiếng Việt đối chiếu CVDICT theo đúng cách đọc. Phần ngữ pháp, mẫu câu và diễn giải vẫn cần rà soát biên tập trước khi đánh dấu xác minh.",
       "grammarNotes": [
-        "随着……，……：cùng với… thì…",
-        "鉴于……：xét thấy…",
-        "无论……还是……，都……：dù… hay… đều…"
+        "无须：Không cần; không nhất thiết phải làm.",
+        "必定：Nhất định; chắc chắn sẽ xảy ra.",
+        "不妨：Không ngại; có thể thử hoặc cứ làm xem sao."
       ],
       "vocabulary": [
         {
-          "hanzi": "技术创新",
-          "pinyin": "jìshù chuàngxīn",
-          "meaningVi": "đổi mới công nghệ"
+          "hanzi": "平行",
+          "pinyin": "píngxíng",
+          "meaningVi": "song song; cùng cấp; đồng thời"
         },
         {
-          "hanzi": "政策制定",
-          "pinyin": "zhèngcè zhìdìng",
-          "meaningVi": "hoạch định chính sách"
+          "hanzi": "平庸",
+          "pinyin": "píngyōng",
+          "meaningVi": "tầm thường; không nổi bật; bình thường"
         },
         {
-          "hanzi": "利益相关者",
-          "pinyin": "lìyì xiāngguānzhě",
-          "meaningVi": "các bên liên quan"
+          "hanzi": "平原",
+          "pinyin": "píngyuán",
+          "meaningVi": "cánh đồng; đồng bằng"
         },
         {
-          "hanzi": "国际合作",
-          "pinyin": "guójì hézuò",
-          "meaningVi": "hợp tác quốc tế"
+          "hanzi": "屏障",
+          "pinyin": "píngzhàng",
+          "meaningVi": "rào cản"
+        },
+        {
+          "hanzi": "凭证",
+          "pinyin": "píngzhèng",
+          "meaningVi": "bằng chứng; chứng chỉ; biên lai"
+        },
+        {
+          "hanzi": "颇",
+          "pinyin": "pō",
+          "meaningVi": "khá; tương đối; đáng kể"
+        },
+        {
+          "hanzi": "泼冷水",
+          "pinyin": "pō lěngshuǐ",
+          "meaningVi": "dội gáo nước lạnh; (nghĩa bóng) làm giảm hứng thú của ai đó"
+        },
+        {
+          "hanzi": "破案",
+          "pinyin": "pò’àn",
+          "meaningVi": "phá án; bàn cũ tồi tàn"
+        },
+        {
+          "hanzi": "迫不及待",
+          "pinyin": "pòbùjídài",
+          "meaningVi": "nóng lòng (thành ngữ); vội vàng; không thể chờ đợi được"
+        },
+        {
+          "hanzi": "破除",
+          "pinyin": "pòchú",
+          "meaningVi": "loại bỏ; xóa bỏ; thoát khỏi"
+        },
+        {
+          "hanzi": "迫害",
+          "pinyin": "pòhài",
+          "meaningVi": "bức hại; ngược đãi"
+        },
+        {
+          "hanzi": "破解",
+          "pinyin": "pòjiě",
+          "meaningVi": "phá vỡ (một ràng buộc, hạn chế, v.v.); giải thích; khám phá"
+        },
+        {
+          "hanzi": "破旧",
+          "pinyin": "pòjiù",
+          "meaningVi": "tồi tàn"
+        },
+        {
+          "hanzi": "破例",
+          "pinyin": "pòlì",
+          "meaningVi": "phá lệ"
+        },
+        {
+          "hanzi": "魄力",
+          "pinyin": "pòlì",
+          "meaningVi": "can đảm; táo bạo; sự quyết đoán"
+        },
+        {
+          "hanzi": "破裂",
+          "pinyin": "pòliè",
+          "meaningVi": "vỡ; rạn nứt; (mối quan hệ, v.v.) đổ vỡ"
+        },
+        {
+          "hanzi": "破灭",
+          "pinyin": "pòmiè",
+          "meaningVi": "bị tan vỡ; bị tiêu hủy (hy vọng, ảo tưởng v.v.)"
+        },
+        {
+          "hanzi": "迫使",
+          "pinyin": "pòshǐ",
+          "meaningVi": "buộc phải; ép buộc"
+        },
+        {
+          "hanzi": "破碎",
+          "pinyin": "pòsuì",
+          "meaningVi": "đập vỡ thành mảnh; vỡ tan"
+        },
+        {
+          "hanzi": "扑克",
+          "pinyin": "pūkè",
+          "meaningVi": "bài poker (từ mượn); bài tú lơ khơ"
+        },
+        {
+          "hanzi": "铺路",
+          "pinyin": "pūlù",
+          "meaningVi": "lát (bằng đá lát); làm đường; (nghĩa bóng) đặt nền móng (cho việc gì)"
+        },
+        {
+          "hanzi": "扑面而来",
+          "pinyin": "pūmiàn’érlái",
+          "meaningVi": "nghĩa đen, cái gì đó đập vào mặt; trực tiếp vào mặt; gây ấn tượng mạnh"
+        },
+        {
+          "hanzi": "谱",
+          "pinyin": "pǔ",
+          "meaningVi": "biểu đồ; danh sách; bảng"
+        },
+        {
+          "hanzi": "朴实",
+          "pinyin": "pǔshí",
+          "meaningVi": "mộc mạc; giản dị; chân thật"
+        },
+        {
+          "hanzi": "瀑布",
+          "pinyin": "pùbù",
+          "meaningVi": "thác nước"
         }
       ],
       "examples": [
         {
-          "hanzi": "可持续发展需要政府、企业和社会共同参与。",
-          "pinyin": "Kě chíxù fāzhǎn xūyào zhèngfǔ, qǐyè hé shèhuì gòngtóng cānyù.",
-          "meaningVi": "Phát triển bền vững cần sự tham gia chung của chính phủ, doanh nghiệp và xã hội."
+          "hanzi": "团队必须先破除旧观念，才能突破眼前的技术屏障。",
+          "pinyin": "Tuánduì bìxū xiān pòchú jiù guānniàn, cáinéng tūpò yǎnqián de jìshù píngzhàng.",
+          "meaningVi": "Nhóm phải phá bỏ quan niệm cũ trước thì mới có thể vượt qua rào cản kỹ thuật trước mắt."
         },
         {
-          "hanzi": "政策制定应充分考虑不同群体的利益。",
-          "pinyin": "Zhèngcè zhìdìng yīng chōngfèn kǎolǜ bùtóng qúntǐ de lìyì.",
-          "meaningVi": "Việc hoạch định chính sách cần cân nhắc đầy đủ lợi ích của các nhóm khác nhau."
+          "hanzi": "市场的剧烈变化迫使企业拿出魄力，为未来的转型铺路。",
+          "pinyin": "Shìchǎng de jùliè biànhuà pòshǐ qǐyè náchū pòlì, wèi wèilái de zhuǎnxíng pūlù.",
+          "meaningVi": "Những biến động mạnh của thị trường buộc doanh nghiệp phải thể hiện bản lĩnh và sự quyết đoán, mở đường cho quá trình chuyển đổi trong tương lai."
         }
       ],
       "exercises": [
         {
-          "prompt": "技术创新 có nghĩa là gì?",
+          "prompt": "“平行” có nghĩa là gì?",
           "options": [
-            "đổi mới công nghệ",
-            "hoạch định chính sách",
-            "các bên liên quan"
+            "song song; cùng cấp; đồng thời",
+            "tầm thường; không nổi bật; bình thường",
+            "cánh đồng; đồng bằng"
           ],
           "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 政策制定.",
+          "prompt": "“平庸” có nghĩa là gì?",
           "options": [
-            "các bên liên quan",
-            "hoạch định chính sách",
-            "hợp tác quốc tế"
+            "tầm thường; không nổi bật; bình thường",
+            "song song; cùng cấp; đồng thời",
+            "cánh đồng; đồng bằng"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Pinyin nào đúng với 利益相关者?",
+          "prompt": "“平原” có nghĩa là gì?",
           "options": [
-            "jìshù chuàngxīn",
-            "lìyì xiāngguānzhě",
-            "guójì hézuò"
+            "cánh đồng; đồng bằng",
+            "song song; cùng cấp; đồng thời",
+            "tầm thường; không nổi bật; bình thường"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 国际合作.",
+          "prompt": "“屏障” có nghĩa là gì?",
           "options": [
-            "hợp tác quốc tế",
-            "hoạch định chính sách",
-            "đổi mới công nghệ"
+            "rào cản",
+            "song song; cùng cấp; đồng thời",
+            "tầm thường; không nổi bật; bình thường"
           ],
           "answerIndex": 0
         }
@@ -265,7 +580,7 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
     }
   ]
 }

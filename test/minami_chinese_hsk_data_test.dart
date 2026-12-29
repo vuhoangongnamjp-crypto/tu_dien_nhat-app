@@ -152,6 +152,25 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+
+  for (final level in [7, 8, 9]) {
+    test('HSK $level advanced band has three MINAMI study groups with 25 words', () async {
+      final records = await MinamiChineseHskLoader.loadLevel(level);
+      expect(records, hasLength(3));
+      expect(records.map((e) => e['id']).toSet(), hasLength(3));
+      for (final record in records) {
+        expect(record['script'], 'Hans');
+        expect(record['level'], level);
+        expect((record['vocabulary'] as List), hasLength(25));
+        expect((record['grammarNotes'] as List).length, inInclusiveRange(3, 5));
+        expect((record['examples'] as List).length, greaterThanOrEqualTo(2));
+        expect((record['exercises'] as List).length, greaterThanOrEqualTo(4));
+        expect(record['verified'], isFalse);
+        expect(record['needs_review'], isTrue);
+      }
+    });
+  }
+
   test('loader rejects mismatched metadata', () async {
     final bundle = _FakeBundle('{"level":2,"script":"Hans","lessons":[]}');
     await expectLater(

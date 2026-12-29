@@ -60,7 +60,11 @@
           "hanzi": "挨",
           "pinyin": "āi",
           "dictionary_pinyin": "ai1",
-          "meaningVi": "theo thứ tự; theo trình tự"
+          "meaningVi": "theo thứ tự; theo trình tự; gần; kế cận",
+          "dictionary_glosses": [
+            "theo thứ tự; theo trình tự",
+            "gần; kế cận"
+          ]
         },
         {
           "source_id": 5402,
@@ -68,7 +72,10 @@
           "hanzi": "挨家挨户",
           "pinyin": "āijiā-āihù",
           "dictionary_pinyin": "ai1 jia1 ai1 hu4",
-          "meaningVi": "đi từng nhà một"
+          "meaningVi": "đi từng nhà một",
+          "dictionary_glosses": [
+            "đi từng nhà một"
+          ]
         },
         {
           "source_id": 5403,
@@ -76,7 +83,12 @@
           "hanzi": "哀求",
           "pinyin": "āiqiú",
           "dictionary_pinyin": "ai1 qiu2",
-          "meaningVi": "cầu xin"
+          "meaningVi": "cầu xin; năn nỉ; van xin",
+          "dictionary_glosses": [
+            "cầu xin",
+            "năn nỉ",
+            "van xin"
+          ]
         },
         {
           "source_id": 5405,
@@ -84,7 +96,12 @@
           "hanzi": "癌",
           "pinyin": "ái",
           "dictionary_pinyin": "ai2",
-          "meaningVi": "ung thư"
+          "meaningVi": "ung thư; bệnh ung thư; cũng đọc là [yan2]",
+          "dictionary_glosses": [
+            "ung thư",
+            "bệnh ung thư",
+            "cũng đọc là [yan2]"
+          ]
         },
         {
           "source_id": 5406,
@@ -92,7 +109,10 @@
           "hanzi": "癌症",
           "pinyin": "áizhèng",
           "dictionary_pinyin": "ai2 zheng4",
-          "meaningVi": "ung thư"
+          "meaningVi": "ung thư",
+          "dictionary_glosses": [
+            "ung thư"
+          ]
         },
         {
           "source_id": 5408,
@@ -100,7 +120,10 @@
           "hanzi": "爱戴",
           "pinyin": "àidài",
           "dictionary_pinyin": "ai4 dai4",
-          "meaningVi": "yêu thương và tôn trọng"
+          "meaningVi": "yêu thương và tôn trọng",
+          "dictionary_glosses": [
+            "yêu thương và tôn trọng"
+          ]
         },
         {
           "source_id": 5409,
@@ -108,7 +131,12 @@
           "hanzi": "暧昧",
           "pinyin": "àimèi",
           "dictionary_pinyin": "ai4 mei4",
-          "meaningVi": "mơ hồ"
+          "meaningVi": "mơ hồ; không rõ ràng; lập lờ",
+          "dictionary_glosses": [
+            "mơ hồ",
+            "không rõ ràng",
+            "lập lờ"
+          ]
         },
         {
           "source_id": 5410,
@@ -116,7 +144,11 @@
           "hanzi": "爱慕",
           "pinyin": "àimù",
           "dictionary_pinyin": "ai4 mu4",
-          "meaningVi": "ngưỡng mộ"
+          "meaningVi": "ngưỡng mộ; khâm phục",
+          "dictionary_glosses": [
+            "ngưỡng mộ",
+            "khâm phục"
+          ]
         },
         {
           "source_id": 5411,
@@ -124,7 +156,11 @@
           "hanzi": "碍事",
           "pinyin": "àishì",
           "dictionary_pinyin": "ai4 shi4",
-          "meaningVi": "gây cản trở; là trở ngại"
+          "meaningVi": "gây cản trở; là trở ngại; (thường ở dạng phủ định) quan trọng; ảnh hưởng",
+          "dictionary_glosses": [
+            "gây cản trở; là trở ngại",
+            "(thường ở dạng phủ định) quan trọng; ảnh hưởng"
+          ]
         },
         {
           "source_id": 5412,
@@ -132,7 +168,12 @@
           "hanzi": "爱惜",
           "pinyin": "àixī",
           "dictionary_pinyin": "ai4 xi1",
-          "meaningVi": "trân trọng"
+          "meaningVi": "trân trọng; quý trọng; sử dụng tiết kiệm",
+          "dictionary_glosses": [
+            "trân trọng",
+            "quý trọng",
+            "sử dụng tiết kiệm"
+          ]
         },
         {
           "source_id": 5413,
@@ -140,7 +181,10 @@
           "hanzi": "艾滋病",
           "pinyin": "àizībìng",
           "dictionary_pinyin": "ai4 zi1 bing4",
-          "meaningVi": "AIDS (từ mượn)"
+          "meaningVi": "AIDS (từ mượn)",
+          "dictionary_glosses": [
+            "AIDS (từ mượn)"
+          ]
         },
         {
           "source_id": 5414,
@@ -148,7 +192,12 @@
           "hanzi": "安定",
           "pinyin": "āndìng",
           "dictionary_pinyin": "an1 ding4",
-          "meaningVi": "ổn định; bình tĩnh; định cư"
+          "meaningVi": "ổn định; bình tĩnh; định cư; làm cho ổn định; Valium; diazepam",
+          "dictionary_glosses": [
+            "ổn định; bình tĩnh; định cư",
+            "làm cho ổn định",
+            "Valium; diazepam"
+          ]
         },
         {
           "source_id": 5415,
@@ -156,7 +205,12 @@
           "hanzi": "安抚",
           "pinyin": "ānfǔ",
           "dictionary_pinyin": "an1 fu3",
-          "meaningVi": "xoa dịu"
+          "meaningVi": "xoa dịu; dẹp yên; an ủi",
+          "dictionary_glosses": [
+            "xoa dịu",
+            "dẹp yên",
+            "an ủi"
+          ]
         },
         {
           "source_id": 5416,
@@ -164,7 +218,11 @@
           "hanzi": "安眠药",
           "pinyin": "ānmiányào",
           "dictionary_pinyin": "an1 mian2 yao4",
-          "meaningVi": "thuốc ngủ"
+          "meaningVi": "thuốc ngủ; LT:粒[li4]",
+          "dictionary_glosses": [
+            "thuốc ngủ",
+            "LT:粒[li4]"
+          ]
         },
         {
           "source_id": 5417,
@@ -172,7 +230,12 @@
           "hanzi": "安宁",
           "pinyin": "ānníng",
           "dictionary_pinyin": "an1 ning2",
-          "meaningVi": "yên bình"
+          "meaningVi": "yên bình; yên tĩnh; điềm tĩnh",
+          "dictionary_glosses": [
+            "yên bình",
+            "yên tĩnh",
+            "điềm tĩnh"
+          ]
         },
         {
           "source_id": 5418,
@@ -180,7 +243,10 @@
           "hanzi": "安稳",
           "pinyin": "ānwěn",
           "dictionary_pinyin": "an1 wen3",
-          "meaningVi": "vững vàng; ổn định; điềm tĩnh; bình tĩnh; (giấc ngủ) ngon; (quá trình chuyển đổi) suôn sẻ"
+          "meaningVi": "vững vàng; ổn định; điềm tĩnh; bình tĩnh; (giấc ngủ) ngon; (quá trình chuyển đổi) suôn sẻ",
+          "dictionary_glosses": [
+            "vững vàng; ổn định; điềm tĩnh; bình tĩnh; (giấc ngủ) ngon; (quá trình chuyển đổi) suôn sẻ"
+          ]
         },
         {
           "source_id": 5419,
@@ -188,7 +254,10 @@
           "hanzi": "安详",
           "pinyin": "ānxiáng",
           "dictionary_pinyin": "an1 xiang2",
-          "meaningVi": "bình thản"
+          "meaningVi": "bình thản",
+          "dictionary_glosses": [
+            "bình thản"
+          ]
         },
         {
           "source_id": 5420,
@@ -196,7 +265,12 @@
           "hanzi": "安心",
           "pinyin": "ānxīn",
           "dictionary_pinyin": "an1 xin1",
-          "meaningVi": "an tâm"
+          "meaningVi": "an tâm; cảm thấy nhẹ nhõm; yên lòng",
+          "dictionary_glosses": [
+            "an tâm",
+            "cảm thấy nhẹ nhõm",
+            "yên lòng"
+          ]
         },
         {
           "source_id": 5421,
@@ -204,7 +278,11 @@
           "hanzi": "安逸",
           "pinyin": "ānyì",
           "dictionary_pinyin": "an1 yi4",
-          "meaningVi": "dễ chịu và thoải mái"
+          "meaningVi": "dễ chịu và thoải mái; dễ dàng",
+          "dictionary_glosses": [
+            "dễ chịu và thoải mái",
+            "dễ dàng"
+          ]
         },
         {
           "source_id": 5422,
@@ -212,7 +290,12 @@
           "hanzi": "安置",
           "pinyin": "ānzhì",
           "dictionary_pinyin": "an1 zhi4",
-          "meaningVi": "tìm chỗ cho"
+          "meaningVi": "tìm chỗ cho; giúp ổn định; sắp xếp cho",
+          "dictionary_glosses": [
+            "tìm chỗ cho",
+            "giúp ổn định",
+            "sắp xếp cho"
+          ]
         },
         {
           "source_id": 5424,
@@ -220,7 +303,12 @@
           "hanzi": "案件",
           "pinyin": "ànjiàn",
           "dictionary_pinyin": "an4 jian4",
-          "meaningVi": "vụ án"
+          "meaningVi": "vụ án; trường hợp; LT:宗[zong1],樁|桩[zhuang1],起[qi3]",
+          "dictionary_glosses": [
+            "vụ án",
+            "trường hợp",
+            "LT:宗[zong1],樁|桩[zhuang1],起[qi3]"
+          ]
         },
         {
           "source_id": 5425,
@@ -228,7 +316,10 @@
           "hanzi": "按理",
           "pinyin": "ànlǐ",
           "dictionary_pinyin": "an4 li3",
-          "meaningVi": "theo lý; thông thường; bình thường"
+          "meaningVi": "theo lý; thông thường; bình thường",
+          "dictionary_glosses": [
+            "theo lý; thông thường; bình thường"
+          ]
         },
         {
           "source_id": 5426,
@@ -236,7 +327,10 @@
           "hanzi": "按钮",
           "pinyin": "ànniǔ",
           "dictionary_pinyin": "an4 niu3",
-          "meaningVi": "nút bấm"
+          "meaningVi": "nút bấm",
+          "dictionary_glosses": [
+            "nút bấm"
+          ]
         },
         {
           "source_id": 5427,
@@ -244,7 +338,10 @@
           "hanzi": "按说",
           "pinyin": "ànshuō",
           "dictionary_pinyin": "an4 shuo1",
-          "meaningVi": "theo lẽ thường; thông thường; bình thường"
+          "meaningVi": "theo lẽ thường; thông thường; bình thường",
+          "dictionary_glosses": [
+            "theo lẽ thường; thông thường; bình thường"
+          ]
         },
         {
           "source_id": 5428,
@@ -252,7 +349,12 @@
           "hanzi": "暗中",
           "pinyin": "ànzhōng",
           "dictionary_pinyin": "an4 zhong1",
-          "meaningVi": "trong bóng tối"
+          "meaningVi": "trong bóng tối; bí mật; lén lút",
+          "dictionary_glosses": [
+            "trong bóng tối",
+            "bí mật",
+            "lén lút"
+          ]
         }
       ],
       "grammar": [
@@ -287,7 +389,10 @@
           "hanzi": "传单",
           "pinyin": "chuándān",
           "dictionary_pinyin": "chuan2 dan1",
-          "meaningVi": "tờ rơi; tờ quảng cáo; tờ gấp"
+          "meaningVi": "tờ rơi; tờ quảng cáo; tờ gấp",
+          "dictionary_glosses": [
+            "tờ rơi; tờ quảng cáo; tờ gấp"
+          ]
         },
         {
           "source_id": 6024,
@@ -295,7 +400,10 @@
           "hanzi": "传媒",
           "pinyin": "chuánméi",
           "dictionary_pinyin": "chuan2 mei2",
-          "meaningVi": "truyền thông"
+          "meaningVi": "truyền thông",
+          "dictionary_glosses": [
+            "truyền thông"
+          ]
         },
         {
           "source_id": 6025,
@@ -303,7 +411,12 @@
           "hanzi": "传奇",
           "pinyin": "chuánqí",
           "dictionary_pinyin": "chuan2 qi2",
-          "meaningVi": "huyền thoại"
+          "meaningVi": "huyền thoại; câu chuyện truyền kỳ; lãng mạn",
+          "dictionary_glosses": [
+            "huyền thoại",
+            "câu chuyện truyền kỳ",
+            "lãng mạn"
+          ]
         },
         {
           "source_id": 6026,
@@ -311,7 +424,12 @@
           "hanzi": "传人",
           "pinyin": "chuánrén",
           "dictionary_pinyin": "chuan2 ren2",
-          "meaningVi": "truyền dạy"
+          "meaningVi": "truyền dạy; truyền đạt; đệ tử",
+          "dictionary_glosses": [
+            "truyền dạy",
+            "truyền đạt",
+            "đệ tử"
+          ]
         },
         {
           "source_id": 6027,
@@ -319,7 +437,10 @@
           "hanzi": "传闻",
           "pinyin": "chuánwén",
           "dictionary_pinyin": "chuan2 wen2",
-          "meaningVi": "tin đồn"
+          "meaningVi": "tin đồn",
+          "dictionary_glosses": [
+            "tin đồn"
+          ]
         },
         {
           "source_id": 6028,
@@ -327,7 +448,11 @@
           "hanzi": "传言",
           "pinyin": "chuányán",
           "dictionary_pinyin": "chuan2 yan2",
-          "meaningVi": "tin đồn"
+          "meaningVi": "tin đồn; nghe nói",
+          "dictionary_glosses": [
+            "tin đồn",
+            "nghe nói"
+          ]
         },
         {
           "source_id": 6029,
@@ -335,7 +460,12 @@
           "hanzi": "喘",
           "pinyin": "chuǎn",
           "dictionary_pinyin": "chuan3",
-          "meaningVi": "thở dốc"
+          "meaningVi": "thở dốc; thở hổn hển; hen suyễn",
+          "dictionary_glosses": [
+            "thở dốc",
+            "thở hổn hển",
+            "hen suyễn"
+          ]
         },
         {
           "source_id": 6030,
@@ -343,7 +473,11 @@
           "hanzi": "喘息",
           "pinyin": "chuǎnxī",
           "dictionary_pinyin": "chuan3 xi1",
-          "meaningVi": "thở hổn hển"
+          "meaningVi": "thở hổn hển; nghỉ lấy hơi",
+          "dictionary_glosses": [
+            "thở hổn hển",
+            "nghỉ lấy hơi"
+          ]
         },
         {
           "source_id": 6031,
@@ -351,7 +485,12 @@
           "hanzi": "串门",
           "pinyin": "chuànmén",
           "dictionary_pinyin": "chuan4 men2",
-          "meaningVi": "ghé thăm"
+          "meaningVi": "ghé thăm; ghé qua; thăm nhà ai đó",
+          "dictionary_glosses": [
+            "ghé thăm",
+            "ghé qua",
+            "thăm nhà ai đó"
+          ]
         },
         {
           "source_id": 6032,
@@ -359,7 +498,10 @@
           "hanzi": "窗帘",
           "pinyin": "chuānglián",
           "dictionary_pinyin": "chuang1 lian2",
-          "meaningVi": "rèm cửa sổ"
+          "meaningVi": "rèm cửa sổ",
+          "dictionary_glosses": [
+            "rèm cửa sổ"
+          ]
         },
         {
           "source_id": 6033,
@@ -367,7 +509,10 @@
           "hanzi": "创伤",
           "pinyin": "chuāngshāng",
           "dictionary_pinyin": "chuang1 shang1",
-          "meaningVi": "vết thương; chấn thương; tổn thương"
+          "meaningVi": "vết thương; chấn thương; tổn thương",
+          "dictionary_glosses": [
+            "vết thương; chấn thương; tổn thương"
+          ]
         },
         {
           "source_id": 6034,
@@ -375,7 +520,12 @@
           "hanzi": "床位",
           "pinyin": "chuángwèi",
           "dictionary_pinyin": "chuang2 wei4",
-          "meaningVi": "giường (trong bệnh viện, khách sạn, tàu hoả, v.v.)"
+          "meaningVi": "giường (trong bệnh viện, khách sạn, tàu hoả, v.v.); giường nằm; giường tầng",
+          "dictionary_glosses": [
+            "giường (trong bệnh viện, khách sạn, tàu hoả, v.v.)",
+            "giường nằm",
+            "giường tầng"
+          ]
         },
         {
           "source_id": 6035,
@@ -383,7 +533,10 @@
           "hanzi": "创",
           "pinyin": "chuàng",
           "dictionary_pinyin": "chuang4",
-          "meaningVi": "khởi xướng; tạo ra; đạt được (điều gì đó lần đầu tiên)"
+          "meaningVi": "khởi xướng; tạo ra; đạt được (điều gì đó lần đầu tiên)",
+          "dictionary_glosses": [
+            "khởi xướng; tạo ra; đạt được (điều gì đó lần đầu tiên)"
+          ]
         },
         {
           "source_id": 6036,
@@ -391,7 +544,10 @@
           "hanzi": "创始人",
           "pinyin": "chuàngshǐrén",
           "dictionary_pinyin": "chuang4 shi3 ren2",
-          "meaningVi": "người sáng lập; nhà sáng lập; người khởi xướng"
+          "meaningVi": "người sáng lập; nhà sáng lập; người khởi xướng",
+          "dictionary_glosses": [
+            "người sáng lập; nhà sáng lập; người khởi xướng"
+          ]
         },
         {
           "source_id": 6037,
@@ -399,7 +555,12 @@
           "hanzi": "吹牛",
           "pinyin": "chuīniú",
           "dictionary_pinyin": "chui1 niu2",
-          "meaningVi": "nói khoác"
+          "meaningVi": "nói khoác; nói phét; tán gẫu (phương ngữ)",
+          "dictionary_glosses": [
+            "nói khoác",
+            "nói phét",
+            "tán gẫu (phương ngữ)"
+          ]
         },
         {
           "source_id": 6038,
@@ -407,7 +568,12 @@
           "hanzi": "吹捧",
           "pinyin": "chuīpěng",
           "dictionary_pinyin": "chui1 peng3",
-          "meaningVi": "tâng bốc"
+          "meaningVi": "tâng bốc; khen ngợi thành tích của ai đó; sự nịnh hót",
+          "dictionary_glosses": [
+            "tâng bốc",
+            "khen ngợi thành tích của ai đó",
+            "sự nịnh hót"
+          ]
         },
         {
           "source_id": 6039,
@@ -415,7 +581,10 @@
           "hanzi": "炊烟",
           "pinyin": "chuīyān",
           "dictionary_pinyin": "chui1 yan1",
-          "meaningVi": "khói bốc lên từ bếp"
+          "meaningVi": "khói bốc lên từ bếp",
+          "dictionary_glosses": [
+            "khói bốc lên từ bếp"
+          ]
         },
         {
           "source_id": 6040,
@@ -423,7 +592,12 @@
           "hanzi": "垂",
           "pinyin": "chuí",
           "dictionary_pinyin": "chui2",
-          "meaningVi": "treo (xuống)"
+          "meaningVi": "treo (xuống); rủ; lủng lẳng",
+          "dictionary_glosses": [
+            "treo (xuống)",
+            "rủ",
+            "lủng lẳng"
+          ]
         },
         {
           "source_id": 6041,
@@ -431,7 +605,10 @@
           "hanzi": "捶",
           "pinyin": "chuí",
           "dictionary_pinyin": "chui2",
-          "meaningVi": "đánh (bằng gậy hoặc nắm đấm); đấm; giã"
+          "meaningVi": "đánh (bằng gậy hoặc nắm đấm); đấm; giã",
+          "dictionary_glosses": [
+            "đánh (bằng gậy hoặc nắm đấm); đấm; giã"
+          ]
         },
         {
           "source_id": 6042,
@@ -439,7 +616,12 @@
           "hanzi": "锤",
           "pinyin": "chuí",
           "dictionary_pinyin": "chui2",
-          "meaningVi": "búa"
+          "meaningVi": "búa; rèn thành hình; cái quả cân (ví dụ: của cân đòn hoặc cân bàn)",
+          "dictionary_glosses": [
+            "búa",
+            "rèn thành hình",
+            "cái quả cân (ví dụ: của cân đòn hoặc cân bàn)"
+          ]
         },
         {
           "source_id": 6043,
@@ -447,7 +629,11 @@
           "hanzi": "垂头丧气",
           "pinyin": "chuítóu-sàngqì",
           "dictionary_pinyin": "chui2 tou2 sang4 qi4",
-          "meaningVi": "cúi đầu ủ rũ (thành ngữ); chán nản"
+          "meaningVi": "cúi đầu ủ rũ (thành ngữ); chán nản; mất tinh thần",
+          "dictionary_glosses": [
+            "cúi đầu ủ rũ (thành ngữ); chán nản",
+            "mất tinh thần"
+          ]
         },
         {
           "source_id": 6044,
@@ -455,7 +641,12 @@
           "hanzi": "纯粹",
           "pinyin": "chúncuì",
           "dictionary_pinyin": "chun2 cui4",
-          "meaningVi": "thuần khiết"
+          "meaningVi": "thuần khiết; tinh khiết; hoàn toàn",
+          "dictionary_glosses": [
+            "thuần khiết",
+            "tinh khiết",
+            "hoàn toàn"
+          ]
         },
         {
           "source_id": 6045,
@@ -463,7 +654,11 @@
           "hanzi": "醇厚",
           "pinyin": "chúnhòu",
           "dictionary_pinyin": "chun2 hou4",
-          "meaningVi": "đậm đà và phong phú"
+          "meaningVi": "đậm đà và phong phú; đơn giản và tốt bụng",
+          "dictionary_glosses": [
+            "đậm đà và phong phú",
+            "đơn giản và tốt bụng"
+          ]
         },
         {
           "source_id": 6046,
@@ -471,7 +666,12 @@
           "hanzi": "纯洁",
           "pinyin": "chúnjié",
           "dictionary_pinyin": "chun2 jie2",
-          "meaningVi": "thuần khiết"
+          "meaningVi": "thuần khiết; trong sạch và liêm chính; làm cho tinh khiết",
+          "dictionary_glosses": [
+            "thuần khiết",
+            "trong sạch và liêm chính",
+            "làm cho tinh khiết"
+          ]
         },
         {
           "source_id": 6048,
@@ -479,7 +679,12 @@
           "hanzi": "淳朴",
           "pinyin": "chúnpǔ",
           "dictionary_pinyin": "chun2 pu3",
-          "meaningVi": "giản dị và thật thà"
+          "meaningVi": "giản dị và thật thà; chất phác; ngây thơ",
+          "dictionary_glosses": [
+            "giản dị và thật thà",
+            "chất phác",
+            "ngây thơ"
+          ]
         }
       ],
       "grammar": [
@@ -514,7 +719,10 @@
           "hanzi": "俯首",
           "pinyin": "fǔshǒu",
           "dictionary_pinyin": "fu3 shou3",
-          "meaningVi": "cúi đầu"
+          "meaningVi": "cúi đầu",
+          "dictionary_glosses": [
+            "cúi đầu"
+          ]
         },
         {
           "source_id": 6646,
@@ -522,7 +730,12 @@
           "hanzi": "腐朽",
           "pinyin": "fǔxiǔ",
           "dictionary_pinyin": "fu3 xiu3",
-          "meaningVi": "mục nát"
+          "meaningVi": "mục nát; suy tàn; suy đồi",
+          "dictionary_glosses": [
+            "mục nát",
+            "suy tàn",
+            "suy đồi"
+          ]
         },
         {
           "source_id": 6647,
@@ -530,7 +743,10 @@
           "hanzi": "抚恤",
           "pinyin": "fǔxù",
           "dictionary_pinyin": "fu3 xu4",
-          "meaningVi": "(của một tổ chức có trách nhiệm chăm sóc) hỗ trợ tài chính cho thân nhân của người đã qua đời hoặc bị thương nặng"
+          "meaningVi": "(của một tổ chức có trách nhiệm chăm sóc) hỗ trợ tài chính cho thân nhân của người đã qua đời hoặc bị thương nặng",
+          "dictionary_glosses": [
+            "(của một tổ chức có trách nhiệm chăm sóc) hỗ trợ tài chính cho thân nhân của người đã qua đời hoặc bị thương nặng"
+          ]
         },
         {
           "source_id": 6648,
@@ -538,7 +754,12 @@
           "hanzi": "抚养",
           "pinyin": "fǔyǎng",
           "dictionary_pinyin": "fu3 yang3",
-          "meaningVi": "nuôi dưỡng"
+          "meaningVi": "nuôi dưỡng; nuôi nấng; chăm sóc",
+          "dictionary_glosses": [
+            "nuôi dưỡng",
+            "nuôi nấng",
+            "chăm sóc"
+          ]
         },
         {
           "source_id": 6649,
@@ -546,7 +767,12 @@
           "hanzi": "斧子",
           "pinyin": "fǔzi",
           "dictionary_pinyin": "fu3 zi5",
-          "meaningVi": "cái rìu"
+          "meaningVi": "cái rìu; rìu nhỏ; LT:把[ba3]",
+          "dictionary_glosses": [
+            "cái rìu",
+            "rìu nhỏ",
+            "LT:把[ba3]"
+          ]
         },
         {
           "source_id": 6650,
@@ -554,7 +780,12 @@
           "hanzi": "负",
           "pinyin": "fù",
           "dictionary_pinyin": "fu4",
-          "meaningVi": "mang"
+          "meaningVi": "mang; cõng; quay lưng",
+          "dictionary_glosses": [
+            "mang",
+            "cõng",
+            "quay lưng"
+          ]
         },
         {
           "source_id": 6651,
@@ -562,7 +793,11 @@
           "hanzi": "附",
           "pinyin": "fù",
           "dictionary_pinyin": "fu4",
-          "meaningVi": "thêm; đính kèm"
+          "meaningVi": "thêm; đính kèm; gần; được đính kèm",
+          "dictionary_glosses": [
+            "thêm; đính kèm",
+            "gần; được đính kèm"
+          ]
         },
         {
           "source_id": 6652,
@@ -570,7 +805,12 @@
           "hanzi": "赴",
           "pinyin": "fù",
           "dictionary_pinyin": "fu4",
-          "meaningVi": "đi"
+          "meaningVi": "đi; thăm (ví dụ: nước khác); tham dự (tiệc, v.v.)",
+          "dictionary_glosses": [
+            "đi",
+            "thăm (ví dụ: nước khác)",
+            "tham dự (tiệc, v.v.)"
+          ]
         },
         {
           "source_id": 6653,
@@ -578,7 +818,11 @@
           "hanzi": "腹",
           "pinyin": "fù",
           "dictionary_pinyin": "fu4",
-          "meaningVi": "bụng"
+          "meaningVi": "bụng; dạ dày",
+          "dictionary_glosses": [
+            "bụng",
+            "dạ dày"
+          ]
         },
         {
           "source_id": 6654,
@@ -586,7 +830,12 @@
           "hanzi": "副本",
           "pinyin": "fùběn",
           "dictionary_pinyin": "fu4 ben3",
-          "meaningVi": "bản sao"
+          "meaningVi": "bản sao; bản trùng; bản chép lại",
+          "dictionary_glosses": [
+            "bản sao",
+            "bản trùng",
+            "bản chép lại"
+          ]
         },
         {
           "source_id": 6655,
@@ -594,7 +843,10 @@
           "hanzi": "复查",
           "pinyin": "fùchá",
           "dictionary_pinyin": "fu4 cha2",
-          "meaningVi": "kiểm tra lại; tái kiểm tra"
+          "meaningVi": "kiểm tra lại; tái kiểm tra",
+          "dictionary_glosses": [
+            "kiểm tra lại; tái kiểm tra"
+          ]
         },
         {
           "source_id": 6656,
@@ -602,7 +854,12 @@
           "hanzi": "附带",
           "pinyin": "fùdài",
           "dictionary_pinyin": "fu4 dai4",
-          "meaningVi": "bổ sung"
+          "meaningVi": "bổ sung; tình cờ; trong ngoặc",
+          "dictionary_glosses": [
+            "bổ sung",
+            "tình cờ",
+            "trong ngoặc"
+          ]
         },
         {
           "source_id": 6657,
@@ -610,7 +867,12 @@
           "hanzi": "复发",
           "pinyin": "fùfā",
           "dictionary_pinyin": "fu4 fa1",
-          "meaningVi": "tái phát (bệnh)"
+          "meaningVi": "tái phát (bệnh); tái xuất hiện; tái nghiện (trạng thái xấu trước đây)",
+          "dictionary_glosses": [
+            "tái phát (bệnh)",
+            "tái xuất hiện",
+            "tái nghiện (trạng thái xấu trước đây)"
+          ]
         },
         {
           "source_id": 6658,
@@ -618,7 +880,11 @@
           "hanzi": "富含",
           "pinyin": "fùhán",
           "dictionary_pinyin": "fu4 han2",
-          "meaningVi": "chứa đựng số lượng lớn"
+          "meaningVi": "chứa đựng số lượng lớn; giàu về",
+          "dictionary_glosses": [
+            "chứa đựng số lượng lớn",
+            "giàu về"
+          ]
         },
         {
           "source_id": 6659,
@@ -626,7 +892,10 @@
           "hanzi": "富豪",
           "pinyin": "fùháo",
           "dictionary_pinyin": "fu4 hao2",
-          "meaningVi": "người giàu có và quyền lực"
+          "meaningVi": "người giàu có và quyền lực",
+          "dictionary_glosses": [
+            "người giàu có và quyền lực"
+          ]
         },
         {
           "source_id": 6660,
@@ -634,7 +903,11 @@
           "hanzi": "复合",
           "pinyin": "fùhé",
           "dictionary_pinyin": "fu4 he2",
-          "meaningVi": "(về người từng mâu thuẫn) hòa giải"
+          "meaningVi": "(về người từng mâu thuẫn) hòa giải; (về cặp đôi) quay lại với nhau",
+          "dictionary_glosses": [
+            "(về người từng mâu thuẫn) hòa giải",
+            "(về cặp đôi) quay lại với nhau"
+          ]
         },
         {
           "source_id": 6661,
@@ -642,7 +915,12 @@
           "hanzi": "附和",
           "pinyin": "fùhè",
           "dictionary_pinyin": "fu4 he4",
-          "meaningVi": "đồng ý"
+          "meaningVi": "đồng ý; theo; phụ họa (điều ai đó nói)",
+          "dictionary_glosses": [
+            "đồng ý",
+            "theo",
+            "phụ họa (điều ai đó nói)"
+          ]
         },
         {
           "source_id": 6662,
@@ -650,7 +928,12 @@
           "hanzi": "复活",
           "pinyin": "fùhuó",
           "dictionary_pinyin": "fu4 huo2",
-          "meaningVi": "hồi sinh"
+          "meaningVi": "hồi sinh; (nghĩa đen và bóng) sống lại; (tôn giáo) sự phục sinh",
+          "dictionary_glosses": [
+            "hồi sinh",
+            "(nghĩa đen và bóng) sống lại",
+            "(tôn giáo) sự phục sinh"
+          ]
         },
         {
           "source_id": 6663,
@@ -658,7 +941,11 @@
           "hanzi": "附加",
           "pinyin": "fùjiā",
           "dictionary_pinyin": "fu4 jia1",
-          "meaningVi": "bổ sung"
+          "meaningVi": "bổ sung; phụ lục",
+          "dictionary_glosses": [
+            "bổ sung",
+            "phụ lục"
+          ]
         },
         {
           "source_id": 6664,
@@ -666,7 +953,10 @@
           "hanzi": "富强",
           "pinyin": "fùqiáng",
           "dictionary_pinyin": "fu4 qiang2",
-          "meaningVi": "giàu mạnh"
+          "meaningVi": "giàu mạnh",
+          "dictionary_glosses": [
+            "giàu mạnh"
+          ]
         },
         {
           "source_id": 6665,
@@ -674,7 +964,12 @@
           "hanzi": "附属",
           "pinyin": "fùshǔ",
           "dictionary_pinyin": "fu4 shu3",
-          "meaningVi": "công ty con"
+          "meaningVi": "công ty con; phụ trợ; đính kèm",
+          "dictionary_glosses": [
+            "công ty con",
+            "phụ trợ",
+            "đính kèm"
+          ]
         },
         {
           "source_id": 6666,
@@ -682,7 +977,12 @@
           "hanzi": "复苏",
           "pinyin": "fùsū",
           "dictionary_pinyin": "fu4 su1",
-          "meaningVi": "phục hồi (sức khỏe, kinh tế)"
+          "meaningVi": "phục hồi (sức khỏe, kinh tế); hồi sức; phục sinh",
+          "dictionary_glosses": [
+            "phục hồi (sức khỏe, kinh tế)",
+            "hồi sức",
+            "phục sinh"
+          ]
         },
         {
           "source_id": 6667,
@@ -690,7 +990,12 @@
           "hanzi": "富翁",
           "pinyin": "fùwēng",
           "dictionary_pinyin": "fu4 weng1",
-          "meaningVi": "người giàu"
+          "meaningVi": "người giàu; triệu phú; tỷ phú",
+          "dictionary_glosses": [
+            "người giàu",
+            "triệu phú",
+            "tỷ phú"
+          ]
         },
         {
           "source_id": 6668,
@@ -698,7 +1003,11 @@
           "hanzi": "腹泻",
           "pinyin": "fùxiè",
           "dictionary_pinyin": "fu4 xie4",
-          "meaningVi": "tiêu chảy"
+          "meaningVi": "tiêu chảy; bị tiêu chảy",
+          "dictionary_glosses": [
+            "tiêu chảy",
+            "bị tiêu chảy"
+          ]
         },
         {
           "source_id": 6669,
@@ -706,7 +1015,11 @@
           "hanzi": "复兴",
           "pinyin": "fùxīng",
           "dictionary_pinyin": "fu4 xing1",
-          "meaningVi": "phục hồi"
+          "meaningVi": "phục hồi; phục hưng",
+          "dictionary_glosses": [
+            "phục hồi",
+            "phục hưng"
+          ]
         }
       ],
       "grammar": [
@@ -741,7 +1054,12 @@
           "hanzi": "籍贯",
           "pinyin": "jíguàn",
           "dictionary_pinyin": "ji2 guan4",
-          "meaningVi": "nguyên quán"
+          "meaningVi": "nguyên quán; nơi tổ tiên; sinh quán được đăng ký",
+          "dictionary_glosses": [
+            "nguyên quán",
+            "nơi tổ tiên",
+            "sinh quán được đăng ký"
+          ]
         },
         {
           "source_id": 7268,
@@ -749,7 +1067,12 @@
           "hanzi": "集会",
           "pinyin": "jíhuì",
           "dictionary_pinyin": "ji2 hui4",
-          "meaningVi": "tập hợp"
+          "meaningVi": "tập hợp; hội họp; cuộc họp",
+          "dictionary_glosses": [
+            "tập hợp",
+            "hội họp",
+            "cuộc họp"
+          ]
         },
         {
           "source_id": 7269,
@@ -757,7 +1080,10 @@
           "hanzi": "急剧",
           "pinyin": "jíjù",
           "dictionary_pinyin": "ji2 ju4",
-          "meaningVi": "nhanh chóng; đột ngột"
+          "meaningVi": "nhanh chóng; đột ngột",
+          "dictionary_glosses": [
+            "nhanh chóng; đột ngột"
+          ]
         },
         {
           "source_id": 7270,
@@ -765,7 +1091,12 @@
           "hanzi": "即可",
           "pinyin": "jíkě",
           "dictionary_pinyin": "ji2 ke3",
-          "meaningVi": "tương đương với 就可以"
+          "meaningVi": "tương đương với 就可以; có thể làm gì đó ngay; có thể lập tức làm gì đó",
+          "dictionary_glosses": [
+            "tương đương với 就可以",
+            "có thể làm gì đó ngay",
+            "có thể lập tức làm gì đó"
+          ]
         },
         {
           "source_id": 7271,
@@ -773,7 +1104,12 @@
           "hanzi": "吉利",
           "pinyin": "jílì",
           "dictionary_pinyin": "ji2 li4",
-          "meaningVi": "cát tường"
+          "meaningVi": "cát tường; may mắn; thuận lợi",
+          "dictionary_glosses": [
+            "cát tường",
+            "may mắn",
+            "thuận lợi"
+          ]
         },
         {
           "source_id": 7272,
@@ -781,7 +1117,11 @@
           "hanzi": "极力",
           "pinyin": "jílì",
           "dictionary_pinyin": "ji2 li4",
-          "meaningVi": "nỗ lực hết sức"
+          "meaningVi": "nỗ lực hết sức; bằng mọi giá",
+          "dictionary_glosses": [
+            "nỗ lực hết sức",
+            "bằng mọi giá"
+          ]
         },
         {
           "source_id": 7273,
@@ -789,7 +1129,12 @@
           "hanzi": "急迫",
           "pinyin": "jípò",
           "dictionary_pinyin": "ji2 po4",
-          "meaningVi": "khẩn cấp"
+          "meaningVi": "khẩn cấp; cấp bách; bắt buộc",
+          "dictionary_glosses": [
+            "khẩn cấp",
+            "cấp bách",
+            "bắt buộc"
+          ]
         },
         {
           "source_id": 7274,
@@ -797,7 +1142,10 @@
           "hanzi": "汲取",
           "pinyin": "jíqǔ",
           "dictionary_pinyin": "ji2 qu3",
-          "meaningVi": "rút ra; lấy được; hấp thụ"
+          "meaningVi": "rút ra; lấy được; hấp thụ",
+          "dictionary_glosses": [
+            "rút ra; lấy được; hấp thụ"
+          ]
         },
         {
           "source_id": 7275,
@@ -805,7 +1153,11 @@
           "hanzi": "即日",
           "pinyin": "jírì",
           "dictionary_pinyin": "ji2 ri4",
-          "meaningVi": "ngày hôm đó hoặc ngày hôm ấy"
+          "meaningVi": "ngày hôm đó hoặc ngày hôm ấy; trong vài ngày tới",
+          "dictionary_glosses": [
+            "ngày hôm đó hoặc ngày hôm ấy",
+            "trong vài ngày tới"
+          ]
         },
         {
           "source_id": 7276,
@@ -813,7 +1165,10 @@
           "hanzi": "即时",
           "pinyin": "jíshí",
           "dictionary_pinyin": "ji2 shi2",
-          "meaningVi": "ngay lập tức"
+          "meaningVi": "ngay lập tức",
+          "dictionary_glosses": [
+            "ngay lập tức"
+          ]
         },
         {
           "source_id": 7277,
@@ -821,7 +1176,10 @@
           "hanzi": "集市",
           "pinyin": "jíshì",
           "dictionary_pinyin": "ji2 shi4",
-          "meaningVi": "chợ; hội chợ"
+          "meaningVi": "chợ; hội chợ",
+          "dictionary_glosses": [
+            "chợ; hội chợ"
+          ]
         },
         {
           "source_id": 7278,
@@ -829,7 +1187,11 @@
           "hanzi": "棘手",
           "pinyin": "jíshǒu",
           "dictionary_pinyin": "ji2 shou3",
-          "meaningVi": "nan giải (vấn đề)"
+          "meaningVi": "nan giải (vấn đề); khó xử",
+          "dictionary_glosses": [
+            "nan giải (vấn đề)",
+            "khó xử"
+          ]
         },
         {
           "source_id": 7279,
@@ -837,7 +1199,11 @@
           "hanzi": "集思广益",
           "pinyin": "jísī-guǎngyì",
           "dictionary_pinyin": "ji2 si1 guang3 yi4",
-          "meaningVi": "thu thập ý kiến sẽ có lợi ích rộng rãi (thành ngữ); tập hợp trí tuệ vì lợi ích chung"
+          "meaningVi": "thu thập ý kiến sẽ có lợi ích rộng rãi (thành ngữ); tập hợp trí tuệ vì lợi ích chung; lĩnh hội ý kiến rộng rãi",
+          "dictionary_glosses": [
+            "thu thập ý kiến sẽ có lợi ích rộng rãi (thành ngữ); tập hợp trí tuệ vì lợi ích chung",
+            "lĩnh hội ý kiến rộng rãi"
+          ]
         },
         {
           "source_id": 7280,
@@ -845,7 +1211,11 @@
           "hanzi": "吉他",
           "pinyin": "jítā",
           "dictionary_pinyin": "ji2 ta1",
-          "meaningVi": "đàn guitar (từ mượn)"
+          "meaningVi": "đàn guitar (từ mượn); LT:把[ba3]",
+          "dictionary_glosses": [
+            "đàn guitar (từ mượn)",
+            "LT:把[ba3]"
+          ]
         },
         {
           "source_id": 7281,
@@ -853,7 +1223,11 @@
           "hanzi": "极限",
           "pinyin": "jíxiàn",
           "dictionary_pinyin": "ji2 xian4",
-          "meaningVi": "giới hạn"
+          "meaningVi": "giới hạn; ranh giới cực đại",
+          "dictionary_glosses": [
+            "giới hạn",
+            "ranh giới cực đại"
+          ]
         },
         {
           "source_id": 7282,
@@ -861,7 +1235,10 @@
           "hanzi": "吉祥物",
           "pinyin": "jíxiángwù",
           "dictionary_pinyin": "ji2 xiang2 wu4",
-          "meaningVi": "linh vật"
+          "meaningVi": "linh vật",
+          "dictionary_glosses": [
+            "linh vật"
+          ]
         },
         {
           "source_id": 7283,
@@ -869,7 +1246,10 @@
           "hanzi": "急性",
           "pinyin": "jíxìng",
           "dictionary_pinyin": "ji2 xing4",
-          "meaningVi": "cấp tính"
+          "meaningVi": "cấp tính",
+          "dictionary_glosses": [
+            "cấp tính"
+          ]
         },
         {
           "source_id": 7284,
@@ -877,7 +1257,11 @@
           "hanzi": "急于",
           "pinyin": "jíyú",
           "dictionary_pinyin": "ji2 yu2",
-          "meaningVi": "nóng lòng"
+          "meaningVi": "nóng lòng; muốn nhanh chóng",
+          "dictionary_glosses": [
+            "nóng lòng",
+            "muốn nhanh chóng"
+          ]
         },
         {
           "source_id": 7285,
@@ -885,7 +1269,12 @@
           "hanzi": "急于求成",
           "pinyin": "jíyú-qiúchéng",
           "dictionary_pinyin": "ji2 yu2 qiu2 cheng2",
-          "meaningVi": "nóng vội đạt kết quả (thành ngữ); muốn thành công ngay lập tức"
+          "meaningVi": "nóng vội đạt kết quả (thành ngữ); muốn thành công ngay lập tức; nôn nóng kết quả; nóng vội",
+          "dictionary_glosses": [
+            "nóng vội đạt kết quả (thành ngữ); muốn thành công ngay lập tức",
+            "nôn nóng kết quả",
+            "nóng vội"
+          ]
         },
         {
           "source_id": 7286,
@@ -893,7 +1282,11 @@
           "hanzi": "急躁",
           "pinyin": "jízào",
           "dictionary_pinyin": "ji2 zao4",
-          "meaningVi": "cáu kỉnh; dễ cáu"
+          "meaningVi": "cáu kỉnh; dễ cáu; nóng nảy",
+          "dictionary_glosses": [
+            "cáu kỉnh; dễ cáu",
+            "nóng nảy"
+          ]
         },
         {
           "source_id": 7287,
@@ -901,7 +1294,10 @@
           "hanzi": "及早",
           "pinyin": "jízǎo",
           "dictionary_pinyin": "ji2 zao3",
-          "meaningVi": "càng sớm càng tốt; sớm nhất có thể"
+          "meaningVi": "càng sớm càng tốt; sớm nhất có thể",
+          "dictionary_glosses": [
+            "càng sớm càng tốt; sớm nhất có thể"
+          ]
         },
         {
           "source_id": 7288,
@@ -909,7 +1305,11 @@
           "hanzi": "急中生智",
           "pinyin": "jízhōng-shēngzhì",
           "dictionary_pinyin": "ji2 zhong1 sheng1 zhi4",
-          "meaningVi": "nhanh trí trong tình huống khẩn cấp"
+          "meaningVi": "nhanh trí trong tình huống khẩn cấp; có thể phản ứng một cách linh hoạt",
+          "dictionary_glosses": [
+            "nhanh trí trong tình huống khẩn cấp",
+            "có thể phản ứng một cách linh hoạt"
+          ]
         },
         {
           "source_id": 7289,
@@ -917,7 +1317,10 @@
           "hanzi": "集装箱",
           "pinyin": "jízhuāngxiāng",
           "dictionary_pinyin": "ji2 zhuang1 xiang1",
-          "meaningVi": "container (vận chuyển)"
+          "meaningVi": "container (vận chuyển)",
+          "dictionary_glosses": [
+            "container (vận chuyển)"
+          ]
         },
         {
           "source_id": 7290,
@@ -925,7 +1328,11 @@
           "hanzi": "集资",
           "pinyin": "jízī",
           "dictionary_pinyin": "ji2 zi1",
-          "meaningVi": "gây quỹ"
+          "meaningVi": "gây quỹ; tích lũy vốn",
+          "dictionary_glosses": [
+            "gây quỹ",
+            "tích lũy vốn"
+          ]
         },
         {
           "source_id": 7291,
@@ -933,7 +1340,12 @@
           "hanzi": "脊梁",
           "pinyin": "jǐliáng",
           "dictionary_pinyin": "ji3 liang2",
-          "meaningVi": "xương sống"
+          "meaningVi": "xương sống; cột sống; tiếng Đài Loan đọc là [ji3 liang5]",
+          "dictionary_glosses": [
+            "xương sống",
+            "cột sống",
+            "tiếng Đài Loan đọc là [ji3 liang5]"
+          ]
         }
       ],
       "grammar": [
@@ -968,7 +1380,11 @@
           "hanzi": "牢固",
           "pinyin": "láogù",
           "dictionary_pinyin": "lao2 gu4",
-          "meaningVi": "chắc chắn"
+          "meaningVi": "chắc chắn; an toàn",
+          "dictionary_glosses": [
+            "chắc chắn",
+            "an toàn"
+          ]
         },
         {
           "source_id": 7890,
@@ -976,7 +1392,11 @@
           "hanzi": "牢记",
           "pinyin": "láojì",
           "dictionary_pinyin": "lao2 ji4",
-          "meaningVi": "ghi nhớ"
+          "meaningVi": "ghi nhớ; nhớ",
+          "dictionary_glosses": [
+            "ghi nhớ",
+            "nhớ"
+          ]
         },
         {
           "source_id": 7891,
@@ -984,7 +1404,11 @@
           "hanzi": "劳驾",
           "pinyin": "láojià",
           "dictionary_pinyin": "lao2 jia4",
-          "meaningVi": "làm ơn"
+          "meaningVi": "làm ơn; xin phép",
+          "dictionary_glosses": [
+            "làm ơn",
+            "xin phép"
+          ]
         },
         {
           "source_id": 7892,
@@ -992,7 +1416,11 @@
           "hanzi": "牢牢",
           "pinyin": "láoláo",
           "dictionary_pinyin": "lao2 lao2",
-          "meaningVi": "một cách chắc chắn"
+          "meaningVi": "một cách chắc chắn; một cách an toàn",
+          "dictionary_glosses": [
+            "một cách chắc chắn",
+            "một cách an toàn"
+          ]
         },
         {
           "source_id": 7893,
@@ -1000,7 +1428,12 @@
           "hanzi": "劳累",
           "pinyin": "láolèi",
           "dictionary_pinyin": "lao2 lei4",
-          "meaningVi": "mệt mỏi"
+          "meaningVi": "mệt mỏi; kiệt sức; rã rời",
+          "dictionary_glosses": [
+            "mệt mỏi",
+            "kiệt sức",
+            "rã rời"
+          ]
         },
         {
           "source_id": 7894,
@@ -1008,7 +1441,11 @@
           "hanzi": "牢骚",
           "pinyin": "láosāo",
           "dictionary_pinyin": "lao2 sao1",
-          "meaningVi": "bất mãn"
+          "meaningVi": "bất mãn; phàn nàn",
+          "dictionary_glosses": [
+            "bất mãn",
+            "phàn nàn"
+          ]
         },
         {
           "source_id": 7895,
@@ -1016,7 +1453,11 @@
           "hanzi": "劳务",
           "pinyin": "láowù",
           "dictionary_pinyin": "lao2 wu4",
-          "meaningVi": "dịch vụ (công việc làm để kiếm tiền)"
+          "meaningVi": "dịch vụ (công việc làm để kiếm tiền); dịch vụ (như trong \"hàng hóa và dịch vụ\")",
+          "dictionary_glosses": [
+            "dịch vụ (công việc làm để kiếm tiền)",
+            "dịch vụ (như trong \"hàng hóa và dịch vụ\")"
+          ]
         },
         {
           "source_id": 7896,
@@ -1024,7 +1465,10 @@
           "hanzi": "老伴儿",
           "pinyin": "lǎobànr",
           "dictionary_pinyin": "lao3 ban4 r5",
-          "meaningVi": "biến thể er hoá của 老伴[lao3 ban4]"
+          "meaningVi": "biến thể er hoá của 老伴[lao3 ban4]",
+          "dictionary_glosses": [
+            "biến thể er hoá của 老伴[lao3 ban4]"
+          ]
         },
         {
           "source_id": 7897,
@@ -1032,7 +1476,12 @@
           "hanzi": "老大",
           "pinyin": "lǎodà",
           "dictionary_pinyin": "lao3 da4",
-          "meaningVi": "tuổi già"
+          "meaningVi": "tuổi già; rất; con cả trong gia đình",
+          "dictionary_glosses": [
+            "tuổi già",
+            "rất",
+            "con cả trong gia đình"
+          ]
         },
         {
           "source_id": 7898,
@@ -1040,7 +1489,11 @@
           "hanzi": "老化",
           "pinyin": "lǎohuà",
           "dictionary_pinyin": "lao3 hua4",
-          "meaningVi": "(về người, dân số hoặc vật liệu) lão hóa"
+          "meaningVi": "(về người, dân số hoặc vật liệu) lão hóa; (về kiến thức) trở nên lỗi thời",
+          "dictionary_glosses": [
+            "(về người, dân số hoặc vật liệu) lão hóa",
+            "(về kiến thức) trở nên lỗi thời"
+          ]
         },
         {
           "source_id": 7900,
@@ -1048,7 +1501,10 @@
           "hanzi": "老乡",
           "pinyin": "lǎoxiāng",
           "dictionary_pinyin": "lao3 xiang1",
-          "meaningVi": "người cùng thị trấn; người cùng làng; người cùng quê"
+          "meaningVi": "người cùng thị trấn; người cùng làng; người cùng quê",
+          "dictionary_glosses": [
+            "người cùng thị trấn; người cùng làng; người cùng quê"
+          ]
         },
         {
           "source_id": 7902,
@@ -1056,7 +1512,10 @@
           "hanzi": "涝",
           "pinyin": "lào",
           "dictionary_pinyin": "lao4",
-          "meaningVi": "ngập lụt"
+          "meaningVi": "ngập lụt",
+          "dictionary_glosses": [
+            "ngập lụt"
+          ]
         },
         {
           "source_id": 7903,
@@ -1064,7 +1523,10 @@
           "hanzi": "乐此不疲",
           "pinyin": "lècǐ-bùpí",
           "dictionary_pinyin": "le4 ci3 bu4 pi2",
-          "meaningVi": "rất thích điều gì đó và không bao giờ chán (thành ngữ)"
+          "meaningVi": "rất thích điều gì đó và không bao giờ chán (thành ngữ)",
+          "dictionary_glosses": [
+            "rất thích điều gì đó và không bao giờ chán (thành ngữ)"
+          ]
         },
         {
           "source_id": 7904,
@@ -1072,7 +1534,12 @@
           "hanzi": "乐意",
           "pinyin": "lèyì",
           "dictionary_pinyin": "le4 yi4",
-          "meaningVi": "sẵn sàng làm gì đó"
+          "meaningVi": "sẵn sàng làm gì đó; sẵn lòng làm gì đó; vui vẻ làm gì đó",
+          "dictionary_glosses": [
+            "sẵn sàng làm gì đó",
+            "sẵn lòng làm gì đó",
+            "vui vẻ làm gì đó"
+          ]
         },
         {
           "source_id": 7905,
@@ -1080,7 +1547,10 @@
           "hanzi": "乐园",
           "pinyin": "lèyuán",
           "dictionary_pinyin": "le4 yuan2",
-          "meaningVi": "thiên đường"
+          "meaningVi": "thiên đường",
+          "dictionary_glosses": [
+            "thiên đường"
+          ]
         },
         {
           "source_id": 7906,
@@ -1088,7 +1558,11 @@
           "hanzi": "勒",
           "pinyin": "lēi",
           "dictionary_pinyin": "lei1",
-          "meaningVi": "buộc chặt"
+          "meaningVi": "buộc chặt; ràng buộc",
+          "dictionary_glosses": [
+            "buộc chặt",
+            "ràng buộc"
+          ]
         },
         {
           "source_id": 7907,
@@ -1096,7 +1570,10 @@
           "hanzi": "雷达",
           "pinyin": "léidá",
           "dictionary_pinyin": "lei2 da2",
-          "meaningVi": "ra đa (từ mượn)"
+          "meaningVi": "ra đa (từ mượn)",
+          "dictionary_glosses": [
+            "ra đa (từ mượn)"
+          ]
         },
         {
           "source_id": 7908,
@@ -1104,7 +1581,11 @@
           "hanzi": "雷同",
           "pinyin": "léitóng",
           "dictionary_pinyin": "lei2 tong2",
-          "meaningVi": "bắt chước người khác"
+          "meaningVi": "bắt chước người khác; giống hệt",
+          "dictionary_glosses": [
+            "bắt chước người khác",
+            "giống hệt"
+          ]
         },
         {
           "source_id": 7910,
@@ -1112,7 +1593,12 @@
           "hanzi": "累计",
           "pinyin": "lěijì",
           "dictionary_pinyin": "lei3 ji4",
-          "meaningVi": "tính tổng tích lũy"
+          "meaningVi": "tính tổng tích lũy; tích lũy; tổng cộng",
+          "dictionary_glosses": [
+            "tính tổng tích lũy",
+            "tích lũy",
+            "tổng cộng"
+          ]
         },
         {
           "source_id": 7911,
@@ -1120,7 +1606,10 @@
           "hanzi": "累积",
           "pinyin": "lěijī",
           "dictionary_pinyin": "lei3 ji1",
-          "meaningVi": "tích lũy"
+          "meaningVi": "tích lũy",
+          "dictionary_glosses": [
+            "tích lũy"
+          ]
         },
         {
           "source_id": 7912,
@@ -1128,7 +1617,12 @@
           "hanzi": "棱角",
           "pinyin": "léngjiǎo",
           "dictionary_pinyin": "leng2 jiao3",
-          "meaningVi": "cạnh và góc"
+          "meaningVi": "cạnh và góc; phần nhô ra; sự sắc nét (của phần nhô ra)",
+          "dictionary_glosses": [
+            "cạnh và góc",
+            "phần nhô ra",
+            "sự sắc nét (của phần nhô ra)"
+          ]
         },
         {
           "source_id": 7913,
@@ -1136,7 +1630,11 @@
           "hanzi": "冷淡",
           "pinyin": "lěngdàn",
           "dictionary_pinyin": "leng3 dan4",
-          "meaningVi": "lạnh lùng"
+          "meaningVi": "lạnh lùng; thờ ơ",
+          "dictionary_glosses": [
+            "lạnh lùng",
+            "thờ ơ"
+          ]
         },
         {
           "source_id": 7914,
@@ -1144,7 +1642,11 @@
           "hanzi": "冷冻",
           "pinyin": "lěngdòng",
           "dictionary_pinyin": "leng3 dong4",
-          "meaningVi": "đông lạnh (thực phẩm,...)"
+          "meaningVi": "đông lạnh (thực phẩm,...); (thời tiết) lạnh đóng băng",
+          "dictionary_glosses": [
+            "đông lạnh (thực phẩm,...)",
+            "(thời tiết) lạnh đóng băng"
+          ]
         },
         {
           "source_id": 7915,
@@ -1152,7 +1654,10 @@
           "hanzi": "冷酷",
           "pinyin": "lěngkù",
           "dictionary_pinyin": "leng3 ku4",
-          "meaningVi": "vô cảm; nhẫn tâm"
+          "meaningVi": "vô cảm; nhẫn tâm",
+          "dictionary_glosses": [
+            "vô cảm; nhẫn tâm"
+          ]
         },
         {
           "source_id": 7916,
@@ -1160,7 +1665,12 @@
           "hanzi": "冷落",
           "pinyin": "lěngluò",
           "dictionary_pinyin": "leng3 luo4",
-          "meaningVi": "hoang vắng"
+          "meaningVi": "hoang vắng; ít người qua lại; đối xử lạnh nhạt",
+          "dictionary_glosses": [
+            "hoang vắng",
+            "ít người qua lại",
+            "đối xử lạnh nhạt"
+          ]
         }
       ],
       "grammar": [
@@ -1195,7 +1705,12 @@
           "hanzi": "平行",
           "pinyin": "píngxíng",
           "dictionary_pinyin": "ping2 xing2",
-          "meaningVi": "song song"
+          "meaningVi": "song song; cùng cấp; đồng thời",
+          "dictionary_glosses": [
+            "song song",
+            "cùng cấp",
+            "đồng thời"
+          ]
         },
         {
           "source_id": 8513,
@@ -1203,7 +1718,12 @@
           "hanzi": "平庸",
           "pinyin": "píngyōng",
           "dictionary_pinyin": "ping2 yong1",
-          "meaningVi": "tầm thường"
+          "meaningVi": "tầm thường; không nổi bật; bình thường",
+          "dictionary_glosses": [
+            "tầm thường",
+            "không nổi bật",
+            "bình thường"
+          ]
         },
         {
           "source_id": 8514,
@@ -1211,7 +1731,12 @@
           "hanzi": "平原",
           "pinyin": "píngyuán",
           "dictionary_pinyin": "ping2 yuan2",
-          "meaningVi": "cánh đồng"
+          "meaningVi": "cánh đồng; đồng bằng; LT:個|个[ge4]",
+          "dictionary_glosses": [
+            "cánh đồng",
+            "đồng bằng",
+            "LT:個|个[ge4]"
+          ]
         },
         {
           "source_id": 8515,
@@ -1219,7 +1744,10 @@
           "hanzi": "屏障",
           "pinyin": "píngzhàng",
           "dictionary_pinyin": "ping2 zhang4",
-          "meaningVi": "rào cản"
+          "meaningVi": "rào cản",
+          "dictionary_glosses": [
+            "rào cản"
+          ]
         },
         {
           "source_id": 8516,
@@ -1227,7 +1755,12 @@
           "hanzi": "凭证",
           "pinyin": "píngzhèng",
           "dictionary_pinyin": "ping2 zheng4",
-          "meaningVi": "bằng chứng"
+          "meaningVi": "bằng chứng; chứng chỉ; biên lai",
+          "dictionary_glosses": [
+            "bằng chứng",
+            "chứng chỉ",
+            "biên lai"
+          ]
         },
         {
           "source_id": 8517,
@@ -1235,7 +1768,12 @@
           "hanzi": "颇",
           "pinyin": "pō",
           "dictionary_pinyin": "po1",
-          "meaningVi": "khá"
+          "meaningVi": "khá; tương đối; đáng kể",
+          "dictionary_glosses": [
+            "khá",
+            "tương đối",
+            "đáng kể"
+          ]
         },
         {
           "source_id": 8518,
@@ -1243,7 +1781,11 @@
           "hanzi": "泼冷水",
           "pinyin": "pō lěngshuǐ",
           "dictionary_pinyin": "po1 leng3 shui3",
-          "meaningVi": "dội gáo nước lạnh"
+          "meaningVi": "dội gáo nước lạnh; (nghĩa bóng) làm giảm hứng thú của ai đó",
+          "dictionary_glosses": [
+            "dội gáo nước lạnh",
+            "(nghĩa bóng) làm giảm hứng thú của ai đó"
+          ]
         },
         {
           "source_id": 8519,
@@ -1251,7 +1793,11 @@
           "hanzi": "破案",
           "pinyin": "pò’àn",
           "dictionary_pinyin": "po4 an4",
-          "meaningVi": "phá án"
+          "meaningVi": "phá án; bàn cũ tồi tàn",
+          "dictionary_glosses": [
+            "phá án",
+            "bàn cũ tồi tàn"
+          ]
         },
         {
           "source_id": 8520,
@@ -1259,7 +1805,11 @@
           "hanzi": "迫不及待",
           "pinyin": "pòbùjídài",
           "dictionary_pinyin": "po4 bu4 ji2 dai4",
-          "meaningVi": "nóng lòng (thành ngữ); vội vàng"
+          "meaningVi": "nóng lòng (thành ngữ); vội vàng; không thể chờ đợi được",
+          "dictionary_glosses": [
+            "nóng lòng (thành ngữ); vội vàng",
+            "không thể chờ đợi được"
+          ]
         },
         {
           "source_id": 8521,
@@ -1267,7 +1817,12 @@
           "hanzi": "破除",
           "pinyin": "pòchú",
           "dictionary_pinyin": "po4 chu2",
-          "meaningVi": "loại bỏ"
+          "meaningVi": "loại bỏ; xóa bỏ; thoát khỏi",
+          "dictionary_glosses": [
+            "loại bỏ",
+            "xóa bỏ",
+            "thoát khỏi"
+          ]
         },
         {
           "source_id": 8522,
@@ -1275,7 +1830,10 @@
           "hanzi": "迫害",
           "pinyin": "pòhài",
           "dictionary_pinyin": "po4 hai4",
-          "meaningVi": "bức hại; ngược đãi"
+          "meaningVi": "bức hại; ngược đãi",
+          "dictionary_glosses": [
+            "bức hại; ngược đãi"
+          ]
         },
         {
           "source_id": 8523,
@@ -1283,7 +1841,12 @@
           "hanzi": "破解",
           "pinyin": "pòjiě",
           "dictionary_pinyin": "po4 jie3",
-          "meaningVi": "phá vỡ (một ràng buộc, hạn chế, v.v.)"
+          "meaningVi": "phá vỡ (một ràng buộc, hạn chế, v.v.); giải thích; khám phá",
+          "dictionary_glosses": [
+            "phá vỡ (một ràng buộc, hạn chế, v.v.)",
+            "giải thích",
+            "khám phá"
+          ]
         },
         {
           "source_id": 8524,
@@ -1291,7 +1854,10 @@
           "hanzi": "破旧",
           "pinyin": "pòjiù",
           "dictionary_pinyin": "po4 jiu4",
-          "meaningVi": "tồi tàn"
+          "meaningVi": "tồi tàn",
+          "dictionary_glosses": [
+            "tồi tàn"
+          ]
         },
         {
           "source_id": 8525,
@@ -1299,7 +1865,10 @@
           "hanzi": "破例",
           "pinyin": "pòlì",
           "dictionary_pinyin": "po4 li4",
-          "meaningVi": "phá lệ"
+          "meaningVi": "phá lệ",
+          "dictionary_glosses": [
+            "phá lệ"
+          ]
         },
         {
           "source_id": 8526,
@@ -1307,7 +1876,12 @@
           "hanzi": "魄力",
           "pinyin": "pòlì",
           "dictionary_pinyin": "po4 li4",
-          "meaningVi": "can đảm"
+          "meaningVi": "can đảm; táo bạo; sự quyết đoán",
+          "dictionary_glosses": [
+            "can đảm",
+            "táo bạo",
+            "sự quyết đoán"
+          ]
         },
         {
           "source_id": 8527,
@@ -1315,7 +1889,11 @@
           "hanzi": "破裂",
           "pinyin": "pòliè",
           "dictionary_pinyin": "po4 lie4",
-          "meaningVi": "vỡ; rạn nứt"
+          "meaningVi": "vỡ; rạn nứt; (mối quan hệ, v.v.) đổ vỡ",
+          "dictionary_glosses": [
+            "vỡ; rạn nứt",
+            "(mối quan hệ, v.v.) đổ vỡ"
+          ]
         },
         {
           "source_id": 8528,
@@ -1323,7 +1901,11 @@
           "hanzi": "破灭",
           "pinyin": "pòmiè",
           "dictionary_pinyin": "po4 mie4",
-          "meaningVi": "bị tan vỡ"
+          "meaningVi": "bị tan vỡ; bị tiêu hủy (hy vọng, ảo tưởng v.v.)",
+          "dictionary_glosses": [
+            "bị tan vỡ",
+            "bị tiêu hủy (hy vọng, ảo tưởng v.v.)"
+          ]
         },
         {
           "source_id": 8529,
@@ -1331,7 +1913,10 @@
           "hanzi": "迫使",
           "pinyin": "pòshǐ",
           "dictionary_pinyin": "po4 shi3",
-          "meaningVi": "buộc phải; ép buộc"
+          "meaningVi": "buộc phải; ép buộc",
+          "dictionary_glosses": [
+            "buộc phải; ép buộc"
+          ]
         },
         {
           "source_id": 8530,
@@ -1339,7 +1924,11 @@
           "hanzi": "破碎",
           "pinyin": "pòsuì",
           "dictionary_pinyin": "po4 sui4",
-          "meaningVi": "đập vỡ thành mảnh"
+          "meaningVi": "đập vỡ thành mảnh; vỡ tan",
+          "dictionary_glosses": [
+            "đập vỡ thành mảnh",
+            "vỡ tan"
+          ]
         },
         {
           "source_id": 8531,
@@ -1347,7 +1936,11 @@
           "hanzi": "扑克",
           "pinyin": "pūkè",
           "dictionary_pinyin": "pu1 ke4",
-          "meaningVi": "bài poker (từ mượn)"
+          "meaningVi": "bài poker (từ mượn); bài tú lơ khơ",
+          "dictionary_glosses": [
+            "bài poker (từ mượn)",
+            "bài tú lơ khơ"
+          ]
         },
         {
           "source_id": 8532,
@@ -1355,7 +1948,12 @@
           "hanzi": "铺路",
           "pinyin": "pūlù",
           "dictionary_pinyin": "pu1 lu4",
-          "meaningVi": "lát (bằng đá lát)"
+          "meaningVi": "lát (bằng đá lát); làm đường; (nghĩa bóng) đặt nền móng (cho việc gì)",
+          "dictionary_glosses": [
+            "lát (bằng đá lát)",
+            "làm đường",
+            "(nghĩa bóng) đặt nền móng (cho việc gì)"
+          ]
         },
         {
           "source_id": 8533,
@@ -1363,7 +1961,12 @@
           "hanzi": "扑面而来",
           "pinyin": "pūmiàn’érlái",
           "dictionary_pinyin": "pu1 mian4 er2 lai2",
-          "meaningVi": "nghĩa đen, cái gì đó đập vào mặt"
+          "meaningVi": "nghĩa đen, cái gì đó đập vào mặt; trực tiếp vào mặt; gây ấn tượng mạnh",
+          "dictionary_glosses": [
+            "nghĩa đen, cái gì đó đập vào mặt",
+            "trực tiếp vào mặt",
+            "gây ấn tượng mạnh"
+          ]
         },
         {
           "source_id": 8535,
@@ -1371,7 +1974,12 @@
           "hanzi": "谱",
           "pinyin": "pǔ",
           "dictionary_pinyin": "pu3",
-          "meaningVi": "biểu đồ"
+          "meaningVi": "biểu đồ; danh sách; bảng",
+          "dictionary_glosses": [
+            "biểu đồ",
+            "danh sách",
+            "bảng"
+          ]
         },
         {
           "source_id": 8536,
@@ -1379,7 +1987,12 @@
           "hanzi": "朴实",
           "pinyin": "pǔshí",
           "dictionary_pinyin": "pu3 shi2",
-          "meaningVi": "mộc mạc"
+          "meaningVi": "mộc mạc; giản dị; chân thật",
+          "dictionary_glosses": [
+            "mộc mạc",
+            "giản dị",
+            "chân thật"
+          ]
         },
         {
           "source_id": 8537,
@@ -1387,7 +2000,10 @@
           "hanzi": "瀑布",
           "pinyin": "pùbù",
           "dictionary_pinyin": "pu4 bu4",
-          "meaningVi": "thác nước"
+          "meaningVi": "thác nước",
+          "dictionary_glosses": [
+            "thác nước"
+          ]
         }
       ],
       "grammar": [
@@ -1422,7 +2038,11 @@
           "hanzi": "守护",
           "pinyin": "shǒuhù",
           "dictionary_pinyin": "shou3 hu4",
-          "meaningVi": "bảo vệ"
+          "meaningVi": "bảo vệ; bảo hộ",
+          "dictionary_glosses": [
+            "bảo vệ",
+            "bảo hộ"
+          ]
         },
         {
           "source_id": 9135,
@@ -1430,7 +2050,12 @@
           "hanzi": "手脚",
           "pinyin": "shǒujiǎo",
           "dictionary_pinyin": "shou3 jiao3",
-          "meaningVi": "tay chân"
+          "meaningVi": "tay chân; chuyển động của tứ chi; hành động",
+          "dictionary_glosses": [
+            "tay chân",
+            "chuyển động của tứ chi",
+            "hành động"
+          ]
         },
         {
           "source_id": 9136,
@@ -1438,7 +2063,12 @@
           "hanzi": "首脑",
           "pinyin": "shǒunǎo",
           "dictionary_pinyin": "shou3 nao3",
-          "meaningVi": "người đứng đầu (nhà nước)"
+          "meaningVi": "người đứng đầu (nhà nước); hội nghị thượng đỉnh; lãnh đạo",
+          "dictionary_glosses": [
+            "người đứng đầu (nhà nước)",
+            "hội nghị thượng đỉnh",
+            "lãnh đạo"
+          ]
         },
         {
           "source_id": 9137,
@@ -1446,7 +2076,11 @@
           "hanzi": "手帕",
           "pinyin": "shǒupà",
           "dictionary_pinyin": "shou3 pa4",
-          "meaningVi": "khăn tay"
+          "meaningVi": "khăn tay; LT:方[fang1]",
+          "dictionary_glosses": [
+            "khăn tay",
+            "LT:方[fang1]"
+          ]
         },
         {
           "source_id": 9138,
@@ -1454,7 +2088,10 @@
           "hanzi": "首批",
           "pinyin": "shǒupī",
           "dictionary_pinyin": "shou3 pi1",
-          "meaningVi": "lô đầu tiên"
+          "meaningVi": "lô đầu tiên",
+          "dictionary_glosses": [
+            "lô đầu tiên"
+          ]
         },
         {
           "source_id": 9139,
@@ -1462,7 +2099,11 @@
           "hanzi": "手枪",
           "pinyin": "shǒuqiāng",
           "dictionary_pinyin": "shou3 qiang1",
-          "meaningVi": "súng lục"
+          "meaningVi": "súng lục; LT:把[ba3]",
+          "dictionary_glosses": [
+            "súng lục",
+            "LT:把[ba3]"
+          ]
         },
         {
           "source_id": 9140,
@@ -1470,7 +2111,11 @@
           "hanzi": "首饰",
           "pinyin": "shǒushì",
           "dictionary_pinyin": "shou3 shi4",
-          "meaningVi": "trang sức"
+          "meaningVi": "trang sức; đồ trang sức trên đầu",
+          "dictionary_glosses": [
+            "trang sức",
+            "đồ trang sức trên đầu"
+          ]
         },
         {
           "source_id": 9141,
@@ -1478,7 +2123,12 @@
           "hanzi": "手头",
           "pinyin": "shǒutóu",
           "dictionary_pinyin": "shou3 tou2",
-          "meaningVi": "trong tay"
+          "meaningVi": "trong tay; có sẵn; tình hình tài chính",
+          "dictionary_glosses": [
+            "trong tay",
+            "có sẵn",
+            "tình hình tài chính"
+          ]
         },
         {
           "source_id": 9142,
@@ -1486,7 +2136,12 @@
           "hanzi": "手腕",
           "pinyin": "shǒuwàn",
           "dictionary_pinyin": "shou3 wan4",
-          "meaningVi": "cổ tay"
+          "meaningVi": "cổ tay; mưu mẹo; khéo léo",
+          "dictionary_glosses": [
+            "cổ tay",
+            "mưu mẹo",
+            "khéo léo"
+          ]
         },
         {
           "source_id": 9143,
@@ -1494,7 +2149,10 @@
           "hanzi": "首席",
           "pinyin": "shǒuxí",
           "dictionary_pinyin": "shou3 xi2",
-          "meaningVi": "trưởng (đại diện, phóng viên v.v.)"
+          "meaningVi": "trưởng (đại diện, phóng viên v.v.)",
+          "dictionary_glosses": [
+            "trưởng (đại diện, phóng viên v.v.)"
+          ]
         },
         {
           "source_id": 9144,
@@ -1502,7 +2160,10 @@
           "hanzi": "守信",
           "pinyin": "shǒuxìn",
           "dictionary_pinyin": "shou3 xin4",
-          "meaningVi": "giữ lời hứa"
+          "meaningVi": "giữ lời hứa",
+          "dictionary_glosses": [
+            "giữ lời hứa"
+          ]
         },
         {
           "source_id": 9145,
@@ -1510,7 +2171,12 @@
           "hanzi": "手艺",
           "pinyin": "shǒuyì",
           "dictionary_pinyin": "shou3 yi4",
-          "meaningVi": "sự khéo léo"
+          "meaningVi": "sự khéo léo; tay nghề; thủ công",
+          "dictionary_glosses": [
+            "sự khéo léo",
+            "tay nghề",
+            "thủ công"
+          ]
         },
         {
           "source_id": 9146,
@@ -1518,7 +2184,10 @@
           "hanzi": "手掌",
           "pinyin": "shǒuzhǎng",
           "dictionary_pinyin": "shou3 zhang3",
-          "meaningVi": "lòng bàn tay"
+          "meaningVi": "lòng bàn tay",
+          "dictionary_glosses": [
+            "lòng bàn tay"
+          ]
         },
         {
           "source_id": 9147,
@@ -1526,7 +2195,12 @@
           "hanzi": "守株待兔",
           "pinyin": "shǒuzhū-dàitù",
           "dictionary_pinyin": "shou3 zhu1 dai4 tu4",
-          "meaningVi": "nghĩa đen: canh gốc cây đợi thỏ (thành ngữ)"
+          "meaningVi": "nghĩa đen: canh gốc cây đợi thỏ (thành ngữ); đợi cơ hội một cách thụ động; tin vào may mắn thay vì chủ động",
+          "dictionary_glosses": [
+            "nghĩa đen: canh gốc cây đợi thỏ (thành ngữ)",
+            "đợi cơ hội một cách thụ động",
+            "tin vào may mắn thay vì chủ động"
+          ]
         },
         {
           "source_id": 9148,
@@ -1534,7 +2208,10 @@
           "hanzi": "受宠若惊",
           "pinyin": "shòuchǒng-ruòjīng",
           "dictionary_pinyin": "shou4 chong3 ruo4 jing1",
-          "meaningVi": "quá bất ngờ vì được cấp trên ưu ái (cách nói khiêm tốn)"
+          "meaningVi": "quá bất ngờ vì được cấp trên ưu ái (cách nói khiêm tốn)",
+          "dictionary_glosses": [
+            "quá bất ngờ vì được cấp trên ưu ái (cách nói khiêm tốn)"
+          ]
         },
         {
           "source_id": 9149,
@@ -1542,7 +2219,12 @@
           "hanzi": "受挫",
           "pinyin": "shòucuò",
           "dictionary_pinyin": "shou4 cuo4",
-          "meaningVi": "bị cản trở"
+          "meaningVi": "bị cản trở; bị ngăn trở; thất bại",
+          "dictionary_glosses": [
+            "bị cản trở",
+            "bị ngăn trở",
+            "thất bại"
+          ]
         },
         {
           "source_id": 9150,
@@ -1550,7 +2232,12 @@
           "hanzi": "受害",
           "pinyin": "shòuhài",
           "dictionary_pinyin": "shou4 hai4",
-          "meaningVi": "bị thiệt hại, bị thương v.v."
+          "meaningVi": "bị thiệt hại, bị thương v.v.; bị hỏng; bị thương",
+          "dictionary_glosses": [
+            "bị thiệt hại, bị thương v.v.",
+            "bị hỏng",
+            "bị thương"
+          ]
         },
         {
           "source_id": 9151,
@@ -1558,7 +2245,10 @@
           "hanzi": "受害人",
           "pinyin": "shòuhàirén",
           "dictionary_pinyin": "shou4 hai4 ren2",
-          "meaningVi": "nạn nhân"
+          "meaningVi": "nạn nhân",
+          "dictionary_glosses": [
+            "nạn nhân"
+          ]
         },
         {
           "source_id": 9152,
@@ -1566,7 +2256,10 @@
           "hanzi": "受贿",
           "pinyin": "shòuhuì",
           "dictionary_pinyin": "shou4 hui4",
-          "meaningVi": "nhận hối lộ"
+          "meaningVi": "nhận hối lộ",
+          "dictionary_glosses": [
+            "nhận hối lộ"
+          ]
         },
         {
           "source_id": 9153,
@@ -1574,7 +2267,10 @@
           "hanzi": "受惊",
           "pinyin": "shòujīng",
           "dictionary_pinyin": "shou4 jing1",
-          "meaningVi": "giật mình"
+          "meaningVi": "giật mình",
+          "dictionary_glosses": [
+            "giật mình"
+          ]
         },
         {
           "source_id": 9154,
@@ -1582,7 +2278,10 @@
           "hanzi": "受苦",
           "pinyin": "shòukǔ",
           "dictionary_pinyin": "shou4 ku3",
-          "meaningVi": "chịu khổ"
+          "meaningVi": "chịu khổ",
+          "dictionary_glosses": [
+            "chịu khổ"
+          ]
         },
         {
           "source_id": 9155,
@@ -1590,7 +2289,11 @@
           "hanzi": "受理",
           "pinyin": "shòulǐ",
           "dictionary_pinyin": "shou4 li3",
-          "meaningVi": "tiếp nhận xử lý vụ án"
+          "meaningVi": "tiếp nhận xử lý vụ án; xử lý (một dịch vụ)",
+          "dictionary_glosses": [
+            "tiếp nhận xử lý vụ án",
+            "xử lý (một dịch vụ)"
+          ]
         },
         {
           "source_id": 9156,
@@ -1598,7 +2301,12 @@
           "hanzi": "受骗",
           "pinyin": "shòupiàn",
           "dictionary_pinyin": "shou4 pian4",
-          "meaningVi": "bị lừa"
+          "meaningVi": "bị lừa; bị mắc lừa; bị lừa gạt",
+          "dictionary_glosses": [
+            "bị lừa",
+            "bị mắc lừa",
+            "bị lừa gạt"
+          ]
         },
         {
           "source_id": 9157,
@@ -1606,7 +2314,10 @@
           "hanzi": "授权",
           "pinyin": "shòuquán",
           "dictionary_pinyin": "shou4 quan2",
-          "meaningVi": "ủy quyền"
+          "meaningVi": "ủy quyền",
+          "dictionary_glosses": [
+            "ủy quyền"
+          ]
         },
         {
           "source_id": 9158,
@@ -1614,7 +2325,11 @@
           "hanzi": "受益",
           "pinyin": "shòuyì",
           "dictionary_pinyin": "shou4 yi4",
-          "meaningVi": "hưởng lợi từ"
+          "meaningVi": "hưởng lợi từ; có lợi",
+          "dictionary_glosses": [
+            "hưởng lợi từ",
+            "có lợi"
+          ]
         }
       ],
       "grammar": [
@@ -1649,7 +2364,11 @@
           "hanzi": "物美价廉",
           "pinyin": "wùměi-jiàlián",
           "dictionary_pinyin": "wu4 mei3 jia4 lian2",
-          "meaningVi": "chất lượng tốt và giá rẻ"
+          "meaningVi": "chất lượng tốt và giá rẻ; món hời",
+          "dictionary_glosses": [
+            "chất lượng tốt và giá rẻ",
+            "món hời"
+          ]
         },
         {
           "source_id": 9757,
@@ -1657,7 +2376,10 @@
           "hanzi": "误区",
           "pinyin": "wùqū",
           "dictionary_pinyin": "wu4 qu1",
-          "meaningVi": "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm"
+          "meaningVi": "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm",
+          "dictionary_glosses": [
+            "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm"
+          ]
         },
         {
           "source_id": 9758,
@@ -1665,7 +2387,10 @@
           "hanzi": "物色",
           "pinyin": "wùsè",
           "dictionary_pinyin": "wu4 se4",
-          "meaningVi": "tìm kiếm; chọn lựa"
+          "meaningVi": "tìm kiếm; chọn lựa",
+          "dictionary_glosses": [
+            "tìm kiếm; chọn lựa"
+          ]
         },
         {
           "source_id": 9759,
@@ -1673,7 +2398,11 @@
           "hanzi": "务实",
           "pinyin": "wùshí",
           "dictionary_pinyin": "wu4 shi2",
-          "meaningVi": "giải quyết vấn đề cụ thể"
+          "meaningVi": "giải quyết vấn đề cụ thể; thực tế",
+          "dictionary_glosses": [
+            "giải quyết vấn đề cụ thể",
+            "thực tế"
+          ]
         },
         {
           "source_id": 9760,
@@ -1681,7 +2410,10 @@
           "hanzi": "物证",
           "pinyin": "wùzhèng",
           "dictionary_pinyin": "wu4 zheng4",
-          "meaningVi": "bằng chứng vật chất"
+          "meaningVi": "bằng chứng vật chất",
+          "dictionary_glosses": [
+            "bằng chứng vật chất"
+          ]
         },
         {
           "source_id": 9761,
@@ -1689,7 +2421,10 @@
           "hanzi": "物种",
           "pinyin": "wùzhǒng",
           "dictionary_pinyin": "wu4 zhong3",
-          "meaningVi": "loài"
+          "meaningVi": "loài",
+          "dictionary_glosses": [
+            "loài"
+          ]
         },
         {
           "source_id": 9762,
@@ -1697,7 +2432,11 @@
           "hanzi": "物资",
           "pinyin": "wùzī",
           "dictionary_pinyin": "wu4 zi1",
-          "meaningVi": "hàng hóa"
+          "meaningVi": "hàng hóa; nguồn cung",
+          "dictionary_glosses": [
+            "hàng hóa",
+            "nguồn cung"
+          ]
         },
         {
           "source_id": 9763,
@@ -1705,7 +2444,12 @@
           "hanzi": "稀",
           "pinyin": "xī",
           "dictionary_pinyin": "xi1",
-          "meaningVi": "hiếm"
+          "meaningVi": "hiếm; không phổ biến; loãng",
+          "dictionary_glosses": [
+            "hiếm",
+            "không phổ biến",
+            "loãng"
+          ]
         },
         {
           "source_id": 9764,
@@ -1713,7 +2457,11 @@
           "hanzi": "溪",
           "pinyin": "xī",
           "dictionary_pinyin": "xi1",
-          "meaningVi": "con suối"
+          "meaningVi": "con suối; ngòi",
+          "dictionary_glosses": [
+            "con suối",
+            "ngòi"
+          ]
         },
         {
           "source_id": 9765,
@@ -1721,7 +2469,10 @@
           "hanzi": "吸毒",
           "pinyin": "xīdú",
           "dictionary_pinyin": "xi1 du2",
-          "meaningVi": "sử dụng ma túy"
+          "meaningVi": "sử dụng ma túy",
+          "dictionary_glosses": [
+            "sử dụng ma túy"
+          ]
         },
         {
           "source_id": 9766,
@@ -1729,7 +2480,11 @@
           "hanzi": "膝盖",
           "pinyin": "xīgài",
           "dictionary_pinyin": "xi1 gai4",
-          "meaningVi": "đầu gối"
+          "meaningVi": "đầu gối; (tiếng lóng Internet) quỳ xuống (vì ngưỡng mộ)",
+          "dictionary_glosses": [
+            "đầu gối",
+            "(tiếng lóng Internet) quỳ xuống (vì ngưỡng mộ)"
+          ]
         },
         {
           "source_id": 9767,
@@ -1737,7 +2492,12 @@
           "hanzi": "稀罕",
           "pinyin": "xīhan",
           "dictionary_pinyin": "xi1 han5",
-          "meaningVi": "hiếm; không phổ biến"
+          "meaningVi": "hiếm; không phổ biến; vật hiếm; của hiếm; coi trọng như của hiếm; trân quý",
+          "dictionary_glosses": [
+            "hiếm; không phổ biến",
+            "vật hiếm; của hiếm",
+            "coi trọng như của hiếm; trân quý"
+          ]
         },
         {
           "source_id": 9768,
@@ -1745,7 +2505,12 @@
           "hanzi": "熄火",
           "pinyin": "xīhuǒ",
           "dictionary_pinyin": "xi1 huo3",
-          "meaningVi": "(lửa, đèn, v.v.) tắt"
+          "meaningVi": "(lửa, đèn, v.v.) tắt; dập tắt (lửa); (nghĩa bóng) lắng xuống",
+          "dictionary_glosses": [
+            "(lửa, đèn, v.v.) tắt",
+            "dập tắt (lửa)",
+            "(nghĩa bóng) lắng xuống"
+          ]
         },
         {
           "source_id": 9769,
@@ -1753,7 +2518,12 @@
           "hanzi": "犀利",
           "pinyin": "xīlì",
           "dictionary_pinyin": "xi1 li4",
-          "meaningVi": "sắc sảo"
+          "meaningVi": "sắc sảo; sâu sắc; chính xác",
+          "dictionary_glosses": [
+            "sắc sảo",
+            "sâu sắc",
+            "chính xác"
+          ]
         },
         {
           "source_id": 9770,
@@ -1761,7 +2531,12 @@
           "hanzi": "奚落",
           "pinyin": "xīluò",
           "dictionary_pinyin": "xi1 luo4",
-          "meaningVi": "chế nhạo"
+          "meaningVi": "chế nhạo; chế giễu; chọc ghẹo",
+          "dictionary_glosses": [
+            "chế nhạo",
+            "chế giễu",
+            "chọc ghẹo"
+          ]
         },
         {
           "source_id": 9771,
@@ -1769,7 +2544,12 @@
           "hanzi": "熄灭",
           "pinyin": "xīmiè",
           "dictionary_pinyin": "xi1 mie4",
-          "meaningVi": "ngừng cháy"
+          "meaningVi": "ngừng cháy; tắt (lửa); tàn lụi",
+          "dictionary_glosses": [
+            "ngừng cháy",
+            "tắt (lửa)",
+            "tàn lụi"
+          ]
         },
         {
           "source_id": 9772,
@@ -1777,7 +2557,12 @@
           "hanzi": "吸纳",
           "pinyin": "xīnà",
           "dictionary_pinyin": "xi1 na4",
-          "meaningVi": "tiếp nhận"
+          "meaningVi": "tiếp nhận; hấp thụ; chấp nhận",
+          "dictionary_glosses": [
+            "tiếp nhận",
+            "hấp thụ",
+            "chấp nhận"
+          ]
         },
         {
           "source_id": 9773,
@@ -1785,7 +2570,11 @@
           "hanzi": "稀奇",
           "pinyin": "xīqí",
           "dictionary_pinyin": "xi1 qi2",
-          "meaningVi": "hiếm"
+          "meaningVi": "hiếm; lạ",
+          "dictionary_glosses": [
+            "hiếm",
+            "lạ"
+          ]
         },
         {
           "source_id": 9774,
@@ -1793,7 +2582,11 @@
           "hanzi": "昔日",
           "pinyin": "xīrì",
           "dictionary_pinyin": "xi1 ri4",
-          "meaningVi": "những ngày trước"
+          "meaningVi": "những ngày trước; trong quá khứ",
+          "dictionary_glosses": [
+            "những ngày trước",
+            "trong quá khứ"
+          ]
         },
         {
           "source_id": 9775,
@@ -1801,7 +2594,11 @@
           "hanzi": "稀少",
           "pinyin": "xīshǎo",
           "dictionary_pinyin": "xi1 shao3",
-          "meaningVi": "thưa thớt"
+          "meaningVi": "thưa thớt; hiếm",
+          "dictionary_glosses": [
+            "thưa thớt",
+            "hiếm"
+          ]
         },
         {
           "source_id": 9776,
@@ -1809,7 +2606,12 @@
           "hanzi": "牺牲",
           "pinyin": "xīshēng",
           "dictionary_pinyin": "xi1 sheng1",
-          "meaningVi": "hy sinh tính mạng"
+          "meaningVi": "hy sinh tính mạng; hy sinh (điều gì quý giá); con vật bị giết để cúng tế",
+          "dictionary_glosses": [
+            "hy sinh tính mạng",
+            "hy sinh (điều gì quý giá)",
+            "con vật bị giết để cúng tế"
+          ]
         },
         {
           "source_id": 9777,
@@ -1817,7 +2619,11 @@
           "hanzi": "嬉笑",
           "pinyin": "xīxiào",
           "dictionary_pinyin": "xi1 xiao4",
-          "meaningVi": "cười đùa"
+          "meaningVi": "cười đùa; khúc khích",
+          "dictionary_glosses": [
+            "cười đùa",
+            "khúc khích"
+          ]
         },
         {
           "source_id": 9778,
@@ -1825,7 +2631,10 @@
           "hanzi": "熙熙攘攘",
           "pinyin": "xīxī-rǎngrǎng",
           "dictionary_pinyin": "xi1 xi1 rang3 rang3",
-          "meaningVi": "náo nhiệt (thành ngữ)"
+          "meaningVi": "náo nhiệt (thành ngữ)",
+          "dictionary_glosses": [
+            "náo nhiệt (thành ngữ)"
+          ]
         },
         {
           "source_id": 9779,
@@ -1833,7 +2642,10 @@
           "hanzi": "息息相关",
           "pinyin": "xīxī-xiāngguān",
           "dictionary_pinyin": "xi1 xi1 xiang1 guan1",
-          "meaningVi": "gắn bó mật thiết (thành ngữ); quan hệ mật thiết"
+          "meaningVi": "gắn bó mật thiết (thành ngữ); quan hệ mật thiết",
+          "dictionary_glosses": [
+            "gắn bó mật thiết (thành ngữ); quan hệ mật thiết"
+          ]
         },
         {
           "source_id": 9780,
@@ -1841,7 +2653,11 @@
           "hanzi": "夕阳",
           "pinyin": "xīyáng",
           "dictionary_pinyin": "xi1 yang2",
-          "meaningVi": "hoàng hôn"
+          "meaningVi": "hoàng hôn; mặt trời lặn",
+          "dictionary_glosses": [
+            "hoàng hôn",
+            "mặt trời lặn"
+          ]
         }
       ],
       "grammar": [
@@ -1876,7 +2692,12 @@
           "hanzi": "游行",
           "pinyin": "yóuxíng",
           "dictionary_pinyin": "you2 xing2",
-          "meaningVi": "diễu hành; biểu tình"
+          "meaningVi": "diễu hành; biểu tình; đoàn diễu hành; cuộc tuần hành; cuộc biểu tình; đi du lịch xung quanh; đi lang thang",
+          "dictionary_glosses": [
+            "diễu hành; biểu tình",
+            "đoàn diễu hành; cuộc tuần hành; cuộc biểu tình",
+            "đi du lịch xung quanh; đi lang thang"
+          ]
         },
         {
           "source_id": 10379,
@@ -1884,7 +2705,12 @@
           "hanzi": "犹豫不决",
           "pinyin": "yóuyù-bùjué",
           "dictionary_pinyin": "you2 yu4 bu4 jue2",
-          "meaningVi": "sự do dự"
+          "meaningVi": "sự do dự; thiếu quyết đoán; phân vân",
+          "dictionary_glosses": [
+            "sự do dự",
+            "thiếu quyết đoán",
+            "phân vân"
+          ]
         },
         {
           "source_id": 10380,
@@ -1892,7 +2718,11 @@
           "hanzi": "邮政",
           "pinyin": "yóuzhèng",
           "dictionary_pinyin": "you2 zheng4",
-          "meaningVi": "dịch vụ bưu chính"
+          "meaningVi": "dịch vụ bưu chính; bưu chính",
+          "dictionary_glosses": [
+            "dịch vụ bưu chính",
+            "bưu chính"
+          ]
         },
         {
           "source_id": 10381,
@@ -1900,7 +2730,12 @@
           "hanzi": "由衷",
           "pinyin": "yóuzhōng",
           "dictionary_pinyin": "you2 zhong1",
-          "meaningVi": "chân thành"
+          "meaningVi": "chân thành; thành tâm; không giả dối",
+          "dictionary_glosses": [
+            "chân thành",
+            "thành tâm",
+            "không giả dối"
+          ]
         },
         {
           "source_id": 10382,
@@ -1908,7 +2743,11 @@
           "hanzi": "有待",
           "pinyin": "yǒudài",
           "dictionary_pinyin": "you3 dai4",
-          "meaningVi": "chưa (làm) xong"
+          "meaningVi": "chưa (làm) xong; đang chờ xử lý",
+          "dictionary_glosses": [
+            "chưa (làm) xong",
+            "đang chờ xử lý"
+          ]
         },
         {
           "source_id": 10383,
@@ -1916,7 +2755,11 @@
           "hanzi": "有的放矢",
           "pinyin": "yǒudì-fàngshǐ",
           "dictionary_pinyin": "you3 di4 fang4 shi3",
-          "meaningVi": "nghĩa đen: có mục tiêu rõ ràng khi bắn tên (thành ngữ)"
+          "meaningVi": "nghĩa đen: có mục tiêu rõ ràng khi bắn tên (thành ngữ); nghĩa bóng: có mục tiêu rõ ràng",
+          "dictionary_glosses": [
+            "nghĩa đen: có mục tiêu rõ ràng khi bắn tên (thành ngữ)",
+            "nghĩa bóng: có mục tiêu rõ ràng"
+          ]
         },
         {
           "source_id": 10384,
@@ -1924,7 +2767,10 @@
           "hanzi": "友人",
           "pinyin": "yǒurén",
           "dictionary_pinyin": "you3 ren2",
-          "meaningVi": "bạn"
+          "meaningVi": "bạn",
+          "dictionary_glosses": [
+            "bạn"
+          ]
         },
         {
           "source_id": 10385,
@@ -1932,7 +2778,10 @@
           "hanzi": "友善",
           "pinyin": "yǒushàn",
           "dictionary_pinyin": "you3 shan4",
-          "meaningVi": "thân thiện"
+          "meaningVi": "thân thiện",
+          "dictionary_glosses": [
+            "thân thiện"
+          ]
         },
         {
           "source_id": 10386,
@@ -1940,7 +2789,11 @@
           "hanzi": "有声有色",
           "pinyin": "yǒushēng-yǒusè",
           "dictionary_pinyin": "you3 sheng1 you3 se4",
-          "meaningVi": "có thanh có sắc (thành ngữ); sống động"
+          "meaningVi": "có thanh có sắc (thành ngữ); sống động; rực rỡ",
+          "dictionary_glosses": [
+            "có thanh có sắc (thành ngữ); sống động",
+            "rực rỡ"
+          ]
         },
         {
           "source_id": 10387,
@@ -1948,7 +2801,10 @@
           "hanzi": "有条不紊",
           "pinyin": "yǒutiáo-bùwěn",
           "dictionary_pinyin": "you3 tiao2 bu4 wen3",
-          "meaningVi": "chu đáo và kỹ lưỡng (thành ngữ); sắp xếp một cách có phương pháp"
+          "meaningVi": "chu đáo và kỹ lưỡng (thành ngữ); sắp xếp một cách có phương pháp",
+          "dictionary_glosses": [
+            "chu đáo và kỹ lưỡng (thành ngữ); sắp xếp một cách có phương pháp"
+          ]
         },
         {
           "source_id": 10388,
@@ -1956,7 +2812,11 @@
           "hanzi": "有望",
           "pinyin": "yǒuwàng",
           "dictionary_pinyin": "you3 wang4",
-          "meaningVi": "đầy hy vọng"
+          "meaningVi": "đầy hy vọng; đầy triển vọng",
+          "dictionary_glosses": [
+            "đầy hy vọng",
+            "đầy triển vọng"
+          ]
         },
         {
           "source_id": 10389,
@@ -1964,7 +2824,10 @@
           "hanzi": "有幸",
           "pinyin": "yǒuxìng",
           "dictionary_pinyin": "you3 xing4",
-          "meaningVi": "may mắn thay"
+          "meaningVi": "may mắn thay",
+          "dictionary_glosses": [
+            "may mắn thay"
+          ]
         },
         {
           "source_id": 10390,
@@ -1972,7 +2835,12 @@
           "hanzi": "有意",
           "pinyin": "yǒuyì",
           "dictionary_pinyin": "you3 yi4",
-          "meaningVi": "có ý định"
+          "meaningVi": "có ý định; cố ý; quan tâm đến",
+          "dictionary_glosses": [
+            "có ý định",
+            "cố ý",
+            "quan tâm đến"
+          ]
         },
         {
           "source_id": 10392,
@@ -1980,7 +2848,10 @@
           "hanzi": "诱饵",
           "pinyin": "yòu’ěr",
           "dictionary_pinyin": "you4 er3",
-          "meaningVi": "mồi"
+          "meaningVi": "mồi",
+          "dictionary_glosses": [
+            "mồi"
+          ]
         },
         {
           "source_id": 10393,
@@ -1988,7 +2859,12 @@
           "hanzi": "诱发",
           "pinyin": "yòufā",
           "dictionary_pinyin": "you4 fa1",
-          "meaningVi": "gây ra"
+          "meaningVi": "gây ra; khiến cho; kích thích",
+          "dictionary_glosses": [
+            "gây ra",
+            "khiến cho",
+            "kích thích"
+          ]
         },
         {
           "source_id": 10394,
@@ -1996,7 +2872,12 @@
           "hanzi": "诱惑",
           "pinyin": "yòuhuò",
           "dictionary_pinyin": "you4 huo4",
-          "meaningVi": "lôi cuốn"
+          "meaningVi": "lôi cuốn; dụ dỗ; kích thích",
+          "dictionary_glosses": [
+            "lôi cuốn",
+            "dụ dỗ",
+            "kích thích"
+          ]
         },
         {
           "source_id": 10395,
@@ -2004,7 +2885,10 @@
           "hanzi": "诱人",
           "pinyin": "yòurén",
           "dictionary_pinyin": "you4 ren2",
-          "meaningVi": "hấp dẫn; quyến rũ; mê hoặc"
+          "meaningVi": "hấp dẫn; quyến rũ; mê hoặc",
+          "dictionary_glosses": [
+            "hấp dẫn; quyến rũ; mê hoặc"
+          ]
         },
         {
           "source_id": 10396,
@@ -2012,7 +2896,12 @@
           "hanzi": "幼稚",
           "pinyin": "yòuzhì",
           "dictionary_pinyin": "you4 zhi4",
-          "meaningVi": "trẻ con"
+          "meaningVi": "trẻ con; ấu trĩ; non nớt",
+          "dictionary_glosses": [
+            "trẻ con",
+            "ấu trĩ",
+            "non nớt"
+          ]
         },
         {
           "source_id": 10397,
@@ -2020,7 +2909,12 @@
           "hanzi": "淤泥",
           "pinyin": "yūní",
           "dictionary_pinyin": "yu1 ni2",
-          "meaningVi": "bùn lắng"
+          "meaningVi": "bùn lắng; bùn nhão; bùn",
+          "dictionary_glosses": [
+            "bùn lắng",
+            "bùn nhão",
+            "bùn"
+          ]
         },
         {
           "source_id": 10398,
@@ -2028,7 +2922,10 @@
           "hanzi": "余",
           "pinyin": "yú",
           "dictionary_pinyin": "yu2",
-          "meaningVi": "(văn viết) tôi"
+          "meaningVi": "(văn viết) tôi",
+          "dictionary_glosses": [
+            "(văn viết) tôi"
+          ]
         },
         {
           "source_id": 10399,
@@ -2036,7 +2933,11 @@
           "hanzi": "渔船",
           "pinyin": "yúchuán",
           "dictionary_pinyin": "yu2 chuan2",
-          "meaningVi": "thuyền đánh cá"
+          "meaningVi": "thuyền đánh cá; LT:條|条[tiao2]",
+          "dictionary_glosses": [
+            "thuyền đánh cá",
+            "LT:條|条[tiao2]"
+          ]
         },
         {
           "source_id": 10400,
@@ -2044,7 +2945,11 @@
           "hanzi": "愚蠢",
           "pinyin": "yúchǔn",
           "dictionary_pinyin": "yu2 chun3",
-          "meaningVi": "ngớ ngẩn"
+          "meaningVi": "ngớ ngẩn; ngu ngốc",
+          "dictionary_glosses": [
+            "ngớ ngẩn",
+            "ngu ngốc"
+          ]
         },
         {
           "source_id": 10401,
@@ -2052,7 +2957,12 @@
           "hanzi": "余地",
           "pinyin": "yúdì",
           "dictionary_pinyin": "yu2 di4",
-          "meaningVi": "dư địa"
+          "meaningVi": "dư địa; khoảng trống; độ linh động",
+          "dictionary_glosses": [
+            "dư địa",
+            "khoảng trống",
+            "độ linh động"
+          ]
         },
         {
           "source_id": 10402,
@@ -2060,7 +2970,10 @@
           "hanzi": "愚公移山",
           "pinyin": "yúgōng-yíshān",
           "dictionary_pinyin": "yu2 gong1 yi2 shan1",
-          "meaningVi": "ông lão dời núi (thành ngữ); nghĩa là có chí thì nên"
+          "meaningVi": "ông lão dời núi (thành ngữ); nghĩa là có chí thì nên",
+          "dictionary_glosses": [
+            "ông lão dời núi (thành ngữ); nghĩa là có chí thì nên"
+          ]
         },
         {
           "source_id": 10403,
@@ -2068,7 +2981,10 @@
           "hanzi": "舆论",
           "pinyin": "yúlùn",
           "dictionary_pinyin": "yu2 lun4",
-          "meaningVi": "dư luận"
+          "meaningVi": "dư luận",
+          "dictionary_glosses": [
+            "dư luận"
+          ]
         }
       ],
       "grammar": [

@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../services/minami_translation_service.dart';
 import '../services/japanese_search_ranker.dart';
+import '../services/dictionary_search_index.dart';
 import '../tts_reader.dart';
 import 'minami_voice_translate_screen.dart';
 
@@ -27,7 +28,8 @@ class MinamiDictionaryScreen extends StatefulWidget {
   @visibleForTesting
   static void clearCacheForTesting() {
     _MinamiDictionaryScreenState._generalCsvCache = null;
-    _MinamiDictionaryScreenState._generalParsedCache = null;
+    _MinamiDictionaryScreenState._generalIndexCache = null;
+    _MinamiDictionaryScreenState._generalIndexFuture = null;
     _MinamiDictionaryScreenState._generalQueryCache.clear();
   }
 
@@ -43,7 +45,8 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   static const _historyKey = 'minami_dictionary_history_v1';
   static const _generalHistoryKey = 'minami_dictionary_general_history_v1';
   static String? _generalCsvCache;
-  static List<DictionaryRecord>? _generalParsedCache;
+  static DictionaryIndex? _generalIndexCache;
+  static Future<DictionaryIndex>? _generalIndexFuture;
   static final Map<String, List<DictionaryRecord>> _generalQueryCache = {};
   static const int _maxQueryCacheEntries = 50;
 
@@ -55,6 +58,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   String? _generalError;
   List<DictionaryRecord> _generalResults = [];
   int _generalSearchToken = 0;
+  DateTime? _generalRetryAfter;
   String _cachedLocalKey = '';
   List<DictionaryRecord> _cachedLocalResults = const [];
 
@@ -166,14 +170,19 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       });
     });
 
+    setState(() {
+      _view = 'Tất cả';
+      _generalResults = [];
+      _generalSearching = false;
+    });
     _generalSearchTimer = Timer(const Duration(milliseconds: 350), () async {
       if (!_generalLoaded && !_generalLoading) {
         await _loadGeneralDictionary();
       } else if (_generalLoaded) {
         await _runGeneralSearch();
       }
-      // If the first download is already in progress, _loadGeneralDictionary
-      // will search using the latest text when that shared request completes.
+      // If the first download is already in progress, its completion searches
+      // the latest query; older query tokens are invalidated immediately.
     });
   }
 
@@ -195,16 +204,14 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _loadGeneralDictionary() async {
-    // The initial query may preload the CSV while the JLPT view is active.
-    // Switching to the general dictionary clears visible results, so always
-    // re-run the current query when the data is already loaded.
+  Future<void> _loadGeneralDictionary({bool forceRetry = false}) async {
+    // Keep the JLPT source independent: a common-dictionary failure must not
+    // disable local JLPT search or filters.
     if (_generalLoaded) {
       await _runGeneralSearch();
       return;
     }
-    if (_generalLoading) return;
-    if (_generalCsvCache != null) {
+    if (_generalIndexCache != null || _generalCsvCache != null) {
       setState(() {
         _generalLoaded = true;
         _generalError = null;
@@ -212,6 +219,14 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       await _runGeneralSearch();
       return;
     }
+    if (_generalLoading) return;
+    final retryAfter = _generalRetryAfter;
+    if (!forceRetry &&
+        retryAfter != null &&
+        DateTime.now().isBefore(retryAfter)) {
+      return;
+    }
+
     setState(() {
       _generalLoading = true;
       _generalError = null;
@@ -223,15 +238,17 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
           .get(Uri.parse(_generalDictionaryUrl))
           .timeout(const Duration(seconds: 45));
       if (response.statusCode != 200) {
-        throw Exception('Máy chủ dữ liệu trả về mã HTTP ${response.statusCode}.');
+        throw Exception('Máy chủ dữ liệu trả về mã HTTP \${response.statusCode}.');
       }
       final body = utf8.decode(response.bodyBytes, allowMalformed: true);
       if (body.trim().isEmpty) {
         throw const FormatException('Dữ liệu tải về trống.');
       }
       _generalCsvCache = body;
-      _generalParsedCache = null;
+      _generalIndexCache = null;
+      _generalIndexFuture = null;
       _generalQueryCache.clear();
+      _generalRetryAfter = null;
       if (!mounted) return;
       setState(() {
         _generalLoaded = true;
@@ -245,27 +262,50 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         error,
         targetName: 'kho từ điển phổ thông',
       );
+      _generalRetryAfter = DateTime.now().add(const Duration(seconds: 10));
       setState(() {
         _generalLoading = false;
         _generalError =
-            '$detail Kho JLPT N1–N5 vẫn tra cứu bình thường.';
+            '\$detail Kho JLPT N1–N5 vẫn tra cứu bình thường. Có thể thử lại sau 10 giây.';
       });
     } finally {
       if (ownsClient) client.close();
     }
   }
 
-  Future<List<DictionaryRecord>> _ensureGeneralIndex(int token) async {
-    final existing = _generalParsedCache;
-    if (existing != null) return existing;
+  Future<DictionaryIndex> _ensureGeneralIndex() async {
+    final cached = _generalIndexCache;
+    if (cached != null) return cached;
+    final pending = _generalIndexFuture;
+    if (pending != null) return pending;
     final csv = _generalCsvCache;
-    if (csv == null) return const [];
+    if (csv == null) {
+      throw StateError('CSV phổ thông chưa được tải.');
+    }
 
-    final parsed = <DictionaryRecord>[];
+    final future = _buildGeneralIndex(csv);
+    _generalIndexFuture = future;
+    try {
+      final index = await future;
+      _generalIndexCache = index;
+      // Release the large raw CSV after the compact index is ready.
+      _generalCsvCache = null;
+      return index;
+    } catch (_) {
+      if (identical(_generalIndexFuture, future)) {
+        _generalIndexFuture = null;
+      }
+      rethrow;
+    }
+  }
+
+  Future<DictionaryIndex> _buildGeneralIndex(String csv) async {
+    final parsed = <DictionaryEntry>[];
     final fields = <String>[];
     var field = StringBuffer();
     var quoted = false;
     var i = 0;
+    final stopwatch = Stopwatch()..start();
 
     void finishRow() {
       fields.add(field.toString());
@@ -274,22 +314,28 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         final word = fields[0].trim();
         final meaning = fields[1].trim();
         if (word.isNotEmpty) {
+          final record = <String, String>{
+            'level': 'Phổ thông',
+            'type': 'vocab',
+            'kanji': word,
+            'hiragana': '',
+            'romaji': '',
+            'meaning': meaning,
+            'example': '',
+          };
           parsed.add(
-            JapaneseSearchRanker.prepare(<String, String>{
-              'level': 'Phổ thông',
-              'type': 'vocab',
-              'kanji': word,
-              'hiragana': '',
-              'romaji': '',
-              'meaning': meaning,
-              'example': '',
-            }),
+            DictionaryEntry.fromRecord(
+              record,
+              kanaToRomaji: JapaneseSearchRanker.kanaToRomaji,
+            ),
           );
         }
       }
       fields.clear();
     }
 
+    // Upstream CSV has quoted multi-line meanings and no header row.
+    // Keep quote handling and do not discard the first dictionary row.
     while (i < csv.length) {
       final ch = csv[i];
       if (quoted) {
@@ -314,23 +360,25 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         field.write(ch);
       }
       i++;
-      if (i % 50000 == 0) {
+      if (i % 20000 == 0 && stopwatch.elapsedMilliseconds >= 8) {
         await Future<void>.delayed(Duration.zero);
-        if (!mounted || token != _generalSearchToken) return const [];
+        stopwatch.reset();
       }
     }
     if (i >= csv.length && (field.isNotEmpty || fields.isNotEmpty)) {
       finishRow();
     }
-    _generalParsedCache = parsed;
-    return parsed;
+
+    return DictionaryIndex.buildAsync(
+      parsed,
+      kanaToRomaji: JapaneseSearchRanker.kanaToRomaji,
+    );
   }
 
   Future<void> _runGeneralSearch() async {
-    final csv = _generalCsvCache;
-    final query = _search.text.trim().toLowerCase();
+    final query = _search.text.trim();
     final token = ++_generalSearchToken;
-    if (csv == null || query.isEmpty) {
+    if (query.isEmpty) {
       if (mounted) {
         setState(() {
           _generalResults = [];
@@ -340,9 +388,11 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       return;
     }
 
-    final cached = _generalQueryCache[query];
+    final cacheKey = query.toLowerCase();
+    final cached = _generalQueryCache.remove(cacheKey);
     if (cached != null) {
-      if (mounted) {
+      _generalQueryCache[cacheKey] = cached;
+      if (mounted && token == _generalSearchToken) {
         setState(() {
           _generalResults = cached;
           _generalSearching = false;
@@ -355,31 +405,43 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       setState(() => _generalSearching = true);
     }
 
-    final index = await _ensureGeneralIndex(token);
-    if (!mounted || token != _generalSearchToken) return;
+    try {
+      final index = await _ensureGeneralIndex();
+      if (!mounted || token != _generalSearchToken) return;
+      final scored = await index.searchAsync(
+        query,
+        limit: 120,
+        isCancelled: () => !mounted || token != _generalSearchToken,
+      );
+      if (!mounted || token != _generalSearchToken) return;
 
-    final found = <DictionaryRecord>[];
-    for (var i = 0; i < index.length; i++) {
-      final record = index[i];
-      if (JapaneseSearchRanker.score(record, query) > 0) {
-        found.add(record);
+      // Deduplicate only by the exact legacy ID. Never merge by word/reading.
+      final byLegacyId = <String, ScoredDictionaryEntry>{};
+      for (final result in scored) {
+        byLegacyId.putIfAbsent(result.entry.id, () => result);
       }
-      if (i > 0 && i % 8000 == 0) {
-        await Future<void>.delayed(Duration.zero);
-        if (!mounted || token != _generalSearchToken) return;
-      }
-    }
+      final ranked = byLegacyId.values
+          .take(100)
+          .map((result) => Map<String, String>.from(result.entry.record))
+          .toList(growable: false);
 
-    final ranked = JapaneseSearchRanker.rank(found, query).take(100).toList();
-    if (_generalQueryCache.length >= _maxQueryCacheEntries) {
-      _generalQueryCache.remove(_generalQueryCache.keys.first);
+      if (_generalQueryCache.length >= _maxQueryCacheEntries) {
+        _generalQueryCache.remove(_generalQueryCache.keys.first);
+      }
+      _generalQueryCache[cacheKey] = ranked;
+      if (!mounted || token != _generalSearchToken) return;
+      setState(() {
+        _generalResults = ranked;
+        _generalSearching = false;
+      });
+    } catch (error) {
+      if (!mounted || token != _generalSearchToken) return;
+      setState(() {
+        _generalSearching = false;
+        _generalError =
+            'Không thể lập chỉ mục kho phổ thông: \$error. Kho JLPT N1–N5 vẫn hoạt động.';
+      });
     }
-    _generalQueryCache[query] = ranked;
-    if (!mounted || token != _generalSearchToken) return;
-    setState(() {
-      _generalResults = ranked;
-      _generalSearching = false;
-    });
   }
 
   Future<void> _toggleFavorite(DictionaryRecord e) async {

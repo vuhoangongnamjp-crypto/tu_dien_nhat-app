@@ -278,18 +278,15 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     if (cached != null) return cached;
     final pending = _generalIndexFuture;
     if (pending != null) return pending;
-    final csv = _generalCsvCache;
-    if (csv == null) {
+    if (_generalCsvCache == null) {
       throw StateError('CSV phổ thông chưa được tải.');
     }
 
-    final future = _buildGeneralIndex(csv);
+    final future = _buildGeneralIndex();
     _generalIndexFuture = future;
     try {
       final index = await future;
       _generalIndexCache = index;
-      // Release the large raw CSV after the compact index is ready.
-      _generalCsvCache = null;
       return index;
     } catch (_) {
       if (identical(_generalIndexFuture, future)) {
@@ -299,7 +296,22 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     }
   }
 
-  Future<DictionaryIndex> _buildGeneralIndex(String csv) async {
+  Future<DictionaryIndex> _buildGeneralIndex() async {
+    var csv = _generalCsvCache;
+    if (csv == null) {
+      throw StateError('CSV phổ thông chưa được tải.');
+    }
+    final parsed = await _parseGeneralCsv(csv);
+    // Drop the raw multi-megabyte CSV before allocating the search index.
+    csv = null;
+    _generalCsvCache = null;
+    return DictionaryIndex.buildAsync(
+      parsed,
+      kanaToRomaji: JapaneseSearchRanker.kanaToRomaji,
+    );
+  }
+
+  Future<List<DictionaryEntry>> _parseGeneralCsv(String csv) async {
     final parsed = <DictionaryEntry>[];
     final fields = <String>[];
     var field = StringBuffer();
@@ -368,11 +380,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     if (i >= csv.length && (field.isNotEmpty || fields.isNotEmpty)) {
       finishRow();
     }
-
-    return DictionaryIndex.buildAsync(
-      parsed,
-      kanaToRomaji: JapaneseSearchRanker.kanaToRomaji,
-    );
+    return parsed;
   }
 
   Future<void> _runGeneralSearch() async {

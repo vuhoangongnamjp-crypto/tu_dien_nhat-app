@@ -100,7 +100,7 @@ class JapaneseSearchRanker {
         i++;
       }
     }
-    return normalizeRomaji(out.toString());
+    return out.toString();
   }
 
   /// Build reusable normalized fields once when dictionary assets are loaded.
@@ -112,7 +112,7 @@ class JapaneseSearchRanker {
     final example = (entry['example'] ?? '').trim();
     copy['kanjiNorm'] = (entry['kanji'] ?? '').trim().toLowerCase();
     copy['kanaNorm'] = kana.toLowerCase();
-    copy['romajiNorm'] = romaji;
+    copy['romajiNorm'] = normalizeRomaji(romaji);
     copy['moraCount'] = kana.runes.length.toString();
     copy['tokenLen'] = romaji.length.toString();
     copy['meaningVi'] = meaning;
@@ -131,7 +131,7 @@ class JapaneseSearchRanker {
     final kana = entry['kanaNorm'] ?? (entry['hiragana'] ?? '').trim().toLowerCase();
     final kanaPlain = kana.replaceAll(' ', '');
     final qKana = query.replaceAll(' ', '');
-    final romaji = entry['romajiNorm'] ?? kanaToRomaji(kana);
+    final romaji = entry['romajiNorm'] ?? normalizeRomaji(kanaToRomaji(kana));
     final qRomaji = normalizeRomaji(query);
     final meaning = (entry['meaningVi'] ?? entry['meaning'] ?? '').toLowerCase();
     final meaningPlain = entry['meaningViPlain'] ?? normalizeVietnamese(meaning);

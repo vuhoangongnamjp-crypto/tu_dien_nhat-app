@@ -87,6 +87,7 @@ class DrivingLicenseQuestion {
   final List<DrivingLicenseChoice> choices;
   final bool correctAnswer;
   final String explanationVi;
+  final String? explanationJa;
   final List<String> sourceIds;
   final String? sceneGroupId;
   final DateTime updatedAt;
@@ -107,6 +108,7 @@ class DrivingLicenseQuestion {
     required this.choices,
     required this.correctAnswer,
     required this.explanationVi,
+    this.explanationJa,
     required this.sourceIds,
     required this.updatedAt,
     required this.status,
@@ -160,6 +162,7 @@ class DrivingLicenseQuestion {
       choices: choices,
       correctAnswer: answer,
       explanationVi: json['explanation_vi']?.toString() ?? '',
+      explanationJa: json['explanation_jp']?.toString(),
       sourceIds: (json['source_ids'] as List? ?? const []).map((v) => v.toString()).toList(growable: false),
       sceneGroupId: json['scene_group_id']?.toString(),
       updatedAt: updatedAt,

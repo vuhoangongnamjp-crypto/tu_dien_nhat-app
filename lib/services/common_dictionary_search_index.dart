@@ -37,8 +37,10 @@ class CommonDictionarySearchIndex {
   final Map<int, Set<String>> _entryAliases;
 
   // Curated reading data, verified against the Agency for Cultural Affairs /
-  // MEXT Japanese-learning material and established dictionary entries.
-  // This is an explicit source-backed override, never a kanji-reading guess.
+  // MEXT Japanese-learning material (p.14):
+  // https://www.nihongo-ews.mext.go.jp/contents_files/download/?cfid=295&content_id=768
+  // Cross-check: https://kotobank.jp/word/%E5%AD%A6%E6%A0%A1-45158
+  // This is a source-backed override, never a kanji-reading guess.
   static const Map<String, String> _verifiedKanaByHeadword = {
     '学校': 'がっこう',
   };

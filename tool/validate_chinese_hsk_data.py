@@ -143,12 +143,52 @@ def main():
         fail(f"expected 20 unique HSK 1 lessons after legacy merge; got {len(combined_hsk1)}")
     if len(ids) != 116:
         fail(f"expected 116 unique supplemental HSK 1-6 lesson IDs; got {len(ids)}")
+
+    # Advanced HSK 7–9 is one official combined band; MINAMI groups it internally.
+    provenance = read_json(ASSETS / "hsk7_9_provenance.json")
+    advanced_ids = set()
+    provenance_by_id = {lesson["id"]: lesson for lesson in provenance.get("lessons", [])}
+    for level in range(7, 10):
+        data = read_json(ASSETS / f"hsk{level}.json")
+        if data.get("level") != level or data.get("script") != "Hans":
+            fail(f"hsk{level}.json metadata mismatch")
+        if len(data.get("lessons", [])) != 3:
+            fail(f"hsk{level}.json must contain exactly 3 MINAMI advanced-band lessons")
+        for item in data["lessons"]:
+            if not re.fullmatch(r"zh-hsk[7-9]-[0-9]{2}", item.get("id", "")):
+                fail(f"invalid advanced lesson id: {item.get('id')}")
+            if item.get("level") != level or item.get("script") != "Hans":
+                fail(f"{item.get('id')}: advanced level/script mismatch")
+            if item["id"] in advanced_ids:
+                fail(f"duplicate advanced lesson id: {item['id']}")
+            advanced_ids.add(item["id"])
+            if not 3 <= len(item.get("grammarNotes", [])) <= 5:
+                fail(f"{item['id']}: expected 3-5 grammar structures")
+            if len(item.get("vocabulary", [])) != 25:
+                fail(f"{item['id']}: expected exactly 25 vocabulary entries")
+            if len({w.get("hanzi") for w in item["vocabulary"]}) != 25:
+                fail(f"{item['id']}: duplicate vocabulary entry")
+            for word in item["vocabulary"]:
+                for field in ("hanzi", "pinyin", "meaningVi"):
+                    check_text(word.get(field), f"{item['id']}.{field}")
+            if len(item.get("examples", [])) < 2 or len(item.get("exercises", [])) < 4:
+                fail(f"{item['id']}: expected at least 2 examples and 4 exercises")
+            if item.get("verified") is not False or item.get("needs_review") is not True:
+                fail(f"{item['id']}: advanced data must remain pending editorial verification")
+            source_record = provenance_by_id.get(item["id"])
+            if source_record is None or len(source_record.get("vocabulary", [])) != 25:
+                fail(f"{item['id']}: missing 25-entry source provenance")
+    if len(advanced_ids) != 9 or len(provenance_by_id) != 9:
+        fail("expected 9 unique advanced lessons with source provenance")
+
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: HSK 1: 16 supplemental + 4 legacy lessons; all meet 20 words and 3-4 grammar structures")
     print("PASS: 20 authored HSK 2 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 15+ exercises")
     print("PASS: 20 authored HSK 3 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 15+ exercises")
     print("PASS: 20 authored HSK 4 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 15+ exercises")
     print("PASS: HSK 5-6: 40 lessons meet 25 words, 3-4 grammar structures, 4+ examples and 20+ exercises")
+    print("PASS: HSK 7–9: 9 internal lessons, 25 source-matched words and 3–5 grammar structures per lesson; all remain pending review")
+    print("PASS: HSK 7–9 source provenance and non-verified review status")
     print("PASS: legacy IDs zh-basic-01..04 and progress key preserved")
 
 if __name__ == "__main__":

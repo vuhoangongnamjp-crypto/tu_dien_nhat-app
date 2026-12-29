@@ -7,33 +7,138 @@
       "id": "zh-hsk7-01",
       "level": 7,
       "script": "Hans",
-      "titleVi": "Nghiên cứu và học thuật",
-      "introduction": "Bài học nâng cao HSK 7: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề nghiên cứu và học thuật. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "titleVi": "Từ vựng nâng cao · Nhóm A",
+      "introduction": "Bộ từ vựng thuộc dải HSK 7–9 nâng cao. MINAMI chia nội dung thành các chặng học nội bộ để dễ ôn tập; đề cương HSK 3.0 chính thức gộp cấp 7–9 thành một dải chung. Pinyin đối chiếu danh sách đề cương; nghĩa tiếng Việt đối chiếu CVDICT theo đúng cách đọc. Phần ngữ pháp, mẫu câu và diễn giải vẫn cần rà soát biên tập trước khi đánh dấu xác minh.",
       "grammarNotes": [
-        "不仅……而且……：không những… mà còn…",
-        "在……的基础上：trên cơ sở…",
-        "由此可见：từ đó có thể thấy…"
+        "后—：Tiền tố chỉ thời kỳ hoặc giai đoạn sau một mốc/sự kiện.",
+        "—观：Hậu tố tạo danh từ chỉ quan điểm hoặc cách nhìn nhận.",
+        "—界：Hậu tố chỉ giới, lĩnh vực hoặc cộng đồng nghề nghiệp."
       ],
       "vocabulary": [
         {
-          "hanzi": "学术界",
-          "pinyin": "xuéshùjiè",
-          "meaningVi": "giới học thuật"
+          "hanzi": "挨",
+          "pinyin": "āi",
+          "meaningVi": "theo thứ tự; theo trình tự; gần; kế cận"
         },
         {
-          "hanzi": "研究成果",
-          "pinyin": "yánjiū chéngguǒ",
-          "meaningVi": "thành quả nghiên cứu"
+          "hanzi": "挨家挨户",
+          "pinyin": "āijiā-āihù",
+          "meaningVi": "đi từng nhà một"
         },
         {
-          "hanzi": "研究方法",
-          "pinyin": "yánjiū fāngfǎ",
-          "meaningVi": "phương pháp nghiên cứu"
+          "hanzi": "哀求",
+          "pinyin": "āiqiú",
+          "meaningVi": "cầu xin; năn nỉ; van xin"
         },
         {
-          "hanzi": "数据分析",
-          "pinyin": "shùjù fēnxī",
-          "meaningVi": "phân tích dữ liệu"
+          "hanzi": "癌",
+          "pinyin": "ái",
+          "meaningVi": "ung thư; bệnh ung thư"
+        },
+        {
+          "hanzi": "癌症",
+          "pinyin": "áizhèng",
+          "meaningVi": "ung thư"
+        },
+        {
+          "hanzi": "爱戴",
+          "pinyin": "àidài",
+          "meaningVi": "yêu thương và tôn trọng"
+        },
+        {
+          "hanzi": "暧昧",
+          "pinyin": "àimèi",
+          "meaningVi": "mơ hồ; không rõ ràng; lập lờ"
+        },
+        {
+          "hanzi": "爱慕",
+          "pinyin": "àimù",
+          "meaningVi": "ngưỡng mộ; khâm phục"
+        },
+        {
+          "hanzi": "碍事",
+          "pinyin": "àishì",
+          "meaningVi": "gây cản trở; là trở ngại; (thường ở dạng phủ định) quan trọng; ảnh hưởng"
+        },
+        {
+          "hanzi": "爱惜",
+          "pinyin": "àixī",
+          "meaningVi": "trân trọng; quý trọng; sử dụng tiết kiệm"
+        },
+        {
+          "hanzi": "艾滋病",
+          "pinyin": "àizībìng",
+          "meaningVi": "AIDS (từ mượn)"
+        },
+        {
+          "hanzi": "安定",
+          "pinyin": "āndìng",
+          "meaningVi": "ổn định; bình tĩnh; định cư; làm cho ổn định; Valium; diazepam"
+        },
+        {
+          "hanzi": "安抚",
+          "pinyin": "ānfǔ",
+          "meaningVi": "xoa dịu; dẹp yên; an ủi"
+        },
+        {
+          "hanzi": "安眠药",
+          "pinyin": "ānmiányào",
+          "meaningVi": "thuốc ngủ"
+        },
+        {
+          "hanzi": "安宁",
+          "pinyin": "ānníng",
+          "meaningVi": "yên bình; yên tĩnh; điềm tĩnh"
+        },
+        {
+          "hanzi": "安稳",
+          "pinyin": "ānwěn",
+          "meaningVi": "vững vàng; ổn định; điềm tĩnh; bình tĩnh; (giấc ngủ) ngon; (quá trình chuyển đổi) suôn sẻ"
+        },
+        {
+          "hanzi": "安详",
+          "pinyin": "ānxiáng",
+          "meaningVi": "bình thản"
+        },
+        {
+          "hanzi": "安心",
+          "pinyin": "ānxīn",
+          "meaningVi": "an tâm; cảm thấy nhẹ nhõm; yên lòng"
+        },
+        {
+          "hanzi": "安逸",
+          "pinyin": "ānyì",
+          "meaningVi": "dễ chịu và thoải mái; dễ dàng"
+        },
+        {
+          "hanzi": "安置",
+          "pinyin": "ānzhì",
+          "meaningVi": "tìm chỗ cho; giúp ổn định; sắp xếp cho"
+        },
+        {
+          "hanzi": "案件",
+          "pinyin": "ànjiàn",
+          "meaningVi": "vụ án; trường hợp"
+        },
+        {
+          "hanzi": "按理",
+          "pinyin": "ànlǐ",
+          "meaningVi": "theo lý; thông thường; bình thường"
+        },
+        {
+          "hanzi": "按钮",
+          "pinyin": "ànniǔ",
+          "meaningVi": "nút bấm"
+        },
+        {
+          "hanzi": "按说",
+          "pinyin": "ànshuō",
+          "meaningVi": "theo lẽ thường; thông thường; bình thường"
+        },
+        {
+          "hanzi": "暗中",
+          "pinyin": "ànzhōng",
+          "meaningVi": "trong bóng tối; bí mật; lén lút"
         }
       ],
       "examples": [
@@ -50,38 +155,38 @@
       ],
       "exercises": [
         {
-          "prompt": "学术界 có nghĩa là gì?",
+          "prompt": "“挨” có nghĩa là gì?",
           "options": [
-            "giới học thuật",
-            "thành quả nghiên cứu",
-            "phương pháp nghiên cứu"
+            "theo thứ tự; theo trình tự; gần; kế cận",
+            "đi từng nhà một",
+            "cầu xin; năn nỉ; van xin"
           ],
           "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 研究成果.",
+          "prompt": "“挨家挨户” có nghĩa là gì?",
           "options": [
-            "phương pháp nghiên cứu",
-            "thành quả nghiên cứu",
-            "phân tích dữ liệu"
+            "đi từng nhà một",
+            "theo thứ tự; theo trình tự; gần; kế cận",
+            "cầu xin; năn nỉ; van xin"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Pinyin nào đúng với 研究方法?",
+          "prompt": "“哀求” có nghĩa là gì?",
           "options": [
-            "xuéshùjiè",
-            "yánjiū fāngfǎ",
-            "shùjù fēnxī"
+            "cầu xin; năn nỉ; van xin",
+            "theo thứ tự; theo trình tự; gần; kế cận",
+            "đi từng nhà một"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 数据分析.",
+          "prompt": "“癌” có nghĩa là gì?",
           "options": [
-            "phân tích dữ liệu",
-            "thành quả nghiên cứu",
-            "giới học thuật"
+            "ung thư; bệnh ung thư",
+            "theo thứ tự; theo trình tự; gần; kế cận",
+            "đi từng nhà một"
           ],
           "answerIndex": 0
         }
@@ -89,39 +194,144 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
     },
     {
       "id": "zh-hsk7-02",
       "level": 7,
       "script": "Hans",
-      "titleVi": "Phân tích dữ liệu và lập luận",
-      "introduction": "Bài học nâng cao HSK 7: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề phân tích dữ liệu và lập luận. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "titleVi": "Từ vựng nâng cao · Nhóm C",
+      "introduction": "Bộ từ vựng thuộc dải HSK 7–9 nâng cao. MINAMI chia nội dung thành các chặng học nội bộ để dễ ôn tập; đề cương HSK 3.0 chính thức gộp cấp 7–9 thành một dải chung. Pinyin đối chiếu danh sách đề cương; nghĩa tiếng Việt đối chiếu CVDICT theo đúng cách đọc. Phần ngữ pháp, mẫu câu và diễn giải vẫn cần rà soát biên tập trước khi đánh dấu xác minh.",
       "grammarNotes": [
-        "不仅……而且……：không những… mà còn…",
-        "在……的基础上：trên cơ sở…",
-        "由此可见：từ đó có thể thấy…"
+        "巴不得：Rất mong, nóng lòng muốn điều gì xảy ra.",
+        "并非：Không phải là; phủ định có sắc thái nhấn mạnh.",
+        "免不了：Khó tránh khỏi; không thể tránh được."
       ],
       "vocabulary": [
         {
-          "hanzi": "理论框架",
-          "pinyin": "lǐlùn kuàngjià",
-          "meaningVi": "khung lý thuyết"
+          "hanzi": "传单",
+          "pinyin": "chuándān",
+          "meaningVi": "tờ rơi; tờ quảng cáo; tờ gấp"
         },
         {
-          "hanzi": "实证",
-          "pinyin": "shízhèng",
-          "meaningVi": "thực chứng"
+          "hanzi": "传媒",
+          "pinyin": "chuánméi",
+          "meaningVi": "truyền thông"
         },
         {
-          "hanzi": "假设",
-          "pinyin": "jiǎshè",
-          "meaningVi": "giả thuyết"
+          "hanzi": "传奇",
+          "pinyin": "chuánqí",
+          "meaningVi": "huyền thoại; câu chuyện truyền kỳ; lãng mạn"
         },
         {
-          "hanzi": "论据",
-          "pinyin": "lùnjù",
-          "meaningVi": "luận cứ"
+          "hanzi": "传人",
+          "pinyin": "chuánrén",
+          "meaningVi": "truyền dạy; truyền đạt; đệ tử"
+        },
+        {
+          "hanzi": "传闻",
+          "pinyin": "chuánwén",
+          "meaningVi": "tin đồn"
+        },
+        {
+          "hanzi": "传言",
+          "pinyin": "chuányán",
+          "meaningVi": "tin đồn; nghe nói"
+        },
+        {
+          "hanzi": "喘",
+          "pinyin": "chuǎn",
+          "meaningVi": "thở dốc; thở hổn hển; hen suyễn"
+        },
+        {
+          "hanzi": "喘息",
+          "pinyin": "chuǎnxī",
+          "meaningVi": "thở hổn hển; nghỉ lấy hơi"
+        },
+        {
+          "hanzi": "串门",
+          "pinyin": "chuànmén",
+          "meaningVi": "ghé thăm; ghé qua; thăm nhà ai đó"
+        },
+        {
+          "hanzi": "窗帘",
+          "pinyin": "chuānglián",
+          "meaningVi": "rèm cửa sổ"
+        },
+        {
+          "hanzi": "创伤",
+          "pinyin": "chuāngshāng",
+          "meaningVi": "vết thương; chấn thương; tổn thương"
+        },
+        {
+          "hanzi": "床位",
+          "pinyin": "chuángwèi",
+          "meaningVi": "giường (trong bệnh viện, khách sạn, tàu hoả, v.v.); giường nằm; giường tầng"
+        },
+        {
+          "hanzi": "创",
+          "pinyin": "chuàng",
+          "meaningVi": "khởi xướng; tạo ra; đạt được (điều gì đó lần đầu tiên)"
+        },
+        {
+          "hanzi": "创始人",
+          "pinyin": "chuàngshǐrén",
+          "meaningVi": "người sáng lập; nhà sáng lập; người khởi xướng"
+        },
+        {
+          "hanzi": "吹牛",
+          "pinyin": "chuīniú",
+          "meaningVi": "nói khoác; nói phét; tán gẫu (phương ngữ)"
+        },
+        {
+          "hanzi": "吹捧",
+          "pinyin": "chuīpěng",
+          "meaningVi": "tâng bốc; khen ngợi thành tích của ai đó; sự nịnh hót"
+        },
+        {
+          "hanzi": "炊烟",
+          "pinyin": "chuīyān",
+          "meaningVi": "khói bốc lên từ bếp"
+        },
+        {
+          "hanzi": "垂",
+          "pinyin": "chuí",
+          "meaningVi": "treo (xuống); rủ; lủng lẳng"
+        },
+        {
+          "hanzi": "捶",
+          "pinyin": "chuí",
+          "meaningVi": "đánh (bằng gậy hoặc nắm đấm); đấm; giã"
+        },
+        {
+          "hanzi": "锤",
+          "pinyin": "chuí",
+          "meaningVi": "búa; rèn thành hình; cái quả cân (ví dụ: của cân đòn hoặc cân bàn)"
+        },
+        {
+          "hanzi": "垂头丧气",
+          "pinyin": "chuítóu-sàngqì",
+          "meaningVi": "cúi đầu ủ rũ (thành ngữ); chán nản; mất tinh thần"
+        },
+        {
+          "hanzi": "纯粹",
+          "pinyin": "chúncuì",
+          "meaningVi": "thuần khiết; tinh khiết; hoàn toàn"
+        },
+        {
+          "hanzi": "醇厚",
+          "pinyin": "chúnhòu",
+          "meaningVi": "đậm đà và phong phú; đơn giản và tốt bụng"
+        },
+        {
+          "hanzi": "纯洁",
+          "pinyin": "chúnjié",
+          "meaningVi": "thuần khiết; trong sạch và liêm chính; làm cho tinh khiết"
+        },
+        {
+          "hanzi": "淳朴",
+          "pinyin": "chúnpǔ",
+          "meaningVi": "giản dị và thật thà; chất phác; ngây thơ"
         }
       ],
       "examples": [
@@ -138,38 +348,38 @@
       ],
       "exercises": [
         {
-          "prompt": "理论框架 có nghĩa là gì?",
+          "prompt": "“传单” có nghĩa là gì?",
           "options": [
-            "khung lý thuyết",
-            "thực chứng",
-            "giả thuyết"
+            "tờ rơi; tờ quảng cáo; tờ gấp",
+            "truyền thông",
+            "huyền thoại; câu chuyện truyền kỳ; lãng mạn"
           ],
           "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 实证.",
+          "prompt": "“传媒” có nghĩa là gì?",
           "options": [
-            "giả thuyết",
-            "thực chứng",
-            "luận cứ"
+            "truyền thông",
+            "tờ rơi; tờ quảng cáo; tờ gấp",
+            "huyền thoại; câu chuyện truyền kỳ; lãng mạn"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Pinyin nào đúng với 假设?",
+          "prompt": "“传奇” có nghĩa là gì?",
           "options": [
-            "lǐlùn kuàngjià",
-            "jiǎshè",
-            "lùnjù"
+            "huyền thoại; câu chuyện truyền kỳ; lãng mạn",
+            "tờ rơi; tờ quảng cáo; tờ gấp",
+            "truyền thông"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 论据.",
+          "prompt": "“传人” có nghĩa là gì?",
           "options": [
-            "luận cứ",
-            "thực chứng",
-            "khung lý thuyết"
+            "truyền dạy; truyền đạt; đệ tử",
+            "tờ rơi; tờ quảng cáo; tờ gấp",
+            "truyền thông"
           ],
           "answerIndex": 0
         }
@@ -177,39 +387,144 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
     },
     {
       "id": "zh-hsk7-03",
       "level": 7,
       "script": "Hans",
-      "titleVi": "Đọc hiểu văn bản chuyên sâu",
-      "introduction": "Bài học nâng cao HSK 7: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề đọc hiểu văn bản chuyên sâu. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "titleVi": "Từ vựng nâng cao · Nhóm F",
+      "introduction": "Bộ từ vựng thuộc dải HSK 7–9 nâng cao. MINAMI chia nội dung thành các chặng học nội bộ để dễ ôn tập; đề cương HSK 3.0 chính thức gộp cấp 7–9 thành một dải chung. Pinyin đối chiếu danh sách đề cương; nghĩa tiếng Việt đối chiếu CVDICT theo đúng cách đọc. Phần ngữ pháp, mẫu câu và diễn giải vẫn cần rà soát biên tập trước khi đánh dấu xác minh.",
       "grammarNotes": [
-        "不仅……而且……：không những… mà còn…",
-        "在……的基础上：trên cơ sở…",
-        "由此可见：từ đó có thể thấy…"
+        "若干：Một số; một lượng không xác định.",
+        "大为：Rất; ở mức độ đáng kể, thường đứng trước động từ hoặc tính từ.",
+        "略微：Hơi; một chút, biểu thị mức độ nhẹ."
       ],
       "vocabulary": [
         {
-          "hanzi": "结论",
-          "pinyin": "jiélùn",
-          "meaningVi": "kết luận"
+          "hanzi": "俯首",
+          "pinyin": "fǔshǒu",
+          "meaningVi": "cúi đầu"
         },
         {
-          "hanzi": "学科",
-          "pinyin": "xuékē",
-          "meaningVi": "ngành học"
+          "hanzi": "腐朽",
+          "pinyin": "fǔxiǔ",
+          "meaningVi": "mục nát; suy tàn; suy đồi"
         },
         {
-          "hanzi": "文献",
-          "pinyin": "wénxiàn",
-          "meaningVi": "tài liệu nghiên cứu"
+          "hanzi": "抚恤",
+          "pinyin": "fǔxù",
+          "meaningVi": "(của một tổ chức có trách nhiệm chăm sóc) hỗ trợ tài chính cho thân nhân của người đã qua đời hoặc bị thương nặng"
         },
         {
-          "hanzi": "引用",
-          "pinyin": "yǐnyòng",
-          "meaningVi": "trích dẫn"
+          "hanzi": "抚养",
+          "pinyin": "fǔyǎng",
+          "meaningVi": "nuôi dưỡng; nuôi nấng; chăm sóc"
+        },
+        {
+          "hanzi": "斧子",
+          "pinyin": "fǔzi",
+          "meaningVi": "cái rìu; rìu nhỏ"
+        },
+        {
+          "hanzi": "负",
+          "pinyin": "fù",
+          "meaningVi": "mang; cõng; quay lưng"
+        },
+        {
+          "hanzi": "附",
+          "pinyin": "fù",
+          "meaningVi": "thêm; đính kèm; gần; được đính kèm"
+        },
+        {
+          "hanzi": "赴",
+          "pinyin": "fù",
+          "meaningVi": "đi; thăm (ví dụ: nước khác); tham dự (tiệc, v.v.)"
+        },
+        {
+          "hanzi": "腹",
+          "pinyin": "fù",
+          "meaningVi": "bụng; dạ dày"
+        },
+        {
+          "hanzi": "副本",
+          "pinyin": "fùběn",
+          "meaningVi": "bản sao; bản trùng; bản chép lại"
+        },
+        {
+          "hanzi": "复查",
+          "pinyin": "fùchá",
+          "meaningVi": "kiểm tra lại; tái kiểm tra"
+        },
+        {
+          "hanzi": "附带",
+          "pinyin": "fùdài",
+          "meaningVi": "bổ sung; tình cờ; trong ngoặc"
+        },
+        {
+          "hanzi": "复发",
+          "pinyin": "fùfā",
+          "meaningVi": "tái phát (bệnh); tái xuất hiện; tái nghiện (trạng thái xấu trước đây)"
+        },
+        {
+          "hanzi": "富含",
+          "pinyin": "fùhán",
+          "meaningVi": "chứa đựng số lượng lớn; giàu về"
+        },
+        {
+          "hanzi": "富豪",
+          "pinyin": "fùháo",
+          "meaningVi": "người giàu có và quyền lực"
+        },
+        {
+          "hanzi": "复合",
+          "pinyin": "fùhé",
+          "meaningVi": "(về người từng mâu thuẫn) hòa giải; (về cặp đôi) quay lại với nhau"
+        },
+        {
+          "hanzi": "附和",
+          "pinyin": "fùhè",
+          "meaningVi": "đồng ý; theo; phụ họa (điều ai đó nói)"
+        },
+        {
+          "hanzi": "复活",
+          "pinyin": "fùhuó",
+          "meaningVi": "hồi sinh; (nghĩa đen và bóng) sống lại; (tôn giáo) sự phục sinh"
+        },
+        {
+          "hanzi": "附加",
+          "pinyin": "fùjiā",
+          "meaningVi": "bổ sung; phụ lục"
+        },
+        {
+          "hanzi": "富强",
+          "pinyin": "fùqiáng",
+          "meaningVi": "giàu mạnh"
+        },
+        {
+          "hanzi": "附属",
+          "pinyin": "fùshǔ",
+          "meaningVi": "công ty con; phụ trợ; đính kèm"
+        },
+        {
+          "hanzi": "复苏",
+          "pinyin": "fùsū",
+          "meaningVi": "phục hồi (sức khỏe, kinh tế); hồi sức; phục sinh"
+        },
+        {
+          "hanzi": "富翁",
+          "pinyin": "fùwēng",
+          "meaningVi": "người giàu; triệu phú; tỷ phú"
+        },
+        {
+          "hanzi": "腹泻",
+          "pinyin": "fùxiè",
+          "meaningVi": "tiêu chảy; bị tiêu chảy"
+        },
+        {
+          "hanzi": "复兴",
+          "pinyin": "fùxīng",
+          "meaningVi": "phục hồi; phục hưng"
         }
       ],
       "examples": [
@@ -226,38 +541,38 @@
       ],
       "exercises": [
         {
-          "prompt": "结论 có nghĩa là gì?",
+          "prompt": "“俯首” có nghĩa là gì?",
           "options": [
-            "kết luận",
-            "ngành học",
-            "tài liệu nghiên cứu"
+            "cúi đầu",
+            "mục nát; suy tàn; suy đồi",
+            "(của một tổ chức có trách nhiệm chăm sóc) hỗ trợ tài chính cho thân nhân của người đã qua đời hoặc bị thương nặng"
           ],
           "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 学科.",
+          "prompt": "“腐朽” có nghĩa là gì?",
           "options": [
-            "tài liệu nghiên cứu",
-            "ngành học",
-            "trích dẫn"
+            "mục nát; suy tàn; suy đồi",
+            "cúi đầu",
+            "(của một tổ chức có trách nhiệm chăm sóc) hỗ trợ tài chính cho thân nhân của người đã qua đời hoặc bị thương nặng"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Pinyin nào đúng với 文献?",
+          "prompt": "“抚恤” có nghĩa là gì?",
           "options": [
-            "jiélùn",
-            "wénxiàn",
-            "yǐnyòng"
+            "(của một tổ chức có trách nhiệm chăm sóc) hỗ trợ tài chính cho thân nhân của người đã qua đời hoặc bị thương nặng",
+            "cúi đầu",
+            "mục nát; suy tàn; suy đồi"
           ],
-          "answerIndex": 1
+          "answerIndex": 0
         },
         {
-          "prompt": "Chọn nghĩa đúng của 引用.",
+          "prompt": "“抚养” có nghĩa là gì?",
           "options": [
-            "trích dẫn",
-            "ngành học",
-            "kết luận"
+            "nuôi dưỡng; nuôi nấng; chăm sóc",
+            "cúi đầu",
+            "mục nát; suy tàn; suy đồi"
           ],
           "answerIndex": 0
         }
@@ -265,7 +580,7 @@
       "verified": false,
       "verification_source": null,
       "needs_review": true,
-      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+      "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
     }
   ]
 }

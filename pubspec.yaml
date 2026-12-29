@@ -40,4 +40,7 @@ flutter:
     - assets/n3_minami_original.json
     - assets/chinese_hsk/
     - assets/bjt/
-    - assets/driving_license/
+    - assets/driving_license/manifest.json
+    - assets/driving_license/karimen.json
+    - assets/driving_license/honmen.json
+    - assets/driving_license/gentsuki.json

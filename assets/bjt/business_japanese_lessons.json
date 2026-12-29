@@ -172,7 +172,11 @@
           "answer": 0,
           "explanation": "冒頭の「本日付で…着任しました」が根拠です。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-01 (stage=Nền tảng công sở) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-02",
@@ -343,7 +347,11 @@
           "answer": 2,
           "explanation": "不在時は戻り時刻と折り返しの必要性を確認します。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-02 (stage=Nền tảng công sở) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-03",
@@ -514,7 +522,11 @@
           "answer": 1,
           "explanation": "最後に水曜日の十時で合意しています。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-03 (stage=Nền tảng công sở) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-04",
@@ -685,7 +697,11 @@
           "answer": 0,
           "explanation": "添付の有無とファイル名を確認するとあります。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-04 (stage=Tác nghiệp) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-05",
@@ -856,7 +872,11 @@
           "answer": 1,
           "explanation": "課長の指示は先方確認と本日中の対応案共有です。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-05 (stage=Tác nghiệp) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-06",
@@ -1027,7 +1047,11 @@
           "answer": 1,
           "explanation": "本文は相手の提案を受け止め、代替案を示すと説明しています。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-06 (stage=Tác nghiệp) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-07",
@@ -1198,7 +1222,11 @@
           "answer": 0,
           "explanation": "午後に対応し、十五時までに送ると約束しています。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-07 (stage=Tác nghiệp) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-08",
@@ -1369,7 +1397,11 @@
           "answer": 1,
           "explanation": "本文はまず相手の話を最後まで聞くと説明しています。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-08 (stage=Điều phối) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-09",
@@ -1540,7 +1572,11 @@
           "answer": 3,
           "explanation": "本文では品質・納期・サポート体制が挙げられています。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-09 (stage=Điều phối) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-10",
@@ -1711,7 +1747,11 @@
           "answer": 3,
           "explanation": "本文にあるのは品番・数量・単価・納期・納品先です。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-10 (stage=Điều phối) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-11",
@@ -1882,7 +1922,11 @@
           "answer": 0,
           "explanation": "本文の最後に再発防止策と対応記録とあります。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-11 (stage=Quản lý công việc) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     },
     {
       "id": "bjt-12",
@@ -2053,7 +2097,11 @@
           "answer": 0,
           "explanation": "本文では成果だけでなく過程や貢献、改善も確認するとあります。"
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học BJT id=bjt-12 (stage=Quản lý công việc) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
     }
   ]
 }

@@ -14,16 +14,34 @@
       {
         "question": "このメールの目的として最も適切なものはどれですか。",
         "options": [
-          { "index": 1, "text": "会議の日時を延期すること" },
-          { "index": 2, "text": "会議室の変更と資料の共有予定を知らせること" },
-          { "index": 3, "text": "佐藤様に資料の作成を依頼すること" },
-          { "index": 4, "text": "会議を中止すること" }
+          {
+            "index": 1,
+            "text": "会議の日時を延期すること"
+          },
+          {
+            "index": 2,
+            "text": "会議室の変更と資料の共有予定を知らせること"
+          },
+          {
+            "index": 3,
+            "text": "佐藤様に資料の作成を依頼すること"
+          },
+          {
+            "index": 4,
+            "text": "会議を中止すること"
+          }
         ],
         "explanation_vi": "Email thông báo đổi phòng họp (A室 → C室) và thời điểm tải tài liệu lên thư mục dùng chung."
       }
     ],
-    "answer_key": [2],
-    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh."
+    "answer_key": [
+      2
+    ],
+    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh.",
+    "verified": false,
+    "verification_source": "https://www.kanken.or.jp/bjt/",
+    "needs_review": true,
+    "review_note": "Bản nháp luyện tập BJT id=1 (読解部門（語彙・文法）, J3–J2) chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
   },
   {
     "id": 2,
@@ -40,16 +58,34 @@
       {
         "question": "返信メールの一文として最も適切な表現はどれですか。",
         "options": [
-          { "index": 1, "text": "水曜日は出張なので無理です。" },
-          { "index": 2, "text": "せっかくのご連絡ですが、あいにくその日は終日出張のため、木曜日または金曜日はいかがでしょうか。" },
-          { "index": 3, "text": "来週は忙しいですから、来月にしてください。" },
-          { "index": 4, "text": "出張が終わってから気が向いたら連絡します。" }
+          {
+            "index": 1,
+            "text": "水曜日は出張なので無理です。"
+          },
+          {
+            "index": 2,
+            "text": "せっかくのご連絡ですが、あいにくその日は終日出張のため、木曜日または金曜日はいかがでしょうか。"
+          },
+          {
+            "index": 3,
+            "text": "来週は忙しいですから、来月にしてください。"
+          },
+          {
+            "index": 4,
+            "text": "出張が終わってから気が向いたら連絡します。"
+          }
         ],
         "explanation_vi": "Câu 2 dùng cách mở đầu mềm mỏng（せっかくのご連絡ですが、あいにく）kèm phương án thay thế rõ ràng."
       }
     ],
-    "answer_key": [2],
-    "notes_vi": "Từ khóa kính ngữ: せっかくのご連絡ですが (cảm ơn lời liên hệ của quý vị), あいにく (tiếc là)."
+    "answer_key": [
+      2
+    ],
+    "notes_vi": "Từ khóa kính ngữ: せっかくのご連絡ですが (cảm ơn lời liên hệ của quý vị), あいにく (tiếc là).",
+    "verified": false,
+    "verification_source": "https://www.kanken.or.jp/bjt/",
+    "needs_review": true,
+    "review_note": "Bản nháp luyện tập BJT id=2 (読解部門（表現読解）, J2–J1) chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
   },
   {
     "id": 3,
@@ -66,16 +102,34 @@
       {
         "question": "メンテナンス期間中に利用できるものはどれですか。",
         "options": [
-          { "index": 1, "text": "勤怠管理システム" },
-          { "index": 2, "text": "経費精算システム" },
-          { "index": 3, "text": "メールの送受信" },
-          { "index": 4, "text": "すべての社内システム" }
+          {
+            "index": 1,
+            "text": "勤怠管理システム"
+          },
+          {
+            "index": 2,
+            "text": "経費精算システム"
+          },
+          {
+            "index": 3,
+            "text": "メールの送受信"
+          },
+          {
+            "index": 4,
+            "text": "すべての社内システム"
+          }
         ],
         "explanation_vi": "Thông báo nêu rõ 「メールの送受信は通常どおりご利用いただけます」."
       }
     ],
-    "answer_key": [3],
-    "notes_vi": "Chú ý từ vựng BJT: 定期点検 (kiểm tra định kỳ), 勤怠管理 (chấm công), 経費精算 (thanh toán chi phí)."
+    "answer_key": [
+      3
+    ],
+    "notes_vi": "Chú ý từ vựng BJT: 定期点検 (kiểm tra định kỳ), 勤怠管理 (chấm công), 経費精算 (thanh toán chi phí).",
+    "verified": false,
+    "verification_source": "https://www.kanken.or.jp/bjt/",
+    "needs_review": true,
+    "review_note": "Bản nháp luyện tập BJT id=3 (読解部門（総合読解）, J2) chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
   },
   {
     "id": 4,
@@ -90,7 +144,11 @@
     "translation_vi": "Trang chủ chính thức công bố câu hỏi mẫu của 3 phần thi (Nghe hiểu, Nghe–Đọc hiểu, Đọc hiểu) cùng khu vực trải nghiệm CBT. Thang điểm 0–800 được chia thành 6 mức từ J5 đến J1+.",
     "questions": [],
     "answer_key": [],
-    "notes_vi": "Mở liên kết nguồn chính thức để làm đề mẫu có âm thanh và hình ảnh bản quyền từ Kanken."
+    "notes_vi": "Mở liên kết nguồn chính thức để làm đề mẫu có âm thanh và hình ảnh bản quyền từ Kanken.",
+    "verified": false,
+    "verification_source": "https://www.kanken.or.jp/bjt/",
+    "needs_review": true,
+    "review_note": "Bản nháp luyện tập BJT id=4 (聴解・聴読解（Tham khảo cấu trúc）, J5–J1+) chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
   },
   {
     "id": 5,
@@ -107,16 +165,34 @@
       {
         "question": "お客様への返答として最も適切なものはどれですか。",
         "options": [
-          { "index": 1, "text": "申し訳ございません。山田はただいま外出しておりまして、16時ごろ戻る予定でございます。" },
-          { "index": 2, "text": "すみません。山田課長はいまお出かけになっております。" },
-          { "index": 3, "text": "山田さんは外にいますから、あとでかけてください。" },
-          { "index": 4, "text": "申し訳ございません。山田様はいらっしゃいません。" }
+          {
+            "index": 1,
+            "text": "申し訳ございません。山田はただいま外出しておりまして、16時ごろ戻る予定でございます。"
+          },
+          {
+            "index": 2,
+            "text": "すみません。山田課長はいまお出かけになっております。"
+          },
+          {
+            "index": 3,
+            "text": "山田さんは外にいますから、あとでかけてください。"
+          },
+          {
+            "index": 4,
+            "text": "申し訳ございません。山田様はいらっしゃいません。"
+          }
         ],
         "explanation_vi": "Khi nói với khách hàng bên ngoài (soto) về người trong công ty (uchi), không dùng 「様」「課長」hay tôn kính ngữ 「お出かけになって」."
       }
     ],
-    "answer_key": [1],
-    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh."
+    "answer_key": [
+      1
+    ],
+    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh.",
+    "verified": false,
+    "verification_source": "https://www.kanken.or.jp/bjt/",
+    "needs_review": true,
+    "review_note": "Bản nháp luyện tập BJT id=5 (読解部門（敬語・電話対応）, J2–J1) chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
   },
   {
     "id": 6,
@@ -133,16 +209,34 @@
       {
         "question": "（　）に入る最も適切な語はどれですか。",
         "options": [
-          { "index": 1, "text": "お礼" },
-          { "index": 2, "text": "見込み" },
-          { "index": 3, "text": "ご案内" },
-          { "index": 4, "text": "ご挨拶" }
+          {
+            "index": 1,
+            "text": "お礼"
+          },
+          {
+            "index": 2,
+            "text": "見込み"
+          },
+          {
+            "index": 3,
+            "text": "ご案内"
+          },
+          {
+            "index": 4,
+            "text": "ご挨拶"
+          }
         ],
         "explanation_vi": "「遅れる見込みとなりました」nghĩa là 'dự kiến sẽ chậm', là cách diễn đạt chuẩn trong báo cáo công việc."
       }
     ],
-    "answer_key": [2],
-    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh."
+    "answer_key": [
+      2
+    ],
+    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh.",
+    "verified": false,
+    "verification_source": "https://www.kanken.or.jp/bjt/",
+    "needs_review": true,
+    "review_note": "Bản nháp luyện tập BJT id=6 (読解部門（業務報告・納期）, J2) chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
   },
   {
     "id": 7,
@@ -159,15 +253,33 @@
       {
         "question": "（　）に入る最も適切な語はどれですか。",
         "options": [
-          { "index": 1, "text": "ご迷惑" },
-          { "index": 2, "text": "ご活躍" },
-          { "index": 3, "text": "ご支援" },
-          { "index": 4, "text": "ご来場" }
+          {
+            "index": 1,
+            "text": "ご迷惑"
+          },
+          {
+            "index": 2,
+            "text": "ご活躍"
+          },
+          {
+            "index": 3,
+            "text": "ご支援"
+          },
+          {
+            "index": 4,
+            "text": "ご来場"
+          }
         ],
         "explanation_vi": "Cụm chuẩn trong email xin lỗi thương mại là 「多大なご迷惑をおかけしましたことを深くお詫び申し上げます」."
       }
     ],
-    "answer_key": [1],
-    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh."
+    "answer_key": [
+      1
+    ],
+    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh.",
+    "verified": false,
+    "verification_source": "https://www.kanken.or.jp/bjt/",
+    "needs_review": true,
+    "review_note": "Bản nháp luyện tập BJT id=7 (読解部門（お詫びメール）, J1) chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
   }
 ]

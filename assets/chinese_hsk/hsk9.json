@@ -18,22 +18,22 @@
         {
           "hanzi": "守护",
           "pinyin": "shǒuhù",
-          "meaningVi": "bảo vệ"
+          "meaningVi": "bảo vệ; bảo hộ"
         },
         {
           "hanzi": "手脚",
           "pinyin": "shǒujiǎo",
-          "meaningVi": "tay chân"
+          "meaningVi": "tay chân; chuyển động của tứ chi; hành động"
         },
         {
           "hanzi": "首脑",
           "pinyin": "shǒunǎo",
-          "meaningVi": "người đứng đầu (nhà nước)"
+          "meaningVi": "người đứng đầu (nhà nước); hội nghị thượng đỉnh; lãnh đạo"
         },
         {
           "hanzi": "手帕",
           "pinyin": "shǒupà",
-          "meaningVi": "khăn tay"
+          "meaningVi": "khăn tay; LT:方[fang1]"
         },
         {
           "hanzi": "首批",
@@ -43,22 +43,22 @@
         {
           "hanzi": "手枪",
           "pinyin": "shǒuqiāng",
-          "meaningVi": "súng lục"
+          "meaningVi": "súng lục; LT:把[ba3]"
         },
         {
           "hanzi": "首饰",
           "pinyin": "shǒushì",
-          "meaningVi": "trang sức"
+          "meaningVi": "trang sức; đồ trang sức trên đầu"
         },
         {
           "hanzi": "手头",
           "pinyin": "shǒutóu",
-          "meaningVi": "trong tay"
+          "meaningVi": "trong tay; có sẵn; tình hình tài chính"
         },
         {
           "hanzi": "手腕",
           "pinyin": "shǒuwàn",
-          "meaningVi": "cổ tay"
+          "meaningVi": "cổ tay; mưu mẹo; khéo léo"
         },
         {
           "hanzi": "首席",
@@ -73,7 +73,7 @@
         {
           "hanzi": "手艺",
           "pinyin": "shǒuyì",
-          "meaningVi": "sự khéo léo"
+          "meaningVi": "sự khéo léo; tay nghề; thủ công"
         },
         {
           "hanzi": "手掌",
@@ -83,7 +83,7 @@
         {
           "hanzi": "守株待兔",
           "pinyin": "shǒuzhū-dàitù",
-          "meaningVi": "nghĩa đen: canh gốc cây đợi thỏ (thành ngữ)"
+          "meaningVi": "nghĩa đen: canh gốc cây đợi thỏ (thành ngữ); đợi cơ hội một cách thụ động; tin vào may mắn thay vì chủ động"
         },
         {
           "hanzi": "受宠若惊",
@@ -93,12 +93,12 @@
         {
           "hanzi": "受挫",
           "pinyin": "shòucuò",
-          "meaningVi": "bị cản trở"
+          "meaningVi": "bị cản trở; bị ngăn trở; thất bại"
         },
         {
           "hanzi": "受害",
           "pinyin": "shòuhài",
-          "meaningVi": "bị thiệt hại, bị thương v.v."
+          "meaningVi": "bị thiệt hại, bị thương v.v.; bị hỏng; bị thương"
         },
         {
           "hanzi": "受害人",
@@ -123,12 +123,12 @@
         {
           "hanzi": "受理",
           "pinyin": "shòulǐ",
-          "meaningVi": "tiếp nhận xử lý vụ án"
+          "meaningVi": "tiếp nhận xử lý vụ án; xử lý (một dịch vụ)"
         },
         {
           "hanzi": "受骗",
           "pinyin": "shòupiàn",
-          "meaningVi": "bị lừa"
+          "meaningVi": "bị lừa; bị mắc lừa; bị lừa gạt"
         },
         {
           "hanzi": "授权",
@@ -138,7 +138,7 @@
         {
           "hanzi": "受益",
           "pinyin": "shòuyì",
-          "meaningVi": "hưởng lợi từ"
+          "meaningVi": "hưởng lợi từ; có lợi"
         }
       ],
       "examples": [
@@ -157,36 +157,36 @@
         {
           "prompt": "“守护” có nghĩa là gì?",
           "options": [
-            "bảo vệ",
-            "tay chân",
-            "người đứng đầu (nhà nước)"
+            "bảo vệ; bảo hộ",
+            "tay chân; chuyển động của tứ chi; hành động",
+            "người đứng đầu (nhà nước); hội nghị thượng đỉnh; lãnh đạo"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“手脚” có nghĩa là gì?",
           "options": [
-            "tay chân",
-            "bảo vệ",
-            "người đứng đầu (nhà nước)"
+            "tay chân; chuyển động của tứ chi; hành động",
+            "bảo vệ; bảo hộ",
+            "người đứng đầu (nhà nước); hội nghị thượng đỉnh; lãnh đạo"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“首脑” có nghĩa là gì?",
           "options": [
-            "người đứng đầu (nhà nước)",
-            "bảo vệ",
-            "tay chân"
+            "người đứng đầu (nhà nước); hội nghị thượng đỉnh; lãnh đạo",
+            "bảo vệ; bảo hộ",
+            "tay chân; chuyển động của tứ chi; hành động"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“手帕” có nghĩa là gì?",
           "options": [
-            "khăn tay",
-            "bảo vệ",
-            "tay chân"
+            "khăn tay; LT:方[fang1]",
+            "bảo vệ; bảo hộ",
+            "tay chân; chuyển động của tứ chi; hành động"
           ],
           "answerIndex": 0
         }
@@ -211,7 +211,7 @@
         {
           "hanzi": "物美价廉",
           "pinyin": "wùměi-jiàlián",
-          "meaningVi": "chất lượng tốt và giá rẻ"
+          "meaningVi": "chất lượng tốt và giá rẻ; món hời"
         },
         {
           "hanzi": "误区",
@@ -226,7 +226,7 @@
         {
           "hanzi": "务实",
           "pinyin": "wùshí",
-          "meaningVi": "giải quyết vấn đề cụ thể"
+          "meaningVi": "giải quyết vấn đề cụ thể; thực tế"
         },
         {
           "hanzi": "物证",
@@ -241,17 +241,17 @@
         {
           "hanzi": "物资",
           "pinyin": "wùzī",
-          "meaningVi": "hàng hóa"
+          "meaningVi": "hàng hóa; nguồn cung"
         },
         {
           "hanzi": "稀",
           "pinyin": "xī",
-          "meaningVi": "hiếm"
+          "meaningVi": "hiếm; không phổ biến; loãng"
         },
         {
           "hanzi": "溪",
           "pinyin": "xī",
-          "meaningVi": "con suối"
+          "meaningVi": "con suối; ngòi"
         },
         {
           "hanzi": "吸毒",
@@ -261,62 +261,62 @@
         {
           "hanzi": "膝盖",
           "pinyin": "xīgài",
-          "meaningVi": "đầu gối"
+          "meaningVi": "đầu gối; (tiếng lóng Internet) quỳ xuống (vì ngưỡng mộ)"
         },
         {
           "hanzi": "稀罕",
           "pinyin": "xīhan",
-          "meaningVi": "hiếm; không phổ biến"
+          "meaningVi": "hiếm; không phổ biến; vật hiếm; của hiếm; coi trọng như của hiếm; trân quý"
         },
         {
           "hanzi": "熄火",
           "pinyin": "xīhuǒ",
-          "meaningVi": "(lửa, đèn, v.v.) tắt"
+          "meaningVi": "(lửa, đèn, v.v.) tắt; dập tắt (lửa); (nghĩa bóng) lắng xuống"
         },
         {
           "hanzi": "犀利",
           "pinyin": "xīlì",
-          "meaningVi": "sắc sảo"
+          "meaningVi": "sắc sảo; sâu sắc; chính xác"
         },
         {
           "hanzi": "奚落",
           "pinyin": "xīluò",
-          "meaningVi": "chế nhạo"
+          "meaningVi": "chế nhạo; chế giễu; chọc ghẹo"
         },
         {
           "hanzi": "熄灭",
           "pinyin": "xīmiè",
-          "meaningVi": "ngừng cháy"
+          "meaningVi": "ngừng cháy; tắt (lửa); tàn lụi"
         },
         {
           "hanzi": "吸纳",
           "pinyin": "xīnà",
-          "meaningVi": "tiếp nhận"
+          "meaningVi": "tiếp nhận; hấp thụ; chấp nhận"
         },
         {
           "hanzi": "稀奇",
           "pinyin": "xīqí",
-          "meaningVi": "hiếm"
+          "meaningVi": "hiếm; lạ"
         },
         {
           "hanzi": "昔日",
           "pinyin": "xīrì",
-          "meaningVi": "những ngày trước"
+          "meaningVi": "những ngày trước; trong quá khứ"
         },
         {
           "hanzi": "稀少",
           "pinyin": "xīshǎo",
-          "meaningVi": "thưa thớt"
+          "meaningVi": "thưa thớt; hiếm"
         },
         {
           "hanzi": "牺牲",
           "pinyin": "xīshēng",
-          "meaningVi": "hy sinh tính mạng"
+          "meaningVi": "hy sinh tính mạng; hy sinh (điều gì quý giá); con vật bị giết để cúng tế"
         },
         {
           "hanzi": "嬉笑",
           "pinyin": "xīxiào",
-          "meaningVi": "cười đùa"
+          "meaningVi": "cười đùa; khúc khích"
         },
         {
           "hanzi": "熙熙攘攘",
@@ -331,7 +331,7 @@
         {
           "hanzi": "夕阳",
           "pinyin": "xīyáng",
-          "meaningVi": "hoàng hôn"
+          "meaningVi": "hoàng hôn; mặt trời lặn"
         }
       ],
       "examples": [
@@ -350,7 +350,7 @@
         {
           "prompt": "“物美价廉” có nghĩa là gì?",
           "options": [
-            "chất lượng tốt và giá rẻ",
+            "chất lượng tốt và giá rẻ; món hời",
             "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm",
             "tìm kiếm; chọn lựa"
           ],
@@ -360,7 +360,7 @@
           "prompt": "“误区” có nghĩa là gì?",
           "options": [
             "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm",
-            "chất lượng tốt và giá rẻ",
+            "chất lượng tốt và giá rẻ; món hời",
             "tìm kiếm; chọn lựa"
           ],
           "answerIndex": 0
@@ -369,7 +369,7 @@
           "prompt": "“物色” có nghĩa là gì?",
           "options": [
             "tìm kiếm; chọn lựa",
-            "chất lượng tốt và giá rẻ",
+            "chất lượng tốt và giá rẻ; món hời",
             "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm"
           ],
           "answerIndex": 0
@@ -377,8 +377,8 @@
         {
           "prompt": "“务实” có nghĩa là gì?",
           "options": [
-            "giải quyết vấn đề cụ thể",
-            "chất lượng tốt và giá rẻ",
+            "giải quyết vấn đề cụ thể; thực tế",
+            "chất lượng tốt và giá rẻ; món hời",
             "ý tưởng sai lầm; quan niệm sai lạc; sai lầm trong cách làm"
           ],
           "answerIndex": 0
@@ -404,32 +404,32 @@
         {
           "hanzi": "游行",
           "pinyin": "yóuxíng",
-          "meaningVi": "diễu hành; biểu tình"
+          "meaningVi": "diễu hành; biểu tình; đoàn diễu hành; cuộc tuần hành; cuộc biểu tình; đi du lịch xung quanh; đi lang thang"
         },
         {
           "hanzi": "犹豫不决",
           "pinyin": "yóuyù-bùjué",
-          "meaningVi": "sự do dự"
+          "meaningVi": "sự do dự; thiếu quyết đoán; phân vân"
         },
         {
           "hanzi": "邮政",
           "pinyin": "yóuzhèng",
-          "meaningVi": "dịch vụ bưu chính"
+          "meaningVi": "dịch vụ bưu chính; bưu chính"
         },
         {
           "hanzi": "由衷",
           "pinyin": "yóuzhōng",
-          "meaningVi": "chân thành"
+          "meaningVi": "chân thành; thành tâm; không giả dối"
         },
         {
           "hanzi": "有待",
           "pinyin": "yǒudài",
-          "meaningVi": "chưa (làm) xong"
+          "meaningVi": "chưa (làm) xong; đang chờ xử lý"
         },
         {
           "hanzi": "有的放矢",
           "pinyin": "yǒudì-fàngshǐ",
-          "meaningVi": "nghĩa đen: có mục tiêu rõ ràng khi bắn tên (thành ngữ)"
+          "meaningVi": "nghĩa đen: có mục tiêu rõ ràng khi bắn tên (thành ngữ); nghĩa bóng: có mục tiêu rõ ràng"
         },
         {
           "hanzi": "友人",
@@ -444,7 +444,7 @@
         {
           "hanzi": "有声有色",
           "pinyin": "yǒushēng-yǒusè",
-          "meaningVi": "có thanh có sắc (thành ngữ); sống động"
+          "meaningVi": "có thanh có sắc (thành ngữ); sống động; rực rỡ"
         },
         {
           "hanzi": "有条不紊",
@@ -454,7 +454,7 @@
         {
           "hanzi": "有望",
           "pinyin": "yǒuwàng",
-          "meaningVi": "đầy hy vọng"
+          "meaningVi": "đầy hy vọng; đầy triển vọng"
         },
         {
           "hanzi": "有幸",
@@ -464,7 +464,7 @@
         {
           "hanzi": "有意",
           "pinyin": "yǒuyì",
-          "meaningVi": "có ý định"
+          "meaningVi": "có ý định; cố ý; quan tâm đến"
         },
         {
           "hanzi": "诱饵",
@@ -474,12 +474,12 @@
         {
           "hanzi": "诱发",
           "pinyin": "yòufā",
-          "meaningVi": "gây ra"
+          "meaningVi": "gây ra; khiến cho; kích thích"
         },
         {
           "hanzi": "诱惑",
           "pinyin": "yòuhuò",
-          "meaningVi": "lôi cuốn"
+          "meaningVi": "lôi cuốn; dụ dỗ; kích thích"
         },
         {
           "hanzi": "诱人",
@@ -489,12 +489,12 @@
         {
           "hanzi": "幼稚",
           "pinyin": "yòuzhì",
-          "meaningVi": "trẻ con"
+          "meaningVi": "trẻ con; ấu trĩ; non nớt"
         },
         {
           "hanzi": "淤泥",
           "pinyin": "yūní",
-          "meaningVi": "bùn lắng"
+          "meaningVi": "bùn lắng; bùn nhão; bùn"
         },
         {
           "hanzi": "余",
@@ -504,17 +504,17 @@
         {
           "hanzi": "渔船",
           "pinyin": "yúchuán",
-          "meaningVi": "thuyền đánh cá"
+          "meaningVi": "thuyền đánh cá; LT:條|条[tiao2]"
         },
         {
           "hanzi": "愚蠢",
           "pinyin": "yúchǔn",
-          "meaningVi": "ngớ ngẩn"
+          "meaningVi": "ngớ ngẩn; ngu ngốc"
         },
         {
           "hanzi": "余地",
           "pinyin": "yúdì",
-          "meaningVi": "dư địa"
+          "meaningVi": "dư địa; khoảng trống; độ linh động"
         },
         {
           "hanzi": "愚公移山",
@@ -543,36 +543,36 @@
         {
           "prompt": "“游行” có nghĩa là gì?",
           "options": [
-            "diễu hành; biểu tình",
-            "sự do dự",
-            "dịch vụ bưu chính"
+            "diễu hành; biểu tình; đoàn diễu hành; cuộc tuần hành; cuộc biểu tình; đi du lịch xung quanh; đi lang thang",
+            "sự do dự; thiếu quyết đoán; phân vân",
+            "dịch vụ bưu chính; bưu chính"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“犹豫不决” có nghĩa là gì?",
           "options": [
-            "sự do dự",
-            "diễu hành; biểu tình",
-            "dịch vụ bưu chính"
+            "sự do dự; thiếu quyết đoán; phân vân",
+            "diễu hành; biểu tình; đoàn diễu hành; cuộc tuần hành; cuộc biểu tình; đi du lịch xung quanh; đi lang thang",
+            "dịch vụ bưu chính; bưu chính"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“邮政” có nghĩa là gì?",
           "options": [
-            "dịch vụ bưu chính",
-            "diễu hành; biểu tình",
-            "sự do dự"
+            "dịch vụ bưu chính; bưu chính",
+            "diễu hành; biểu tình; đoàn diễu hành; cuộc tuần hành; cuộc biểu tình; đi du lịch xung quanh; đi lang thang",
+            "sự do dự; thiếu quyết đoán; phân vân"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“由衷” có nghĩa là gì?",
           "options": [
-            "chân thành",
-            "diễu hành; biểu tình",
-            "sự do dự"
+            "chân thành; thành tâm; không giả dối",
+            "diễu hành; biểu tình; đoàn diễu hành; cuộc tuần hành; cuộc biểu tình; đi du lịch xung quanh; đi lang thang",
+            "sự do dự; thiếu quyết đoán; phân vân"
           ],
           "answerIndex": 0
         }

@@ -34,9 +34,10 @@ jobs:
       - name: Build Flutter Web
         env:
           MINAMI_WEB_BASE_HREF: ${{ vars.MINAMI_WEB_BASE_HREF }}
+          MINAMI_3D_API_BASE_URL: ${{ vars.MINAMI_3D_API_BASE_URL }}
         run: |
           BASE_HREF="${MINAMI_WEB_BASE_HREF:-/}"
-          flutter build web --release --base-href "$BASE_HREF"
+          flutter build web --release --base-href "$BASE_HREF" --dart-define=MINAMI_3D_API_BASE_URL="${MINAMI_3D_API_BASE_URL:-}"
           BASE_HREF="$BASE_HREF" python - <<'PY'
           import os
           from pathlib import Path

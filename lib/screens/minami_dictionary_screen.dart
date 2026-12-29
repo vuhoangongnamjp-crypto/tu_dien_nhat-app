@@ -238,7 +238,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
           .get(Uri.parse(_generalDictionaryUrl))
           .timeout(const Duration(seconds: 45));
       if (response.statusCode != 200) {
-        throw Exception('Máy chủ dữ liệu trả về mã HTTP \${response.statusCode}.');
+        throw Exception('Máy chủ dữ liệu trả về mã HTTP ${response.statusCode}.');
       }
       final body = utf8.decode(response.bodyBytes, allowMalformed: true);
       if (body.trim().isEmpty) {
@@ -266,7 +266,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       setState(() {
         _generalLoading = false;
         _generalError =
-            '\$detail Kho JLPT N1–N5 vẫn tra cứu bình thường. Có thể thử lại sau 10 giây.';
+            '$detail Kho JLPT N1–N5 vẫn tra cứu bình thường. Có thể thử lại sau 10 giây.';
       });
     } finally {
       if (ownsClient) client.close();
@@ -439,7 +439,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       setState(() {
         _generalSearching = false;
         _generalError =
-            'Không thể lập chỉ mục kho phổ thông: \$error. Kho JLPT N1–N5 vẫn hoạt động.';
+            'Không thể lập chỉ mục kho phổ thông: $error. Kho JLPT N1–N5 vẫn hoạt động.';
       });
     }
   }

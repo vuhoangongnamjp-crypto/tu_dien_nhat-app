@@ -27,7 +27,8 @@ def check_text(value, label):
 
 def validate_lesson(item, level):
     required = {"id","level","script","titleVi","introduction","grammarNotes","vocabulary","examples","exercises"}
-    if not isinstance(item, dict) or set(item) != required:
+    review_metadata = {"verified","verification_source","needs_review","review_note"}
+    if not isinstance(item, dict) or not required.issubset(item) or not set(item).issubset(required | review_metadata):
         fail(f"HSK {level}: lesson keys mismatch")
     if item["level"] != level or item["script"] != "Hans":
         fail(f"{item.get('id')}: level/script mismatch")

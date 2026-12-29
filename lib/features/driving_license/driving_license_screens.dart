@@ -28,14 +28,14 @@ class DrivingLicenseHomeScreen extends StatefulWidget {
   @override State<DrivingLicenseHomeScreen> createState()=>_DrivingLicenseHomeScreenState();
 }
 class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
-  late final Future<DrivingLicenseQuestionBank> bank=DrivingLicenseQuestionBank.load();
+  late final Future<Map<String, dynamic>> catalog=DrivingLicenseQuestionBank.loadCatalog();
   final storage=createDrivingLicenseStorage();
   void exam(String category)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>DrivingLicenseExamScreen(category:category,storage:storage)));
   void progress()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>DrivingLicenseProgressScreen(storage:storage)));
   @override Widget build(BuildContext context)=>Scaffold(
     backgroundColor:_paper,
     appBar:AppBar(backgroundColor:_paper,title:const Text('Học bằng lái xe Nhật Bản',style:TextStyle(fontWeight:FontWeight.w800)),actions:[IconButton(onPressed:progress,icon:const Icon(Icons.insights_rounded))]),
-    body:FutureBuilder<DrivingLicenseQuestionBank>(future:bank,builder:(context,s){
+    body:FutureBuilder<Map<String, dynamic>>(future:catalog,builder:(context,s){
       if(s.hasError)return _message('Không tải được bộ câu hỏi.');
       if(!s.hasData)return const Center(child:CircularProgressIndicator(color:_wine));
       return ListView(padding:const EdgeInsets.all(16),children:[
@@ -90,7 +90,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         _card('Bật vị trí để tìm trường lái xe phù hợp','Cho phép MINAMI xác định khu vực hiện tại để gợi ý trường 通学 và khóa nội trú 合宿免許 gần bạn.','Vị trí chỉ dùng khi bạn chủ động bấm nút; không lưu tọa độ. Bạn vẫn có thể chọn tỉnh/thành thủ công.',Icons.my_location_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const A8DrivingSchoolGuideScreen()))),
         const SizedBox(height:18),_section('CHỌN LOẠI BẰNG'),
         ..._types.entries.map((e){
-          final n=s.data!.questions.where((q)=>q.category==e.key&&q.status=='active').length;
+          final counts=Map<String, dynamic>.from(s.data!['category_counts'] as Map? ?? const {});\n          final n=(counts[e.key] as num?)?.toInt() ?? 0;
           final subtitle=switch(e.key){'karimen'=>'Bằng tạm thời · 50 câu · 30 phút','honmen'=>'Luyện mở rộng 100 câu · đề thi chính thức 95 câu','gentsuki'=>'Bằng xe máy 原付 · 48 câu · 30 phút',_=>'Luyện thi bằng lái xe Nhật Bản'};
           return _card(e.value,subtitle,'$n câu luyện tập hiện có',Icons.directions_car_filled_rounded,()=>exam(e.key));
         }),
@@ -118,7 +118,7 @@ class DrivingLicenseExamScreen extends StatefulWidget {
   @override State<DrivingLicenseExamScreen> createState()=>_DrivingLicenseExamScreenState();
 }
 class _DrivingLicenseExamScreenState extends State<DrivingLicenseExamScreen>{
-  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.load().then((b){final pool=b.questions.where((q)=>q.category==widget.category&&q.status=='active').toList();pool.shuffle(math.Random.secure());final uniqueByTopic=<String,DrivingLicenseQuestion>{};for(final q in pool){uniqueByTopic.putIfAbsent(q.topic,()=>q);}final available=uniqueByTopic.values.toList();final count=switch(widget.category){'karimen'=>50,'honmen'=>100,'gentsuki'=>48,_=>available.length};return available.length>count?available.take(count).toList():available;});
+  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.loadCategory(category:widget.category).then((b){final pool=b.questions.where((q)=>q.status=='active').toList();pool.shuffle(math.Random.secure());final uniqueByTopic=<String,DrivingLicenseQuestion>{};for(final q in pool){uniqueByTopic.putIfAbsent(q.topic,()=>q);}final available=uniqueByTopic.values.toList();final count=switch(widget.category){'karimen'=>50,'honmen'=>100,'gentsuki'=>48,_=>available.length};return available.length>count?available.take(count).toList():available;});
   final answers=<String,bool>{}; int index=0; bool saving=false;
   Future<void> submit(List<DrivingLicenseQuestion> qs) async {
     if(answers.length!=qs.length){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Hãy trả lời tất cả câu hỏi trước khi nộp.')));return;}

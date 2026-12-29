@@ -32,6 +32,7 @@ class MinamiDictionaryScreen extends StatefulWidget {
     _MinamiDictionaryScreenState._generalParsedCache = null;
     _MinamiDictionaryScreenState._generalSearchIndex = null;
     _MinamiDictionaryScreenState._generalIndexFuture = null;
+    _MinamiDictionaryScreenState._generalParseFuture = null;
     _MinamiDictionaryScreenState._generalQueryCache.clear();
   }
 
@@ -52,6 +53,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       LinkedHashMap<String, List<DictionaryRecord>>();
   static CommonDictionarySearchIndex? _generalSearchIndex;
   static Future<CommonDictionarySearchIndex>? _generalIndexFuture;
+  static Future<List<DictionaryRecord>>? _generalParseFuture;
   static const int _maxQueryCacheEntries = 100;
 
   Timer? _generalSearchTimer;
@@ -292,15 +294,42 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     }
   }
 
-  Future<List<DictionaryRecord>> _ensureGeneralIndex(int token) async {
+  Future<List<DictionaryRecord>> _ensureGeneralIndex() async {
     final existing = _generalParsedCache;
     if (existing != null) {
       await _buildOrJoinGeneralIndex(existing);
       return existing;
     }
+
+    final pending = _generalParseFuture;
+    if (pending != null) {
+      final parsed = await pending;
+      await _buildOrJoinGeneralIndex(parsed);
+      return parsed;
+    }
+
     final csv = _generalCsvCache;
     if (csv == null) return const [];
 
+    final future = _parseGeneralCsv(csv);
+    _generalParseFuture = future;
+    try {
+      final parsed = await future;
+      _generalParsedCache = parsed;
+      await _buildOrJoinGeneralIndex(parsed);
+      // Release the 30 MB CSV string after parsing and indexing.
+      _generalCsvCache = null;
+      return parsed;
+    } finally {
+      if (identical(_generalParseFuture, future)) {
+        _generalParseFuture = null;
+      }
+    }
+  }
+
+  /// Parse once per browser session. Query cancellation must not restart a
+  /// 360k-row CSV parse; only result delivery is guarded by the request token.
+  Future<List<DictionaryRecord>> _parseGeneralCsv(String csv) async {
     final parsed = <DictionaryRecord>[];
     final fields = <String>[];
     var field = StringBuffer();
@@ -314,17 +343,15 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         final word = fields[0].trim();
         final meaning = fields[1].trim();
         if (word.isNotEmpty) {
-          parsed.add(
-            <String, String>{
-              'level': 'Phổ thông',
-              'type': 'vocab',
-              'kanji': word,
-              'hiragana': '',
-              'romaji': '',
-              'meaning': meaning,
-              'example': '',
-            },
-          );
+          parsed.add(<String, String>{
+            'level': 'Phổ thông',
+            'type': 'vocab',
+            'kanji': word,
+            'hiragana': '',
+            'romaji': '',
+            'meaning': meaning,
+            'example': '',
+          });
         }
       }
       fields.clear();
@@ -356,18 +383,11 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       i++;
       if (i % 50000 == 0) {
         await Future<void>.delayed(Duration.zero);
-        if (!mounted || token != _generalSearchToken) return const [];
       }
     }
     if (i >= csv.length && (field.isNotEmpty || fields.isNotEmpty)) {
       finishRow();
     }
-    _generalParsedCache = parsed;
-    await _buildOrJoinGeneralIndex(parsed);
-    // Release the 30 MB CSV string after parsing and indexing; keep only the
-    // parsed entries and indexes for the remainder of this browser session.
-    _generalCsvCache = null;
-    if (!mounted || token != _generalSearchToken) return const [];
     return parsed;
   }
 
@@ -401,7 +421,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       setState(() => _generalSearching = true);
     }
 
-    await _ensureGeneralIndex(token);
+    await _ensureGeneralIndex();
     if (!mounted || token != _generalSearchToken) return;
 
     final ranked = _generalSearchIndex?.search(query, limit: 100) ??

@@ -31,6 +31,7 @@ class MinamiDictionaryScreen extends StatefulWidget {
     _MinamiDictionaryScreenState._generalCsvCache = null;
     _MinamiDictionaryScreenState._generalParsedCache = null;
     _MinamiDictionaryScreenState._generalSearchIndex = null;
+    _MinamiDictionaryScreenState._generalIndexFuture = null;
     _MinamiDictionaryScreenState._generalQueryCache.clear();
   }
 
@@ -50,6 +51,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   static final LinkedHashMap<String, List<DictionaryRecord>> _generalQueryCache =
       LinkedHashMap<String, List<DictionaryRecord>>();
   static CommonDictionarySearchIndex? _generalSearchIndex;
+  static Future<CommonDictionarySearchIndex>? _generalIndexFuture;
   static const int _maxQueryCacheEntries = 100;
 
   Timer? _generalSearchTimer;
@@ -266,12 +268,34 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     }
   }
 
+  Future<CommonDictionarySearchIndex> _buildOrJoinGeneralIndex(
+    List<DictionaryRecord> entries,
+  ) async {
+    if (_generalSearchIndex != null) return _generalSearchIndex!;
+    final pending = _generalIndexFuture;
+    if (pending != null) {
+      final built = await pending;
+      _generalSearchIndex ??= built;
+      return _generalSearchIndex!;
+    }
+
+    final future = CommonDictionarySearchIndex.build(entries);
+    _generalIndexFuture = future;
+    try {
+      final built = await future;
+      _generalSearchIndex ??= built;
+      return _generalSearchIndex!;
+    } finally {
+      if (identical(_generalIndexFuture, future)) {
+        _generalIndexFuture = null;
+      }
+    }
+  }
+
   Future<List<DictionaryRecord>> _ensureGeneralIndex(int token) async {
     final existing = _generalParsedCache;
     if (existing != null) {
-      if (_generalSearchIndex == null) {
-        _generalSearchIndex = await CommonDictionarySearchIndex.build(existing);
-      }
+      await _buildOrJoinGeneralIndex(existing);
       return existing;
     }
     final csv = _generalCsvCache;
@@ -339,7 +363,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       finishRow();
     }
     _generalParsedCache = parsed;
-    _generalSearchIndex = await CommonDictionarySearchIndex.build(parsed);
+    await _buildOrJoinGeneralIndex(parsed);
     // Release the 30 MB CSV string after parsing and indexing; keep only the
     // parsed entries and indexes for the remainder of this browser session.
     _generalCsvCache = null;

@@ -344,7 +344,11 @@
           ],
           "answerIndex": 0
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-01 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-02",
@@ -687,7 +691,11 @@
           ],
           "answerIndex": 2
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-02 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-03",
@@ -1030,7 +1038,11 @@
           ],
           "answerIndex": 1
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-03 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-04",
@@ -1373,7 +1385,11 @@
           ],
           "answerIndex": 0
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-04 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-05",
@@ -1716,7 +1732,11 @@
           ],
           "answerIndex": 2
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-05 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-06",
@@ -2059,7 +2079,11 @@
           ],
           "answerIndex": 1
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-06 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-07",
@@ -2402,7 +2426,11 @@
           ],
           "answerIndex": 0
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-07 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-08",
@@ -2745,7 +2773,11 @@
           ],
           "answerIndex": 2
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-08 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-09",
@@ -3088,7 +3120,11 @@
           ],
           "answerIndex": 1
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-09 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-10",
@@ -3431,7 +3467,11 @@
           ],
           "answerIndex": 0
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-10 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-11",
@@ -3774,7 +3814,11 @@
           ],
           "answerIndex": 2
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-11 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-12",
@@ -4117,7 +4161,11 @@
           ],
           "answerIndex": 1
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-12 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-13",
@@ -4460,7 +4508,11 @@
           ],
           "answerIndex": 0
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-13 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-14",
@@ -4803,7 +4855,11 @@
           ],
           "answerIndex": 2
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-14 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-15",
@@ -5146,7 +5202,11 @@
           ],
           "answerIndex": 1
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-15 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-16",
@@ -5489,7 +5549,11 @@
           ],
           "answerIndex": 0
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-16 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-17",
@@ -5832,7 +5896,11 @@
           ],
           "answerIndex": 2
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-17 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-18",
@@ -6175,7 +6243,11 @@
           ],
           "answerIndex": 1
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-18 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-19",
@@ -6518,7 +6590,11 @@
           ],
           "answerIndex": 0
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-19 (HSK 6) với bảng từ HSK chính thức."
     },
     {
       "id": "zh-hsk6-20",
@@ -6861,7 +6937,11 @@
           ],
           "answerIndex": 2
         }
-      ]
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Chưa đối chiếu trực tiếp toàn bộ từ vựng, pinyin, nghĩa tiếng Việt, ví dụ và bài tập của bài zh-hsk6-20 (HSK 6) với bảng từ HSK chính thức."
     }
   ]
 }

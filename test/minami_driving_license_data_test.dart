@@ -42,6 +42,11 @@ void main() {
     for (final question in bank.questions) {
       expect(question.status, isIn(drivingLicenseQuestionStatuses));
       expect(question.verified, isFalse, reason: 'No question may be marked verified without documented editorial review: ${question.id}');
+      if (question.verified) {
+        expect(question.explanationJa, isNotNull, reason: 'Verified questions need a Japanese explanation: ${question.id}');
+        expect(question.explanationJa, isNotEmpty, reason: 'Verified questions need a non-empty Japanese explanation: ${question.id}');
+        expect(question.sourceIds, isNotEmpty, reason: 'Verified questions need source references: ${question.id}');
+      }
       expect(question.sourceIds, isNotEmpty);
       expect(question.sourceIds.every(sourceIds.contains), isTrue, reason: question.id);
       expect(question.choices.map((c) => c.value).toSet(), {true, false});

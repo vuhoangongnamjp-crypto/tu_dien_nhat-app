@@ -168,7 +168,7 @@ class JapaneseSearchRanker {
     if (qRomaji.isNotEmpty && qRomaji == romaji) return 900;
     final romajiVariants = _romajiVariants(qRomaji);
     if (romajiVariants.contains(romaji)) return 850;
-    if (kanji.startsWith(query) || kanaPlain.startsWith(qKana)) return 700;
+    if (kanji.startsWith(query) || (qKana.isNotEmpty && kanaPlain.startsWith(qKana))) return 700;
     if (qRomaji.length >= 2 && romaji.startsWith(qRomaji)) return 650;
     if (romajiVariants.any((variant) => variant.length >= 2 && romaji.startsWith(variant))) return 620;
     if (meaning.contains(query)) return 520;

@@ -225,7 +225,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       if (mounted) {
         setState(() {
           _status = _string(data, const ['message']) ?? 'Đang xử lý mô hình… (${attempt + 1}/120)';
-          _progress = ((_progress ?? 0.15) + 0.006).clamp(0.15, 0.94);
+          _progress = ((_progress ?? 0.15) + 0.006).clamp(0.15, 0.94).toDouble();
         });
       }
     }

@@ -39,4 +39,17 @@ void main() {
     await adapter.saveHistory(record); await adapter.saveHistory(record);
     expect(await adapter.readHistory(),hasLength(1));
   });
+  test('best score persists per category and never decreases', () async {
+    final store = MemoryDrivingLicenseKeyValueStore();
+    final adapter = WebDrivingLicenseStorageAdapter(store);
+    await adapter.saveBestScore('karimen', 76);
+    await adapter.saveBestScore('karimen', 68);
+    await adapter.saveBestScore('honmen', 91);
+    expect(await adapter.readBestScores(), {'karimen': 76, 'honmen': 91});
+
+    final restored = WebDrivingLicenseStorageAdapter(store);
+    expect(await restored.readBestScores(), {'karimen': 76, 'honmen': 91});
+    await expectLater(adapter.saveBestScore('karimen', 101), throwsArgumentError);
+  });
+
 }

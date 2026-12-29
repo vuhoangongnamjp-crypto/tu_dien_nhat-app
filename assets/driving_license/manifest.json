@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "module": "minami_driving_license",
+  "language": "ja-VI",
+  "updated_at": "2026-12-29",
+  "source_policy": "Original MINAMI practice questions written in Vietnamese/Japanese from public Japanese police and transport-authority guidance. These are study questions, not official examination questions. Do not copy protected or paid exam papers. Recheck primary sources and applicable local rules before each publication. Phase 20 adds original MINAMI review-form variants based on distinct source-backed rules; they are supplementary learning prompts and not official exam questions.",
+  "sources": [
+    {
+      "id": "npa-traffic-rules-2026",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "交通の方法に関する教則（令和8年11月6日版）",
+      "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "accessed_at": "2026-12-27",
+      "effective_date": null,
+      "status": "active"
+    },
+    {
+      "id": "npa-crosswalk-priority",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "横断歩道は歩行者優先です",
+      "url": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "accessed_at": "2026-12-27",
+      "effective_date": null,
+      "status": "active"
+    },
+    {
+      "id": "npa-night-driving-lights",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "ハイビームの上手な活用で夜間の歩行者事故防止",
+      "url": "https://www.npa.go.jp/bureau/traffic/anzen/highbeam.html",
+      "accessed_at": "2026-12-27",
+      "effective_date": null,
+      "status": "active"
+    },
+    {
+      "id": "npa-new-gentsuki-2025",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "一般原動機付自転車の車両区分の見直しについて（令和7年4月1日施行）",
+      "url": "https://www.npa.go.jp/bureau/traffic/menkyo/menkyo_nirinsha.html",
+      "accessed_at": "2026-12-27",
+      "effective_date": "2025-04-01",
+      "status": "active"
+    },
+    {
+      "id": "mlit-gentsuki-classification",
+      "authority": "国土交通省 (Ministry of Land, Infrastructure, Transport and Tourism)",
+      "title": "一般原動機付自転車について",
+      "url": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000092.html",
+      "accessed_at": "2026-12-27",
+      "effective_date": null,
+      "status": "active"
+    },
+    {
+      "id": "npa-residential-speed-2026",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "生活道路における自動車の法定速度が引き下げられます",
+      "url": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "accessed_at": "2026-12-28",
+      "effective_date": "2026-09-01",
+      "status": "active"
+    },
+    {
+      "id": "npa-bicycle-sidepass-2026",
+      "authority": "警察庁 (National Police Agency, Japan)",
+      "title": "自転車ポータルサイト よくある質問・側方通過の規定",
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "accessed_at": "2026-12-28",
+      "effective_date": "2026-04-01",
+      "status": "active"
+    },
+    {
+      "id": "hiroshima-police-exam-format",
+      "authority": "広島県警察 (Hiroshima Prefectural Police)",
+      "title": "学科試験の試験範囲・問題数・試験時間・合格基準",
+      "url": "https://www.pref.hiroshima.lg.jp/site/police1/061-u-jyuken-309sikensyubetu2.html",
+      "accessed_at": "2026-12-28",
+      "effective_date": null,
+      "status": "active"
+    },
+    {
+      "id": "kanagawa-police-gentsuki-format",
+      "authority": "神奈川県警察 (Kanagawa Prefectural Police)",
+      "title": "原付免許・小型特殊免許の運転免許試験手続について",
+      "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83009.html",
+      "accessed_at": "2026-12-28",
+      "effective_date": null,
+      "status": "active"
+    }
+  ],
+  "official_exam_formats": {
+    "karimen": {
+      "question_count": 50,
+      "minutes": 30,
+      "pass_percent": 90,
+      "question_types": "text_true_false",
+      "source_ids": [
+        "hiroshima-police-exam-format"
+      ]
+    },
+    "honmen": {
+      "question_count": 95,
+      "minutes": 50,
+      "pass_percent": 90,
+      "text_question_count": 90,
+      "illustration_question_count": 5,
+      "source_ids": [
+        "hiroshima-police-exam-format"
+      ]
+    },
+    "gentsuki": {
+      "question_count": 48,
+      "minutes": 30,
+      "pass_percent": 90,
+      "text_question_count": 46,
+      "illustration_question_count": 2,
+      "source_ids": [
+        "hiroshima-police-exam-format",
+        "kanagawa-police-gentsuki-format"
+      ]
+    }
+  },
+  "minami_practice_sets": {
+    "karimen": {
+      "set_count": 6,
+      "questions_per_set": 50,
+      "total_questions": 300
+    },
+    "honmen": {
+      "set_count": 6,
+      "questions_per_set": 100,
+      "total_questions": 600,
+      "mode": "extended_practice",
+      "note": "100問はMINAMI独自の拡張練習形式。実際の本免学科試験は95問。"
+    },
+    "gentsuki": {
+      "set_count": 6,
+      "questions_per_set": 48,
+      "total_questions": 288
+    },
+    "total_questions": 1188,
+    "note": "各セットは公式の出題形式を参考にしたMINAMI独自の練習セット。公開前に問題数と出題形式の実装を照合すること。"
+  },
+  "category_counts": {
+    "karimen": 300,
+    "honmen": 600,
+    "gentsuki": 288
+  }
+}

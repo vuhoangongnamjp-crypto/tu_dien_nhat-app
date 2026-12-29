@@ -135,5 +135,19 @@ void main() {
       ),
       4,
     );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/driving-license?fbclid=IwARexample&utm_source=facebook'),
+      ),
+      3,
+      reason: 'Facebook tracking parameters must not change the destination section.',
+    );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/driving-license/?fbclid=IwARexample'),
+      ),
+      3,
+      reason: 'A trailing slash and fbclid must not break the direct route.',
+    );
   });
 }

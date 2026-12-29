@@ -28,14 +28,14 @@ class DrivingLicenseHomeScreen extends StatefulWidget {
   @override State<DrivingLicenseHomeScreen> createState()=>_DrivingLicenseHomeScreenState();
 }
 class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
-  late final Future<DrivingLicenseQuestionBank> bank=DrivingLicenseQuestionBank.load();
+  late final Future<Map<String, dynamic>> catalog=DrivingLicenseQuestionBank.loadCatalog();
   final storage=createDrivingLicenseStorage();
   void exam(String category)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>DrivingLicenseExamScreen(category:category,storage:storage)));
   void progress()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>DrivingLicenseProgressScreen(storage:storage)));
   @override Widget build(BuildContext context)=>Scaffold(
     backgroundColor:_paper,
     appBar:AppBar(backgroundColor:_paper,title:const Text('Học bằng lái xe Nhật Bản',style:TextStyle(fontWeight:FontWeight.w800)),actions:[IconButton(onPressed:progress,icon:const Icon(Icons.insights_rounded))]),
-    body:FutureBuilder<DrivingLicenseQuestionBank>(future:bank,builder:(context,s){
+    body:FutureBuilder<Map<String, dynamic>>(future:catalog,builder:(context,s){
       if(s.hasError)return _message('Không tải được bộ câu hỏi.');
       if(!s.hasData)return const Center(child:CircularProgressIndicator(color:_wine));
       return ListView(padding:const EdgeInsets.all(16),children:[
@@ -90,7 +90,8 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         _card('Bật vị trí để tìm trường lái xe phù hợp','Cho phép MINAMI xác định khu vực hiện tại để gợi ý trường 通学 và khóa nội trú 合宿免許 gần bạn.','Vị trí chỉ dùng khi bạn chủ động bấm nút; không lưu tọa độ. Bạn vẫn có thể chọn tỉnh/thành thủ công.',Icons.my_location_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const A8DrivingSchoolGuideScreen()))),
         const SizedBox(height:18),_section('CHỌN LOẠI BẰNG'),
         ..._types.entries.map((e){
-          final n=s.data!.questions.where((q)=>q.category==e.key&&q.status=='active').length;
+          final counts=Map<String, dynamic>.from(s.data!['category_counts'] as Map? ?? const {});
+          final n=(counts[e.key] as num?)?.toInt() ?? 0;
           final subtitle=switch(e.key){'karimen'=>'Bằng tạm thời · 50 câu · 30 phút','honmen'=>'Luyện mở rộng 100 câu · đề thi chính thức 95 câu','gentsuki'=>'Bằng xe máy 原付 · 48 câu · 30 phút',_=>'Luyện thi bằng lái xe Nhật Bản'};
           return _card(e.value,subtitle,'$n câu luyện tập hiện có',Icons.directions_car_filled_rounded,()=>exam(e.key));
         }),
@@ -106,7 +107,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         _card('Tìm trường lái xe gần bạn','Tìm trường 通学 hoặc khóa nội trú 合宿免許 theo tỉnh/thành.','Vị trí là tùy chọn; có chọn khu vực thủ công.',Icons.school_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const A8DrivingSchoolGuideScreen()))),
         _card('Lịch sử và câu hỏi cần ôn','Theo dõi lượt thi thử, câu sai và tiến độ.','Lưu trên thiết bị',Icons.history_rounded,progress),
         const SizedBox(height:10),
-        Text('Đây là câu hỏi luyện tập MINAMI tự biên soạn từ tài liệu công khai của cơ quan chức năng Nhật Bản, không phải đề thi chính thức hay đề thi quá khứ. 本免 chính thức có 95 câu; MINAMI cung cấp chế độ luyện mở rộng 100 câu. Ngân hàng câu hỏi được rà soát và bổ sung theo nguồn pháp luật mới nhất.',style:const TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
+        Text('Đây là câu hỏi luyện tập MINAMI tự biên soạn từ tài liệu công khai của cơ quan chức năng Nhật Bản, không phải đề thi chính thức hay đề thi quá khứ. 本免 chính thức có 95 câu; MINAMI cung cấp chế độ luyện mở rộng 100 câu. Từng câu chỉ được đánh dấu đã kiểm chứng sau khi đối chiếu riêng đáp án và giải thích với nguồn pháp luật.',style:const TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
       ]);
     }),
   );
@@ -118,7 +119,7 @@ class DrivingLicenseExamScreen extends StatefulWidget {
   @override State<DrivingLicenseExamScreen> createState()=>_DrivingLicenseExamScreenState();
 }
 class _DrivingLicenseExamScreenState extends State<DrivingLicenseExamScreen>{
-  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.load().then((b){final pool=b.questions.where((q)=>q.category==widget.category&&q.status=='active').toList();pool.shuffle(math.Random.secure());final uniqueByTopic=<String,DrivingLicenseQuestion>{};for(final q in pool){uniqueByTopic.putIfAbsent(q.topic,()=>q);}final available=uniqueByTopic.values.toList();final count=switch(widget.category){'karimen'=>50,'honmen'=>100,'gentsuki'=>48,_=>available.length};return available.length>count?available.take(count).toList():available;});
+  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.loadCategory(category:widget.category).then((b){final pool=b.questions.where((q)=>q.status=='active').toList();pool.shuffle(math.Random.secure());final uniqueByTopic=<String,DrivingLicenseQuestion>{};for(final q in pool){uniqueByTopic.putIfAbsent(q.topic,()=>q);}final available=uniqueByTopic.values.toList();final count=switch(widget.category){'karimen'=>50,'honmen'=>100,'gentsuki'=>48,_=>available.length};return available.length>count?available.take(count).toList():available;});
   final answers=<String,bool>{}; int index=0; bool saving=false;
   Future<void> submit(List<DrivingLicenseQuestion> qs) async {
     if(answers.length!=qs.length){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Hãy trả lời tất cả câu hỏi trước khi nộp.')));return;}
@@ -127,6 +128,7 @@ class _DrivingLicenseExamScreenState extends State<DrivingLicenseExamScreen>{
       final domain=qs.map((q)=>DrivingExamQuestion(id:q.id,category:q.category,status:q.status,correctAnswer:q.correctAnswer,effectiveFrom:q.lawEffectiveFrom,effectiveTo:q.lawEffectiveTo)).toList();
       final result=const DrivingExamEngine().score(domain,answers);
       await widget.storage.saveHistory(DrivingExamHistoryRecord(id:'exam-${DateTime.now().microsecondsSinceEpoch}',category:widget.category,questionIds:qs.map((q)=>q.id).toList(),responses:Map.of(answers),correctCount:result.correctCount,total:result.total,completedAt:DateTime.now().toUtc()));
+      await widget.storage.saveBestScore(widget.category, result.scorePercent.round());
       for(final a in result.answers){await widget.storage.recordAnswer(a.questionId,correct:a.correct);}
       if(!mounted)return;
       Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>DrivingLicenseResultScreen(questions:qs,answers:Map.of(answers),result:result)));
@@ -196,17 +198,21 @@ class DrivingLicenseProgressScreen extends StatefulWidget{
   @override State<DrivingLicenseProgressScreen> createState()=>_DrivingLicenseProgressScreenState();
 }
 class _DrivingLicenseProgressScreenState extends State<DrivingLicenseProgressScreen>{
-  late Future<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>)> data;
+  late Future<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>,Map<String,int>)> data;
   @override void initState(){super.initState();data=load();}
-  Future<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>)> load()async{await widget.storage.migrate();return(await widget.storage.readHistory(),await widget.storage.readWrongQuestions());}
+  Future<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>,Map<String,int>)> load()async{await widget.storage.migrate();return(await widget.storage.readHistory(),await widget.storage.readWrongQuestions(),await widget.storage.readBestScores());}
   @override Widget build(BuildContext context)=>Scaffold(
     backgroundColor:_paper,appBar:AppBar(backgroundColor:_paper,title:const Text('Tiến độ học tập')),
-    body:FutureBuilder<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>)>(future:data,builder:(context,s){
+    body:FutureBuilder<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>,Map<String,int>)>(future:data,builder:(context,s){
       if(s.hasError)return _message('Không đọc được lịch sử.');
       if(!s.hasData)return const Center(child:CircularProgressIndicator(color:_wine));
-      final history=s.data!.$1.reversed.toList();final wrong=s.data!.$2.where((r)=>r.status=='active').toList();
+      final history=s.data!.$1.reversed.toList();final wrong=s.data!.$2.where((r)=>r.status=='active').toList();final best=s.data!.$3;
       return ListView(padding:const EdgeInsets.all(16),children:[
         Row(children:[Expanded(child:_stat('Lượt luyện tập','${history.length}',Icons.assignment_turned_in)),const SizedBox(width:8),Expanded(child:_stat('Câu cần ôn','${wrong.length}',Icons.replay))]),
+        if(best.isNotEmpty) ...[
+          const SizedBox(height:18),_section('ĐIỂM CAO NHẤT'),
+          ...best.entries.map((entry)=>Card(elevation:0,child:ListTile(title:Text(_types[entry.key] ?? entry.key),trailing:Text('${entry.value}%',style:const TextStyle(color:_wine,fontWeight:FontWeight.w900,fontSize:18))))),
+        ],
         const SizedBox(height:18),_section('CÂU HỎI CẦN ÔN LẠI'),
         if(wrong.isEmpty)const Text('Chưa có câu sai cần ôn.'),
         ...wrong.map((r)=>Card(elevation:0,child:ListTile(title:Text('Mã câu: ${r.questionId}'),subtitle:Text('Sai ${r.wrongCount} lần'),trailing:TextButton(onPressed:()async{await widget.storage.closeWrongQuestion(r.questionId);setState(()=>data=load());},child:const Text('Đã ôn'))))),

@@ -36,6 +36,7 @@ class MinamiSectionNavigation extends StatefulWidget {
       case '/chinese-reader':
       case '/bjt':
       case '/bjt-lessons':
+      case '/3d-studio':
       case '/studio-3d':
         return 1;
       case '/driving-license':

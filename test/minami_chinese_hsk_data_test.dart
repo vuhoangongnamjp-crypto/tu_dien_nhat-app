@@ -153,7 +153,7 @@ void main() {
   });
 
 
-  for (var level = 7; level <= 9; level++) {
+  for (final level in [7, 8, 9]) {
     test('HSK $level advanced band has three MINAMI study groups with 25 words', () async {
       final records = await MinamiChineseHskLoader.loadLevel(level);
       expect(records, hasLength(3));

@@ -1,0 +1,173 @@
+[
+  {
+    "id": 1,
+    "section": "読解部門（語彙・文法）",
+    "level_band": "J3–J2",
+    "title": "Xác nhận lịch họp qua email nội bộ",
+    "source_name": "日本漢字能力検定協会（漢検）— BJTビジネス日本語能力テスト 公式情報",
+    "source_url": "https://www.kanken.or.jp/bjt/",
+    "license_note": "Tình huống luyện tập do MINAMI biên soạn dựa trên khung 3 phần thi công bố bởi Kanken (JETRO bảo trợ). Không sao chép đề thi có bản quyền.",
+    "verification_status": "unverified_draft",
+    "passage_jp": "佐藤様\n\nお疲れ様です。営業部のグエンです。\n来週火曜日（10月14日）14時からの定例会議の件ですが、会議室がA室からC室に変更となりました。\n資料は会議の前日までに共有フォルダへアップロードいたしますので、ご確認のほどよろしくお願いいたします。",
+    "translation_vi": "Anh/chị Sato thân mến,\nTôi là Nguyen bên phòng kinh doanh. Về cuộc họp định kỳ lúc 14h thứ Ba tuần sau (14/10), phòng họp đã đổi từ phòng A sang phòng C. Tài liệu sẽ được tải lên thư mục dùng chung trước ngày họp một ngày, mong anh/chị xem qua.",
+    "questions": [
+      {
+        "question": "このメールの目的として最も適切なものはどれですか。",
+        "options": [
+          { "index": 1, "text": "会議の日時を延期すること" },
+          { "index": 2, "text": "会議室の変更と資料の共有予定を知らせること" },
+          { "index": 3, "text": "佐藤様に資料の作成を依頼すること" },
+          { "index": 4, "text": "会議を中止すること" }
+        ],
+        "explanation_vi": "Email thông báo đổi phòng họp (A室 → C室) và thời điểm tải tài liệu lên thư mục dùng chung."
+      }
+    ],
+    "answer_key": [2],
+    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh."
+  },
+  {
+    "id": 2,
+    "section": "読解部門（表現読解）",
+    "level_band": "J2–J1",
+    "title": "Cách từ chối lời đề nghị lịch sự với đối tác",
+    "source_name": "日本漢字能力検定協会（漢検）— BJTビジネス日本語能力テスト 公式情報",
+    "source_url": "https://www.kanken.or.jp/bjt/",
+    "license_note": "Tình huống luyện tập do MINAMI biên soạn theo cấu trúc mục 表現読解問題 trên trang chính thức Kanken. Không sao chép đề thi có bản quyền.",
+    "verification_status": "unverified_draft",
+    "passage_jp": "取引先の担当者から「来週の水曜日に新商品のご説明に伺いたい」と連絡がありましたが、その日は終日出張で不在です。関係を損なわず、別日程を提案する返信として最も適切なものはどれですか。",
+    "translation_vi": "Đối tác liên hệ muốn đến giới thiệu sản phẩm mới vào thứ Tư tuần sau, nhưng ngày đó bạn đi công tác cả ngày. Câu trả lời nào phù hợp nhất để không làm ảnh hưởng mối quan hệ và đề xuất lịch khác?",
+    "questions": [
+      {
+        "question": "返信メールの一文として最も適切な表現はどれですか。",
+        "options": [
+          { "index": 1, "text": "水曜日は出張なので無理です。" },
+          { "index": 2, "text": "せっかくのご連絡ですが、あいにくその日は終日出張のため、木曜日または金曜日はいかがでしょうか。" },
+          { "index": 3, "text": "来週は忙しいですから、来月にしてください。" },
+          { "index": 4, "text": "出張が終わってから気が向いたら連絡します。" }
+        ],
+        "explanation_vi": "Câu 2 dùng cách mở đầu mềm mỏng（せっかくのご連絡ですが、あいにく）kèm phương án thay thế rõ ràng."
+      }
+    ],
+    "answer_key": [2],
+    "notes_vi": "Từ khóa kính ngữ: せっかくのご連絡ですが (cảm ơn lời liên hệ của quý vị), あいにく (tiếc là)."
+  },
+  {
+    "id": 3,
+    "section": "読解部門（総合読解）",
+    "level_band": "J2",
+    "title": "Thông báo bảo trì hệ thống nội bộ",
+    "source_name": "日本漢字能力検定協会（漢検）— BJTビジネス日本語能力テスト 公式情報",
+    "source_url": "https://www.kanken.or.jp/bjt/",
+    "license_note": "Tình huống luyện tập do MINAMI biên soạn dựa trên khung đánh giá đọc hiểu tài liệu công sở BJT của Kanken. Không sao chép đề thi có bản quyền.",
+    "verification_status": "unverified_draft",
+    "passage_jp": "【システムメンテナンスのお知らせ】\n\n平素は社内システムをご利用いただきありがとうございます。下記の時間帯において、サーバーの定期点検を実施いたします。\n\n日時：11月2日（日）22:00〜翌2:00\n対象：勤怠管理システム・経費精算システム\n\n点検中は上記システムにアクセスできません。なお、メールの送受信は通常どおりご利用いただけます。",
+    "translation_vi": "【Thông báo bảo trì hệ thống】\nCảm ơn đã sử dụng hệ thống nội bộ. Trong khung giờ sau chúng tôi sẽ bảo trì máy chủ định kỳ.\nThời gian: Chủ nhật 02/11, 22:00 đến 02:00 sáng hôm sau.\nPhạm vi: Hệ thống chấm công và hệ thống thanh toán chi phí.\nTrong lúc bảo trì không thể truy cập các hệ thống trên. Việc gửi nhận email vẫn hoạt động bình thường.",
+    "questions": [
+      {
+        "question": "メンテナンス期間中に利用できるものはどれですか。",
+        "options": [
+          { "index": 1, "text": "勤怠管理システム" },
+          { "index": 2, "text": "経費精算システム" },
+          { "index": 3, "text": "メールの送受信" },
+          { "index": 4, "text": "すべての社内システム" }
+        ],
+        "explanation_vi": "Thông báo nêu rõ 「メールの送受信は通常どおりご利用いただけます」."
+      }
+    ],
+    "answer_key": [3],
+    "notes_vi": "Chú ý từ vựng BJT: 定期点検 (kiểm tra định kỳ), 勤怠管理 (chấm công), 経費精算 (thanh toán chi phí)."
+  },
+  {
+    "id": 4,
+    "section": "聴解・聴読解（Tham khảo cấu trúc）",
+    "level_band": "J5–J1+",
+    "title": "Đề mẫu & trải nghiệm CBT chính thức tại Kanken",
+    "source_name": "日本漢字能力検定協会（漢検）— BJTビジネス日本語能力テスト 公式サイト",
+    "source_url": "https://www.kanken.or.jp/bjt/",
+    "license_note": "Chỉ liên kết tới nguồn chính thức để người học tự truy cập đề mẫu và CBT trải nghiệm do Kanken phát hành.",
+    "verification_status": "reference_linked",
+    "passage_jp": "公式ホームページでは、第1部「聴解部門」、第2部「聴読解部門」、第3部「読解部門」のサンプル問題とCBT体験コーナーが公開されています。また、0〜800点のスコアはJ5〜J1+の6段階で評価されます。",
+    "translation_vi": "Trang chủ chính thức công bố câu hỏi mẫu của 3 phần thi (Nghe hiểu, Nghe–Đọc hiểu, Đọc hiểu) cùng khu vực trải nghiệm CBT. Thang điểm 0–800 được chia thành 6 mức từ J5 đến J1+.",
+    "questions": [],
+    "answer_key": [],
+    "notes_vi": "Mở liên kết nguồn chính thức để làm đề mẫu có âm thanh và hình ảnh bản quyền từ Kanken."
+  },
+  {
+    "id": 5,
+    "section": "読解部門（敬語・電話対応）",
+    "level_band": "J2–J1",
+    "title": "Trả lời điện thoại khách hàng theo nguyên tắc Uchi–Soto",
+    "source_name": "日本漢字能力検定協会（漢検）— BJTビジネス日本語能力テスト 公式情報",
+    "source_url": "https://www.kanken.or.jp/bjt/",
+    "license_note": "Tình huống luyện tập do MINAMI biên soạn dựa trên khung chủ đề 敬語 trong 読解部門 của Kanken. Không sao chép đề thi có bản quyền.",
+    "verification_status": "unverified_draft",
+    "passage_jp": "取引先の担当者から電話があり、課長の山田を呼んでほしいと言われました。山田は今、外出中で16時ごろに戻る予定です。電話対応として最も適切な表現はどれですか。",
+    "translation_vi": "Khách hàng gọi điện hỏi gặp trưởng bộ phận Yamada. Hiện Yamada đang ra ngoài và dự kiến quay lại lúc 16h. Cách trả lời điện thoại nào phù hợp nhất?",
+    "questions": [
+      {
+        "question": "お客様への返答として最も適切なものはどれですか。",
+        "options": [
+          { "index": 1, "text": "申し訳ございません。山田はただいま外出しておりまして、16時ごろ戻る予定でございます。" },
+          { "index": 2, "text": "すみません。山田課長はいまお出かけになっております。" },
+          { "index": 3, "text": "山田さんは外にいますから、あとでかけてください。" },
+          { "index": 4, "text": "申し訳ございません。山田様はいらっしゃいません。" }
+        ],
+        "explanation_vi": "Khi nói với khách hàng bên ngoài (soto) về người trong công ty (uchi), không dùng 「様」「課長」hay tôn kính ngữ 「お出かけになって」."
+      }
+    ],
+    "answer_key": [1],
+    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh."
+  },
+  {
+    "id": 6,
+    "section": "読解部門（業務報告・納期）",
+    "level_band": "J2",
+    "title": "Báo cáo tiến độ và đề xuất xử lý chậm giao hàng",
+    "source_name": "日本漢字能力検定協会（漢検）— BJTビジネス日本語能力テスト 公式情報",
+    "source_url": "https://www.kanken.or.jp/bjt/",
+    "license_note": "Tình huống luyện tập do MINAMI biên soạn dựa trên khung chủ đề 読解部門 của Kanken. Không sao chép đề thi có bản quyền.",
+    "verification_status": "unverified_draft",
+    "passage_jp": "部長への進捗報告：\n「新システムの導入につきまして、当初の予定より1週間ほど遅れる（　）となりました。原因と対策をまとめた資料を本日中にご提出いたします。」",
+    "translation_vi": "Báo cáo tiến độ với trưởng phòng: 'Về việc triển khai hệ thống mới, dự kiến sẽ chậm khoảng 1 tuần so với kế hoạch ban đầu. Tôi sẽ gửi tài liệu tổng hợp nguyên nhân và phương án xử lý trong hôm nay.'",
+    "questions": [
+      {
+        "question": "（　）に入る最も適切な語はどれですか。",
+        "options": [
+          { "index": 1, "text": "お礼" },
+          { "index": 2, "text": "見込み" },
+          { "index": 3, "text": "ご案内" },
+          { "index": 4, "text": "ご挨拶" }
+        ],
+        "explanation_vi": "「遅れる見込みとなりました」nghĩa là 'dự kiến sẽ chậm', là cách diễn đạt chuẩn trong báo cáo công việc."
+      }
+    ],
+    "answer_key": [2],
+    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh."
+  },
+  {
+    "id": 7,
+    "section": "読解部門（お詫びメール）",
+    "level_band": "J1",
+    "title": "Thư xin lỗi khách hàng vì giao hàng trễ",
+    "source_name": "日本漢字能力検定協会（漢検）— BJTビジネス日本語能力テスト 公式情報",
+    "source_url": "https://www.kanken.or.jp/bjt/",
+    "license_note": "Tình huống luyện tập do MINAMI biên soạn dựa trên khung chủ đề văn bản thương mại BJT của Kanken. Không sao chép đề thi có bản quyền.",
+    "verification_status": "unverified_draft",
+    "passage_jp": "このたびは納品の遅延により、多大な（　）をおかけしましたことを深くお詫び申し上げます。今後は再発防止に努めてまいります。",
+    "translation_vi": "Chúng tôi xin chân thành xin lỗi vì sự chậm trễ giao hàng lần này đã gây ra nhiều phiền hà cho quý công ty. Từ nay chúng tôi sẽ nỗ lực ngăn ngừa tái diễn.",
+    "questions": [
+      {
+        "question": "（　）に入る最も適切な語はどれですか。",
+        "options": [
+          { "index": 1, "text": "ご迷惑" },
+          { "index": 2, "text": "ご活躍" },
+          { "index": 3, "text": "ご支援" },
+          { "index": 4, "text": "ご来場" }
+        ],
+        "explanation_vi": "Cụm chuẩn trong email xin lỗi thương mại là 「多大なご迷惑をおかけしましたことを深くお詫び申し上げます」."
+      }
+    ],
+    "answer_key": [1],
+    "notes_vi": "Bản nháp luyện tập — cần giáo viên BJT rà soát độc lập trước khi gắn nhãn đã xác minh."
+  }
+]

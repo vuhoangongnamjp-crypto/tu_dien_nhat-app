@@ -8,8 +8,8 @@
   <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Nhật Ngữ MINAMI">
   <meta property="og:title" content="MINAMI | Học tiếng Nhật, tiếng Trung và thi bằng lái xe Nhật Bản">
   <meta property="og:description" content="Học tiếng Nhật, tiếng Trung, BJT và luyện thi bằng lái xe Nhật Bản bằng tiếng Việt. Tối ưu cho điện thoại và chia sẻ qua mạng xã hội.">
-  <meta property="og:url" content="https://tudien.nhatnguminami.online/"><meta property="og:image" content="https://tudien.nhatnguminami.online/icons/Icon-512.png"><meta property="og:image:alt" content="Nhật Ngữ MINAMI – Từ điển Nhật Việt và học tiếng Nhật">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MINAMI | Từ điển Nhật–Việt, học HSK, BJT và thi bằng lái xe"><meta name="twitter:description" content="Tra từ điển Nhật–Việt, học HSK, BJT và ôn thi bằng lái xe Nhật Bản bằng tiếng Việt."><meta name="twitter:image" content="https://tudien.nhatnguminami.online/icons/Icon-512.png">
+  <meta property="og:url" content="https://tudien.nhatnguminami.online/"><meta property="og:image" content="https://tudien.nhatnguminami.online/icons/Icon-512.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Nhật Ngữ MINAMI – Từ điển Nhật Việt và học tiếng Nhật">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MINAMI | Từ điển Nhật–Việt, học HSK, BJT và thi bằng lái xe"><meta name="twitter:description" content="Tra từ điển Nhật–Việt, học HSK, BJT và ôn thi bằng lái xe Nhật Bản bằng tiếng Việt."><meta name="twitter:image" content="https://tudien.nhatnguminami.online/icons/Icon-512.png"><meta name="twitter:image:alt" content="Logo Nhật Ngữ MINAMI">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="MINAMI">
   <link rel="apple-touch-icon" href="icons/Icon-192.png"><link rel="icon" type="image/png" href="favicon.png"><link rel="manifest" href="manifest.json">
   <title>Từ điển Nhật – Việt N5–N1 | Tra Kanji, Romaji & luyện JLPT</title>
@@ -24,10 +24,15 @@
     <div><button type="button" id="minami-open-browser">Mở bằng trình duyệt</button><button type="button" id="minami-copy-clean">Sao chép link sạch</button></div>
     <button type="button" class="dismiss" id="minami-dismiss-banner" aria-label="Đóng thông báo">×</button></aside>
   <script>
-    (function(){try{var u=new URL(location.href),changed=false;Array.from(u.searchParams.keys()).forEach(function(k){var x=k.toLowerCase();if(x==='fbclid'||x==='gclid'||x.indexOf('utm_')===0){u.searchParams.delete(k);changed=true;}});if(changed&&history.replaceState)history.replaceState({},document.title,u.pathname+u.search+u.hash);}catch(_){} })();
+    (function(){
+      var exact={fbclid:1,gclid:1,igshid:1,igsh:1,ttclid:1,yclid:1,mc_cid:1,mc_eid:1,fb_action_ids:1,fb_action_types:1,fb_source:1,si:1};
+      function isTrack(k){var x=String(k||'').toLowerCase();return x.indexOf('utm_')===0||Boolean(exact[x]);}
+      window.__minamiCleanUrl=function(raw){var u=new URL(raw||location.href);Array.from(u.searchParams.keys()).forEach(function(k){if(isTrack(k))u.searchParams.delete(k);});return u.toString();};
+      try{var u=new URL(location.href),changed=false;Array.from(u.searchParams.keys()).forEach(function(k){if(isTrack(k)){u.searchParams.delete(k);changed=true;}});if(changed&&history.replaceState)history.replaceState({},document.title,u.pathname+u.search+u.hash);}catch(_){}
+    })();
     (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|FB4A|FB_IAB|Instagram|Messenger)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;b.style.display='block';
     document.getElementById('minami-dismiss-banner').addEventListener('click',function(){b.style.display='none';});
-    function clean(){var u=new URL(location.href);Array.from(u.searchParams.keys()).forEach(function(k){var x=k.toLowerCase();if(x==='fbclid'||x==='gclid'||x.indexOf('utm_')===0)u.searchParams.delete(k);});return u.toString();}
+    function clean(){return window.__minamiCleanUrl?window.__minamiCleanUrl(location.href):location.href;}
     document.getElementById('minami-copy-clean').addEventListener('click',async function(){var v=clean();try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(v);else{var f=document.createElement('textarea');f.value=v;f.style.position='fixed';f.style.opacity='0';document.body.appendChild(f);f.select();document.execCommand('copy');f.remove();}this.textContent='Đã sao chép link';}catch(_){window.prompt('Sao chép link sạch:',v);}});
     document.getElementById('minami-open-browser').addEventListener('click',function(){
       var v=clean(), ua=String(navigator.userAgent||'');
@@ -49,4 +54,25 @@
       }
     });
     }catch(_){/* Embedded-browser quirks must never prevent Flutter from booting. */}})();
-  </script><script src="flutter_bootstrap.js" async></script></body></html>
+  </script>
+  <noscript>
+    <main style="max-width:760px;margin:24px auto;padding:0 18px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6;color:#292524">
+      <h1>Từ điển Nhật – Việt N5–N1 | Nhật Ngữ MINAMI</h1>
+      <p>Tra cứu Kanji, Hiragana, Katakana, Romaji, nghĩa tiếng Việt, luyện đọc hiểu, luyện thi BJT và máy phiên dịch 2 chiều miễn phí tại MINAMI.</p>
+      <nav aria-label="Danh mục học tiếng Nhật">
+        <ul>
+          <li><a href="/tu-vung-n5/">Từ vựng JLPT N5</a></li>
+          <li><a href="/tu-vung-n4/">Từ vựng JLPT N4</a></li>
+          <li><a href="/tu-vung-n3/">Từ vựng JLPT N3</a></li>
+          <li><a href="/tu-vung-n2/">Từ vựng JLPT N2</a></li>
+          <li><a href="/tu-vung-n1/">Từ vựng JLPT N1</a></li>
+          <li><a href="/bang-chu-cai-tieng-nhat/">Bảng chữ cái Hiragana &amp; Katakana</a></li>
+          <li><a href="/kanji-co-ban/">Kanji cơ bản</a></li>
+          <li><a href="/luyen-thi-bjt/">Luyện thi BJT – Tiếng Nhật thương mại</a></li>
+          <li><a href="/thi-thu-bang-lai-xe-nhat/">Thi thử bằng lái xe Nhật (仮免・本免・原付)</a></li>
+          <li><a href="/hoc-tieng-trung/">Học tiếng Trung (HSK, Pinyin, đối chiếu Kanji)</a></li>
+          <li><a href="/cuoc-song-nhat-ban/">Cuộc sống Nhật Bản</a></li>
+        </ul>
+      </nav>
+    </main>
+  </noscript><script src="flutter_bootstrap.js" async></script></body></html>

@@ -12,7 +12,8 @@ class JapaneseSearchRanker {
   };
 
   static const Map<String, String> _macrons = <String, String>{
-    'ā':'a','ī':'i','ū':'u','ē':'e','ō':'o','â':'a','î':'i','û':'u','ê':'e','ô':'o',
+    'ā':'aa','ī':'ii','ū':'uu','ē':'ee','ō':'ou',
+    'â':'a','î':'i','û':'u','ê':'e','ô':'o',
   };
 
   static final RegExp _nonAlnumSpace = RegExp(r'[^a-z0-9]+');
@@ -36,11 +37,29 @@ class JapaneseSearchRanker {
   static String normalizeRomaji(String input) {
     var value = input.toLowerCase().trim();
     _macrons.forEach((k, v) => value = value.replaceAll(k, v));
+    value = value
+        .replaceAll('ou', 'o')
+        .replaceAll('oo', 'o')
+        .replaceAll('uu', 'u')
+        .replaceAll('aa', 'a')
+        .replaceAll('ee', 'e')
+        .replaceAll('ii', 'i');
     return value.replaceAll(_romajiNonAlnum, '');
   }
 
+  static void appendLongVowelMark(StringBuffer buffer) {
+    final current = buffer.toString();
+    for (var i = current.length - 1; i >= 0; i--) {
+      final ch = current[i];
+      if ('aiueo'.contains(ch)) {
+        buffer.write(ch);
+        return;
+      }
+    }
+  }
+
   static String kanaToRomaji(String input) {
-    var kana = input.replaceAll('ー', '');
+    var kana = input;
     const pairs = <String, String>{
       'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho',
       'ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo',
@@ -67,7 +86,9 @@ class JapaneseSearchRanker {
         i += 2;
       } else {
         final char = kana.substring(i, i + 1);
-        if (char == 'っ') {
+        if (char == 'ー') {
+          appendLongVowelMark(out);
+        } else if (char == 'っ') {
           if (i + 1 < kana.length) {
             final next = kana.substring(i + 1, i + 2);
             final syllable = pairs[next] ?? '';

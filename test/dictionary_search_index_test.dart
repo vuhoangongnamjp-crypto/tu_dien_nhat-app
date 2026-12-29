@@ -138,6 +138,21 @@ void main() {
     expect(results, isEmpty);
   });
 
+  test('a superseded query can cancel contains fallback work', () async {
+    final item = entry(
+      word: '新幹線',
+      reading: 'しんかんせん',
+      meaning: 'tàu cao tốc',
+    );
+    final index = await indexOf([item]);
+    final results = await index.searchAsync(
+      'not-a-match',
+      limit: 20,
+      isCancelled: () => true,
+    );
+    expect(results, isEmpty);
+  });
+
   test('Vietnamese meaning tokens are searchable but not contains-indexed', () async {
     final school = entry(
       word: '学校',

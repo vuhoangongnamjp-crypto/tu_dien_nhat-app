@@ -323,7 +323,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
               'romaji': '',
               'meaning': meaning,
               'example': '',
-            }),
+            },
           );
         }
       }

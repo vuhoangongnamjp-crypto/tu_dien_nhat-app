@@ -45,6 +45,20 @@ void main() {
     expect(parsed.last.romaji, isNull);
   });
 
+  test('full-width Latin in dictionary words matches ASCII input', () async {
+    final cdPlayer = entry(
+      word: 'ＣＤプレイヤー',
+      meaning: 'máy nghe đĩa CD',
+    );
+    expect(normalizeDictionarySearch('ＣＤプレイヤー'), 'cdぷれいや');
+    final index = await indexOf([cdPlayer]);
+    for (final query in ['ＣＤプレイヤー', 'CDプレイヤー']) {
+      final results = await index.searchAsync(query, limit: 20);
+      expect(results.any((item) => item.entry.id == cdPlayer.id), isTrue,
+          reason: 'query=$query');
+    }
+  });
+
   test('legacy ID is preserved exactly and does not collapse different readings', () async {
     final first = entry(word: '食べる', reading: 'たべる', meaning: 'ăn');
     final second = entry(word: '食べる', reading: 'たべもの', meaning: 'thức ăn');

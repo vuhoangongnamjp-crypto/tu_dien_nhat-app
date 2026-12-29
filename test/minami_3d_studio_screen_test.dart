@@ -12,6 +12,12 @@ void main() {
     expect(find.text('MINAMI 3D STUDIO'), findsOneWidget);
     expect(find.text('1. Chọn ảnh người thật'), findsOneWidget);
     expect(find.text('JPG • PNG • WEBP • TIFF'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('TẠO MÔ HÌNH 3D'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(find.text('TẠO MÔ HÌNH 3D'), findsOneWidget);
     expect(find.textContaining('Chỉ dùng một ảnh'), findsOneWidget);
     final createButton = tester.widget<FilledButton>(

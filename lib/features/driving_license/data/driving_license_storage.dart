@@ -4,6 +4,7 @@ const drivingLicenseStorageVersion = 2;
 const _versionKey = 'minami_driving_license_storage_version';
 const _historyKey = 'minami_driving_license_exam_history';
 const _wrongKey = 'minami_driving_license_wrong_questions';
+const _bestScoresKey = 'minami_driving_license_best_scores';
 const _backupPrefix = 'minami_driving_license_backup_v1';
 
 abstract class DrivingLicenseKeyValueStore {
@@ -16,6 +17,8 @@ abstract class DrivingLicenseStorageAdapter {
   Future<List<DrivingExamHistoryRecord>> readHistory();
   Future<void> saveHistory(DrivingExamHistoryRecord record);
   Future<List<DrivingWrongQuestionRecord>> readWrongQuestions();
+  Future<Map<String, int>> readBestScores();
+  Future<void> saveBestScore(String category, int scorePercent);
   Future<void> recordAnswer(String questionId, {required bool correct, DateTime? at});
   Future<void> closeWrongQuestion(String questionId, {DateTime? at});
   Future<void> retireQuestion(String questionId);
@@ -90,6 +93,29 @@ class JsonDrivingLicenseStorageAdapter implements DrivingLicenseStorageAdapter {
   Future<List<DrivingWrongQuestionRecord>> readWrongQuestions() async {
     await migrate();
     return _decodeList(await store.read(_wrongKey)).map(DrivingWrongQuestionRecord.fromJson).toList();
+  }
+
+  @override
+  Future<Map<String, int>> readBestScores() async {
+    await migrate();
+    final raw = await store.read(_bestScoresKey);
+    if (raw == null || raw.isEmpty) return <String, int>{};
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map) throw const FormatException('Best scores must be a JSON object');
+    return decoded.map((key, value) => MapEntry(key.toString(), (value as num).toInt()));
+  }
+
+  @override
+  Future<void> saveBestScore(String category, int scorePercent) async {
+    if (category.isEmpty || scorePercent < 0 || scorePercent > 100) {
+      throw ArgumentError('A category and a score from 0 to 100 are required');
+    }
+    final scores = await readBestScores();
+    final previous = scores[category] ?? 0;
+    if (scorePercent > previous) {
+      scores[category] = scorePercent;
+      await store.write(_bestScoresKey, jsonEncode(scores));
+    }
   }
   @override
   Future<void> recordAnswer(String questionId, {required bool correct, DateTime? at}) async {

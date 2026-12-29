@@ -211,7 +211,9 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       await _runGeneralSearch();
       return;
     }
-    if (_generalIndexCache != null || _generalCsvCache != null) {
+    if (_generalIndexCache != null ||
+        _generalIndexFuture != null ||
+        _generalCsvCache != null) {
       setState(() {
         _generalLoaded = true;
         _generalError = null;
@@ -301,7 +303,10 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     if (csv == null) {
       throw StateError('CSV phổ thông chưa được tải.');
     }
-    final parsed = await _parseGeneralCsv(csv);
+    final parsed = await parseCommonDictionaryCsvAsync(
+      csv,
+      kanaToRomaji: JapaneseSearchRanker.kanaToRomaji,
+    );
     // Drop the raw multi-megabyte CSV before allocating the search index.
     csv = null;
     _generalCsvCache = null;
@@ -309,78 +314,6 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       parsed,
       kanaToRomaji: JapaneseSearchRanker.kanaToRomaji,
     );
-  }
-
-  Future<List<DictionaryEntry>> _parseGeneralCsv(String csv) async {
-    final parsed = <DictionaryEntry>[];
-    final fields = <String>[];
-    var field = StringBuffer();
-    var quoted = false;
-    var i = 0;
-    final stopwatch = Stopwatch()..start();
-
-    void finishRow() {
-      fields.add(field.toString());
-      field = StringBuffer();
-      if (fields.length >= 2) {
-        final word = fields[0].trim();
-        final meaning = fields[1].trim();
-        if (word.isNotEmpty) {
-          final record = <String, String>{
-            'level': 'Phổ thông',
-            'type': 'vocab',
-            'kanji': word,
-            'hiragana': '',
-            'romaji': '',
-            'meaning': meaning,
-            'example': '',
-          };
-          parsed.add(
-            DictionaryEntry.fromRecord(
-              record,
-              kanaToRomaji: JapaneseSearchRanker.kanaToRomaji,
-            ),
-          );
-        }
-      }
-      fields.clear();
-    }
-
-    // Upstream CSV has quoted multi-line meanings and no header row.
-    // Keep quote handling and do not discard the first dictionary row.
-    while (i < csv.length) {
-      final ch = csv[i];
-      if (quoted) {
-        if (ch == '"') {
-          if (i + 1 < csv.length && csv[i + 1] == '"') {
-            field.write('"');
-            i++;
-          } else {
-            quoted = false;
-          }
-        } else {
-          field.write(ch);
-        }
-      } else if (ch == '"' && field.isEmpty) {
-        quoted = true;
-      } else if (ch == ',') {
-        fields.add(field.toString());
-        field = StringBuffer();
-      } else if (ch == '\n') {
-        finishRow();
-      } else if (ch != '\r') {
-        field.write(ch);
-      }
-      i++;
-      if (i % 20000 == 0 && stopwatch.elapsedMilliseconds >= 8) {
-        await Future<void>.delayed(Duration.zero);
-        stopwatch.reset();
-      }
-    }
-    if (i >= csv.length && (field.isNotEmpty || fields.isNotEmpty)) {
-      finishRow();
-    }
-    return parsed;
   }
 
   Future<void> _runGeneralSearch() async {

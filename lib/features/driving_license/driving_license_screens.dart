@@ -107,7 +107,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
         _card('Tìm trường lái xe gần bạn','Tìm trường 通学 hoặc khóa nội trú 合宿免許 theo tỉnh/thành.','Vị trí là tùy chọn; có chọn khu vực thủ công.',Icons.school_rounded,()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>const A8DrivingSchoolGuideScreen()))),
         _card('Lịch sử và câu hỏi cần ôn','Theo dõi lượt thi thử, câu sai và tiến độ.','Lưu trên thiết bị',Icons.history_rounded,progress),
         const SizedBox(height:10),
-        Text('Đây là câu hỏi luyện tập MINAMI tự biên soạn từ tài liệu công khai của cơ quan chức năng Nhật Bản, không phải đề thi chính thức hay đề thi quá khứ. 本免 chính thức có 95 câu; MINAMI cung cấp chế độ luyện mở rộng 100 câu. Ngân hàng câu hỏi được rà soát và bổ sung theo nguồn pháp luật mới nhất.',style:const TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
+        Text('Đây là câu hỏi luyện tập MINAMI tự biên soạn từ tài liệu công khai của cơ quan chức năng Nhật Bản, không phải đề thi chính thức hay đề thi quá khứ. 本免 chính thức có 95 câu; MINAMI cung cấp chế độ luyện mở rộng 100 câu. Từng câu chỉ được đánh dấu đã kiểm chứng sau khi đối chiếu riêng đáp án và giải thích với nguồn pháp luật.',style:const TextStyle(fontSize:11,color:Color(0xFF77716E),height:1.5))
       ]);
     }),
   );

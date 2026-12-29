@@ -19,14 +19,31 @@ Future<void> main(List<String> args) async {
 
   final parseWatch = Stopwatch()..start();
   var parseYieldEvents = 0;
-  final entries = await parseCommonDictionaryCsvAsync(
-    csv,
-    kanaToRomaji: JapaneseSearchRanker.kanaToRomaji,
-    onProgress: (progress) {
-      if (progress < 1) parseYieldEvents++;
-    },
+  var parseTimerTicks = 0;
+  final parseTimer = Timer.periodic(
+    const Duration(milliseconds: 1),
+    (_) => parseTimerTicks++,
   );
-  parseWatch.stop();
+  late final List<DictionaryEntry> entries;
+  try {
+    entries = await parseCommonDictionaryCsvAsync(
+      csv,
+      kanaToRomaji: JapaneseSearchRanker.kanaToRomaji,
+      onProgress: (progress) {
+        if (progress < 1) parseYieldEvents++;
+      },
+    );
+  } finally {
+    parseWatch.stop();
+    parseTimer.cancel();
+  }
+  if (parseYieldEvents == 0 || parseTimerTicks == 0) {
+    throw StateError(
+      'CSV parsing did not yield to the event loop (yield events: ' +
+      parseYieldEvents.toString() + ', timer ticks: ' +
+      parseTimerTicks.toString() + ').',
+    );
+  }
 
   // Release raw bytes/text before allocating the index.
   csv = '';
@@ -86,6 +103,7 @@ Future<void> main(List<String> args) async {
   stdout.writeln('CSV records: ' + entries.length.toString());
   stdout.writeln('CSV parse ms: ' + parseWatch.elapsedMilliseconds.toString());
   stdout.writeln('CSV parse yield events: ' + parseYieldEvents.toString());
+  stdout.writeln('1ms event-loop timer ticks during parse: ' + parseTimerTicks.toString());
   stdout.writeln('Index build ms: ' + indexWatch.elapsedMilliseconds.toString());
   stdout.writeln('Index yield events: ' + indexYieldEvents.toString());
   stdout.writeln('1ms event-loop timer ticks during build: ' + timerTicks.toString());

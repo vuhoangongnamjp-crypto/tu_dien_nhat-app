@@ -147,6 +147,8 @@ def main():
     # Advanced HSK 7–9 is one official combined band; MINAMI groups it internally.
     provenance = read_json(ASSETS / "hsk7_9_provenance.json")
     advanced_ids = set()
+    advanced_hanzi = set()
+    advanced_source_ids = set()
     provenance_by_id = {lesson["id"]: lesson for lesson in provenance.get("lessons", [])}
     for level in range(7, 10):
         data = read_json(ASSETS / f"hsk{level}.json")
@@ -178,8 +180,35 @@ def main():
             source_record = provenance_by_id.get(item["id"])
             if source_record is None or len(source_record.get("vocabulary", [])) != 25:
                 fail(f"{item['id']}: missing 25-entry source provenance")
+            provenance_words = {w["hanzi"]: w for w in source_record["vocabulary"]}
+            for word in item["vocabulary"]:
+                source_word = provenance_words.get(word["hanzi"])
+                if source_word is None:
+                    fail(f"{item['id']}: missing provenance for {word['hanzi']}")
+                if source_word.get("pinyin") != word["pinyin"] or source_word.get("meaningVi") != word["meaningVi"]:
+                    fail(f"{item['id']}: vocabulary does not match provenance for {word['hanzi']}")
+                if not source_word.get("source_id") or not source_word.get("source_pdf_page"):
+                    fail(f"{item['id']}: missing official syllabus source ID/page for {word['hanzi']}")
+                if not source_word.get("dictionary_pinyin") or not source_word.get("dictionary_glosses"):
+                    fail(f"{item['id']}: missing exact CVDICT reading/gloss provenance for {word['hanzi']}")
+                if word["meaningVi"] != "; ".join(source_word["dictionary_glosses"]):
+                    fail(f"{item['id']}: Vietnamese meaning differs from recorded CVDICT glosses for {word['hanzi']}")
+                if source_word["source_id"] in advanced_source_ids:
+                    fail(f"duplicate HSK 7–9 syllabus source ID: {source_word['source_id']}")
+                advanced_source_ids.add(source_word["source_id"])
+                if word["hanzi"] in advanced_hanzi:
+                    fail(f"duplicate HSK 7–9 vocabulary Hanzi: {word['hanzi']}")
+                advanced_hanzi.add(word["hanzi"])
+            grammar_source = source_record.get("grammar", [])
+            if len(grammar_source) != len(item["grammarNotes"]):
+                fail(f"{item['id']}: grammar source provenance count mismatch")
+            for grammar in grammar_source:
+                if not grammar.get("source_row") or grammar.get("pattern") not in " ".join(item["grammarNotes"]):
+                    fail(f"{item['id']}: missing grammar source row/pattern provenance")
     if len(advanced_ids) != 9 or len(provenance_by_id) != 9:
         fail("expected 9 unique advanced lessons with source provenance")
+    if len(advanced_hanzi) != 225 or len(advanced_source_ids) != 225:
+        fail("expected 225 unique HSK 7–9 vocabulary entries with unique syllabus source IDs")
 
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: HSK 1: 16 supplemental + 4 legacy lessons; all meet 20 words and 3-4 grammar structures")

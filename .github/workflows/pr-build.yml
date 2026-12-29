@@ -73,6 +73,8 @@ jobs:
         run: flutter test test/minami_bjt_lessons_screen_test.dart
       - name: Test app-wide navigation for mobile and SNS routes
         run: flutter test test/minami_global_navigation_test.dart
+      - name: Test MINAMI 3D Studio upload screen
+        run: flutter test test/minami_3d_studio_screen_test.dart
       - name: Test mobile voice interpreter
         run: flutter test test/minami_voice_translate_screen_test.dart
       - run: flutter build web --release --base-href "/"

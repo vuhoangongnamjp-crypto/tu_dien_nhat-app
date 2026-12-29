@@ -18,7 +18,7 @@
         {
           "hanzi": "挨",
           "pinyin": "āi",
-          "meaningVi": "theo thứ tự; theo trình tự"
+          "meaningVi": "theo thứ tự; theo trình tự; gần; kế cận"
         },
         {
           "hanzi": "挨家挨户",
@@ -28,12 +28,12 @@
         {
           "hanzi": "哀求",
           "pinyin": "āiqiú",
-          "meaningVi": "cầu xin"
+          "meaningVi": "cầu xin; năn nỉ; van xin"
         },
         {
           "hanzi": "癌",
           "pinyin": "ái",
-          "meaningVi": "ung thư"
+          "meaningVi": "ung thư; bệnh ung thư; cũng đọc là [yan2]"
         },
         {
           "hanzi": "癌症",
@@ -48,22 +48,22 @@
         {
           "hanzi": "暧昧",
           "pinyin": "àimèi",
-          "meaningVi": "mơ hồ"
+          "meaningVi": "mơ hồ; không rõ ràng; lập lờ"
         },
         {
           "hanzi": "爱慕",
           "pinyin": "àimù",
-          "meaningVi": "ngưỡng mộ"
+          "meaningVi": "ngưỡng mộ; khâm phục"
         },
         {
           "hanzi": "碍事",
           "pinyin": "àishì",
-          "meaningVi": "gây cản trở; là trở ngại"
+          "meaningVi": "gây cản trở; là trở ngại; (thường ở dạng phủ định) quan trọng; ảnh hưởng"
         },
         {
           "hanzi": "爱惜",
           "pinyin": "àixī",
-          "meaningVi": "trân trọng"
+          "meaningVi": "trân trọng; quý trọng; sử dụng tiết kiệm"
         },
         {
           "hanzi": "艾滋病",
@@ -73,22 +73,22 @@
         {
           "hanzi": "安定",
           "pinyin": "āndìng",
-          "meaningVi": "ổn định; bình tĩnh; định cư"
+          "meaningVi": "ổn định; bình tĩnh; định cư; làm cho ổn định; Valium; diazepam"
         },
         {
           "hanzi": "安抚",
           "pinyin": "ānfǔ",
-          "meaningVi": "xoa dịu"
+          "meaningVi": "xoa dịu; dẹp yên; an ủi"
         },
         {
           "hanzi": "安眠药",
           "pinyin": "ānmiányào",
-          "meaningVi": "thuốc ngủ"
+          "meaningVi": "thuốc ngủ; LT:粒[li4]"
         },
         {
           "hanzi": "安宁",
           "pinyin": "ānníng",
-          "meaningVi": "yên bình"
+          "meaningVi": "yên bình; yên tĩnh; điềm tĩnh"
         },
         {
           "hanzi": "安稳",
@@ -103,22 +103,22 @@
         {
           "hanzi": "安心",
           "pinyin": "ānxīn",
-          "meaningVi": "an tâm"
+          "meaningVi": "an tâm; cảm thấy nhẹ nhõm; yên lòng"
         },
         {
           "hanzi": "安逸",
           "pinyin": "ānyì",
-          "meaningVi": "dễ chịu và thoải mái"
+          "meaningVi": "dễ chịu và thoải mái; dễ dàng"
         },
         {
           "hanzi": "安置",
           "pinyin": "ānzhì",
-          "meaningVi": "tìm chỗ cho"
+          "meaningVi": "tìm chỗ cho; giúp ổn định; sắp xếp cho"
         },
         {
           "hanzi": "案件",
           "pinyin": "ànjiàn",
-          "meaningVi": "vụ án"
+          "meaningVi": "vụ án; trường hợp; LT:宗[zong1],樁|桩[zhuang1],起[qi3]"
         },
         {
           "hanzi": "按理",
@@ -138,7 +138,7 @@
         {
           "hanzi": "暗中",
           "pinyin": "ànzhōng",
-          "meaningVi": "trong bóng tối"
+          "meaningVi": "trong bóng tối; bí mật; lén lút"
         }
       ],
       "examples": [
@@ -157,9 +157,9 @@
         {
           "prompt": "“挨” có nghĩa là gì?",
           "options": [
-            "theo thứ tự; theo trình tự",
+            "theo thứ tự; theo trình tự; gần; kế cận",
             "đi từng nhà một",
-            "cầu xin"
+            "cầu xin; năn nỉ; van xin"
           ],
           "answerIndex": 0
         },
@@ -167,16 +167,16 @@
           "prompt": "“挨家挨户” có nghĩa là gì?",
           "options": [
             "đi từng nhà một",
-            "theo thứ tự; theo trình tự",
-            "cầu xin"
+            "theo thứ tự; theo trình tự; gần; kế cận",
+            "cầu xin; năn nỉ; van xin"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“哀求” có nghĩa là gì?",
           "options": [
-            "cầu xin",
-            "theo thứ tự; theo trình tự",
+            "cầu xin; năn nỉ; van xin",
+            "theo thứ tự; theo trình tự; gần; kế cận",
             "đi từng nhà một"
           ],
           "answerIndex": 0
@@ -184,8 +184,8 @@
         {
           "prompt": "“癌” có nghĩa là gì?",
           "options": [
-            "ung thư",
-            "theo thứ tự; theo trình tự",
+            "ung thư; bệnh ung thư; cũng đọc là [yan2]",
+            "theo thứ tự; theo trình tự; gần; kế cận",
             "đi từng nhà một"
           ],
           "answerIndex": 0
@@ -221,12 +221,12 @@
         {
           "hanzi": "传奇",
           "pinyin": "chuánqí",
-          "meaningVi": "huyền thoại"
+          "meaningVi": "huyền thoại; câu chuyện truyền kỳ; lãng mạn"
         },
         {
           "hanzi": "传人",
           "pinyin": "chuánrén",
-          "meaningVi": "truyền dạy"
+          "meaningVi": "truyền dạy; truyền đạt; đệ tử"
         },
         {
           "hanzi": "传闻",
@@ -236,22 +236,22 @@
         {
           "hanzi": "传言",
           "pinyin": "chuányán",
-          "meaningVi": "tin đồn"
+          "meaningVi": "tin đồn; nghe nói"
         },
         {
           "hanzi": "喘",
           "pinyin": "chuǎn",
-          "meaningVi": "thở dốc"
+          "meaningVi": "thở dốc; thở hổn hển; hen suyễn"
         },
         {
           "hanzi": "喘息",
           "pinyin": "chuǎnxī",
-          "meaningVi": "thở hổn hển"
+          "meaningVi": "thở hổn hển; nghỉ lấy hơi"
         },
         {
           "hanzi": "串门",
           "pinyin": "chuànmén",
-          "meaningVi": "ghé thăm"
+          "meaningVi": "ghé thăm; ghé qua; thăm nhà ai đó"
         },
         {
           "hanzi": "窗帘",
@@ -266,7 +266,7 @@
         {
           "hanzi": "床位",
           "pinyin": "chuángwèi",
-          "meaningVi": "giường (trong bệnh viện, khách sạn, tàu hoả, v.v.)"
+          "meaningVi": "giường (trong bệnh viện, khách sạn, tàu hoả, v.v.); giường nằm; giường tầng"
         },
         {
           "hanzi": "创",
@@ -281,12 +281,12 @@
         {
           "hanzi": "吹牛",
           "pinyin": "chuīniú",
-          "meaningVi": "nói khoác"
+          "meaningVi": "nói khoác; nói phét; tán gẫu (phương ngữ)"
         },
         {
           "hanzi": "吹捧",
           "pinyin": "chuīpěng",
-          "meaningVi": "tâng bốc"
+          "meaningVi": "tâng bốc; khen ngợi thành tích của ai đó; sự nịnh hót"
         },
         {
           "hanzi": "炊烟",
@@ -296,7 +296,7 @@
         {
           "hanzi": "垂",
           "pinyin": "chuí",
-          "meaningVi": "treo (xuống)"
+          "meaningVi": "treo (xuống); rủ; lủng lẳng"
         },
         {
           "hanzi": "捶",
@@ -306,32 +306,32 @@
         {
           "hanzi": "锤",
           "pinyin": "chuí",
-          "meaningVi": "búa"
+          "meaningVi": "búa; rèn thành hình; cái quả cân (ví dụ: của cân đòn hoặc cân bàn)"
         },
         {
           "hanzi": "垂头丧气",
           "pinyin": "chuítóu-sàngqì",
-          "meaningVi": "cúi đầu ủ rũ (thành ngữ); chán nản"
+          "meaningVi": "cúi đầu ủ rũ (thành ngữ); chán nản; mất tinh thần"
         },
         {
           "hanzi": "纯粹",
           "pinyin": "chúncuì",
-          "meaningVi": "thuần khiết"
+          "meaningVi": "thuần khiết; tinh khiết; hoàn toàn"
         },
         {
           "hanzi": "醇厚",
           "pinyin": "chúnhòu",
-          "meaningVi": "đậm đà và phong phú"
+          "meaningVi": "đậm đà và phong phú; đơn giản và tốt bụng"
         },
         {
           "hanzi": "纯洁",
           "pinyin": "chúnjié",
-          "meaningVi": "thuần khiết"
+          "meaningVi": "thuần khiết; trong sạch và liêm chính; làm cho tinh khiết"
         },
         {
           "hanzi": "淳朴",
           "pinyin": "chúnpǔ",
-          "meaningVi": "giản dị và thật thà"
+          "meaningVi": "giản dị và thật thà; chất phác; ngây thơ"
         }
       ],
       "examples": [
@@ -352,7 +352,7 @@
           "options": [
             "tờ rơi; tờ quảng cáo; tờ gấp",
             "truyền thông",
-            "huyền thoại"
+            "huyền thoại; câu chuyện truyền kỳ; lãng mạn"
           ],
           "answerIndex": 0
         },
@@ -361,14 +361,14 @@
           "options": [
             "truyền thông",
             "tờ rơi; tờ quảng cáo; tờ gấp",
-            "huyền thoại"
+            "huyền thoại; câu chuyện truyền kỳ; lãng mạn"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“传奇” có nghĩa là gì?",
           "options": [
-            "huyền thoại",
+            "huyền thoại; câu chuyện truyền kỳ; lãng mạn",
             "tờ rơi; tờ quảng cáo; tờ gấp",
             "truyền thông"
           ],
@@ -377,7 +377,7 @@
         {
           "prompt": "“传人” có nghĩa là gì?",
           "options": [
-            "truyền dạy",
+            "truyền dạy; truyền đạt; đệ tử",
             "tờ rơi; tờ quảng cáo; tờ gấp",
             "truyền thông"
           ],
@@ -409,7 +409,7 @@
         {
           "hanzi": "腐朽",
           "pinyin": "fǔxiǔ",
-          "meaningVi": "mục nát"
+          "meaningVi": "mục nát; suy tàn; suy đồi"
         },
         {
           "hanzi": "抚恤",
@@ -419,37 +419,37 @@
         {
           "hanzi": "抚养",
           "pinyin": "fǔyǎng",
-          "meaningVi": "nuôi dưỡng"
+          "meaningVi": "nuôi dưỡng; nuôi nấng; chăm sóc"
         },
         {
           "hanzi": "斧子",
           "pinyin": "fǔzi",
-          "meaningVi": "cái rìu"
+          "meaningVi": "cái rìu; rìu nhỏ; LT:把[ba3]"
         },
         {
           "hanzi": "负",
           "pinyin": "fù",
-          "meaningVi": "mang"
+          "meaningVi": "mang; cõng; quay lưng"
         },
         {
           "hanzi": "附",
           "pinyin": "fù",
-          "meaningVi": "thêm; đính kèm"
+          "meaningVi": "thêm; đính kèm; gần; được đính kèm"
         },
         {
           "hanzi": "赴",
           "pinyin": "fù",
-          "meaningVi": "đi"
+          "meaningVi": "đi; thăm (ví dụ: nước khác); tham dự (tiệc, v.v.)"
         },
         {
           "hanzi": "腹",
           "pinyin": "fù",
-          "meaningVi": "bụng"
+          "meaningVi": "bụng; dạ dày"
         },
         {
           "hanzi": "副本",
           "pinyin": "fùběn",
-          "meaningVi": "bản sao"
+          "meaningVi": "bản sao; bản trùng; bản chép lại"
         },
         {
           "hanzi": "复查",
@@ -459,17 +459,17 @@
         {
           "hanzi": "附带",
           "pinyin": "fùdài",
-          "meaningVi": "bổ sung"
+          "meaningVi": "bổ sung; tình cờ; trong ngoặc"
         },
         {
           "hanzi": "复发",
           "pinyin": "fùfā",
-          "meaningVi": "tái phát (bệnh)"
+          "meaningVi": "tái phát (bệnh); tái xuất hiện; tái nghiện (trạng thái xấu trước đây)"
         },
         {
           "hanzi": "富含",
           "pinyin": "fùhán",
-          "meaningVi": "chứa đựng số lượng lớn"
+          "meaningVi": "chứa đựng số lượng lớn; giàu về"
         },
         {
           "hanzi": "富豪",
@@ -479,22 +479,22 @@
         {
           "hanzi": "复合",
           "pinyin": "fùhé",
-          "meaningVi": "(về người từng mâu thuẫn) hòa giải"
+          "meaningVi": "(về người từng mâu thuẫn) hòa giải; (về cặp đôi) quay lại với nhau"
         },
         {
           "hanzi": "附和",
           "pinyin": "fùhè",
-          "meaningVi": "đồng ý"
+          "meaningVi": "đồng ý; theo; phụ họa (điều ai đó nói)"
         },
         {
           "hanzi": "复活",
           "pinyin": "fùhuó",
-          "meaningVi": "hồi sinh"
+          "meaningVi": "hồi sinh; (nghĩa đen và bóng) sống lại; (tôn giáo) sự phục sinh"
         },
         {
           "hanzi": "附加",
           "pinyin": "fùjiā",
-          "meaningVi": "bổ sung"
+          "meaningVi": "bổ sung; phụ lục"
         },
         {
           "hanzi": "富强",
@@ -504,27 +504,27 @@
         {
           "hanzi": "附属",
           "pinyin": "fùshǔ",
-          "meaningVi": "công ty con"
+          "meaningVi": "công ty con; phụ trợ; đính kèm"
         },
         {
           "hanzi": "复苏",
           "pinyin": "fùsū",
-          "meaningVi": "phục hồi (sức khỏe, kinh tế)"
+          "meaningVi": "phục hồi (sức khỏe, kinh tế); hồi sức; phục sinh"
         },
         {
           "hanzi": "富翁",
           "pinyin": "fùwēng",
-          "meaningVi": "người giàu"
+          "meaningVi": "người giàu; triệu phú; tỷ phú"
         },
         {
           "hanzi": "腹泻",
           "pinyin": "fùxiè",
-          "meaningVi": "tiêu chảy"
+          "meaningVi": "tiêu chảy; bị tiêu chảy"
         },
         {
           "hanzi": "复兴",
           "pinyin": "fùxīng",
-          "meaningVi": "phục hồi"
+          "meaningVi": "phục hồi; phục hưng"
         }
       ],
       "examples": [
@@ -544,7 +544,7 @@
           "prompt": "“俯首” có nghĩa là gì?",
           "options": [
             "cúi đầu",
-            "mục nát",
+            "mục nát; suy tàn; suy đồi",
             "(của một tổ chức có trách nhiệm chăm sóc) hỗ trợ tài chính cho thân nhân của người đã qua đời hoặc bị thương nặng"
           ],
           "answerIndex": 0
@@ -552,7 +552,7 @@
         {
           "prompt": "“腐朽” có nghĩa là gì?",
           "options": [
-            "mục nát",
+            "mục nát; suy tàn; suy đồi",
             "cúi đầu",
             "(của một tổ chức có trách nhiệm chăm sóc) hỗ trợ tài chính cho thân nhân của người đã qua đời hoặc bị thương nặng"
           ],
@@ -563,16 +563,16 @@
           "options": [
             "(của một tổ chức có trách nhiệm chăm sóc) hỗ trợ tài chính cho thân nhân của người đã qua đời hoặc bị thương nặng",
             "cúi đầu",
-            "mục nát"
+            "mục nát; suy tàn; suy đồi"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“抚养” có nghĩa là gì?",
           "options": [
-            "nuôi dưỡng",
+            "nuôi dưỡng; nuôi nấng; chăm sóc",
             "cúi đầu",
-            "mục nát"
+            "mục nát; suy tàn; suy đồi"
           ],
           "answerIndex": 0
         }

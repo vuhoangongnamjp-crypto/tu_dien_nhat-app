@@ -79,7 +79,8 @@ void main() {
 
     test('searches exact and contained Japanese headwords', () {
       expect(index.search('学校').first['kanji'], '学校');
-      expect(index.search('校').first['kanji'], '学校');
+      expect(index.search('学').first['kanji'], '学校');
+      expect(index.search('幹線').first['kanji'], '新幹線');
     });
 
     test('searches Vietnamese tokens with and without accents', () {

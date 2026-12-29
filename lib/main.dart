@@ -20,6 +20,9 @@ import 'social/minami_profile_page.dart';
 import 'social/supabase_social_service.dart';
 import 'user_account_auth.dart';
 import 'screens/minami_home_shell.dart';
+import 'screens/minami_bjt_lessons_screen.dart';
+import 'features/driving_license/driving_license_screens.dart';
+import 'screens/minami_section_navigation.dart';
 
 typedef WordItem = Map<String, String>;
 
@@ -160,11 +163,26 @@ class JapaneseDictionaryApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF963D43)),
         useMaterial3: true,
       ),
-      home: const MinamiHomeShell(),
+      builder: (context, child) => Column(
+        children: [
+          Expanded(child: child ?? const SizedBox.shrink()),
+          MinamiSectionNavigation(
+            navigatorKey: minamiNavigatorKey,
+            initialIndex: MinamiSectionNavigation.initialIndexForUri(Uri.base),
+          ),
+        ],
+      ),
+      home: MinamiHomeShell(
+        initialIndex: MinamiSectionNavigation.initialIndexForUri(Uri.base),
+      ),
       onGenerateRoute: (settings) {
         final rawName = settings.name ?? '/';
         final uri = Uri.tryParse(rawName);
-        final path = uri?.path ?? rawName;
+        final rawPath = uri?.path ?? rawName;
+        var path = rawPath;
+        while (path.length > 1 && path.endsWith('/')) {
+          path = path.substring(0, path.length - 1);
+        }
         final query = uri?.queryParameters ?? const <String, String>{};
         final q = (query['q'] ?? '').trim();
 
@@ -203,6 +221,22 @@ class JapaneseDictionaryApp extends StatelessWidget {
               settings: settings,
               builder: (_) => const ChineseVietnameseReaderScreen(),
             );
+          case '/bjt':
+          case '/bjt-lessons':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const MinamiBjtLessonsScreen(),
+            );
+          case '/driving-license':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const DrivingLicenseHomeScreen(),
+            );
+          case '/japan-life':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const MinamiHomeShell(initialIndex: 3),
+            );
           case '/social':
             return MaterialPageRoute(
               settings: settings,
@@ -230,9 +264,11 @@ class JapaneseDictionaryApp extends StatelessWidget {
             );
           case '/':
           default:
+            final requestedTab = int.tryParse(query['tab'] ?? '') ?? 0;
+            final initialTab = requestedTab.clamp(0, 4);
             return MaterialPageRoute(
               settings: settings,
-              builder: (_) => const MinamiHomeShell(),
+              builder: (_) => MinamiHomeShell(initialIndex: initialTab),
             );
         }
       },

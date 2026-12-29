@@ -14,19 +14,22 @@ import 'minami_chinese_lessons_screen.dart';
 import 'minami_bjt_lessons_screen.dart';
 import 'minami_voice_translate_screen.dart';
 import 'minami_3d_studio_screen.dart';
+import 'minami_section_navigation.dart';
 import '../features/driving_license/driving_license_screens.dart';
 
 /// New, additive MINAMI information architecture. Existing feature screens
 /// remain intact and are opened through their established widgets/routes.
 class MinamiHomeShell extends StatefulWidget {
-  const MinamiHomeShell({super.key});
+  const MinamiHomeShell({super.key, this.initialIndex = 0});
+
+  final int initialIndex;
 
   @override
   State<MinamiHomeShell> createState() => _MinamiHomeShellState();
 }
 
 class _MinamiHomeShellState extends State<MinamiHomeShell> {
-  int _selectedIndex = 0;
+  late int _selectedIndex = widget.initialIndex.clamp(0, 4);
   bool _googleLoginLoading = false;
   bool _socialInitializationComplete = false;
   // OAuth redirects reload Flutter Web. Supabase restores the session as
@@ -43,6 +46,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     // exchanges the PKCE code and cleans the browser URL.
     final isOAuthCallback = _isOAuthCallback;
     debugPrint('MINAMI OAuth callback detected: $isOAuthCallback');
+    minamiSelectedSection.value = _selectedIndex;
     _prepareSocialAuth();
   }
 
@@ -77,7 +81,10 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           if (navigator.canPop()) {
             navigator.popUntil((route) => route.isFirst);
           }
-          if (mounted) setState(() => _selectedIndex = 0);
+          if (mounted) {
+            setState(() => _selectedIndex = 0);
+            minamiSelectedSection.value = 0;
+          }
           return;
         }
 
@@ -280,7 +287,10 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           title: 'Tiếng Nhật JLPT & đọc hiểu',
           subtitle: 'Từ vựng, Kanji, ngữ pháp N5–N1 và đọc hiểu theo cấp độ',
           color: const Color(0xFF963D43),
-          onTap: () => setState(() => _selectedIndex = 1),
+          onTap: () {
+            setState(() => _selectedIndex = 1);
+            minamiSelectedSection.value = 1;
+          },
         ),
         const SizedBox(height: 10),
         const Text('ĐỌC HIỂU JLPT THEO CẤP ĐỘ',
@@ -418,22 +428,15 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           IconButton(
             tooltip: 'Tìm kiếm từ điển',
             icon: const Icon(Icons.search_rounded),
-            onPressed: () => setState(() => _selectedIndex = 2),
+            onPressed: () {
+              setState(() => _selectedIndex = 2);
+              minamiSelectedSection.value = 2;
+            },
           ),
         ],
       ),
       body: SafeArea(child: IndexedStack(index: _selectedIndex, children: pages)),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_rounded), label: 'Trang chủ'),
-          NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school_rounded), label: 'Học tập'),
-          NavigationDestination(icon: Icon(Icons.search_outlined), selectedIcon: Icon(Icons.search_rounded), label: 'Từ điển'),
-          NavigationDestination(icon: Icon(Icons.explore_outlined), selectedIcon: Icon(Icons.explore_rounded), label: 'Cuộc sống'),
-          NavigationDestination(icon: Icon(Icons.person_outline_rounded), selectedIcon: Icon(Icons.person_rounded), label: 'Cá nhân'),
-        ],
-      ),
+
     );
   }
 }

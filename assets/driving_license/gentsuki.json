@@ -46,7 +46,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-gentsuki-022",
@@ -92,7 +93,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-gentsuki-023",
@@ -138,7 +140,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-gentsuki-024",
@@ -184,7 +187,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-gentsuki-025",
@@ -230,7 +234,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-gentsuki-026",
@@ -276,7 +281,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-gentsuki-027",
@@ -322,7 +328,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-gentsuki-028",
@@ -368,7 +375,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-gentsuki-029",
@@ -414,7 +422,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase2-gentsuki-030",
@@ -460,7 +469,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase3-gentsuki-011",
@@ -506,7 +516,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase3-gentsuki-012",
@@ -552,7 +563,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-001",
@@ -596,7 +608,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-002",
@@ -640,7 +653,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-003",
@@ -684,7 +698,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-004",
@@ -728,7 +743,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-005",
@@ -772,7 +788,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-006",
@@ -816,7 +833,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-007",
@@ -860,7 +878,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-008",
@@ -904,7 +923,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-009",
@@ -948,7 +968,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-010",
@@ -992,7 +1013,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-011",
@@ -1036,7 +1058,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-012",
@@ -1080,7 +1103,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-013",
@@ -1124,7 +1148,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-014",
@@ -1168,7 +1193,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-015",
@@ -1212,7 +1238,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-016",
@@ -1256,7 +1283,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-017",
@@ -1300,7 +1328,8 @@
           "effective_date": "2026-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase4-gentsuki-018",
@@ -1344,7 +1373,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-001",
@@ -1390,7 +1420,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-002",
@@ -1436,7 +1467,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-003",
@@ -1482,7 +1514,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-004",
@@ -1528,7 +1561,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-005",
@@ -1574,7 +1608,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-006",
@@ -1620,7 +1655,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-007",
@@ -1666,7 +1702,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-008",
@@ -1712,7 +1749,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-009",
@@ -1758,7 +1796,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-010",
@@ -1804,7 +1843,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-011",
@@ -1850,7 +1890,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-012",
@@ -1896,7 +1937,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-013",
@@ -1942,7 +1984,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-014",
@@ -1988,7 +2031,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase5-gentsuki-015",
@@ -2034,7 +2078,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-001",
@@ -2080,7 +2125,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-002",
@@ -2126,7 +2172,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-003",
@@ -2172,7 +2219,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-004",
@@ -2218,7 +2266,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-005",
@@ -2264,7 +2313,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-006",
@@ -2310,7 +2360,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-007",
@@ -2356,7 +2407,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-008",
@@ -2402,7 +2454,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-009",
@@ -2448,7 +2501,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-010",
@@ -2494,7 +2548,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-011",
@@ -2540,7 +2595,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-012",
@@ -2586,7 +2642,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-013",
@@ -2632,7 +2689,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-014",
@@ -2678,7 +2736,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase6-gentsuki-015",
@@ -2724,7 +2783,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-001",
@@ -2770,7 +2830,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-002",
@@ -2816,7 +2877,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-003",
@@ -2862,7 +2924,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-004",
@@ -2908,7 +2971,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-005",
@@ -2954,7 +3018,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-006",
@@ -3000,7 +3065,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-007",
@@ -3046,7 +3112,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-008",
@@ -3092,7 +3159,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-009",
@@ -3138,7 +3206,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-010",
@@ -3184,7 +3253,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-011",
@@ -3230,7 +3300,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-012",
@@ -3276,7 +3347,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-013",
@@ -3322,7 +3394,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-014",
@@ -3368,7 +3441,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase7-gentsuki-015",
@@ -3414,7 +3488,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-001",
@@ -3460,7 +3535,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-002",
@@ -3506,7 +3582,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-003",
@@ -3552,7 +3629,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-004",
@@ -3598,7 +3676,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-005",
@@ -3644,7 +3723,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-006",
@@ -3690,7 +3770,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-007",
@@ -3736,7 +3817,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-008",
@@ -3782,7 +3864,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-009",
@@ -3828,7 +3911,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-010",
@@ -3874,7 +3958,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-011",
@@ -3920,7 +4005,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-012",
@@ -3966,7 +4052,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-013",
@@ -4012,7 +4099,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-014",
@@ -4058,7 +4146,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase8-gentsuki-015",
@@ -4104,7 +4193,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-001",
@@ -4150,7 +4240,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-002",
@@ -4196,7 +4287,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-003",
@@ -4242,7 +4334,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-004",
@@ -4288,7 +4381,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-005",
@@ -4334,7 +4428,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-006",
@@ -4380,7 +4475,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-007",
@@ -4426,7 +4522,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-008",
@@ -4472,7 +4569,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-009",
@@ -4518,7 +4616,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-010",
@@ -4564,7 +4663,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-011",
@@ -4610,7 +4710,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-012",
@@ -4656,7 +4757,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-013",
@@ -4702,7 +4804,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-014",
@@ -4748,7 +4851,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase9-gentsuki-015",
@@ -4794,7 +4898,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-001",
@@ -4840,7 +4945,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-002",
@@ -4886,7 +4992,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-003",
@@ -4932,7 +5039,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-004",
@@ -4978,7 +5086,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-005",
@@ -5024,7 +5133,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-006",
@@ -5070,7 +5180,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-007",
@@ -5116,7 +5227,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-008",
@@ -5162,7 +5274,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-009",
@@ -5208,7 +5321,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-010",
@@ -5254,7 +5368,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-011",
@@ -5300,7 +5415,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-012",
@@ -5346,7 +5462,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-013",
@@ -5392,7 +5509,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-014",
@@ -5438,7 +5556,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase10-gentsuki-015",
@@ -5484,7 +5603,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-001",
@@ -5530,7 +5650,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-002",
@@ -5576,7 +5697,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-003",
@@ -5622,7 +5744,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-004",
@@ -5668,7 +5791,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-005",
@@ -5714,7 +5838,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-006",
@@ -5760,7 +5885,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-007",
@@ -5806,7 +5932,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-008",
@@ -5852,7 +5979,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-009",
@@ -5898,7 +6026,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-010",
@@ -5944,7 +6073,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-011",
@@ -5990,7 +6120,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-012",
@@ -6036,7 +6167,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-013",
@@ -6082,7 +6214,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-014",
@@ -6128,7 +6261,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase11-gentsuki-015",
@@ -6174,7 +6308,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-001",
@@ -6220,7 +6355,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-002",
@@ -6266,7 +6402,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-003",
@@ -6312,7 +6449,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-004",
@@ -6358,7 +6496,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-005",
@@ -6404,7 +6543,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-006",
@@ -6450,7 +6590,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-007",
@@ -6496,7 +6637,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-008",
@@ -6542,7 +6684,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-009",
@@ -6588,7 +6731,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-010",
@@ -6634,7 +6778,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-011",
@@ -6680,7 +6825,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-012",
@@ -6726,7 +6872,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-013",
@@ -6772,7 +6919,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-014",
@@ -6818,7 +6966,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase12-gentsuki-015",
@@ -6864,7 +7013,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-001",
@@ -6910,7 +7060,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-002",
@@ -6956,7 +7107,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-003",
@@ -7002,7 +7154,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-004",
@@ -7048,7 +7201,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-005",
@@ -7094,7 +7248,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-006",
@@ -7140,7 +7295,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-007",
@@ -7186,7 +7342,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-008",
@@ -7232,7 +7389,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-009",
@@ -7278,7 +7436,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-010",
@@ -7324,7 +7483,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-011",
@@ -7370,7 +7530,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-012",
@@ -7416,7 +7577,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-013",
@@ -7462,7 +7624,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-014",
@@ -7508,7 +7671,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase13-gentsuki-015",
@@ -7554,7 +7718,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-001",
@@ -7600,7 +7765,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-002",
@@ -7646,7 +7812,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-003",
@@ -7692,7 +7859,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-004",
@@ -7738,7 +7906,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-005",
@@ -7784,7 +7953,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-006",
@@ -7830,7 +8000,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-007",
@@ -7876,7 +8047,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-008",
@@ -7922,7 +8094,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-009",
@@ -7968,7 +8141,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-010",
@@ -8014,7 +8188,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-011",
@@ -8060,7 +8235,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-012",
@@ -8106,7 +8282,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-013",
@@ -8152,7 +8329,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-014",
@@ -8198,7 +8376,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase14-gentsuki-015",
@@ -8244,7 +8423,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-001",
@@ -8290,7 +8470,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-002",
@@ -8336,7 +8517,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-003",
@@ -8382,7 +8564,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-004",
@@ -8428,7 +8611,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-005",
@@ -8474,7 +8658,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-006",
@@ -8520,7 +8705,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-007",
@@ -8566,7 +8752,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-008",
@@ -8612,7 +8799,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-009",
@@ -8658,7 +8846,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-010",
@@ -8704,7 +8893,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-011",
@@ -8750,7 +8940,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-012",
@@ -8796,7 +8987,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-013",
@@ -8842,7 +9034,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-014",
@@ -8888,7 +9081,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase15-gentsuki-015",
@@ -8934,7 +9128,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-gentsuki-022",
@@ -8988,7 +9183,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-gentsuki-023",
@@ -9032,7 +9228,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-gentsuki-024",
@@ -9076,7 +9273,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-gentsuki-025",
@@ -9120,7 +9318,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-gentsuki-026",
@@ -9164,7 +9363,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-gentsuki-027",
@@ -9208,7 +9408,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-gentsuki-028",
@@ -9252,7 +9453,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-gentsuki-029",
@@ -9296,7 +9498,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-gentsuki-030",
@@ -9350,7 +9553,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase16-gentsuki-031",
@@ -9394,7 +9598,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-gentsuki-021",
@@ -9438,7 +9643,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-gentsuki-022",
@@ -9482,7 +9688,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-gentsuki-023",
@@ -9526,7 +9733,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-gentsuki-024",
@@ -9570,7 +9778,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-gentsuki-025",
@@ -9614,7 +9823,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-gentsuki-026",
@@ -9658,7 +9868,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-gentsuki-027",
@@ -9702,7 +9913,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-gentsuki-028",
@@ -9746,7 +9958,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-gentsuki-029",
@@ -9790,7 +10003,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase17-gentsuki-030",
@@ -9834,7 +10048,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-034",
@@ -9888,7 +10103,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-035",
@@ -9942,7 +10158,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-036",
@@ -9986,7 +10203,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-037",
@@ -10030,7 +10248,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-038",
@@ -10074,7 +10293,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-039",
@@ -10118,7 +10338,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-040",
@@ -10162,7 +10383,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-041",
@@ -10206,7 +10428,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-042",
@@ -10250,7 +10473,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-043",
@@ -10294,7 +10518,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-044",
@@ -10338,7 +10563,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-045",
@@ -10382,7 +10608,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-046",
@@ -10426,7 +10653,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase18-gentsuki-047",
@@ -10470,7 +10698,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-gentsuki-021",
@@ -10514,7 +10743,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-gentsuki-022",
@@ -10558,7 +10788,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-gentsuki-023",
@@ -10602,7 +10833,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-gentsuki-024",
@@ -10646,7 +10878,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-gentsuki-025",
@@ -10690,7 +10923,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-gentsuki-026",
@@ -10734,7 +10968,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-gentsuki-027",
@@ -10778,7 +11013,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-gentsuki-028",
@@ -10822,7 +11058,8 @@
           "effective_date": "2026-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-gentsuki-029",
@@ -10866,7 +11103,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase19-gentsuki-030",
@@ -10910,7 +11148,8 @@
           "effective_date": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-001",
@@ -10956,7 +11195,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-002",
@@ -11002,7 +11242,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-003",
@@ -11048,7 +11289,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-004",
@@ -11094,7 +11336,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-005",
@@ -11140,7 +11383,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-006",
@@ -11186,7 +11430,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-007",
@@ -11232,7 +11477,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-008",
@@ -11278,7 +11524,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-009",
@@ -11324,7 +11571,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-010",
@@ -11370,7 +11618,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-011",
@@ -11416,7 +11665,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-012",
@@ -11462,7 +11712,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-013",
@@ -11508,7 +11759,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-014",
@@ -11554,7 +11806,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-015",
@@ -11600,7 +11853,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-016",
@@ -11646,7 +11900,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-017",
@@ -11692,7 +11947,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-018",
@@ -11738,7 +11994,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-019",
@@ -11784,7 +12041,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-020",
@@ -11830,7 +12088,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-021",
@@ -11876,7 +12135,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-022",
@@ -11922,7 +12182,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-023",
@@ -11968,7 +12229,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-024",
@@ -12014,7 +12276,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-025",
@@ -12060,7 +12323,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-026",
@@ -12106,7 +12370,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-027",
@@ -12152,7 +12417,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-028",
@@ -12198,7 +12464,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-029",
@@ -12244,7 +12511,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-030",
@@ -12290,7 +12558,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-031",
@@ -12336,7 +12605,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-032",
@@ -12382,7 +12652,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-033",
@@ -12428,7 +12699,8 @@
           "law_effective_to": null,
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-034",
@@ -12472,7 +12744,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-035",
@@ -12516,7 +12789,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-036",
@@ -12560,7 +12834,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-037",
@@ -12604,7 +12879,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-038",
@@ -12648,7 +12924,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-039",
@@ -12692,7 +12969,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-040",
@@ -12736,7 +13014,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-041",
@@ -12780,7 +13059,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-042",
@@ -12824,7 +13104,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-043",
@@ -12868,7 +13149,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-044",
@@ -12912,7 +13194,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-045",
@@ -12956,7 +13239,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-046",
@@ -13000,7 +13284,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-047",
@@ -13044,7 +13329,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-048",
@@ -13088,7 +13374,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     },
     {
       "id": "phase20-gentsuki-049",
@@ -13132,7 +13419,8 @@
           "effective_date": "2025-04-01",
           "status": "active"
         }
-      ]
+      ],
+      "verified": false
     }
   ]
 }

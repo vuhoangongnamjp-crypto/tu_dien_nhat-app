@@ -1,0 +1,271 @@
+{
+  "level": 7,
+  "script": "Hans",
+  "locale": "vi",
+  "lessons": [
+    {
+      "id": "zh-hsk7-01",
+      "level": 7,
+      "script": "Hans",
+      "titleVi": "Nghiên cứu và học thuật",
+      "introduction": "Bài học nâng cao HSK 7: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề nghiên cứu và học thuật. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "grammarNotes": [
+        "不仅……而且……：không những… mà còn…",
+        "在……的基础上：trên cơ sở…",
+        "由此可见：từ đó có thể thấy…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "学术界",
+          "pinyin": "xuéshùjiè",
+          "meaningVi": "giới học thuật"
+        },
+        {
+          "hanzi": "研究成果",
+          "pinyin": "yánjiū chéngguǒ",
+          "meaningVi": "thành quả nghiên cứu"
+        },
+        {
+          "hanzi": "研究方法",
+          "pinyin": "yánjiū fāngfǎ",
+          "meaningVi": "phương pháp nghiên cứu"
+        },
+        {
+          "hanzi": "数据分析",
+          "pinyin": "shùjù fēnxī",
+          "meaningVi": "phân tích dữ liệu"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "严谨的研究方法有助于提高结论的可信度。",
+          "pinyin": "Yánjǐn de yánjiū fāngfǎ yǒuzhù yú tígāo jiélùn de kěxìndù.",
+          "meaningVi": "Phương pháp nghiên cứu chặt chẽ giúp nâng cao độ tin cậy của kết luận。"
+        },
+        {
+          "hanzi": "引用文献时，应当注明准确的出处。",
+          "pinyin": "Yǐnyòng wénxiàn shí, yīngdāng zhùmíng zhǔnquè de chūchù.",
+          "meaningVi": "Khi trích dẫn tài liệu, cần ghi rõ nguồn chính xác."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "学术界 có nghĩa là gì?",
+          "options": [
+            "giới học thuật",
+            "thành quả nghiên cứu",
+            "phương pháp nghiên cứu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 研究成果.",
+          "options": [
+            "phương pháp nghiên cứu",
+            "thành quả nghiên cứu",
+            "phân tích dữ liệu"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Pinyin nào đúng với 研究方法?",
+          "options": [
+            "xuéshùjiè",
+            "yánjiū fāngfǎ",
+            "shùjù fēnxī"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 数据分析.",
+          "options": [
+            "phân tích dữ liệu",
+            "thành quả nghiên cứu",
+            "giới học thuật"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "zh-hsk7-02",
+      "level": 7,
+      "script": "Hans",
+      "titleVi": "Phân tích dữ liệu và lập luận",
+      "introduction": "Bài học nâng cao HSK 7: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề phân tích dữ liệu và lập luận. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "grammarNotes": [
+        "不仅……而且……：không những… mà còn…",
+        "在……的基础上：trên cơ sở…",
+        "由此可见：từ đó có thể thấy…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "理论框架",
+          "pinyin": "lǐlùn kuàngjià",
+          "meaningVi": "khung lý thuyết"
+        },
+        {
+          "hanzi": "实证",
+          "pinyin": "shízhèng",
+          "meaningVi": "thực chứng"
+        },
+        {
+          "hanzi": "假设",
+          "pinyin": "jiǎshè",
+          "meaningVi": "giả thuyết"
+        },
+        {
+          "hanzi": "论据",
+          "pinyin": "lùnjù",
+          "meaningVi": "luận cứ"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "严谨的研究方法有助于提高结论的可信度。",
+          "pinyin": "Yánjǐn de yánjiū fāngfǎ yǒuzhù yú tígāo jiélùn de kěxìndù.",
+          "meaningVi": "Phương pháp nghiên cứu chặt chẽ giúp nâng cao độ tin cậy của kết luận。"
+        },
+        {
+          "hanzi": "引用文献时，应当注明准确的出处。",
+          "pinyin": "Yǐnyòng wénxiàn shí, yīngdāng zhùmíng zhǔnquè de chūchù.",
+          "meaningVi": "Khi trích dẫn tài liệu, cần ghi rõ nguồn chính xác."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "理论框架 có nghĩa là gì?",
+          "options": [
+            "khung lý thuyết",
+            "thực chứng",
+            "giả thuyết"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 实证.",
+          "options": [
+            "giả thuyết",
+            "thực chứng",
+            "luận cứ"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Pinyin nào đúng với 假设?",
+          "options": [
+            "lǐlùn kuàngjià",
+            "jiǎshè",
+            "lùnjù"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 论据.",
+          "options": [
+            "luận cứ",
+            "thực chứng",
+            "khung lý thuyết"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "zh-hsk7-03",
+      "level": 7,
+      "script": "Hans",
+      "titleVi": "Đọc hiểu văn bản chuyên sâu",
+      "introduction": "Bài học nâng cao HSK 7: phát triển khả năng đọc hiểu, diễn đạt và phân tích chủ đề đọc hiểu văn bản chuyên sâu. Đây là nội dung học tập tham khảo thuộc dải HSK 7–9.",
+      "grammarNotes": [
+        "不仅……而且……：không những… mà còn…",
+        "在……的基础上：trên cơ sở…",
+        "由此可见：từ đó có thể thấy…"
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "结论",
+          "pinyin": "jiélùn",
+          "meaningVi": "kết luận"
+        },
+        {
+          "hanzi": "学科",
+          "pinyin": "xuékē",
+          "meaningVi": "ngành học"
+        },
+        {
+          "hanzi": "文献",
+          "pinyin": "wénxiàn",
+          "meaningVi": "tài liệu nghiên cứu"
+        },
+        {
+          "hanzi": "引用",
+          "pinyin": "yǐnyòng",
+          "meaningVi": "trích dẫn"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "严谨的研究方法有助于提高结论的可信度。",
+          "pinyin": "Yánjǐn de yánjiū fāngfǎ yǒuzhù yú tígāo jiélùn de kěxìndù.",
+          "meaningVi": "Phương pháp nghiên cứu chặt chẽ giúp nâng cao độ tin cậy của kết luận。"
+        },
+        {
+          "hanzi": "引用文献时，应当注明准确的出处。",
+          "pinyin": "Yǐnyòng wénxiàn shí, yīngdāng zhùmíng zhǔnquè de chūchù.",
+          "meaningVi": "Khi trích dẫn tài liệu, cần ghi rõ nguồn chính xác."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "结论 có nghĩa là gì?",
+          "options": [
+            "kết luận",
+            "ngành học",
+            "tài liệu nghiên cứu"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 学科.",
+          "options": [
+            "tài liệu nghiên cứu",
+            "ngành học",
+            "trích dẫn"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Pinyin nào đúng với 文献?",
+          "options": [
+            "jiélùn",
+            "wénxiàn",
+            "yǐnyòng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "Chọn nghĩa đúng của 引用.",
+          "options": [
+            "trích dẫn",
+            "ngành học",
+            "kết luận"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Nội dung biên soạn tham khảo; cần đối chiếu với tài liệu HSK 3.0 chính thức và rà soát chuyên môn trước khi đánh dấu xác minh."
+    }
+  ]
+}

@@ -47,7 +47,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-honmen-012",
@@ -94,7 +95,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-honmen-013",
@@ -141,7 +143,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-honmen-014",
@@ -188,7 +191,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-honmen-015",
@@ -235,7 +239,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-honmen-016",
@@ -282,7 +287,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-honmen-017",
@@ -329,7 +335,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-honmen-018",
@@ -376,7 +383,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-honmen-019",
@@ -423,7 +431,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-honmen-020",
@@ -470,7 +479,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase3-honmen-011",
@@ -517,7 +527,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase3-honmen-012",
@@ -564,7 +575,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-001",
@@ -609,7 +621,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-002",
@@ -654,7 +667,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-003",
@@ -699,7 +713,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-004",
@@ -744,7 +759,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-005",
@@ -789,7 +805,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-006",
@@ -834,7 +851,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-007",
@@ -879,7 +897,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-008",
@@ -924,7 +943,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-009",
@@ -969,7 +989,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-010",
@@ -1014,7 +1035,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-011",
@@ -1059,7 +1081,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-012",
@@ -1104,7 +1127,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-013",
@@ -1149,7 +1173,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-014",
@@ -1194,7 +1219,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-015",
@@ -1239,7 +1265,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-016",
@@ -1284,7 +1311,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-017",
@@ -1329,7 +1357,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-honmen-018",
@@ -1374,7 +1403,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-001",
@@ -1421,7 +1451,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-002",
@@ -1468,7 +1499,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-003",
@@ -1515,7 +1547,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-004",
@@ -1562,7 +1595,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-005",
@@ -1609,7 +1643,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-006",
@@ -1656,7 +1691,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-007",
@@ -1703,7 +1739,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-008",
@@ -1750,7 +1787,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-009",
@@ -1797,7 +1835,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-010",
@@ -1844,7 +1883,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-011",
@@ -1891,7 +1931,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-012",
@@ -1938,7 +1979,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-013",
@@ -1985,7 +2027,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-014",
@@ -2032,7 +2075,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-honmen-015",
@@ -2079,7 +2123,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-001",
@@ -2126,7 +2171,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-002",
@@ -2173,7 +2219,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-003",
@@ -2220,7 +2267,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-004",
@@ -2267,7 +2315,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-005",
@@ -2314,7 +2363,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-006",
@@ -2361,7 +2411,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-007",
@@ -2408,7 +2459,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-008",
@@ -2455,7 +2507,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-009",
@@ -2502,7 +2555,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-010",
@@ -2549,7 +2603,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-011",
@@ -2596,7 +2651,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-012",
@@ -2643,7 +2699,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-013",
@@ -2690,7 +2747,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-014",
@@ -2737,7 +2795,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-honmen-015",
@@ -2784,7 +2843,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-001",
@@ -2831,7 +2891,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-002",
@@ -2878,7 +2939,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-003",
@@ -2925,7 +2987,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-004",
@@ -2972,7 +3035,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-005",
@@ -3019,7 +3083,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-006",
@@ -3066,7 +3131,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-007",
@@ -3113,7 +3179,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-008",
@@ -3160,7 +3227,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-009",
@@ -3207,7 +3275,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-010",
@@ -3254,7 +3323,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-011",
@@ -3301,7 +3371,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-012",
@@ -3348,7 +3419,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-013",
@@ -3395,7 +3467,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-014",
@@ -3442,7 +3515,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-honmen-015",
@@ -3489,7 +3563,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-001",
@@ -3536,7 +3611,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-002",
@@ -3583,7 +3659,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-003",
@@ -3630,7 +3707,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-004",
@@ -3677,7 +3755,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-005",
@@ -3724,7 +3803,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-006",
@@ -3771,7 +3851,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-007",
@@ -3818,7 +3899,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-008",
@@ -3865,7 +3947,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-009",
@@ -3912,7 +3995,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-010",
@@ -3959,7 +4043,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-011",
@@ -4006,7 +4091,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-012",
@@ -4053,7 +4139,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-013",
@@ -4100,7 +4187,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-014",
@@ -4147,7 +4235,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-honmen-015",
@@ -4194,7 +4283,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-001",
@@ -4241,7 +4331,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-002",
@@ -4288,7 +4379,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-003",
@@ -4335,7 +4427,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-004",
@@ -4382,7 +4475,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-005",
@@ -4429,7 +4523,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-006",
@@ -4476,7 +4571,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-007",
@@ -4523,7 +4619,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-008",
@@ -4570,7 +4667,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-009",
@@ -4617,7 +4715,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-010",
@@ -4664,7 +4763,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-011",
@@ -4711,7 +4811,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-012",
@@ -4758,7 +4859,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-013",
@@ -4805,7 +4907,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-014",
@@ -4852,7 +4955,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-honmen-015",
@@ -4899,7 +5003,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-001",
@@ -4946,7 +5051,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-002",
@@ -4993,7 +5099,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-003",
@@ -5040,7 +5147,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-004",
@@ -5087,7 +5195,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-005",
@@ -5134,7 +5243,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-006",
@@ -5181,7 +5291,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-007",
@@ -5228,7 +5339,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-008",
@@ -5275,7 +5387,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-009",
@@ -5322,7 +5435,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-010",
@@ -5369,7 +5483,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-011",
@@ -5416,7 +5531,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-012",
@@ -5463,7 +5579,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-013",
@@ -5510,7 +5627,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-014",
@@ -5557,7 +5675,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-honmen-015",
@@ -5604,7 +5723,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-001",
@@ -5651,7 +5771,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-002",
@@ -5698,7 +5819,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-003",
@@ -5745,7 +5867,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-004",
@@ -5792,7 +5915,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-005",
@@ -5839,7 +5963,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-006",
@@ -5886,7 +6011,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-007",
@@ -5933,7 +6059,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-008",
@@ -5980,7 +6107,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-009",
@@ -6027,7 +6155,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-010",
@@ -6074,7 +6203,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-011",
@@ -6121,7 +6251,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-012",
@@ -6168,7 +6299,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-013",
@@ -6215,7 +6347,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-014",
@@ -6262,7 +6395,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-honmen-015",
@@ -6309,7 +6443,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-001",
@@ -6356,7 +6491,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-002",
@@ -6403,7 +6539,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-003",
@@ -6450,7 +6587,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-004",
@@ -6497,7 +6635,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-005",
@@ -6544,7 +6683,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-006",
@@ -6591,7 +6731,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-007",
@@ -6638,7 +6779,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-008",
@@ -6685,7 +6827,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-009",
@@ -6732,7 +6875,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-010",
@@ -6779,7 +6923,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-011",
@@ -6826,7 +6971,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-012",
@@ -6873,7 +7019,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-013",
@@ -6920,7 +7067,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-014",
@@ -6967,7 +7115,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-honmen-015",
@@ -7014,7 +7163,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-001",
@@ -7061,7 +7211,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-002",
@@ -7108,7 +7259,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-003",
@@ -7155,7 +7307,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-004",
@@ -7202,7 +7355,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-005",
@@ -7249,7 +7403,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-006",
@@ -7296,7 +7451,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-007",
@@ -7343,7 +7499,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-008",
@@ -7390,7 +7547,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-009",
@@ -7437,7 +7595,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-010",
@@ -7484,7 +7643,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-011",
@@ -7531,7 +7691,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-012",
@@ -7578,7 +7739,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-013",
@@ -7625,7 +7787,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-014",
@@ -7672,7 +7835,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-honmen-015",
@@ -7719,7 +7883,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-001",
@@ -7766,7 +7931,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-002",
@@ -7813,7 +7979,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-003",
@@ -7860,7 +8027,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-004",
@@ -7907,7 +8075,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-005",
@@ -7954,7 +8123,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-006",
@@ -8001,7 +8171,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-007",
@@ -8048,7 +8219,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-008",
@@ -8095,7 +8267,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-009",
@@ -8142,7 +8315,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-010",
@@ -8189,7 +8363,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-011",
@@ -8236,7 +8411,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-012",
@@ -8283,7 +8459,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-013",
@@ -8330,7 +8507,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-014",
@@ -8377,7 +8555,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-honmen-015",
@@ -8424,7 +8603,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-001",
@@ -8471,7 +8651,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-002",
@@ -8518,7 +8699,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-003",
@@ -8565,7 +8747,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-004",
@@ -8612,7 +8795,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-005",
@@ -8659,7 +8843,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-006",
@@ -8706,7 +8891,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-007",
@@ -8753,7 +8939,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-008",
@@ -8800,7 +8987,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-009",
@@ -8847,7 +9035,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-010",
@@ -8894,7 +9083,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-011",
@@ -8941,7 +9131,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-012",
@@ -8988,7 +9179,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-013",
@@ -9035,7 +9227,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-014",
@@ -9082,7 +9275,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-honmen-015",
@@ -9129,7 +9323,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-011",
@@ -9174,7 +9369,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-012",
@@ -9219,7 +9415,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-013",
@@ -9264,7 +9461,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-014",
@@ -9309,7 +9507,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-015",
@@ -9354,7 +9553,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-016",
@@ -9399,7 +9599,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-017",
@@ -9444,7 +9645,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-018",
@@ -9489,7 +9691,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-019",
@@ -9534,7 +9737,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-020",
@@ -9579,7 +9783,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-honmen-021",
@@ -9624,7 +9829,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-honmen-011",
@@ -9669,7 +9875,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-honmen-012",
@@ -9714,7 +9921,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-honmen-013",
@@ -9759,7 +9967,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-honmen-014",
@@ -9804,7 +10013,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-honmen-015",
@@ -9849,7 +10059,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-honmen-016",
@@ -9894,7 +10105,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-honmen-017",
@@ -9939,7 +10151,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-honmen-018",
@@ -9984,7 +10197,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-honmen-019",
@@ -10029,7 +10243,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-honmen-020",
@@ -10074,7 +10289,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-017",
@@ -10119,7 +10335,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-018",
@@ -10164,7 +10381,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-019",
@@ -10209,7 +10427,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-020",
@@ -10254,7 +10473,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-021",
@@ -10299,7 +10519,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-022",
@@ -10344,7 +10565,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-023",
@@ -10389,7 +10611,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-024",
@@ -10434,7 +10657,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-025",
@@ -10479,7 +10703,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-026",
@@ -10524,7 +10749,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-027",
@@ -10569,7 +10795,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-028",
@@ -10614,7 +10841,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-029",
@@ -10659,7 +10887,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-030",
@@ -10704,7 +10933,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-031",
@@ -10749,7 +10979,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-032",
@@ -10794,7 +11025,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-honmen-033",
@@ -10839,7 +11071,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-honmen-011",
@@ -10884,7 +11117,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-honmen-012",
@@ -10929,7 +11163,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-honmen-013",
@@ -10974,7 +11209,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-honmen-014",
@@ -11019,7 +11255,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-honmen-015",
@@ -11064,7 +11301,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-honmen-016",
@@ -11109,7 +11347,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-honmen-017",
@@ -11154,7 +11393,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-honmen-018",
@@ -11199,7 +11439,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-honmen-019",
@@ -11244,7 +11485,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-honmen-020",
@@ -11289,7 +11531,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-001",
@@ -11336,7 +11579,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-002",
@@ -11383,7 +11627,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-003",
@@ -11430,7 +11675,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-004",
@@ -11477,7 +11723,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-005",
@@ -11524,7 +11771,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-006",
@@ -11571,7 +11819,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-007",
@@ -11618,7 +11867,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-008",
@@ -11665,7 +11915,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-009",
@@ -11712,7 +11963,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-010",
@@ -11759,7 +12011,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-011",
@@ -11806,7 +12059,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-012",
@@ -11853,7 +12107,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-013",
@@ -11900,7 +12155,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-014",
@@ -11947,7 +12203,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-015",
@@ -11994,7 +12251,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-016",
@@ -12041,7 +12299,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-017",
@@ -12088,7 +12347,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-018",
@@ -12135,7 +12395,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-019",
@@ -12182,7 +12443,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-020",
@@ -12229,7 +12491,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-021",
@@ -12276,7 +12539,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-022",
@@ -12323,7 +12587,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-023",
@@ -12370,7 +12635,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-024",
@@ -12417,7 +12683,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-025",
@@ -12464,7 +12731,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-026",
@@ -12511,7 +12779,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-027",
@@ -12558,7 +12827,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-028",
@@ -12605,7 +12875,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-029",
@@ -12652,7 +12923,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-030",
@@ -12699,7 +12971,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-031",
@@ -12746,7 +13019,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-032",
@@ -12793,7 +13067,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-033",
@@ -12840,7 +13115,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-034",
@@ -12887,7 +13163,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-035",
@@ -12934,7 +13211,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-036",
@@ -12981,7 +13259,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-037",
@@ -13026,7 +13305,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-038",
@@ -13071,7 +13351,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-039",
@@ -13116,7 +13397,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-040",
@@ -13161,7 +13443,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-041",
@@ -13206,7 +13489,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-042",
@@ -13251,7 +13535,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-043",
@@ -13296,7 +13581,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-044",
@@ -13341,7 +13627,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-045",
@@ -13386,7 +13673,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-046",
@@ -13431,7 +13719,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-047",
@@ -13476,7 +13765,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-048",
@@ -13521,7 +13811,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-049",
@@ -13566,7 +13857,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-050",
@@ -13611,7 +13903,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-051",
@@ -13656,7 +13949,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-052",
@@ -13701,7 +13995,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-053",
@@ -13746,7 +14041,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-054",
@@ -13791,7 +14087,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-055",
@@ -13836,7 +14133,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-056",
@@ -13881,7 +14179,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-057",
@@ -13926,7 +14225,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-058",
@@ -13971,7 +14271,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-059",
@@ -14016,7 +14317,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-060",
@@ -14061,7 +14363,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-061",
@@ -14106,7 +14409,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-062",
@@ -14151,7 +14455,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-063",
@@ -14196,7 +14501,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-064",
@@ -14241,7 +14547,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-065",
@@ -14286,7 +14593,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-066",
@@ -14331,7 +14639,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-067",
@@ -14376,7 +14685,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-068",
@@ -14421,7 +14731,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-069",
@@ -14466,7 +14777,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-070",
@@ -14511,7 +14823,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-071",
@@ -14556,7 +14869,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-072",
@@ -14601,7 +14915,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-073",
@@ -14646,7 +14961,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-074",
@@ -14691,7 +15007,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-075",
@@ -14736,7 +15053,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-076",
@@ -14781,7 +15099,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-077",
@@ -14826,7 +15145,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-078",
@@ -14871,7 +15191,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-079",
@@ -14916,7 +15237,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-080",
@@ -14961,7 +15283,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-081",
@@ -15006,7 +15329,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-082",
@@ -15051,7 +15375,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-083",
@@ -15096,7 +15421,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-084",
@@ -15141,7 +15467,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-085",
@@ -15186,7 +15513,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-086",
@@ -15231,7 +15559,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-087",
@@ -15276,7 +15605,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-088",
@@ -15323,7 +15653,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-089",
@@ -15370,7 +15701,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-090",
@@ -15417,7 +15749,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-091",
@@ -15464,7 +15797,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-092",
@@ -15511,7 +15845,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-093",
@@ -15558,7 +15893,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-094",
@@ -15605,7 +15941,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-095",
@@ -15652,7 +15989,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-096",
@@ -15699,7 +16037,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-097",
@@ -15746,7 +16085,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-098",
@@ -15793,7 +16133,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-099",
@@ -15840,7 +16181,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-100",
@@ -15887,7 +16229,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-101",
@@ -15934,7 +16277,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-102",
@@ -15981,7 +16325,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-103",
@@ -16028,7 +16373,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-104",
@@ -16075,7 +16421,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-105",
@@ -16122,7 +16469,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-106",
@@ -16169,7 +16517,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-107",
@@ -16216,7 +16565,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-108",
@@ -16263,7 +16613,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-109",
@@ -16310,7 +16661,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-110",
@@ -16357,7 +16709,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-111",
@@ -16404,7 +16757,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-112",
@@ -16451,7 +16805,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-113",
@@ -16498,7 +16853,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-114",
@@ -16545,7 +16901,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-115",
@@ -16592,7 +16949,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-116",
@@ -16639,7 +16997,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-117",
@@ -16686,7 +17045,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-118",
@@ -16733,7 +17093,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-119",
@@ -16780,7 +17141,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-120",
@@ -16827,7 +17189,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-121",
@@ -16874,7 +17237,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-122",
@@ -16921,7 +17285,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-123",
@@ -16968,7 +17333,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-124",
@@ -17015,7 +17381,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-125",
@@ -17062,7 +17429,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-126",
@@ -17109,7 +17477,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-127",
@@ -17156,7 +17525,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-128",
@@ -17203,7 +17573,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-129",
@@ -17250,7 +17621,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-130",
@@ -17297,7 +17669,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-131",
@@ -17344,7 +17717,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-132",
@@ -17391,7 +17765,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-133",
@@ -17438,7 +17813,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-134",
@@ -17485,7 +17861,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-135",
@@ -17532,7 +17909,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-136",
@@ -17579,7 +17957,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-137",
@@ -17626,7 +18005,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-138",
@@ -17673,7 +18053,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-139",
@@ -17720,7 +18101,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-140",
@@ -17767,7 +18149,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-141",
@@ -17814,7 +18197,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-142",
@@ -17861,7 +18245,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-143",
@@ -17908,7 +18293,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-144",
@@ -17955,7 +18341,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-145",
@@ -18002,7 +18389,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-146",
@@ -18049,7 +18437,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-147",
@@ -18096,7 +18485,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-148",
@@ -18143,7 +18533,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-149",
@@ -18190,7 +18581,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-150",
@@ -18237,7 +18629,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-151",
@@ -18284,7 +18677,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-152",
@@ -18331,7 +18725,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-153",
@@ -18378,7 +18773,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-154",
@@ -18425,7 +18821,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-155",
@@ -18472,7 +18869,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-156",
@@ -18519,7 +18917,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-157",
@@ -18566,7 +18965,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-158",
@@ -18613,7 +19013,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-159",
@@ -18660,7 +19061,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-160",
@@ -18707,7 +19109,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-161",
@@ -18754,7 +19157,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-162",
@@ -18801,7 +19205,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-163",
@@ -18848,7 +19253,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-164",
@@ -18895,7 +19301,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-165",
@@ -18942,7 +19349,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-166",
@@ -18989,7 +19397,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-167",
@@ -19036,7 +19445,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-168",
@@ -19083,7 +19493,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-169",
@@ -19130,7 +19541,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-170",
@@ -19177,7 +19589,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-171",
@@ -19224,7 +19637,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-172",
@@ -19271,7 +19685,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-173",
@@ -19318,7 +19733,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-174",
@@ -19365,7 +19781,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-175",
@@ -19412,7 +19829,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-176",
@@ -19459,7 +19877,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-177",
@@ -19506,7 +19925,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-178",
@@ -19553,7 +19973,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-179",
@@ -19600,7 +20021,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-180",
@@ -19647,7 +20069,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-181",
@@ -19694,7 +20117,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-182",
@@ -19741,7 +20165,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-183",
@@ -19788,7 +20213,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-184",
@@ -19835,7 +20261,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-185",
@@ -19882,7 +20309,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-186",
@@ -19929,7 +20357,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-187",
@@ -19976,7 +20405,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-188",
@@ -20023,7 +20453,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-189",
@@ -20070,7 +20501,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-190",
@@ -20117,7 +20549,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-191",
@@ -20164,7 +20597,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-192",
@@ -20211,7 +20645,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-193",
@@ -20258,7 +20693,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-194",
@@ -20305,7 +20741,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-195",
@@ -20352,7 +20789,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-196",
@@ -20399,7 +20837,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-197",
@@ -20446,7 +20885,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-198",
@@ -20493,7 +20933,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-199",
@@ -20540,7 +20981,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-200",
@@ -20587,7 +21029,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-201",
@@ -20634,7 +21077,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-202",
@@ -20681,7 +21125,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-203",
@@ -20728,7 +21173,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-204",
@@ -20775,7 +21221,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-205",
@@ -20822,7 +21269,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-206",
@@ -20869,7 +21317,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-207",
@@ -20916,7 +21365,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-208",
@@ -20963,7 +21413,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-209",
@@ -21010,7 +21461,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-210",
@@ -21057,7 +21509,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-211",
@@ -21104,7 +21557,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-212",
@@ -21151,7 +21605,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-213",
@@ -21198,7 +21653,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-214",
@@ -21245,7 +21701,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-215",
@@ -21292,7 +21749,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-216",
@@ -21339,7 +21797,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-217",
@@ -21386,7 +21845,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-218",
@@ -21433,7 +21893,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-219",
@@ -21480,7 +21941,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-220",
@@ -21527,7 +21989,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-221",
@@ -21574,7 +22037,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-222",
@@ -21621,7 +22085,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-223",
@@ -21668,7 +22133,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-224",
@@ -21715,7 +22181,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-225",
@@ -21762,7 +22229,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-226",
@@ -21809,7 +22277,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-227",
@@ -21856,7 +22325,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-228",
@@ -21903,7 +22373,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-229",
@@ -21950,7 +22421,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-230",
@@ -21997,7 +22469,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-231",
@@ -22044,7 +22517,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-232",
@@ -22091,7 +22565,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-233",
@@ -22138,7 +22613,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-234",
@@ -22185,7 +22661,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-235",
@@ -22232,7 +22709,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-236",
@@ -22279,7 +22757,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-237",
@@ -22326,7 +22805,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-238",
@@ -22373,7 +22853,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-239",
@@ -22420,7 +22901,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-240",
@@ -22467,7 +22949,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-241",
@@ -22514,7 +22997,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-242",
@@ -22561,7 +23045,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-243",
@@ -22608,7 +23093,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-244",
@@ -22655,7 +23141,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-245",
@@ -22702,7 +23189,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-246",
@@ -22749,7 +23237,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-247",
@@ -22796,7 +23285,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-248",
@@ -22843,7 +23333,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-249",
@@ -22890,7 +23381,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-250",
@@ -22937,7 +23429,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-251",
@@ -22984,7 +23477,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-252",
@@ -23031,7 +23525,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-253",
@@ -23078,7 +23573,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-254",
@@ -23125,7 +23621,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-255",
@@ -23172,7 +23669,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-256",
@@ -23219,7 +23717,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-257",
@@ -23266,7 +23765,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-258",
@@ -23313,7 +23813,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-259",
@@ -23360,7 +23861,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-260",
@@ -23407,7 +23909,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-261",
@@ -23454,7 +23957,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-262",
@@ -23501,7 +24005,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-263",
@@ -23548,7 +24053,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-264",
@@ -23595,7 +24101,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-265",
@@ -23642,7 +24149,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-266",
@@ -23689,7 +24197,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-267",
@@ -23736,7 +24245,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-268",
@@ -23783,7 +24293,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-269",
@@ -23830,7 +24341,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-270",
@@ -23877,7 +24389,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-271",
@@ -23924,7 +24437,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-272",
@@ -23971,7 +24485,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-273",
@@ -24018,7 +24533,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-274",
@@ -24065,7 +24581,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-275",
@@ -24112,7 +24629,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-276",
@@ -24159,7 +24677,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-277",
@@ -24206,7 +24725,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-278",
@@ -24253,7 +24773,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-279",
@@ -24300,7 +24821,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-280",
@@ -24347,7 +24869,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-281",
@@ -24394,7 +24917,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-282",
@@ -24441,7 +24965,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-283",
@@ -24488,7 +25013,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-284",
@@ -24535,7 +25061,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-285",
@@ -24582,7 +25109,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-286",
@@ -24629,7 +25157,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-287",
@@ -24676,7 +25205,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-288",
@@ -24723,7 +25253,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-289",
@@ -24770,7 +25301,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-290",
@@ -24817,7 +25349,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-291",
@@ -24864,7 +25397,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-292",
@@ -24911,7 +25445,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-293",
@@ -24958,7 +25493,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-294",
@@ -25005,7 +25541,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-295",
@@ -25052,7 +25589,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-296",
@@ -25099,7 +25637,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-297",
@@ -25146,7 +25685,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-298",
@@ -25193,7 +25733,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-299",
@@ -25240,7 +25781,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-300",
@@ -25287,7 +25829,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-301",
@@ -25334,7 +25877,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-302",
@@ -25381,7 +25925,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-303",
@@ -25428,7 +25973,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-304",
@@ -25475,7 +26021,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-305",
@@ -25522,7 +26069,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-306",
@@ -25569,7 +26117,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-307",
@@ -25616,7 +26165,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-308",
@@ -25663,7 +26213,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-309",
@@ -25710,7 +26261,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-310",
@@ -25757,7 +26309,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-311",
@@ -25804,7 +26357,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-312",
@@ -25851,7 +26405,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-313",
@@ -25898,7 +26453,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-314",
@@ -25945,7 +26501,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-315",
@@ -25992,7 +26549,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-316",
@@ -26039,7 +26597,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-317",
@@ -26086,7 +26645,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-318",
@@ -26133,7 +26693,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-319",
@@ -26180,7 +26741,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-320",
@@ -26227,7 +26789,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-321",
@@ -26274,7 +26837,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-322",
@@ -26321,7 +26885,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-323",
@@ -26368,7 +26933,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-324",
@@ -26415,7 +26981,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-325",
@@ -26462,7 +27029,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-326",
@@ -26509,7 +27077,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-327",
@@ -26556,7 +27125,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-328",
@@ -26603,7 +27173,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-329",
@@ -26650,7 +27221,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-330",
@@ -26697,7 +27269,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-331",
@@ -26744,7 +27317,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-332",
@@ -26791,7 +27365,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-333",
@@ -26838,7 +27413,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-334",
@@ -26885,7 +27461,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-335",
@@ -26932,7 +27509,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-336",
@@ -26979,7 +27557,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-337",
@@ -27026,7 +27605,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-338",
@@ -27073,7 +27653,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-339",
@@ -27120,7 +27701,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-340",
@@ -27167,7 +27749,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-341",
@@ -27214,7 +27797,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-342",
@@ -27261,7 +27845,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-343",
@@ -27308,7 +27893,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-344",
@@ -27355,7 +27941,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-345",
@@ -27402,7 +27989,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-346",
@@ -27449,7 +28037,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-347",
@@ -27496,7 +28085,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-348",
@@ -27543,7 +28133,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-349",
@@ -27590,7 +28181,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-350",
@@ -27637,7 +28229,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-351",
@@ -27684,7 +28277,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-352",
@@ -27731,7 +28325,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-353",
@@ -27778,7 +28373,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-354",
@@ -27825,7 +28421,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-355",
@@ -27872,7 +28469,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-356",
@@ -27919,7 +28517,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-honmen-357",
@@ -27966,7 +28565,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     }
   ]
 }

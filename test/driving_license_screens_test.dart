@@ -17,7 +17,9 @@ void main() {
     expect(find.text('仮免'), findsOneWidget);
     expect(find.text('本免'), findsOneWidget);
     expect(find.text('原付'), findsOneWidget);
-    expect(find.textContaining('150 câu luyện tập hiện có'), findsNWidgets(3));
+    expect(find.textContaining('300 câu luyện tập hiện có'), findsOneWidget);
+    expect(find.textContaining('600 câu luyện tập hiện có'), findsOneWidget);
+    expect(find.textContaining('288 câu luyện tập hiện có'), findsOneWidget);
     expect(find.textContaining('Luyện mở rộng 100 câu · đề thi chính thức 95 câu'), findsOneWidget);
     expect(find.textContaining('50 câu · 30 phút'), findsOneWidget);
     expect(find.textContaining('48 câu · 30 phút'), findsOneWidget);

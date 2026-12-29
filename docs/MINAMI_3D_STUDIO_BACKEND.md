@@ -54,7 +54,7 @@ Completed response:
 }
 ```
 
-Failure response should use `status: "failed"` and a safe user-facing `message`. File URLs must be short-lived signed URLs or otherwise access-controlled; do not expose a private bucket.
+Failure response should use `status: "failed"` and a safe user-facing `message`. File URLs must be short-lived signed URLs or otherwise access-controlled; do not expose a private bucket. GLB/OBJ download responses should set `Content-Disposition: attachment; filename="minami-model.glb"` (and the matching `.obj` name) so the shop's download buttons save the original file instead of relying on browser inline display.
 
 ### POST /api/3d/orders/notify
 

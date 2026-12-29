@@ -47,12 +47,15 @@ jobs:
           PY
 
       - name: Verify website files
+        env:
+          MINAMI_WEB_BASE_HREF: ${{ vars.MINAMI_WEB_BASE_HREF }}
         run: |
+          BASE_HREF="${MINAMI_WEB_BASE_HREF:-/}"
           test -f build/web/index.html
           test -f build/web/CNAME
           test -f build/web/404.html
-          grep -q '<base href="/">' build/web/index.html
-          grep -q '<base href="/">' build/web/404.html
+          grep -Fq "<base href=\"$BASE_HREF\">" build/web/index.html
+          grep -Fq "<base href=\"$BASE_HREF\">" build/web/404.html
           grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/index.html
           grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/404.html
           echo "Website build OK"

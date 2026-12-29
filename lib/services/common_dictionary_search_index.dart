@@ -36,7 +36,7 @@ class CommonDictionarySearchIndex {
           : normalized;
       out.writeCharCode(kana);
     }
-    return out.toString().replaceAll(RegExp(r'[\s\p{P}\p{S}]', unicode: true), '');
+    return out.toString().replaceAll(RegExp(r'\s+'), '');
   }
 
   static String normalizeVietnamese(String input) {

@@ -118,7 +118,7 @@ class DrivingLicenseExamScreen extends StatefulWidget {
   @override State<DrivingLicenseExamScreen> createState()=>_DrivingLicenseExamScreenState();
 }
 class _DrivingLicenseExamScreenState extends State<DrivingLicenseExamScreen>{
-  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.load().then((b){final pool=b.questions.where((q)=>q.category==widget.category&&q.status=='active').toList();pool.shuffle(math.Random.secure());final count=switch(widget.category){'karimen'=>50,'honmen'=>100,'gentsuki'=>48,_=>pool.length};return pool.length>count?pool.take(count).toList():pool;});
+  late final Future<List<DrivingLicenseQuestion>> questions=DrivingLicenseQuestionBank.load().then((b){final pool=b.questions.where((q)=>q.category==widget.category&&q.status=='active').toList();pool.shuffle(math.Random.secure());final uniqueByTopic=<String,DrivingLicenseQuestion>{};for(final q in pool){uniqueByTopic.putIfAbsent(q.topic,()=>q);}final available=uniqueByTopic.values.toList();final count=switch(widget.category){'karimen'=>50,'honmen'=>100,'gentsuki'=>48,_=>available.length};return available.length>count?available.take(count).toList():available;});
   final answers=<String,bool>{}; int index=0; bool saving=false;
   Future<void> submit(List<DrivingLicenseQuestion> qs) async {
     if(answers.length!=qs.length){ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Hãy trả lời tất cả câu hỏi trước khi nộp.')));return;}

@@ -33,6 +33,32 @@ class JapaneseSearchRanker {
         .replaceAll(_multiSpace, ' ');
   }
 
+  static String _normalizeKana(String input) {
+    return String.fromCharCodes(input.toLowerCase().runes.map((r) =>
+        r >= 0x30A1 && r <= 0x30F6 ? r - 0x60 : r));
+  }
+
+  static Set<String> _romajiVariants(String value) {
+    if (value.isEmpty) return const <String>{};
+    final kunrei = value
+        .replaceAll('shi', 'si')
+        .replaceAll('chi', 'ti')
+        .replaceAll('tsu', 'tu')
+        .replaceAll('fu', 'hu')
+        .replaceAll('ji', 'zi')
+        .replaceAll('mb', 'nb')
+        .replaceAll('mp', 'np');
+    final hepburn = value
+        .replaceAll('si', 'shi')
+        .replaceAll('ti', 'chi')
+        .replaceAll('tu', 'tsu')
+        .replaceAll('hu', 'fu')
+        .replaceAll('zi', 'ji')
+        .replaceAll('nb', 'mb')
+        .replaceAll('np', 'mp');
+    return <String>{kunrei, hepburn}..remove(value);
+  }
+
   static String normalizeRomaji(String input) {
     var value = input.toLowerCase().trim();
     _macrons.forEach((k, v) => value = value.replaceAll(k, v));
@@ -109,7 +135,7 @@ class JapaneseSearchRanker {
     final meaning = (entry['meaningVi'] ?? entry['meaning'] ?? '').trim();
     final example = (entry['example'] ?? '').trim();
     copy['kanjiNorm'] = (entry['kanji'] ?? '').trim().toLowerCase();
-    copy['kanaNorm'] = kana.toLowerCase();
+    copy['kanaNorm'] = _normalizeKana(kana);
     copy['romajiNorm'] = romaji;
     copy['moraCount'] = kana.runes.length.toString();
     copy['tokenLen'] = romaji.length.toString();
@@ -127,8 +153,8 @@ class JapaneseSearchRanker {
     if (query.isEmpty) return 0;
     final kanji = entry['kanjiNorm'] ?? (entry['kanji'] ?? '').trim().toLowerCase();
     final kana = entry['kanaNorm'] ?? (entry['hiragana'] ?? '').trim().toLowerCase();
-    final kanaPlain = kana.replaceAll(' ', '');
-    final qKana = query.replaceAll(' ', '');
+    final kanaPlain = _normalizeKana(kana).replaceAll(' ', '');
+    final qKana = _normalizeKana(query).replaceAll(' ', '');
     final romaji = entry['romajiNorm'] ?? kanaToRomaji(kana);
     final qRomaji = normalizeRomaji(query);
     final meaning = (entry['meaningVi'] ?? entry['meaning'] ?? '').toLowerCase();
@@ -140,14 +166,18 @@ class JapaneseSearchRanker {
 
     if (query == kanji || query == kana || qKana == kanaPlain) return 1000;
     if (qRomaji.isNotEmpty && qRomaji == romaji) return 900;
-    if (kanji.startsWith(query) || kana.startsWith(query)) return 700;
+    final romajiVariants = _romajiVariants(qRomaji);
+    if (romajiVariants.contains(romaji)) return 850;
+    if (kanji.startsWith(query) || kanaPlain.startsWith(qKana)) return 700;
     if (qRomaji.length >= 2 && romaji.startsWith(qRomaji)) return 650;
+    if (romajiVariants.any((variant) => variant.length >= 2 && romaji.startsWith(variant))) return 620;
     if (meaning.contains(query)) return 520;
     if (meaningPlain.contains(qPlain) && qPlain.isNotEmpty) {
       return meaning.contains(query) ? 520 : 460;
     }
     if (kanji.contains(query) || kana.contains(query)) return 400;
     if (qRomaji.length >= 2 && romaji.contains(qRomaji)) return 350;
+    if (romajiVariants.any((variant) => variant.length >= 2 && romaji.contains(variant))) return 320;
     if (example.contains(query)) return 180;
     if (qPlain.isNotEmpty && examplePlain.contains(qPlain)) return 120;
     return 0;

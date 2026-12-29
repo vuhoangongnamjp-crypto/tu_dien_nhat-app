@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tu_dien_nhat/services/japanese_search_ranker.dart';
+import 'package:tu_dien_nhat/services/common_dictionary_search_index.dart';
 
 void main() {
   const taberu = <String, String>{
@@ -75,4 +76,80 @@ void main() {
     final ranked = JapaneseSearchRanker.rank([n2, n5], 'an');
     expect(ranked.first['kanji'], '食べる');
   });
+
+  test('long vowels and katakana reading normalize to the same school entry', () {
+    final school = JapaneseSearchRanker.prepare(<String, String>{
+      'level': 'N5',
+      'type': 'vocab',
+      'kanji': '学校',
+      'hiragana': 'がっこう',
+      'romaji': '',
+      'meaning': 'trường học',
+      'example': '',
+    });
+    for (final query in <String>[
+      'gakkou',
+      'gakkō',
+      'がっこう',
+      'ガッコウ',
+      '学校',
+      'trường học',
+    ]) {
+      expect(
+        JapaneseSearchRanker.score(school, query),
+        greaterThan(0),
+        reason: 'Expected a match for $query',
+      );
+    }
+  });
+
+  test('Hepburn spelling ranks above its Kunrei variant', () {
+    final shinkansen = JapaneseSearchRanker.prepare(<String, String>{
+      'level': 'N2',
+      'type': 'vocab',
+      'kanji': '新幹線',
+      'hiragana': 'しんかんせん',
+      'romaji': '',
+      'meaning': 'tàu cao tốc',
+      'example': '',
+    });
+    expect(
+      JapaneseSearchRanker.score(shinkansen, 'shinkansen'),
+      greaterThan(JapaneseSearchRanker.score(shinkansen, 'sinkansen')),
+    );
+    expect(JapaneseSearchRanker.score(shinkansen, 'sinkansen'), greaterThan(0));
+  });
+
+  test('Kana-to-romaji preserves prolonged vowel marks', () {
+    expect(JapaneseSearchRanker.kanaToRomaji('スーパー'), 'supa');
+    expect(JapaneseSearchRanker.kanaToRomaji('コーヒー'), 'kohi');
+  });
+
+  test('common CSV index searches Japanese headwords and Vietnamese tokens', () async {
+    final index = await CommonDictionarySearchIndex.build([
+      <String, String>{
+        'level': 'Phổ thông',
+        'type': 'vocab',
+        'kanji': '学校',
+        'hiragana': '',
+        'meaning': 'Trường học, nơi học tập',
+        'example': '',
+      },
+      <String, String>{
+        'level': 'Phổ thông',
+        'type': 'vocab',
+        'kanji': '新幹線',
+        'hiragana': '',
+        'meaning': 'tàu cao tốc',
+        'example': '',
+      },
+    ]);
+
+    expect(index.search('学校').first['kanji'], '学校');
+    expect(index.search('学').first['kanji'], '学校');
+    expect(index.search('幹線').first['kanji'], '新幹線');
+    expect(index.search('trường học').first['kanji'], '学校');
+    expect(index.search('truong hoc').first['kanji'], '学校');
+  });
+
 }

@@ -33,7 +33,7 @@
         {
           "hanzi": "手帕",
           "pinyin": "shǒupà",
-          "meaningVi": "khăn tay; LT:方[fang1]"
+          "meaningVi": "khăn tay"
         },
         {
           "hanzi": "首批",
@@ -43,7 +43,7 @@
         {
           "hanzi": "手枪",
           "pinyin": "shǒuqiāng",
-          "meaningVi": "súng lục; LT:把[ba3]"
+          "meaningVi": "súng lục"
         },
         {
           "hanzi": "首饰",
@@ -184,7 +184,7 @@
         {
           "prompt": "“手帕” có nghĩa là gì?",
           "options": [
-            "khăn tay; LT:方[fang1]",
+            "khăn tay",
             "bảo vệ; bảo hộ",
             "tay chân; chuyển động của tứ chi; hành động"
           ],
@@ -504,7 +504,7 @@
         {
           "hanzi": "渔船",
           "pinyin": "yúchuán",
-          "meaningVi": "thuyền đánh cá; LT:條|条[tiao2]"
+          "meaningVi": "thuyền đánh cá"
         },
         {
           "hanzi": "愚蠢",

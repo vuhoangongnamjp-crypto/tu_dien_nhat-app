@@ -93,6 +93,7 @@ class DrivingLicenseQuestion {
   final DateTime? lawEffectiveFrom;
   final DateTime? lawEffectiveTo;
   final String status;
+  final bool verified;
   final List<Map<String, dynamic>> sourceMetadata;
 
   const DrivingLicenseQuestion({
@@ -109,6 +110,7 @@ class DrivingLicenseQuestion {
     required this.sourceIds,
     required this.updatedAt,
     required this.status,
+    this.verified = false,
     this.sceneGroupId,
     this.lawEffectiveFrom,
     this.lawEffectiveTo,
@@ -164,6 +166,7 @@ class DrivingLicenseQuestion {
       lawEffectiveFrom: from,
       lawEffectiveTo: to,
       status: status,
+      verified: json['verified'] == true,
       sourceMetadata: (json['source_metadata'] as List? ?? const [])
           .whereType<Map>().map((m) => Map<String, dynamic>.from(m)).toList(growable: false),
     );

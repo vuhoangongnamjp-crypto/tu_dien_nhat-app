@@ -36,11 +36,18 @@ class JapaneseSearchRanker {
   static String normalizeRomaji(String input) {
     var value = input.toLowerCase().trim();
     _macrons.forEach((k, v) => value = value.replaceAll(k, v));
+    value = value
+        .replaceAll('ou', 'o')
+        .replaceAll('oo', 'o')
+        .replaceAll('uu', 'u')
+        .replaceAll('aa', 'a')
+        .replaceAll('ee', 'e')
+        .replaceAll('ii', 'i');
     return value.replaceAll(_romajiNonAlnum, '');
   }
 
   static String kanaToRomaji(String input) {
-    var kana = input.replaceAll('ー', '');
+    var kana = input;
     const pairs = <String, String>{
       'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho',
       'ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo',
@@ -61,20 +68,32 @@ class JapaneseSearchRanker {
     kana = String.fromCharCodes(kana.runes.map((r) =>
         r >= 0x30A1 && r <= 0x30F6 ? r - 0x60 : r));
     final out = StringBuffer();
+    var lastVowel = '';
+    void writeSyllable(String syllable) {
+      out.write(syllable);
+      for (var j = syllable.length - 1; j >= 0; j--) {
+        if ('aeiou'.contains(syllable[j])) {
+          lastVowel = syllable[j];
+          break;
+        }
+      }
+    }
     for (var i = 0; i < kana.length;) {
       if (i + 1 < kana.length && pairs.containsKey(kana.substring(i, i + 2))) {
-        out.write(pairs[kana.substring(i, i + 2)]);
+        writeSyllable(pairs[kana.substring(i, i + 2)]!);
         i += 2;
       } else {
         final char = kana.substring(i, i + 1);
-        if (char == 'っ') {
+        if (char == 'ー') {
+          if (lastVowel.isNotEmpty) out.write(lastVowel);
+        } else if (char == 'っ') {
           if (i + 1 < kana.length) {
             final next = kana.substring(i + 1, i + 2);
             final syllable = pairs[next] ?? '';
             if (syllable.isNotEmpty) out.write(syllable[0]);
           }
         } else {
-          out.write(pairs[char] ?? char);
+          writeSyllable(pairs[char] ?? char);
         }
         i++;
       }

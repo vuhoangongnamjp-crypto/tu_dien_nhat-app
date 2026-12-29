@@ -10,6 +10,7 @@ class CommonDictionarySearchIndex {
     required this._headwordExact,
     required this._headwordSorted,
     required this._headwordTrigrams,
+    required this._headwordBigrams,
     required this._meaningTokens,
     required this._meaningTokenSorted,
     required this._entryHeadwords,
@@ -19,6 +20,7 @@ class CommonDictionarySearchIndex {
   final Map<String, List<int>> _headwordExact;
   final List<String> _headwordSorted;
   final Map<String, List<int>> _headwordTrigrams;
+  final Map<String, List<int>> _headwordBigrams;
   final Map<String, List<int>> _meaningTokens;
   final List<String> _meaningTokenSorted;
   final List<String> _entryHeadwords;
@@ -62,6 +64,7 @@ class CommonDictionarySearchIndex {
   }) async {
     final headwordExact = <String, List<int>>{};
     final headwordTrigrams = <String, List<int>>{};
+    final headwordBigrams = <String, List<int>>{};
     final meaningTokens = <String, List<int>>{};
     final entryHeadwords = List<String>.filled(entries.length, '');
 
@@ -71,6 +74,13 @@ class CommonDictionarySearchIndex {
       entryHeadwords[i] = word;
       if (word.isNotEmpty) {
         headwordExact.putIfAbsent(word, () => <int>[]).add(i);
+        final seenBigrams = <String>{};
+        for (var j = 0; j + 2 <= word.length; j++) {
+          seenBigrams.add(word.substring(j, j + 2));
+        }
+        for (final bigram in seenBigrams) {
+          headwordBigrams.putIfAbsent(bigram, () => <int>[]).add(i);
+        }
         final seenTrigrams = <String>{};
         for (var j = 0; j + 3 <= word.length; j++) {
           seenTrigrams.add(word.substring(j, j + 3));
@@ -97,6 +107,7 @@ class CommonDictionarySearchIndex {
       _headwordExact: headwordExact,
       _headwordSorted: headwordExact.keys.toList()..sort(),
       _headwordTrigrams: headwordTrigrams,
+      _headwordBigrams: headwordBigrams,
       _meaningTokens: meaningTokens,
       _meaningTokenSorted: meaningTokens.keys.toList()..sort(),
       _entryHeadwords: entryHeadwords,
@@ -140,7 +151,12 @@ class CommonDictionarySearchIndex {
         if (key != query) add(_headwordExact[key]!, 1);
       }
 
-      if (query.runes.length >= 3) {
+      if (query.runes.length == 2) {
+        final posting = _headwordBigrams[query];
+        for (final id in posting ?? const <int>[]) {
+          if (_entryHeadwords[id].contains(query)) add([id], 4);
+        }
+      } else if (query.runes.length >= 3) {
         List<int>? smallest;
         for (var i = 0; i + 3 <= query.length; i++) {
           final posting = _headwordTrigrams[query.substring(i, i + 3)];

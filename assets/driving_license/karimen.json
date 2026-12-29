@@ -47,7 +47,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-karimen-002",
@@ -94,7 +95,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-karimen-003",
@@ -141,7 +143,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-karimen-004",
@@ -188,7 +191,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-karimen-005",
@@ -235,7 +239,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-karimen-006",
@@ -282,7 +287,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-karimen-007",
@@ -329,7 +335,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-karimen-008",
@@ -376,7 +383,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-karimen-009",
@@ -423,7 +431,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase2-karimen-010",
@@ -470,7 +479,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase3-karimen-011",
@@ -517,7 +527,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase3-karimen-012",
@@ -564,7 +575,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-001",
@@ -609,7 +621,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-002",
@@ -654,7 +667,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-003",
@@ -699,7 +713,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-004",
@@ -744,7 +759,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-005",
@@ -789,7 +805,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-006",
@@ -834,7 +851,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-007",
@@ -879,7 +897,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-008",
@@ -924,7 +943,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-009",
@@ -969,7 +989,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-010",
@@ -1014,7 +1035,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-011",
@@ -1059,7 +1081,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-012",
@@ -1104,7 +1127,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-013",
@@ -1149,7 +1173,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-014",
@@ -1194,7 +1219,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-015",
@@ -1239,7 +1265,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-016",
@@ -1284,7 +1311,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-017",
@@ -1329,7 +1357,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase4-karimen-018",
@@ -1374,7 +1403,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-001",
@@ -1421,7 +1451,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-002",
@@ -1468,7 +1499,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-003",
@@ -1515,7 +1547,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-004",
@@ -1562,7 +1595,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-005",
@@ -1609,7 +1643,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-006",
@@ -1656,7 +1691,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-007",
@@ -1703,7 +1739,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-008",
@@ -1750,7 +1787,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-009",
@@ -1797,7 +1835,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-010",
@@ -1844,7 +1883,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-011",
@@ -1891,7 +1931,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-012",
@@ -1938,7 +1979,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-013",
@@ -1985,7 +2027,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-014",
@@ -2032,7 +2075,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase5-karimen-015",
@@ -2079,7 +2123,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-001",
@@ -2126,7 +2171,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-002",
@@ -2173,7 +2219,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-003",
@@ -2220,7 +2267,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-004",
@@ -2267,7 +2315,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-005",
@@ -2314,7 +2363,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-006",
@@ -2361,7 +2411,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-007",
@@ -2408,7 +2459,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-008",
@@ -2455,7 +2507,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-009",
@@ -2502,7 +2555,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-010",
@@ -2549,7 +2603,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-011",
@@ -2596,7 +2651,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-012",
@@ -2643,7 +2699,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-013",
@@ -2690,7 +2747,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-014",
@@ -2737,7 +2795,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase6-karimen-015",
@@ -2784,7 +2843,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-001",
@@ -2831,7 +2891,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-002",
@@ -2878,7 +2939,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-003",
@@ -2925,7 +2987,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-004",
@@ -2972,7 +3035,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-005",
@@ -3019,7 +3083,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-006",
@@ -3066,7 +3131,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-007",
@@ -3113,7 +3179,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-008",
@@ -3160,7 +3227,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-009",
@@ -3207,7 +3275,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-010",
@@ -3254,7 +3323,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-011",
@@ -3301,7 +3371,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-012",
@@ -3348,7 +3419,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-013",
@@ -3395,7 +3467,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-014",
@@ -3442,7 +3515,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase7-karimen-015",
@@ -3489,7 +3563,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-001",
@@ -3536,7 +3611,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-002",
@@ -3583,7 +3659,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-003",
@@ -3630,7 +3707,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-004",
@@ -3677,7 +3755,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-005",
@@ -3724,7 +3803,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-006",
@@ -3771,7 +3851,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-007",
@@ -3818,7 +3899,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-008",
@@ -3865,7 +3947,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-009",
@@ -3912,7 +3995,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-010",
@@ -3959,7 +4043,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-011",
@@ -4006,7 +4091,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-012",
@@ -4053,7 +4139,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-013",
@@ -4100,7 +4187,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-014",
@@ -4147,7 +4235,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase8-karimen-015",
@@ -4194,7 +4283,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-001",
@@ -4241,7 +4331,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-002",
@@ -4288,7 +4379,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-003",
@@ -4335,7 +4427,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-004",
@@ -4382,7 +4475,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-005",
@@ -4429,7 +4523,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-006",
@@ -4476,7 +4571,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-007",
@@ -4523,7 +4619,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-008",
@@ -4570,7 +4667,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-009",
@@ -4617,7 +4715,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-010",
@@ -4664,7 +4763,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-011",
@@ -4711,7 +4811,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-012",
@@ -4758,7 +4859,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-013",
@@ -4805,7 +4907,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-014",
@@ -4852,7 +4955,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase9-karimen-015",
@@ -4899,7 +5003,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-001",
@@ -4946,7 +5051,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-002",
@@ -4993,7 +5099,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-003",
@@ -5040,7 +5147,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-004",
@@ -5087,7 +5195,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-005",
@@ -5134,7 +5243,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-006",
@@ -5181,7 +5291,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-007",
@@ -5228,7 +5339,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-008",
@@ -5275,7 +5387,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-009",
@@ -5322,7 +5435,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-010",
@@ -5369,7 +5483,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-011",
@@ -5416,7 +5531,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-012",
@@ -5463,7 +5579,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-013",
@@ -5510,7 +5627,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-014",
@@ -5557,7 +5675,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase10-karimen-015",
@@ -5604,7 +5723,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-001",
@@ -5651,7 +5771,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-002",
@@ -5698,7 +5819,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-003",
@@ -5745,7 +5867,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-004",
@@ -5792,7 +5915,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-005",
@@ -5839,7 +5963,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-006",
@@ -5886,7 +6011,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-007",
@@ -5933,7 +6059,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-008",
@@ -5980,7 +6107,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-009",
@@ -6027,7 +6155,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-010",
@@ -6074,7 +6203,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-011",
@@ -6121,7 +6251,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-012",
@@ -6168,7 +6299,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-013",
@@ -6215,7 +6347,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-014",
@@ -6262,7 +6395,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase11-karimen-015",
@@ -6309,7 +6443,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-001",
@@ -6356,7 +6491,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-002",
@@ -6403,7 +6539,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-003",
@@ -6450,7 +6587,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-004",
@@ -6497,7 +6635,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-005",
@@ -6544,7 +6683,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-006",
@@ -6591,7 +6731,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-007",
@@ -6638,7 +6779,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-008",
@@ -6685,7 +6827,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-009",
@@ -6732,7 +6875,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-010",
@@ -6779,7 +6923,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-011",
@@ -6826,7 +6971,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-012",
@@ -6873,7 +7019,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-013",
@@ -6920,7 +7067,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-014",
@@ -6967,7 +7115,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase12-karimen-015",
@@ -7014,7 +7163,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-001",
@@ -7061,7 +7211,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-002",
@@ -7108,7 +7259,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-003",
@@ -7155,7 +7307,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-004",
@@ -7202,7 +7355,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-005",
@@ -7249,7 +7403,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-006",
@@ -7296,7 +7451,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-007",
@@ -7343,7 +7499,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-008",
@@ -7390,7 +7547,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-009",
@@ -7437,7 +7595,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-010",
@@ -7484,7 +7643,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-011",
@@ -7531,7 +7691,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-012",
@@ -7578,7 +7739,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-013",
@@ -7625,7 +7787,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-014",
@@ -7672,7 +7835,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase13-karimen-015",
@@ -7719,7 +7883,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-001",
@@ -7766,7 +7931,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-002",
@@ -7813,7 +7979,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-003",
@@ -7860,7 +8027,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-004",
@@ -7907,7 +8075,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-005",
@@ -7954,7 +8123,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-006",
@@ -8001,7 +8171,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-007",
@@ -8048,7 +8219,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-008",
@@ -8095,7 +8267,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-009",
@@ -8142,7 +8315,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-010",
@@ -8189,7 +8363,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-011",
@@ -8236,7 +8411,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-012",
@@ -8283,7 +8459,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-013",
@@ -8330,7 +8507,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-014",
@@ -8377,7 +8555,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase14-karimen-015",
@@ -8424,7 +8603,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-001",
@@ -8471,7 +8651,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-002",
@@ -8518,7 +8699,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-003",
@@ -8565,7 +8747,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-004",
@@ -8612,7 +8795,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-005",
@@ -8659,7 +8843,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-006",
@@ -8706,7 +8891,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-007",
@@ -8753,7 +8939,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-008",
@@ -8800,7 +8987,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-009",
@@ -8847,7 +9035,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-010",
@@ -8894,7 +9083,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-011",
@@ -8941,7 +9131,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-012",
@@ -8988,7 +9179,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-013",
@@ -9035,7 +9227,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-014",
@@ -9082,7 +9275,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase15-karimen-015",
@@ -9129,7 +9323,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-karimen-001",
@@ -9174,7 +9369,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-karimen-002",
@@ -9219,7 +9415,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-karimen-003",
@@ -9264,7 +9461,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-karimen-004",
@@ -9309,7 +9507,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-karimen-005",
@@ -9354,7 +9553,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-karimen-006",
@@ -9399,7 +9599,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-karimen-007",
@@ -9444,7 +9645,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-karimen-008",
@@ -9489,7 +9691,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-karimen-009",
@@ -9534,7 +9737,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase16-karimen-010",
@@ -9579,7 +9783,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-karimen-001",
@@ -9624,7 +9829,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-karimen-002",
@@ -9669,7 +9875,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-karimen-003",
@@ -9714,7 +9921,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-karimen-004",
@@ -9759,7 +9967,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-karimen-005",
@@ -9804,7 +10013,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-karimen-006",
@@ -9849,7 +10059,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-karimen-007",
@@ -9894,7 +10105,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-karimen-008",
@@ -9939,7 +10151,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-karimen-009",
@@ -9984,7 +10197,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase17-karimen-010",
@@ -10029,7 +10243,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-001",
@@ -10074,7 +10289,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-002",
@@ -10119,7 +10335,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-003",
@@ -10164,7 +10381,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-004",
@@ -10209,7 +10427,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-005",
@@ -10254,7 +10473,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-006",
@@ -10299,7 +10519,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-007",
@@ -10344,7 +10565,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-008",
@@ -10389,7 +10611,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-009",
@@ -10434,7 +10657,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-010",
@@ -10479,7 +10703,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-011",
@@ -10524,7 +10749,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-012",
@@ -10569,7 +10795,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-013",
@@ -10614,7 +10841,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-014",
@@ -10659,7 +10887,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-015",
@@ -10704,7 +10933,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase18-karimen-016",
@@ -10749,7 +10979,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-karimen-001",
@@ -10794,7 +11025,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-karimen-002",
@@ -10839,7 +11071,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-karimen-003",
@@ -10884,7 +11117,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-karimen-004",
@@ -10929,7 +11163,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-karimen-005",
@@ -10974,7 +11209,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-karimen-006",
@@ -11019,7 +11255,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-karimen-007",
@@ -11064,7 +11301,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-karimen-008",
@@ -11109,7 +11347,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-karimen-009",
@@ -11154,7 +11393,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase19-karimen-010",
@@ -11199,7 +11439,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-001",
@@ -11246,7 +11487,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-002",
@@ -11293,7 +11535,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-003",
@@ -11340,7 +11583,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-004",
@@ -11387,7 +11631,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-005",
@@ -11434,7 +11679,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-006",
@@ -11481,7 +11727,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-007",
@@ -11528,7 +11775,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-008",
@@ -11575,7 +11823,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-009",
@@ -11622,7 +11871,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-010",
@@ -11669,7 +11919,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-011",
@@ -11716,7 +11967,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-012",
@@ -11763,7 +12015,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-013",
@@ -11810,7 +12063,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-014",
@@ -11857,7 +12111,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-015",
@@ -11904,7 +12159,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-016",
@@ -11951,7 +12207,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-017",
@@ -11998,7 +12255,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-018",
@@ -12045,7 +12303,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-019",
@@ -12092,7 +12351,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-020",
@@ -12139,7 +12399,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-021",
@@ -12186,7 +12447,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-022",
@@ -12233,7 +12495,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-023",
@@ -12280,7 +12543,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-024",
@@ -12327,7 +12591,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-025",
@@ -12374,7 +12639,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-026",
@@ -12421,7 +12687,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-027",
@@ -12468,7 +12735,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-028",
@@ -12515,7 +12783,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-029",
@@ -12562,7 +12831,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-030",
@@ -12609,7 +12879,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-031",
@@ -12656,7 +12927,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-032",
@@ -12703,7 +12975,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-033",
@@ -12750,7 +13023,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-034",
@@ -12797,7 +13071,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-035",
@@ -12844,7 +13119,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-036",
@@ -12891,7 +13167,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-037",
@@ -12936,7 +13213,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-038",
@@ -12981,7 +13259,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-039",
@@ -13026,7 +13305,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-040",
@@ -13071,7 +13351,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-041",
@@ -13116,7 +13397,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-042",
@@ -13161,7 +13443,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-043",
@@ -13206,7 +13489,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-044",
@@ -13251,7 +13535,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-045",
@@ -13296,7 +13581,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-046",
@@ -13341,7 +13627,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-047",
@@ -13386,7 +13673,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-048",
@@ -13431,7 +13719,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-049",
@@ -13476,7 +13765,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-050",
@@ -13521,7 +13811,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-051",
@@ -13566,7 +13857,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-052",
@@ -13611,7 +13903,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-053",
@@ -13656,7 +13949,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-054",
@@ -13701,7 +13995,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-055",
@@ -13746,7 +14041,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-056",
@@ -13791,7 +14087,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-057",
@@ -13836,7 +14133,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-058",
@@ -13881,7 +14179,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     },
     {
       "id": "phase20-karimen-059",
@@ -13926,7 +14225,8 @@
           "status": "active"
         }
       ],
-      "verified": false
+      "verified": false,
+      "explanation_jp": null
     }
   ]
 }

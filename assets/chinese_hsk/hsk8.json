@@ -83,7 +83,7 @@
         {
           "hanzi": "吉他",
           "pinyin": "jítā",
-          "meaningVi": "đàn guitar (từ mượn); LT:把[ba3]"
+          "meaningVi": "đàn guitar (từ mượn)"
         },
         {
           "hanzi": "极限",
@@ -244,11 +244,6 @@
           "meaningVi": "dịch vụ (công việc làm để kiếm tiền); dịch vụ (như trong \"hàng hóa và dịch vụ\")"
         },
         {
-          "hanzi": "老伴儿",
-          "pinyin": "lǎobànr",
-          "meaningVi": "biến thể er hoá của 老伴[lao3 ban4]"
-        },
-        {
           "hanzi": "老大",
           "pinyin": "lǎodà",
           "meaningVi": "tuổi già; rất; con cả trong gia đình"
@@ -332,6 +327,11 @@
           "hanzi": "冷落",
           "pinyin": "lěngluò",
           "meaningVi": "hoang vắng; ít người qua lại; đối xử lạnh nhạt"
+        },
+        {
+          "hanzi": "冷门",
+          "pinyin": "lěngmén",
+          "meaningVi": "một nhánh ít được chú ý (của nghệ thuật, khoa học, thể thao, v.v.); nghĩa bóng: một người hoàn toàn không được biết đến nhưng thắng trong một cuộc thi"
         }
       ],
       "examples": [
@@ -414,7 +414,7 @@
         {
           "hanzi": "平原",
           "pinyin": "píngyuán",
-          "meaningVi": "cánh đồng; đồng bằng; LT:個|个[ge4]"
+          "meaningVi": "cánh đồng; đồng bằng"
         },
         {
           "hanzi": "屏障",
@@ -545,7 +545,7 @@
           "options": [
             "song song; cùng cấp; đồng thời",
             "tầm thường; không nổi bật; bình thường",
-            "cánh đồng; đồng bằng; LT:個|个[ge4]"
+            "cánh đồng; đồng bằng"
           ],
           "answerIndex": 0
         },
@@ -554,14 +554,14 @@
           "options": [
             "tầm thường; không nổi bật; bình thường",
             "song song; cùng cấp; đồng thời",
-            "cánh đồng; đồng bằng; LT:個|个[ge4]"
+            "cánh đồng; đồng bằng"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“平原” có nghĩa là gì?",
           "options": [
-            "cánh đồng; đồng bằng; LT:個|个[ge4]",
+            "cánh đồng; đồng bằng",
             "song song; cùng cấp; đồng thời",
             "tầm thường; không nổi bật; bình thường"
           ],

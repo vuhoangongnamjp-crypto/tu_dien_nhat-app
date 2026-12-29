@@ -32,12 +32,29 @@ jobs:
         run: flutter pub get
 
       - name: Build Flutter Web
-        run: flutter build web --release --base-href "/"
+        env:
+          MINAMI_WEB_BASE_HREF: ${{ vars.MINAMI_WEB_BASE_HREF }}
+        run: |
+          BASE_HREF="${MINAMI_WEB_BASE_HREF:-/}"
+          flutter build web --release --base-href "$BASE_HREF"
+          BASE_HREF="$BASE_HREF" python - <<'PY'
+          import os
+          from pathlib import Path
+          fallback = Path("build/web/404.html")
+          if fallback.exists():
+              html = fallback.read_text(encoding="utf-8")
+              fallback.write_text(html.replace("$FLUTTER_BASE_HREF", os.environ["BASE_HREF"]), encoding="utf-8")
+          PY
 
       - name: Verify website files
         run: |
           test -f build/web/index.html
           test -f build/web/CNAME
+          test -f build/web/404.html
+          grep -q '<base href="/">' build/web/index.html
+          grep -q '<base href="/">' build/web/404.html
+          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/index.html
+          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/404.html
           echo "Website build OK"
           cat build/web/CNAME
 

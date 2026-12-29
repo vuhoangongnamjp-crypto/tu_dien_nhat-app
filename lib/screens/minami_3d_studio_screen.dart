@@ -101,7 +101,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   String _newOrderCode() {
     final suffix = DateTime.now().millisecondsSinceEpoch.toString();
     final random = Random.secure().nextInt(9000) + 1000;
-    return 'MINAMI-3D-\${suffix.substring(suffix.length - 6)}$random';
+    return 'MINAMI-3D-${suffix.substring(suffix.length - 6)}$random';
   }
 
   Map<String, dynamic> _decode(http.Response response) {
@@ -155,12 +155,11 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         'image',
         image.bytes!,
         filename: image.name,
-        contentType: http_parser.MediaType.parse(_mimeFor(image.name)),
       ));
       final streamed = await request.send().timeout(const Duration(minutes: 3));
       final response = await http.Response.fromStream(streamed);
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw Exception('Máy chủ trả về HTTP \${response.statusCode}: \${response.body}');
+        throw Exception('Máy chủ trả về HTTP ${response.statusCode}: ${response.body}');
       }
       final data = _decode(response);
       final id = _string(data, const ['job_id', 'jobId', 'id']);
@@ -205,10 +204,10 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       await Future<void>.delayed(const Duration(seconds: 5));
       if (!mounted) return;
       final response = await http
-          .get(_endpoint('/api/3d/jobs/\${Uri.encodeComponent(jobId)}'))
+          .get(_endpoint('/api/3d/jobs/${Uri.encodeComponent(jobId)}'))
           .timeout(const Duration(seconds: 30));
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw Exception('Không đọc được trạng thái job (HTTP \${response.statusCode}).');
+        throw Exception('Không đọc được trạng thái job (HTTP ${response.statusCode}).');
       }
       final data = _decode(response);
       final state = (_string(data, const ['status', 'state']) ?? 'processing').toLowerCase();
@@ -222,7 +221,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       }
       if (mounted) {
         setState(() {
-          _status = _string(data, const ['message']) ?? 'Đang xử lý mô hình… (\${attempt + 1}/120)';
+          _status = _string(data, const ['message']) ?? 'Đang xử lý mô hình… (${attempt + 1}/120)';
           _progress = ((_progress ?? 0.15) + 0.006).clamp(0.15, 0.94);
         });
       }
@@ -258,7 +257,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         }),
       ).timeout(const Duration(seconds: 30));
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        throw Exception('Webhook trả về HTTP \${response.statusCode}.');
+        throw Exception('Webhook trả về HTTP ${response.statusCode}.');
       }
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -330,7 +329,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                           child: Image.memory(_image!.bytes!, height: 210, fit: BoxFit.contain),
                         ),
                         const SizedBox(height: 8),
-                        Text('\${_image!.name} • \${(_image!.size / (1024 * 1024)).toStringAsFixed(1)} MB',
+                        Text('${_image!.name} • ${(_image!.size / (1024 * 1024)).toStringAsFixed(1)} MB',
                             textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w600)),
                         TextButton.icon(
                           onPressed: _busy ? null : _chooseImage,

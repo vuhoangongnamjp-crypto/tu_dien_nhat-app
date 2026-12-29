@@ -48,6 +48,9 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
     return base.resolve(path.startsWith('/') ? path.substring(1) : path);
   }
 
+  bool _canPreviewImage(String name) =>
+      !const {'tif', 'tiff'}.contains(name.toLowerCase().split('.').last);
+
   String _mimeFor(String name) {
     switch (name.toLowerCase().split('.').last) {
       case 'jpg':
@@ -324,10 +327,16 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               child: _image?.bytes != null
                   ? Column(
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.memory(_image!.bytes!, height: 210, fit: BoxFit.contain),
-                        ),
+                        if (_canPreviewImage(_image!.name))
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.memory(_image!.bytes!, height: 210, fit: BoxFit.contain),
+                          )
+                        else
+                          const Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Icon(Icons.image_outlined, size: 52, color: _brand),
+                          ),
                         const SizedBox(height: 8),
                         Text('${_image!.name} • ${(_image!.size / (1024 * 1024)).toStringAsFixed(1)} MB',
                             textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w600)),

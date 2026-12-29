@@ -145,7 +145,12 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       _generalResults = [];
       _generalSearching = false;
     });
-    if (value == 'Phổ thông') _loadGeneralDictionary();
+    if (value == 'Phổ thông' ||
+        (_search.text.trim().isNotEmpty && !_generalLoaded && !_generalLoading)) {
+      _loadGeneralDictionary();
+    } else if (_search.text.trim().isNotEmpty && _generalLoaded) {
+      _runGeneralSearch();
+    }
   }
 
   void _onSearchChanged(String value) {
@@ -481,7 +486,18 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         q.isNotEmpty &&
         (_type == 'Tất cả' || _type == 'Từ vựng') &&
         _generalResults.isNotEmpty) {
-      return [...localResults, ..._generalResults];
+      final localHeadwords = localResults
+          .map((entry) => CommonDictionarySearchIndex.normalizeHeadword(
+                _v(entry, 'kanji'),
+              ))
+          .toSet();
+      final commonOnly = _generalResults.where((entry) {
+        final key = CommonDictionarySearchIndex.normalizeHeadword(
+          _v(entry, 'kanji'),
+        );
+        return !localHeadwords.contains(key);
+      });
+      return [...localResults, ...commonOnly];
     }
     return localResults;
   }
@@ -799,6 +815,19 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       }
     }
 
+    if (_level != 'Phổ thông' && (_generalLoading || _generalSearching)) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Text(
+            'Đang tìm thêm trong kho phổ thông… Kết quả JLPT vẫn được giữ nguyên.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.black54),
+          ),
+        ),
+      );
+    }
+
     final query = _search.text.trim();
     return Center(
       child: Padding(
@@ -925,6 +954,34 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
             },
           ),
         ),
+        if (_level != 'Phổ thông' && _generalLoading)
+          const Padding(
+            padding: EdgeInsets.fromLTRB(18, 0, 18, 8),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 13,
+                  height: 13,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Đang tải kho phổ thông ở chế độ nền; tra cứu JLPT vẫn hoạt động.',
+                    style: TextStyle(fontSize: 11, color: Colors.black54),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (_level != 'Phổ thông' && _generalError != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 8),
+            child: Text(
+              'Kho phổ thông tạm thời chưa tải được. ${_generalError!}',
+              style: const TextStyle(fontSize: 11, color: Colors.black54),
+            ),
+          ),
       ],
     );
   }

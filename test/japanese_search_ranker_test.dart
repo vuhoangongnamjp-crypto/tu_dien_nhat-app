@@ -146,6 +146,10 @@ void main() {
     ]);
 
     expect(index.search('学校').first['kanji'], '学校');
+    expect(index.search('gakkou').first['kanji'], '学校');
+    expect(index.search('gakkō').first['kanji'], '学校');
+    expect(index.search('がっこう').first['kanji'], '学校');
+    expect(index.search('ガッコウ').first['kanji'], '学校');
     expect(index.search('学').first['kanji'], '学校');
     expect(index.search('幹線').first['kanji'], '新幹線');
     expect(index.search('trường học').first['kanji'], '学校');

@@ -78,3 +78,24 @@ jobs:
       - name: Test mobile voice interpreter
         run: flutter test test/minami_voice_translate_screen_test.dart
       - run: flutter build web --release --base-href "/"
+
+  three-d-studio-web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Test 3D Studio screen and deep links independently
+        run: flutter test test/minami_3d_studio_screen_test.dart test/minami_global_navigation_test.dart
+      - name: Build web without changing the configured base href
+        run: flutter build web --release --base-href "/"
+      - name: Verify model viewer asset and SPA fallback output
+        run: |
+          test -f build/web/assets/packages/model_viewer_plus/assets/model-viewer.min.js
+          test -f build/web/404.html
+          grep -q '<base href="/">' build/web/index.html
+          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/index.html
+          grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' build/web/404.html

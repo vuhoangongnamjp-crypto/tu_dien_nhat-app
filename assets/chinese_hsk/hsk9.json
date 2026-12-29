@@ -68,10 +68,10 @@
           "answerIndex": 1
         },
         {
-          "prompt": "Pinyin nào đúng với  epistemology?",
+          "prompt": "Pinyin nào đúng với 认识论?",
           "options": [
             "fànshì zhuǎnbiàn",
-            "yìshí lùn",
+            "rènshìlùn",
             "bù quèdìngxìng"
           ],
           "answerIndex": 1

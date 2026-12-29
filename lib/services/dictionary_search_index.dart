@@ -76,7 +76,10 @@ final RegExp _romajiOnly = RegExp(r'^[a-z]+$');
 String normalizeDictionarySearch(String input) {
   var value = input.trim().toLowerCase();
   value = String.fromCharCodes(value.runes.map((r) {
-    return r >= 0x30A1 && r <= 0x30F6 ? r - 0x60 : r;
+    if (r >= 0x30A1 && r <= 0x30F6) return r - 0x60;
+    // Normalize full-width ASCII letters/digits so CD and ＣＤ are equivalent.
+    if (r >= 0xFF01 && r <= 0xFF5E) return r - 0xFEE0;
+    return r;
   }));
 
   const replacements = <String, String>{

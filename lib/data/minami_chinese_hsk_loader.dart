@@ -11,6 +11,9 @@ class MinamiChineseHskLoader {
     4: 'assets/chinese_hsk/hsk4.json',
     5: 'assets/chinese_hsk/hsk5.json',
     6: 'assets/chinese_hsk/hsk6.json',
+    7: 'assets/chinese_hsk/hsk7.json',
+    8: 'assets/chinese_hsk/hsk8.json',
+    9: 'assets/chinese_hsk/hsk9.json',
   };
 
   static Future<List<Map<String, dynamic>>> loadLevel(

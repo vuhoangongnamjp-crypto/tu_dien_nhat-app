@@ -27,6 +27,8 @@ class MinamiDictionaryScreen extends StatefulWidget {
   @visibleForTesting
   static void clearCacheForTesting() {
     _MinamiDictionaryScreenState._generalCsvCache = null;
+    _MinamiDictionaryScreenState._generalParsedCache = null;
+    _MinamiDictionaryScreenState._generalQueryCache.clear();
   }
 
   @override
@@ -41,14 +43,20 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   static const _historyKey = 'minami_dictionary_history_v1';
   static const _generalHistoryKey = 'minami_dictionary_general_history_v1';
   static String? _generalCsvCache;
+  static List<DictionaryRecord>? _generalParsedCache;
+  static final Map<String, List<DictionaryRecord>> _generalQueryCache = {};
+  static const int _maxQueryCacheEntries = 50;
 
   Timer? _generalSearchTimer;
+  Timer? _localSearchTimer;
   bool _generalLoading = false;
   bool _generalLoaded = false;
   bool _generalSearching = false;
   String? _generalError;
   List<DictionaryRecord> _generalResults = [];
   int _generalSearchToken = 0;
+  String _cachedLocalKey = '';
+  List<DictionaryRecord> _cachedLocalResults = const [];
 
   late final TextEditingController _search;
   late final List<DictionaryRecord> _indexedEntries;
@@ -111,9 +119,14 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   @override
   void dispose() {
     _generalSearchTimer?.cancel();
+    _localSearchTimer?.cancel();
     _search.dispose();
     TtsReader.stop();
     super.dispose();
+  }
+
+  void _invalidateLocalCache() {
+    _cachedLocalKey = '';
   }
 
   void _selectLevel(String value) {
@@ -131,13 +144,27 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
 
   void _onSearchChanged(String value) {
     _generalSearchTimer?.cancel();
+    _localSearchTimer?.cancel();
     ++_generalSearchToken;
-    setState(() {
-      _view = 'Tất cả';
-      _generalResults = [];
-      _generalSearching = false;
+    _invalidateLocalCache();
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) {
+      setState(() {
+        _view = 'Tất cả';
+        _generalResults = [];
+        _generalSearching = false;
+      });
+      return;
+    }
+
+    // Debounce local JLPT filtering slightly to keep typing smooth on mobile.
+    _localSearchTimer = Timer(const Duration(milliseconds: 140), () {
+      if (!mounted) return;
+      _invalidateLocalCache();
+      setState(() {
+        _view = 'Tất cả';
+      });
     });
-    if (value.trim().isEmpty) return;
 
     _generalSearchTimer = Timer(const Duration(milliseconds: 350), () async {
       if (!_generalLoaded && !_generalLoading) {
@@ -153,6 +180,8 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   Future<void> _triggerSearch() async {
     FocusScope.of(context).unfocus();
     _generalSearchTimer?.cancel();
+    _localSearchTimer?.cancel();
+    _invalidateLocalCache();
     setState(() => _view = 'Tất cả');
     if (_level == 'Phổ thông') {
       if (!_generalLoaded && !_generalLoading) {
@@ -201,6 +230,8 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         throw const FormatException('Dữ liệu tải về trống.');
       }
       _generalCsvCache = body;
+      _generalParsedCache = null;
+      _generalQueryCache.clear();
       if (!mounted) return;
       setState(() {
         _generalLoaded = true;
@@ -224,44 +255,36 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     }
   }
 
-  Future<void> _runGeneralSearch() async {
+  Future<List<DictionaryRecord>> _ensureGeneralIndex(int token) async {
+    final existing = _generalParsedCache;
+    if (existing != null) return existing;
     final csv = _generalCsvCache;
-    final query = _search.text.trim().toLowerCase();
-    final token = ++_generalSearchToken;
-    if (csv == null || query.isEmpty) {
-      if (mounted) {
-        setState(() {
-          _generalResults = [];
-          _generalSearching = false;
-        });
-      }
-      return;
-    }
-    if (mounted) {
-      setState(() => _generalSearching = true);
-    }
-    final found = <DictionaryRecord>[];
+    if (csv == null) return const [];
+
+    final parsed = <DictionaryRecord>[];
     final fields = <String>[];
     var field = StringBuffer();
     var quoted = false;
     var i = 0;
+
     void finishRow() {
       fields.add(field.toString());
       field = StringBuffer();
       if (fields.length >= 2) {
         final word = fields[0].trim();
         final meaning = fields[1].trim();
-        final record = <String, String>{
-          'level': 'Phổ thông',
-          'type': 'vocab',
-          'kanji': word,
-          'hiragana': '',
-          'romaji': '',
-          'meaning': meaning,
-          'example': '',
-        };
-        if (word.isNotEmpty && JapaneseSearchRanker.score(record, query) > 0) {
-          found.add(record);
+        if (word.isNotEmpty) {
+          parsed.add(
+            JapaneseSearchRanker.prepare(<String, String>{
+              'level': 'Phổ thông',
+              'type': 'vocab',
+              'kanji': word,
+              'hiragana': '',
+              'romaji': '',
+              'meaning': meaning,
+              'example': '',
+            }),
+          );
         }
       }
       fields.clear();
@@ -293,16 +316,68 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       i++;
       if (i % 50000 == 0) {
         await Future<void>.delayed(Duration.zero);
+        if (!mounted || token != _generalSearchToken) return const [];
+      }
+    }
+    if (i >= csv.length && (field.isNotEmpty || fields.isNotEmpty)) {
+      finishRow();
+    }
+    _generalParsedCache = parsed;
+    return parsed;
+  }
+
+  Future<void> _runGeneralSearch() async {
+    final csv = _generalCsvCache;
+    final query = _search.text.trim().toLowerCase();
+    final token = ++_generalSearchToken;
+    if (csv == null || query.isEmpty) {
+      if (mounted) {
+        setState(() {
+          _generalResults = [];
+          _generalSearching = false;
+        });
+      }
+      return;
+    }
+
+    final cached = _generalQueryCache[query];
+    if (cached != null) {
+      if (mounted) {
+        setState(() {
+          _generalResults = cached;
+          _generalSearching = false;
+        });
+      }
+      return;
+    }
+
+    if (mounted) {
+      setState(() => _generalSearching = true);
+    }
+
+    final index = await _ensureGeneralIndex(token);
+    if (!mounted || token != _generalSearchToken) return;
+
+    final found = <DictionaryRecord>[];
+    for (var i = 0; i < index.length; i++) {
+      final record = index[i];
+      if (JapaneseSearchRanker.score(record, query) > 0) {
+        found.add(record);
+      }
+      if (i > 0 && i % 8000 == 0) {
+        await Future<void>.delayed(Duration.zero);
         if (!mounted || token != _generalSearchToken) return;
       }
     }
-    if (i >= csv.length &&
-        (field.isNotEmpty || fields.isNotEmpty)) {
-      finishRow();
+
+    final ranked = JapaneseSearchRanker.rank(found, query).take(100).toList();
+    if (_generalQueryCache.length >= _maxQueryCacheEntries) {
+      _generalQueryCache.remove(_generalQueryCache.keys.first);
     }
+    _generalQueryCache[query] = ranked;
     if (!mounted || token != _generalSearchToken) return;
     setState(() {
-      _generalResults = JapaneseSearchRanker.rank(found, query).take(100).toList();
+      _generalResults = ranked;
       _generalSearching = false;
     });
   }
@@ -377,16 +452,24 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       return _generalResults;
     }
     final q = _search.text.trim();
-    final filtered = _indexedEntries.where((e) {
-      final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
-      final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
-      final queryOK = q.isEmpty || JapaneseSearchRanker.score(e, q) > 0;
-      final viewOK = _view != 'Yêu thích' || _favorites.contains(_id(e));
-      return levelOK && typeOK && queryOK && viewOK;
-    });
-    final localResults = q.isEmpty
-        ? filtered.take(300).toList()
-        : JapaneseSearchRanker.rank(filtered, q).take(300).toList();
+    final cacheKey = '$_level|$_type|$_view|$q|${_view == 'Yêu thích' ? _favorites.length : 0}';
+    List<DictionaryRecord> localResults;
+    if (_cachedLocalKey == cacheKey) {
+      localResults = _cachedLocalResults;
+    } else {
+      final filtered = _indexedEntries.where((e) {
+        final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
+        final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
+        final queryOK = q.isEmpty || JapaneseSearchRanker.score(e, q) > 0;
+        final viewOK = _view != 'Yêu thích' || _favorites.contains(_id(e));
+        return levelOK && typeOK && queryOK && viewOK;
+      });
+      localResults = q.isEmpty
+          ? filtered.take(300).toList()
+          : JapaneseSearchRanker.rank(filtered, q).take(300).toList();
+      _cachedLocalKey = cacheKey;
+      _cachedLocalResults = localResults;
+    }
 
     // In "Tất cả", combine local JLPT matches with the general dictionary.
     // Keep JLPT level/type filters and the existing "Phổ thông" view intact.

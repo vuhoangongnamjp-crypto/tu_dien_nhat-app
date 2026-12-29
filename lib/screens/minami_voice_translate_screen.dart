@@ -223,9 +223,10 @@ class MinamiVoiceTranslateScreen extends StatefulWidget {
 }
 
 class _MinamiVoiceTranslateScreenState
-    extends State<MinamiVoiceTranslateScreen> {
+    extends State<MinamiVoiceTranslateScreen> with WidgetsBindingObserver {
   static const _viLocale = 'vi-VN';
   static const _viSttLocale = 'vi_VN';
+  static const _maxTurns = 100;
 
   late final InterpreterSpeechController _speech;
   final TextEditingController _inputController = TextEditingController();
@@ -244,6 +245,7 @@ class _MinamiVoiceTranslateScreenState
   bool _speaking = false;
   bool _autoDetectDirection = true;
   bool _autoSpeak = true;
+  bool _speechNoticeDismissed = false;
 
   int _sessionToken = 0;
   String _lastProcessedUtterance = '';
@@ -258,13 +260,35 @@ class _MinamiVoiceTranslateScreenState
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _pair = widget.initialPair;
     _speech = widget.speechController ?? _DeviceSpeechController();
     _initSpeech();
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.detached) {
+      if (_listening || _speech.isListening) {
+        _speech.cancel();
+        if (mounted) {
+          setState(() {
+            _listening = false;
+            _activeMicLocale = null;
+          });
+        }
+      }
+      if (_speaking) {
+        _stopSpeakingSafely();
+      }
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _sessionToken++;
     _inputController.dispose();
     _historyScroll.dispose();
@@ -349,8 +373,10 @@ class _MinamiVoiceTranslateScreenState
       _speechAvailable = available;
       if (available) {
         _speechNotice = null;
+        _speechNoticeDismissed = false;
         _status = 'Chọn nút micro của người nói để bắt đầu hội thoại 2 chiều.';
       } else {
+        _speechNoticeDismissed = false;
         _speechNotice = kIsWeb
             ? 'Trình duyệt hiện tại chưa hỗ trợ micro/STT (Web Speech API), chưa cấp quyền micro hoặc trang chưa chạy qua HTTPS. Bạn vẫn có thể nhập văn bản bên dưới để dịch và nghe TTS.'
             : 'Thiết bị chưa hỗ trợ nhận diện giọng nói hoặc chưa cấp quyền micro. Bạn vẫn có thể nhập văn bản bên dưới để dịch và nghe đọc.';
@@ -640,18 +666,22 @@ class _MinamiVoiceTranslateScreenState
       setState(() {
         _translating = false;
         _turns.insert(0, turn);
+        if (_turns.length > _maxTurns) {
+          _turns.removeRange(_maxTurns, _turns.length);
+        }
         _status = result.usedFallback
             ? 'Đã dịch qua nguồn dự phòng. Sẵn sàng cho lượt nói tiếp theo.'
             : 'Dịch hoàn tất. Sẵn sàng cho lượt nói tiếp theo.';
       });
 
-      if (_historyScroll.hasClients) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_historyScroll.hasClients) return;
         _historyScroll.animateTo(
           0,
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOut,
         );
-      }
+      });
 
       if (_autoSpeak) {
         await _speakSafely(
@@ -703,8 +733,12 @@ class _MinamiVoiceTranslateScreenState
     final viListening = _listening && _activeMicLocale == _viLocale;
     final partnerListening =
         _listening && _activeMicLocale == _pair.partnerLocale;
+    final media = MediaQuery.of(context);
+    final isKeyboardOpen = media.viewInsets.bottom > 100;
+    final isCompactMobile = media.size.width < 480;
 
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       backgroundColor: const Color(0xFFFAF8F6),
       appBar: AppBar(
         leading: Navigator.canPop(context)
@@ -741,7 +775,12 @@ class _MinamiVoiceTranslateScreenState
             // Top controls: quick pair switch & toggles
             Container(
               color: Colors.white,
-              padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+              padding: EdgeInsets.fromLTRB(
+                isCompactMobile ? 10 : 14,
+                isKeyboardOpen ? 6 : (isCompactMobile ? 8 : 12),
+                isCompactMobile ? 10 : 14,
+                isKeyboardOpen ? 6 : (isCompactMobile ? 8 : 10),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -766,6 +805,7 @@ class _MinamiVoiceTranslateScreenState
                       ),
                     ],
                   ),
+                  if (!isKeyboardOpen) ...[
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -820,9 +860,26 @@ class _MinamiVoiceTranslateScreenState
                         ),
                         onPressed: _swapManualDirection,
                       ),
+                      if (_speechNotice != null && _speechNoticeDismissed)
+                        ActionChip(
+                          avatar: const Icon(
+                            Icons.mic_off_rounded,
+                            size: 15,
+                            color: Color(0xFF9A3412),
+                          ),
+                          label: const Text(
+                            'Hướng dẫn micro',
+                            style: TextStyle(fontSize: 12),
+                          ),
+                          onPressed: () =>
+                              setState(() => _speechNoticeDismissed = false),
+                        ),
                     ],
                   ),
-                  if (_speechNotice != null) ...[
+                  ],
+                  if (_speechNotice != null &&
+                      !_speechNoticeDismissed &&
+                      !isKeyboardOpen) ...[
                     const SizedBox(height: 8),
                     Container(
                       padding: const EdgeInsets.all(10),
@@ -855,6 +912,13 @@ class _MinamiVoiceTranslateScreenState
                               onPressed: () => _initSpeech(userTriggered: true),
                               child: const Text('Thử lại'),
                             ),
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            tooltip: 'Thu gọn hướng dẫn micro',
+                            icon: const Icon(Icons.close, size: 18),
+                            onPressed: () =>
+                                setState(() => _speechNoticeDismissed = true),
+                          ),
                         ],
                       ),
                     ),
@@ -1157,7 +1221,7 @@ class _MinamiVoiceTranslateScreenState
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
+                  SizedBox(height: isKeyboardOpen ? 6 : 10),
                   Row(
                     children: [
                       Expanded(
@@ -1167,6 +1231,7 @@ class _MinamiVoiceTranslateScreenState
                           label: viListening ? 'Đang nghe Việt…' : 'Nói tiếng Việt',
                           sublabel: '→ ${_pair.partnerShortLabel}',
                           active: viListening,
+                          compact: isKeyboardOpen,
                           enabled: !_translating && !_facebookEmbeddedBrowser,
                           color: const Color(0xFF963D43),
                           onPressed: () => _toggleMic(_viLocale),
@@ -1182,6 +1247,7 @@ class _MinamiVoiceTranslateScreenState
                               : 'Nói ${_pair.partnerLabel}',
                           sublabel: '→ Việt',
                           active: partnerListening,
+                          compact: isKeyboardOpen,
                           enabled: !_translating,
                           color: _pair == VoiceInterpreterPair.viJa
                               ? const Color(0xFF592D35)
@@ -1261,6 +1327,7 @@ class _MicButton extends StatelessWidget {
   final String label;
   final String sublabel;
   final bool active;
+  final bool compact;
   final bool enabled;
   final Color color;
   final VoidCallback onPressed;
@@ -1271,6 +1338,7 @@ class _MicButton extends StatelessWidget {
     required this.label,
     required this.sublabel,
     required this.active,
+    this.compact = false,
     required this.enabled,
     required this.color,
     required this.onPressed,
@@ -1284,7 +1352,11 @@ class _MicButton extends StatelessWidget {
       style: FilledButton.styleFrom(
         backgroundColor: bg,
         foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+        minimumSize: Size(0, compact ? 44 : 52),
+        padding: EdgeInsets.symmetric(
+          vertical: compact ? 8 : 12,
+          horizontal: 10,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
         ),

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' show PlatformDispatcher;
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:ruby_text/ruby_text.dart';
 import 'bilingual_dictionary_widget.dart';
+import 'screens/bjt_screen.dart';
 import 'screens/dokkai_screen.dart';
 import 'screens/minami_dictionary_screen.dart';
 import 'screens/chinese_vietnamese_reader_screen.dart';
@@ -242,6 +244,18 @@ class JapaneseDictionaryApp extends StatelessWidget {
               settings: settings,
               builder: (_) => const JapaneseSocialHub(),
             );
+          case '/bjt':
+          case '/luyen-thi-bjt':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const BjtScreen(),
+            );
+          case '/dokkai':
+            final level = (query['level'] ?? 'N3').toUpperCase();
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => DokkaiScreen(level: level),
+            );
           case '/studio-3d':
             return MaterialPageRoute(
               settings: settings,
@@ -298,6 +312,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   final TextEditingController _quickDictionaryController =
       TextEditingController();
+  Timer? _searchDebounce;
 
   List<WordItem> _allWords = [];
   List<WordItem> _foundWords = [];
@@ -428,6 +443,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _searchController.dispose();
     _quickDictionaryController.dispose();
     TtsReader.stop();
@@ -1884,6 +1900,79 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                   ),
                                 ),
                               ),
+                              SizedBox(
+                                width: cardWidth,
+                                child: Card(
+                                  margin: EdgeInsets.zero,
+                                  clipBehavior: Clip.antiAlias,
+                                  child: InkWell(
+                                    onTap: () {
+                                      TtsReader.stop();
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) => const BjtScreen(),
+                                        ),
+                                      );
+                                    },
+                                    child: Ink(
+                                      decoration: const BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: [
+                                            Color(0xFF284B63),
+                                            Color(0xFF3C6E71),
+                                          ],
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                        ),
+                                      ),
+                                      child: const Padding(
+                                        padding: EdgeInsets.all(16),
+                                        child: Row(
+                                          children: [
+                                            Icon(
+                                              Icons.business_center_rounded,
+                                              color: Colors.white,
+                                              size: 38,
+                                            ),
+                                            SizedBox(width: 12),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    'LUYỆN THI BJT',
+                                                    style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      fontSize: 16,
+                                                    ),
+                                                  ),
+                                                  SizedBox(height: 4),
+                                                  Text(
+                                                    'Tiếng Nhật thương mại trích nguồn rõ & gắn nhãn mục chưa đối chiếu',
+                                                    style: TextStyle(
+                                                      color: Colors.white,
+                                                      fontSize: 12.5,
+                                                      height: 1.35,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            Icon(
+                                              Icons.arrow_forward_ios,
+                                              color: Colors.white,
+                                              size: 16,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ],
                           );
                         },
@@ -1891,9 +1980,19 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                       const SizedBox(height: 10),
                       TextField(
                         controller: _searchController,
-                        onChanged: (_) {
+                        onChanged: (value) {
+                          _searchDebounce?.cancel();
                           TtsReader.stop();
-                          _applyFilters();
+                          if (value.trim().isEmpty) {
+                            _applyFilters();
+                            return;
+                          }
+                          _searchDebounce = Timer(
+                            const Duration(milliseconds: 180),
+                            () {
+                              if (mounted) _applyFilters();
+                            },
+                          );
                         },
                         decoration: InputDecoration(
                           hintText:
@@ -1907,6 +2006,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           suffixIcon: IconButton(
                             icon: const Icon(Icons.clear),
                             onPressed: () {
+                              _searchDebounce?.cancel();
                               TtsReader.stop();
                               _searchController.clear();
                               _applyFilters();

@@ -2,29 +2,41 @@
 class JapaneseSearchRanker {
   JapaneseSearchRanker._();
 
+  static const Map<String, String> _viReplacements = <String, String>{
+    'á':'a','à':'a','ả':'a','ã':'a','ạ':'a','ă':'a','ắ':'a','ằ':'a','ẳ':'a','ẵ':'a','ặ':'a','â':'a','ấ':'a','ầ':'a','ẩ':'a','ẫ':'a','ậ':'a',
+    'é':'e','è':'e','ẻ':'e','ẽ':'e','ẹ':'e','ê':'e','ế':'e','ề':'e','ể':'e','ễ':'e','ệ':'e',
+    'í':'i','ì':'i','ỉ':'i','ĩ':'i','ị':'i',
+    'ó':'o','ò':'o','ỏ':'o','õ':'o','ọ':'o','ô':'o','ố':'o','ồ':'o','ổ':'o','ỗ':'o','ộ':'o','ơ':'o','ớ':'o','ờ':'o','ở':'o','ỡ':'o','ợ':'o',
+    'ú':'u','ù':'u','ủ':'u','ũ':'u','ụ':'u','ư':'u','ứ':'u','ừ':'u','ử':'u','ữ':'u','ự':'u',
+    'ý':'y','ỳ':'y','ỷ':'y','ỹ':'y','ỵ':'y','đ':'d',
+  };
+
+  static const Map<String, String> _macrons = <String, String>{
+    'ā':'a','ī':'i','ū':'u','ē':'e','ō':'o','â':'a','î':'i','û':'u','ê':'e','ô':'o',
+  };
+
+  static final RegExp _nonAlnumSpace = RegExp(r'[^a-z0-9]+');
+  static final RegExp _multiSpace = RegExp(r'\s+');
+  static final RegExp _romajiNonAlnum = RegExp(r'[^a-z0-9]');
+
   static String normalizeVietnamese(String input) {
-    const replacements = <String, String>{
-      'á':'a','à':'a','ả':'a','ã':'a','ạ':'a','ă':'a','ắ':'a','ằ':'a','ẳ':'a','ẵ':'a','ặ':'a','â':'a','ấ':'a','ầ':'a','ẩ':'a','ẫ':'a','ậ':'a',
-      'é':'e','è':'e','ẻ':'e','ẽ':'e','ẹ':'e','ê':'e','ế':'e','ề':'e','ể':'e','ễ':'e','ệ':'e',
-      'í':'i','ì':'i','ỉ':'i','ĩ':'i','ị':'i',
-      'ó':'o','ò':'o','ỏ':'o','õ':'o','ọ':'o','ô':'o','ố':'o','ồ':'o','ổ':'o','ỗ':'o','ộ':'o','ơ':'o','ớ':'o','ờ':'o','ở':'o','ỡ':'o','ợ':'o',
-      'ú':'u','ù':'u','ủ':'u','ũ':'u','ụ':'u','ư':'u','ứ':'u','ừ':'u','ử':'u','ữ':'u','ự':'u',
-      'ý':'y','ỳ':'y','ỷ':'y','ỹ':'y','ỵ':'y','đ':'d',
-    };
     final lower = input.toLowerCase();
     final out = StringBuffer();
     for (final rune in lower.runes) {
       final char = String.fromCharCode(rune);
-      out.write(replacements[char] ?? char);
+      out.write(_viReplacements[char] ?? char);
     }
-    return out.toString().replaceAll(RegExp(r'[^a-z0-9]+'), ' ').trim().replaceAll(RegExp(r'\\s+'), ' ');
+    return out
+        .toString()
+        .replaceAll(_nonAlnumSpace, ' ')
+        .trim()
+        .replaceAll(_multiSpace, ' ');
   }
 
   static String normalizeRomaji(String input) {
     var value = input.toLowerCase().trim();
-    const macrons = <String, String>{'ā':'a','ī':'i','ū':'u','ē':'e','ō':'o','â':'a','î':'i','û':'u','ê':'e','ô':'o'};
-    macrons.forEach((k, v) => value = value.replaceAll(k, v));
-    return value.replaceAll(RegExp(r'[^a-z0-9]'), '');
+    _macrons.forEach((k, v) => value = value.replaceAll(k, v));
+    return value.replaceAll(_romajiNonAlnum, '');
   }
 
   static String kanaToRomaji(String input) {
@@ -76,6 +88,7 @@ class JapaneseSearchRanker {
     final kana = (entry['hiragana'] ?? '').trim();
     final romaji = kanaToRomaji(kana);
     final meaning = (entry['meaningVi'] ?? entry['meaning'] ?? '').trim();
+    final example = (entry['example'] ?? '').trim();
     copy['kanjiNorm'] = (entry['kanji'] ?? '').trim().toLowerCase();
     copy['kanaNorm'] = kana.toLowerCase();
     copy['romajiNorm'] = romaji;
@@ -83,6 +96,7 @@ class JapaneseSearchRanker {
     copy['tokenLen'] = romaji.length.toString();
     copy['meaningVi'] = meaning;
     copy['meaningViPlain'] = normalizeVietnamese(meaning);
+    copy['examplePlain'] = example.isEmpty ? '' : normalizeVietnamese(example);
     return copy;
   }
 
@@ -102,7 +116,8 @@ class JapaneseSearchRanker {
     final meaningPlain = entry['meaningViPlain'] ?? normalizeVietnamese(meaning);
     final qPlain = normalizeVietnamese(query);
     final example = (entry['example'] ?? '').toLowerCase();
-    final examplePlain = normalizeVietnamese(example);
+    final examplePlain = entry['examplePlain'] ??
+        (example.isEmpty ? '' : normalizeVietnamese(example));
 
     if (query == kanji || query == kana || qKana == kanaPlain) return 1000;
     if (qRomaji.isNotEmpty && qRomaji == romaji) return 900;

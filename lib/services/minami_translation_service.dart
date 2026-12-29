@@ -31,10 +31,24 @@ class MinamiTranslationException implements Exception {
 /// Errors are classified into clear Vietnamese messages for timeout, HTTP
 /// status (e.g. 429 rate-limit), CORS/network failures, and invalid responses.
 class MinamiTranslationService {
+  static const int _maxCacheEntries = 200;
   static final Map<String, String> _cache = {};
+  static final Map<String, Future<MinamiTranslationResult>> _inFlight = {};
 
   @visibleForTesting
-  static void clearCacheForTesting() => _cache.clear();
+  static void clearCacheForTesting() {
+    _cache.clear();
+    _inFlight.clear();
+  }
+
+  static void _putCache(String key, String value) {
+    // Refresh key order for simple LRU eviction.
+    _cache.remove(key);
+    _cache[key] = value;
+    while (_cache.length > _maxCacheEntries) {
+      _cache.remove(_cache.keys.first);
+    }
+  }
 
   static String normalizeLangCode(String code) {
     final lower = code.trim().toLowerCase().replaceAll('_', '-');
@@ -73,7 +87,7 @@ class MinamiTranslationService {
     required String from,
     required String to,
     http.Client? client,
-    Duration timeout = const Duration(seconds: 12),
+    Duration timeout = const Duration(seconds: 8),
     bool useCache = true,
   }) async {
     final value = text.trim();
@@ -89,12 +103,51 @@ class MinamiTranslationService {
 
     final cacheKey = '$sl>$tl:$value';
     if (useCache && _cache.containsKey(cacheKey)) {
+      final cached = _cache[cacheKey]!;
+      _putCache(cacheKey, cached);
       return MinamiTranslationResult(
-        text: _cache[cacheKey]!,
+        text: cached,
         provider: 'cache',
       );
     }
 
+    // Deduplicate identical concurrent calls (only when using the shared path).
+    final canDedupe = useCache && client == null;
+    if (canDedupe) {
+      final existing = _inFlight[cacheKey];
+      if (existing != null) return existing;
+    }
+
+    final future = _executeTranslate(
+      value: value,
+      sl: sl,
+      tl: tl,
+      cacheKey: cacheKey,
+      client: client,
+      timeout: timeout,
+      useCache: useCache,
+    );
+
+    if (canDedupe) {
+      _inFlight[cacheKey] = future;
+      try {
+        return await future;
+      } finally {
+        _inFlight.remove(cacheKey);
+      }
+    }
+    return future;
+  }
+
+  static Future<MinamiTranslationResult> _executeTranslate({
+    required String value,
+    required String sl,
+    required String tl,
+    required String cacheKey,
+    required http.Client? client,
+    required Duration timeout,
+    required bool useCache,
+  }) async {
     final httpClient = client ?? http.Client();
     final ownsClient = client == null;
     String primaryError;
@@ -109,7 +162,7 @@ class MinamiTranslationService {
           timeout,
         );
         if (primary.isNotEmpty) {
-          if (useCache) _cache[cacheKey] = primary;
+          if (useCache) _putCache(cacheKey, primary);
           return MinamiTranslationResult(text: primary, provider: 'google');
         }
         primaryError = 'Dịch vụ dịch chính trả về nội dung trống.';
@@ -132,7 +185,7 @@ class MinamiTranslationService {
           timeout,
         );
         if (fallback.isNotEmpty) {
-          if (useCache) _cache[cacheKey] = fallback;
+          if (useCache) _putCache(cacheKey, fallback);
           return MinamiTranslationResult(
             text: fallback,
             provider: 'mymemory',

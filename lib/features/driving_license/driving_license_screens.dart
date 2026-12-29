@@ -128,6 +128,7 @@ class _DrivingLicenseExamScreenState extends State<DrivingLicenseExamScreen>{
       final domain=qs.map((q)=>DrivingExamQuestion(id:q.id,category:q.category,status:q.status,correctAnswer:q.correctAnswer,effectiveFrom:q.lawEffectiveFrom,effectiveTo:q.lawEffectiveTo)).toList();
       final result=const DrivingExamEngine().score(domain,answers);
       await widget.storage.saveHistory(DrivingExamHistoryRecord(id:'exam-${DateTime.now().microsecondsSinceEpoch}',category:widget.category,questionIds:qs.map((q)=>q.id).toList(),responses:Map.of(answers),correctCount:result.correctCount,total:result.total,completedAt:DateTime.now().toUtc()));
+      await widget.storage.saveBestScore(widget.category, result.scorePercent.round());
       for(final a in result.answers){await widget.storage.recordAnswer(a.questionId,correct:a.correct);}
       if(!mounted)return;
       Navigator.pushReplacement(context,MaterialPageRoute(builder:(_)=>DrivingLicenseResultScreen(questions:qs,answers:Map.of(answers),result:result)));
@@ -197,17 +198,21 @@ class DrivingLicenseProgressScreen extends StatefulWidget{
   @override State<DrivingLicenseProgressScreen> createState()=>_DrivingLicenseProgressScreenState();
 }
 class _DrivingLicenseProgressScreenState extends State<DrivingLicenseProgressScreen>{
-  late Future<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>)> data;
+  late Future<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>,Map<String,int>)> data;
   @override void initState(){super.initState();data=load();}
-  Future<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>)> load()async{await widget.storage.migrate();return(await widget.storage.readHistory(),await widget.storage.readWrongQuestions());}
+  Future<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>,Map<String,int>)> load()async{await widget.storage.migrate();return(await widget.storage.readHistory(),await widget.storage.readWrongQuestions(),await widget.storage.readBestScores());}
   @override Widget build(BuildContext context)=>Scaffold(
     backgroundColor:_paper,appBar:AppBar(backgroundColor:_paper,title:const Text('Tiến độ học tập')),
-    body:FutureBuilder<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>)>(future:data,builder:(context,s){
+    body:FutureBuilder<(List<DrivingExamHistoryRecord>,List<DrivingWrongQuestionRecord>,Map<String,int>)>(future:data,builder:(context,s){
       if(s.hasError)return _message('Không đọc được lịch sử.');
       if(!s.hasData)return const Center(child:CircularProgressIndicator(color:_wine));
-      final history=s.data!.$1.reversed.toList();final wrong=s.data!.$2.where((r)=>r.status=='active').toList();
+      final history=s.data!.$1.reversed.toList();final wrong=s.data!.$2.where((r)=>r.status=='active').toList();final best=s.data!.$3;
       return ListView(padding:const EdgeInsets.all(16),children:[
         Row(children:[Expanded(child:_stat('Lượt luyện tập','${history.length}',Icons.assignment_turned_in)),const SizedBox(width:8),Expanded(child:_stat('Câu cần ôn','${wrong.length}',Icons.replay))]),
+        if(best.isNotEmpty) ...[
+          const SizedBox(height:18),_section('ĐIỂM CAO NHẤT'),
+          ...best.entries.map((entry)=>Card(elevation:0,child:ListTile(title:Text(_types[entry.key] ?? entry.key),trailing:Text('${entry.value}%',style:const TextStyle(color:_wine,fontWeight:FontWeight.w900,fontSize:18))))),
+        ],
         const SizedBox(height:18),_section('CÂU HỎI CẦN ÔN LẠI'),
         if(wrong.isEmpty)const Text('Chưa có câu sai cần ôn.'),
         ...wrong.map((r)=>Card(elevation:0,child:ListTile(title:Text('Mã câu: ${r.questionId}'),subtitle:Text('Sai ${r.wrongCount} lần'),trailing:TextButton(onPressed:()async{await widget.storage.closeWrongQuestion(r.questionId);setState(()=>data=load());},child:const Text('Đã ôn'))))),

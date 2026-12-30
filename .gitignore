@@ -50,3 +50,11 @@ app.*.map.json
 *.pdf
 *.docx
 *.py
+!backend/minami_3d_api/*.py
+!tests/test_minami_3d_api.py
+
+# Environment secrets (keep .env.example tracked)
+.env
+**/.env
+!.env.example
+!**/.env.example

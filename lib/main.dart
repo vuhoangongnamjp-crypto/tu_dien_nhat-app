@@ -256,6 +256,7 @@ class JapaneseDictionaryApp extends StatelessWidget {
               settings: settings,
               builder: (_) => DokkaiScreen(level: level),
             );
+          case '/3d-studio':
           case '/studio-3d':
             return MaterialPageRoute(
               settings: settings,

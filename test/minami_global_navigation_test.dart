@@ -131,6 +131,12 @@ void main() {
     );
     expect(
       MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/3d-studio'),
+      ),
+      1,
+    );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
         Uri.parse('https://tudien.nhatnguminami.online/?tab=4'),
       ),
       4,

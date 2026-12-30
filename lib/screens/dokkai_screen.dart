@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/dokkai_clean_item.dart';
 import '../services/dokkai_loader.dart';
+import 'minami_japanese_four_skills_screen.dart';
 
 class DokkaiScreen extends StatefulWidget {
   const DokkaiScreen({super.key, this.level = 'N3'});
@@ -210,6 +211,24 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                     Text(
                       'Bài ${current.id} — ${current.title}',
                       style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 10),
+                    Card(
+                      elevation: 0,
+                      child: ListTile(
+                        leading: const Icon(Icons.record_voice_over_rounded),
+                        title: const Text('Luyện đủ 4 kỹ năng từ bài đọc'),
+                        subtitle: Text('${widget.level} · Nghe – Nói – Đọc – Viết'),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+                          builder: (_) => MinamiJapaneseFourSkillsScreen(
+                            level: widget.level,
+                            title: current.title,
+                            passage: current.passageJp,
+                            translation: current.translationVi,
+                          ),
+                        )),
+                      ),
                     ),
                     const SizedBox(height: 12),
                     Card(

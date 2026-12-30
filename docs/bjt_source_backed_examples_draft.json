@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Non-runtime source audit draft. This file is not production curriculum data and is not bundled by pubspec.yaml.",
+  "status": {
+    "verified": false,
+    "needs_review": true
+  },
+  "policy": "Only short items explicitly evidenced on the cited official BJT sample pages are listed. Vietnamese translations are draft translations. This evidence does not independently verify pronunciation, complete dictionary meaning, or suitability for a lesson.",
+  "sources": {
+    "bjt-official-listening": {
+      "title": "BJT Sample Questions Part 1 — Listening Comprehension",
+      "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample01/",
+      "evidence": "Official sample: 名刺交換, 取引先, and explanations of business honorific usage.",
+      "locations": [
+        "Q1 lines 69–85",
+        "Q3 lines 116–136",
+        "Q4 lines 141–161"
+      ]
+    },
+    "bjt-official-listening-reading": {
+      "title": "BJT Sample Questions Part 2 — Listening and Reading Comprehension",
+      "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample02/",
+      "evidence": "Official sample: email forwarding, complaints/quality management, estimates and payment conditions.",
+      "locations": [
+        "Q1 lines 69–87",
+        "Q6 lines 182–202",
+        "Q7 lines 203–220"
+      ]
+    },
+    "bjt-official-reading": {
+      "title": "BJT Sample Questions Part 3 — Reading Comprehension",
+      "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample03/",
+      "evidence": "Official sample: vocabulary/grammar in context and delivery deadline.",
+      "locations": [
+        "Q1 lines 66–88"
+      ]
+    }
+  },
+  "totals": {
+    "lessons": 12,
+    "sourceBackedVocabularyEntries": 11,
+    "vocabularyEntriesStillWithoutDirectEvidence": 229,
+    "grammarItemsStillWithoutDirectEvidence": 36
+  },
+  "lessons": [
+    {
+      "lesson_id": "bjt-01",
+      "title": "Chào hỏi và giới thiệu trong công ty",
+      "vocabulary": [
+        {
+          "word": "名刺",
+          "example_ja": "ふたりの人が、名刺交換をしています。",
+          "example_vi": "Hai người đang trao đổi danh thiếp.",
+          "source": {
+            "source_id": "bjt-official-listening",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample01/",
+            "title": "BJT Sample Questions Part 1 — Listening Comprehension",
+            "location": "Q1 lines 69–85"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Đoạn ví dụ được trích ngắn từ trang mẫu BJT chính thức; bản dịch tiếng Việt là bản nháp MINAMI, cần người có chuyên môn rà soát."
+        },
+        {
+          "word": "取引先",
+          "example_ja": "取引先の社長にはじめて面会している場面です。",
+          "example_vi": "Đây là tình huống lần đầu gặp giám đốc của đối tác.",
+          "source": {
+            "source_id": "bjt-official-listening",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample01/",
+            "title": "BJT Sample Questions Part 1 — Listening Comprehension",
+            "location": "Q3 lines 116–136"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Đoạn ví dụ được trích ngắn từ trang mẫu BJT chính thức; bản dịch tiếng Việt là bản nháp MINAMI, cần người có chuyên môn rà soát."
+        }
+      ],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 18
+    },
+    {
+      "lesson_id": "bjt-02",
+      "title": "Trao đổi điện thoại và chuyển máy",
+      "vocabulary": [
+        {
+          "word": "転送",
+          "example_ja": "メールを自分の携帯電話に転送する",
+          "example_vi": "Chuyển tiếp email sang điện thoại di động của mình.",
+          "source": {
+            "source_id": "bjt-official-listening-reading",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample02/",
+            "title": "BJT Sample Questions Part 2 — Listening and Reading Comprehension",
+            "location": "Q6 lines 196–202"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Đoạn ví dụ được trích ngắn từ trang mẫu BJT chính thức; bản dịch tiếng Việt là bản nháp MINAMI, cần người có chuyên môn rà soát."
+        }
+      ],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 19
+    },
+    {
+      "lesson_id": "bjt-03",
+      "title": "Lịch làm việc và hẹn gặp",
+      "vocabulary": [],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 20
+    },
+    {
+      "lesson_id": "bjt-04",
+      "title": "Email công việc và phản hồi",
+      "vocabulary": [
+        {
+          "word": "転送",
+          "example_ja": "メールを自分の携帯電話に転送する",
+          "example_vi": "Chuyển tiếp email sang điện thoại di động của mình.",
+          "source": {
+            "source_id": "bjt-official-listening-reading",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample02/",
+            "title": "BJT Sample Questions Part 2 — Listening and Reading Comprehension",
+            "location": "Q6 lines 196–202"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Từ này cũng xuất hiện ở bjt-02; giữ cả hai vị trí học, không khử trùng lặp liên bài."
+        }
+      ],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 19
+    },
+    {
+      "lesson_id": "bjt-05",
+      "title": "Báo cáo tiến độ và xin chỉ thị",
+      "vocabulary": [
+        {
+          "word": "納期",
+          "example_ja": "納期に間に合いそうだよ。",
+          "example_vi": "Có vẻ sẽ kịp thời hạn giao hàng.",
+          "source": {
+            "source_id": "bjt-official-reading",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample03/",
+            "title": "BJT Sample Questions Part 3 — Reading Comprehension",
+            "location": "Q1 lines 68–88"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Đoạn ví dụ được trích ngắn từ trang mẫu BJT chính thức; bản dịch tiếng Việt là bản nháp MINAMI, cần người có chuyên môn rà soát."
+        }
+      ],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 19
+    },
+    {
+      "lesson_id": "bjt-06",
+      "title": "Họp nhóm và phát biểu ý kiến",
+      "vocabulary": [],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 20
+    },
+    {
+      "lesson_id": "bjt-07",
+      "title": "Nhờ vả, đề nghị và xin phép",
+      "vocabulary": [],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 20
+    },
+    {
+      "lesson_id": "bjt-08",
+      "title": "Tiếp khách và xử lý phàn nàn",
+      "vocabulary": [
+        {
+          "word": "クレーム",
+          "example_ja": "クレーム処理について",
+          "example_vi": "Về việc xử lý khiếu nại.",
+          "source": {
+            "source_id": "bjt-official-listening-reading",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample02/",
+            "title": "BJT Sample Questions Part 2 — Listening and Reading Comprehension",
+            "location": "Q1 lines 80–87"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Đoạn ví dụ được trích ngắn từ trang mẫu BJT chính thức; bản dịch tiếng Việt là bản nháp MINAMI, cần người có chuyên môn rà soát."
+        },
+        {
+          "word": "品質",
+          "example_ja": "品質管理が徹底してなかったのかなあ",
+          "example_vi": "Không biết có phải việc quản lý chất lượng chưa được thực hiện triệt để không.",
+          "source": {
+            "source_id": "bjt-official-listening-reading",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample02/",
+            "title": "BJT Sample Questions Part 2 — Listening and Reading Comprehension",
+            "location": "Q1 lines 85–87"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Đoạn ví dụ được trích ngắn từ trang mẫu BJT chính thức; bản dịch tiếng Việt là bản nháp MINAMI, cần người có chuyên môn rà soát."
+        }
+      ],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 18
+    },
+    {
+      "lesson_id": "bjt-09",
+      "title": "Bán hàng và đàm phán với đối tác",
+      "vocabulary": [
+        {
+          "word": "見積書",
+          "example_ja": "見積書のどの項目を変更しますか。",
+          "example_vi": "Mục nào trong báo giá sẽ được thay đổi?",
+          "source": {
+            "source_id": "bjt-official-listening-reading",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample02/",
+            "title": "BJT Sample Questions Part 2 — Listening and Reading Comprehension",
+            "location": "Q7 lines 203–220"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Đoạn ví dụ được trích ngắn từ trang mẫu BJT chính thức; bản dịch tiếng Việt là bản nháp MINAMI, cần người có chuyên môn rà soát."
+        },
+        {
+          "word": "価格",
+          "example_ja": "販売価格は他社に比べて安く",
+          "example_vi": "Giá bán thấp hơn so với các công ty khác.",
+          "source": {
+            "source_id": "bjt-official-listening",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample01/",
+            "title": "BJT Sample Questions Part 1 — Listening Comprehension",
+            "location": "Q7 lines 219–236"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Đoạn ví dụ được trích ngắn từ trang mẫu BJT chính thức; bản dịch tiếng Việt là bản nháp MINAMI, cần người có chuyên môn rà soát."
+        },
+        {
+          "word": "契約",
+          "example_ja": "契約時の支払割合を軽減する",
+          "example_vi": "Giảm tỷ lệ thanh toán tại thời điểm ký hợp đồng.",
+          "source": {
+            "source_id": "bjt-official-listening-reading",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample02/",
+            "title": "BJT Sample Questions Part 2 — Listening and Reading Comprehension",
+            "location": "Q7 lines 218–220"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Đoạn ví dụ được trích ngắn từ trang mẫu BJT chính thức; bản dịch tiếng Việt là bản nháp MINAMI, cần người có chuyên môn rà soát."
+        },
+        {
+          "word": "条件",
+          "example_ja": "条件のところが問題になりまして",
+          "example_vi": "Vấn đề nằm ở phần điều kiện.",
+          "source": {
+            "source_id": "bjt-official-listening-reading",
+            "url": "https://www.kanken.or.jp/bjt/about/level_sample/sample02/",
+            "title": "BJT Sample Questions Part 2 — Listening and Reading Comprehension",
+            "location": "Q7 lines 215–220"
+          },
+          "translation_status": "draft_translation",
+          "reading_status": "needs_independent_dictionary_check",
+          "meaning_status": "needs_independent_dictionary_check",
+          "verified": false,
+          "needs_review": true,
+          "review_note": "Đoạn ví dụ được trích ngắn từ trang mẫu BJT chính thức; bản dịch tiếng Việt là bản nháp MINAMI, cần người có chuyên môn rà soát."
+        }
+      ],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 16
+    },
+    {
+      "lesson_id": "bjt-10",
+      "title": "Đơn hàng, giao hàng và thanh toán",
+      "vocabulary": [],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 20
+    },
+    {
+      "lesson_id": "bjt-11",
+      "title": "Xử lý sự cố và điều chỉnh kế hoạch",
+      "vocabulary": [],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 20
+    },
+    {
+      "lesson_id": "bjt-12",
+      "title": "Nhân sự, tuyển dụng và đánh giá",
+      "vocabulary": [],
+      "grammar_source_backed": [],
+      "grammar_pending_count": 3,
+      "remaining_vocabulary_count": 20
+    }
+  ],
+  "exclusions": [
+    "Do not mark any entry verified from a sample-page occurrence alone.",
+    "Do not treat official BJT sample pages as a comprehensive dictionary or grammar reference.",
+    "Do not remove cross-lesson repeated vocabulary; the eight repeated terms are retained for pedagogical review."
+  ]
+}

@@ -11,28 +11,27 @@ import 'package:tu_dien_nhat/screens/minami_3d_studio_screen.dart';
 
 void main() {
   testWidgets(
-      '3D studio shows human figure upload slots, shooting guide, options and disables generate without primary photo',
+      '3D studio shows one-photo upload, Facebook contact and disables generate without photo',
       (tester) async {
     await tester.pumpWidget(
       const MaterialApp(home: Minami3DStudioScreen()),
     );
 
     expect(find.text('MINAMI 3D STUDIO'), findsOneWidget);
-    expect(find.text('1. Tải ảnh mẫu figure người thật'), findsOneWidget);
-    expect(find.text('Ảnh chính (bắt buộc)'), findsOneWidget);
-    expect(find.text('Ảnh phụ (tùy chọn)'), findsOneWidget);
-    expect(find.text('Nghiêng 45°'), findsOneWidget);
-    expect(find.text('Sau lưng'), findsOneWidget);
+    expect(find.text('1. Tải một ảnh mẫu duy nhất'), findsOneWidget);
+    expect(find.text('Một ảnh duy nhất (bắt buộc)'), findsOneWidget);
+    expect(find.textContaining('ảnh cưới'), findsWidgets);
+    expect(find.text('Ảnh phụ (tùy chọn)'), findsNothing);
+    expect(find.text('Zalo'), findsNothing);
 
     await tester.scrollUntilVisible(
       find.text('Hướng dẫn chụp để giống người thật nhất'),
       250,
       scrollable: find.byType(Scrollable).first,
     );
-    expect(find.textContaining('Chụp chính diện, ngang tầm mắt'), findsOneWidget);
+    expect(find.textContaining('Một ảnh rõ nét'), findsOneWidget);
     expect(find.textContaining('Ánh sáng đều, nền đơn giản'), findsOneWidget);
-    expect(find.textContaining('Không đeo kính râm/mũ'), findsOneWidget);
-    expect(find.textContaining('tóc không che mặt'), findsOneWidget);
+    expect(find.textContaining('Không đeo kính râm'), findsOneWidget);
     expect(find.textContaining('duyệt dáng tổng thể'), findsOneWidget);
     expect(find.textContaining('trước khi in resin'), findsOneWidget);
 
@@ -49,8 +48,9 @@ void main() {
     expect(find.text('Giống người thật'), findsOneWidget);
     expect(find.text('Stylized'), findsOneWidget);
     expect(find.byKey(const ValueKey('minami-3d-notes')), findsOneWidget);
-    expect(find.byKey(const ValueKey('minami-3d-contact-channel')), findsOneWidget);
+    expect(find.byKey(const ValueKey('minami-3d-contact-channel')), findsNothing);
     expect(find.byKey(const ValueKey('minami-3d-contact-value')), findsOneWidget);
+    expect(find.text('Link Facebook liên hệ'), findsOneWidget);
 
     final createButton = tester.widget<FilledButton>(
       find.byKey(const ValueKey('minami-3d-generate-btn')),
@@ -147,36 +147,25 @@ void main() {
       fileSize: primaryBytes.length,
       onProgress: (_) {},
     );
-    final secondaryKey = await client.directUploadImage(
-      orderCode: 'MINAMI-3D-4821',
-      role: 'secondary',
-      fileName: 'side.jpg',
-      bytes: primaryBytes,
-      fileSize: primaryBytes.length,
-      angle: Minami3DSecondaryAngle.side45,
-    );
-
     expect(putContentType, 'image/jpeg');
     expect(putLength, 4);
-    expect(progressEvents, [0.5, 1.0, 0.5, 1.0]);
+    expect(progressEvents, [0.5, 1.0]);
 
     final created = await client.generateModel(
       Minami3DGenerateRequest(
         orderCode: 'MINAMI-3D-4821',
         primaryStorageKey: primaryKey,
-        secondaryStorageKey: secondaryKey,
-        secondaryAngle: Minami3DSecondaryAngle.side45,
         height: Minami3DHeight.cm20,
         style: Minami3DStyle.photorealisticHuman,
         notes: 'Giữ tóc sau gáy',
-        contactChannel: Minami3DContactChannel.zalo,
-        contactValue: '090-1234-5678',
+        contactChannel: Minami3DContactChannel.facebook,
+        contactValue: 'https://facebook.com/minami.example',
       ),
     );
     expect(created.jobId, 'job-99');
     expect(generateBody?['primary_storage_key'], primaryKey);
-    expect(generateBody?['secondary_storage_key'], secondaryKey);
-    expect(generateBody?['secondary_angle'], 'side_45');
+    expect(generateBody?.containsKey('secondary_storage_key'), isFalse);
+    expect(generateBody?['contact_channel'], 'facebook');
     expect(generateBody?['height_cm'], 20);
     expect(generateBody?['style'], 'photorealistic_human');
     expect(generateBody?.containsKey('image_base64'), isFalse);
@@ -191,22 +180,20 @@ void main() {
         orderCode: 'MINAMI-3D-4821',
         jobId: status.jobId,
         primaryStorageKey: primaryKey,
-        secondaryStorageKey: secondaryKey,
-        secondaryAngle: Minami3DSecondaryAngle.side45,
         height: Minami3DHeight.cm20,
         style: Minami3DStyle.photorealisticHuman,
         notes: 'Giữ tóc sau gáy',
-        contactChannel: Minami3DContactChannel.zalo,
-        contactValue: '090-1234-5678',
+        contactChannel: Minami3DContactChannel.facebook,
+        contactValue: 'https://facebook.com/minami.example',
         glbUrl: status.glbUrl,
         objUrl: status.objUrl,
       ),
     );
     expect(notifyBody?['order_code'], 'MINAMI-3D-4821');
     expect(notifyBody?['storage_key'], primaryKey);
-    expect(notifyBody?['secondary_storage_key'], secondaryKey);
+    expect(notifyBody?.containsKey('secondary_storage_key'), isFalse);
+    expect(notifyBody?['contact_channel'], 'facebook');
     expect(recordedRequests, [
-      'POST /api/3d/uploads/sign',
       'POST /api/3d/uploads/sign',
       'POST /api/3d/generate',
       'GET /api/3d/jobs/job-99',

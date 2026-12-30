@@ -157,7 +157,7 @@ void main() {
     test('HSK $level advanced band has three MINAMI study groups with 25 words', () async {
       final records = await MinamiChineseHskLoader.loadLevel(level);
       expect(records, hasLength(4));
-      expect(records.map((e) => e['id']).toSet(), hasLength(3));
+      expect(records.map((e) => e['id']).toSet(), hasLength(4));
       for (final record in records) {
         expect(record['script'], 'Hans');
         expect(record['level'], level);

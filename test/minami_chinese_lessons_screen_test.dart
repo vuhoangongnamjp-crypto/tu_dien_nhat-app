@@ -120,6 +120,48 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('New HSK 7-9 advanced groups open and retain legacy progress', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'minami_chinese_lessons_completed_v1': ['zh-basic-01'],
+    });
+    await tester.pumpWidget(const MaterialApp(home: MinamiChineseLessonsScreen()));
+    await tester.pumpAndSettle();
+
+    const cases = <(String, String, String)>[
+      ('HSK 7', 'Từ vựng nâng cao · Nhóm B', '八成'),
+      ('HSK 8', 'Từ vựng nâng cao · Nhóm K', '卡车'),
+      ('HSK 9', 'Từ vựng nâng cao · Nhóm T', '胎儿'),
+    ];
+
+    for (final item in cases) {
+      await tester.tap(find.widgetWithText(ChoiceChip, item.$1));
+      await tester.pump();
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+      });
+      await tester.pumpAndSettle();
+      final title = find.text(item.$2);
+      await tester.scrollUntilVisible(title, 250);
+      expect(title, findsOneWidget);
+      await tester.tap(title);
+      await tester.pumpAndSettle();
+      expect(find.text('NGỮ PHÁP TRỌNG TÂM'), findsOneWidget);
+      expect(find.text(item.$3), findsOneWidget);
+      await tester.scrollUntilVisible(find.text('LUYỆN TẬP'), 250);
+      await tester.pumpAndSettle();
+      expect(find.text('LUYỆN TẬP'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    }
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(
+      prefs.getStringList('minami_chinese_lessons_completed_v1'),
+      contains('zh-basic-01'),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Legacy completed IDs remain readable', (tester) async {
     SharedPreferences.setMockInitialValues({
       'minami_chinese_lessons_completed_v1': ['zh-basic-01', 'zh-basic-04'],

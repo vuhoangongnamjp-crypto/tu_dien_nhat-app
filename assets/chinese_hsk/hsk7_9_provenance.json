@@ -17,7 +17,8 @@
       "license": "CC BY-SA 4.0",
       "use": "Vietnamese glosses matched by simplified Hanzi and exact pinyin reading; up to the first three valid glosses are retained, excluding cross-reference, variant-only, pronunciation-note and measure-word-note fragments.",
       "attribution": "CVDICT by Phong Phan — include attribution and link to the source; CC BY-SA 4.0.",
-      "attributionUrl": "https://github.com/ph0ngp/CVDICT"
+      "attributionUrl": "https://github.com/ph0ngp/CVDICT",
+      "warning": "CVDICT README states Vietnamese translations were produced from CC-CEDICT with AI assistance and may contain errors. Do not treat its glosses as independently verified; keep needs_review until teacher/dictionary review."
     },
     "grammar": {
       "title": "HSK 3.0 official query-system mirror — grammar",

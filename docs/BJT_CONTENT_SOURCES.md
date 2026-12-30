@@ -23,3 +23,19 @@ The lesson dataset in `assets/bjt/business_japanese_lessons.json` is original MI
 ## Initial release scope
 
 Twelve original lessons, each with 20 vocabulary entries, three business grammar/honorific notes, an original dialogue, a workplace reading passage with Vietnamese translation, and three original practice questions covering the listening, listening-reading, and reading skill areas. Japanese text-to-speech is used for vocabulary and dialogue pronunciation.
+
+
+## User-provided reference book reviewed (historical edition)
+
+- Source: *ビジネス日本語能力テスト 体験テストと解説* (Kiyokata Kato), revised edition; Vietnamese edition titled *Đề thi thử và đáp án kỳ thi năng lực tiếng Nhật thương mại BJT*.
+- The uploaded searchable extraction contains 220 pages and approximately 110,418 characters. The copyright page identifies the Japanese copyright as 2009 and the Vietnamese translation copyright as 2016, and explicitly prohibits reproduction or distribution without permission.
+- The book's introductory description and contents are useful as historical learning references for business communication, listening, listening-reading, reading, vocabulary/grammar, and test-taking strategies. Its described mock test uses 100 questions and 120 minutes with accompanying CD audio. This is an older format and must **not** be presented as the current BJT exam specification.
+- Current MINAMI exam-format facts are taken from Kanken's current official pages, not inferred from the older book. The current public outline is a CBT test of 80 questions and approximately two hours, with three parts. The official 15 December 2026 notice changes the score scale on 1 April 2027 from 0–800 to 100–1,000 and changes level thresholds; it says the test purpose, measured abilities, and question format remain unchanged.
+- Copyright handling: do not publish the book's questions, answer keys, scripts, passages, illustrations, audio, or substantial translations. Use it only to understand broad topic coverage and study approaches; write original MINAMI examples and practice questions. Do not mark any learning item as verified merely because it appears in this book.
+- Source-quality decision: the scanned red PDF and the green PDF with very sparse extractable text were excluded from content production. The uploaded searchable 220-page extraction is retained as a reference only; pages with sparse or image-only text are not treated as fully reviewed.
+
+## Current official references checked for this update
+
+- Current CBT outline and question count: https://www.kanken.or.jp/bjt/english/about/feature.html
+- Current official three-part sample format and level guide: https://www.kanken.or.jp/bjt/about/level_sample/
+- 15 December 2026 score-scale change notice: https://www.kanken.or.jp/bjt/english/topics/2026/121515969.html

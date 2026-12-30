@@ -581,6 +581,199 @@
       "verification_source": null,
       "needs_review": true,
       "review_note": "Từ vựng có mã nguồn đề cương và đối chiếu pinyin/nghĩa với CVDICT trong hsk7_9_provenance.json. Bản dịch cấu trúc ngữ pháp và mẫu câu cần rà soát biên tập; không được coi là đã xác minh."
+    },
+    {
+      "id": "zh-hsk8-04",
+      "level": 8,
+      "script": "Hans",
+      "titleVi": "Từ vựng nâng cao · Nhóm K",
+      "introduction": "Nhóm K là chặng học nội bộ của MINAMI trong dải HSK 7–9 nâng cao gộp chung. Từ vựng lấy theo danh mục HSK 3.0 bản đề cương 2025; pinyin đối chiếu danh mục chính thức và nghĩa tiếng Việt đối chiếu CVDICT theo đúng pinyin. Các điểm ngữ pháp và câu ví dụ lấy từ các dòng tương ứng trong danh mục ngữ pháp HSK 3.0. Chặng K không phải cấp HSK riêng.",
+      "grammarNotes": [
+        "爱A不A：Mẫu biểu thị thái độ để mặc hoặc không quan tâm người khác có lựa chọn/thực hiện hay không; thường mang sắc thái khẩu ngữ.",
+        "半A半B：Kết hợp hai trạng thái hoặc tính chất, diễn tả sự pha trộn, không hoàn toàn nghiêng về một phía.",
+        "不A不B：Kết hợp hai yếu tố phủ định; tùy tổ hợp có thể diễn tả trạng thái trung gian hoặc phủ định đồng thời hai mặt."
+      ],
+      "vocabulary": [
+        {
+          "hanzi": "卡车",
+          "pinyin": "kǎchē",
+          "meaningVi": "xe tải"
+        },
+        {
+          "hanzi": "卡通",
+          "pinyin": "kǎtōng",
+          "meaningVi": "hoạt hình (từ mượn)"
+        },
+        {
+          "hanzi": "开办",
+          "pinyin": "kāibàn",
+          "meaningVi": "mở; bắt đầu (một doanh nghiệp, v.v.); thành lập"
+        },
+        {
+          "hanzi": "开采",
+          "pinyin": "kāicǎi",
+          "meaningVi": "khai thác (quặng hoặc tài nguyên khác từ mỏ); khai thác"
+        },
+        {
+          "hanzi": "开场",
+          "pinyin": "kāichǎng",
+          "meaningVi": "bắt đầu; mở đầu; khởi đầu"
+        },
+        {
+          "hanzi": "开场白",
+          "pinyin": "kāichǎngbái",
+          "meaningVi": "lời mở đầu vở kịch; lời mở đầu; lời nói đầu (của bài phát biểu, bài viết, v.v.)"
+        },
+        {
+          "hanzi": "开除",
+          "pinyin": "kāichú",
+          "meaningVi": "khai trừ (một thành viên của tổ chức); sa thải (nhân viên)"
+        },
+        {
+          "hanzi": "开动",
+          "pinyin": "kāidòng",
+          "meaningVi": "bắt đầu; khởi động; di chuyển"
+        },
+        {
+          "hanzi": "开发区",
+          "pinyin": "kāifāqū",
+          "meaningVi": "khu phát triển"
+        },
+        {
+          "hanzi": "开发商",
+          "pinyin": "kāifāshāng",
+          "meaningVi": "nhà phát triển (bất động sản, sản phẩm thương mại, v.v.)"
+        },
+        {
+          "hanzi": "开工",
+          "pinyin": "kāigōng",
+          "meaningVi": "bắt đầu công việc (của nhà máy hoặc công trình kỹ thuật); bắt đầu công trình xây dựng"
+        },
+        {
+          "hanzi": "开垦",
+          "pinyin": "kāikěn",
+          "meaningVi": "khai hoang vùng đất hoang để canh tác; cày cấy"
+        },
+        {
+          "hanzi": "开阔",
+          "pinyin": "kāikuò",
+          "meaningVi": "rộng; rộng mở (không gian); mở ra"
+        },
+        {
+          "hanzi": "开朗",
+          "pinyin": "kāilǎng",
+          "meaningVi": "rộng rãi và sáng sủa; mở và rõ ràng; (về tính cách) lạc quan"
+        },
+        {
+          "hanzi": "开明",
+          "pinyin": "kāimíng",
+          "meaningVi": "khai sáng; cởi mở; thời kỳ khai sáng"
+        },
+        {
+          "hanzi": "开辟",
+          "pinyin": "kāipì",
+          "meaningVi": "mở ra; thiết lập; thành lập"
+        },
+        {
+          "hanzi": "开天辟地",
+          "pinyin": "kāitiān-pìdì",
+          "meaningVi": "khai thiên lập địa (thành ngữ); chỉ việc tạo ra trời đất trong thần thoại Bàn Cổ 盤古|盘古[Pan2 gu3]"
+        },
+        {
+          "hanzi": "开庭",
+          "pinyin": "kāitíng",
+          "meaningVi": "bắt đầu phiên tòa (xét xử)"
+        },
+        {
+          "hanzi": "开拓",
+          "pinyin": "kāituò",
+          "meaningVi": "khai phá đất mới (cho nông nghiệp); mở ra (một mạch khoáng sản mới); phát triển (vùng biên giới)"
+        },
+        {
+          "hanzi": "开销",
+          "pinyin": "kāixiāo",
+          "meaningVi": "trả (chi phí); chi phí; (cũ) sa thải (nhân viên)"
+        },
+        {
+          "hanzi": "开张",
+          "pinyin": "kāizhāng",
+          "meaningVi": "mở cửa kinh doanh; giao dịch đầu tiên của ngày kinh doanh"
+        },
+        {
+          "hanzi": "开支",
+          "pinyin": "kāizhī",
+          "meaningVi": "chi tiêu; khoản chi (LT:筆|笔[bi3], 項|项[xiang4]); tiêu tiền; (khẩu ngữ) trả lương"
+        },
+        {
+          "hanzi": "凯旋",
+          "pinyin": "kǎixuán",
+          "meaningVi": "quay về trong thắng lợi; trở về chiến thắng"
+        },
+        {
+          "hanzi": "楷模",
+          "pinyin": "kǎimó",
+          "meaningVi": "hình mẫu; tấm gương"
+        },
+        {
+          "hanzi": "刊登",
+          "pinyin": "kāndēng",
+          "meaningVi": "đăng câu chuyện; xuất bản (trên báo hoặc tạp chí)"
+        }
+      ],
+      "examples": [
+        {
+          "hanzi": "他提供的信息半真半假，我们不能完全信任他。",
+          "pinyin": "Tā tígōng de xìnxī bàn zhēn bàn jiǎ, wǒmen bù néng wánquán xìnrèn tā.",
+          "meaningVi": "Thông tin anh ấy cung cấp nửa thật nửa giả, chúng ta không thể hoàn toàn tin tưởng anh ấy."
+        },
+        {
+          "hanzi": "团购的产品价格十分优惠，可商家对待使用团购券的客人却很不热情，总摆出一副爱吃不吃、爱住不住、爱买不买的姿态。",
+          "pinyin": "Tuángòu de chǎnpǐn jiàgé shífēn yōuhuì, kě shāngjiā duìdài shǐyòng tuángòuquàn de kèrén què hěn bù rèqíng, zǒng bǎi chū yí fù ài chī bù chī, ài zhù bù zhù, ài mǎi bù mǎi de zītài.",
+          "meaningVi": "Giá sản phẩm mua theo nhóm rất ưu đãi, nhưng người bán lại không nhiệt tình với khách sử dụng phiếu mua theo nhóm, luôn tỏ thái độ kiểu “thích ăn thì ăn, thích ở thì ở, thích mua thì mua”."
+        }
+      ],
+      "exercises": [
+        {
+          "prompt": "“卡车” có nghĩa gần nhất là gì?",
+          "options": [
+            "xe tải",
+            "bắt đầu; khởi động; di chuyển",
+            "rộng rãi và sáng sủa; mở và rõ ràng; (về tính cách) lạc quan"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“卡通” có nghĩa gần nhất là gì?",
+          "options": [
+            "khu phát triển",
+            "khai sáng; cởi mở; thời kỳ khai sáng",
+            "hoạt hình (từ mượn)"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“开办” có nghĩa gần nhất là gì?",
+          "options": [
+            "mở ra; thiết lập; thành lập",
+            "mở; bắt đầu (một doanh nghiệp, v.v.); thành lập",
+            "nhà phát triển (bất động sản, sản phẩm thương mại, v.v.)"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“开采” có nghĩa gần nhất là gì?",
+          "options": [
+            "khai thác (quặng hoặc tài nguyên khác từ mỏ); khai thác",
+            "bắt đầu công việc (của nhà máy hoặc công trình kỹ thuật); bắt đầu công trình xây dựng",
+            "khai thiên lập địa (thành ngữ); chỉ việc tạo ra trời đất trong thần thoại Bàn Cổ 盤古|盘古[Pan2 gu3]"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Từ vựng và pinyin đối chiếu danh mục HSK 3.0 đề cương 2025 (nguồn dữ liệu đồng bộ từ hệ thống tra cứu chính thức); nghĩa tiếng Việt đối chiếu CVDICT theo đúng giản thể và pinyin. Ngữ pháp và câu ví dụ lấy từ các dòng được ghi nguồn trong danh mục ngữ pháp HSK 3.0. Bản dịch tiếng Việt và pinyin câu ví dụ là phần biên tập MINAMI, cần giáo viên rà soát độc lập; không đánh dấu xác minh."
     }
   ]
 }

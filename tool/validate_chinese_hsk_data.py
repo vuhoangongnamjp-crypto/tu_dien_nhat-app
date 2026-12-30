@@ -148,20 +148,21 @@ def main():
     # Advanced HSK 7–9 is one official combined band; MINAMI groups it internally.
     provenance = read_json(ASSETS / "hsk7_9_provenance.json")
     advanced_ids = set()
-    advanced_hanzi = set()
+    advanced_pairs = set()
     advanced_source_ids = set()
+    checkpoint_count = 0
     provenance_by_id = {lesson["id"]: lesson for lesson in provenance.get("lessons", [])}
     for level in range(7, 10):
         data = read_json(ASSETS / f"hsk{level}.json")
         if data.get("level") != level or data.get("script") != "Hans":
             fail(f"hsk{level}.json metadata mismatch")
-        if len(data.get("lessons", [])) != 4:
-            fail(f"hsk{level}.json must contain exactly 4 MINAMI internal advanced-band lessons")
-        for item in data["lessons"]:
+        if len(data.get("lessons", [])) != 20:
+            fail(f"hsk{level}.json must contain exactly 20 MINAMI internal advanced-stage lessons")
+        for lesson_number, item in enumerate(data["lessons"], start=1):
             if not re.fullmatch(r"zh-hsk[7-9]-[0-9]{2}", item.get("id", "")):
                 fail(f"invalid advanced lesson id: {item.get('id')}")
             if item.get("level") != level or item.get("script") != "Hans":
-                fail(f"{item.get('id')}: advanced level/script mismatch")
+                fail(f"{item['id']}: advanced level/script mismatch")
             if item["id"] in advanced_ids:
                 fail(f"duplicate advanced lesson id: {item['id']}")
             advanced_ids.add(item["id"])
@@ -169,47 +170,96 @@ def main():
                 fail(f"{item['id']}: expected 3-5 grammar structures")
             if len(item.get("vocabulary", [])) != 25:
                 fail(f"{item['id']}: expected exactly 25 vocabulary entries")
-            if len({w.get("hanzi") for w in item["vocabulary"]}) != 25:
-                fail(f"{item['id']}: duplicate vocabulary entry")
+            lesson_pairs = set()
             for word in item["vocabulary"]:
                 for field in ("hanzi", "pinyin", "meaningVi"):
                     check_text(word.get(field), f"{item['id']}.{field}")
-            if len(item.get("examples", [])) < 2 or len(item.get("exercises", [])) < 4:
-                fail(f"{item['id']}: expected at least 2 examples and 4 exercises")
+                pair = word["hanzi"] + "|" + word["pinyin"]
+                if pair in lesson_pairs:
+                    fail(f"{item['id']}: duplicate Hanzi/pinyin pair {pair}")
+                lesson_pairs.add(pair)
+                if not any("\u3400" <= ch <= "\u9fff" for ch in word["hanzi"]):
+                    fail(f"{item['id']}: Hanzi missing")
+            if len(item.get("examples", [])) < 2:
+                fail(f"{item['id']}: expected at least two examples")
             if item.get("verified") is not False or item.get("needs_review") is not True:
                 fail(f"{item['id']}: advanced data must remain pending editorial verification")
             source_record = provenance_by_id.get(item["id"])
             if source_record is None or len(source_record.get("vocabulary", [])) != 25:
                 fail(f"{item['id']}: missing 25-entry source provenance")
-            provenance_words = {w["hanzi"]: w for w in source_record["vocabulary"]}
+            source_by_pair = {
+                word["hanzi"] + "|" + word["pinyin"]: word
+                for word in source_record["vocabulary"]
+            }
             for word in item["vocabulary"]:
-                source_word = provenance_words.get(word["hanzi"])
+                pair = word["hanzi"] + "|" + word["pinyin"]
+                source_word = source_by_pair.get(pair)
                 if source_word is None:
-                    fail(f"{item['id']}: missing provenance for {word['hanzi']}")
-                if source_word.get("pinyin") != word["pinyin"] or source_word.get("meaningVi") != word["meaningVi"]:
-                    fail(f"{item['id']}: vocabulary does not match provenance for {word['hanzi']}")
-                if not source_word.get("source_id") or not (source_word.get("source_pdf_page") or source_word.get("source_row")):
-                    fail(f"{item['id']}: missing official syllabus source ID/row/page for {word['hanzi']}")
+                    fail(f"{item['id']}: missing provenance for {pair}")
+                if source_word.get("meaningVi") != word["meaningVi"]:
+                    fail(f"{item['id']}: vocabulary does not match provenance for {pair}")
+                if not source_word.get("source_id") or not source_word.get("source_pdf_page"):
+                    fail(f"{item['id']}: missing official syllabus source ID/page for {pair}")
                 if not source_word.get("dictionary_pinyin") or not source_word.get("dictionary_glosses"):
-                    fail(f"{item['id']}: missing exact CVDICT reading/gloss provenance for {word['hanzi']}")
+                    fail(f"{item['id']}: missing exact CVDICT reading/gloss provenance for {pair}")
                 if word["meaningVi"] != "; ".join(source_word["dictionary_glosses"]):
-                    fail(f"{item['id']}: Vietnamese meaning differs from recorded CVDICT glosses for {word['hanzi']}")
+                    fail(f"{item['id']}: Vietnamese meaning differs from recorded CVDICT glosses for {pair}")
                 if source_word["source_id"] in advanced_source_ids:
                     fail(f"duplicate HSK 7–9 syllabus source ID: {source_word['source_id']}")
                 advanced_source_ids.add(source_word["source_id"])
-                if word["hanzi"] in advanced_hanzi:
-                    fail(f"duplicate HSK 7–9 vocabulary Hanzi: {word['hanzi']}")
-                advanced_hanzi.add(word["hanzi"])
+                if pair in advanced_pairs:
+                    fail(f"duplicate HSK 7–9 Hanzi/pinyin pair: {pair}")
+                advanced_pairs.add(pair)
             grammar_source = source_record.get("grammar", [])
-            if len(grammar_source) != len(item["grammarNotes"]):
+            if len(grammar_source) != len(item["grammarNotes"]) or len(grammar_source) != 3:
                 fail(f"{item['id']}: grammar source provenance count mismatch")
             for grammar in grammar_source:
                 if not grammar.get("source_row") or grammar.get("pattern") not in " ".join(item["grammarNotes"]):
                     fail(f"{item['id']}: missing grammar source row/pattern provenance")
-    if len(advanced_ids) != 12 or len(provenance_by_id) != 12:
-        fail("expected 12 unique advanced lessons with source provenance")
-    if len(advanced_hanzi) != 300 or len(advanced_source_ids) != 300:
-        fail("expected 300 unique HSK 7–9 vocabulary entries with unique syllabus source IDs")
+            if lesson_number >= 5:
+                if len(item.get("exercises", [])) < 5:
+                    fail(f"{item['id']}: expected at least five exercises")
+                if not item.get("listeningText", "").strip() or not item.get("readingText", "").strip():
+                    fail(f"{item['id']}: listeningText and readingText are required")
+                examples = item["examples"]
+                source_examples = source_record.get("examples", [])
+                if len(examples) != len(source_examples) or len(examples) < 2:
+                    fail(f"{item['id']}: reading example provenance count mismatch")
+                for example, source_example in zip(examples, source_examples):
+                    if example.get("hanzi") != source_example.get("hanzi"):
+                        fail(f"{item['id']}: reading example does not match source grammar row")
+                    if example.get("pinyin", "") or example.get("meaningVi", ""):
+                        fail(f"{item['id']}: unsourced example pinyin/translation must remain blank")
+                    if not source_example.get("source_row"):
+                        fail(f"{item['id']}: missing example source row")
+                if item["readingText"] != "\n".join(x["hanzi"] for x in source_examples):
+                    fail(f"{item['id']}: readingText differs from sourced examples")
+                if item["listeningText"] != source_examples[0]["hanzi"]:
+                    fail(f"{item['id']}: listeningText differs from sourced example")
+            if lesson_number % 5 == 0:
+                checkpoint_count += 1
+                if item.get("checkpointStartIndex") != 5 or not item.get("checkpointTitle"):
+                    fail(f"{item['id']}: missing five-lesson checkpoint metadata")
+                if len(item["exercises"]) != 15:
+                    fail(f"{item['id']}: checkpoint must add ten questions after five lesson exercises")
+                checkpoint = source_record.get("checkpoint", {})
+                if checkpoint.get("checkpoint_start_index") != 5 or checkpoint.get("question_count") != 10:
+                    fail(f"{item['id']}: checkpoint source metadata mismatch")
+                if len(checkpoint.get("source_lesson_ids", [])) != 5:
+                    fail(f"{item['id']}: checkpoint must cover the previous five lessons")
+            elif lesson_number >= 5:
+                if item.get("checkpointStartIndex") is not None or item.get("checkpointTitle") is not None:
+                    fail(f"{item['id']}: unexpected checkpoint outside five-lesson boundary")
+                if len(item["exercises"]) != 5:
+                    fail(f"{item['id']}: expected exactly five lesson exercises")
+            elif len(item.get("exercises", [])) < 4:
+                fail(f"{item['id']}: original advanced lessons must retain their exercises")
+    if len(advanced_ids) != 60 or len(provenance_by_id) != 60:
+        fail("expected 60 unique advanced lessons with source provenance")
+    if len(advanced_pairs) != 1500 or len(advanced_source_ids) != 1500:
+        fail("expected 1,500 unique HSK 7–9 vocabulary pairs with unique syllabus source IDs")
+    if checkpoint_count != 12:
+        fail(f"expected 12 five-lesson review checkpoints; got {checkpoint_count}")
 
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: HSK 1: 16 supplemental + 4 legacy lessons; all meet 20 words and 3-4 grammar structures")
@@ -217,8 +267,8 @@ def main():
     print("PASS: 20 authored HSK 3 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 15+ exercises")
     print("PASS: 20 authored HSK 4 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 15+ exercises")
     print("PASS: HSK 5-6: 40 lessons meet 25 words, 3-4 grammar structures, 4+ examples and 20+ exercises")
-    print("PASS: HSK 7–9: 12 internal lessons, 25 source-matched words and 3–5 grammar structures per lesson; all remain pending review")
-    print("PASS: HSK 7–9 source provenance and non-verified review status")
+    print("PASS: HSK 7–9: 60 internal lessons, 1,500 source-linked vocabulary entries, 3 grammar structures and 12 cumulative checkpoints; all remain pending review")
+    print("PASS: HSK 7–9 official vocabulary/grammar source provenance, CVDICT exact-reading gloss provenance and non-verified review status")
     print("PASS: legacy IDs zh-basic-01..04 and progress key preserved")
 
 if __name__ == "__main__":

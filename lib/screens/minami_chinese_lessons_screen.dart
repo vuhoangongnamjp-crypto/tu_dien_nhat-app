@@ -111,9 +111,15 @@ class _MinamiChineseLessonsScreenState
           Card(elevation: 0, color: Colors.white, child: Padding(
             padding: const EdgeInsets.all(18),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Lộ trình tiếng Trung cơ bản', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              const Text('Lộ trình tiếng Trung HSK 1–9', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
-              const Text('HSK 1–9 · Chữ Hán giản thể · Giải thích tiếng Việt'),
+              Text(_selectedLevel >= 7
+                  ? 'HSK 7–9 là dải nâng cao chung; các chặng 7/8/9 là lộ trình nội bộ MINAMI.'
+                  : 'HSK 1–6 · Chữ Hán giản thể · Giải thích tiếng Việt'),
+              if (_selectedLevel >= 7) ...[
+                const SizedBox(height: 6),
+                const Text('Bản đầu tiên: 20 bài × 25 từ mỗi chặng (500 từ/chặng). Nội dung đang cập nhật, chưa bao phủ toàn bộ 5.600 từ mới.', style: TextStyle(color: Colors.black54, fontSize: 12)),
+              ],
               const SizedBox(height: 14),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (var level = 1; level <= 9; level++)
@@ -148,7 +154,7 @@ class _MinamiChineseLessonsScreenState
                   child: Icon(_completed.contains(lesson.id) ? Icons.check : Icons.menu_book_rounded, color: _completed.contains(lesson.id) ? Colors.green : _brand),
                 ),
                 title: Text(lesson.titleVi, style: const TextStyle(fontWeight: FontWeight.bold)),
-                subtitle: Text(lesson.level + ' · ' + lesson.vocabulary.length.toString() + ' từ mới'),
+                subtitle: Text(lesson.level + ' · ' + lesson.vocabulary.length.toString() + ' từ mới' + (lesson.checkpointTitle == null ? '' : ' · Có kiểm tra tổng hợp')),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _openLesson(lesson),
               )),
@@ -252,6 +258,29 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                 ),
               ),
           ],
+          if (lesson.listeningText != null && lesson.listeningText!.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            const Text('NGHE MẪU', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+            Card(elevation: 0, child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(child: Text(lesson.listeningText!, style: const TextStyle(fontSize: 18, height: 1.6))),
+                IconButton(tooltip: 'Nghe câu tiếng Trung', onPressed: () => TtsReader.speakChinese(lesson.listeningText!, keyId: 'lesson_listening_${lesson.id}'), icon: const Icon(Icons.volume_up_rounded)),
+              ]),
+            )),
+          ],
+          if (lesson.readingText != null && lesson.readingText!.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            const Text('ĐỌC HIỂU NGẮN', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+            Card(elevation: 0, child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(lesson.readingText!, style: const TextStyle(fontSize: 18, height: 1.8)),
+                const SizedBox(height: 8),
+                const Text('Câu đọc trích từ ví dụ ngữ pháp trong đề cương HSK 3.0; pinyin và bản dịch tiếng Việt đang chờ giáo viên rà soát.', style: TextStyle(color: Colors.black54, fontSize: 12)),
+              ]),
+            )),
+          ],
           const SizedBox(height: 16),
           const Text('TỪ VỰNG', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
           const SizedBox(height: 8),
@@ -279,9 +308,12 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(example.hanzi, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-                    Text(example.pinyin, style: const TextStyle(color: Color(0xFF1E5A78))),
-                    const SizedBox(height: 4),
-                    Text(example.meaningVi),
+                    if (example.pinyin.isNotEmpty)
+                      Text(example.pinyin, style: const TextStyle(color: Color(0xFF1E5A78))),
+                    if (example.meaningVi.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(example.meaningVi),
+                    ],
                     Align(
                       alignment: Alignment.centerRight,
                       child: IconButton(
@@ -344,6 +376,11 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (widget.lesson.checkpointStartIndex == _questionIndex) ...[
+              Text(widget.lesson.checkpointTitle ?? 'KIỂM TRA TỔNG HỢP SAU 5 BÀI',
+                  style: const TextStyle(color: Color(0xFF1E5A78), fontWeight: FontWeight.bold, letterSpacing: 0.5)),
+              const SizedBox(height: 8),
+            ],
             Text('Câu ${_questionIndex + 1}/${widget.lesson.exercises.length}',
                 style: const TextStyle(color: Color(0xFF1E5A78), fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
@@ -385,6 +422,8 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
 
 class _ChineseLesson {
   final String id, level, titleVi, introduction;
+  final String? listeningText, readingText, checkpointTitle;
+  final int? checkpointStartIndex;
   final List<String> grammarNotes;
   final List<_ChineseWord> vocabulary;
   final List<_ChineseExample> examples;
@@ -399,7 +438,11 @@ class _ChineseLesson {
       introduction: json['introduction'] as String,
       grammarNotes: List<String>.from(json['grammarNotes'] as List? ?? const []),
       vocabulary: (json['vocabulary'] as List).map((item) => _ChineseWord(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
-      examples: (json['examples'] as List).map((item) => _ChineseExample(item['hanzi'] as String, item['pinyin'] as String, item['meaningVi'] as String)).toList(),
+      examples: (json['examples'] as List).map((item) => _ChineseExample(item['hanzi'] as String, item['pinyin'] as String? ?? '', item['meaningVi'] as String? ?? '')).toList(),
+      listeningText: json['listeningText'] as String?,
+      readingText: json['readingText'] as String?,
+      checkpointStartIndex: json['checkpointStartIndex'] as int?,
+      checkpointTitle: json['checkpointTitle'] as String?,
       exercises: (json['exercises'] as List).map((item) => _ChineseExercise(item['prompt'] as String, List<String>.from(item['options'] as List), item['answerIndex'] as int)).toList(),
     );
   }
@@ -409,6 +452,10 @@ class _ChineseLesson {
     required this.level,
     required this.titleVi,
     required this.introduction,
+    this.listeningText,
+    this.readingText,
+    this.checkpointStartIndex,
+    this.checkpointTitle,
     this.grammarNotes = const [],
     required this.vocabulary,
     required this.examples,

@@ -16,8 +16,8 @@ void main() {
     });
     await tester.pumpAndSettle();
     expect(find.text('Học tiếng Trung'), findsOneWidget);
-    expect(find.text('Lộ trình tiếng Trung cơ bản'), findsOneWidget);
-    expect(find.text('HSK 1–9 · Chữ Hán giản thể · Giải thích tiếng Việt'), findsOneWidget);
+    expect(find.text('Lộ trình tiếng Trung HSK 1–9'), findsOneWidget);
+    expect(find.text('HSK 1–6 · Chữ Hán giản thể · Giải thích tiếng Việt'), findsOneWidget);
     expect(find.text('HSK 1'), findsOneWidget);
     expect(find.text('HSK 6'), findsOneWidget);
     expect(find.text('Bài 1 · Chào hỏi'), findsOneWidget);
@@ -165,4 +165,37 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('minami_chinese_lessons_completed_v1'), containsAll(['zh-basic-01', 'zh-basic-04']));
   });
+
+  testWidgets('HSK 7–9 shows twenty lessons per internal stage and review checkpoints', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: MinamiChineseLessonsScreen(initialLevel: 7),
+    ));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+    });
+    await tester.pumpAndSettle();
+    expect(find.textContaining('HSK 7–9 là dải nâng cao chung'), findsOneWidget);
+    expect(find.text('Bài 1 · Từ vựng nâng cao · Nhóm A'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Bài 20 · Từ vựng nâng cao · Chặng 20'), 300,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Bài 20 · Từ vựng nâng cao · Chặng 20'), findsOneWidget);
+    expect(find.textContaining('Có kiểm tra tổng hợp'), findsAtLeastNWidgets(1));
+    expect(tester.takeException(), isNull);
+    await tester.scrollUntilVisible(
+      find.widgetWithText(ChoiceChip, 'HSK 8'), 250,
+    );
+    await tester.tap(find.widgetWithText(ChoiceChip, 'HSK 8'));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Bài 1 · Từ vựng nâng cao · Nhóm J'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+
 }

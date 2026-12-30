@@ -25,3 +25,5 @@
 ## Attribution and licensing
 
 Vietnamese glosses are adapted from CVDICT by Phong Phan. The public-facing HSK lesson introductions name CVDICT and its author; the source repository and CC BY-SA 4.0 license are recorded here. Derived dictionary gloss material remains subject to the source ShareAlike terms.
+
+- CVDICT's own README warns that its Vietnamese glosses were translated from CC-CEDICT with AI assistance and may contain errors. Therefore MINAMI keeps all derived entries `verified:false`, `needs_review:true` until an independent teacher/dictionary review is completed. The source is a reference, not a claim of authoritative Vietnamese equivalence.

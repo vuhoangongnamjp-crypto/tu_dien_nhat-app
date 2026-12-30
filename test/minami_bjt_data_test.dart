@@ -11,7 +11,7 @@ void main() {
     final data = jsonDecode(raw) as Map<String, dynamic>;
     final lessons = data['lessons'] as List<dynamic>;
 
-    expect(lessons.length, 24);
+    expect(lessons.length, 30);
     for (final rawLesson in lessons) {
       final lesson = rawLesson as Map<String, dynamic>;
       final id = lesson['id'] as String;

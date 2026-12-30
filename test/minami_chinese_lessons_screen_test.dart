@@ -120,6 +120,38 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('HSK 7-9 selectors load four advanced lessons and retain legacy progress', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'minami_chinese_lessons_completed_v1': ['zh-basic-01'],
+    });
+    await tester.pumpWidget(const MaterialApp(
+      home: MinamiChineseLessonsScreen(initialLevel: 7),
+    ));
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('HSK 7: đã hoàn thành 0/4 bài'), findsOneWidget);
+
+    for (final level in [8, 9]) {
+      await tester.tap(find.widgetWithText(ChoiceChip, 'HSK $level'));
+      await tester.pump();
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('HSK $level: đã hoàn thành 0/4 bài'), findsOneWidget);
+    }
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(
+      prefs.getStringList('minami_chinese_lessons_completed_v1'),
+      contains('zh-basic-01'),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Legacy completed IDs remain readable', (tester) async {
     SharedPreferences.setMockInitialValues({
       'minami_chinese_lessons_completed_v1': ['zh-basic-01', 'zh-basic-04'],

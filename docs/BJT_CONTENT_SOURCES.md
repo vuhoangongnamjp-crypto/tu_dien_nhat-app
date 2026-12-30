@@ -60,3 +60,14 @@ Twelve original lessons, each with 20 vocabulary entries, three business grammar
 - The scanned red PDF and sparse-text green PDF remain excluded. The searchable extraction is a historical reference only and is not used to assert current BJT test specifications.
 - All six new lessons remain `verified:false`, `needs_review:true`; independent teacher review is required before any verification status changes.
 - The existing 18 lesson IDs and content are preserved. The curriculum now contains 24 lessons; progress continues to use the existing `minami_bjt_lessons_completed_v1` key and retains prior completion IDs.
+
+
+## Original expansion to 30 lessons (2026-12-31)
+
+- Added six original MINAMI lessons (bjt-25 through bjt-30): customer visits, meeting facilitation/minutes, complaint handling and recurrence prevention, contracts/compliance, HR evaluation/team development, and market research/proposals.
+- Each new lesson contains 20 distinct vocabulary entries, 3 grammar notes, a four-line dialogue, a Japanese reading with Vietnamese translation, and three original practice questions covering 聴解, 聴読解 and 読解.
+- The scenarios and language are newly authored; no protected book questions, answer keys, audio scripts or passages were copied.
+- All six lessons remain `verified:false`, `needs_review:true` pending independent teacher review.
+- Existing 24 lesson IDs/content and the existing progress mechanism are preserved.
+
+- The 120 vocabulary entries across the six new lessons are unique within this expansion. The 120 vocabulary entries are distinct from the 24 earlier lessons and from one another across the six new lessons.

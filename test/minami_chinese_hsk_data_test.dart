@@ -154,10 +154,10 @@ void main() {
 
 
   for (final level in [7, 8, 9]) {
-    test('HSK $level advanced band has three MINAMI study groups with 25 words', () async {
+    test('HSK $level advanced band has four MINAMI study groups with 25 words', () async {
       final records = await MinamiChineseHskLoader.loadLevel(level);
-      expect(records, hasLength(3));
-      expect(records.map((e) => e['id']).toSet(), hasLength(3));
+      expect(records, hasLength(4));
+      expect(records.map((e) => e['id']).toSet(), hasLength(4));
       for (final record in records) {
         expect(record['script'], 'Hans');
         expect(record['level'], level);
@@ -170,6 +170,40 @@ void main() {
       }
     });
   }
+
+
+  test('HSK 7-9 advanced vocabulary and sentence fields are complete and unique', () async {
+    final all = <Map<String, dynamic>>[];
+    for (final level in [7, 8, 9]) {
+      all.addAll(await MinamiChineseHskLoader.loadLevel(level));
+    }
+    final newLessons = all.where((lesson) =>
+      ['zh-hsk7-04', 'zh-hsk8-04', 'zh-hsk9-04'].contains(lesson['id']));
+    expect(newLessons, hasLength(3));
+    final allWords = <String>[];
+    for (final lesson in newLessons) {
+      final vocabulary = lesson['vocabulary'] as List;
+      expect(vocabulary, hasLength(25));
+      for (final item in vocabulary) {
+        expect((item['hanzi'] as String).trim(), isNotEmpty);
+        expect((item['pinyin'] as String).trim(), isNotEmpty);
+        expect((item['meaningVi'] as String).trim(), isNotEmpty);
+        allWords.add(item['hanzi'] as String);
+      }
+      for (final example in lesson['examples'] as List) {
+        expect((example['hanzi'] as String).trim(), isNotEmpty);
+        expect((example['pinyin'] as String).trim(), isNotEmpty);
+        expect((example['meaningVi'] as String).trim(), isNotEmpty);
+      }
+      for (final exercise in lesson['exercises'] as List) {
+        expect((exercise['options'] as List), hasLength(3));
+        expect(exercise['answerIndex'], inInclusiveRange(0, 2));
+      }
+      expect(lesson['verified'], isFalse);
+      expect(lesson['needs_review'], isTrue);
+    }
+    expect(allWords.toSet(), hasLength(75));
+  });
 
   test('loader rejects mismatched metadata', () async {
     final bundle = _FakeBundle('{"level":2,"script":"Hans","lessons":[]}');

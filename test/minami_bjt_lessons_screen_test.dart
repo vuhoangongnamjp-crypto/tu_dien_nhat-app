@@ -74,7 +74,7 @@ void main() {
 
     expect(find.text('BJT · Tiếng Nhật thương mại'), findsOneWidget);
     expect(find.text('BA KỸ NĂNG THEO ĐỊNH DẠNG BJT'), findsOneWidget);
-    expect(find.text('0/12 bài'), findsOneWidget);
+    expect(find.text('0/18 bài'), findsOneWidget);
 
     for (final title in <String>[
       'Chào hỏi và giới thiệu trong công ty',

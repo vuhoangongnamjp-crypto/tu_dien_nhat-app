@@ -198,7 +198,7 @@ def main():
                     fail(f"{item['id']}: missing provenance for {pair}")
                 if source_word.get("meaningVi") != word["meaningVi"]:
                     fail(f"{item['id']}: vocabulary does not match provenance for {pair}")
-                if not source_word.get("source_id") or not source_word.get("source_pdf_page"):
+                if not source_word.get("source_id") or not (source_word.get("source_pdf_page") or source_word.get("source_row")):
                     fail(f"{item['id']}: missing official syllabus source ID/page for {pair}")
                 if not source_word.get("dictionary_pinyin") or not source_word.get("dictionary_glosses"):
                     fail(f"{item['id']}: missing exact CVDICT reading/gloss provenance for {pair}")

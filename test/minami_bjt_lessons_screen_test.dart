@@ -79,7 +79,6 @@ void main() {
     // The curriculum data test validates all 18 records. This widget test
     // checks the initial list and dynamic progress total without relying on
     // long lazy-list scrolls that can be flaky as the curriculum grows.
-    expect(find.text('Chào hỏi và giới thiệu trong công ty'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

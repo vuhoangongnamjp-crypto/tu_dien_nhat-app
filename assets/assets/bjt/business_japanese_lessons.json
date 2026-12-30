@@ -3152,6 +3152,1056 @@
       "verification_source": null,
       "needs_review": true,
       "review_note": "Bài học bjt-18 do MINAMI biên soạn mới theo các năng lực giao tiếp kinh doanh mô tả công khai bởi Kanken; từ vựng, diễn đạt và câu hỏi cần giáo viên rà soát độc lập trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "bjt-19",
+      "title": "Nghe hiểu tình huống và nắm ý định người nói",
+      "stage": "Kỹ năng nghe hiểu",
+      "goal": "Nhận diện vai trò người nói, mục đích trao đổi, thông tin chính và hành động cần thực hiện trong hội thoại công việc.",
+      "vocabulary": [
+        {
+          "word": "場面",
+          "reading": "ばめん",
+          "meaning": "tình huống/bối cảnh"
+        },
+        {
+          "word": "立場",
+          "reading": "たちば",
+          "meaning": "lập trường/vị trí"
+        },
+        {
+          "word": "要点",
+          "reading": "ようてん",
+          "meaning": "điểm chính"
+        },
+        {
+          "word": "意図",
+          "reading": "いと",
+          "meaning": "ý định"
+        },
+        {
+          "word": "依頼",
+          "reading": "いらい",
+          "meaning": "yêu cầu/nhờ vả"
+        },
+        {
+          "word": "回答",
+          "reading": "かいとう",
+          "meaning": "câu trả lời"
+        },
+        {
+          "word": "期限",
+          "reading": "きげん",
+          "meaning": "thời hạn"
+        },
+        {
+          "word": "変更",
+          "reading": "へんこう",
+          "meaning": "thay đổi"
+        },
+        {
+          "word": "理由",
+          "reading": "りゆう",
+          "meaning": "lý do"
+        },
+        {
+          "word": "確認",
+          "reading": "かくにん",
+          "meaning": "xác nhận"
+        },
+        {
+          "word": "結論",
+          "reading": "けつろん",
+          "meaning": "kết luận"
+        },
+        {
+          "word": "予定",
+          "reading": "よてい",
+          "meaning": "dự định/lịch"
+        },
+        {
+          "word": "担当",
+          "reading": "たんとう",
+          "meaning": "người phụ trách/phụ trách"
+        },
+        {
+          "word": "先方",
+          "reading": "せんぽう",
+          "meaning": "phía đối tác"
+        },
+        {
+          "word": "当方",
+          "reading": "とうほう",
+          "meaning": "phía chúng tôi"
+        },
+        {
+          "word": "至急",
+          "reading": "しきゅう",
+          "meaning": "khẩn cấp"
+        },
+        {
+          "word": "折り返す",
+          "reading": "おりかえす",
+          "meaning": "gọi/ liên hệ lại"
+        },
+        {
+          "word": "伝言",
+          "reading": "でんごん",
+          "meaning": "lời nhắn"
+        },
+        {
+          "word": "承る",
+          "reading": "うけたまわる",
+          "meaning": "tiếp nhận (khiêm nhường)"
+        },
+        {
+          "word": "申し伝える",
+          "reading": "もうしつたえる",
+          "meaning": "chuyển lời (khiêm nhường)"
+        }
+      ],
+      "grammar": [
+        "〜とのことです: Truyền đạt lại nội dung đã nghe hoặc thông tin từ người khác.",
+        "〜ていただけますか: Đề nghị người nghe thực hiện hành động một cách lịch sự.",
+        "〜次第、〜: Diễn đạt hành động sẽ được thực hiện ngay sau khi điều kiện/sự việc xảy ra."
+      ],
+      "dialogue": [
+        {
+          "speaker": "受付",
+          "text": "営業部の田中様からお電話がありました。午後の打ち合わせを三時に変更したいとのことです。"
+        },
+        {
+          "speaker": "社員",
+          "text": "理由はおっしゃっていましたか。"
+        },
+        {
+          "speaker": "受付",
+          "text": "先方の会議が長引いているそうです。折り返しの連絡を希望されています。"
+        },
+        {
+          "speaker": "社員",
+          "text": "承知しました。資料を確認次第、こちらから連絡いたします。"
+        }
+      ],
+      "reading": "取引先から電話を受けたときは、相手の会社名、氏名、用件、希望する連絡方法を正確に確認する。日時の変更や依頼を受けた場合は、理由と期限も聞き取り、担当者に要点を伝える。聞き取れなかった情報を推測で補わず、必要に応じて復唱して確認することが大切である。",
+      "readingVi": "Khi nhận điện thoại từ đối tác, cần xác nhận chính xác tên công ty, người gọi, nội dung và cách liên lạc mà đối phương mong muốn. Khi nhận yêu cầu hoặc thông báo đổi lịch, cần nghe rõ cả lý do và thời hạn rồi truyền đạt điểm chính cho người phụ trách. Không tự suy đoán phần thông tin nghe không rõ; khi cần hãy nhắc lại để xác nhận.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "打ち合わせの開始時刻はどう変更されましたか。",
+          "options": [
+            "午後二時",
+            "午後三時",
+            "午後四時",
+            "翌日の午前"
+          ],
+          "answer": 1,
+          "explanation": "受付は打ち合わせを午後三時に変更したいと伝えています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "社員は次に何をすると言っていますか。",
+          "options": [
+            "資料を確認してから連絡する",
+            "会議を中止する",
+            "受付に伝言を頼む",
+            "先方へ資料を郵送する"
+          ],
+          "answer": 0,
+          "explanation": "資料を確認次第、こちらから連絡すると述べています。"
+        },
+        {
+          "section": "読解",
+          "question": "電話の内容を担当者へ伝える際に大切なことは何ですか。",
+          "options": [
+            "不明点を推測で補う",
+            "用件だけを伝える",
+            "相手の希望や期限も正確に伝える",
+            "理由は必ず省略する"
+          ],
+          "answer": 2,
+          "explanation": "本文は用件に加えて希望する連絡方法、理由、期限も確認すると説明しています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-19 do MINAMI biên soạn mới dựa trên các chủ đề và chiến lược học tập được trình bày khái quát trong tài liệu BJT người dùng cung cấp; không sao chép câu hỏi, đáp án, kịch bản âm thanh hoặc đoạn văn có bản quyền. Từ vựng, cách đọc, nghĩa, ngữ pháp, bản dịch và câu hỏi cần giáo viên rà soát độc lập trước khi xác minh."
+    },
+    {
+      "id": "bjt-20",
+      "title": "Lịch trình, thông báo và tài liệu kết hợp nghe–đọc",
+      "stage": "Kỹ năng nghe kết hợp đọc",
+      "goal": "Đối chiếu lời nói với lịch, thông báo và tài liệu công việc để xác định thời gian, địa điểm và thay đổi.",
+      "vocabulary": [
+        {
+          "word": "日程",
+          "reading": "にってい",
+          "meaning": "lịch trình"
+        },
+        {
+          "word": "予定表",
+          "reading": "よていひょう",
+          "meaning": "bảng lịch"
+        },
+        {
+          "word": "会議室",
+          "reading": "かいぎしつ",
+          "meaning": "phòng họp"
+        },
+        {
+          "word": "開始",
+          "reading": "かいし",
+          "meaning": "bắt đầu"
+        },
+        {
+          "word": "終了",
+          "reading": "しゅうりょう",
+          "meaning": "kết thúc"
+        },
+        {
+          "word": "延期",
+          "reading": "えんき",
+          "meaning": "hoãn lại"
+        },
+        {
+          "word": "候補",
+          "reading": "こうほ",
+          "meaning": "phương án/ứng viên"
+        },
+        {
+          "word": "出席",
+          "reading": "しゅっせき",
+          "meaning": "tham dự"
+        },
+        {
+          "word": "欠席",
+          "reading": "けっせき",
+          "meaning": "vắng mặt"
+        },
+        {
+          "word": "調整",
+          "reading": "ちょうせい",
+          "meaning": "điều chỉnh"
+        },
+        {
+          "word": "締切",
+          "reading": "しめきり",
+          "meaning": "hạn chót"
+        },
+        {
+          "word": "添付",
+          "reading": "てんぷ",
+          "meaning": "đính kèm"
+        },
+        {
+          "word": "案内",
+          "reading": "あんない",
+          "meaning": "thông báo/hướng dẫn"
+        },
+        {
+          "word": "議題",
+          "reading": "ぎだい",
+          "meaning": "chủ đề cuộc họp"
+        },
+        {
+          "word": "資料",
+          "reading": "しりょう",
+          "meaning": "tài liệu"
+        },
+        {
+          "word": "更新",
+          "reading": "こうしん",
+          "meaning": "cập nhật"
+        },
+        {
+          "word": "確定",
+          "reading": "かくてい",
+          "meaning": "xác định/chốt"
+        },
+        {
+          "word": "仮",
+          "reading": "かり",
+          "meaning": "tạm thời"
+        },
+        {
+          "word": "空欄",
+          "reading": "くうらん",
+          "meaning": "ô trống"
+        },
+        {
+          "word": "変更点",
+          "reading": "へんこうてん",
+          "meaning": "điểm thay đổi"
+        }
+      ],
+      "grammar": [
+        "〜に変更になりました: Thông báo một lịch hoặc điều kiện đã được thay đổi.",
+        "〜までに提出してください: Nêu hạn chót cần hoàn thành trước hoặc vào thời điểm chỉ định.",
+        "〜と記載されています: Dẫn lại thông tin được ghi trong tài liệu."
+      ],
+      "dialogue": [
+        {
+          "speaker": "山田",
+          "text": "会議の案内を確認しましたか。開始時刻が変更になっています。"
+        },
+        {
+          "speaker": "リン",
+          "text": "はい。予定表では十時でしたが、案内には十時半と記載されています。"
+        },
+        {
+          "speaker": "山田",
+          "text": "会議室も三〇一から三〇五に変わりました。"
+        },
+        {
+          "speaker": "リン",
+          "text": "承知しました。更新された資料を参加者に共有します。"
+        }
+      ],
+      "reading": "会議の日程を調整するときは、口頭で伝えられた内容だけでなく、更新された予定表や案内も確認する。開始時刻、終了時刻、会議室、出席者、提出期限に変更がないかを照合する。古い資料を参照すると誤った案内につながるため、更新日時と確定状況を確認してから関係者へ共有する。",
+      "readingVi": "Khi điều chỉnh lịch họp, không chỉ dựa vào thông tin truyền miệng mà còn phải kiểm tra bảng lịch và thông báo đã cập nhật. Cần đối chiếu xem giờ bắt đầu, giờ kết thúc, phòng họp, người tham dự và hạn nộp có thay đổi không. Tham khảo tài liệu cũ có thể dẫn đến thông báo sai, vì vậy hãy kiểm tra thời điểm cập nhật và trạng thái chốt trước khi chia sẻ cho người liên quan.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "会議室はどこに変更されましたか。",
+          "options": [
+            "三〇一",
+            "三〇二",
+            "三〇五",
+            "三〇八"
+          ],
+          "answer": 2,
+          "explanation": "会議室は三〇一から三〇五に変更されたと述べています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "案内に記載された開始時刻は何時ですか。",
+          "options": [
+            "九時半",
+            "十時",
+            "十時半",
+            "十一時"
+          ],
+          "answer": 2,
+          "explanation": "会話では予定表の十時に対し、案内の開始時刻は十時半と確認しています。"
+        },
+        {
+          "section": "読解",
+          "question": "関係者へ案内を共有する前に確認すべきことは何ですか。",
+          "options": [
+            "資料の色",
+            "更新日時と確定状況",
+            "作成者の年齢",
+            "印刷枚数"
+          ],
+          "answer": 1,
+          "explanation": "本文は更新日時と確定状況を確認してから共有すると説明しています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-20 do MINAMI biên soạn mới dựa trên các chủ đề và chiến lược học tập được trình bày khái quát trong tài liệu BJT người dùng cung cấp; không sao chép câu hỏi, đáp án, kịch bản âm thanh hoặc đoạn văn có bản quyền. Từ vựng, cách đọc, nghĩa, ngữ pháp, bản dịch và câu hỏi cần giáo viên rà soát độc lập trước khi xác minh."
+    },
+    {
+      "id": "bjt-21",
+      "title": "Đọc email và văn bản nội bộ",
+      "stage": "Kỹ năng đọc hiểu",
+      "goal": "Đọc nhanh cấu trúc email, thông báo nội bộ và yêu cầu xử lý hồ sơ để tìm đúng thông tin cần thiết.",
+      "vocabulary": [
+        {
+          "word": "件名",
+          "reading": "けんめい",
+          "meaning": "tiêu đề email"
+        },
+        {
+          "word": "宛先",
+          "reading": "あてさき",
+          "meaning": "người nhận/nơi gửi"
+        },
+        {
+          "word": "差出人",
+          "reading": "さしだしにん",
+          "meaning": "người gửi"
+        },
+        {
+          "word": "本文",
+          "reading": "ほんぶん",
+          "meaning": "nội dung chính"
+        },
+        {
+          "word": "添付ファイル",
+          "reading": "てんぷファイル",
+          "meaning": "tệp đính kèm"
+        },
+        {
+          "word": "ご確認",
+          "reading": "ごかくにん",
+          "meaning": "xin xác nhận"
+        },
+        {
+          "word": "ご査収",
+          "reading": "ごさしゅう",
+          "meaning": "xin nhận và kiểm tra"
+        },
+        {
+          "word": "返信",
+          "reading": "へんしん",
+          "meaning": "trả lời"
+        },
+        {
+          "word": "転送",
+          "reading": "てんそう",
+          "meaning": "chuyển tiếp"
+        },
+        {
+          "word": "共有",
+          "reading": "きょうゆう",
+          "meaning": "chia sẻ"
+        },
+        {
+          "word": "通知",
+          "reading": "つうち",
+          "meaning": "thông báo"
+        },
+        {
+          "word": "掲示",
+          "reading": "けいじ",
+          "meaning": "niêm yết"
+        },
+        {
+          "word": "回覧",
+          "reading": "かいらん",
+          "meaning": "chuyển đọc tuần tự"
+        },
+        {
+          "word": "稟議",
+          "reading": "りんぎ",
+          "meaning": "đề xuất xin phê duyệt"
+        },
+        {
+          "word": "申請",
+          "reading": "しんせい",
+          "meaning": "đơn/yêu cầu xin phép"
+        },
+        {
+          "word": "承認",
+          "reading": "しょうにん",
+          "meaning": "phê duyệt"
+        },
+        {
+          "word": "却下",
+          "reading": "きゃっか",
+          "meaning": "bác bỏ"
+        },
+        {
+          "word": "記載",
+          "reading": "きさい",
+          "meaning": "ghi rõ"
+        },
+        {
+          "word": "提出",
+          "reading": "ていしゅつ",
+          "meaning": "nộp"
+        },
+        {
+          "word": "差し替え",
+          "reading": "さしかえ",
+          "meaning": "thay thế tài liệu"
+        }
+      ],
+      "grammar": [
+        "〜についてご連絡いたします: Mở đầu email để nêu chủ đề liên hệ một cách lịch sự.",
+        "〜をご確認のうえ、〜: Yêu cầu kiểm tra một nội dung rồi mới thực hiện bước tiếp theo.",
+        "〜までにご返信いただけますと幸いです: Cách yêu cầu phản hồi lịch sự, có nêu thời hạn."
+      ],
+      "dialogue": [
+        {
+          "speaker": "リン",
+          "text": "先ほどのメールに、修正版の見積書を添付しました。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "確認しました。前のファイルと差し替えたほうがよいですね。"
+        },
+        {
+          "speaker": "リン",
+          "text": "はい。旧版を使わないよう、関係部署にも転送してください。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "承知しました。内容を確認のうえ、今日中に返信します。"
+        }
+      ],
+      "reading": "社内メールを読むときは、件名、差出人、宛先を確認してから本文の目的を把握する。依頼事項が複数ある場合は、担当者と期限を分けて整理する。添付ファイルに修正版がある場合は、ファイル名や更新日を確認し、旧版と取り違えないようにする。承認が必要な申請は、指定された手順に従って提出する。",
+      "readingVi": "Khi đọc email nội bộ, hãy kiểm tra tiêu đề, người gửi và người nhận trước khi nắm mục đích của nội dung. Nếu có nhiều yêu cầu, cần tách riêng người phụ trách và thời hạn. Khi tệp đính kèm có bản sửa đổi, hãy kiểm tra tên tệp và ngày cập nhật để tránh nhầm với bản cũ. Hồ sơ cần phê duyệt phải được nộp theo đúng quy trình quy định.",
+      "questions": [
+        {
+          "section": "読解",
+          "question": "メールを読むとき、最初に確認する情報として適切なものはどれですか。",
+          "options": [
+            "件名・差出人・宛先",
+            "添付ファイルの容量だけ",
+            "送信者の年齢",
+            "本文の最後の一文だけ"
+          ],
+          "answer": 0,
+          "explanation": "本文では件名、差出人、宛先を確認してから目的を把握すると説明しています。"
+        },
+        {
+          "section": "聴解",
+          "question": "佐藤さんはいつ返信すると言っていますか。",
+          "options": [
+            "明日の朝",
+            "今日中",
+            "来週",
+            "期限は決めていない"
+          ],
+          "answer": 1,
+          "explanation": "佐藤さんは今日中に返信すると述べています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "旧版の見積書について、何をする必要がありますか。",
+          "options": [
+            "旧版を再送する",
+            "旧版を使わないよう関係部署に知らせる",
+            "添付を削除せず放置する",
+            "承認を取り消す"
+          ],
+          "answer": 1,
+          "explanation": "会話では旧版を使わないよう関係部署にも転送すると確認しています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-21 do MINAMI biên soạn mới dựa trên các chủ đề và chiến lược học tập được trình bày khái quát trong tài liệu BJT người dùng cung cấp; không sao chép câu hỏi, đáp án, kịch bản âm thanh hoặc đoạn văn có bản quyền. Từ vựng, cách đọc, nghĩa, ngữ pháp, bản dịch và câu hỏi cần giáo viên rà soát độc lập trước khi xác minh."
+    },
+    {
+      "id": "bjt-22",
+      "title": "Kính ngữ và lựa chọn cách diễn đạt phù hợp",
+      "stage": "Diễn đạt và kính ngữ",
+      "goal": "Phân biệt cách nói tôn kính, khiêm nhường và lịch sự trong giao tiếp với cấp trên, khách hàng và đối tác.",
+      "vocabulary": [
+        {
+          "word": "尊敬語",
+          "reading": "そんけいご",
+          "meaning": "kính ngữ tôn kính"
+        },
+        {
+          "word": "謙譲語",
+          "reading": "けんじょうご",
+          "meaning": "khiêm nhường ngữ"
+        },
+        {
+          "word": "丁寧語",
+          "reading": "ていねいご",
+          "meaning": "lối nói lịch sự"
+        },
+        {
+          "word": "伺う",
+          "reading": "うかがう",
+          "meaning": "đến/thăm/hỏi (khiêm nhường)"
+        },
+        {
+          "word": "参る",
+          "reading": "まいる",
+          "meaning": "đến/đi (khiêm nhường)"
+        },
+        {
+          "word": "申す",
+          "reading": "もうす",
+          "meaning": "nói (khiêm nhường)"
+        },
+        {
+          "word": "申し上げる",
+          "reading": "もうしあげる",
+          "meaning": "thưa/trình bày (khiêm nhường)"
+        },
+        {
+          "word": "拝見する",
+          "reading": "はいけんする",
+          "meaning": "xem (khiêm nhường)"
+        },
+        {
+          "word": "承知する",
+          "reading": "しょうちする",
+          "meaning": "hiểu/tiếp nhận"
+        },
+        {
+          "word": "存じる",
+          "reading": "ぞんじる",
+          "meaning": "biết/nghĩ (khiêm nhường)"
+        },
+        {
+          "word": "お越し",
+          "reading": "おこし",
+          "meaning": "đến (tôn kính)"
+        },
+        {
+          "word": "ご覧",
+          "reading": "ごらん",
+          "meaning": "xem (tôn kính)"
+        },
+        {
+          "word": "お待ちする",
+          "reading": "おまちする",
+          "meaning": "chờ (khiêm nhường)"
+        },
+        {
+          "word": "お届けする",
+          "reading": "おとどけする",
+          "meaning": "giao/đem đến (khiêm nhường)"
+        },
+        {
+          "word": "いただく",
+          "reading": "いただく",
+          "meaning": "nhận (khiêm nhường)"
+        },
+        {
+          "word": "くださる",
+          "reading": "くださる",
+          "meaning": "cho (tôn kính)"
+        },
+        {
+          "word": "差し上げる",
+          "reading": "さしあげる",
+          "meaning": "biếu/trao (khiêm nhường)"
+        },
+        {
+          "word": "お目にかかる",
+          "reading": "おめにかかる",
+          "meaning": "gặp (khiêm nhường)"
+        },
+        {
+          "word": "恐れ入る",
+          "reading": "おそれいる",
+          "meaning": "xin lỗi/làm phiền"
+        },
+        {
+          "word": "かしこまりました",
+          "reading": "かしこまりました",
+          "meaning": "tôi đã rõ (lịch sự trang trọng)"
+        }
+      ],
+      "grammar": [
+        "お／ご〜になる: Mẫu tôn kính thường dùng để nói về hành động của người cần kính trọng; phải chọn đúng từ và ngữ cảnh.",
+        "お／ご〜する: Mẫu khiêm nhường dùng khi người nói thực hiện hành động hướng tới đối phương; không dùng để nâng hành động của chính mình.",
+        "〜てくださる／〜ていただく: Phân biệt góc nhìn người thực hiện hành động và người nhận sự giúp đỡ."
+      ],
+      "dialogue": [
+        {
+          "speaker": "受付",
+          "text": "部長はもうお戻りになりましたか。"
+        },
+        {
+          "speaker": "社員",
+          "text": "いいえ、ただいま外出しております。戻り次第、部長に申し伝えます。"
+        },
+        {
+          "speaker": "受付",
+          "text": "では、資料をお渡しいただけますか。"
+        },
+        {
+          "speaker": "社員",
+          "text": "かしこまりました。こちらで拝見してから、お届けいたします。"
+        }
+      ],
+      "reading": "敬語は、相手との関係や場面に応じて使い分ける。相手の行動には尊敬語、自分側の行動には謙譲語を使うのが基本である。ただし、すべての動詞に同じ形を当てはめることはできない。誰が行動するのか、誰に向けた行動なのかを確認し、自然で分かりやすい表現を選ぶ。",
+      "readingVi": "Kính ngữ cần được lựa chọn tùy theo quan hệ với đối phương và tình huống giao tiếp. Về nguyên tắc, dùng tôn kính ngữ cho hành động của đối phương và khiêm nhường ngữ cho hành động của phía mình. Tuy nhiên, không thể áp dụng một công thức giống nhau cho mọi động từ. Cần xác định ai là người thực hiện hành động và hành động hướng đến ai để chọn cách diễn đạt tự nhiên, dễ hiểu.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "社員は部長が戻ったら何をすると言っていますか。",
+          "options": [
+            "部長に伝言する",
+            "会議を始める",
+            "資料を廃棄する",
+            "受付を変更する"
+          ],
+          "answer": 0,
+          "explanation": "戻り次第、部長に申し伝えると述べています。"
+        },
+        {
+          "section": "読解",
+          "question": "相手の行動を述べるとき、基本的に使う敬語はどれですか。",
+          "options": [
+            "謙譲語",
+            "尊敬語",
+            "普通体",
+            "命令形"
+          ],
+          "answer": 1,
+          "explanation": "本文では相手の行動には尊敬語を使うのが基本と説明しています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "社員は資料をどうすると言っていますか。",
+          "options": [
+            "確認せずに返す",
+            "拝見してから届ける",
+            "部長に郵送する",
+            "受付に預けたままにする"
+          ],
+          "answer": 1,
+          "explanation": "資料を拝見してから届けると答えています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-22 do MINAMI biên soạn mới dựa trên các chủ đề và chiến lược học tập được trình bày khái quát trong tài liệu BJT người dùng cung cấp; không sao chép câu hỏi, đáp án, kịch bản âm thanh hoặc đoạn văn có bản quyền. Từ vựng, cách đọc, nghĩa, ngữ pháp, bản dịch và câu hỏi cần giáo viên rà soát độc lập trước khi xác minh."
+    },
+    {
+      "id": "bjt-23",
+      "title": "Đoán nghĩa từ mới dựa vào ngữ cảnh",
+      "stage": "Chiến lược xử lý ngôn ngữ",
+      "goal": "Dùng thông tin trước–sau, quan hệ nguyên nhân–kết quả và cách diễn đạt tương đương để suy ra ý chính khi gặp từ chưa biết.",
+      "vocabulary": [
+        {
+          "word": "文脈",
+          "reading": "ぶんみゃく",
+          "meaning": "ngữ cảnh"
+        },
+        {
+          "word": "前後",
+          "reading": "ぜんご",
+          "meaning": "trước và sau"
+        },
+        {
+          "word": "手掛かり",
+          "reading": "てがかり",
+          "meaning": "manh mối"
+        },
+        {
+          "word": "言い換え",
+          "reading": "いいかえ",
+          "meaning": "diễn đạt lại"
+        },
+        {
+          "word": "対比",
+          "reading": "たいひ",
+          "meaning": "đối chiếu/tương phản"
+        },
+        {
+          "word": "具体例",
+          "reading": "ぐたいれい",
+          "meaning": "ví dụ cụ thể"
+        },
+        {
+          "word": "原因",
+          "reading": "げんいん",
+          "meaning": "nguyên nhân"
+        },
+        {
+          "word": "結果",
+          "reading": "けっか",
+          "meaning": "kết quả"
+        },
+        {
+          "word": "目的",
+          "reading": "もくてき",
+          "meaning": "mục đích"
+        },
+        {
+          "word": "対象",
+          "reading": "たいしょう",
+          "meaning": "đối tượng"
+        },
+        {
+          "word": "範囲",
+          "reading": "はんい",
+          "meaning": "phạm vi"
+        },
+        {
+          "word": "条件",
+          "reading": "じょうけん",
+          "meaning": "điều kiện"
+        },
+        {
+          "word": "例外",
+          "reading": "れいがい",
+          "meaning": "ngoại lệ"
+        },
+        {
+          "word": "概略",
+          "reading": "がいりゃく",
+          "meaning": "khái quát"
+        },
+        {
+          "word": "詳細",
+          "reading": "しょうさい",
+          "meaning": "chi tiết"
+        },
+        {
+          "word": "趣旨",
+          "reading": "しゅし",
+          "meaning": "chủ ý/nội dung cốt lõi"
+        },
+        {
+          "word": "要旨",
+          "reading": "ようし",
+          "meaning": "ý chính/tóm tắt"
+        },
+        {
+          "word": "根拠",
+          "reading": "こんきょ",
+          "meaning": "căn cứ"
+        },
+        {
+          "word": "推測",
+          "reading": "すいそく",
+          "meaning": "suy đoán"
+        },
+        {
+          "word": "判断",
+          "reading": "はんだん",
+          "meaning": "phán đoán"
+        }
+      ],
+      "grammar": [
+        "つまり、〜: Dùng để tóm tắt hoặc diễn đạt lại ý vừa nêu.",
+        "一方で、〜: Đưa ra mặt đối lập hoặc một góc nhìn khác.",
+        "〜ため、〜: Nối nguyên nhân/lý do với kết quả hoặc mục đích; cần đọc ngữ cảnh để xác định nghĩa."
+      ],
+      "dialogue": [
+        {
+          "speaker": "田中",
+          "text": "新しい制度は、全社員ではなく、来月入社する人を対象にしています。"
+        },
+        {
+          "speaker": "リン",
+          "text": "つまり、現在働いている社員には適用されないということですね。"
+        },
+        {
+          "speaker": "田中",
+          "text": "そのとおりです。ただし、管理職は例外です。"
+        },
+        {
+          "speaker": "リン",
+          "text": "対象範囲と例外を分けて理解しました。"
+        }
+      ],
+      "reading": "知らない語句が出てきても、すぐに読むのを止める必要はない。前後の文にある言い換え、具体例、対比、原因と結果などを手掛かりに、文章全体の趣旨をつかむ。推測した意味が後の説明と矛盾しないかを確かめ、設問に必要な情報を優先して判断する。",
+      "readingVi": "Khi gặp từ chưa biết, không nhất thiết phải dừng đọc ngay. Hãy dựa vào cách diễn đạt tương đương, ví dụ cụ thể, đối chiếu, quan hệ nguyên nhân và kết quả ở các câu trước sau để nắm chủ ý toàn đoạn. Kiểm tra xem nghĩa suy đoán có mâu thuẫn với phần giải thích tiếp theo không, rồi ưu tiên xác định thông tin cần thiết cho câu hỏi.",
+      "questions": [
+        {
+          "section": "読解",
+          "question": "知らない語句が出たとき、本文が勧めている方法はどれですか。",
+          "options": [
+            "すぐに読むのをやめる",
+            "前後の文や具体例を手掛かりにする",
+            "意味を決めつける",
+            "すべて辞書で調べるまで進まない"
+          ],
+          "answer": 1,
+          "explanation": "前後の文の言い換えや具体例などを手掛かりにすると説明しています。"
+        },
+        {
+          "section": "聴解",
+          "question": "新しい制度の対象は誰ですか。",
+          "options": [
+            "全社員",
+            "来月入社する人",
+            "管理職以外の全員",
+            "退職予定者"
+          ],
+          "answer": 1,
+          "explanation": "会話では来月入社する人が対象と説明されています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "制度の例外として挙げられたのは誰ですか。",
+          "options": [
+            "新入社員",
+            "取引先",
+            "管理職",
+            "派遣社員"
+          ],
+          "answer": 2,
+          "explanation": "田中さんは管理職が例外だと補足しています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-23 do MINAMI biên soạn mới dựa trên các chủ đề và chiến lược học tập được trình bày khái quát trong tài liệu BJT người dùng cung cấp; không sao chép câu hỏi, đáp án, kịch bản âm thanh hoặc đoạn văn có bản quyền. Từ vựng, cách đọc, nghĩa, ngữ pháp, bản dịch và câu hỏi cần giáo viên rà soát độc lập trước khi xác minh."
+    },
+    {
+      "id": "bjt-24",
+      "title": "Chiến lược làm bài và phân bổ thời gian",
+      "stage": "Chiến lược luyện thi",
+      "goal": "Đọc trước câu hỏi, xác định từ khóa, ghi nhớ ý chính và phân bổ thời gian hợp lý mà không mắc kẹt ở một câu.",
+      "vocabulary": [
+        {
+          "word": "設問",
+          "reading": "せつもん",
+          "meaning": "câu hỏi"
+        },
+        {
+          "word": "選択肢",
+          "reading": "せんたくし",
+          "meaning": "phương án lựa chọn"
+        },
+        {
+          "word": "先読み",
+          "reading": "さきよみ",
+          "meaning": "đọc trước"
+        },
+        {
+          "word": "聞き取る",
+          "reading": "ききとる",
+          "meaning": "nghe và nắm bắt"
+        },
+        {
+          "word": "要点",
+          "reading": "ようてん",
+          "meaning": "điểm chính"
+        },
+        {
+          "word": "メモ",
+          "reading": "めも",
+          "meaning": "ghi chú"
+        },
+        {
+          "word": "消去",
+          "reading": "しょうきょ",
+          "meaning": "loại bỏ"
+        },
+        {
+          "word": "見直し",
+          "reading": "みなおし",
+          "meaning": "xem lại"
+        },
+        {
+          "word": "時間配分",
+          "reading": "じかんはいぶん",
+          "meaning": "phân bổ thời gian"
+        },
+        {
+          "word": "制限時間",
+          "reading": "せいげんじかん",
+          "meaning": "thời gian giới hạn"
+        },
+        {
+          "word": "解答",
+          "reading": "かいとう",
+          "meaning": "đáp án/trả lời"
+        },
+        {
+          "word": "保留",
+          "reading": "ほりゅう",
+          "meaning": "tạm để lại"
+        },
+        {
+          "word": "集中",
+          "reading": "しゅうちゅう",
+          "meaning": "tập trung"
+        },
+        {
+          "word": "切り替え",
+          "reading": "きりかえ",
+          "meaning": "chuyển đổi"
+        },
+        {
+          "word": "優先",
+          "reading": "ゆうせん",
+          "meaning": "ưu tiên"
+        },
+        {
+          "word": "根拠",
+          "reading": "こんきょ",
+          "meaning": "căn cứ"
+        },
+        {
+          "word": "一致",
+          "reading": "いっち",
+          "meaning": "trùng khớp"
+        },
+        {
+          "word": "不一致",
+          "reading": "ふいっち",
+          "meaning": "không trùng khớp"
+        },
+        {
+          "word": "誤答",
+          "reading": "ごとう",
+          "meaning": "đáp án sai"
+        },
+        {
+          "word": "復習",
+          "reading": "ふくしゅう",
+          "meaning": "ôn tập"
+        }
+      ],
+      "grammar": [
+        "〜に注意を向ける: Hướng sự chú ý vào một điểm/thông tin cụ thể.",
+        "〜に時間をかけすぎない: Khuyên không dành quá nhiều thời gian cho một việc.",
+        "〜を基に判断する: Đưa ra phán đoán dựa trên căn cứ hoặc thông tin đã xác nhận."
+      ],
+      "dialogue": [
+        {
+          "speaker": "リン",
+          "text": "分からない問題が出たら、どうすればいいでしょうか。"
+        },
+        {
+          "speaker": "先輩",
+          "text": "一問に時間をかけすぎず、分かる問題を先に進めるといいですよ。"
+        },
+        {
+          "speaker": "リン",
+          "text": "選択肢を先に読んで、聞くポイントを決めます。"
+        },
+        {
+          "speaker": "先輩",
+          "text": "そうですね。最後まで集中し、根拠を基に答えを選びましょう。"
+        }
+      ],
+      "reading": "試験では、すべての問題に同じ時間をかけられるとは限らない。音声を聞く問題では、設問や選択肢から確認すべき情報を先に把握し、聞き逃した部分にこだわりすぎない。読解では、設問の要求を確認してから本文の該当箇所を探す。練習後は正誤だけでなく、判断の根拠と時間の使い方も振り返る。",
+      "readingVi": "Trong kỳ thi, không phải câu nào cũng có thể dành cùng một lượng thời gian. Với câu nghe, hãy nắm trước thông tin cần xác nhận qua câu hỏi và lựa chọn, đừng quá mắc kẹt ở phần đã nghe lỡ. Với đọc hiểu, hãy xác định yêu cầu của câu hỏi rồi tìm phần tương ứng trong văn bản. Sau khi luyện tập, ngoài đúng sai, hãy xem lại căn cứ khi lựa chọn và cách sử dụng thời gian.",
+      "questions": [
+        {
+          "section": "聴解",
+          "question": "先輩は分からない問題が出たとき、どうするよう勧めていますか。",
+          "options": [
+            "一問に長い時間をかける",
+            "分かる問題を先に進める",
+            "試験を中断する",
+            "すべての選択肢を暗記する"
+          ],
+          "answer": 1,
+          "explanation": "一問に時間をかけすぎず、分かる問題を先に進めると助言しています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "リンさんは音声を聞く前に何をすると言っていますか。",
+          "options": [
+            "選択肢を先に読む",
+            "答えを決めておく",
+            "資料を閉じる",
+            "メモを捨てる"
+          ],
+          "answer": 0,
+          "explanation": "選択肢を先に読んで、聞くポイントを決めると述べています。"
+        },
+        {
+          "section": "読解",
+          "question": "練習後に振り返るべきこととして本文に挙げられているものはどれですか。",
+          "options": [
+            "正誤だけ",
+            "判断の根拠と時間の使い方",
+            "受験者の人数",
+            "問題の印刷形式"
+          ],
+          "answer": 1,
+          "explanation": "本文は正誤に加え、判断の根拠と時間の使い方も振り返るとしています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-24 do MINAMI biên soạn mới dựa trên các chủ đề và chiến lược học tập được trình bày khái quát trong tài liệu BJT người dùng cung cấp; không sao chép câu hỏi, đáp án, kịch bản âm thanh hoặc đoạn văn có bản quyền. Từ vựng, cách đọc, nghĩa, ngữ pháp, bản dịch và câu hỏi cần giáo viên rà soát độc lập trước khi xác minh."
     }
   ]
 }

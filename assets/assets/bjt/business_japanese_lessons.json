@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "language": "ja-JP",
-  "sourcePolicy": "Original MINAMI learning content. Authored from public BJT competency descriptions and workplace Japanese scenarios; not copied from protected BJT questions or paid textbooks.",
+  "sourcePolicy": "Original MINAMI learning content. Expanded with original workplace scenarios aligned to the seven publicly described BJT business-communication abilities and the official three-part test structure. Not copied from protected BJT questions or paid textbooks. New lessons remain unverified drafts pending independent teacher review.",
   "lessons": [
     {
       "id": "bjt-01",
@@ -2102,6 +2102,1056 @@
       "verification_source": null,
       "needs_review": true,
       "review_note": "Bài học BJT id=bjt-12 (stage=Quản lý công việc) biên soạn nội bộ, chưa được đối chiếu trực tiếp với nguồn/tài liệu chuẩn BJT chính thức."
+    },
+    {
+      "id": "bjt-13",
+      "title": "Đọc biểu đồ và báo cáo số liệu",
+      "stage": "Phân tích thông tin",
+      "goal": "Nắm xu hướng, so sánh số liệu và trình bày nhận xét từ bảng hoặc biểu đồ.",
+      "vocabulary": [
+        {
+          "word": "売上",
+          "reading": "うりあげ",
+          "meaning": "doanh thu"
+        },
+        {
+          "word": "実績",
+          "reading": "じっせき",
+          "meaning": "kết quả thực tế"
+        },
+        {
+          "word": "目標",
+          "reading": "もくひょう",
+          "meaning": "mục tiêu"
+        },
+        {
+          "word": "達成",
+          "reading": "たっせい",
+          "meaning": "đạt được"
+        },
+        {
+          "word": "未達",
+          "reading": "みたつ",
+          "meaning": "chưa đạt"
+        },
+        {
+          "word": "前年比",
+          "reading": "ぜんねんひ",
+          "meaning": "so với cùng kỳ năm trước"
+        },
+        {
+          "word": "前月比",
+          "reading": "ぜんげつひ",
+          "meaning": "so với tháng trước"
+        },
+        {
+          "word": "増加",
+          "reading": "ぞうか",
+          "meaning": "tăng"
+        },
+        {
+          "word": "減少",
+          "reading": "げんしょう",
+          "meaning": "giảm"
+        },
+        {
+          "word": "横ばい",
+          "reading": "よこばい",
+          "meaning": "đi ngang"
+        },
+        {
+          "word": "推移",
+          "reading": "すいい",
+          "meaning": "diễn biến"
+        },
+        {
+          "word": "傾向",
+          "reading": "けいこう",
+          "meaning": "xu hướng"
+        },
+        {
+          "word": "割合",
+          "reading": "わりあい",
+          "meaning": "tỷ lệ"
+        },
+        {
+          "word": "比率",
+          "reading": "ひりつ",
+          "meaning": "tỷ suất"
+        },
+        {
+          "word": "内訳",
+          "reading": "うちわけ",
+          "meaning": "chi tiết phân bổ"
+        },
+        {
+          "word": "平均",
+          "reading": "へいきん",
+          "meaning": "trung bình"
+        },
+        {
+          "word": "合計",
+          "reading": "ごうけい",
+          "meaning": "tổng cộng"
+        },
+        {
+          "word": "比較",
+          "reading": "ひかく",
+          "meaning": "so sánh"
+        },
+        {
+          "word": "分析",
+          "reading": "ぶんせき",
+          "meaning": "phân tích"
+        },
+        {
+          "word": "見込み",
+          "reading": "みこみ",
+          "meaning": "dự kiến"
+        }
+      ],
+      "grammar": [
+        "AはBに比べて〜: Dùng để so sánh A với B; cần nêu rõ cùng đơn vị hoặc cùng kỳ.",
+        "〜が前年を上回る／下回る: Diễn đạt kết quả cao hơn/thấp hơn năm trước.",
+        "〜と見込まれる: Nêu dự báo dựa trên dữ liệu hiện có; không trình bày dự báo như kết quả đã xảy ra."
+      ],
+      "dialogue": [
+        {
+          "speaker": "リン",
+          "text": "こちらのグラフをご覧ください。第2四半期の売上は前期に比べて8％増加しました。"
+        },
+        {
+          "speaker": "田中",
+          "text": "増加の主な理由は何でしょうか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "法人向け商品の受注が伸びたためと考えられます。"
+        },
+        {
+          "speaker": "田中",
+          "text": "分かりました。来期の見込みも資料に追加してください。"
+        }
+      ],
+      "reading": "第2四半期の売上は前期比8％増となった。特に法人向け商品の売上が伸び、全体の増加を支えた。一方、個人向け商品はほぼ横ばいで推移している。来期は新商品の投入により、売上のさらなる増加が見込まれるが、広告費の増加も考慮する必要がある。",
+      "readingVi": "Doanh thu quý II tăng 8% so với quý trước. Đặc biệt, doanh số sản phẩm dành cho doanh nghiệp tăng và đóng góp vào mức tăng chung. Trong khi đó, sản phẩm dành cho khách hàng cá nhân gần như đi ngang. Quý tới, doanh thu được dự báo tiếp tục tăng nhờ sản phẩm mới, nhưng cũng cần tính đến chi phí quảng cáo tăng.",
+      "questions": [
+        {
+          "section": "読解",
+          "question": "第2四半期の売上はどうなりましたか。",
+          "options": [
+            "前期比8％増加した",
+            "前年と同じだった",
+            "8％減少した",
+            "データがない"
+          ],
+          "answer": 0,
+          "explanation": "本文に「前期比8％増」とあります。"
+        },
+        {
+          "section": "聴読解",
+          "question": "個人向け商品の売上について正しいものはどれですか。",
+          "options": [
+            "大幅に増加した",
+            "ほぼ横ばいだった",
+            "販売を終了した",
+            "法人向けに変更した"
+          ],
+          "answer": 1,
+          "explanation": "本文では個人向け商品は「ほぼ横ばい」と説明されています。"
+        },
+        {
+          "section": "聴解",
+          "question": "田中さんはリンさんに何を追加するよう頼みましたか。",
+          "options": [
+            "広告の写真",
+            "来期の見込み",
+            "社員名簿",
+            "前年度の議事録"
+          ],
+          "answer": 1,
+          "explanation": "最後に「来期の見込みも資料に追加」と依頼しています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-13 do MINAMI biên soạn mới theo các năng lực giao tiếp kinh doanh mô tả công khai bởi Kanken; từ vựng, diễn đạt và câu hỏi cần giáo viên rà soát độc lập trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "bjt-14",
+      "title": "Chất lượng sản phẩm và xử lý lỗi",
+      "stage": "Quản lý chất lượng",
+      "goal": "Mô tả lỗi, xác định phạm vi ảnh hưởng và phối hợp biện pháp khắc phục.",
+      "vocabulary": [
+        {
+          "word": "品質",
+          "reading": "ひんしつ",
+          "meaning": "chất lượng"
+        },
+        {
+          "word": "品質管理",
+          "reading": "ひんしつかんり",
+          "meaning": "quản lý chất lượng"
+        },
+        {
+          "word": "不良品",
+          "reading": "ふりょうひん",
+          "meaning": "hàng lỗi"
+        },
+        {
+          "word": "不具合",
+          "reading": "ふぐあい",
+          "meaning": "sự cố/lỗi kỹ thuật"
+        },
+        {
+          "word": "検品",
+          "reading": "けんぴん",
+          "meaning": "kiểm hàng"
+        },
+        {
+          "word": "検査",
+          "reading": "けんさ",
+          "meaning": "kiểm tra"
+        },
+        {
+          "word": "原因",
+          "reading": "げんいん",
+          "meaning": "nguyên nhân"
+        },
+        {
+          "word": "原因究明",
+          "reading": "げんいんきゅうめい",
+          "meaning": "làm rõ nguyên nhân"
+        },
+        {
+          "word": "再発",
+          "reading": "さいはつ",
+          "meaning": "tái diễn"
+        },
+        {
+          "word": "再発防止",
+          "reading": "さいはつぼうし",
+          "meaning": "ngăn tái diễn"
+        },
+        {
+          "word": "対策",
+          "reading": "たいさく",
+          "meaning": "biện pháp"
+        },
+        {
+          "word": "改善",
+          "reading": "かいぜん",
+          "meaning": "cải tiến"
+        },
+        {
+          "word": "交換",
+          "reading": "こうかん",
+          "meaning": "đổi hàng"
+        },
+        {
+          "word": "返品",
+          "reading": "へんぴん",
+          "meaning": "trả hàng"
+        },
+        {
+          "word": "回収",
+          "reading": "かいしゅう",
+          "meaning": "thu hồi"
+        },
+        {
+          "word": "対象",
+          "reading": "たいしょう",
+          "meaning": "đối tượng/phạm vi"
+        },
+        {
+          "word": "ロット",
+          "reading": "ろっと",
+          "meaning": "lô sản xuất"
+        },
+        {
+          "word": "基準",
+          "reading": "きじゅん",
+          "meaning": "tiêu chuẩn"
+        },
+        {
+          "word": "許容範囲",
+          "reading": "きょようはんい",
+          "meaning": "phạm vi cho phép"
+        },
+        {
+          "word": "報告書",
+          "reading": "ほうこくしょ",
+          "meaning": "báo cáo"
+        }
+      ],
+      "grammar": [
+        "〜に不具合が発生する: Nêu sự cố phát sinh ở sản phẩm/thiết bị.",
+        "〜を対象に調査する: Chỉ rõ phạm vi được điều tra.",
+        "〜を徹底する: Nhấn mạnh việc thực hiện triệt để một biện pháp."
+      ],
+      "dialogue": [
+        {
+          "speaker": "グエン",
+          "text": "出荷した製品の一部に不具合が見つかりました。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "対象となるロットと数量は確認できていますか。"
+        },
+        {
+          "speaker": "グエン",
+          "text": "現在、対象ロットを特定し、原因を調査しております。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "調査結果をまとめ、再発防止策とともに報告してください。"
+        }
+      ],
+      "reading": "品質管理部は、出荷済み製品の一部に発生した不具合について調査を開始した。まず対象ロットを特定し、在庫品の出荷を一時停止する。その後、製造記録と検査結果を確認して原因を究明し、必要に応じて交換または回収を実施する。最終報告書には再発防止策を明記する。",
+      "readingVi": "Bộ phận quản lý chất lượng đã bắt đầu điều tra lỗi phát sinh ở một phần sản phẩm đã xuất xưởng. Trước tiên, họ xác định lô hàng liên quan và tạm dừng xuất kho hàng tồn. Sau đó, họ kiểm tra hồ sơ sản xuất và kết quả kiểm định để làm rõ nguyên nhân, rồi tiến hành đổi hoặc thu hồi nếu cần. Báo cáo cuối cùng phải ghi rõ biện pháp ngăn lỗi tái diễn.",
+      "questions": [
+        {
+          "section": "読解",
+          "question": "最初に行うことは何ですか。",
+          "options": [
+            "広告を変更する",
+            "対象ロットを特定する",
+            "価格を上げる",
+            "販売先を増やす"
+          ],
+          "answer": 1,
+          "explanation": "最初に対象ロットを特定すると書かれています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "調査で確認する資料はどれですか。",
+          "options": [
+            "製造記録と検査結果",
+            "社員旅行の予定",
+            "広告契約書",
+            "交通費の申請"
+          ],
+          "answer": 0,
+          "explanation": "製造記録と検査結果を確認するとあります。"
+        },
+        {
+          "section": "聴解",
+          "question": "佐藤さんが求めている報告内容は何ですか。",
+          "options": [
+            "売上予測だけ",
+            "原因と再発防止策を含む調査結果",
+            "新商品の企画",
+            "休暇申請"
+          ],
+          "answer": 1,
+          "explanation": "調査結果と再発防止策を報告するよう求めています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-14 do MINAMI biên soạn mới theo các năng lực giao tiếp kinh doanh mô tả công khai bởi Kanken; từ vựng, diễn đạt và câu hỏi cần giáo viên rà soát độc lập trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "bjt-15",
+      "title": "Dự án, tiến độ và quản lý rủi ro",
+      "stage": "Quản lý dự án",
+      "goal": "Theo dõi mốc công việc, nhận diện chậm trễ và đề xuất phương án ứng phó.",
+      "vocabulary": [
+        {
+          "word": "プロジェクト",
+          "reading": "ぷろじぇくと",
+          "meaning": "dự án"
+        },
+        {
+          "word": "進捗",
+          "reading": "しんちょく",
+          "meaning": "tiến độ"
+        },
+        {
+          "word": "工程",
+          "reading": "こうてい",
+          "meaning": "công đoạn/tiến trình"
+        },
+        {
+          "word": "期限",
+          "reading": "きげん",
+          "meaning": "hạn chót"
+        },
+        {
+          "word": "納期",
+          "reading": "のうき",
+          "meaning": "hạn giao hàng"
+        },
+        {
+          "word": "遅延",
+          "reading": "ちえん",
+          "meaning": "chậm trễ"
+        },
+        {
+          "word": "前倒し",
+          "reading": "まえだおし",
+          "meaning": "làm sớm hơn kế hoạch"
+        },
+        {
+          "word": "後ろ倒し",
+          "reading": "うしろだおし",
+          "meaning": "lùi lại"
+        },
+        {
+          "word": "優先順位",
+          "reading": "ゆうせんじゅんい",
+          "meaning": "thứ tự ưu tiên"
+        },
+        {
+          "word": "課題",
+          "reading": "かだい",
+          "meaning": "vấn đề cần xử lý"
+        },
+        {
+          "word": "リスク",
+          "reading": "りすく",
+          "meaning": "rủi ro"
+        },
+        {
+          "word": "影響",
+          "reading": "えいきょう",
+          "meaning": "ảnh hưởng"
+        },
+        {
+          "word": "対応策",
+          "reading": "たいおうさく",
+          "meaning": "phương án ứng phó"
+        },
+        {
+          "word": "担当者",
+          "reading": "たんとうしゃ",
+          "meaning": "người phụ trách"
+        },
+        {
+          "word": "分担",
+          "reading": "ぶんたん",
+          "meaning": "phân công"
+        },
+        {
+          "word": "見直し",
+          "reading": "みなおし",
+          "meaning": "xem xét lại"
+        },
+        {
+          "word": "着手",
+          "reading": "ちゃくしゅ",
+          "meaning": "bắt tay vào"
+        },
+        {
+          "word": "完了",
+          "reading": "かんりょう",
+          "meaning": "hoàn tất"
+        },
+        {
+          "word": "未完了",
+          "reading": "みかんりょう",
+          "meaning": "chưa hoàn tất"
+        },
+        {
+          "word": "共有",
+          "reading": "きょうゆう",
+          "meaning": "chia sẻ"
+        }
+      ],
+      "grammar": [
+        "〜までに完了する予定です: Nêu kế hoạch hoàn thành trước một mốc thời gian.",
+        "〜の影響で、〜が遅れている: Nêu nguyên nhân và hệ quả của chậm tiến độ.",
+        "〜に備えて、〜しておく: Chuẩn bị trước để ứng phó một rủi ro."
+      ],
+      "dialogue": [
+        {
+          "speaker": "山本",
+          "text": "開発工程の進捗はいかがですか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "テスト工程が二日ほど遅れています。仕様変更の影響です。"
+        },
+        {
+          "speaker": "山本",
+          "text": "納期への影響を確認し、優先順位を見直しましょう。"
+        },
+        {
+          "speaker": "リン",
+          "text": "本日中に対応策と新しい工程表を共有いたします。"
+        }
+      ],
+      "reading": "新システムの開発プロジェクトでは、仕様変更によりテスト工程に遅れが生じている。プロジェクト責任者は、納期への影響を確認したうえで、重要度の高い機能から優先的に検証する方針を示した。担当者は作業分担を見直し、遅延がさらに広がる場合に備えた対応策を準備する。",
+      "readingVi": "Trong dự án phát triển hệ thống mới, thay đổi đặc tả khiến công đoạn kiểm thử bị chậm. Người phụ trách dự án đã nêu phương án kiểm tra trước các chức năng quan trọng sau khi xác định ảnh hưởng tới hạn giao. Các thành viên xem xét lại phân công và chuẩn bị phương án ứng phó nếu tình trạng chậm trễ lan rộng.",
+      "questions": [
+        {
+          "section": "読解",
+          "question": "テスト工程が遅れている理由は何ですか。",
+          "options": [
+            "人員の退職",
+            "仕様変更",
+            "天候",
+            "予算の増加"
+          ],
+          "answer": 1,
+          "explanation": "本文に仕様変更の影響とあります。"
+        },
+        {
+          "section": "聴解",
+          "question": "山本さんは何を先に確認するよう求めていますか。",
+          "options": [
+            "納期への影響",
+            "社員の住所",
+            "広告の効果",
+            "出張費"
+          ],
+          "answer": 0,
+          "explanation": "納期への影響を確認するよう話しています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "担当者が本日中に共有するものは何ですか。",
+          "options": [
+            "新製品の写真",
+            "対応策と新しい工程表",
+            "採用計画",
+            "請求書"
+          ],
+          "answer": 1,
+          "explanation": "リンさんが対応策と新しい工程表を共有すると答えています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-15 do MINAMI biên soạn mới theo các năng lực giao tiếp kinh doanh mô tả công khai bởi Kanken; từ vựng, diễn đạt và câu hỏi cần giáo viên rà soát độc lập trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "bjt-16",
+      "title": "Tuân thủ, bảo mật và quản lý thông tin",
+      "stage": "Quản trị doanh nghiệp",
+      "goal": "Hiểu quy tắc xử lý dữ liệu, báo cáo sự cố và kiểm soát quyền truy cập.",
+      "vocabulary": [
+        {
+          "word": "コンプライアンス",
+          "reading": "こんぷらいあんす",
+          "meaning": "tuân thủ"
+        },
+        {
+          "word": "規程",
+          "reading": "きてい",
+          "meaning": "quy định"
+        },
+        {
+          "word": "規則",
+          "reading": "きそく",
+          "meaning": "nội quy"
+        },
+        {
+          "word": "個人情報",
+          "reading": "こじんじょうほう",
+          "meaning": "thông tin cá nhân"
+        },
+        {
+          "word": "機密情報",
+          "reading": "きみつじょうほう",
+          "meaning": "thông tin mật"
+        },
+        {
+          "word": "情報漏えい",
+          "reading": "じょうほうろうえい",
+          "meaning": "rò rỉ thông tin"
+        },
+        {
+          "word": "アクセス権",
+          "reading": "あくせすけん",
+          "meaning": "quyền truy cập"
+        },
+        {
+          "word": "権限",
+          "reading": "けんげん",
+          "meaning": "thẩm quyền"
+        },
+        {
+          "word": "承認",
+          "reading": "しょうにん",
+          "meaning": "phê duyệt"
+        },
+        {
+          "word": "申請",
+          "reading": "しんせい",
+          "meaning": "đơn/yêu cầu"
+        },
+        {
+          "word": "記録",
+          "reading": "きろく",
+          "meaning": "ghi chép"
+        },
+        {
+          "word": "保管",
+          "reading": "ほかん",
+          "meaning": "lưu trữ"
+        },
+        {
+          "word": "削除",
+          "reading": "さくじょ",
+          "meaning": "xóa"
+        },
+        {
+          "word": "共有範囲",
+          "reading": "きょうゆうはんい",
+          "meaning": "phạm vi chia sẻ"
+        },
+        {
+          "word": "持ち出し",
+          "reading": "もちだし",
+          "meaning": "mang ra ngoài"
+        },
+        {
+          "word": "暗号化",
+          "reading": "あんごうか",
+          "meaning": "mã hóa"
+        },
+        {
+          "word": "本人確認",
+          "reading": "ほんにんかくにん",
+          "meaning": "xác minh danh tính"
+        },
+        {
+          "word": "監査",
+          "reading": "かんさ",
+          "meaning": "kiểm toán/kiểm tra"
+        },
+        {
+          "word": "違反",
+          "reading": "いはん",
+          "meaning": "vi phạm"
+        },
+        {
+          "word": "再発防止",
+          "reading": "さいはつぼうし",
+          "meaning": "ngăn tái diễn"
+        }
+      ],
+      "grammar": [
+        "〜に従って取り扱う: Xử lý theo đúng quy định/hướng dẫn.",
+        "〜する前に承認を得る: Phải xin phê duyệt trước khi thực hiện.",
+        "万が一〜場合は、直ちに報告する: Nêu quy trình báo cáo ngay khi sự cố xảy ra."
+      ],
+      "dialogue": [
+        {
+          "speaker": "総務",
+          "text": "顧客データを社外に送る場合は、事前承認が必要です。"
+        },
+        {
+          "speaker": "グエン",
+          "text": "共有先のアクセス権も確認したほうがよいでしょうか。"
+        },
+        {
+          "speaker": "総務",
+          "text": "はい。必要な担当者だけが閲覧できる設定にしてください。"
+        },
+        {
+          "speaker": "グエン",
+          "text": "承知しました。誤送信などがあれば直ちに報告します。"
+        }
+      ],
+      "reading": "当社では、顧客情報や機密資料を取り扱う際、社内規程に従って保管・共有することを定めている。社外への送信や記録媒体への保存には、事前承認が必要である。また、共有フォルダのアクセス権は業務上必要な担当者に限定する。情報漏えいの可能性に気づいた場合は、自己判断で削除せず、直ちに管理部門へ報告する。",
+      "readingVi": "Công ty quy định phải lưu trữ và chia sẻ thông tin khách hàng hoặc tài liệu mật theo nội quy nội bộ. Việc gửi ra ngoài hoặc lưu vào thiết bị ghi dữ liệu cần được phê duyệt trước. Quyền truy cập thư mục dùng chung chỉ giới hạn cho người thực sự cần thiết trong công việc. Nếu phát hiện nguy cơ rò rỉ thông tin, không tự ý xóa mà phải báo ngay cho bộ phận quản lý.",
+      "questions": [
+        {
+          "section": "読解",
+          "question": "社外へ顧客情報を送る場合、何が必要ですか。",
+          "options": [
+            "事前承認",
+            "口頭の挨拶",
+            "広告掲載",
+            "価格交渉"
+          ],
+          "answer": 0,
+          "explanation": "社外への送信には事前承認が必要とあります。"
+        },
+        {
+          "section": "聴読解",
+          "question": "共有フォルダのアクセス権は誰に設定しますか。",
+          "options": [
+            "全員",
+            "取引先全員",
+            "業務上必要な担当者",
+            "退職者"
+          ],
+          "answer": 2,
+          "explanation": "必要な担当者に限定すると説明されています。"
+        },
+        {
+          "section": "聴解",
+          "question": "情報漏えいの可能性に気づいた場合、どうしますか。",
+          "options": [
+            "自分で記録を消す",
+            "何もしない",
+            "直ちに管理部門へ報告する",
+            "SNSに投稿する"
+          ],
+          "answer": 2,
+          "explanation": "直ちに管理部門へ報告するとあります。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-16 do MINAMI biên soạn mới theo các năng lực giao tiếp kinh doanh mô tả công khai bởi Kanken; từ vựng, diễn đạt và câu hỏi cần giáo viên rà soát độc lập trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "bjt-17",
+      "title": "Thương lượng điều kiện và phương án hợp tác",
+      "stage": "Giao tiếp đối ngoại",
+      "goal": "Trình bày điều kiện, nhượng bộ có giới hạn và xác nhận thỏa thuận.",
+      "vocabulary": [
+        {
+          "word": "条件",
+          "reading": "じょうけん",
+          "meaning": "điều kiện"
+        },
+        {
+          "word": "交渉",
+          "reading": "こうしょう",
+          "meaning": "đàm phán"
+        },
+        {
+          "word": "合意",
+          "reading": "ごうい",
+          "meaning": "đồng thuận"
+        },
+        {
+          "word": "妥協",
+          "reading": "だきょう",
+          "meaning": "thỏa hiệp"
+        },
+        {
+          "word": "譲歩",
+          "reading": "じょうほ",
+          "meaning": "nhượng bộ"
+        },
+        {
+          "word": "見積もり",
+          "reading": "みつもり",
+          "meaning": "báo giá/dự toán"
+        },
+        {
+          "word": "価格",
+          "reading": "かかく",
+          "meaning": "giá cả"
+        },
+        {
+          "word": "単価",
+          "reading": "たんか",
+          "meaning": "đơn giá"
+        },
+        {
+          "word": "納期",
+          "reading": "のうき",
+          "meaning": "hạn giao"
+        },
+        {
+          "word": "支払条件",
+          "reading": "しはらいじょうけん",
+          "meaning": "điều kiện thanh toán"
+        },
+        {
+          "word": "契約",
+          "reading": "けいやく",
+          "meaning": "hợp đồng"
+        },
+        {
+          "word": "契約書",
+          "reading": "けいやくしょ",
+          "meaning": "văn bản hợp đồng"
+        },
+        {
+          "word": "有効期限",
+          "reading": "ゆうこうきげん",
+          "meaning": "thời hạn hiệu lực"
+        },
+        {
+          "word": "最低数量",
+          "reading": "さいていすうりょう",
+          "meaning": "số lượng tối thiểu"
+        },
+        {
+          "word": "追加費用",
+          "reading": "ついかひよう",
+          "meaning": "chi phí phát sinh"
+        },
+        {
+          "word": "再検討",
+          "reading": "さいけんとう",
+          "meaning": "xem xét lại"
+        },
+        {
+          "word": "提案",
+          "reading": "ていあん",
+          "meaning": "đề xuất"
+        },
+        {
+          "word": "代替案",
+          "reading": "だいたいあん",
+          "meaning": "phương án thay thế"
+        },
+        {
+          "word": "双方",
+          "reading": "そうほう",
+          "meaning": "hai bên"
+        },
+        {
+          "word": "折り合い",
+          "reading": "おりあい",
+          "meaning": "điểm dung hòa"
+        }
+      ],
+      "grammar": [
+        "〜を条件として、〜: Nêu một điều kiện để chấp nhận đề xuất.",
+        "〜ということでよろしいでしょうか: Xác nhận lại nội dung hai bên vừa thống nhất.",
+        "ご希望に沿う形で再検討いたします: Thể hiện sẽ xem xét lại theo mong muốn đối tác, chưa đồng nghĩa đã chấp thuận."
+      ],
+      "dialogue": [
+        {
+          "speaker": "佐藤",
+          "text": "ご提示の単価では、予算を超えてしまいます。"
+        },
+        {
+          "speaker": "リン",
+          "text": "数量を年間契約にしていただければ、単価を再検討できます。"
+        },
+        {
+          "speaker": "佐藤",
+          "text": "納期は現行の条件を維持できますか。"
+        },
+        {
+          "speaker": "リン",
+          "text": "納期は変更せず、価格については改めて見積書を提出いたします。"
+        }
+      ],
+      "reading": "取引先との価格交渉では、単価だけでなく発注数量、納期、支払条件、契約期間を合わせて確認する必要がある。一方の条件だけを変更すると、追加費用や納期への影響が生じることがある。合意した内容は口頭だけで済ませず、見積書や契約書に反映し、双方で確認する。",
+      "readingVi": "Khi đàm phán giá với đối tác, cần xác nhận đồng thời đơn giá, số lượng đặt hàng, thời hạn giao, điều kiện thanh toán và thời hạn hợp đồng. Nếu chỉ thay đổi một điều kiện, có thể phát sinh chi phí hoặc ảnh hưởng tiến độ giao hàng. Nội dung đã thống nhất không nên chỉ dừng ở lời nói mà cần được ghi vào báo giá hoặc hợp đồng và hai bên cùng xác nhận.",
+      "questions": [
+        {
+          "section": "読解",
+          "question": "価格交渉で合わせて確認する項目は何ですか。",
+          "options": [
+            "数量・納期・支払条件・契約期間",
+            "社員の趣味",
+            "社内行事",
+            "広告の色"
+          ],
+          "answer": 0,
+          "explanation": "本文に交渉時の確認項目が列挙されています。"
+        },
+        {
+          "section": "聴解",
+          "question": "リンさんは何を条件に単価を再検討できますか。",
+          "options": [
+            "年間契約にすること",
+            "納期を延ばすこと",
+            "契約を中止すること",
+            "支払を現金にすること"
+          ],
+          "answer": 0,
+          "explanation": "年間契約を条件に単価を再検討すると述べています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "合意内容を確実にする方法はどれですか。",
+          "options": [
+            "口頭だけで済ませる",
+            "見積書や契約書に反映して双方で確認する",
+            "記録を残さない",
+            "後日一方だけで変更する"
+          ],
+          "answer": 1,
+          "explanation": "書面に反映し双方で確認すると説明されています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-17 do MINAMI biên soạn mới theo các năng lực giao tiếp kinh doanh mô tả công khai bởi Kanken; từ vựng, diễn đạt và câu hỏi cần giáo viên rà soát độc lập trước khi đánh dấu xác minh."
+    },
+    {
+      "id": "bjt-18",
+      "title": "Khác biệt văn hóa và điều chỉnh cách giao tiếp",
+      "stage": "Giao tiếp liên văn hóa",
+      "goal": "Nhận biết vai trò, ngữ cảnh và cách diễn đạt phù hợp khi làm việc với người khác nền tảng.",
+      "vocabulary": [
+        {
+          "word": "商習慣",
+          "reading": "しょうしゅうかん",
+          "meaning": "tập quán kinh doanh"
+        },
+        {
+          "word": "文化",
+          "reading": "ぶんか",
+          "meaning": "văn hóa"
+        },
+        {
+          "word": "背景",
+          "reading": "はいけい",
+          "meaning": "bối cảnh"
+        },
+        {
+          "word": "立場",
+          "reading": "たちば",
+          "meaning": "lập trường/vị trí"
+        },
+        {
+          "word": "役割",
+          "reading": "やくわり",
+          "meaning": "vai trò"
+        },
+        {
+          "word": "関係者",
+          "reading": "かんけいしゃ",
+          "meaning": "người liên quan"
+        },
+        {
+          "word": "認識",
+          "reading": "にんしき",
+          "meaning": "nhận thức"
+        },
+        {
+          "word": "誤解",
+          "reading": "ごかい",
+          "meaning": "hiểu lầm"
+        },
+        {
+          "word": "配慮",
+          "reading": "はいりょ",
+          "meaning": "quan tâm/lưu ý"
+        },
+        {
+          "word": "遠慮",
+          "reading": "えんりょ",
+          "meaning": "giữ ý/ngại"
+        },
+        {
+          "word": "率直",
+          "reading": "そっちょく",
+          "meaning": "thẳng thắn"
+        },
+        {
+          "word": "婉曲",
+          "reading": "えんきょく",
+          "meaning": "nói giảm/nói vòng"
+        },
+        {
+          "word": "意思表示",
+          "reading": "いしひょうじ",
+          "meaning": "bày tỏ ý định"
+        },
+        {
+          "word": "意図",
+          "reading": "いと",
+          "meaning": "ý định"
+        },
+        {
+          "word": "確認",
+          "reading": "かくにん",
+          "meaning": "xác nhận"
+        },
+        {
+          "word": "共有",
+          "reading": "きょうゆう",
+          "meaning": "chia sẻ"
+        },
+        {
+          "word": "調整",
+          "reading": "ちょうせい",
+          "meaning": "điều chỉnh"
+        },
+        {
+          "word": "合意形成",
+          "reading": "ごういけいせい",
+          "meaning": "xây dựng đồng thuận"
+        },
+        {
+          "word": "価値観",
+          "reading": "かちかん",
+          "meaning": "giá trị quan"
+        },
+        {
+          "word": "柔軟",
+          "reading": "じゅうなん",
+          "meaning": "linh hoạt"
+        }
+      ],
+      "grammar": [
+        "念のため、〜を確認させてください: Xác nhận lại để tránh hiểu nhầm, không hàm ý nghi ngờ.",
+        "〜という理解でよろしいでしょうか: Kiểm tra xem cách hiểu của mình có chính xác không.",
+        "相手の立場を踏まえて〜: Đưa vị trí/lập trường của đối phương vào cân nhắc."
+      ],
+      "dialogue": [
+        {
+          "speaker": "リン",
+          "text": "先ほどのご説明は、来月から試験運用を始めるという理解でよろしいでしょうか。"
+        },
+        {
+          "speaker": "王",
+          "text": "はい。ただし、対象は東京支店のみです。"
+        },
+        {
+          "speaker": "リン",
+          "text": "承知しました。念のため、対象部署を議事録にも明記します。"
+        },
+        {
+          "speaker": "王",
+          "text": "ありがとうございます。認識を共有できてよかったです。"
+        }
+      ],
+      "reading": "異なる文化や職務経験を持つ人と仕事を進める際は、自分にとって当然の前提が相手にも共有されているとは限らない。曖昧な表現や暗黙の了解に頼らず、目的、担当範囲、期限を具体的に確認することが重要である。相手の立場や背景に配慮しながら、認識の違いを早めに調整すると、誤解や手戻りを減らせる。",
+      "readingVi": "Khi làm việc với người có nền tảng văn hóa hoặc kinh nghiệm nghề nghiệp khác, không thể mặc định rằng những điều hiển nhiên với mình cũng được đối phương hiểu giống vậy. Thay vì dựa vào cách nói mơ hồ hoặc sự ngầm hiểu, cần xác nhận cụ thể mục đích, phạm vi phụ trách và thời hạn. Cân nhắc vị trí, bối cảnh của đối phương và điều chỉnh khác biệt nhận thức sớm sẽ giúp giảm hiểu lầm và công việc phải làm lại.",
+      "questions": [
+        {
+          "section": "読解",
+          "question": "認識の違いを減らすために重要なことは何ですか。",
+          "options": [
+            "暗黙の了解に頼る",
+            "目的・担当範囲・期限を具体的に確認する",
+            "質問を避ける",
+            "期限を決めない"
+          ],
+          "answer": 1,
+          "explanation": "本文は具体的な確認が重要と述べています。"
+        },
+        {
+          "section": "聴解",
+          "question": "王さんが追加した条件は何ですか。",
+          "options": [
+            "対象は東京支店のみ",
+            "全支店が対象",
+            "来月は中止",
+            "担当者を変更する"
+          ],
+          "answer": 0,
+          "explanation": "王さんは対象が東京支店のみと補足しています。"
+        },
+        {
+          "section": "聴読解",
+          "question": "リンさんは確認内容をどこに記録しますか。",
+          "options": [
+            "広告",
+            "議事録",
+            "請求書",
+            "名刺"
+          ],
+          "answer": 1,
+          "explanation": "議事録にも対象部署を明記すると答えています。"
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Bài học bjt-18 do MINAMI biên soạn mới theo các năng lực giao tiếp kinh doanh mô tả công khai bởi Kanken; từ vựng, diễn đạt và câu hỏi cần giáo viên rà soát độc lập trước khi đánh dấu xác minh."
     }
   ]
 }

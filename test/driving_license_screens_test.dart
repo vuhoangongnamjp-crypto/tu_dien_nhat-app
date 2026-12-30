@@ -23,6 +23,18 @@ void main() {
     expect(find.textContaining('Luyện mở rộng 100 câu · đề thi chính thức 95 câu'), findsOneWidget);
     expect(find.textContaining('50 câu · 30 phút'), findsOneWidget);
     expect(find.textContaining('48 câu · 30 phút'), findsOneWidget);
+    expect(find.text('BÀI HỌC THEO CHỦ ĐỀ'), findsOneWidget);
+    for (final topic in <String>[
+      'Người đi bộ và giao lộ',
+      'Tốc độ và khoảng cách',
+      'Xe máy và 原付',
+      'Đi qua bên cạnh xe đạp',
+      'Lái xe ban đêm, thời tiết xấu',
+      'Tai nạn và khẩn cấp',
+    ]) {
+      expect(find.text(topic), findsOneWidget, reason: 'Topic lesson "$topic" should load with the driving-license home screen.');
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('karimen practice selects a 50-question attempt', (tester) async {

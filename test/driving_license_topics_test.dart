@@ -21,7 +21,9 @@ void main() {
     await tester.pump();
 
     expect(find.text('Học bằng lái xe Nhật Bản'), findsOneWidget);
-    expect(find.text('BÀI HỌC THEO CHỦ ĐỀ'), findsOneWidget);
+    final topicHeading = find.text('BÀI HỌC THEO CHỦ ĐỀ');
+    await tester.scrollUntilVisible(topicHeading, 240);
+    expect(topicHeading, findsOneWidget);
     for (final topic in <String>[
       'Người đi bộ và giao lộ',
       'Tốc độ và khoảng cách',
@@ -30,7 +32,9 @@ void main() {
       'Lái xe ban đêm, thời tiết xấu',
       'Tai nạn và khẩn cấp',
     ]) {
-      expect(find.text(topic), findsOneWidget, reason: 'Topic lesson "$topic" should be available.');
+      final topicFinder = find.text(topic);
+      await tester.scrollUntilVisible(topicFinder, 240);
+      expect(topicFinder, findsOneWidget, reason: 'Topic lesson "$topic" should be available.');
     }
     expect(tester.takeException(), isNull);
   });

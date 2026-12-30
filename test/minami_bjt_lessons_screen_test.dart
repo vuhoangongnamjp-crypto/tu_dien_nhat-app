@@ -74,7 +74,7 @@ void main() {
 
     expect(find.text('BJT · Tiếng Nhật thương mại'), findsOneWidget);
     expect(find.text('BA KỸ NĂNG THEO ĐỊNH DẠNG BJT'), findsOneWidget);
-    expect(find.text('0/18 bài'), findsOneWidget);
+    expect(find.text('0/24 bài'), findsOneWidget);
 
     // The curriculum data test validates all 18 records. This widget test
     // checks the initial list and dynamic progress total without relying on

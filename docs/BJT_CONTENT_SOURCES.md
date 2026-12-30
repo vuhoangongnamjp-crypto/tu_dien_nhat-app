@@ -50,3 +50,13 @@ Twelve original lessons, each with 20 vocabulary entries, three business grammar
 - Official reference for the competency framework: https://www.kanken.or.jp/bjt/leader/
 - Official reference for the three sections and sample question types: https://www.kanken.or.jp/bjt/about/level_sample/
 - The existing 12 lesson IDs and content are preserved unchanged. Existing completion IDs in `minami_bjt_lessons_completed_v1` remain valid; the curriculum expands from 12 to 18 lessons.
+
+
+## Source-informed expansion (24 lessons)
+
+- Six additional original MINAMI lessons (bjt-19 through bjt-24) were added after reviewing the user-provided searchable extraction of the historical BJT practice book.
+- The extraction's introductory and strategy sections (notably the broad descriptions of the listening, listening-reading and reading parts, and the strategy chapters around extracted pages 183–192) informed only the curriculum themes: identifying speaker intent and key points; matching audio with schedules and documents; reading internal email and notices; choosing appropriate honorific expressions; inferring unfamiliar words from context; and managing time and question strategy.
+- No source question, answer key, audio script, protected passage, illustration, or substantial translation was copied. All examples, dialogues, passages, vocabulary explanations and practice questions are newly authored by MINAMI.
+- The scanned red PDF and sparse-text green PDF remain excluded. The searchable extraction is a historical reference only and is not used to assert current BJT test specifications.
+- All six new lessons remain `verified:false`, `needs_review:true`; independent teacher review is required before any verification status changes.
+- The existing 18 lesson IDs and content are preserved. The curriculum now contains 24 lessons; progress continues to use the existing `minami_bjt_lessons_completed_v1` key and retains prior completion IDs.

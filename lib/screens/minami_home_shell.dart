@@ -260,8 +260,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         ),
         _featureCard(
           icon: Icons.business_center_rounded,
-          title: 'Học tiếng Nhật thương mại BJT',
-          subtitle: 'Luyện giao tiếp công sở, kính ngữ, nghe hiểu và đọc tài liệu',
+          title: 'Học tiếng Nhật thương mại BJT · 30 bài',
+          subtitle: '30 bài học giao tiếp công sở, kính ngữ, nghe hiểu và đọc tài liệu',
           color: const Color(0xFF3D5368),
           onTap: () => _open(const MinamiBjtLessonsScreen()),
         ),
@@ -312,7 +312,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: List.generate(6, (index) {
+          children: List.generate(9, (index) {
             final level = index + 1;
             return ActionChip(
               avatar: const Icon(Icons.translate_rounded, size: 17),
@@ -323,7 +323,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         ),
         _featureCard(
           icon: Icons.menu_book_rounded,
-          title: 'Lộ trình tiếng Trung HSK 1–6',
+          title: 'Lộ trình tiếng Trung HSK 1–9',
           subtitle: 'Từ vựng, mẫu câu và bài luyện theo cấp độ',
           color: const Color(0xFF1E5A78),
           onTap: () => _open(const MinamiChineseLessonsScreen()),

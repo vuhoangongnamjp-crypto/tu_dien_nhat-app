@@ -39,3 +39,14 @@ Twelve original lessons, each with 20 vocabulary entries, three business grammar
 - Current CBT outline and question count: https://www.kanken.or.jp/bjt/english/about/feature.html
 - Current official three-part sample format and level guide: https://www.kanken.or.jp/bjt/about/level_sample/
 - 15 December 2026 score-scale change notice: https://www.kanken.or.jp/bjt/english/topics/2026/121515969.html
+
+
+## Expanded original curriculum (18 lessons)
+
+- Six new lessons (bjt-13 through bjt-18) were added: reading charts and business figures; quality and defect handling; project progress and risk; compliance and information security; negotiation and contract conditions; intercultural communication.
+- Each new lesson contains 20 vocabulary entries with readings and Vietnamese meanings, 3 usage/grammar notes, a four-line original dialogue, a Japanese workplace reading with Vietnamese translation, and three original questions spanning 聴解・聴読解・読解.
+- The six lessons are original MINAMI-authored learning scenarios. They are mapped to publicly described BJT abilities such as situational awareness, intent interpretation, appropriate response, business-document processing, language fundamentals, handling unfamiliar expressions, and intercultural adjustment. This mapping is instructional, not an official endorsement or validation of each item.
+- All six lessons are explicitly `verified:false`, `needs_review:true`, and have no verification source assigned. A teacher must review the Japanese, readings, meanings, grammar, translations, answers, and explanations before any item is marked verified.
+- Official reference for the competency framework: https://www.kanken.or.jp/bjt/leader/
+- Official reference for the three sections and sample question types: https://www.kanken.or.jp/bjt/about/level_sample/
+- The existing 12 lesson IDs and content are preserved unchanged. Existing completion IDs in `minami_bjt_lessons_completed_v1` remain valid; the curriculum expands from 12 to 18 lessons.

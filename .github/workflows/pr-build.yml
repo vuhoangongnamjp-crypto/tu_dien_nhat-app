@@ -67,6 +67,8 @@ jobs:
         run: flutter test test/minami_driving_license_data_test.dart
       - name: Test pure Dart driving-license exam engine and storage adapters
         run: flutter test test/driving_exam_engine_test.dart test/driving_license_storage_test.dart
+      - name: Test driving-license home and topic lessons load without errors
+        run: flutter test test/driving_license_screens_test.dart
       - name: Test A8 affiliate directory and Vietnamese SIM guides
         run: flutter test test/affiliate_guides_test.dart
       - name: Validate BJT lesson data and three-section coverage

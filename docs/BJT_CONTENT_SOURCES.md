@@ -70,4 +70,4 @@ Twelve original lessons, each with 20 vocabulary entries, three business grammar
 - All six lessons remain `verified:false`, `needs_review:true` pending independent teacher review.
 - Existing 24 lesson IDs/content and the existing progress mechanism are preserved.
 
-- The 120 vocabulary entries across the six new lessons are unique within this expansion. A small number of core business terms intentionally recur from earlier lessons for contextual review and reinforcement.
+- The 120 vocabulary entries across the six new lessons are unique within this expansion. The 120 vocabulary entries are distinct from the 24 earlier lessons and from one another across the six new lessons.

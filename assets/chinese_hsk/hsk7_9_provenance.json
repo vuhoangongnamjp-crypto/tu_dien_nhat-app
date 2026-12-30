@@ -3351,6 +3351,689 @@
           "meaningVi": "Tôi và anh ấy chẳng có quan hệ thân thích gì, vậy mà anh ấy lại bôn ba khắp nơi vì việc của tôi, khiến tôi cảm động đến mức không biết nói gì."
         }
       ]
+    },
+    {
+      "id": "zh-hsk7-04",
+      "titleVi": "Từ vựng nâng cao · Nhóm B",
+      "sourceIds": [
+        5434,
+        5435,
+        5440,
+        5443,
+        5444,
+        5448,
+        5450,
+        5451,
+        5453,
+        5455,
+        5456,
+        5457,
+        5458,
+        5459,
+        5460,
+        5461,
+        5463,
+        5464,
+        5465,
+        5466,
+        5468,
+        5469,
+        5470,
+        5471,
+        5472
+      ],
+      "vocabulary": [
+        {
+          "source_id": 5434,
+          "hanzi": "八成",
+          "pinyin": "bāchéng",
+          "dictionary_pinyin": "ba1 cheng2",
+          "dictionary_glosses": [
+            "tám mươi phần trăm",
+            "có khả năng nhất",
+            "có lẽ"
+          ],
+          "meaningVi": "tám mươi phần trăm; có khả năng nhất; có lẽ"
+        },
+        {
+          "source_id": 5435,
+          "hanzi": "八卦",
+          "pinyin": "bāguà",
+          "dictionary_pinyin": "ba1 gua4",
+          "dictionary_glosses": [
+            "bát quái của Kinh Dịch 易經|易经[Yi4 jing1]",
+            "tin đồn",
+            "nhiều chuyện"
+          ],
+          "meaningVi": "bát quái của Kinh Dịch 易經|易经[Yi4 jing1]; tin đồn; nhiều chuyện"
+        },
+        {
+          "source_id": 5440,
+          "hanzi": "芭蕾",
+          "pinyin": "bālěi",
+          "dictionary_pinyin": "ba1 lei3",
+          "dictionary_glosses": [
+            "ba-lê (từ mượn)"
+          ],
+          "meaningVi": "ba-lê (từ mượn)"
+        },
+        {
+          "source_id": 5443,
+          "hanzi": "把柄",
+          "pinyin": "bǎbǐng",
+          "dictionary_pinyin": "ba3 bing3",
+          "dictionary_glosses": [
+            "cán (tay cầm)",
+            "(nghĩa bóng) thông tin có thể dùng chống lại ai đó"
+          ],
+          "meaningVi": "cán (tay cầm); (nghĩa bóng) thông tin có thể dùng chống lại ai đó"
+        },
+        {
+          "source_id": 5444,
+          "hanzi": "把关",
+          "pinyin": "bǎguān",
+          "dictionary_pinyin": "ba3 guan1",
+          "dictionary_glosses": [
+            "canh giữ cửa ải",
+            "kiểm tra việc gì đó"
+          ],
+          "meaningVi": "canh giữ cửa ải; kiểm tra việc gì đó"
+        },
+        {
+          "source_id": 5448,
+          "hanzi": "罢工",
+          "pinyin": "bàgōng",
+          "dictionary_pinyin": "ba4 gong1",
+          "dictionary_glosses": [
+            "cuộc đình công",
+            "đình công"
+          ],
+          "meaningVi": "cuộc đình công; đình công"
+        },
+        {
+          "source_id": 5450,
+          "hanzi": "罢免",
+          "pinyin": "bàmiǎn",
+          "dictionary_pinyin": "ba4 mian3",
+          "dictionary_glosses": [
+            "cách chức",
+            "bãi nhiệm"
+          ],
+          "meaningVi": "cách chức; bãi nhiệm"
+        },
+        {
+          "source_id": 5451,
+          "hanzi": "罢休",
+          "pinyin": "bàxiū",
+          "dictionary_pinyin": "ba4 xiu1",
+          "dictionary_glosses": [
+            "từ bỏ",
+            "bỏ (mục tiêu, v.v.)",
+            "để cho qua"
+          ],
+          "meaningVi": "từ bỏ; bỏ (mục tiêu, v.v.); để cho qua"
+        },
+        {
+          "source_id": 5453,
+          "hanzi": "霸占",
+          "pinyin": "bàzhàn",
+          "dictionary_pinyin": "ba4 zhan4",
+          "dictionary_glosses": [
+            "chiếm giữ bằng vũ lực",
+            "chiếm đoạt",
+            "thống trị"
+          ],
+          "meaningVi": "chiếm giữ bằng vũ lực; chiếm đoạt; thống trị"
+        },
+        {
+          "source_id": 5455,
+          "hanzi": "百般",
+          "pinyin": "bǎibān",
+          "dictionary_pinyin": "bai3 ban1",
+          "dictionary_glosses": [
+            "trăm phương ngàn kế",
+            "theo mọi cách",
+            "cách nào cũng thử"
+          ],
+          "meaningVi": "trăm phương ngàn kế; theo mọi cách; cách nào cũng thử"
+        },
+        {
+          "source_id": 5456,
+          "hanzi": "百分比",
+          "pinyin": "bǎifēnbǐ",
+          "dictionary_pinyin": "bai3 fen1 bi3",
+          "dictionary_glosses": [
+            "phần trăm"
+          ],
+          "meaningVi": "phần trăm"
+        },
+        {
+          "source_id": 5457,
+          "hanzi": "百合",
+          "pinyin": "bǎihé",
+          "dictionary_pinyin": "bai3 he2",
+          "dictionary_glosses": [
+            "hoa ly"
+          ],
+          "meaningVi": "hoa ly"
+        },
+        {
+          "source_id": 5458,
+          "hanzi": "百科全书",
+          "pinyin": "bǎikē quánshū",
+          "dictionary_pinyin": "bai3 ke1 quan2 shu1",
+          "dictionary_glosses": [
+            "bách khoa toàn thư",
+            "lượng từ: 本[ben3],集[ji2]"
+          ],
+          "meaningVi": "bách khoa toàn thư; lượng từ: 本[ben3],集[ji2]"
+        },
+        {
+          "source_id": 5459,
+          "hanzi": "柏树",
+          "pinyin": "bǎishù",
+          "dictionary_pinyin": "bai3 shu4",
+          "dictionary_glosses": [
+            "cây bách",
+            "phát âm ở Đài Loan [bo2 shu4]"
+          ],
+          "meaningVi": "cây bách; phát âm ở Đài Loan [bo2 shu4]"
+        },
+        {
+          "source_id": 5460,
+          "hanzi": "摆动",
+          "pinyin": "bǎidòng",
+          "dictionary_pinyin": "bai3 dong4",
+          "dictionary_glosses": [
+            "đung đưa",
+            "di chuyển qua lại",
+            "dao động"
+          ],
+          "meaningVi": "đung đưa; di chuyển qua lại; dao động"
+        },
+        {
+          "source_id": 5461,
+          "hanzi": "摆平",
+          "pinyin": "bǎipíng",
+          "dictionary_pinyin": "bai3 ping2",
+          "dictionary_glosses": [
+            "công bằng",
+            "không thiên vị",
+            "dàn xếp (vấn đề, v.v.)"
+          ],
+          "meaningVi": "công bằng; không thiên vị; dàn xếp (vấn đề, v.v.)"
+        },
+        {
+          "source_id": 5463,
+          "hanzi": "败坏",
+          "pinyin": "bàihuài",
+          "dictionary_pinyin": "bai4 huai4",
+          "dictionary_glosses": [
+            "hủy hoại",
+            "tham nhũng",
+            "làm suy yếu"
+          ],
+          "meaningVi": "hủy hoại; tham nhũng; làm suy yếu"
+        },
+        {
+          "source_id": 5464,
+          "hanzi": "拜会",
+          "pinyin": "bàihuì",
+          "dictionary_pinyin": "bai4 hui4",
+          "dictionary_glosses": [
+            "(thường dùng trong ngữ cảnh ngoại giao) gặp gỡ; thăm viếng; đến thăm"
+          ],
+          "meaningVi": "(thường dùng trong ngữ cảnh ngoại giao) gặp gỡ; thăm viếng; đến thăm"
+        },
+        {
+          "source_id": 5465,
+          "hanzi": "拜见",
+          "pinyin": "bàijiàn",
+          "dictionary_pinyin": "bai4 jian4",
+          "dictionary_glosses": [
+            "đến thăm chính thức",
+            "gọi để tỏ lòng kính trọng",
+            "gặp gỡ cấp trên hoặc người lớn tuổi"
+          ],
+          "meaningVi": "đến thăm chính thức; gọi để tỏ lòng kính trọng; gặp gỡ cấp trên hoặc người lớn tuổi"
+        },
+        {
+          "source_id": 5466,
+          "hanzi": "拜托",
+          "pinyin": "bàituō",
+          "dictionary_pinyin": "bai4 tuo1",
+          "dictionary_glosses": [
+            "nhờ ai đó làm gì",
+            "lam ơn!"
+          ],
+          "meaningVi": "nhờ ai đó làm gì; lam ơn!"
+        },
+        {
+          "source_id": 5468,
+          "hanzi": "颁布",
+          "pinyin": "bānbù",
+          "dictionary_pinyin": "ban1 bu4",
+          "dictionary_glosses": [
+            "ban hành",
+            "công bố",
+            "ban bố (luật pháp, sắc lệnh,...)"
+          ],
+          "meaningVi": "ban hành; công bố; ban bố (luật pháp, sắc lệnh,...)"
+        },
+        {
+          "source_id": 5469,
+          "hanzi": "颁发",
+          "pinyin": "bānfā",
+          "dictionary_pinyin": "ban1 fa1",
+          "dictionary_glosses": [
+            "ban hành",
+            "công bố",
+            "tặng thưởng"
+          ],
+          "meaningVi": "ban hành; công bố; tặng thưởng"
+        },
+        {
+          "source_id": 5470,
+          "hanzi": "颁奖",
+          "pinyin": "bānjiǎng",
+          "dictionary_pinyin": "ban1 jiang3",
+          "dictionary_glosses": [
+            "trao giải thưởng"
+          ],
+          "meaningVi": "trao giải thưởng"
+        },
+        {
+          "source_id": 5471,
+          "hanzi": "斑点",
+          "pinyin": "bāndiǎn",
+          "dictionary_pinyin": "ban1 dian3",
+          "dictionary_glosses": [
+            "đốm",
+            "vết",
+            "bị lốm đốm"
+          ],
+          "meaningVi": "đốm; vết; bị lốm đốm"
+        },
+        {
+          "source_id": 5472,
+          "hanzi": "斑马线",
+          "pinyin": "bānmǎxiàn",
+          "dictionary_pinyin": "ban1 ma3 xian4",
+          "dictionary_glosses": [
+            "vạch qua đường",
+            "lối băng qua đường"
+          ],
+          "meaningVi": "vạch qua đường; lối băng qua đường"
+        }
+      ],
+      "grammar": [
+        {
+          "source_row": 480,
+          "note": "本着、基于、鉴于、经、依：Dùng để nêu nguyên tắc, căn cứ hoặc cơ sở cho hành động; lựa chọn theo sắc thái của từng từ."
+        },
+        {
+          "source_row": 481,
+          "note": "鉴于、况且、免得、若、倘若、以防：Biểu thị lý do, bổ sung, điều kiện hoặc mục đích phòng tránh."
+        },
+        {
+          "source_row": 482,
+          "note": "加之、乃至、且：Liên kết ý bổ sung hoặc mở rộng, từ thêm một yếu tố đến mức độ/giới hạn xa hơn."
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 480,
+          "hanzi": "基于调研的结果，我们精准定位了产品的目标市场。",
+          "pinyin": "Jīyú diàoyán de jiéguǒ, wǒmen jīngzhǔn dìngwèi le chǎnpǐn de mùbiāo shìchǎng.",
+          "meaningVi": "Dựa trên kết quả khảo sát, chúng tôi xác định chính xác thị trường mục tiêu của sản phẩm."
+        },
+        {
+          "source_row": 481,
+          "hanzi": "鉴于近期设备故障频发，技术部门决定对相关设备进行全面维护。",
+          "pinyin": "Jiànyú jìnqī shèbèi gùzhàng pínfā, jìshù bùmén juédìng duì xiāngguān shèbèi jìnxíng quánmiàn wéihù.",
+          "meaningVi": "Xét việc thiết bị thường xuyên gặp sự cố trong thời gian gần đây, bộ phận kỹ thuật quyết định bảo dưỡng toàn diện các thiết bị liên quan."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk8-04",
+      "titleVi": "Từ vựng nâng cao · Nhóm K",
+      "sourceIds": [
+        7694,
+        7695,
+        7696,
+        7697,
+        7698,
+        7699,
+        7700,
+        7701,
+        7702,
+        7703,
+        7704,
+        7705,
+        7706,
+        7707,
+        7708,
+        7709,
+        7710,
+        7711,
+        7712,
+        7713,
+        7714,
+        7715,
+        7716,
+        7717,
+        7718
+      ],
+      "vocabulary": [
+        {
+          "source_id": 7694,
+          "hanzi": "卡车",
+          "pinyin": "kǎchē",
+          "dictionary_pinyin": "ka3 che1",
+          "dictionary_glosses": [
+            "xe tải"
+          ],
+          "meaningVi": "xe tải"
+        },
+        {
+          "source_id": 7695,
+          "hanzi": "卡通",
+          "pinyin": "kǎtōng",
+          "dictionary_pinyin": "ka3 tong1",
+          "dictionary_glosses": [
+            "hoạt hình (từ mượn)"
+          ],
+          "meaningVi": "hoạt hình (từ mượn)"
+        },
+        {
+          "source_id": 7696,
+          "hanzi": "开办",
+          "pinyin": "kāibàn",
+          "dictionary_pinyin": "kai1 ban4",
+          "dictionary_glosses": [
+            "mở",
+            "bắt đầu (một doanh nghiệp, v.v.)",
+            "thành lập"
+          ],
+          "meaningVi": "mở; bắt đầu (một doanh nghiệp, v.v.); thành lập"
+        },
+        {
+          "source_id": 7697,
+          "hanzi": "开采",
+          "pinyin": "kāicǎi",
+          "dictionary_pinyin": "kai1 cai3",
+          "dictionary_glosses": [
+            "khai thác (quặng hoặc tài nguyên khác từ mỏ)",
+            "khai thác"
+          ],
+          "meaningVi": "khai thác (quặng hoặc tài nguyên khác từ mỏ); khai thác"
+        },
+        {
+          "source_id": 7698,
+          "hanzi": "开场",
+          "pinyin": "kāichǎng",
+          "dictionary_pinyin": "kai1 chang3",
+          "dictionary_glosses": [
+            "bắt đầu",
+            "mở đầu",
+            "khởi đầu"
+          ],
+          "meaningVi": "bắt đầu; mở đầu; khởi đầu"
+        },
+        {
+          "source_id": 7699,
+          "hanzi": "开场白",
+          "pinyin": "kāichǎngbái",
+          "dictionary_pinyin": "kai1 chang3 bai2",
+          "dictionary_glosses": [
+            "lời mở đầu vở kịch",
+            "lời mở đầu",
+            "lời nói đầu (của bài phát biểu, bài viết, v.v.)"
+          ],
+          "meaningVi": "lời mở đầu vở kịch; lời mở đầu; lời nói đầu (của bài phát biểu, bài viết, v.v.)"
+        },
+        {
+          "source_id": 7700,
+          "hanzi": "开除",
+          "pinyin": "kāichú",
+          "dictionary_pinyin": "kai1 chu2",
+          "dictionary_glosses": [
+            "khai trừ (một thành viên của tổ chức)",
+            "sa thải (nhân viên)"
+          ],
+          "meaningVi": "khai trừ (một thành viên của tổ chức); sa thải (nhân viên)"
+        },
+        {
+          "source_id": 7701,
+          "hanzi": "开动",
+          "pinyin": "kāidòng",
+          "dictionary_pinyin": "kai1 dong4",
+          "dictionary_glosses": [
+            "bắt đầu",
+            "khởi động",
+            "di chuyển"
+          ],
+          "meaningVi": "bắt đầu; khởi động; di chuyển"
+        },
+        {
+          "source_id": 7702,
+          "hanzi": "开发区",
+          "pinyin": "kāifāqū",
+          "dictionary_pinyin": "kai1 fa1 qu1",
+          "dictionary_glosses": [
+            "khu phát triển"
+          ],
+          "meaningVi": "khu phát triển"
+        },
+        {
+          "source_id": 7703,
+          "hanzi": "开发商",
+          "pinyin": "kāifāshāng",
+          "dictionary_pinyin": "kai1 fa1 shang1",
+          "dictionary_glosses": [
+            "nhà phát triển (bất động sản, sản phẩm thương mại, v.v.)"
+          ],
+          "meaningVi": "nhà phát triển (bất động sản, sản phẩm thương mại, v.v.)"
+        },
+        {
+          "source_id": 7704,
+          "hanzi": "开工",
+          "pinyin": "kāigōng",
+          "dictionary_pinyin": "kai1 gong1",
+          "dictionary_glosses": [
+            "bắt đầu công việc (của nhà máy hoặc công trình kỹ thuật)",
+            "bắt đầu công trình xây dựng"
+          ],
+          "meaningVi": "bắt đầu công việc (của nhà máy hoặc công trình kỹ thuật); bắt đầu công trình xây dựng"
+        },
+        {
+          "source_id": 7705,
+          "hanzi": "开垦",
+          "pinyin": "kāikěn",
+          "dictionary_pinyin": "kai1 ken3",
+          "dictionary_glosses": [
+            "khai hoang vùng đất hoang để canh tác",
+            "cày cấy"
+          ],
+          "meaningVi": "khai hoang vùng đất hoang để canh tác; cày cấy"
+        },
+        {
+          "source_id": 7706,
+          "hanzi": "开阔",
+          "pinyin": "kāikuò",
+          "dictionary_pinyin": "kai1 kuo4",
+          "dictionary_glosses": [
+            "rộng",
+            "rộng mở (không gian)",
+            "mở ra"
+          ],
+          "meaningVi": "rộng; rộng mở (không gian); mở ra"
+        },
+        {
+          "source_id": 7707,
+          "hanzi": "开朗",
+          "pinyin": "kāilǎng",
+          "dictionary_pinyin": "kai1 lang3",
+          "dictionary_glosses": [
+            "rộng rãi và sáng sủa",
+            "mở và rõ ràng",
+            "(về tính cách) lạc quan"
+          ],
+          "meaningVi": "rộng rãi và sáng sủa; mở và rõ ràng; (về tính cách) lạc quan"
+        },
+        {
+          "source_id": 7708,
+          "hanzi": "开明",
+          "pinyin": "kāimíng",
+          "dictionary_pinyin": "kai1 ming2",
+          "dictionary_glosses": [
+            "khai sáng",
+            "cởi mở",
+            "thời kỳ khai sáng"
+          ],
+          "meaningVi": "khai sáng; cởi mở; thời kỳ khai sáng"
+        },
+        {
+          "source_id": 7709,
+          "hanzi": "开辟",
+          "pinyin": "kāipì",
+          "dictionary_pinyin": "kai1 pi4",
+          "dictionary_glosses": [
+            "mở ra",
+            "thiết lập",
+            "thành lập"
+          ],
+          "meaningVi": "mở ra; thiết lập; thành lập"
+        },
+        {
+          "source_id": 7710,
+          "hanzi": "开天辟地",
+          "pinyin": "kāitiān-pìdì",
+          "dictionary_pinyin": "kai1 tian1 pi4 di4",
+          "dictionary_glosses": [
+            "khai thiên lập địa (thành ngữ); chỉ việc tạo ra trời đất trong thần thoại Bàn Cổ 盤古|盘古[Pan2 gu3]"
+          ],
+          "meaningVi": "khai thiên lập địa (thành ngữ); chỉ việc tạo ra trời đất trong thần thoại Bàn Cổ 盤古|盘古[Pan2 gu3]"
+        },
+        {
+          "source_id": 7711,
+          "hanzi": "开庭",
+          "pinyin": "kāitíng",
+          "dictionary_pinyin": "kai1 ting2",
+          "dictionary_glosses": [
+            "bắt đầu phiên tòa (xét xử)"
+          ],
+          "meaningVi": "bắt đầu phiên tòa (xét xử)"
+        },
+        {
+          "source_id": 7712,
+          "hanzi": "开拓",
+          "pinyin": "kāituò",
+          "dictionary_pinyin": "kai1 tuo4",
+          "dictionary_glosses": [
+            "khai phá đất mới (cho nông nghiệp)",
+            "mở ra (một mạch khoáng sản mới)",
+            "phát triển (vùng biên giới)"
+          ],
+          "meaningVi": "khai phá đất mới (cho nông nghiệp); mở ra (một mạch khoáng sản mới); phát triển (vùng biên giới)"
+        },
+        {
+          "source_id": 7713,
+          "hanzi": "开销",
+          "pinyin": "kāixiāo",
+          "dictionary_pinyin": "kai1 xiao1",
+          "dictionary_glosses": [
+            "trả (chi phí)",
+            "chi phí",
+            "(cũ) sa thải (nhân viên)"
+          ],
+          "meaningVi": "trả (chi phí); chi phí; (cũ) sa thải (nhân viên)"
+        },
+        {
+          "source_id": 7714,
+          "hanzi": "开张",
+          "pinyin": "kāizhāng",
+          "dictionary_pinyin": "kai1 zhang1",
+          "dictionary_glosses": [
+            "mở cửa kinh doanh",
+            "giao dịch đầu tiên của ngày kinh doanh"
+          ],
+          "meaningVi": "mở cửa kinh doanh; giao dịch đầu tiên của ngày kinh doanh"
+        },
+        {
+          "source_id": 7715,
+          "hanzi": "开支",
+          "pinyin": "kāizhī",
+          "dictionary_pinyin": "kai1 zhi1",
+          "dictionary_glosses": [
+            "chi tiêu; khoản chi (LT:筆|笔[bi3], 項|项[xiang4])",
+            "tiêu tiền",
+            "(khẩu ngữ) trả lương"
+          ],
+          "meaningVi": "chi tiêu; khoản chi (LT:筆|笔[bi3], 項|项[xiang4]); tiêu tiền; (khẩu ngữ) trả lương"
+        },
+        {
+          "source_id": 7716,
+          "hanzi": "凯旋",
+          "pinyin": "kǎixuán",
+          "dictionary_pinyin": "kai3 xuan2",
+          "dictionary_glosses": [
+            "quay về trong thắng lợi; trở về chiến thắng"
+          ],
+          "meaningVi": "quay về trong thắng lợi; trở về chiến thắng"
+        },
+        {
+          "source_id": 7717,
+          "hanzi": "楷模",
+          "pinyin": "kǎimó",
+          "dictionary_pinyin": "kai3 mo2",
+          "dictionary_glosses": [
+            "hình mẫu",
+            "tấm gương"
+          ],
+          "meaningVi": "hình mẫu; tấm gương"
+        },
+        {
+          "source_id": 7718,
+          "hanzi": "刊登",
+          "pinyin": "kāndēng",
+          "dictionary_pinyin": "kan1 deng1",
+          "dictionary_glosses": [
+            "đăng câu chuyện",
+            "xuất bản (trên báo hoặc tạp chí)"
+          ],
+          "meaningVi": "đăng câu chuyện; xuất bản (trên báo hoặc tạp chí)"
+        }
+      ],
+      "grammar": [
+        {
+          "source_row": 484,
+          "note": "爱A不A：Mẫu biểu thị thái độ để mặc hoặc không quan tâm người khác có lựa chọn/thực hiện hay không; thường mang sắc thái khẩu ngữ."
+        },
+        {
+          "source_row": 485,
+          "note": "半A半B：Kết hợp hai trạng thái hoặc tính chất, diễn tả sự pha trộn, không hoàn toàn nghiêng về một phía."
+        },
+        {
+          "source_row": 486,
+          "note": "不A不B：Kết hợp hai yếu tố phủ định; tùy tổ hợp có thể diễn tả trạng thái trung gian hoặc phủ định đồng thời hai mặt."
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 485,
+          "hanzi": "他提供的信息半真半假，我们不能完全信任他。",
+          "pinyin": "Tā tígōng de xìnxī bàn zhēn bàn jiǎ, wǒmen bù néng wánquán xìnrèn tā.",
+          "meaningVi": "Thông tin anh ấy cung cấp nửa thật nửa giả, chúng ta không thể hoàn toàn tin tưởng anh ấy."
+        },
+        {
+          "source_row": 484,
+          "hanzi": "团购的产品价格十分优惠，可商家对待使用团购券的客人却很不热情，总摆出一副爱吃不吃、爱住不住、爱买不买的姿态。",
+          "pinyin": "Tuángòu de chǎnpǐn jiàgé shífēn yōuhuì, kě shāngjiā duìdài shǐyòng tuángòuquàn de kèrén què hěn bù rèqíng, zǒng bǎi chū yí fù ài chī bù chī, ài zhù bù zhù, ài mǎi bù mǎi de zītài.",
+          "meaningVi": "Giá sản phẩm mua theo nhóm rất ưu đãi, nhưng người bán lại không nhiệt tình với khách sử dụng phiếu mua theo nhóm, luôn tỏ thái độ kiểu “thích ăn thì ăn, thích ở thì ở, thích mua thì mua”."
+        }
+      ]
     }
   ]
 }

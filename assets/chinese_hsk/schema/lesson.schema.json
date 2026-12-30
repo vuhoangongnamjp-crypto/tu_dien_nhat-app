@@ -18,12 +18,12 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^zh-hsk[1-6]-[0-9]{2}$"
+      "pattern": "^zh-hsk[1-9]-[0-9]{2}$"
     },
     "level": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 6
+      "maximum": 9
     },
     "script": {
       "const": "Hans"
@@ -38,7 +38,8 @@
     },
     "grammarNotes": {
       "type": "array",
-      "minItems": 1,
+      "minItems": 3,
+      "maxItems": 5,
       "items": {
         "type": "string",
         "minLength": 3
@@ -55,39 +56,44 @@
       "type": "array",
       "minItems": 1,
       "items": {
-        "$ref": "#/$defs/lexeme"
+        "$ref": "#/$defs/example"
       }
     },
     "exercises": {
       "type": "array",
       "minItems": 1,
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "prompt",
-          "options",
-          "answerIndex"
-        ],
-        "properties": {
-          "prompt": {
-            "type": "string",
-            "minLength": 3
-          },
-          "options": {
-            "type": "array",
-            "minItems": 2,
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "answerIndex": {
-            "type": "integer",
-            "minimum": 0
-          }
-        }
+        "$ref": "#/$defs/exercise"
       }
+    },
+    "listeningText": {
+      "type": "string"
+    },
+    "readingText": {
+      "type": "string"
+    },
+    "checkpointStartIndex": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "checkpointTitle": {
+      "type": "string",
+      "minLength": 3
+    },
+    "verified": {
+      "type": "boolean"
+    },
+    "verification_source": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "needs_review": {
+      "type": "boolean"
+    },
+    "review_note": {
+      "type": "string"
     }
   },
   "$defs": {
@@ -111,6 +117,52 @@
         "meaningVi": {
           "type": "string",
           "minLength": 1
+        }
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hanzi"
+      ],
+      "properties": {
+        "hanzi": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pinyin": {
+          "type": "string"
+        },
+        "meaningVi": {
+          "type": "string"
+        }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompt",
+        "options",
+        "answerIndex"
+      ],
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "minLength": 3
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "answerIndex": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }

@@ -7,9 +7,9 @@
       "title": "Chinese Tests Service Website — HSK 3.0 Test Syllabus",
       "url": "https://www.chinesetest.cn/syllabus",
       "sourceEdition": "2025-11",
-      "vocabularyDatasetMirror": "https://github.com/uranbekanarbaev/hsk-3.0-vocabulary-dataset/tree/6859875bf3ba3b7209dee3b23171f893f7493776",
-      "wordListPath": "data/by-level/hsk-7-9.json",
-      "use": "Source ID, simplified Hanzi, syllabus pinyin and source PDF page."
+      "vocabularyDatasetMirror": "https://github.com/ofou/hsk",
+      "wordListPath": "词汇.csv",
+      "use": "For new lessons: exact official query-system row number, simplified headword, HSK 2025 band and pinyin. This repository mirrors the official Chinese Tests Service Website syllabus API and checks counts against the published table."
     },
     "vietnameseDictionary": {
       "title": "CVDICT Chinese–Vietnamese Dictionary",
@@ -33,8 +33,16 @@
         "474",
         "475",
         "476",
+        "480",
+        "481",
         "482",
         "483",
+        "484",
+        "485",
+        "486",
+        "487",
+        "488",
+        "489",
         "504",
         "507",
         "521",
@@ -43,6 +51,12 @@
         "562"
       ],
       "use": "Advanced band 7–9 grammar patterns. Vietnamese explanations are editorial glosses pending review."
+    },
+    "examples": {
+      "title": "HSK 3.0 official query-system mirror — grammar examples",
+      "url": "https://github.com/ofou/hsk",
+      "file": "语法.csv",
+      "use": "Chinese example sentences are taken from official grammar syllabus rows recorded per lesson. Pinyin and Vietnamese translations are editorial transcriptions/translations pending independent teacher review."
     }
   },
   "lessons": [
@@ -2994,6 +3008,347 @@
           "pattern": "视……而定",
           "source_row": 545,
           "vietnamese_explanation": "Tùy vào… mà quyết định."
+        }
+      ]
+    },
+    {
+      "id": "zh-hsk9-04",
+      "titleVi": "Từ vựng nâng cao · Nhóm T",
+      "sourceIds": [
+        9329,
+        9330,
+        9331,
+        9332,
+        9333,
+        9335,
+        9336,
+        9337,
+        9340,
+        9342,
+        9344,
+        9345,
+        9346,
+        9347,
+        9348,
+        9349,
+        9351,
+        9354,
+        9355,
+        9356,
+        9357,
+        9358,
+        9359,
+        9361,
+        9362
+      ],
+      "vocabulary": [
+        {
+          "source_id": 9329,
+          "hanzi": "胎儿",
+          "pinyin": "tāi’ér",
+          "dictionary_pinyin": "tai1 er2",
+          "dictionary_glosses": [
+            "thai nhi",
+            "bào thai",
+            "phôi thai"
+          ],
+          "meaningVi": "thai nhi; bào thai; phôi thai"
+        },
+        {
+          "source_id": 9330,
+          "hanzi": "太极",
+          "pinyin": "tàijí",
+          "dictionary_pinyin": "Tai4 ji2",
+          "dictionary_glosses": [
+            "Thái Cực, nguồn gốc của vạn vật theo một số diễn giải của thần thoại Trung Quốc"
+          ],
+          "meaningVi": "Thái Cực, nguồn gốc của vạn vật theo một số diễn giải của thần thoại Trung Quốc"
+        },
+        {
+          "source_id": 9331,
+          "hanzi": "太平",
+          "pinyin": "tàipíng",
+          "dictionary_pinyin": "tai4 ping2",
+          "dictionary_glosses": [
+            "hoà bình và an ninh"
+          ],
+          "meaningVi": "hoà bình và an ninh"
+        },
+        {
+          "source_id": 9332,
+          "hanzi": "态势",
+          "pinyin": "tàishì",
+          "dictionary_pinyin": "tai4 shi4",
+          "dictionary_glosses": [
+            "tư thế",
+            "tình hình"
+          ],
+          "meaningVi": "tư thế; tình hình"
+        },
+        {
+          "source_id": 9333,
+          "hanzi": "泰斗",
+          "pinyin": "tàidǒu",
+          "dictionary_pinyin": "tai4 dou3",
+          "dictionary_glosses": [
+            "(viết tắt của 泰山北斗[Tai4 Shan1 Bei3 dou3]) nhân vật kiệt xuất",
+            "cây đại thụ",
+            "người được tôn kính"
+          ],
+          "meaningVi": "(viết tắt của 泰山北斗[Tai4 Shan1 Bei3 dou3]) nhân vật kiệt xuất; cây đại thụ; người được tôn kính"
+        },
+        {
+          "source_id": 9335,
+          "hanzi": "贪吃",
+          "pinyin": "tānchī",
+          "dictionary_pinyin": "tan1 chi1",
+          "dictionary_glosses": [
+            "háu ăn; phàm ăn"
+          ],
+          "meaningVi": "háu ăn; phàm ăn"
+        },
+        {
+          "source_id": 9336,
+          "hanzi": "贪婪",
+          "pinyin": "tānlán",
+          "dictionary_pinyin": "tan1 lan2",
+          "dictionary_glosses": [
+            "tham lam",
+            "tham vọng",
+            "ngốn nghiến"
+          ],
+          "meaningVi": "tham lam; tham vọng; ngốn nghiến"
+        },
+        {
+          "source_id": 9337,
+          "hanzi": "贪污",
+          "pinyin": "tānwū",
+          "dictionary_pinyin": "tan1 wu1",
+          "dictionary_glosses": [
+            "tham nhũng",
+            "tham ô"
+          ],
+          "meaningVi": "tham nhũng; tham ô"
+        },
+        {
+          "source_id": 9340,
+          "hanzi": "瘫痪",
+          "pinyin": "tānhuàn",
+          "dictionary_pinyin": "tan1 huan4",
+          "dictionary_glosses": [
+            "(y học) bị liệt",
+            "(nghĩa bóng) bị tê liệt; hỏng; ngưng trệ"
+          ],
+          "meaningVi": "(y học) bị liệt; (nghĩa bóng) bị tê liệt; hỏng; ngưng trệ"
+        },
+        {
+          "source_id": 9342,
+          "hanzi": "谈及",
+          "pinyin": "tánjí",
+          "dictionary_pinyin": "tan2 ji2",
+          "dictionary_glosses": [
+            "nói về",
+            "đề cập"
+          ],
+          "meaningVi": "nói về; đề cập"
+        },
+        {
+          "source_id": 9344,
+          "hanzi": "坦白",
+          "pinyin": "tǎnbái",
+          "dictionary_pinyin": "tan3 bai2",
+          "dictionary_glosses": [
+            "thành thật",
+            "thẳng thắn",
+            "thú nhận"
+          ],
+          "meaningVi": "thành thật; thẳng thắn; thú nhận"
+        },
+        {
+          "source_id": 9345,
+          "hanzi": "坦诚",
+          "pinyin": "tǎnchéng",
+          "dictionary_pinyin": "tan3 cheng2",
+          "dictionary_glosses": [
+            "thẳng thắn",
+            "thành thật",
+            "ứng xử chân thành"
+          ],
+          "meaningVi": "thẳng thắn; thành thật; ứng xử chân thành"
+        },
+        {
+          "source_id": 9346,
+          "hanzi": "坦克",
+          "pinyin": "tǎnkè",
+          "dictionary_pinyin": "tan3 ke4",
+          "dictionary_glosses": [
+            "xe tăng (phương tiện quân sự) (từ mượn)"
+          ],
+          "meaningVi": "xe tăng (phương tiện quân sự) (từ mượn)"
+        },
+        {
+          "source_id": 9347,
+          "hanzi": "坦然",
+          "pinyin": "tǎnrán",
+          "dictionary_pinyin": "tan3 ran2",
+          "dictionary_glosses": [
+            "bình tĩnh",
+            "không bối rối"
+          ],
+          "meaningVi": "bình tĩnh; không bối rối"
+        },
+        {
+          "source_id": 9348,
+          "hanzi": "坦率",
+          "pinyin": "tǎnshuài",
+          "dictionary_pinyin": "tan3 shuai4",
+          "dictionary_glosses": [
+            "thẳng thắn (thảo luận)",
+            "bộc trực",
+            "mở lòng"
+          ],
+          "meaningVi": "thẳng thắn (thảo luận); bộc trực; mở lòng"
+        },
+        {
+          "source_id": 9349,
+          "hanzi": "坦言",
+          "pinyin": "tǎnyán",
+          "dictionary_pinyin": "tan3 yan2",
+          "dictionary_glosses": [
+            "nói thẳng thắn",
+            "thừa nhận một cách thẳng thắn"
+          ],
+          "meaningVi": "nói thẳng thắn; thừa nhận một cách thẳng thắn"
+        },
+        {
+          "source_id": 9351,
+          "hanzi": "叹气",
+          "pinyin": "tànqì",
+          "dictionary_pinyin": "tan4 qi4",
+          "dictionary_glosses": [
+            "thở dài",
+            "thở hắt ra"
+          ],
+          "meaningVi": "thở dài; thở hắt ra"
+        },
+        {
+          "source_id": 9354,
+          "hanzi": "探测",
+          "pinyin": "tàncè",
+          "dictionary_pinyin": "tan4 ce4",
+          "dictionary_glosses": [
+            "thăm dò; khảo sát"
+          ],
+          "meaningVi": "thăm dò; khảo sát"
+        },
+        {
+          "source_id": 9355,
+          "hanzi": "探究",
+          "pinyin": "tànjiū",
+          "dictionary_pinyin": "tan4 jiu1",
+          "dictionary_glosses": [
+            "điều tra",
+            "đi sâu",
+            "thăm dò"
+          ],
+          "meaningVi": "điều tra; đi sâu; thăm dò"
+        },
+        {
+          "source_id": 9356,
+          "hanzi": "探亲",
+          "pinyin": "tànqīn",
+          "dictionary_pinyin": "tan4 qin1",
+          "dictionary_glosses": [
+            "về thăm gia đình"
+          ],
+          "meaningVi": "về thăm gia đình"
+        },
+        {
+          "source_id": 9357,
+          "hanzi": "探求",
+          "pinyin": "tànqiú",
+          "dictionary_pinyin": "tan4 qiu2",
+          "dictionary_glosses": [
+            "tìm kiếm",
+            "theo đuổi",
+            "điều tra"
+          ],
+          "meaningVi": "tìm kiếm; theo đuổi; điều tra"
+        },
+        {
+          "source_id": 9358,
+          "hanzi": "探望",
+          "pinyin": "tànwàng",
+          "dictionary_pinyin": "tan4 wang4",
+          "dictionary_glosses": [
+            "thăm",
+            "hỏi thăm",
+            "nhìn quanh"
+          ],
+          "meaningVi": "thăm; hỏi thăm; nhìn quanh"
+        },
+        {
+          "source_id": 9359,
+          "hanzi": "探险",
+          "pinyin": "tànxiǎn",
+          "dictionary_pinyin": "tan4 xian3",
+          "dictionary_glosses": [
+            "thám hiểm",
+            "đi thám hiểm",
+            "cuộc phiêu lưu"
+          ],
+          "meaningVi": "thám hiểm; đi thám hiểm; cuộc phiêu lưu"
+        },
+        {
+          "source_id": 9361,
+          "hanzi": "糖尿病",
+          "pinyin": "tángniàobìng",
+          "dictionary_pinyin": "tang2 niao4 bing4",
+          "dictionary_glosses": [
+            "bệnh tiểu đường; đái tháo đường"
+          ],
+          "meaningVi": "bệnh tiểu đường; đái tháo đường"
+        },
+        {
+          "source_id": 9362,
+          "hanzi": "倘若",
+          "pinyin": "tǎngruò",
+          "dictionary_pinyin": "tang3 ruo4",
+          "dictionary_glosses": [
+            "nếu; giả sử; trong trường hợp"
+          ],
+          "meaningVi": "nếu; giả sử; trong trường hợp"
+        }
+      ],
+      "grammar": [
+        {
+          "source_row": 487,
+          "pattern": "不A而B",
+          "vietnamese_explanation": "不A而B：Biểu thị kết quả B xảy ra mà không có/không thực hiện hành động A; thường gặp trong các tổ hợp cố định như 不辞而别."
+        },
+        {
+          "source_row": 488,
+          "pattern": "东A西B",
+          "vietnamese_explanation": "东A西B：Mẫu bốn chữ gợi hoạt động diễn ra nhiều hướng hoặc liên tục, thường dùng trong thành ngữ."
+        },
+        {
+          "source_row": 489,
+          "pattern": "非A非B",
+          "vietnamese_explanation": "非A非B：Phủ định đồng thời hai yếu tố A và B, diễn tả không thuộc quan hệ hoặc trạng thái nào trong hai loại đó."
+        }
+      ],
+      "examples": [
+        {
+          "source_row": 488,
+          "hanzi": "这几个月我不停地东奔西走，几乎参访了集团下面所有的分公司，足以说明我一直关注集团的发展。",
+          "pinyin": "Zhè jǐ ge yuè wǒ bùtíng de dōngbēn-xīzǒu, jīhū cānfǎng le jítuán xiàmiàn suǒyǒu de fēngōngsī, zúyǐ shuōmíng wǒ yìzhí guānzhù jítuán de fāzhǎn.",
+          "meaningVi": "Suốt mấy tháng qua, tôi không ngừng chạy ngược chạy xuôi, hầu như đã đến thăm tất cả chi nhánh trực thuộc tập đoàn, đủ để cho thấy tôi luôn quan tâm đến sự phát triển của tập đoàn."
+        },
+        {
+          "source_row": 489,
+          "hanzi": "我跟他非亲非故，但是他却为了我的事四处奔波，感动得我不知说什么好。",
+          "pinyin": "Wǒ gēn tā fēiqīn-fēigù, dànshì tā què wèile wǒ de shì sìchù bēnbō, gǎndòng de wǒ bù zhī shuō shénme hǎo.",
+          "meaningVi": "Tôi và anh ấy chẳng có quan hệ thân thích gì, vậy mà anh ấy lại bôn ba khắp nơi vì việc của tôi, khiến tôi cảm động đến mức không biết nói gì."
         }
       ]
     }

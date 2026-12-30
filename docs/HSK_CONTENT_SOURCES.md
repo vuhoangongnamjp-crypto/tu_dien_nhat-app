@@ -21,3 +21,7 @@
 - Pinyin and Vietnamese translations of the example sentences are editorial transcriptions/translations and remain pending independent teacher review.
 - All three new lessons remain `verified:false`, `needs_review:true`. No content is marked officially verified.
 - Existing 9 lesson IDs, words, examples, exercises and the `minami_chinese_lessons_completed_v1` persistence key are preserved.
+
+## Attribution and licensing
+
+Vietnamese glosses are adapted from CVDICT by Phong Phan. The public-facing HSK lesson introductions name CVDICT and its author; the source repository and CC BY-SA 4.0 license are recorded here. Derived dictionary gloss material remains subject to the source ShareAlike terms.

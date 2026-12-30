@@ -11,5 +11,5 @@ const Map<int, List<String>> _hskRoadmap = {
   6: ['Tư duy phản biện','Triết học và tư tưởng','Kinh tế vĩ mô','Quan hệ quốc tế','Khoa học chuyên sâu','Công nghệ tương lai','Biến đổi khí hậu','Chính sách xã hội','Văn hóa và bản sắc','Văn học và phê bình','Ngôn ngữ và tu từ','Thành ngữ nâng cao','Phân tích diễn ngôn','Lập luận đa chiều','Thuyết trình học thuật','Viết luận nghị luận','Dịch và diễn giải','Đọc văn bản chuyên ngành','Nghe bài giảng dài','Tổng ôn và mô phỏng HSK 6'],
   7: ['Từ vựng nâng cao · Nhóm A','Từ vựng nâng cao · Nhóm C','Từ vựng nâng cao · Nhóm F'],
   8: ['Từ vựng nâng cao · Nhóm J','Từ vựng nâng cao · Nhóm L','Từ vựng nâng cao · Nhóm P'],
-  9: ['Từ vựng nâng cao · Nhóm S','Từ vựng nâng cao · Nhóm W–X','Từ vựng nâng cao · Nhóm Y'],
+  9: ['Từ vựng nâng cao · Nhóm S','Từ vựng nâng cao · Nhóm W–X','Từ vựng nâng cao · Nhóm Y','Từ vựng nâng cao · Nhóm T'],
 };

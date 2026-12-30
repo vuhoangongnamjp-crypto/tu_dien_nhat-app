@@ -155,8 +155,8 @@ def main():
         data = read_json(ASSETS / f"hsk{level}.json")
         if data.get("level") != level or data.get("script") != "Hans":
             fail(f"hsk{level}.json metadata mismatch")
-        if len(data.get("lessons", [])) != 3:
-            fail(f"hsk{level}.json must contain exactly 3 MINAMI advanced-band lessons")
+        if len(data.get("lessons", [])) != 4:
+            fail(f"hsk{level}.json must contain exactly 4 MINAMI internal advanced-band lessons")
         for item in data["lessons"]:
             if not re.fullmatch(r"zh-hsk[7-9]-[0-9]{2}", item.get("id", "")):
                 fail(f"invalid advanced lesson id: {item.get('id')}")
@@ -188,8 +188,8 @@ def main():
                     fail(f"{item['id']}: missing provenance for {word['hanzi']}")
                 if source_word.get("pinyin") != word["pinyin"] or source_word.get("meaningVi") != word["meaningVi"]:
                     fail(f"{item['id']}: vocabulary does not match provenance for {word['hanzi']}")
-                if not source_word.get("source_id") or not source_word.get("source_pdf_page"):
-                    fail(f"{item['id']}: missing official syllabus source ID/page for {word['hanzi']}")
+                if not source_word.get("source_id") or not (source_word.get("source_pdf_page") or source_word.get("source_row")):
+                    fail(f"{item['id']}: missing official syllabus source ID/row/page for {word['hanzi']}")
                 if not source_word.get("dictionary_pinyin") or not source_word.get("dictionary_glosses"):
                     fail(f"{item['id']}: missing exact CVDICT reading/gloss provenance for {word['hanzi']}")
                 if word["meaningVi"] != "; ".join(source_word["dictionary_glosses"]):
@@ -206,10 +206,10 @@ def main():
             for grammar in grammar_source:
                 if not grammar.get("source_row") or grammar.get("pattern") not in " ".join(item["grammarNotes"]):
                     fail(f"{item['id']}: missing grammar source row/pattern provenance")
-    if len(advanced_ids) != 9 or len(provenance_by_id) != 9:
-        fail("expected 9 unique advanced lessons with source provenance")
-    if len(advanced_hanzi) != 225 or len(advanced_source_ids) != 225:
-        fail("expected 225 unique HSK 7–9 vocabulary entries with unique syllabus source IDs")
+    if len(advanced_ids) != 12 or len(provenance_by_id) != 12:
+        fail("expected 12 unique advanced lessons with source provenance")
+    if len(advanced_hanzi) != 300 or len(advanced_source_ids) != 300:
+        fail("expected 300 unique HSK 7–9 vocabulary entries with unique syllabus source IDs")
 
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: HSK 1: 16 supplemental + 4 legacy lessons; all meet 20 words and 3-4 grammar structures")
@@ -217,7 +217,7 @@ def main():
     print("PASS: 20 authored HSK 3 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 15+ exercises")
     print("PASS: 20 authored HSK 4 lessons meet 20 words, 3-4 grammar structures, 4+ examples and 15+ exercises")
     print("PASS: HSK 5-6: 40 lessons meet 25 words, 3-4 grammar structures, 4+ examples and 20+ exercises")
-    print("PASS: HSK 7–9: 9 internal lessons, 25 source-matched words and 3–5 grammar structures per lesson; all remain pending review")
+    print("PASS: HSK 7–9: 12 internal lessons, 25 source-matched words and 3–5 grammar structures per lesson; all remain pending review")
     print("PASS: HSK 7–9 source provenance and non-verified review status")
     print("PASS: legacy IDs zh-basic-01..04 and progress key preserved")
 

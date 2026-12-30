@@ -4235,9 +4235,9 @@
           "meaning": "đặt trước; lịch hẹn"
         },
         {
-          "word": "案内",
-          "reading": "あんない",
-          "meaning": "hướng dẫn"
+          "word": "誘導",
+          "reading": "ゆうどう",
+          "meaning": "dẫn đường; hướng dẫn"
         },
         {
           "word": "入館証",
@@ -4265,14 +4265,14 @@
           "meaning": "đi cùng"
         },
         {
-          "word": "面談",
-          "reading": "めんだん",
-          "meaning": "buổi gặp mặt/phỏng vấn"
+          "word": "接遇",
+          "reading": "せつぐう",
+          "meaning": "tiếp đón và ứng xử với khách"
         },
         {
-          "word": "先方",
-          "reading": "せんぽう",
-          "meaning": "phía đối tác"
+          "word": "訪問者",
+          "reading": "ほうもんしゃ",
+          "meaning": "khách đến thăm"
         },
         {
           "word": "ご足労",
@@ -4300,9 +4300,9 @@
           "meaning": "sắp xếp; thu xếp"
         },
         {
-          "word": "担当者",
-          "reading": "たんとうしゃ",
-          "meaning": "người phụ trách"
+          "word": "案内係",
+          "reading": "あんないがかり",
+          "meaning": "nhân viên hướng dẫn khách"
         },
         {
           "word": "受付票",
@@ -4385,9 +4385,9 @@
       "goal": "会議の議題を整理し、発言・合意事項・担当者・期限を正確に記録する。",
       "vocabulary": [
         {
-          "word": "議題",
-          "reading": "ぎだい",
-          "meaning": "chủ đề cuộc họp"
+          "word": "議案",
+          "reading": "ぎあん",
+          "meaning": "đề án/nội dung đưa ra thảo luận"
         },
         {
           "word": "進行",
@@ -4395,14 +4395,14 @@
           "meaning": "tiến hành; điều phối"
         },
         {
-          "word": "議事録",
-          "reading": "ぎじろく",
-          "meaning": "biên bản cuộc họp"
+          "word": "議事要旨",
+          "reading": "ぎじようし",
+          "meaning": "bản tóm tắt nội dung cuộc họp"
         },
         {
-          "word": "発言",
-          "reading": "はつげん",
-          "meaning": "phát biểu"
+          "word": "発言権",
+          "reading": "はつげんけん",
+          "meaning": "quyền phát biểu"
         },
         {
           "word": "発言者",
@@ -4410,24 +4410,24 @@
           "meaning": "người phát biểu"
         },
         {
-          "word": "提案",
-          "reading": "ていあん",
-          "meaning": "đề xuất"
+          "word": "提起",
+          "reading": "ていき",
+          "meaning": "đưa ra vấn đề; nêu vấn đề"
         },
         {
-          "word": "賛成",
-          "reading": "さんせい",
-          "meaning": "tán thành"
+          "word": "可決",
+          "reading": "かけつ",
+          "meaning": "thông qua (nghị quyết/đề án)"
         },
         {
-          "word": "反対",
-          "reading": "はんたい",
-          "meaning": "phản đối"
+          "word": "否決",
+          "reading": "ひけつ",
+          "meaning": "bác bỏ (nghị quyết/đề án)"
         },
         {
-          "word": "保留",
-          "reading": "ほりゅう",
-          "meaning": "tạm hoãn/chưa quyết"
+          "word": "継続審議",
+          "reading": "けいぞくしんぎ",
+          "meaning": "tiếp tục xem xét/thảo luận"
         },
         {
           "word": "決議",
@@ -4435,19 +4435,19 @@
           "meaning": "nghị quyết"
         },
         {
-          "word": "合意",
-          "reading": "ごうい",
-          "meaning": "đồng thuận"
+          "word": "申し合わせ",
+          "reading": "もうしあわせ",
+          "meaning": "thỏa thuận; thống nhất chung"
         },
         {
-          "word": "論点",
-          "reading": "ろんてん",
-          "meaning": "luận điểm cần bàn"
+          "word": "争点",
+          "reading": "そうてん",
+          "meaning": "điểm tranh chấp; vấn đề gây tranh luận"
         },
         {
-          "word": "進捗",
-          "reading": "しんちょく",
-          "meaning": "tiến độ"
+          "word": "進捗報告",
+          "reading": "しんちょくほうこく",
+          "meaning": "báo cáo tiến độ"
         },
         {
           "word": "配布",
@@ -4455,14 +4455,14 @@
           "meaning": "phát tài liệu"
         },
         {
-          "word": "回収",
-          "reading": "かいしゅう",
-          "meaning": "thu hồi"
+          "word": "配付資料",
+          "reading": "はいふしりょう",
+          "meaning": "tài liệu phát cho người tham dự"
         },
         {
-          "word": "記録",
-          "reading": "きろく",
-          "meaning": "ghi chép"
+          "word": "議事要録",
+          "reading": "ぎじようろく",
+          "meaning": "bản ghi tóm tắt nội dung cuộc họp"
         },
         {
           "word": "議事進行役",
@@ -4470,9 +4470,9 @@
           "meaning": "người điều phối cuộc họp"
         },
         {
-          "word": "期限",
-          "reading": "きげん",
-          "meaning": "thời hạn"
+          "word": "提出期限",
+          "reading": "ていしゅつきげん",
+          "meaning": "hạn nộp"
         },
         {
           "word": "持ち越し",
@@ -4480,9 +4480,9 @@
           "meaning": "chuyển sang kỳ/cuộc họp sau"
         },
         {
-          "word": "結論",
-          "reading": "けつろん",
-          "meaning": "kết luận"
+          "word": "採決",
+          "reading": "さいけつ",
+          "meaning": "biểu quyết; bỏ phiếu quyết định"
         }
       ],
       "grammar": [
@@ -4560,9 +4560,9 @@
       "goal": "顧客の苦情を正確に把握し、原因調査・暫定対応・再発防止策につなげる。",
       "vocabulary": [
         {
-          "word": "苦情",
-          "reading": "くじょう",
-          "meaning": "khiếu nại"
+          "word": "苦情申立て",
+          "reading": "くじょうもうしたて",
+          "meaning": "việc/đơn khiếu nại"
         },
         {
           "word": "申し出",
@@ -4570,44 +4570,44 @@
           "meaning": "lời đề nghị/phản ánh"
         },
         {
-          "word": "不具合",
-          "reading": "ふぐあい",
-          "meaning": "trục trặc; lỗi"
+          "word": "故障",
+          "reading": "こしょう",
+          "meaning": "hỏng hóc; sự cố"
         },
         {
-          "word": "不良品",
-          "reading": "ふりょうひん",
-          "meaning": "sản phẩm lỗi"
+          "word": "欠陥品",
+          "reading": "けっかんひん",
+          "meaning": "sản phẩm có khuyết tật"
         },
         {
-          "word": "原因究明",
-          "reading": "げんいんきゅうめい",
-          "meaning": "làm rõ nguyên nhân"
+          "word": "原因分析",
+          "reading": "げんいんぶんせき",
+          "meaning": "phân tích nguyên nhân"
         },
         {
-          "word": "再発防止",
-          "reading": "さいはつぼうし",
-          "meaning": "ngăn ngừa tái diễn"
+          "word": "再発防止策",
+          "reading": "さいはつぼうしさく",
+          "meaning": "biện pháp ngăn ngừa tái diễn"
         },
         {
-          "word": "謝罪",
-          "reading": "しゃざい",
-          "meaning": "xin lỗi"
+          "word": "陳謝",
+          "reading": "ちんしゃ",
+          "meaning": "lời xin lỗi trang trọng"
         },
         {
-          "word": "お詫び",
-          "reading": "おわび",
-          "meaning": "lời xin lỗi"
+          "word": "お詫び状",
+          "reading": "おわびじょう",
+          "meaning": "thư xin lỗi"
         },
         {
-          "word": "返金",
-          "reading": "へんきん",
-          "meaning": "hoàn tiền"
+          "word": "返金処理",
+          "reading": "へんきんしょり",
+          "meaning": "xử lý hoàn tiền"
         },
         {
-          "word": "交換",
-          "reading": "こうかん",
-          "meaning": "đổi hàng"
+          "word": "返送",
+          "reading": "へんそう",
+          "meaning": "gửi trả lại"
         },
         {
           "word": "補償",
@@ -4615,9 +4615,9 @@
           "meaning": "bồi thường"
         },
         {
-          "word": "対応策",
-          "reading": "たいおうさく",
-          "meaning": "biện pháp xử lý"
+          "word": "是正措置",
+          "reading": "ぜせいそち",
+          "meaning": "biện pháp khắc phục/chấn chỉnh"
         },
         {
           "word": "暫定措置",
@@ -4625,14 +4625,14 @@
           "meaning": "biện pháp tạm thời"
         },
         {
-          "word": "恒久対策",
-          "reading": "こうきゅうたいさく",
-          "meaning": "biện pháp lâu dài"
+          "word": "予防措置",
+          "reading": "よぼうそち",
+          "meaning": "biện pháp phòng ngừa"
         },
         {
-          "word": "報告書",
-          "reading": "ほうこくしょ",
-          "meaning": "báo cáo"
+          "word": "調査報告",
+          "reading": "ちょうさほうこく",
+          "meaning": "báo cáo điều tra"
         },
         {
           "word": "検証",
@@ -4655,9 +4655,9 @@
           "meaning": "chấn chỉnh; khắc phục"
         },
         {
-          "word": "品質管理",
-          "reading": "ひんしつかんり",
-          "meaning": "quản lý chất lượng"
+          "word": "品質保証",
+          "reading": "ひんしつほしょう",
+          "meaning": "đảm bảo chất lượng"
         }
       ],
       "grammar": [
@@ -4735,9 +4735,9 @@
       "goal": "契約書の条件・例外・守秘義務を確認し、法令や社内規定に沿って処理する。",
       "vocabulary": [
         {
-          "word": "契約書",
-          "reading": "けいやくしょ",
-          "meaning": "hợp đồng"
+          "word": "覚書",
+          "reading": "おぼえがき",
+          "meaning": "bản ghi nhớ/thỏa thuận ghi nhớ"
         },
         {
           "word": "条項",
@@ -4750,9 +4750,9 @@
           "meaning": "thời hạn hợp đồng"
         },
         {
-          "word": "有効期限",
-          "reading": "ゆうこうきげん",
-          "meaning": "thời hạn hiệu lực"
+          "word": "契約満了日",
+          "reading": "けいやくまんりょうび",
+          "meaning": "ngày hợp đồng hết hạn"
         },
         {
           "word": "解約",
@@ -4760,9 +4760,9 @@
           "meaning": "hủy hợp đồng"
         },
         {
-          "word": "更新",
-          "reading": "こうしん",
-          "meaning": "gia hạn/cập nhật"
+          "word": "自動更新",
+          "reading": "じどうこうしん",
+          "meaning": "tự động gia hạn"
         },
         {
           "word": "違約金",
@@ -4785,9 +4785,9 @@
           "meaning": "nghĩa vụ bảo mật"
         },
         {
-          "word": "個人情報",
-          "reading": "こじんじょうほう",
-          "meaning": "thông tin cá nhân"
+          "word": "個人データ",
+          "reading": "こじんデータ",
+          "meaning": "dữ liệu cá nhân"
         },
         {
           "word": "法令遵守",
@@ -4805,9 +4805,9 @@
           "meaning": "áp dụng"
         },
         {
-          "word": "例外",
-          "reading": "れいがい",
-          "meaning": "ngoại lệ"
+          "word": "適用除外",
+          "reading": "てきようじょがい",
+          "meaning": "trường hợp được miễn áp dụng"
         },
         {
           "word": "同意",
@@ -4815,19 +4815,19 @@
           "meaning": "đồng ý"
         },
         {
-          "word": "承諾",
-          "reading": "しょうだく",
-          "meaning": "chấp thuận"
+          "word": "決裁",
+          "reading": "けっさい",
+          "meaning": "phê duyệt; quyết định chính thức"
         },
         {
-          "word": "権限",
-          "reading": "けんげん",
-          "meaning": "thẩm quyền"
+          "word": "職務権限",
+          "reading": "しょくむけんげん",
+          "meaning": "quyền hạn theo chức vụ"
         },
         {
-          "word": "監査",
-          "reading": "かんさ",
-          "meaning": "kiểm toán/kiểm tra"
+          "word": "内部監査",
+          "reading": "ないぶかんさ",
+          "meaning": "kiểm toán nội bộ"
         },
         {
           "word": "改定",
@@ -4920,9 +4920,9 @@
           "meaning": "tiêu chí đánh giá"
         },
         {
-          "word": "目標設定",
-          "reading": "もくひょうせってい",
-          "meaning": "thiết lập mục tiêu"
+          "word": "目標管理",
+          "reading": "もくひょうかんり",
+          "meaning": "quản lý theo mục tiêu"
         },
         {
           "word": "達成度",
@@ -4935,9 +4935,9 @@
           "meaning": "kết quả/thành quả"
         },
         {
-          "word": "能力",
-          "reading": "のうりょく",
-          "meaning": "năng lực"
+          "word": "職務能力",
+          "reading": "しょくむのうりょく",
+          "meaning": "năng lực thực hiện công việc"
         },
         {
           "word": "業績",
@@ -4945,14 +4945,14 @@
           "meaning": "thành tích công việc"
         },
         {
-          "word": "昇進",
-          "reading": "しょうしん",
-          "meaning": "thăng chức"
+          "word": "昇格",
+          "reading": "しょうかく",
+          "meaning": "nâng bậc/chức danh"
         },
         {
-          "word": "昇給",
-          "reading": "しょうきゅう",
-          "meaning": "tăng lương"
+          "word": "賃金改定",
+          "reading": "ちんぎんかいてい",
+          "meaning": "điều chỉnh tiền lương"
         },
         {
           "word": "配置転換",
@@ -4960,14 +4960,14 @@
           "meaning": "điều chuyển vị trí"
         },
         {
-          "word": "研修",
-          "reading": "けんしゅう",
-          "meaning": "đào tạo"
+          "word": "階層別研修",
+          "reading": "かいそうべつけんしゅう",
+          "meaning": "đào tạo theo cấp bậc"
         },
         {
-          "word": "育成",
-          "reading": "いくせい",
-          "meaning": "bồi dưỡng/phát triển"
+          "word": "人材開発",
+          "reading": "じんざいかいはつ",
+          "meaning": "phát triển nguồn nhân lực"
         },
         {
           "word": "指導",
@@ -4990,9 +4990,9 @@
           "meaning": "đánh giá từ người khác"
         },
         {
-          "word": "課題",
-          "reading": "かだい",
-          "meaning": "vấn đề/nhiệm vụ cần cải thiện"
+          "word": "改善課題",
+          "reading": "かいぜんかだい",
+          "meaning": "vấn đề cần cải tiến"
         },
         {
           "word": "強み",
@@ -5100,9 +5100,9 @@
           "meaning": "nguồn cung"
         },
         {
-          "word": "競合",
-          "reading": "きょうごう",
-          "meaning": "đối thủ cạnh tranh"
+          "word": "競合他社",
+          "reading": "きょうごうたしゃ",
+          "meaning": "các công ty cạnh tranh"
         },
         {
           "word": "競争力",
@@ -5145,9 +5145,9 @@
           "meaning": "khác biệt hóa"
         },
         {
-          "word": "提案書",
-          "reading": "ていあんしょ",
-          "meaning": "bản đề xuất"
+          "word": "企画提案書",
+          "reading": "きかくていあんしょ",
+          "meaning": "bản đề xuất kế hoạch"
         },
         {
           "word": "企画書",
@@ -5155,9 +5155,9 @@
           "meaning": "bản kế hoạch"
         },
         {
-          "word": "根拠",
-          "reading": "こんきょ",
-          "meaning": "căn cứ"
+          "word": "裏付け",
+          "reading": "うらづけ",
+          "meaning": "căn cứ chứng minh; cơ sở xác thực"
         },
         {
           "word": "仮説",
@@ -5170,14 +5170,14 @@
           "meaning": "thử nghiệm thực chứng; thử nghiệm kiểm chứng"
         },
         {
-          "word": "導入",
-          "reading": "どうにゅう",
-          "meaning": "triển khai/đưa vào áp dụng"
+          "word": "市場投入",
+          "reading": "しじょうとうにゅう",
+          "meaning": "đưa sản phẩm ra thị trường"
         },
         {
-          "word": "見込み",
-          "reading": "みこみ",
-          "meaning": "triển vọng/dự kiến"
+          "word": "予測値",
+          "reading": "よそくち",
+          "meaning": "giá trị dự báo"
         },
         {
           "word": "実現可能性",

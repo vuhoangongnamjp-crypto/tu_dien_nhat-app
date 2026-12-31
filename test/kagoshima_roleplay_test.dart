@@ -45,14 +45,15 @@ void main() {
       expect(locked, isNot(contains('dazaifu')));
     });
 
-    test('Dazaifu school chapter: 5 locations, 5 characters, full quests', () {
-      expect(dazaifuLocations, hasLength(5));
-      expect(dazaifuCharacters, hasLength(5));
+    test('Dazaifu chapter: school + Tenmangu, 6 locations, 6 characters', () {
+      expect(dazaifuLocations, hasLength(6));
+      expect(dazaifuCharacters, hasLength(6));
       final ids = dazaifuLocations.map((l) => l.id).toSet();
+      expect(ids, contains('dz-tenmangu'));
       for (final c in dazaifuCharacters) {
         expect(ids, contains(c.locationId));
-        expect(c.steps, hasLength(3));
-        expect(c.maxPoints, 30);
+        expect(c.steps.length, c.locationId == 'dz-tenmangu' ? 4 : 3);
+        expect(c.maxPoints, c.steps.length * 10);
         for (final step in c.steps) {
           expect(step.choices.map((x) => x.points).toSet(),
               containsAll(<int>[10, 5, 0]));
@@ -61,6 +62,20 @@ void main() {
       // Tenmangu is mentioned in the sempai quest.
       final sempai = dazaifuCharacters.first;
       expect(sempai.steps.map((s) => s.npcJa).join(), contains('天満宮'));
+      // Tenmangu miko quest covers prayer, omamori, umegae mochi, directions.
+      final miko = dazaifuCharacters.last;
+      expect(miko.locationId, 'dz-tenmangu');
+      final allJa = miko.steps
+          .expand((st) => [st.npcJa, ...st.choices.map((c) => c.ja)])
+          .join();
+      for (final word in ['お参り', '合格', 'お守り', '梅ヶ枝餅', '太宰府駅']) {
+        expect(allJa, contains(word));
+      }
+      final match = matchSpokenInContext(
+          ['合格のお守りを一つください'], miko.steps[1].choices,
+          locationId: 'dz-tenmangu');
+      expect(match.index, 0);
+      expect(match.inContext, isTrue);
     });
   });
 
@@ -142,13 +157,14 @@ void main() {
     });
 
     Future<void> pumpGame(WidgetTester tester,
-        {bool micEnabled = false}) async {
+        {bool micEnabled = false, bool? facebookWebview}) async {
       tester.view.physicalSize = const Size(390, 2000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          home: MinamiKagoshimaRoleplayScreen(micEnabled: micEnabled),
+          home: MinamiKagoshimaRoleplayScreen(
+              micEnabled: micEnabled, facebookWebview: facebookWebview),
         ),
       );
       await tester.pumpAndSettle();
@@ -158,7 +174,13 @@ void main() {
       await pumpGame(tester);
       expect(find.text('Phố Nhật nhập vai MINAMI'), findsWidgets);
       expect(find.textContaining('Kagoshima 鹿児島'), findsOneWidget);
-      expect(find.textContaining('Hakata · Sắp ra mắt'), findsOneWidget);
+      // City selector is one compact horizontal row, not a vertical stack.
+      final kagoshimaChip =
+          tester.getTopLeft(find.byKey(const Key('city-kagoshima')));
+      final dazaifuChip =
+          tester.getTopLeft(find.byKey(const Key('city-dazaifu')));
+      expect(dazaifuChip.dy, kagoshimaChip.dy);
+      expect(dazaifuChip.dx, greaterThan(kagoshimaChip.dx));
       expect(find.textContaining('NHIỆM VỤ TRÊN PHỐ'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -218,6 +240,17 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('Facebook webview shows mic banner and copy link button',
+        (tester) async {
+      await pumpGame(tester, facebookWebview: true);
+      expect(find.byKey(const Key('facebook-mic-banner')), findsOneWidget);
+      expect(find.textContaining('Mic không dùng được trong Facebook'),
+          findsOneWidget);
+      expect(find.textContaining('Mở bằng Safari/Chrome'), findsOneWidget);
+      expect(find.byKey(const Key('copy-game-link')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('switch to Dazaifu shows school quests and photo credit',
         (tester) async {
       await pumpGame(tester);
@@ -227,7 +260,7 @@ void main() {
       expect(find.textContaining('Ảnh Dazaifu'), findsWidgets);
       await tester.ensureVisible(find.textContaining('Chị Linh'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('NHIỆM VỤ Ở TRƯỜNG DAZAIFU'), findsOneWidget);
+      expect(find.textContaining('NHIỆM VỤ Ở DAZAIFU'), findsOneWidget);
       expect(find.textContaining('Thầy Mori'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -327,6 +360,15 @@ void main() {
         expect(scene.npcs, hasLength(1));
         expect(scene.doors.single.toSceneId, 'dazaifu-street');
       }
+      // Tenmangu at the end of the sakura road: walk in, meet the miko.
+      e.teleport('dazaifu-street', dazaifuDoorSpawn('dz-tenmangu'));
+      door = null;
+      for (var i = 0; i < 60 && door == null; i++) {
+        door = e.update(1 / 60, const Vec(0, -1));
+      }
+      expect(e.player.sceneId, 'dz-tenmangu');
+      e.teleport('dz-tenmangu', const Vec(450, 300));
+      expect(e.nearbyNpc(), isNotNull);
     });
 
     test('camera clamps to scene bounds', () {

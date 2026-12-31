@@ -792,9 +792,18 @@ const List<RoleplayLocation> dazaifuLocations = [
     nameJa: '図書館・食堂',
     nameVi: 'Thư viện / căng tin',
     sign: '図書館',
-    x: 0.90,
+    x: 0.82,
     y: 0.36,
     colorValue: 0xFFC98A5B,
+  ),
+  RoleplayLocation(
+    id: 'dz-tenmangu',
+    nameJa: '太宰府天満宮',
+    nameVi: 'Đền Dazaifu Tenmangu',
+    sign: '天満宮',
+    x: 0.95,
+    y: 0.22,
+    colorValue: 0xFFB03A2E,
   ),
 ];
 
@@ -1336,6 +1345,150 @@ const List<RoleplayCharacter> dazaifuCharacters = [
       ),
     ],
   ),
+  RoleplayCharacter(
+    id: 'dz-miko',
+    locationId: 'dz-tenmangu',
+    name: 'Mei',
+    roleVi: 'Miko đền Tenmangu',
+    face: '⛩️',
+    questVi: 'Vào đền Tenmangu cầu thi đỗ, mua omamori và bánh umegae mochi',
+    level: 'N5–N4',
+    doneVi:
+        'Bạn đã cầu nguyện ở Dazaifu Tenmangu, mua omamori và umegae mochi. Chúc bạn thi đỗ!',
+    steps: [
+      DialogueStep(
+        npcJa: 'ようこそ太宰府天満宮へ。今日はお参りですか？',
+        npcReading: 'youkoso dazaifu tenmanguu e. kyou wa omairi desu ka?',
+        npcVi:
+            'Chào mừng bạn đến Dazaifu Tenmangu. Hôm nay bạn đến cầu nguyện phải không?',
+        choices: [
+          ReplyChoice(
+            ja: 'はい、試験に合格できるようにお参りしたいです。',
+            reading: 'hai, shiken ni goukaku dekiru you ni omairi shitai desu.',
+            vi: 'Vâng, em muốn cầu nguyện để thi đỗ ạ.',
+            points: 10,
+            feedbackVi:
+                '〜できるように + お参りしたいです, nói rõ nguyện vọng rất hay. Tenmangu là đền thờ thần học vấn!',
+            keywords: ['合格できるように', 'お参りしたいです'],
+          ),
+          ReplyChoice(
+            ja: 'うん、試験のため。',
+            reading: 'un, shiken no tame.',
+            vi: 'Ừ, vì kỳ thi.',
+            points: 5,
+            feedbackVi:
+                'Hiểu được nhưng với miko nên nói はい và câu đầy đủ nhé.',
+            keywords: ['試験のため'],
+          ),
+          ReplyChoice(
+            ja: '関係ないです。',
+            reading: 'kankei nai desu.',
+            vi: 'Không liên quan ạ.',
+            points: 0,
+            feedbackVi:
+                'Trả lời vậy rất bất lịch sự ở đền. Hãy nói mục đích của mình.',
+            keywords: ['関係ない'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: '合格のお守りはこちらです。いかがですか？',
+        npcReading: 'goukaku no omamori wa kochira desu. ikaga desu ka?',
+        npcVi: 'Bùa omamori cầu thi đỗ ở đây ạ. Bạn có muốn mua không?',
+        choices: [
+          ReplyChoice(
+            ja: '合格のお守りを一つください。いくらですか？',
+            reading: 'goukaku no omamori o hitotsu kudasai. ikura desu ka?',
+            vi: 'Cho em một bùa cầu thi đỗ ạ. Bao nhiêu tiền ạ?',
+            points: 10,
+            feedbackVi: '〜を一つください + いくらですか, mua omamori chuẩn lịch sự.',
+            keywords: ['お守りを一つください', 'いくらですか'],
+          ),
+          ReplyChoice(
+            ja: 'お守りちょうだい。',
+            reading: 'omamori choudai.',
+            vi: 'Cho em bùa.',
+            points: 5,
+            feedbackVi: 'ください lịch sự hơn ちょうだい khi mua ở đền.',
+            keywords: ['お守りちょうだい'],
+          ),
+          ReplyChoice(
+            ja: '高いです。いりません。',
+            reading: 'takai desu. irimasen.',
+            vi: 'Đắt quá. Em không cần.',
+            points: 0,
+            feedbackVi:
+                'Chưa hỏi giá đã chê đắt thì hơi vội. Hỏi いくらですか trước nhé.',
+            keywords: ['高いです', 'いりません'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: '参道の梅ヶ枝餅も有名ですよ。食べましたか？',
+        npcReading: 'sandou no umegae mochi mo yuumei desu yo. tabemashita ka?',
+        npcVi:
+            'Bánh umegae mochi trên đường vào đền cũng nổi tiếng lắm. Bạn ăn chưa?',
+        choices: [
+          ReplyChoice(
+            ja: 'まだです。梅ヶ枝餅を二つ買いたいです。',
+            reading: 'mada desu. umegae mochi o futatsu kaitai desu.',
+            vi: 'Em chưa ạ. Em muốn mua hai cái umegae mochi.',
+            points: 10,
+            feedbackVi: 'まだです + 〜を二つ買いたいです, đếm bánh bằng 〜つ rất đúng.',
+            keywords: ['梅ヶ枝餅を二つ', '買いたいです'],
+          ),
+          ReplyChoice(
+            ja: 'まだ。餅ほしい。',
+            reading: 'mada. mochi hoshii.',
+            vi: 'Chưa. Em muốn bánh.',
+            points: 5,
+            feedbackVi: 'Thêm です và tên bánh 梅ヶ枝餅 sẽ rõ và lịch sự hơn.',
+            keywords: ['餅ほしい'],
+          ),
+          ReplyChoice(
+            ja: '餅は嫌いです。',
+            reading: 'mochi wa kirai desu.',
+            vi: 'Em ghét bánh mochi.',
+            points: 0,
+            feedbackVi:
+                'Nói 嫌いです thẳng thừng hơi nặng. Không muốn ăn thì nói 大丈夫です。',
+            keywords: ['餅は嫌い'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: '他に何かありますか？',
+        npcReading: 'hoka ni nanika arimasu ka?',
+        npcVi: 'Bạn còn cần gì nữa không ạ?',
+        choices: [
+          ReplyChoice(
+            ja: 'すみません、太宰府駅へはどう行きますか？',
+            reading: 'sumimasen, dazaifu eki e wa dou ikimasu ka?',
+            vi: 'Xin lỗi, đi tới ga Dazaifu thì đi thế nào ạ?',
+            points: 10,
+            feedbackVi: 'すみません + 〜へはどう行きますか, hỏi đường chuẩn lịch sự.',
+            keywords: ['太宰府駅へはどう行きますか'],
+          ),
+          ReplyChoice(
+            ja: '駅はどこ？',
+            reading: 'eki wa doko?',
+            vi: 'Ga ở đâu?',
+            points: 5,
+            feedbackVi: 'Thêm すみません và ですか sẽ lịch sự hơn nhiều.',
+            keywords: ['駅はどこ'],
+          ),
+          ReplyChoice(
+            ja: '早く教えて。',
+            reading: 'hayaku oshiete.',
+            vi: 'Chỉ nhanh lên.',
+            points: 0,
+            feedbackVi: 'Ra lệnh 早く教えて rất thô. Hãy dùng すみません、教えてください。',
+            keywords: ['早く教えて'],
+          ),
+        ],
+      ),
+    ],
+  ),
 ];
 
 /// Normalizes Japanese text for tolerant speech matching: katakana ->
@@ -1513,6 +1666,7 @@ const Map<String, List<String>> roleplayContextVocabulary = {
   'dz-classroom': ['教室', '授業', '休みたい', '熱', '病院', '先生'],
   'dz-office': ['奨学金', '申し込み', '書類', '在留カード', '締め切り', '学生課'],
   'dz-library': ['図書館', '教科書', '借りたい', '学生証', '食堂', 'カレー'],
+  'dz-tenmangu': ['天満宮', 'お参り', '合格', 'お守り', '梅ヶ枝餅', '試験', '太宰府駅'],
 };
 
 /// Polite key phrases accepted as progress even when the rest of the
@@ -1574,8 +1728,8 @@ SpeechMatchResult matchSpokenInContext(
     if (index >= 0) {
       final full = normalizeJapaneseSpeech(choices[index].ja);
       final isPartial = spoken.length < full.length * 0.6 &&
-          politeKeyPhrases.any(
-              (ph) => spoken.contains(normalizeJapaneseSpeech(ph)));
+          politeKeyPhrases
+              .any((ph) => spoken.contains(normalizeJapaneseSpeech(ph)));
       final conf = isPartial ? 0.55 : (inContext ? 0.95 : 0.8);
       if (conf > best.confidence) {
         best = SpeechMatchResult(

@@ -16,8 +16,8 @@ void main() {
     });
     await tester.pumpAndSettle();
     expect(find.text('Học tiếng Trung'), findsOneWidget);
-    expect(find.text('Lộ trình tiếng Trung cơ bản'), findsOneWidget);
-    expect(find.text('HSK 1–9 · Chữ Hán giản thể · Giải thích tiếng Việt'), findsOneWidget);
+    expect(find.text('Lộ trình tiếng Trung HSK 1–9'), findsOneWidget);
+    expect(find.text('Chữ Hán giản thể · Giải thích tiếng Việt'), findsOneWidget);
     expect(find.text('HSK 1'), findsOneWidget);
     expect(find.text('HSK 6'), findsOneWidget);
     expect(find.text('Bài 1 · Chào hỏi'), findsOneWidget);
@@ -120,7 +120,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('HSK 7-9 selectors load four advanced lessons and retain legacy progress', (tester) async {
+  testWidgets('HSK 7-9 selectors load twenty advanced lessons and retain legacy progress', (tester) async {
     SharedPreferences.setMockInitialValues({
       'minami_chinese_lessons_completed_v1': ['zh-basic-01'],
     });
@@ -132,7 +132,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await tester.pumpAndSettle();
-    expect(find.text('HSK 7: đã hoàn thành 0/4 bài'), findsOneWidget);
+    expect(find.text('HSK 7: đã hoàn thành 0/20 bài'), findsOneWidget);
 
     for (final level in [8, 9]) {
       await tester.tap(find.widgetWithText(ChoiceChip, 'HSK $level'));
@@ -141,7 +141,7 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 100));
       });
       await tester.pumpAndSettle();
-      expect(find.text('HSK $level: đã hoàn thành 0/4 bài'), findsOneWidget);
+      expect(find.text('HSK $level: đã hoàn thành 0/20 bài'), findsOneWidget);
     }
 
     final prefs = await SharedPreferences.getInstance();

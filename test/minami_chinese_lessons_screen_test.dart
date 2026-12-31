@@ -152,6 +152,31 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('HSK 7 advanced lesson opens with source-reviewed vocabulary and honest pending sections', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: MinamiChineseLessonsScreen(initialLevel: 7),
+    ));
+    await tester.pump();
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('HSK 7: đã hoàn thành 0/20 bài'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('Bài 20 ·'), 260);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Bài 20 ·'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('Bài 5 ·'), -260);
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Bài 5 ·').first);
+    await tester.pumpAndSettle();
+    expect(find.text('TỪ VỰNG'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('NGHE & ĐỌC HIỂU'), 260);
+    await tester.pumpAndSettle();
+    expect(find.text('NGHE & ĐỌC HIỂU'), findsOneWidget);
+    expect(find.textContaining('đang được biên tập'), findsAtLeastNWidgets(1));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Legacy completed IDs remain readable', (tester) async {
     SharedPreferences.setMockInitialValues({
       'minami_chinese_lessons_completed_v1': ['zh-basic-01', 'zh-basic-04'],

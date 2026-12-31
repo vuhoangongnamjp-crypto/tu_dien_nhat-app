@@ -6,6 +6,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../affiliate/affiliate_guides.dart';
+import '../../widgets/minami_logo_mark.dart';
 import 'data/driving_license_question_bank.dart';
 import 'data/driving_license_storage.dart';
 import 'domain/driving_exam_engine.dart';
@@ -34,7 +35,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
   void progress()=>Navigator.push(context,MaterialPageRoute(builder:(_)=>DrivingLicenseProgressScreen(storage:storage)));
   @override Widget build(BuildContext context)=>Scaffold(
     backgroundColor:_paper,
-    appBar:AppBar(backgroundColor:_paper,title:const Text('Học bằng lái xe Nhật Bản',style:TextStyle(fontWeight:FontWeight.w800)),actions:[IconButton(onPressed:progress,icon:const Icon(Icons.insights_rounded))]),
+    appBar:AppBar(backgroundColor:_paper,title:const MinamiAppBarTitle('Học bằng lái xe Nhật Bản',style:TextStyle(fontWeight:FontWeight.w800)),actions:[IconButton(onPressed:progress,icon:const Icon(Icons.insights_rounded))]),
     body:FutureBuilder<DrivingLicenseQuestionBank>(future:bank,builder:(context,s){
       if(s.hasError)return _message('Không tải được bộ câu hỏi.');
       if(!s.hasData)return const Center(child:CircularProgressIndicator(color:_wine));

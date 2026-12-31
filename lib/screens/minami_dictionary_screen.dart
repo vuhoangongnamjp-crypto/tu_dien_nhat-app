@@ -11,8 +11,28 @@ import '../services/minami_translation_service.dart';
 import '../services/japanese_search_ranker.dart';
 import '../tts_reader.dart';
 import 'minami_voice_translate_screen.dart';
+import '../widgets/minami_logo_mark.dart';
 
 typedef DictionaryRecord = Map<String, String>;
+
+/// Whether the main search button should show its loading state.
+///
+/// The general dictionary CSV loads in the background and can take a while
+/// on mobile. Once local JLPT/common-word results are already on screen the
+/// search must not look stuck on "Đang tra cứu…": the background load is
+/// reported with a subtle caption instead. The main loading state is kept
+/// only for the general-dictionary tab, or when there is no local result
+/// yet for a non-empty query.
+bool dictionarySearchButtonLoading({
+  required bool generalBusy,
+  required bool generalLevelSelected,
+  required bool hasVisibleResults,
+  required bool hasQuery,
+}) {
+  if (!generalBusy) return false;
+  if (generalLevelSelected) return true;
+  return hasQuery && !hasVisibleResults;
+}
 
 class MinamiDictionaryScreen extends StatefulWidget {
   final List<DictionaryRecord> entries;
@@ -952,9 +972,16 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final compact = constraints.maxWidth < 390;
+              final generalBusy = _generalLoading || _generalSearching;
+              final mainLoading = dictionarySearchButtonLoading(
+                generalBusy: generalBusy,
+                generalLevelSelected: _level == 'Phổ thông',
+                hasVisibleResults: _results.isNotEmpty,
+                hasQuery: _search.text.trim().isNotEmpty,
+              );
               final searchButton = FilledButton.icon(
-                onPressed: _generalLoading ? null : _triggerSearch,
-                icon: _generalLoading || _generalSearching
+                onPressed: mainLoading ? null : _triggerSearch,
+                icon: mainLoading
                     ? const SizedBox(
                         width: 17,
                         height: 17,
@@ -964,11 +991,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
                         ),
                       )
                     : const Icon(Icons.search),
-                label: Text(
-                  _generalLoading || _generalSearching
-                      ? 'Đang tra cứu…'
-                      : 'Tra từ điển',
-                ),
+                label: Text(mainLoading ? 'Đang tra cứu…' : 'Tra từ điển'),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size(0, 48),
                   backgroundColor: _brand,
@@ -1004,6 +1027,28 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
             },
           ),
         ),
+        if ((_generalLoading || _generalSearching) &&
+            _level != 'Phổ thông' &&
+            _results.isNotEmpty)
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 12,
+                  height: 12,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Đang tải thêm kho từ điển phổ thông…',
+                    style: TextStyle(fontSize: 12, color: Colors.black54),
+                  ),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }
@@ -1024,7 +1069,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
                   onPressed: () => Navigator.of(context).maybePop(),
                 )
               : null,
-          title: const Text('Từ điển Nhật – Việt'),
+          title: const MinamiAppBarTitle('Từ điển Nhật – Việt'),
           backgroundColor: _brand,
           foregroundColor: Colors.white,
         ),
@@ -1091,7 +1136,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
                 onPressed: () => Navigator.of(context).maybePop(),
               )
             : null,
-        title: const Text(
+        title: const MinamiAppBarTitle(
           'Từ điển Nhật – Việt',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:file_picker/file_picker.dart';
 import 'supabase_social_service.dart';
+import '../widgets/minami_logo_mark.dart';
 
 class MinamiProfilePage extends StatefulWidget {
   const MinamiProfilePage({super.key});
@@ -155,7 +156,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
       },
       child: Scaffold(
       appBar: AppBar(
-        title: const Text('Trang cá nhân'),
+        title: const MinamiAppBarTitle('Trang cá nhân'),
         leading: IconButton(
           tooltip: 'Về trang chủ',
           icon: const Icon(Icons.arrow_back),

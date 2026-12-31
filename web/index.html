@@ -11,6 +11,8 @@
   <meta property="og:url" content="https://tudien.nhatnguminami.online/"><meta property="og:image" content="https://tudien.nhatnguminami.online/icons/Icon-512.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Nhật Ngữ MINAMI – Từ điển Nhật Việt và học tiếng Nhật">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MINAMI | Từ điển Nhật–Việt, học HSK, BJT và thi bằng lái xe"><meta name="twitter:description" content="Tra từ điển Nhật–Việt, học HSK, BJT và ôn thi bằng lái xe Nhật Bản bằng tiếng Việt."><meta name="twitter:image" content="https://tudien.nhatnguminami.online/icons/Icon-512.png"><meta name="twitter:image:alt" content="Logo Nhật Ngữ MINAMI">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="MINAMI">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/NotoSansCJK-MinamiSubset.ttf.b64" as="fetch" crossorigin>
   <link rel="apple-touch-icon" href="icons/Icon-192.png"><link rel="icon" type="image/png" href="favicon.png"><link rel="manifest" href="manifest.json">
   <title>Từ điển Nhật – Việt N5–N1 | Tra Kanji, Romaji & luyện JLPT</title>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Nhật Ngữ MINAMI","url":"https://tudien.nhatnguminami.online/","inLanguage":"vi","description":"Từ điển Nhật–Việt, học tiếng Trung HSK, BJT và luyện thi bằng lái xe Nhật Bản bằng tiếng Việt."}</script>
@@ -28,7 +30,9 @@
       var exact={fbclid:1,gclid:1,igshid:1,igsh:1,ttclid:1,yclid:1,mc_cid:1,mc_eid:1,fb_action_ids:1,fb_action_types:1,fb_source:1,si:1};
       function isTrack(k){var x=String(k||'').toLowerCase();return x.indexOf('utm_')===0||Boolean(exact[x]);}
       window.__minamiCleanUrl=function(raw){var u=new URL(raw||location.href);Array.from(u.searchParams.keys()).forEach(function(k){if(isTrack(k))u.searchParams.delete(k);});return u.toString();};
-      try{var u=new URL(location.href),changed=false;Array.from(u.searchParams.keys()).forEach(function(k){if(isTrack(k)){u.searchParams.delete(k);changed=true;}});if(changed&&history.replaceState)history.replaceState({},document.title,u.pathname+u.search+u.hash);}catch(_){}
+      // Strip only click IDs from the address bar. Keep utm_* parameters so
+      // Facebook/organic campaign attribution survives for analytics.
+      try{var u=new URL(location.href),changed=false;Array.from(u.searchParams.keys()).forEach(function(k){if(Boolean(exact[String(k||'').toLowerCase()])){u.searchParams.delete(k);changed=true;}});if(changed&&history.replaceState)history.replaceState({},document.title,u.pathname+u.search+u.hash);}catch(_){}
     })();
     (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|FB4A|FB_IAB|Instagram|Messenger)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;b.style.display='block';
     document.getElementById('minami-dismiss-banner').addEventListener('click',function(){b.style.display='none';});

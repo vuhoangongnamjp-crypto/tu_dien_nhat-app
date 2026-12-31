@@ -35,12 +35,32 @@ void main() {
       }
     });
 
-    test('city list is extensible: Kagoshima open, lived cities locked', () {
+    test('city list: Kagoshima + Dazaifu open, other lived cities locked', () {
       expect(roleplayCities.first.id, 'kagoshima');
       expect(roleplayCities.first.unlocked, isTrue);
+      final unlocked = roleplayCities.where((c) => c.unlocked).map((c) => c.id);
+      expect(unlocked, containsAll(['kagoshima', 'dazaifu']));
       final locked = roleplayCities.where((c) => !c.unlocked).map((c) => c.id);
-      expect(
-          locked, containsAll(['dazaifu', 'hakata', 'fukuyama', 'hiroshima']));
+      expect(locked, containsAll(['hakata', 'fukuyama', 'hiroshima']));
+      expect(locked, isNot(contains('dazaifu')));
+    });
+
+    test('Dazaifu school chapter: 5 locations, 5 characters, full quests', () {
+      expect(dazaifuLocations, hasLength(5));
+      expect(dazaifuCharacters, hasLength(5));
+      final ids = dazaifuLocations.map((l) => l.id).toSet();
+      for (final c in dazaifuCharacters) {
+        expect(ids, contains(c.locationId));
+        expect(c.steps, hasLength(3));
+        expect(c.maxPoints, 30);
+        for (final step in c.steps) {
+          expect(step.choices.map((x) => x.points).toSet(),
+              containsAll(<int>[10, 5, 0]));
+        }
+      }
+      // Tenmangu is mentioned in the sempai quest.
+      final sempai = dazaifuCharacters.first;
+      expect(sempai.steps.map((s) => s.npcJa).join(), contains('天満宮'));
     });
   });
 
@@ -80,6 +100,34 @@ void main() {
       expect(matchSpokenReply('イリマセン', negChoices), 2);
     });
 
+    test('unrelated transcript is unclear, not wrong', () {
+      final dzChoices = dazaifuCharacters[2].steps.first.choices;
+      final match = matchSpokenInContext(['今日はいい天気ですね', 'ラーメンが食べたい'], dzChoices,
+          locationId: 'dz-classroom');
+      expect(match.index, -1);
+      expect(match.isClear, isFalse);
+      expect(match.confidence, lessThan(0.5));
+    });
+
+    test('context vocabulary prefers in-context alternative', () {
+      final dzChoices = dazaifuCharacters[3].steps.first.choices;
+      final match = matchSpokenInContext(
+          ['お金がほしいです', 'すみません、奨学金の申し込みについて聞きたいんですが'], dzChoices,
+          locationId: 'dz-office');
+      expect(match.index, 0);
+      expect(match.inContext, isTrue);
+      expect(match.confidence, greaterThan(0.8));
+    });
+
+    test('partial polite key phrase counts as progress', () {
+      final dzChoices = dazaifuCharacters[4].steps.last.choices;
+      final match =
+          matchSpokenInContext(['お願いします'], dzChoices, locationId: 'dz-library');
+      expect(match.isClear, isTrue);
+      expect(match.partial, isTrue);
+      expect(dzChoices[match.index].points, greaterThan(0));
+    });
+
     test('star rating thresholds', () {
       expect(questStars(30, 30), 3);
       expect(questStars(20, 30), 2);
@@ -108,7 +156,7 @@ void main() {
 
     testWidgets('renders street, cities and quests at 390px', (tester) async {
       await pumpGame(tester);
-      expect(find.text('Phố Kagoshima nhập vai'), findsWidgets);
+      expect(find.text('Phố Nhật nhập vai MINAMI'), findsWidgets);
       expect(find.textContaining('Kagoshima 鹿児島'), findsOneWidget);
       expect(find.textContaining('Hakata · Sắp ra mắt'), findsOneWidget);
       expect(find.textContaining('NHIỆM VỤ TRÊN PHỐ'), findsOneWidget);
@@ -167,6 +215,20 @@ void main() {
       expect(
           find.textContaining('Gợi ý: bạn có thể nói câu này'), findsOneWidget);
       expect(find.textContaining('giảm nhẹ điểm'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('switch to Dazaifu shows school quests and photo credit',
+        (tester) async {
+      await pumpGame(tester);
+      await tester.tap(find.byKey(const Key('city-dazaifu')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Đường hoa anh đào Dazaifu'), findsWidgets);
+      expect(find.textContaining('Ảnh Dazaifu'), findsWidgets);
+      await tester.ensureVisible(find.textContaining('Chị Linh'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('NHIỆM VỤ Ở TRƯỜNG DAZAIFU'), findsOneWidget);
+      expect(find.textContaining('Thầy Mori'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });
@@ -233,6 +295,37 @@ void main() {
         expect(scene.npcs, hasLength(1));
         expect(scene.doors.single.toSceneId, 'street');
         expect(scene.obstacles, isNotEmpty);
+      }
+    });
+
+    test('Dazaifu sakura road: walk in classroom door and back out', () {
+      final e = WorldEngine(scenes: {
+        'street': buildStreetScene(),
+        'dazaifu-street': buildDazaifuStreetScene(),
+        for (final l in dazaifuLocations)
+          l.id: buildInteriorScene(l.id, l.nameVi,
+              returnSceneId: 'dazaifu-street',
+              returnSpawn: dazaifuDoorSpawn(l.id)),
+      });
+      e.teleport('dazaifu-street', dazaifuDoorSpawn('dz-classroom'));
+      Door? door;
+      for (var i = 0; i < 60 && door == null; i++) {
+        door = e.update(1 / 60, const Vec(0, -1));
+      }
+      expect(e.player.sceneId, 'dz-classroom');
+      expect(e.scene.isInterior, isTrue);
+      e.teleport('dz-classroom', const Vec(450, 500));
+      door = null;
+      for (var i = 0; i < 120 && door == null; i++) {
+        door = e.update(1 / 60, const Vec(0, 1));
+      }
+      expect(e.player.sceneId, 'dazaifu-street');
+      for (final l in dazaifuLocations) {
+        final scene = buildInteriorScene(l.id, l.nameVi,
+            returnSceneId: 'dazaifu-street',
+            returnSpawn: dazaifuDoorSpawn(l.id));
+        expect(scene.npcs, hasLength(1));
+        expect(scene.doors.single.toSceneId, 'dazaifu-street');
       }
     });
 

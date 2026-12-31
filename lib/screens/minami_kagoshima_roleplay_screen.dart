@@ -53,11 +53,46 @@ class _MinamiKagoshimaRoleplayScreenState
   String _recognized = '';
   String? _micMessage;
 
+  String _cityId = 'kagoshima';
+
+  List<RoleplayLocation> get _locations =>
+      _cityId == 'dazaifu' ? dazaifuLocations : kagoshimaLocations;
+  List<RoleplayCharacter> get _characters =>
+      _cityId == 'dazaifu' ? dazaifuCharacters : kagoshimaCharacters;
+  static const _allCharacters = [...kagoshimaCharacters, ...dazaifuCharacters];
+
   late final WorldEngine _world = WorldEngine(scenes: {
     'street': buildStreetScene(),
     for (final l in kagoshimaLocations)
       l.id: buildInteriorScene(l.id, l.nameVi),
+    'dazaifu-street': buildDazaifuStreetScene(),
+    for (final l in dazaifuLocations)
+      l.id: buildInteriorScene(
+        l.id,
+        l.nameVi,
+        returnSceneId: 'dazaifu-street',
+        returnSpawn: dazaifuDoorSpawn(l.id),
+      ),
   });
+
+  void _switchCity(String cityId) {
+    if (_cityId == cityId) return;
+    setState(() {
+      _cityId = cityId;
+      _active = null;
+      _questFinished = false;
+      _sceneToast = cityId == 'dazaifu'
+          ? 'Chào mừng đến Dazaifu! Đi dạo trên đường hàng cây anh đào vào trường của Nam.'
+          : 'Bạn đã về phố Kagoshima.';
+    });
+    _world.teleport(
+      cityId == 'dazaifu' ? 'dazaifu-street' : 'street',
+      cityId == 'dazaifu'
+          ? dazaifuDoorSpawn('dz-gate')
+          : streetDoorSpawn('tenmonkan'),
+    );
+  }
+
   Ticker? _ticker;
   Duration _lastTick = Duration.zero;
   Vec _joyInput = const Vec(0, 0);
@@ -94,7 +129,9 @@ class _MinamiKagoshimaRoleplayScreenState
     if (door != null) {
       _sceneToast = _world.scene.isInterior
           ? 'Bạn đã vào ${_world.scene.nameVi}. Đi lại gần nhân vật để nói chuyện.'
-          : 'Bạn đã ra phố Kagoshima.';
+          : (_world.scene.id == 'dazaifu-street'
+              ? 'Bạn đã ra đường hàng cây anh đào Dazaifu.'
+              : 'Bạn đã ra phố Kagoshima.');
     }
     if (door != null ||
         before.distanceTo(_world.player.position) > 0.01 ||
@@ -294,16 +331,27 @@ class _MinamiKagoshimaRoleplayScreenState
               for (final alt in result.alternates) alt.recognizedWords,
               result.recognizedWords,
             ];
-            final index = matchSpokenAlternatives(alternatives, step.choices);
+            final match = matchSpokenInContext(alternatives, step.choices,
+                locationId: character.locationId);
             setState(() => _listening = false);
-            if (index >= 0) {
-              _choose(step.choices[index]);
+            if (match.isClear) {
+              if (match.partial) {
+                setState(() => _micMessage =
+                    'Nghe được cụm lịch sự “${match.heard}” — tốt lắm, tính là tiến bộ! '
+                        'Lần sau nói cả câu mẫu “${step.choices[match.index].ja}” nhé.');
+              }
+              _choose(step.choices[match.index]);
             } else {
               _showHint();
+              final alts = alternatives
+                  .where((a) => a.trim().isNotEmpty)
+                  .take(3)
+                  .join(' / ');
               setState(() => _micMessage =
-                  'Mình nghe được: “${result.recognizedWords}” — chưa khớp câu mẫu “${_suggestedChoice.ja}”. '
-                      'Không sao đâu! Nói lại chậm hơn, gần mic, nơi yên tĩnh (Safari/Chrome nghe rõ nhất), '
-                      'xem gợi ý bên trên hoặc chạm chọn câu trả lời. Không bị trừ nặng điểm.');
+                  'Máy nghe chưa rõ${alts.isEmpty ? '' : ': “$alts”'} — câu này nghe không liên quan tới ngữ cảnh, '
+                      'có thể mic nghe nhầm, không tính là trả lời sai đâu. '
+                      'Bạn nói lại chậm hơn, gần mic, nơi yên tĩnh (Safari/Chrome nghe rõ nhất), '
+                      'xem gợi ý câu mẫu “${_suggestedChoice.ja}” bên trên hoặc chạm chọn câu trả lời.');
             }
           }
         },
@@ -331,7 +379,7 @@ class _MinamiKagoshimaRoleplayScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const MinamiAppBarTitle('Phố Kagoshima nhập vai'),
+        title: const MinamiAppBarTitle('Phố Nhật nhập vai MINAMI'),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
@@ -342,7 +390,9 @@ class _MinamiKagoshimaRoleplayScreenState
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Đi dạo Kagoshima, nói tiếng Nhật với người bản xứ AI',
+                  _cityId == 'dazaifu'
+                      ? 'Đi dạo đường hoa anh đào Dazaifu, vào trường nói tiếng Nhật'
+                      : 'Đi dạo Kagoshima, nói tiếng Nhật với người bản xứ AI',
                   style: Theme.of(context)
                       .textTheme
                       .titleMedium
@@ -371,7 +421,8 @@ class _MinamiKagoshimaRoleplayScreenState
             runSpacing: 8,
             children: [
               for (final city in roleplayCities)
-                Chip(
+                ChoiceChip(
+                  key: Key('city-${city.id}'),
                   avatar: Icon(
                     city.unlocked
                         ? Icons.location_city_rounded
@@ -383,18 +434,20 @@ class _MinamiKagoshimaRoleplayScreenState
                         ? '${city.nameVi} ${city.nameJa}'
                         : '${city.nameVi} · ${city.noteVi}',
                   ),
-                  backgroundColor: city.unlocked
-                      ? const Color(0xFFF3E2E4)
-                      : const Color(0xFFF1EFEc),
+                  selected: _cityId == city.id,
+                  onSelected:
+                      city.unlocked ? (_) => _switchCity(city.id) : null,
                 ),
             ],
           ),
           const SizedBox(height: 14),
           _streetScene(),
-          const Padding(
-            padding: EdgeInsets.only(top: 4),
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
             child: Text(
-              'Ảnh Kagoshima: Nam',
+              _cityId == 'dazaifu'
+                  ? 'Ảnh Dazaifu (trường của Nam): Nam'
+                  : 'Ảnh Kagoshima: Nam',
               style: TextStyle(fontSize: 11, color: Color(0xFF99928C)),
             ),
           ),
@@ -458,8 +511,13 @@ class _MinamiKagoshimaRoleplayScreenState
                               scene: scene,
                               cam: cam,
                               scale: scale,
+                              locations: _locations,
+                              buildings: _cityId == 'dazaifu'
+                                  ? dazaifuBuildings
+                                  : streetBuildings,
+                              petalPhase: _world.player.walkPhase,
                               completed: {
-                                for (final c in kagoshimaCharacters)
+                                for (final c in _characters)
                                   if (_completed.contains(c.id)) c.locationId
                               },
                             ),
@@ -468,9 +526,11 @@ class _MinamiKagoshimaRoleplayScreenState
                         if (!scene.isInterior)
                           Positioned.fill(
                             child: Opacity(
-                              opacity: 0.35,
+                              opacity: _cityId == 'dazaifu' ? 0.55 : 0.35,
                               child: _PhotoImage(
-                                asset: _locationPhotos['station']!,
+                                asset: _cityId == 'dazaifu'
+                                    ? _locationPhotos['dz-gate']!
+                                    : _locationPhotos['station']!,
                                 height: viewH,
                               ),
                             ),
@@ -481,11 +541,11 @@ class _MinamiKagoshimaRoleplayScreenState
                             left: toScreen(n.position).dx - 22,
                             top: toScreen(n.position).dy - 52,
                             child: _personFigure(
-                              face: kagoshimaCharacters
+                              face: _allCharacters
                                   .firstWhere(
                                       (c) => c.locationId == n.characterId)
                                   .face,
-                              label: kagoshimaCharacters
+                              label: _allCharacters
                                   .firstWhere(
                                       (c) => c.locationId == n.characterId)
                                   .name,
@@ -533,7 +593,7 @@ class _MinamiKagoshimaRoleplayScreenState
                             child: FilledButton.icon(
                               key: const Key('talk-to-npc'),
                               onPressed: () => _startQuest(
-                                kagoshimaCharacters.firstWhere(
+                                _allCharacters.firstWhere(
                                   (c) => c.locationId == npc.characterId,
                                 ),
                               ),
@@ -542,7 +602,7 @@ class _MinamiKagoshimaRoleplayScreenState
                               ),
                               icon: const Icon(Icons.chat_bubble_rounded),
                               label: Text(
-                                'Nói chuyện với ${kagoshimaCharacters.firstWhere((c) => c.locationId == npc.characterId).name}',
+                                'Nói chuyện với ${_allCharacters.firstWhere((c) => c.locationId == npc.characterId).name}',
                               ),
                             ),
                           ),
@@ -562,10 +622,12 @@ class _MinamiKagoshimaRoleplayScreenState
               style: const TextStyle(color: Color(0xFF963D43), height: 1.35),
             ),
           ),
-        const Padding(
-          padding: EdgeInsets.only(top: 4),
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
           child: Text(
-            'Đi tới cửa để vào trong · đi xuống cửa dưới để ra phố · Ảnh Kagoshima: Nam',
+            _cityId == 'dazaifu'
+                ? 'Đi trên đường hàng cây anh đào · tới cửa để vào trường · Ảnh Dazaifu: Nam'
+                : 'Đi tới cửa để vào trong · đi xuống cửa dưới để ra phố · Ảnh Kagoshima: Nam',
             style: TextStyle(fontSize: 11, color: Color(0xFF99928C)),
           ),
         ),
@@ -655,8 +717,10 @@ class _MinamiKagoshimaRoleplayScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'NHIỆM VỤ TRÊN PHỐ',
+        Text(
+          _cityId == 'dazaifu'
+              ? 'NHIỆM VỤ Ở TRƯỜNG DAZAIFU'
+              : 'NHIỆM VỤ TRÊN PHỐ',
           style: TextStyle(
             fontSize: 12,
             letterSpacing: 1.1,
@@ -665,7 +729,7 @@ class _MinamiKagoshimaRoleplayScreenState
           ),
         ),
         const SizedBox(height: 10),
-        for (final character in kagoshimaCharacters)
+        for (final character in _characters)
           Card(
             elevation: 0,
             shape: RoundedRectangleBorder(
@@ -1007,6 +1071,10 @@ const Map<String, String> _locationPhotos = {
   'station': 'assets/images/kagoshima_station.jpg.b64',
   'tenmonkan': 'assets/images/kagoshima_amu.jpg.b64',
   'combini': 'assets/images/kagoshima_aeon.jpg.b64',
+  'dz-gate': 'assets/images/dazaifu_road.jpg.b64',
+  'dz-stairs': 'assets/images/dazaifu_stairs.jpg.b64',
+  'dz-classroom': 'assets/images/dazaifu_university.jpg.b64',
+  'dz-office': 'assets/images/dazaifu_gate.jpg.b64',
 };
 
 class _PhotoImage extends StatelessWidget {
@@ -1106,11 +1174,20 @@ class _WorldPainter extends CustomPainter {
     required this.cam,
     required this.scale,
     required this.completed,
+    required this.locations,
+    required this.buildings,
+    this.petalPhase = 0,
   });
   final WorldScene scene;
   final Vec cam;
   final double scale;
   final Set<String> completed;
+  final List<RoleplayLocation> locations;
+  final Map<String, WorldRect> buildings;
+  final double petalPhase;
+
+  bool get _isDazaifu =>
+      scene.id.startsWith('dz-') || scene.id == 'dazaifu-street';
 
   Rect _r(WorldRect r) => Rect.fromLTWH(
         (r.left - cam.x) * scale,
@@ -1154,8 +1231,9 @@ class _WorldPainter extends CustomPainter {
     canvas.drawPath(volcano,
         Paint()..color = const Color(0xFF7A8B99).withValues(alpha: 0.55));
 
-    for (final location in kagoshimaLocations) {
-      final rect = streetBuildings[location.id]!;
+    if (_isDazaifu) _paintSakuraRoad(canvas, size);
+    for (final location in locations) {
+      final rect = buildings[location.id]!;
       final r = _r(rect);
       canvas.drawRRect(
         RRect.fromRectAndRadius(r, const Radius.circular(10)),
@@ -1202,6 +1280,53 @@ class _WorldPainter extends CustomPainter {
     }
   }
 
+  /// Sakura tree road: tree canopies along the road + falling petals
+  /// drifting while the player walks (petalPhase advances with steps).
+  void _paintSakuraRoad(Canvas canvas, Size size) {
+    // Road band down the middle of the campus
+    canvas.drawRect(
+      _r(const WorldRect(0, 400, 1680, 180)),
+      Paint()..color = const Color(0xFF9AA0A3).withValues(alpha: 0.85),
+    );
+    final trunk = Paint()..color = const Color(0xFF5D4037);
+    final canopy = Paint()
+      ..color = const Color(0xFFF6C6D5).withValues(alpha: 0.92);
+    final canopy2 = Paint()
+      ..color = const Color(0xFFF9DCE6).withValues(alpha: 0.92);
+    for (var i = 0; i < 14; i++) {
+      final x = 60.0 + i * 122;
+      for (final y in [372.0, 612.0]) {
+        canvas.drawRect(_r(WorldRect(x - 5, y - 46, 10, 52)), trunk);
+        canvas.drawCircle(
+          Offset((x - cam.x) * scale, (y - 78 - cam.y) * scale),
+          52 * scale,
+          i.isEven ? canopy : canopy2,
+        );
+        canvas.drawCircle(
+          Offset((x + 34 - cam.x) * scale, (y - 52 - cam.y) * scale),
+          36 * scale,
+          canopy2,
+        );
+      }
+    }
+    // Falling petals
+    final petal = Paint()..color = const Color(0xFFF8BBD0);
+    for (var i = 0; i < 46; i++) {
+      final seed = i * 137.5;
+      final fall = (petalPhase * 26 + seed) % 520;
+      final x = (seed * 7.3) % 1680 + 18 * ((fall / 60) % 2 - 1);
+      final y = 120 + fall;
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset((x - cam.x) * scale, (y - cam.y) * scale),
+          width: 9 * scale,
+          height: 6 * scale,
+        ),
+        petal,
+      );
+    }
+  }
+
   void _paintInterior(Canvas canvas, Size size) {
     canvas.drawRect(
         Offset.zero & size, Paint()..color = const Color(0xFFF3EAD9));
@@ -1226,7 +1351,7 @@ class _WorldPainter extends CustomPainter {
     // Back wall
     canvas.drawRect(_r(const WorldRect(0, 0, 900, 70)),
         Paint()..color = const Color(0xFF8A6D4F));
-    final location = kagoshimaLocations.firstWhere((l) => l.id == scene.id);
+    final location = locations.firstWhere((l) => l.id == scene.id);
     _text(canvas, '${location.sign}  ${location.nameJa}',
         Offset((450 - cam.x) * scale, (24 - cam.y) * scale), 18, Colors.white,
         bold: true);
@@ -1268,8 +1393,8 @@ class _WorldPainter extends CustomPainter {
           ..color = const Color(0xFF37424D)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2);
-    _text(canvas, '出口 Ra phố', exit.center + const Offset(0, -8), 11,
-        const Color(0xFF37424D),
+    _text(canvas, _isDazaifu ? '出口 Ra đường cây' : '出口 Ra phố',
+        exit.center + const Offset(0, -8), 11, const Color(0xFF37424D),
         bold: true);
   }
 
@@ -1295,5 +1420,6 @@ class _WorldPainter extends CustomPainter {
       old.scene.id != scene.id ||
       old.cam.x != cam.x ||
       old.cam.y != cam.y ||
+      old.petalPhase != petalPhase ||
       old.completed != completed;
 }

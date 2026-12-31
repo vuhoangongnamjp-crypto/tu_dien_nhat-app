@@ -4139,7 +4139,9 @@
       "title": "CVDICT Chinese–Vietnamese Dictionary",
       "url": "https://github.com/ph0ngp/CVDICT",
       "license": "CC BY-SA 4.0",
-      "use": "Vietnamese glosses matched by simplified Hanzi and normalized pinyin reading. CVDICT itself warns that AI-assisted translations may contain errors; all new lessons remain verified=false and needs_review=true."
+      "use": "Vietnamese glosses matched by simplified Hanzi and normalized pinyin reading. CVDICT itself warns that AI-assisted translations may contain errors; all new lessons remain verified=false and needs_review=true.",
+      "pinnedCommit": "c379d909e308343a247e51619f7839a2060a271c",
+      "sourceFile": "https://raw.githubusercontent.com/ph0ngp/CVDICT/c379d909e308343a247e51619f7839a2060a271c/CVDICT.u8"
     },
     "contentPolicy": {
       "examples": "Not generated for the 48 new lessons; pending sourced editorial writing and teacher review.",

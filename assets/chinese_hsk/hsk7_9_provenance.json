@@ -4133,13 +4133,13 @@
       "sourceEdition": "2025-11",
       "pinnedCommit": "6859875bf3ba3b7209dee3b23171f893f7493776",
       "sourceBand": "7-9 combined",
-      "use": "Hanzi, tone-marked pinyin, source entry ID and PDF page are retained per vocabulary record. Treat as a compiled secondary transcription of the syllabus pending independent teacher review."
+      "use": "Hanzi, tone-marked pinyin, dataset reference entry ID and PDF page are retained per vocabulary record. These reference IDs belong to this secondary dataset and are not official Chinese Tests Service query-system row IDs. Treat the list as a compiled secondary transcription pending independent teacher review."
     },
     "dictionaryMatch": {
       "title": "CVDICT Chinese–Vietnamese Dictionary",
       "url": "https://github.com/ph0ngp/CVDICT",
       "license": "CC BY-SA 4.0",
-      "use": "Vietnamese glosses matched by simplified Hanzi and normalized pinyin reading. CVDICT itself warns that AI-assisted translations may contain errors; all new lessons remain verified=false and needs_review=true.",
+      "use": "Vietnamese glosses matched by simplified Hanzi and tone-aware pinyin. CVDICT itself warns that AI-assisted translations may contain errors; keep needs_review until teacher/dictionary review.",
       "pinnedCommit": "c379d909e308343a247e51619f7839a2060a271c",
       "sourceFile": "https://raw.githubusercontent.com/ph0ngp/CVDICT/c379d909e308343a247e51619f7839a2060a271c/CVDICT.u8"
     },

@@ -186,8 +186,8 @@ void main() {
         expect((item['hanzi'] as String).trim(), isNotEmpty);
         expect((item['pinyin'] as String).trim(), isNotEmpty);
         expect((item['meaningVi'] as String).trim(), isNotEmpty);
-        expect(item['sourceId'], isA<int>());
-        expect(item['sourcePdfPage'], isA<int>());
+        expect(item['referenceEntryId'], isA<int>());
+        expect(item['referencePdfPage'], isA<int>());
         allWords.add('${item['hanzi']}|${item['pinyin']}');
       }
       expect(lesson['examples'], isEmpty);

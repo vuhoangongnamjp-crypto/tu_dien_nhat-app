@@ -116,6 +116,7 @@ const Map<String, WorldRect> dazaifuBuildings = {
   'dz-classroom': WorldRect(720, 150, 250, 180),
   'dz-office': WorldRect(1060, 110, 220, 220),
   'dz-library': WorldRect(1360, 90, 240, 240),
+  'dz-tenmangu': WorldRect(1700, 80, 270, 250),
 };
 
 Vec dazaifuDoorSpawn(String locationId) {
@@ -127,7 +128,7 @@ WorldScene buildDazaifuStreetScene() {
   return WorldScene(
     id: 'dazaifu-street',
     nameVi: 'Đường hoa anh đào Dazaifu',
-    width: 1680,
+    width: 2050,
     height: 760,
     obstacles: dazaifuBuildings.values.toList(),
     doors: [
@@ -214,6 +215,13 @@ WorldScene buildInteriorScene(String locationId, String nameVi,
         WorldRect(520, 120, 300, 70), // counter
         WorldRect(600, 330, 160, 80), // canteen table
       ],
+    'dz-tenmangu' => const [
+        WorldRect(250, 80, 400, 70), // main hall 本殿
+        WorldRect(120, 220, 50, 90), // stone lantern 石灯籠
+        WorldRect(730, 220, 50, 90),
+        WorldRect(110, 380, 220, 55), // omamori counter
+        WorldRect(570, 380, 220, 55), // umegae mochi stall
+      ],
     'dz-gate' || 'dz-stairs' => const [
         WorldRect(110, 180, 200, 60),
         WorldRect(590, 180, 200, 60),
@@ -232,6 +240,7 @@ WorldScene buildInteriorScene(String locationId, String nameVi,
     'shiyakusho' || 'dz-office' => const Vec(450, 126),
     'dz-classroom' => const Vec(450, 92),
     'dz-library' => const Vec(670, 96),
+    'dz-tenmangu' => const Vec(450, 190),
     _ => const Vec(450, 120),
   };
   return WorldScene(

@@ -446,7 +446,7 @@ class _MinamiKagoshimaRoleplayScreenState
             padding: const EdgeInsets.only(top: 4),
             child: Text(
               _cityId == 'dazaifu'
-                  ? 'Ảnh Dazaifu (trường của Nam): Nam'
+                  ? 'Ảnh Dazaifu (trường của Nam & đền Tenmangu): Nam'
                   : 'Ảnh Kagoshima: Nam',
               style: TextStyle(fontSize: 11, color: Color(0xFF99928C)),
             ),
@@ -523,6 +523,16 @@ class _MinamiKagoshimaRoleplayScreenState
                             ),
                           ),
                         ),
+                        if (scene.id == 'dz-tenmangu')
+                          Positioned.fill(
+                            child: Opacity(
+                              opacity: 0.5,
+                              child: _PhotoImage(
+                                asset: _locationPhotos['dz-tenmangu']!,
+                                height: viewH,
+                              ),
+                            ),
+                          ),
                         if (!scene.isInterior)
                           Positioned.fill(
                             child: Opacity(
@@ -626,7 +636,7 @@ class _MinamiKagoshimaRoleplayScreenState
           padding: const EdgeInsets.only(top: 4),
           child: Text(
             _cityId == 'dazaifu'
-                ? 'Đi trên đường hàng cây anh đào · tới cửa để vào trường · Ảnh Dazaifu: Nam'
+                ? 'Đi trên đường hàng cây anh đào · vào trường, cuối đường là đền Tenmangu · Ảnh Dazaifu: Nam'
                 : 'Đi tới cửa để vào trong · đi xuống cửa dưới để ra phố · Ảnh Kagoshima: Nam',
             style: TextStyle(fontSize: 11, color: Color(0xFF99928C)),
           ),
@@ -719,7 +729,7 @@ class _MinamiKagoshimaRoleplayScreenState
       children: [
         Text(
           _cityId == 'dazaifu'
-              ? 'NHIỆM VỤ Ở TRƯỜNG DAZAIFU'
+              ? 'NHIỆM VỤ Ở DAZAIFU · TRƯỜNG & ĐỀN TENMANGU'
               : 'NHIỆM VỤ TRÊN PHỐ',
           style: TextStyle(
             fontSize: 12,
@@ -858,6 +868,37 @@ class _MinamiKagoshimaRoleplayScreenState
                 ),
               ],
             ),
+            if (character.locationId == 'dz-tenmangu') ...[
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  for (final key in [
+                    'dz-tenmangu',
+                    'dz-tenmangu-lantern',
+                    'dz-umegae'
+                  ])
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: _PhotoImage(
+                            asset: _locationPhotos[key]!,
+                            height: 76,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const Padding(
+                padding: EdgeInsets.only(top: 4),
+                child: Text(
+                  'Đền Dazaifu Tenmangu & bánh umegae mochi · Ảnh: Nam',
+                  style: TextStyle(fontSize: 11, color: Color(0xFF99928C)),
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
             Container(
               width: double.infinity,
@@ -1075,6 +1116,9 @@ const Map<String, String> _locationPhotos = {
   'dz-stairs': 'assets/images/dazaifu_stairs.jpg.b64',
   'dz-classroom': 'assets/images/dazaifu_university.jpg.b64',
   'dz-office': 'assets/images/dazaifu_gate.jpg.b64',
+  'dz-tenmangu': 'assets/images/dazaifu_tenmangu.jpg.b64',
+  'dz-tenmangu-lantern': 'assets/images/dazaifu_tenmangu_lantern.jpg.b64',
+  'dz-umegae': 'assets/images/dazaifu_umegae.jpg.b64',
 };
 
 class _PhotoImage extends StatelessWidget {
@@ -1210,15 +1254,15 @@ class _WorldPainter extends CustomPainter {
         Offset.zero & size, Paint()..color = const Color(0xFFBFE3F2));
     // Ground / sidewalk / road bands in world space
     canvas.drawRect(
-      _r(const WorldRect(0, 330, 1680, 430)),
+      _r(WorldRect(0, 330, scene.width, 430)),
       Paint()..color = const Color(0xFFDDE8D5),
     );
     canvas.drawRect(
-      _r(const WorldRect(0, 560, 1680, 130)),
+      _r(WorldRect(0, 560, scene.width, 130)),
       Paint()..color = const Color(0xFF5B6670),
     );
     final dash = Paint()..color = Colors.white;
-    for (var x = 10.0; x < 1680; x += 70) {
+    for (var x = 10.0; x < scene.width; x += 70) {
       canvas.drawRect(_r(WorldRect(x, 618, 36, 6)), dash);
     }
     // Sakurajima backdrop
@@ -1285,7 +1329,7 @@ class _WorldPainter extends CustomPainter {
   void _paintSakuraRoad(Canvas canvas, Size size) {
     // Road band down the middle of the campus
     canvas.drawRect(
-      _r(const WorldRect(0, 400, 1680, 180)),
+      _r(WorldRect(0, 400, scene.width, 180)),
       Paint()..color = const Color(0xFF9AA0A3).withValues(alpha: 0.85),
     );
     final trunk = Paint()..color = const Color(0xFF5D4037);
@@ -1293,7 +1337,7 @@ class _WorldPainter extends CustomPainter {
       ..color = const Color(0xFFF6C6D5).withValues(alpha: 0.92);
     final canopy2 = Paint()
       ..color = const Color(0xFFF9DCE6).withValues(alpha: 0.92);
-    for (var i = 0; i < 14; i++) {
+    for (var i = 0; i < (scene.width / 122).ceil(); i++) {
       final x = 60.0 + i * 122;
       for (final y in [372.0, 612.0]) {
         canvas.drawRect(_r(WorldRect(x - 5, y - 46, 10, 52)), trunk);
@@ -1314,7 +1358,7 @@ class _WorldPainter extends CustomPainter {
     for (var i = 0; i < 46; i++) {
       final seed = i * 137.5;
       final fall = (petalPhase * 26 + seed) % 520;
-      final x = (seed * 7.3) % 1680 + 18 * ((fall / 60) % 2 - 1);
+      final x = (seed * 7.3) % scene.width + 18 * ((fall / 60) % 2 - 1);
       final y = 120 + fall;
       canvas.drawOval(
         Rect.fromCenter(

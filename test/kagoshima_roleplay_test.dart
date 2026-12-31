@@ -45,14 +45,15 @@ void main() {
       expect(locked, isNot(contains('dazaifu')));
     });
 
-    test('Dazaifu school chapter: 5 locations, 5 characters, full quests', () {
-      expect(dazaifuLocations, hasLength(5));
-      expect(dazaifuCharacters, hasLength(5));
+    test('Dazaifu chapter: school + Tenmangu, 6 locations, 6 characters', () {
+      expect(dazaifuLocations, hasLength(6));
+      expect(dazaifuCharacters, hasLength(6));
       final ids = dazaifuLocations.map((l) => l.id).toSet();
+      expect(ids, contains('dz-tenmangu'));
       for (final c in dazaifuCharacters) {
         expect(ids, contains(c.locationId));
-        expect(c.steps, hasLength(3));
-        expect(c.maxPoints, 30);
+        expect(c.steps.length, c.locationId == 'dz-tenmangu' ? 4 : 3);
+        expect(c.maxPoints, c.steps.length * 10);
         for (final step in c.steps) {
           expect(step.choices.map((x) => x.points).toSet(),
               containsAll(<int>[10, 5, 0]));
@@ -61,6 +62,20 @@ void main() {
       // Tenmangu is mentioned in the sempai quest.
       final sempai = dazaifuCharacters.first;
       expect(sempai.steps.map((s) => s.npcJa).join(), contains('天満宮'));
+      // Tenmangu miko quest covers prayer, omamori, umegae mochi, directions.
+      final miko = dazaifuCharacters.last;
+      expect(miko.locationId, 'dz-tenmangu');
+      final allJa = miko.steps
+          .expand((st) => [st.npcJa, ...st.choices.map((c) => c.ja)])
+          .join();
+      for (final word in ['お参り', '合格', 'お守り', '梅ヶ枝餅', '太宰府駅']) {
+        expect(allJa, contains(word));
+      }
+      final match = matchSpokenInContext(
+          ['合格のお守りを一つください'], miko.steps[1].choices,
+          locationId: 'dz-tenmangu');
+      expect(match.index, 0);
+      expect(match.inContext, isTrue);
     });
   });
 
@@ -227,7 +242,7 @@ void main() {
       expect(find.textContaining('Ảnh Dazaifu'), findsWidgets);
       await tester.ensureVisible(find.textContaining('Chị Linh'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('NHIỆM VỤ Ở TRƯỜNG DAZAIFU'), findsOneWidget);
+      expect(find.textContaining('NHIỆM VỤ Ở DAZAIFU'), findsOneWidget);
       expect(find.textContaining('Thầy Mori'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -327,6 +342,15 @@ void main() {
         expect(scene.npcs, hasLength(1));
         expect(scene.doors.single.toSceneId, 'dazaifu-street');
       }
+      // Tenmangu at the end of the sakura road: walk in, meet the miko.
+      e.teleport('dazaifu-street', dazaifuDoorSpawn('dz-tenmangu'));
+      door = null;
+      for (var i = 0; i < 60 && door == null; i++) {
+        door = e.update(1 / 60, const Vec(0, -1));
+      }
+      expect(e.player.sceneId, 'dz-tenmangu');
+      e.teleport('dz-tenmangu', const Vec(450, 300));
+      expect(e.nearbyNpc(), isNotNull);
     });
 
     test('camera clamps to scene bounds', () {

@@ -188,7 +188,7 @@ void main() {
         expect((item['meaningVi'] as String).trim(), isNotEmpty);
         expect(item['sourceId'], isA<int>());
         expect(item['sourcePdfPage'], isA<int>());
-        allWords.add(item['hanzi'] as String);
+        allWords.add('${item['hanzi']}|${item['pinyin']}');
       }
       expect(lesson['examples'], isEmpty);
       expect(lesson['grammarNotes'], isEmpty);
@@ -200,7 +200,7 @@ void main() {
       expect(lesson['needs_review'], isTrue);
     }
     expect(allWords, hasLength(1200));
-    expect(allWords.map((word) => word).toSet().length, greaterThanOrEqualTo(1190));
+    expect(allWords.toSet(), hasLength(1200));
   });
 
   test('loader rejects mismatched metadata', () async {

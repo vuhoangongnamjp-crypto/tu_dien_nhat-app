@@ -2,12 +2,15 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/scheduler.dart' show Ticker;
+import 'package:flutter/services.dart'
+    show rootBundle, LogicalKeyboardKey, KeyDownEvent, KeyUpEvent;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../features/kagoshima_roleplay/kagoshima_roleplay_data.dart';
+import '../features/kagoshima_roleplay/roleplay_world.dart';
 import '../tts_reader.dart';
 import '../widgets/minami_logo_mark.dart';
 
@@ -50,21 +53,73 @@ class _MinamiKagoshimaRoleplayScreenState
   String _recognized = '';
   String? _micMessage;
 
-  RoleplayLocation get _avatarLocation {
-    final active = _active;
-    if (active == null) return kagoshimaLocations[1];
-    return kagoshimaLocations.firstWhere((l) => l.id == active.locationId);
+  late final WorldEngine _world = WorldEngine(scenes: {
+    'street': buildStreetScene(),
+    for (final l in kagoshimaLocations)
+      l.id: buildInteriorScene(l.id, l.nameVi),
+  });
+  Ticker? _ticker;
+  Duration _lastTick = Duration.zero;
+  Vec _joyInput = const Vec(0, 0);
+  final Set<LogicalKeyboardKey> _keys = {};
+  final FocusNode _gameFocus = FocusNode();
+  String? _sceneToast;
+
+  Vec get _input {
+    var x = _joyInput.x, y = _joyInput.y;
+    if (_keys.contains(LogicalKeyboardKey.arrowLeft) ||
+        _keys.contains(LogicalKeyboardKey.keyA)) x -= 1;
+    if (_keys.contains(LogicalKeyboardKey.arrowRight) ||
+        _keys.contains(LogicalKeyboardKey.keyD)) x += 1;
+    if (_keys.contains(LogicalKeyboardKey.arrowUp) ||
+        _keys.contains(LogicalKeyboardKey.keyW)) y -= 1;
+    if (_keys.contains(LogicalKeyboardKey.arrowDown) ||
+        _keys.contains(LogicalKeyboardKey.keyS)) y += 1;
+    return Vec(x, y);
+  }
+
+  void _ensureTicker() {
+    if (_ticker != null && !_ticker!.isActive) {
+      _lastTick = Duration.zero;
+      _ticker!.start();
+    }
+  }
+
+  void _onTick(Duration elapsed) {
+    final dt = (elapsed - _lastTick).inMicroseconds / 1e6;
+    _lastTick = elapsed;
+    if (dt <= 0 || dt > 0.1) return;
+    final before = _world.player.position;
+    final door = _world.update(dt, _input);
+    if (door != null) {
+      _sceneToast = _world.scene.isInterior
+          ? 'Bạn đã vào ${_world.scene.nameVi}. Đi lại gần nhân vật để nói chuyện.'
+          : 'Bạn đã ra phố Kagoshima.';
+    }
+    if (door != null ||
+        before.distanceTo(_world.player.position) > 0.01 ||
+        _world.player.moving) {
+      if (mounted) setState(() {});
+    }
+    // Stop the loop when idle so the page can settle / save battery.
+    if (_input.length < 0.08 && _world.moveTarget == null) {
+      _ticker?.stop();
+    }
   }
 
   @override
   void initState() {
     super.initState();
     _loadProgress();
+    _ticker = Ticker(_onTick);
   }
 
   @override
   void dispose() {
     _hintTimer?.cancel();
+    _ticker?.dispose();
+    // FocusNode is left to GC: disposing while the Focus widget is still
+    // finalizing throws in this Flutter version.
     _speech.cancel();
     TtsReader.stop();
     super.dispose();
@@ -92,6 +147,7 @@ class _MinamiKagoshimaRoleplayScreenState
   }
 
   void _startQuest(RoleplayCharacter character) {
+    _world.teleport(character.locationId, const Vec(450, 300));
     setState(() {
       _active = character;
       _stepIndex = 0;
@@ -110,6 +166,9 @@ class _MinamiKagoshimaRoleplayScreenState
   /// after a while, with no harsh penalty.
   void _armHintTimer() {
     _hintTimer?.cancel();
+    _ticker?.dispose();
+    // FocusNode is left to GC: disposing while the Focus widget is still
+    // finalizing throws in this Flutter version.
     _hintTimer = Timer(const Duration(seconds: 45), () {
       if (!mounted || _active == null || _questFinished) return;
       if (_lastChoice == null && !_hintShown) {
@@ -194,24 +253,22 @@ class _MinamiKagoshimaRoleplayScreenState
     }
     bool available = false;
     try {
-      available = await _speech
-          .initialize(
-            onStatus: (status) {
-              if ((status == 'done' || status == 'notListening') && mounted) {
-                setState(() => _listening = false);
-              }
-            },
-            onError: (_) {
-              if (mounted) {
-                setState(() {
-                  _listening = false;
-                  _micMessage =
-                      'Không nghe được mic. Hãy mở bằng Safari/Chrome và cho phép dùng micro, hoặc chạm chọn câu trả lời.';
-                });
-              }
-            },
-          )
-          .timeout(const Duration(seconds: 10), onTimeout: () => false);
+      available = await _speech.initialize(
+        onStatus: (status) {
+          if ((status == 'done' || status == 'notListening') && mounted) {
+            setState(() => _listening = false);
+          }
+        },
+        onError: (_) {
+          if (mounted) {
+            setState(() {
+              _listening = false;
+              _micMessage =
+                  'Không nghe được mic. Hãy mở bằng Safari/Chrome và cho phép dùng micro, hoặc chạm chọn câu trả lời.';
+            });
+          }
+        },
+      ).timeout(const Duration(seconds: 10), onTimeout: () => false);
     } catch (_) {
       available = false;
     }
@@ -224,7 +281,7 @@ class _MinamiKagoshimaRoleplayScreenState
     setState(() {
       _listening = true;
       _recognized = '';
-      _micMessage = 'Đang nghe… hãy nói câu trả lời bằng tiếng Nhật.';
+      _micMessage = 'Đang nghe… nói gần mic, chậm và rõ, nơi yên tĩnh nhé.';
     });
     try {
       await _speech.listen(
@@ -233,14 +290,20 @@ class _MinamiKagoshimaRoleplayScreenState
           setState(() => _recognized = result.recognizedWords);
           if (result.finalResult) {
             final step = character.steps[_stepIndex];
-            final index =
-                matchSpokenReply(result.recognizedWords, step.choices);
+            final alternatives = [
+              for (final alt in result.alternates) alt.recognizedWords,
+              result.recognizedWords,
+            ];
+            final index = matchSpokenAlternatives(alternatives, step.choices);
             setState(() => _listening = false);
             if (index >= 0) {
               _choose(step.choices[index]);
             } else {
+              _showHint();
               setState(() => _micMessage =
-                  'Mình chưa nghe rõ câu trả lời. Bạn nói lại hoặc chạm chọn câu bên dưới nhé.');
+                  'Mình nghe được: “${result.recognizedWords}” — chưa khớp câu mẫu “${_suggestedChoice.ja}”. '
+                      'Không sao đâu! Nói lại chậm hơn, gần mic, nơi yên tĩnh (Safari/Chrome nghe rõ nhất), '
+                      'xem gợi ý bên trên hoặc chạm chọn câu trả lời. Không bị trừ nặng điểm.');
             }
           }
         },
@@ -294,7 +357,7 @@ class _MinamiKagoshimaRoleplayScreenState
           ),
           const SizedBox(height: 6),
           const Text(
-            'Chạm vào một địa điểm để đi tới và trò chuyện. Bật mic nói tiếng Nhật, hoặc chạm chọn câu trả lời.',
+            'Dùng cần điều khiển (hoặc WASD/phím mũi tên, chạm điểm đến) để đi dạo phố, vào combini/quán, đi lại bên trong và nói chuyện. Bật mic nói tiếng Nhật, hoặc chạm chọn câu trả lời.',
             style: TextStyle(color: Color(0xFF686868), height: 1.4),
           ),
           const SizedBox(height: 8),
@@ -343,115 +406,243 @@ class _MinamiKagoshimaRoleplayScreenState
   }
 
   Widget _streetScene() {
-    final avatar = _avatarLocation;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: AspectRatio(
-        aspectRatio: 16 / 9,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final w = constraints.maxWidth;
-            final h = constraints.maxHeight;
-            return Stack(
-              children: [
-                const Positioned.fill(child: CustomPaint(painter: _StreetPainter())),
-                Positioned.fill(
-                  child: Opacity(
-                    opacity: 0.55,
-                    child: _PhotoImage(
-                      asset: _locationPhotos['station']!,
-                      height: h,
+    final scene = _world.scene;
+    final npc = _world.nearbyNpc();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: AspectRatio(
+            aspectRatio: 4 / 3,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final viewW = constraints.maxWidth;
+                final viewH = constraints.maxHeight;
+                // World units visible: zoom so character is readable.
+                const scale = 0.62;
+                final cam = cameraOffset(
+                  player: _world.player.position,
+                  sceneWidth: scene.width,
+                  sceneHeight: scene.height,
+                  viewWidth: viewW / scale,
+                  viewHeight: viewH / scale,
+                );
+                Offset toScreen(Vec v) =>
+                    Offset((v.x - cam.x) * scale, (v.y - cam.y) * scale);
+                return Focus(
+                  focusNode: _gameFocus,
+                  onKeyEvent: (node, event) {
+                    if (event is KeyDownEvent) {
+                      _keys.add(event.logicalKey);
+                      _ensureTicker();
+                    }
+                    if (event is KeyUpEvent) _keys.remove(event.logicalKey);
+                    return KeyEventResult.handled;
+                  },
+                  child: GestureDetector(
+                    key: const Key('kagoshima-game-viewport'),
+                    onTapDown: (d) {
+                      _gameFocus.requestFocus();
+                      _ensureTicker();
+                      _world.moveTarget = Vec(
+                        d.localPosition.dx / scale + cam.x,
+                        d.localPosition.dy / scale + cam.y,
+                      );
+                    },
+                    child: Stack(
+                      children: [
+                        Positioned.fill(
+                          child: CustomPaint(
+                            painter: _WorldPainter(
+                              scene: scene,
+                              cam: cam,
+                              scale: scale,
+                              completed: {
+                                for (final c in kagoshimaCharacters)
+                                  if (_completed.contains(c.id)) c.locationId
+                              },
+                            ),
+                          ),
+                        ),
+                        if (!scene.isInterior)
+                          Positioned.fill(
+                            child: Opacity(
+                              opacity: 0.35,
+                              child: _PhotoImage(
+                                asset: _locationPhotos['station']!,
+                                height: viewH,
+                              ),
+                            ),
+                          ),
+                        // NPCs
+                        for (final n in scene.npcs)
+                          Positioned(
+                            left: toScreen(n.position).dx - 22,
+                            top: toScreen(n.position).dy - 52,
+                            child: _personFigure(
+                              face: kagoshimaCharacters
+                                  .firstWhere(
+                                      (c) => c.locationId == n.characterId)
+                                  .face,
+                              label: kagoshimaCharacters
+                                  .firstWhere(
+                                      (c) => c.locationId == n.characterId)
+                                  .name,
+                              shirt: const Color(0xFF1E7A5A),
+                              walkPhase: 0,
+                              moving: false,
+                              facing: -1,
+                            ),
+                          ),
+                        // Player
+                        Positioned(
+                          left: toScreen(_world.player.position).dx - 22,
+                          top: toScreen(_world.player.position).dy - 52,
+                          child: _personFigure(
+                            face: '🙂',
+                            label: 'Bạn',
+                            shirt: const Color(0xFF963D43),
+                            walkPhase: _world.player.walkPhase,
+                            moving: _world.player.moving,
+                            facing: _world.player.facing,
+                          ),
+                        ),
+                        Positioned(
+                          left: 10,
+                          top: 10,
+                          child: Chip(
+                            avatar: Icon(
+                              scene.isInterior
+                                  ? Icons.storefront_rounded
+                                  : Icons.location_city_rounded,
+                              size: 16,
+                            ),
+                            label: Text(scene.nameVi),
+                          ),
+                        ),
+                        Positioned(
+                          left: 14,
+                          bottom: 14,
+                          child: _joystick(),
+                        ),
+                        if (npc != null && _active == null)
+                          Positioned(
+                            right: 12,
+                            bottom: 14,
+                            child: FilledButton.icon(
+                              key: const Key('talk-to-npc'),
+                              onPressed: () => _startQuest(
+                                kagoshimaCharacters.firstWhere(
+                                  (c) => c.locationId == npc.characterId,
+                                ),
+                              ),
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(0, 52),
+                              ),
+                              icon: const Icon(Icons.chat_bubble_rounded),
+                              label: Text(
+                                'Nói chuyện với ${kagoshimaCharacters.firstWhere((c) => c.locationId == npc.characterId).name}',
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                ),
-                for (final location in kagoshimaLocations)
-                  Positioned(
-                    left: location.x * w - 34,
-                    top: location.y * h,
-                    width: 68,
-                    child: _building(location),
-                  ),
-                AnimatedPositioned(
-                  duration: const Duration(milliseconds: 650),
-                  curve: Curves.easeInOut,
-                  left: avatar.x * w - 16,
-                  top: h * 0.72,
-                  child: const Column(
-                    children: [
-                      Text('🚶', style: TextStyle(fontSize: 30)),
-                      Text(
-                        'Bạn',
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          color: Colors.white,
-                          shadows: [Shadow(color: Colors.black54, blurRadius: 4)],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            );
-          },
+                );
+              },
+            ),
+          ),
+        ),
+        if (_sceneToast != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              _sceneToast!,
+              style: const TextStyle(color: Color(0xFF963D43), height: 1.35),
+            ),
+          ),
+        const Padding(
+          padding: EdgeInsets.only(top: 4),
+          child: Text(
+            'Đi tới cửa để vào trong · đi xuống cửa dưới để ra phố · Ảnh Kagoshima: Nam',
+            style: TextStyle(fontSize: 11, color: Color(0xFF99928C)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _joystick() {
+    return GestureDetector(
+      key: const Key('kagoshima-joystick'),
+      onPanUpdate: (d) {
+        const radius = 44.0;
+        var v = Vec(d.localPosition.dx - radius, d.localPosition.dy - radius);
+        if (v.length > radius) v = v.normalized.scale(radius);
+        _ensureTicker();
+        setState(() => _joyInput = Vec(v.x / radius, v.y / radius));
+      },
+      onPanEnd: (_) => setState(() => _joyInput = const Vec(0, 0)),
+      onPanCancel: () => setState(() => _joyInput = const Vec(0, 0)),
+      child: Container(
+        width: 88,
+        height: 88,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.black.withValues(alpha: 0.28),
+          border: Border.all(color: Colors.white70, width: 2),
+        ),
+        child: Center(
+          child: Transform.translate(
+            offset: Offset(_joyInput.x * 24, _joyInput.y * 24),
+            child: Container(
+              width: 38,
+              height: 38,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white,
+              ),
+              child: const Icon(Icons.open_with_rounded, size: 20),
+            ),
+          ),
         ),
       ),
     );
   }
 
-  Widget _building(RoleplayLocation location) {
-    final character = kagoshimaCharacters
-        .firstWhere((c) => c.locationId == location.id);
-    final selected = _active?.locationId == location.id;
-    final done = _completed.contains(character.id);
-    return Semantics(
-      button: true,
-      label: '${location.nameVi}, ${character.questVi}',
-      child: InkWell(
-        onTap: () => _startQuest(character),
-        borderRadius: BorderRadius.circular(12),
+  /// Drawn person with swinging legs/arms and bob while walking.
+  Widget _personFigure({
+    required String face,
+    required String label,
+    required Color shirt,
+    required double walkPhase,
+    required bool moving,
+    required int facing,
+  }) {
+    return SizedBox(
+      width: 44,
+      height: 72,
+      child: CustomPaint(
+        painter: _PersonPainter(
+          shirt: shirt,
+          walkPhase: walkPhase,
+          moving: moving,
+          facing: facing,
+        ),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-              decoration: BoxDecoration(
-                color: Color(location.colorValue),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(
-                  color: selected ? Colors.amber : Colors.white,
-                  width: selected ? 3 : 1.5,
-                ),
-                boxShadow: const [
-                  BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, 3)),
-                ],
-              ),
-              child: Column(
-                children: [
-                  Text(character.face, style: const TextStyle(fontSize: 22)),
-                  Text(
-                    location.sign,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 2),
+            Text(face, style: const TextStyle(fontSize: 20)),
+            const Spacer(),
             Text(
-              done ? '✓ ${location.nameVi}' : location.nameVi,
+              label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 9.5,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF293D43),
+                fontSize: 9,
+                fontWeight: FontWeight.w800,
+                color: Colors.white,
+                shadows: [Shadow(color: Colors.black87, blurRadius: 4)],
               ),
             ),
           ],
@@ -482,7 +673,8 @@ class _MinamiKagoshimaRoleplayScreenState
               side: const BorderSide(color: Color(0xFFE8E5E2)),
             ),
             child: ListTile(
-              leading: Text(character.face, style: const TextStyle(fontSize: 28)),
+              leading:
+                  Text(character.face, style: const TextStyle(fontSize: 28)),
               title: Text(
                 '${character.name} · ${character.roleVi}',
                 style: const TextStyle(fontWeight: FontWeight.w700),
@@ -518,13 +710,15 @@ class _MinamiKagoshimaRoleplayScreenState
               Text(
                 character.doneVi,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                style:
+                    const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 8),
               Text(
                 '${'⭐' * stars}${'☆' * (3 - stars)}  '
                 '$_questPoints/${character.maxPoints} điểm',
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                style:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 14),
               Row(
@@ -702,8 +896,7 @@ class _MinamiKagoshimaRoleplayScreenState
                 onPressed: last == null ? _toggleMic : null,
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(52),
-                  backgroundColor:
-                      _listening ? const Color(0xFFB3261E) : null,
+                  backgroundColor: _listening ? const Color(0xFFB3261E) : null,
                 ),
                 icon: Icon(_listening ? Icons.stop_rounded : Icons.mic_rounded),
                 label: Text(
@@ -716,7 +909,8 @@ class _MinamiKagoshimaRoleplayScreenState
             ),
             if (_recognized.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text('Bạn vừa nói: $_recognized'),
+              Text('🎧 Mình nghe được: $_recognized',
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
             ],
             if (_micMessage != null) ...[
               const SizedBox(height: 8),
@@ -857,59 +1051,259 @@ class _PhotoImage extends StatelessWidget {
   }
 }
 
-/// Stylized Kagoshima street: sky, Sakurajima, buildings silhouette, road.
-class _StreetPainter extends CustomPainter {
-  const _StreetPainter();
+/// Person figure: head space (emoji), torso, swinging arms and legs.
+class _PersonPainter extends CustomPainter {
+  const _PersonPainter({
+    required this.shirt,
+    required this.walkPhase,
+    required this.moving,
+    required this.facing,
+  });
+  final Color shirt;
+  final double walkPhase;
+  final bool moving;
+  final int facing;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final sky = Paint()
-      ..shader = const LinearGradient(
-        colors: [Color(0xFFBFE3F2), Color(0xFFEAF6FB)],
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-      ).createShader(Offset.zero & size);
-    canvas.drawRect(Offset.zero & size, sky);
-
-    // Sun
-    canvas.drawCircle(
-      Offset(size.width * 0.88, size.height * 0.16),
-      16,
-      Paint()..color = const Color(0xFFFFD66B),
+    final swing = moving ? (walkPhase % 6.28318) : 0.0;
+    final legSwing = moving
+        ? 9 * (swing < 3.14159 ? 1 : -1) * ((swing % 3.14159) / 3.14159)
+        : 0.0;
+    final bob = moving ? -2.0 : 0.0;
+    final cx = size.width / 2;
+    // Shadow
+    canvas.drawOval(
+      Rect.fromCenter(
+          center: Offset(cx, size.height - 8), width: 30, height: 8),
+      Paint()..color = Colors.black.withValues(alpha: 0.28),
     );
-
-    // Sakurajima volcano
-    final volcano = Path()
-      ..moveTo(size.width * 0.52, size.height * 0.62)
-      ..lineTo(size.width * 0.70, size.height * 0.18)
-      ..lineTo(size.width * 0.76, size.height * 0.24)
-      ..lineTo(size.width * 0.98, size.height * 0.62)
-      ..close();
-    canvas.drawPath(volcano, Paint()..color = const Color(0xFF7A8B99));
-    canvas.drawCircle(
-      Offset(size.width * 0.73, size.height * 0.14),
-      9,
-      Paint()..color = Colors.white.withValues(alpha: 0.85),
+    final legPaint = Paint()
+      ..color = const Color(0xFF2F3E55)
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round;
+    final hipY = 44 + bob;
+    canvas.drawLine(
+        Offset(cx - 4, hipY), Offset(cx - 6 + legSwing, 62), legPaint);
+    canvas.drawLine(
+        Offset(cx + 4, hipY), Offset(cx + 6 - legSwing, 62), legPaint);
+    // Torso
+    final torso = RRect.fromRectAndRadius(
+      Rect.fromLTWH(cx - 11, 24 + bob, 22, 24),
+      const Radius.circular(8),
     );
+    canvas.drawRRect(torso, Paint()..color = shirt);
+    // Arms swing opposite legs
+    final armPaint = Paint()
+      ..color = shirt
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(Offset(cx - 11, 30 + bob),
+        Offset(cx - 16 - legSwing * 0.7, 46 + bob), armPaint);
+    canvas.drawLine(Offset(cx + 11, 30 + bob),
+        Offset(cx + 16 + legSwing * 0.7, 46 + bob), armPaint);
+  }
 
-    // Ground + road
+  @override
+  bool shouldRepaint(covariant _PersonPainter old) =>
+      old.walkPhase != walkPhase || old.moving != moving || old.shirt != shirt;
+}
+
+/// Street + interior scene painter in world coordinates.
+class _WorldPainter extends CustomPainter {
+  const _WorldPainter({
+    required this.scene,
+    required this.cam,
+    required this.scale,
+    required this.completed,
+  });
+  final WorldScene scene;
+  final Vec cam;
+  final double scale;
+  final Set<String> completed;
+
+  Rect _r(WorldRect r) => Rect.fromLTWH(
+        (r.left - cam.x) * scale,
+        (r.top - cam.y) * scale,
+        r.width * scale,
+        r.height * scale,
+      );
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (scene.isInterior) {
+      _paintInterior(canvas, size);
+    } else {
+      _paintStreet(canvas, size);
+    }
+  }
+
+  void _paintStreet(Canvas canvas, Size size) {
     canvas.drawRect(
-      Rect.fromLTWH(0, size.height * 0.62, size.width, size.height * 0.38),
+        Offset.zero & size, Paint()..color = const Color(0xFFBFE3F2));
+    // Ground / sidewalk / road bands in world space
+    canvas.drawRect(
+      _r(const WorldRect(0, 330, 1680, 430)),
       Paint()..color = const Color(0xFFDDE8D5),
     );
     canvas.drawRect(
-      Rect.fromLTWH(0, size.height * 0.74, size.width, size.height * 0.20),
+      _r(const WorldRect(0, 560, 1680, 130)),
       Paint()..color = const Color(0xFF5B6670),
     );
     final dash = Paint()..color = Colors.white;
-    for (var x = 6.0; x < size.width; x += 34) {
+    for (var x = 10.0; x < 1680; x += 70) {
+      canvas.drawRect(_r(WorldRect(x, 618, 36, 6)), dash);
+    }
+    // Sakurajima backdrop
+    final volcano = Path()
+      ..moveTo((1050 - cam.x) * scale, (330 - cam.y) * scale)
+      ..lineTo((1330 - cam.x) * scale, (40 - cam.y) * scale)
+      ..lineTo((1420 - cam.x) * scale, (80 - cam.y) * scale)
+      ..lineTo((1680 - cam.x) * scale, (330 - cam.y) * scale)
+      ..close();
+    canvas.drawPath(volcano,
+        Paint()..color = const Color(0xFF7A8B99).withValues(alpha: 0.55));
+
+    for (final location in kagoshimaLocations) {
+      final rect = streetBuildings[location.id]!;
+      final r = _r(rect);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(r, const Radius.circular(10)),
+        Paint()..color = Color(location.colorValue),
+      );
+      // Roof
       canvas.drawRect(
-        Rect.fromLTWH(x, size.height * 0.83, 18, 3),
-        dash,
+        Rect.fromLTWH(r.left - 4, r.top - 10, r.width + 8, 16),
+        Paint()..color = const Color(0xFF37424D),
+      );
+      // Windows
+      final win = Paint()..color = Colors.white.withValues(alpha: 0.85);
+      for (var i = 0; i < 3; i++) {
+        for (var j = 0; j < 2; j++) {
+          canvas.drawRect(
+            Rect.fromLTWH(
+                r.left + 14 + i * (r.width / 3), r.top + 34 + j * 44, 26, 30),
+            win,
+          );
+        }
+      }
+      // Door
+      final door = Rect.fromLTWH(r.center.dx - 20, r.bottom - 52, 40, 52);
+      canvas.drawRect(door, Paint()..color = const Color(0xFFFFF3D6));
+      canvas.drawRect(
+          door,
+          Paint()
+            ..color = const Color(0xFF37424D)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2);
+      _text(canvas, location.sign, Offset(r.center.dx, r.top + 12), 15,
+          Colors.white,
+          bold: true);
+      _text(
+        canvas,
+        completed.contains(location.id)
+            ? '✓ ${location.nameVi}'
+            : location.nameVi,
+        Offset(r.center.dx, r.bottom + 8),
+        11,
+        const Color(0xFF293D43),
+        bold: true,
       );
     }
   }
 
+  void _paintInterior(Canvas canvas, Size size) {
+    canvas.drawRect(
+        Offset.zero & size, Paint()..color = const Color(0xFFF3EAD9));
+    // Floor tiles
+    final tile = Paint()
+      ..color = const Color(0xFFE2D5BE)
+      ..strokeWidth = 1;
+    for (var x = 0.0; x <= scene.width; x += 75) {
+      canvas.drawLine(
+        Offset((x - cam.x) * scale, (0 - cam.y) * scale),
+        Offset((x - cam.x) * scale, (scene.height - cam.y) * scale),
+        tile,
+      );
+    }
+    for (var y = 0.0; y <= scene.height; y += 75) {
+      canvas.drawLine(
+        Offset((0 - cam.x) * scale, (y - cam.y) * scale),
+        Offset((scene.width - cam.x) * scale, (y - cam.y) * scale),
+        tile,
+      );
+    }
+    // Back wall
+    canvas.drawRect(_r(const WorldRect(0, 0, 900, 70)),
+        Paint()..color = const Color(0xFF8A6D4F));
+    final location = kagoshimaLocations.firstWhere((l) => l.id == scene.id);
+    _text(canvas, '${location.sign}  ${location.nameJa}',
+        Offset((450 - cam.x) * scale, (24 - cam.y) * scale), 18, Colors.white,
+        bold: true);
+
+    for (final obstacle in scene.obstacles) {
+      final r = _r(obstacle);
+      final isCounter = obstacle.width >= 300 && obstacle.top < 220;
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(r, const Radius.circular(8)),
+        Paint()
+          ..color =
+              isCounter ? const Color(0xFF6B4F35) : const Color(0xFF2E7D6B),
+      );
+      // Goods on shelves / counter items
+      final goods = [
+        const Color(0xFFF2C14E),
+        const Color(0xFFE4572E),
+        const Color(0xFF4EA5D9),
+        const Color(0xFF7FB069)
+      ];
+      final count = (obstacle.width / 46).floor();
+      for (var i = 0; i < count; i++) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(r.left + 8 + i * 46 * scale, r.top + 7, 30 * scale,
+                r.height - 14),
+            const Radius.circular(4),
+          ),
+          Paint()..color = goods[i % goods.length],
+        );
+      }
+    }
+    // Exit door
+    final exit = _r(const WorldRect(408, 548, 84, 52));
+    canvas.drawRect(exit, Paint()..color = const Color(0xFFFFF3D6));
+    canvas.drawRect(
+        exit,
+        Paint()
+          ..color = const Color(0xFF37424D)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2);
+    _text(canvas, '出口 Ra phố', exit.center + const Offset(0, -8), 11,
+        const Color(0xFF37424D),
+        bold: true);
+  }
+
+  void _text(
+      Canvas canvas, String text, Offset center, double fontSize, Color color,
+      {bool bold = false}) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(
+          fontSize: fontSize,
+          fontWeight: bold ? FontWeight.w800 : FontWeight.w400,
+          color: color,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    painter.paint(canvas, center - Offset(painter.width / 2, 0));
+  }
+
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _WorldPainter old) =>
+      old.scene.id != scene.id ||
+      old.cam.x != cam.x ||
+      old.cam.y != cam.y ||
+      old.completed != completed;
 }

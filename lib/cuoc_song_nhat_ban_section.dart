@@ -8,6 +8,8 @@ import 'social/japanese_social_hub.dart';
 import 'social/supabase_social_service.dart';
 import 'features/driving_license/driving_license_screens.dart';
 import 'features/affiliate/affiliate_guides.dart';
+import 'services/affiliate_links.dart';
+import 'widgets/affiliate_card.dart';
 
 class CuocSongNhatBanSection extends StatefulWidget {
   final bool initiallyExpanded;
@@ -965,6 +967,68 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 ],
               );
             },
+          ),
+          const SizedBox(height: 18),
+          const Text(
+            'Dịch vụ hỗ trợ đời sống tại Nhật',
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'SIM, internet, nhà ở và thu gom đồ cũ khi chuyển nhà — chọn dịch vụ phù hợp với nơi ở và nhu cầu của bạn.',
+            style: TextStyle(fontSize: 12.5, height: 1.45, color: Color(0xFF625B57)),
+          ),
+          const SizedBox(height: 14),
+          const Text('SIM / eSIM', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 8),
+          const AffiliateCard(
+            program: affiliateRakutenMobile,
+            icon: Icons.sim_card_rounded,
+            accentColor: Color(0xFF1D4ED8),
+          ),
+          const AffiliateCard(
+            program: affiliateSokumoba,
+            icon: Icons.storefront_rounded,
+            accentColor: Color(0xFF0F766E),
+          ),
+          const AffiliateCard(
+            program: affiliateCrossEsim,
+            icon: Icons.phone_iphone_rounded,
+            accentColor: Color(0xFF76506C),
+          ),
+          const SizedBox(height: 6),
+          const Text('Internet nhà', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 8),
+          const AffiliateCard(
+            program: affiliateAuHikari,
+            icon: Icons.wifi_rounded,
+            accentColor: Color(0xFF0F766E),
+          ),
+          const AffiliateCard(
+            program: affiliateSoftBankAir,
+            icon: Icons.router_rounded,
+            accentColor: Color(0xFF334155),
+          ),
+          const SizedBox(height: 6),
+          const Text('Nhà ở tại Nhật', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 8),
+          const AffiliateCard(
+            program: affiliateXrossHouse,
+            icon: Icons.home_rounded,
+            accentColor: Color(0xFF963D43),
+          ),
+          const AffiliateCard(
+            program: affiliateOakhouse,
+            icon: Icons.house_rounded,
+            accentColor: Color(0xFFB56B35),
+          ),
+          const SizedBox(height: 6),
+          const Text('Chuyển nhà / dọn đồ', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 8),
+          const AffiliateCard(
+            program: affiliatePoimitsu,
+            icon: Icons.local_shipping_rounded,
+            accentColor: Color(0xFF9A3412),
           ),
         ],
       ],

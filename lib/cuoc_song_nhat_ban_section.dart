@@ -10,6 +10,7 @@ import 'features/driving_license/driving_license_screens.dart';
 import 'features/affiliate/affiliate_guides.dart';
 import 'services/affiliate_links.dart';
 import 'widgets/affiliate_card.dart';
+import 'widgets/life_guide_articles.dart';
 
 class CuocSongNhatBanSection extends StatefulWidget {
   final bool initiallyExpanded;
@@ -969,6 +970,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             },
           ),
           const SizedBox(height: 18),
+          const LifeGuideArticleList(),
+          const SizedBox(height: 10),
           const Text(
             'Dịch vụ hỗ trợ đời sống tại Nhật',
             style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),

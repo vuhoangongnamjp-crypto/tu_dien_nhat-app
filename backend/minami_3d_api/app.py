@@ -39,7 +39,7 @@ from .storage import (
 
 load_dotenv()
 
-MAX_UPLOAD_BYTES = int(os.getenv("MINAMI_3D_MAX_UPLOAD_BYTES", str(120 * 1024 * 1024)))
+MAX_UPLOAD_BYTES = int(os.getenv("MINAMI_3D_MAX_UPLOAD_BYTES", str(20 * 1024 * 1024)))
 DEFAULT_ALLOWED_ORIGIN = "https://tudien.nhatnguminami.online"
 
 
@@ -187,7 +187,7 @@ def create_app(
     async def generate_3d(payload: GenerateRequest) -> Dict[str, object]:
         raw_primary = payload.primary_storage_key or payload.storage_key
         if not raw_primary:
-            raise HTTPException(status_code=400, detail="primary_storage_key is required")
+            raise HTTPException(status_code=400, detail="Thiếu ảnh đã tải lên. Hãy chọn ảnh và thử lại.")
 
         try:
             order_code = validate_order_code(payload.order_code)
@@ -220,7 +220,7 @@ def create_app(
         except RuntimeError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
         except httpx.HTTPError as exc:
-            raise HTTPException(status_code=502, detail=f"Upstream 3D error: {exc}") from exc
+            raise HTTPException(status_code=502, detail="Máy chủ AI 3D tạm thời không phản hồi. Hãy thử lại sau ít phút.") from exc
 
         job_metadata[job.job_id] = {
             "order_code": order_code,
@@ -241,7 +241,7 @@ def create_app(
         except RuntimeError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
         except httpx.HTTPError as exc:
-            raise HTTPException(status_code=502, detail=f"Upstream status error: {exc}") from exc
+            raise HTTPException(status_code=502, detail="Chưa đọc được trạng thái mô hình. Hãy thử lại sau ít phút.") from exc
 
         result = status.to_dict()
         meta = job_metadata.get(job_id)
@@ -258,7 +258,7 @@ def create_app(
             order_code = validate_order_code(payload.order_code)
             raw_primary = payload.primary_storage_key or payload.storage_key
             if not raw_primary:
-                raise HTTPException(status_code=400, detail="storage_key is required")
+                raise HTTPException(status_code=400, detail="Thiếu thông tin ảnh của đơn hàng.")
             validate_storage_key(raw_primary)
             if payload.secondary_storage_key:
                 validate_storage_key(payload.secondary_storage_key)
@@ -278,6 +278,13 @@ def create_app(
 
         delivered: List[str] = []
         message_text = format_order_message(payload)
+        try:
+            await _deliver_notification(webhook_url, webhook_secret, telegram_token, telegram_chat_id, payload, message_text, delivered)
+        except httpx.HTTPError as exc:
+            raise HTTPException(status_code=502, detail="Chưa gửi được thông báo đơn. Hãy liên hệ MINAMI qua Facebook kèm mã đơn.") from exc
+        return {"status": "sent", "order_code": order_code, "delivered": delivered}
+
+    async def _deliver_notification(webhook_url, webhook_secret, telegram_token, telegram_chat_id, payload, message_text, delivered):
         async with httpx.AsyncClient(timeout=20.0) as client:
             if webhook_url:
                 body_bytes = json.dumps(payload.model_dump(), ensure_ascii=False).encode("utf-8")
@@ -305,8 +312,6 @@ def create_app(
                 )
                 resp.raise_for_status()
                 delivered.append("telegram")
-
-        return {"status": "sent", "order_code": order_code, "delivered": delivered}
 
     return app
 

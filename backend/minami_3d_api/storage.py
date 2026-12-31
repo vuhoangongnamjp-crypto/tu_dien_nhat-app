@@ -18,12 +18,11 @@ from typing import Dict, Optional
 
 import httpx
 
-ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp", "tif", "tiff"}
+ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 ALLOWED_CONTENT_TYPES = {
     "image/jpeg",
     "image/png",
     "image/webp",
-    "image/tiff",
 }
 ORDER_CODE_RE = re.compile(r"^MINAMI-3D-[0-9]{4}$")
 SAFE_KEY_RE = re.compile(r"^uploads/MINAMI-3D-[0-9]{4}/[A-Za-z0-9._-]+$")

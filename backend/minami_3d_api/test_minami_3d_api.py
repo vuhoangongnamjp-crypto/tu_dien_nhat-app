@@ -1,0 +1,136 @@
+"""Backend tests for MINAMI 3D API (mock provider/storage, no secrets).
+
+Run: python -m pytest backend/minami_3d_api/test_minami_3d_api.py
+or:  python backend/minami_3d_api/test_minami_3d_api.py
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+
+from backend.minami_3d_api.app import create_app, parse_allowed_origins
+from backend.minami_3d_api.providers import (
+    GenerationJobInput,
+    MockHumanAdapter,
+    TripoHumanAdapter,
+)
+from backend.minami_3d_api.storage import (
+    SignedUploadResult,
+    build_storage_key,
+    validate_content_type,
+    validate_storage_key,
+)
+
+
+class FakeStorage:
+    backend = "supabase"
+
+    def missing_env_vars(self):
+        return []
+
+    async def sign_upload(self, *, storage_key, content_type):
+        return SignedUploadResult(storage_key, "https://example.com/upload", "PUT", {}, 900)
+
+    async def sign_download(self, storage_key, *, attachment_filename=None):
+        return f"https://example.com/{storage_key}?sig=1"
+
+
+def test_tripo_v3_payload_single_photo():
+    adapter = TripoHumanAdapter(api_key="test", base_url="https://openapi.tripo3d.ai/v3")
+    payload = adapter.build_task_payload(
+        GenerationJobInput(
+            order_code="MINAMI-3D-1234",
+            primary_image_url="https://example.com/wedding.jpg?sig=1",
+            primary_storage_key="uploads/MINAMI-3D-1234/primary_x_wedding.jpg",
+            secondary_image_url="https://example.com/ignored.jpg",
+        )
+    )
+    assert payload["input"] == "https://example.com/wedding.jpg?sig=1"
+    assert payload["model"] == "v3.5-20261108"
+    assert payload["texture"] is True and payload["pbr"] is True
+    assert "files" not in payload and "file" not in payload
+
+
+def test_storage_validation():
+    key = build_storage_key("MINAMI-3D-1234", "primary", "Ảnh cưới.JPG")
+    assert validate_storage_key(key) == key
+    assert validate_content_type("image/jpeg") == "image/jpeg"
+    for bad in ("image/tiff", "application/pdf"):
+        try:
+            validate_content_type(bad)
+            raise AssertionError(bad)
+        except ValueError:
+            pass
+    try:
+        validate_storage_key("../etc/passwd")
+        raise AssertionError("traversal")
+    except ValueError:
+        pass
+
+
+def test_cors_origins():
+    assert parse_allowed_origins("https://tudien.nhatnguminami.online/, http://localhost:8080") == [
+        "https://tudien.nhatnguminami.online",
+        "http://localhost:8080",
+    ]
+
+
+def test_api_flow_with_mocks():
+    from fastapi.testclient import TestClient
+
+    client = TestClient(create_app(storage=FakeStorage(), provider=MockHumanAdapter()))
+    assert client.get("/health").status_code == 200
+
+    signed = client.post(
+        "/api/3d/uploads/sign",
+        json={
+            "order_code": "MINAMI-3D-1234",
+            "role": "primary",
+            "file_name": "wedding.jpg",
+            "content_type": "image/jpeg",
+            "file_size": 1024,
+        },
+    )
+    assert signed.status_code == 200, signed.text
+    key = signed.json()["storage_key"]
+
+    too_big = client.post(
+        "/api/3d/uploads/sign",
+        json={
+            "order_code": "MINAMI-3D-1234",
+            "role": "primary",
+            "file_name": "wedding.jpg",
+            "content_type": "image/jpeg",
+            "file_size": 21 * 1024 * 1024,
+        },
+    )
+    assert too_big.status_code == 413
+
+    created = client.post(
+        "/api/3d/generate",
+        json={"order_code": "MINAMI-3D-1234", "primary_storage_key": key},
+    )
+    assert created.status_code == 200, created.text
+    job_id = created.json()["job_id"]
+
+    status = client.get(f"/api/3d/jobs/{job_id}")
+    assert status.status_code == 200
+    assert status.json()["status"] == "completed"
+    assert status.json()["glb_url"].endswith(".glb")
+
+    notify = client.post(
+        "/api/3d/orders/notify",
+        json={"order_code": "MINAMI-3D-1234", "job_id": job_id, "primary_storage_key": key},
+    )
+    assert notify.status_code == 503  # no webhook/telegram configured in test env
+
+
+if __name__ == "__main__":
+    test_tripo_v3_payload_single_photo()
+    test_storage_validation()
+    test_cors_origins()
+    test_api_flow_with_mocks()
+    print("backend tests passed")

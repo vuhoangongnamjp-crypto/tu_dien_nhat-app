@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../features/studio_3d/minami_3d_api_client.dart';
 import '../features/studio_3d/minami_3d_models.dart';
+import '../widgets/minami_logo_mark.dart';
 
 /// MINAMI 3D Studio screen for photorealistic custom human figures.
 /// API base URL: --dart-define=MINAMI_3D_API_BASE_URL=https://your-api.example.com
@@ -58,16 +59,14 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   final _contactController = TextEditingController();
 
   _SelectedPhoto? _primaryPhoto;
-  _SelectedPhoto? _secondaryPhoto;
-  Minami3DSecondaryAngle _secondaryAngle = Minami3DSecondaryAngle.side45;
   Minami3DHeight _height = Minami3DHeight.cm15;
   Minami3DStyle _style = Minami3DStyle.photorealisticHuman;
-  Minami3DContactChannel _contactChannel = Minami3DContactChannel.zalo;
+  static const _contactChannel = Minami3DContactChannel.facebook;
 
   bool _busy = false;
   bool _notifying = false;
   bool _orderSent = false;
-  String _status = 'Chọn ảnh chính để bắt đầu tạo preview 3D.';
+  String _status = 'Chọn một ảnh duy nhất để bắt đầu tạo preview 3D.';
   String? _error;
   String? _jobId;
   String? _orderCode;
@@ -92,7 +91,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
     _orderSent = false;
   }
 
-  Future<void> _pickPhoto({required bool isPrimary}) async {
+  Future<void> _pickPhoto() async {
     if (_busy) return;
     try {
       final file = await FilePicker.pickFile(
@@ -112,24 +111,13 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         sizeBytes: size,
       );
       setState(() {
-        if (isPrimary) {
-          _primaryPhoto = selected;
-          _orderCode = null;
-        } else {
-          _secondaryPhoto = selected;
-        }
+        _primaryPhoto = selected;
+        _orderCode = null;
         _error = null;
         _resetGeneratedModel();
-        if (selected.exceedsSoftLimit) {
-          _status =
-              '${isPrimary ? 'Ảnh chính' : 'Ảnh phụ'} lớn hơn 100 MB (giới hạn mềm). Bạn vẫn có thể tải lên, hoặc nén nhẹ trước để nhanh hơn.';
-        } else if (isPrimary) {
-          _status =
-              'Đã chọn ảnh chính. Có thể thêm ảnh phụ 45°/sau lưng hoặc nhấn “Tạo mô hình 3D”.';
-        } else {
-          _status =
-              'Đã thêm ảnh phụ (${_secondaryAngle.label}) để dựng tóc, gáy và quần áo sát hơn.';
-        }
+        _status = selected.exceedsSoftLimit
+            ? 'Ảnh lớn hơn 20 MB, vượt giới hạn của AI 3D. Hãy nén ảnh xuống dưới 20 MB rồi chọn lại.'
+            : 'Đã chọn ảnh. Ảnh mới chỉ hiển thị trên máy của bạn; hãy nhập link Facebook rồi nhấn “Tạo mô hình 3D” để bắt đầu tải lên và dựng mô hình.';
       });
     } catch (e) {
       if (mounted) {
@@ -138,23 +126,10 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
     }
   }
 
-  void _clearSecondaryPhoto() {
-    if (_busy) return;
-    setState(() {
-      _secondaryPhoto = null;
-      _error = null;
-      _resetGeneratedModel();
-      _status = _primaryPhoto == null
-          ? 'Chọn ảnh chính để bắt đầu tạo preview 3D.'
-          : 'Đã gỡ ảnh phụ. Sẵn sàng tạo preview 3D từ ảnh chính.';
-    });
-  }
-
   Future<String> _uploadPhotoIfNeeded({
     required _SelectedPhoto photo,
     required String orderCode,
     required String role,
-    Minami3DSecondaryAngle? angle,
   }) async {
     if (photo.storageKey != null && photo.storageKey!.isNotEmpty) {
       return photo.storageKey!;
@@ -162,9 +137,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
     setState(() {
       photo.uploading = true;
       photo.uploadProgress = 0;
-      _status = role == 'primary'
-          ? 'Đang tải ảnh chính trực tiếp lên kho lưu trữ…'
-          : 'Đang tải ảnh phụ (${angle?.label ?? ''}) trực tiếp lên kho lưu trữ…';
+      _status = 'Đang tải ảnh trực tiếp lên kho lưu trữ…';
     });
     try {
       final storageKey = await _api.directUploadImage(
@@ -173,14 +146,11 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         fileName: photo.name,
         bytes: photo.bytes,
         fileSize: photo.sizeBytes,
-        angle: angle,
         onProgress: (value) {
           if (!mounted) return;
           setState(() {
             photo.uploadProgress = value;
-            _overallProgress = role == 'primary'
-                ? (value * 0.2).clamp(0, 0.2).toDouble()
-                : (0.2 + value * 0.1).clamp(0.2, 0.3).toDouble();
+            _overallProgress = (value * 0.25).clamp(0, 0.25).toDouble();
           });
         },
       );
@@ -225,29 +195,16 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         role: 'primary',
       );
 
-      String? secondaryKey;
-      final secondary = _secondaryPhoto;
-      if (secondary != null) {
-        secondaryKey = await _uploadPhotoIfNeeded(
-          photo: secondary,
-          orderCode: orderCode,
-          role: 'secondary',
-          angle: _secondaryAngle,
-        );
-      }
-
       if (!mounted) return;
       setState(() {
         _status = 'Đang gửi yêu cầu dựng figure 3D (${_style.label}, ${_height.label})…';
-        _overallProgress = secondary == null ? 0.25 : 0.32;
+        _overallProgress = 0.32;
       });
 
       final created = await _api.generateModel(
         Minami3DGenerateRequest(
           orderCode: orderCode,
           primaryStorageKey: primaryKey,
-          secondaryStorageKey: secondaryKey,
-          secondaryAngle: secondary == null ? null : _secondaryAngle,
           height: _height,
           style: _style,
           notes: _notesController.text,
@@ -276,7 +233,12 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'Không tạo được mô hình: $e');
+        final detail = e.toString();
+        setState(
+          () => _error = detail.contains('HTTP 404')
+              ? 'Ảnh đã chọn nhưng máy chủ MINAMI 3D chưa được kết nối nên chưa tải lên/tạo mô hình được. Vui lòng liên hệ MINAMI qua Facebook để được hỗ trợ.'
+              : 'Không tạo được mô hình: $e',
+        );
       }
     } finally {
       if (mounted) {
@@ -293,9 +255,6 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       if (result.objUrl != null) _objUrl = result.objUrl;
       if (result.primaryStorageKey != null && _primaryPhoto != null) {
         _primaryPhoto!.storageKey ??= result.primaryStorageKey;
-      }
-      if (result.secondaryStorageKey != null && _secondaryPhoto != null) {
-        _secondaryPhoto!.storageKey ??= result.secondaryStorageKey;
       }
       if (result.progress != null) {
         _overallProgress = result.progress;
@@ -360,8 +319,6 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
           orderCode: orderCode,
           jobId: jobId,
           primaryStorageKey: primaryKey,
-          secondaryStorageKey: _secondaryPhoto?.storageKey,
-          secondaryAngle: _secondaryPhoto == null ? null : _secondaryAngle,
           height: _height,
           style: _style,
           notes: _notesController.text,
@@ -393,7 +350,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
     final hasModel = _previewUrl != null && _glbUrl != null;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('MINAMI 3D STUDIO'),
+        title: const MinamiAppBarTitle('MINAMI 3D STUDIO', style: TextStyle(fontWeight: FontWeight.w800)),
         backgroundColor: _brand,
         foregroundColor: Colors.white,
       ),
@@ -403,24 +360,13 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         children: [
           _buildHero(),
           const SizedBox(height: 18),
-          _sectionTitle('1. Tải ảnh mẫu figure người thật'),
+          _sectionTitle('1. Tải một ảnh mẫu duy nhất'),
           const SizedBox(height: 8),
           _buildPhotoSlot(
-            title: 'Ảnh chính (bắt buộc)',
-            subtitle: 'Chụp chính diện • JPG • PNG • WEBP • TIFF (giới hạn mềm 100 MB)',
+            title: 'Một ảnh duy nhất (bắt buộc)',
+            subtitle: 'Ảnh cá nhân hoặc ảnh cưới của hai người • JPG • PNG • WEBP • tối đa 20 MB',
             photo: _primaryPhoto,
-            isPrimary: true,
             buttonKey: const ValueKey('minami-3d-primary-upload'),
-          ),
-          const SizedBox(height: 12),
-          _buildSecondaryAngleSelector(),
-          const SizedBox(height: 8),
-          _buildPhotoSlot(
-            title: 'Ảnh phụ (tùy chọn)',
-            subtitle: 'Ảnh ${_secondaryAngle.label.toLowerCase()} để AI/thợ dựng gáy, tóc & quần áo sát hơn',
-            photo: _secondaryPhoto,
-            isPrimary: false,
-            buttonKey: const ValueKey('minami-3d-secondary-upload'),
           ),
           const SizedBox(height: 12),
           _buildShootingGuide(),
@@ -431,7 +377,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
           const SizedBox(height: 18),
           FilledButton.icon(
             key: const ValueKey('minami-3d-generate-btn'),
-            onPressed: _busy || _primaryPhoto == null ? null : _generate,
+            onPressed: _busy || _primaryPhoto == null || _primaryPhoto!.exceedsSoftLimit ? null : _generate,
             style: FilledButton.styleFrom(
               backgroundColor: _brand,
               padding: const EdgeInsets.symmetric(vertical: 15),
@@ -558,80 +504,42 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
             ),
             SizedBox(height: 8),
             Text(
-              'Upload ảnh trực tiếp an toàn, xem trước 3D xoay 360° để duyệt dáng và gửi mã đơn cho thợ MINAMI hoàn thiện in resin.',
+              'Chỉ cần một ảnh cá nhân hoặc ảnh cưới. Xem trước 3D xoay 360° để duyệt dáng, sau đó MINAMI chỉnh sửa và hoàn thiện in resin.',
               style: TextStyle(color: Colors.white, height: 1.45),
             ),
           ],
         ),
       );
 
-  Widget _buildSecondaryAngleSelector() => Row(
-        children: [
-          const Text(
-            'Góc ảnh phụ:',
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _headingColor),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: Minami3DSecondaryAngle.values.map((angle) {
-                return ChoiceChip(
-                  label: Text(angle.label),
-                  selected: _secondaryAngle == angle,
-                  selectedColor: _brand.withValues(alpha: 0.16),
-                  checkmarkColor: _brand,
-                  onSelected: _busy
-                      ? null
-                      : (selected) {
-                          if (!selected) return;
-                          setState(() {
-                            _secondaryAngle = angle;
-                            if (_secondaryPhoto != null) {
-                              _secondaryPhoto!.storageKey = null;
-                            }
-                          });
-                        },
-                );
-              }).toList(),
-            ),
-          ),
-        ],
-      );
-
   Widget _buildPhotoSlot({
     required String title,
     required String subtitle,
     required _SelectedPhoto? photo,
-    required bool isPrimary,
     required Key buttonKey,
   }) {
     final progress = photo?.uploadProgress;
     return InkWell(
       key: buttonKey,
-      onTap: () => _pickPhoto(isPrimary: isPrimary),
+      onTap: _pickPhoto,
       borderRadius: BorderRadius.circular(18),
       child: Container(
-        constraints: BoxConstraints(minHeight: isPrimary ? 170 : 120),
+        constraints: const BoxConstraints(minHeight: 170),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: isPrimary && photo == null ? _brand.withValues(alpha: 0.45) : _borderColor,
-            width: isPrimary && photo == null ? 1.4 : 1,
+            color: photo == null ? _brand.withValues(alpha: 0.45) : _borderColor,
+            width: photo == null ? 1.4 : 1,
           ),
         ),
         child: photo == null
             ? Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    isPrimary
-                        ? Icons.add_photo_alternate_outlined
-                        : Icons.switch_camera_outlined,
-                    size: isPrimary ? 40 : 30,
+                  const Icon(
+                    Icons.add_photo_alternate_outlined,
+                    size: 40,
                     color: _brand,
                   ),
                   const SizedBox(height: 8),
@@ -692,7 +600,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                             const SizedBox(height: 2),
                             Text(
                               '${formatFileSizeMb(photo.sizeBytes)} MB'
-                              '${photo.exceedsSoftLimit ? ' • Vượt ngưỡng mềm 100 MB' : ''}',
+                              '${photo.exceedsSoftLimit ? ' • Vượt giới hạn 20 MB' : ''}',
                               style: TextStyle(
                                 fontSize: 12,
                                 color: photo.exceedsSoftLimit
@@ -727,16 +635,10 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                     spacing: 8,
                     children: [
                       TextButton.icon(
-                        onPressed: _busy ? null : () => _pickPhoto(isPrimary: isPrimary),
+                        onPressed: _busy ? null : _pickPhoto,
                         icon: const Icon(Icons.change_circle_outlined, size: 18),
                         label: const Text('Đổi ảnh'),
                       ),
-                      if (!isPrimary)
-                        TextButton.icon(
-                          onPressed: _busy ? null : _clearSecondaryPhoto,
-                          icon: const Icon(Icons.delete_outline, size: 18),
-                          label: const Text('Gỡ ảnh phụ'),
-                        ),
                     ],
                   ),
                 ],
@@ -766,11 +668,11 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               ],
             ),
             const SizedBox(height: 8),
-            _note(Icons.check_circle_outline, 'Chụp chính diện, ngang tầm mắt, thấy rõ khuôn mặt và vai.'),
+            _note(Icons.check_circle_outline, 'Một ảnh rõ nét, thấy rõ khuôn mặt và toàn bộ trang phục; ảnh cưới hai người vẫn dùng được.'),
             const SizedBox(height: 5),
             _note(Icons.check_circle_outline, 'Ánh sáng đều, nền đơn giản (tường trơn càng tốt).'),
             const SizedBox(height: 5),
-            _note(Icons.check_circle_outline, 'Không đeo kính râm/mũ; tóc không che mặt hoặc tai.'),
+            _note(Icons.check_circle_outline, 'Không đeo kính râm; tóc và váy/áo không che mất khuôn mặt.'),
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(10),
@@ -854,35 +756,13 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               ),
             ),
             const SizedBox(height: 14),
-            DropdownButtonFormField<Minami3DContactChannel>(
-              key: const ValueKey('minami-3d-contact-channel'),
-              initialValue: _contactChannel,
-              decoration: const InputDecoration(
-                labelText: 'Kênh liên hệ',
-                border: OutlineInputBorder(),
-              ),
-              items: Minami3DContactChannel.values
-                  .map(
-                    (channel) => DropdownMenuItem(
-                      value: channel,
-                      child: Text(channel.label),
-                    ),
-                  )
-                  .toList(),
-              onChanged: _busy
-                  ? null
-                  : (value) {
-                      if (value != null) setState(() => _contactChannel = value);
-                    },
-            ),
-            const SizedBox(height: 10),
             TextField(
               key: const ValueKey('minami-3d-contact-value'),
               controller: _contactController,
               enabled: !_busy,
               decoration: InputDecoration(
-                labelText: 'Thông tin liên hệ (${_contactChannel.label})',
-                hintText: _contactChannel.hint,
+                labelText: 'Link Facebook liên hệ',
+                hintText: 'Dán link trang cá nhân hoặc Messenger của bạn',
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -914,14 +794,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
             if (_primaryPhoto?.storageKey != null) ...[
               const SizedBox(height: 4),
               SelectableText(
-                'storage_key (ảnh chính): ${_primaryPhoto!.storageKey}',
-                style: const TextStyle(fontSize: 12, color: Colors.black54),
-              ),
-            ],
-            if (_secondaryPhoto?.storageKey != null) ...[
-              const SizedBox(height: 2),
-              SelectableText(
-                'storage_key (ảnh phụ ${_secondaryAngle.label}): ${_secondaryPhoto!.storageKey}',
+                'storage_key: ${_primaryPhoto!.storageKey}',
                 style: const TextStyle(fontSize: 12, color: Colors.black54),
               ),
             ],

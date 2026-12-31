@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 
@@ -225,4 +226,47 @@ class DrivingLicenseQuestionBank {
   }
 
   static const assetPathDefault = 'assets/driving_license/sample_questions.json';
+}
+
+
+/// Picks one question per topic for an exam session, aiming for about
+/// [falseRatio] false-answer questions so guessing "true" cannot pass.
+/// The bank currently has far more true than false questions, so the
+/// false share is capped by the available false topics; the remainder is
+/// filled with true questions. Answers themselves are never changed.
+List<DrivingLicenseQuestion> selectBalancedDrivingQuestions(
+  List<DrivingLicenseQuestion> pool, {
+  required int count,
+  math.Random? random,
+  double falseRatio = 0.4,
+}) {
+  final rng = random ?? math.Random.secure();
+  final shuffled = List<DrivingLicenseQuestion>.of(pool)..shuffle(rng);
+  // One candidate per topic and answer value, so a topic can contribute
+  // either its true or its false variant but never both in one session.
+  final falseByTopic = <String, DrivingLicenseQuestion>{};
+  final trueByTopic = <String, DrivingLicenseQuestion>{};
+  for (final q in shuffled) {
+    (q.correctAnswer ? trueByTopic : falseByTopic).putIfAbsent(q.topic, () => q);
+  }
+  final target = math.min(count, <String>{...falseByTopic.keys, ...trueByTopic.keys}.length);
+  final falseTarget = math.min(falseByTopic.length, (target * falseRatio).round());
+  final selected = <DrivingLicenseQuestion>[];
+  final usedTopics = <String>{};
+  for (final q in falseByTopic.values) {
+    if (selected.length >= falseTarget) break;
+    selected.add(q);
+    usedTopics.add(q.topic);
+  }
+  for (final q in trueByTopic.values) {
+    if (selected.length >= target) break;
+    if (usedTopics.add(q.topic)) selected.add(q);
+  }
+  // If true topics ran out first, top up with remaining false questions.
+  for (final q in falseByTopic.values) {
+    if (selected.length >= target) break;
+    if (usedTopics.add(q.topic)) selected.add(q);
+  }
+  selected.shuffle(rng);
+  return selected;
 }

@@ -37,6 +37,12 @@ void main() {
     expect(find.text('Trang cá nhân'), findsOneWidget);
     expect(find.byTooltip('Đăng xuất'), findsNothing);
 
+    await tester.scrollUntilVisible(
+      find.text('Đăng xuất'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Đăng xuất'));
     await tester.pumpAndSettle();
 

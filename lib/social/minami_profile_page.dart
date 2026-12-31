@@ -15,6 +15,9 @@ class MinamiProfilePage extends StatefulWidget {
 class _MinamiProfilePageState extends State<MinamiProfilePage> {
   final service = SupabaseSocialService.instance;
   Map<String, dynamic> profile = {};
+  List<Map<String, dynamic>> myPosts = [];
+  List<Map<String, dynamic>> friends = [];
+  int _tab = 0;
   bool busy = true;
   String? error;
   StreamSubscription<AuthState>? _authSubscription;
@@ -77,6 +80,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
         busy = false;
         error = null;
       });
+      await _loadSocial(uid, generation);
     } catch (e) {
       if (!mounted || generation != _loadGeneration) return;
       setState(() {
@@ -85,6 +89,78 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
       });
     }
   }
+  /// Own posts + accepted friends for the Facebook-style profile shell.
+  /// Failures here never hide the profile itself.
+  Future<void> _loadSocial(String uid, int generation) async {
+    try {
+      final posts = await service.client!
+          .from('posts')
+          .select('id, author_id, content, jlpt_tag, image_url, created_at')
+          .eq('author_id', uid)
+          .order('created_at', ascending: false)
+          .limit(30);
+      final friendships = await service.fetchFriendships();
+      final friendIds = <String>{};
+      for (final row in friendships) {
+        if (row['status'] != 'accepted') continue;
+        final other = row['requester_id'] == uid
+            ? row['addressee_id']
+            : row['requester_id'];
+        if (other != null) friendIds.add(other.toString());
+      }
+      var friendProfiles = <Map<String, dynamic>>[];
+      if (friendIds.isNotEmpty) {
+        final all = await service.fetchProfiles();
+        friendProfiles =
+            all.where((row) => friendIds.contains(row['id']?.toString())).toList();
+      }
+      if (!mounted || generation != _loadGeneration) return;
+      setState(() {
+        myPosts = List<Map<String, dynamic>>.from(posts);
+        friends = friendProfiles;
+      });
+    } catch (e) {
+      debugPrint('MINAMI profile social load error: $e');
+    }
+  }
+
+  Future<void> _composePost() async {
+    final ctrl = TextEditingController();
+    final value = await showDialog<String>(context: context, builder: (ctx) => AlertDialog(
+      title: const Text('Tạo bài viết'),
+      content: TextField(
+        controller: ctrl,
+        maxLines: 5,
+        maxLength: 1000,
+        autofocus: true,
+        decoration: const InputDecoration(hintText: 'Bạn đang nghĩ gì?'),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Hủy')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text.trim()), child: const Text('Đăng')),
+      ],
+    ));
+    ctrl.dispose();
+    if (value == null || value.isEmpty || !mounted) return;
+    setState(() => busy = true);
+    try {
+      await service.createPost(
+        content: value,
+        jlptTag: profile['jlpt_level']?.toString(),
+      );
+      await load();
+    } catch (e) {
+      if (mounted) setState(() { busy = false; error = 'Không đăng được bài: $e'; });
+    }
+  }
+
+  String _postTime(dynamic raw) {
+    final time = DateTime.tryParse(raw?.toString() ?? '')?.toLocal();
+    if (time == null) return '';
+    String two(int v) => v.toString().padLeft(2, '0');
+    return '${two(time.day)}/${two(time.month)}/${time.year} ${two(time.hour)}:${two(time.minute)}';
+  }
+
   Future<void> changePhoto(String field) async {
     if (busy) return;
     try {
@@ -132,6 +208,129 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
     if (url == null || url.isEmpty) return fallback;
     return Image.network(url, fit: BoxFit.cover, errorBuilder: (_, __, ___) => fallback);
   }
+
+  Widget _stat(String value, String label) => Expanded(
+        child: Column(children: [
+          Text(value, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 2),
+          Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF686868)), textAlign: TextAlign.center),
+        ]),
+      );
+
+  List<Widget> _tabContent(String name) {
+    switch (_tab) {
+      case 1:
+        return [
+          _infoRow(Icons.school_rounded, 'Đang học JLPT ${profile['jlpt_level'] ?? 'N5'}'),
+          _infoRow(Icons.badge_rounded, profile['bio']?.toString().isNotEmpty == true
+              ? profile['bio'].toString()
+              : 'Chưa có giới thiệu. Bấm “Chỉnh sửa trang cá nhân” để thêm.'),
+          _infoRow(Icons.groups_rounded, '${friends.length} bạn bè trên MINAMI'),
+        ];
+      case 2:
+        if (friends.isEmpty) {
+          return [const Text('Chưa có bạn bè nào. Vào Cộng đồng để kết bạn và tìm bạn học gần mình nhé.')];
+        }
+        return [
+          for (final friend in friends)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: SizedBox(width: 44, height: 44, child: ClipOval(child: photo(friend['avatar_url']?.toString(), avatar: true))),
+              title: Text(friend['display_name']?.toString() ?? 'Học viên MINAMI'),
+              subtitle: Text('JLPT ${friend['jlpt_level'] ?? 'N5'}'),
+              trailing: IconButton(
+                tooltip: 'Nhắn tin',
+                icon: const Icon(Icons.chat_bubble_outline_rounded),
+                onPressed: () => Navigator.of(context).pushNamed('/social'),
+              ),
+            ),
+        ];
+      case 3:
+        final urls = <String>[
+          if (profile['cover_url']?.toString().isNotEmpty == true) profile['cover_url'].toString(),
+          if (profile['avatar_url']?.toString().isNotEmpty == true) profile['avatar_url'].toString(),
+          for (final post in myPosts)
+            if (post['image_url']?.toString().isNotEmpty == true) post['image_url'].toString(),
+        ];
+        if (urls.isEmpty) return [const Text('Chưa có ảnh nào.')];
+        return [
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3, crossAxisSpacing: 6, mainAxisSpacing: 6),
+            itemCount: urls.length,
+            itemBuilder: (_, i) => ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: photo(urls[i]),
+            ),
+          ),
+        ];
+      default:
+        if (myPosts.isEmpty) {
+          return [const Text('Chưa có bài viết nào. Chia sẻ mục tiêu học tập đầu tiên của bạn nhé!')];
+        }
+        return [for (final post in myPosts) _postCard(name, post)];
+    }
+  }
+
+  Widget _infoRow(IconData icon, String text) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(icon, size: 20, color: const Color(0xFF963D43)),
+          const SizedBox(width: 10),
+          Expanded(child: Text(text, style: const TextStyle(height: 1.4))),
+        ]),
+      );
+
+  Widget _postCard(String name, Map<String, dynamic> post) => Card(
+        elevation: 0,
+        margin: const EdgeInsets.only(bottom: 12),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: Color(0xFFE8E5E2)),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              SizedBox(width: 40, height: 40, child: ClipOval(child: photo(profile['avatar_url']?.toString(), avatar: true))),
+              const SizedBox(width: 10),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text(_postTime(post['created_at']), style: const TextStyle(fontSize: 12, color: Color(0xFF686868))),
+              ])),
+              if (post['jlpt_tag'] != null)
+                Chip(label: Text('${post['jlpt_tag']}'), visualDensity: VisualDensity.compact),
+            ]),
+            if (post['content']?.toString().isNotEmpty == true) ...[
+              const SizedBox(height: 10),
+              Text(post['content'].toString(), style: const TextStyle(height: 1.45)),
+            ],
+            if (post['image_url']?.toString().isNotEmpty == true) ...[
+              const SizedBox(height: 10),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: SizedBox(height: 200, width: double.infinity, child: photo(post['image_url'].toString())),
+              ),
+            ],
+            const Divider(height: 24),
+            Row(children: [
+              Expanded(child: TextButton.icon(
+                onPressed: () => Navigator.of(context).pushNamed('/social'),
+                icon: const Icon(Icons.thumb_up_alt_outlined, size: 18),
+                label: const Text('Thích'),
+              )),
+              Expanded(child: TextButton.icon(
+                onPressed: () => Navigator.of(context).pushNamed('/social'),
+                icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
+                label: const Text('Bình luận'),
+              )),
+            ]),
+          ]),
+        ),
+      );
+
   @override
   void dispose() {
     _authSubscription?.cancel();
@@ -173,13 +372,79 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
             Positioned(right: 0, bottom: 0, child: IconButton.filled(onPressed: busy ? null : () => changePhoto('avatar_url'), icon: const Icon(Icons.camera_alt, size: 18))),
           ])),
         ]),
-        Padding(padding: const EdgeInsets.fromLTRB(20, 10, 20, 20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(padding: const EdgeInsets.fromLTRB(20, 6, 20, 24), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(name, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
-          Text('JLPT: ${profile['jlpt_level'] ?? 'N5'}'),
-          const SizedBox(height: 16),
-          Text(profile['bio']?.toString().isNotEmpty == true ? profile['bio'].toString() : 'Chưa có giới thiệu.'),
+          if (profile['bio']?.toString().isNotEmpty == true) ...[
+            const SizedBox(height: 4),
+            Text(profile['bio'].toString(), style: const TextStyle(height: 1.4)),
+          ],
           const SizedBox(height: 12),
-          OutlinedButton.icon(onPressed: busy ? null : editBio, icon: const Icon(Icons.edit), label: const Text('Sửa giới thiệu')),
+          Row(children: [
+            _stat('${friends.length}', 'Bạn bè'),
+            _stat('${myPosts.length}', 'Bài viết'),
+            _stat('${profile['jlpt_level'] ?? 'N5'}', 'Đang học JLPT'),
+          ]),
+          const SizedBox(height: 14),
+          Row(children: [
+            Expanded(child: FilledButton.icon(
+              onPressed: busy ? null : editBio,
+              icon: const Icon(Icons.edit, size: 18),
+              label: const Text('Chỉnh sửa trang cá nhân'),
+            )),
+            const SizedBox(width: 10),
+            Expanded(child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).pushNamed('/social'),
+              icon: const Icon(Icons.groups_rounded, size: 18),
+              label: const Text('Cộng đồng'),
+            )),
+          ]),
+          const SizedBox(height: 16),
+          // Composer, Facebook-style.
+          Card(
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+              side: const BorderSide(color: Color(0xFFE8E5E2)),
+            ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: busy ? null : _composePost,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(children: [
+                  SizedBox(width: 40, height: 40, child: ClipOval(child: photo(profile['avatar_url']?.toString(), avatar: true))),
+                  const SizedBox(width: 10),
+                  Expanded(child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF1ECE9),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: const Text('Bạn đang nghĩ gì?', style: TextStyle(color: Color(0xFF686868))),
+                  )),
+                ]),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          // Tabs: Bài viết / Giới thiệu / Bạn bè / Ảnh
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(children: [
+              for (final (index, label) in ['Bài viết', 'Giới thiệu', 'Bạn bè', 'Ảnh'].indexed)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(label),
+                    selected: _tab == index,
+                    onSelected: (_) => setState(() => _tab = index),
+                  ),
+                ),
+            ]),
+          ),
+          const SizedBox(height: 14),
+          ..._tabContent(name),
+          const SizedBox(height: 20),
           OutlinedButton.icon(
             onPressed: busy
                 ? null

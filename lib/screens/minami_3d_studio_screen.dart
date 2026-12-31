@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -661,9 +661,11 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               children: [
                 Icon(Icons.camera_alt_outlined, size: 18, color: _brand),
                 SizedBox(width: 8),
-                Text(
-                  'Hướng dẫn chụp để giống người thật nhất',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: _headingColor),
+                Expanded(
+                  child: Text(
+                    'Hướng dẫn chụp để giống người thật nhất',
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: _headingColor),
+                  ),
                 ),
               ],
             ),

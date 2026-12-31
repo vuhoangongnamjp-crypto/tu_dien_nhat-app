@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shared selected section so the app shell and the persistent bar stay in sync.
 final ValueNotifier<int> minamiSelectedSection = ValueNotifier<int>(0);

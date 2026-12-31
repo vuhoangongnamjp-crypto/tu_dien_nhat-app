@@ -192,9 +192,14 @@ void main() {
       }
       expect(lesson['examples'], isEmpty);
       expect(lesson['grammarNotes'], isEmpty);
-      for (final exercise in lesson['exercises'] as List) {
-        expect((exercise['options'] as List).length, greaterThanOrEqualTo(3));
-        expect(exercise['answerIndex'], inInclusiveRange(0, (exercise['options'] as List).length - 1));
+      final exercises = lesson['exercises'] as List;
+      expect(exercises, hasLength(5));
+      for (var i = 0; i < exercises.length; i++) {
+        final exercise = exercises[i] as Map;
+        final options = exercise['options'] as List;
+        expect(options.length, greaterThanOrEqualTo(3));
+        expect(exercise['answerIndex'], inInclusiveRange(0, options.length - 1));
+        expect(options[exercise['answerIndex']], vocabulary[i]['meaningVi']);
       }
       expect(lesson['verified'], isFalse);
       expect(lesson['needs_review'], isTrue);

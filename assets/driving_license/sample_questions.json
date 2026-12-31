@@ -2,7 +2,7 @@
   "schema_version": 2,
   "module": "minami_driving_license",
   "language": "ja-VI",
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-31",
   "source_policy": "Original MINAMI practice questions written in Vietnamese/Japanese from public Japanese police and transport-authority guidance. These are study questions, not official examination questions. Do not copy protected or paid exam papers. Recheck primary sources and applicable local rules before each publication. Phase 20 adds original MINAMI review-form variants based on distinct source-backed rules; they are supplementary learning prompts and not official exam questions.",
   "sources": [
     {
@@ -251,7 +251,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "踏切を通過するときは、原則として直前で一時停止し、安全を確認する。",
-      "question_vi": "Khi qua đường ray, về nguyên tắc phải dừng hẳn trước đường ray và xác nhận an toàn.",
+      "question_vi": "Khi qua đường ngang, về nguyên tắc phải dừng hẳn trước đường ngang và xác nhận an toàn.",
       "choices": [
         {
           "id": "true",
@@ -267,7 +267,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Cần dừng trước đường ray và kiểm tra an toàn trước khi đi qua.",
+      "explanation_vi": "Cần dừng trước đường ngang và kiểm tra an toàn trước khi đi qua.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -667,7 +667,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しや追い抜きが禁止される。",
-      "question_vi": "Tại và gần trước vạch sang đường, việc vượt xe bị cấm trừ trường hợp rõ ràng không có người đi bộ.",
+      "question_vi": "Tại vạch sang đường cho người đi bộ và đoạn đường ngay trước vạch, việc vượt xe (追い越し) và đi vượt qua xe phía trước (追い抜き) bị cấm, trừ trường hợp rõ ràng không có người đi bộ.",
       "choices": [
         {
           "id": "true",
@@ -771,7 +771,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の警報機が鳴っているときは、遮断機が上がっていても進入しない。",
-      "question_vi": "Khi chuông cảnh báo đường ray đang reo, không được đi vào dù cần chắn đang mở.",
+      "question_vi": "Khi thiết bị cảnh báo tại đường ngang đang hoạt động, không được đi vào dù cần chắn đang mở.",
       "choices": [
         {
           "id": "true",
@@ -787,7 +787,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không đi vào đường ray khi tín hiệu cảnh báo hoạt động; phải chờ an toàn.",
+      "explanation_vi": "Không đi vào đường ngang khi tín hiệu cảnh báo hoạt động; phải chờ an toàn.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -1031,7 +1031,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "幼児を乗せる場合、体格に合ったチャイルドシートを使用する。",
-      "question_vi": "Khi chở trẻ nhỏ, cần sử dụng ghế an toàn phù hợp với thể trạng của trẻ.",
+      "question_vi": "Khi chở trẻ nhỏ, cần sử dụng ghế an toàn phù hợp với vóc dáng của trẻ.",
       "choices": [
         {
           "id": "true",
@@ -1083,7 +1083,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "疲労や眠気が強いときでも、予定があれば運転を続けてよい。",
-      "question_vi": "Dù rất mệt hoặc buồn ngủ, vẫn nên tiếp tục lái nếu có lịch trình.",
+      "question_vi": "Dù rất mệt hoặc buồn ngủ, vẫn được tiếp tục lái nếu có lịch trình.",
       "choices": [
         {
           "id": "true",
@@ -1135,7 +1135,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "従来の総排気量50cc以下の二輪車は、原付免許で運転できる一般原付に含まれる。",
-      "question_vi": "Xe hai bánh truyền thống có dung tích đến 50cc thuộc nhóm xe máy phổ thông được lái bằng bằng 原付.",
+      "question_vi": "Xe hai bánh truyền thống có dung tích đến 50cc thuộc nhóm 一般原付 (xe gắn máy loại thông thường) được lái bằng bằng 原付.",
       "choices": [
         {
           "id": "true",
@@ -1343,7 +1343,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "一般原付の法定最高速度は、標識などによる指定がない場合でも時速30kmである。",
-      "question_vi": "Tốc độ tối đa theo luật của xe 一般原付 là 30km/h, trừ trường hợp quy định/biển báo áp dụng khác.",
+      "question_vi": "Tốc độ tối đa theo luật của xe 一般原付 là 30km/h ngay cả khi không có biển báo hay quy định chỉ định khác.",
       "choices": [
         {
           "id": "true",
@@ -1447,7 +1447,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "一般原付では、二人乗りをしてもよい。",
-      "question_vi": "Xe 一般原付 được phép chở hai người.",
+      "question_vi": "Xe 一般原付 được phép chở thêm một người (đi hai người kể cả người lái).",
       "choices": [
         {
           "id": "true",
@@ -1463,7 +1463,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Xe 一般原付 không được chở hai người; quy tắc này áp dụng với nhóm tiêu chuẩn mới tương tự.",
+      "explanation_vi": "Xe 一般原付 không được chở thêm người (chỉ đi một mình); quy tắc này áp dụng với nhóm tiêu chuẩn mới tương tự.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -1603,7 +1603,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "新基準原付は、原付免許で運転できる区分に入っても、交通ルールが自動二輪車と同じになるわけではない。",
-      "question_vi": "Dù xe tiêu chuẩn mới thuộc nhóm lái bằng bằng 原付, quy tắc giao thông không tự chuyển thành quy tắc của mô tô phân khối lớn.",
+      "question_vi": "Dù xe tiêu chuẩn mới thuộc nhóm lái bằng bằng 原付, quy tắc giao thông không tự chuyển thành quy tắc của xe mô tô (自動二輪車).",
       "choices": [
         {
           "id": "true",
@@ -1655,7 +1655,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる。",
-      "question_vi": "Từ 01/09/2026, trên đường sinh hoạt không có vạch tim đường và cũng không được phân tách hai chiều bằng kết cấu, tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
+      "question_vi": "Từ 01/09/2026, trên đường dân sinh không có vạch tim đường và cũng không được phân tách hai chiều bằng kết cấu, tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -1671,7 +1671,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Quy định mới áp dụng với đường sinh hoạt thuộc điều kiện luật định. Đường có biển tốc độ riêng thì phải theo tốc độ ghi trên biển.",
+      "explanation_vi": "Quy định mới áp dụng với đường dân sinh thuộc điều kiện luật định. Đường có biển tốc độ riêng thì phải theo tốc độ ghi trên biển.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -1759,7 +1759,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "法定最高速度が30km/hとなる生活道路でも、道路標識等で40km/hと指定されている場合は、指定速度が最高速度となる。",
-      "question_vi": "Ngay cả trên đường sinh hoạt có tốc độ mặc định 30 km/h, nếu biển báo hoặc vạch báo quy định 40 km/h thì tốc độ tối đa là mức được chỉ định.",
+      "question_vi": "Ngay cả trên đường dân sinh có tốc độ tối đa theo luật là 30 km/h, nếu biển báo hoặc vạch kẻ đường quy định 40 km/h thì tốc độ tối đa là mức được chỉ định.",
       "choices": [
         {
           "id": "true",
@@ -1775,7 +1775,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Tốc độ được chỉ định bằng biển báo/vạch báo là mức áp dụng; không tự động lấy 30 km/h cho mọi đường nhỏ.",
+      "explanation_vi": "Tốc độ được chỉ định bằng biển báo/vạch kẻ đường là mức áp dụng; không tự động lấy 30 km/h cho mọi đường nhỏ.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -1827,7 +1827,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "警察庁 nêu khoảng 1 mét là mốc tham khảo an toàn; nếu không thể giữ khoảng cách đó thì cần giảm tốc độ phù hợp, khoảng 20–30 km/h là ví dụ tham khảo chứ không phải con số cứng cho mọi tình huống.",
+      "explanation_vi": "Cục Cảnh sát Quốc gia Nhật Bản nêu khoảng 1 mét là mốc tham khảo an toàn; nếu không thể giữ khoảng cách đó thì cần giảm tốc độ phù hợp, khoảng 20–30 km/h là ví dụ tham khảo chứ không phải con số cứng cho mọi tình huống.",
       "source_ids": [
         "npa-bicycle-sidepass-2026"
       ],
@@ -1915,7 +1915,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "自転車は、車両が右側を通過するとき、できる限り道路の左側端に寄って通行する。",
-      "question_vi": "Khi có phương tiện đi qua bên phải, xe đạp phải đi sát mép trái phần đường trong phạm vi có thể.",
+      "question_vi": "Khi có phương tiện đi qua phía bên phải của xe đạp, xe đạp phải đi sát mép trái phần đường trong phạm vi có thể.",
       "choices": [
         {
           "id": "true",
@@ -2117,7 +2117,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切では、警報機が鳴っていなければ安全確認をせずに通過してよい。",
-      "question_vi": "Ở đường ray, nếu chuông chưa reo thì có thể đi qua mà không cần kiểm tra an toàn.",
+      "question_vi": "Ở đường ngang, nếu chuông chưa reo thì có thể đi qua mà không cần kiểm tra an toàn.",
       "choices": [
         {
           "id": "true",
@@ -2133,7 +2133,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Ngay cả khi chuông chưa reo, người lái vẫn phải dừng và xác nhận an toàn trước khi qua đường ray.",
+      "explanation_vi": "Ngay cả khi chuông chưa reo, người lái vẫn phải dừng và xác nhận an toàn trước khi qua đường ngang.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -2566,7 +2566,7 @@
       "topic": "alcohol_next_morning",
       "difficulty": "basic",
       "format": "true_false",
-      "question_ja": "前夜に酒を飲んでも、翌朝に酔いが残っていなければ必ず運転してよい。",
+      "question_ja": "前夜に酒を飲んでも、翌朝に自分では酔いが残っていないと感じれば必ず運転してよい。",
       "question_vi": "Dù uống rượu tối hôm trước, sáng hôm sau nếu cảm thấy tỉnh thì chắc chắn được lái xe.",
       "choices": [
         {
@@ -2604,7 +2604,7 @@
         }
       ],
       "sign_or_context": "alcohol_next_morning",
-      "explanation_ja_short": "翌朝でも体内にアルコールが残っている場合は酒気帯び運転となるため、運転してはいけません。",
+      "explanation_ja_short": "自分では酔いが残っていないと感じても、実際に酒の影響が残っている場合があるため、必ず運転してよいとは言えません。",
       "verified": false,
       "verification_source": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
       "needs_review": true,
@@ -2917,7 +2917,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "中央線などがなく、法令上の生活道路の条件を満たす道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる。",
-      "question_vi": "Trên đường sinh hoạt đáp ứng điều kiện pháp luật và không có vạch tim đường, từ 01/09/2026 tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
+      "question_vi": "Trên đường dân sinh đáp ứng điều kiện pháp luật và không có vạch tim đường hoặc vạch phân làn xe, từ 01/09/2026 tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -3117,7 +3117,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "踏切の先に自車が入れる余地がないときは、踏切内に進入してはならない。",
-      "question_vi": "Nếu phía bên kia đường ray không còn chỗ cho xe đi qua, không được tiến vào đường ray.",
+      "question_vi": "Nếu phía bên kia đường ngang không còn chỗ cho xe đi qua, không được tiến vào đường ngang.",
       "choices": [
         {
           "id": "true",
@@ -3133,7 +3133,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không đi vào đường ray khi không thể thoát khỏi khu vực đường ray an toàn.",
+      "explanation_vi": "Không đi vào đường ngang khi không thể thoát khỏi khu vực đường ngang an toàn.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -3217,7 +3217,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "トンネル内では、危険防止などやむを得ない場合を除き、駐車や停車をしない。",
-      "question_vi": "Trong hầm, không được dừng hoặc đỗ xe trừ trường hợp bất khả kháng để phòng tránh nguy hiểm.",
+      "question_vi": "Trong hầm, trừ trường hợp bất khả kháng như để phòng tránh nguy hiểm, không được đỗ hoặc dừng xe.",
       "choices": [
         {
           "id": "true",
@@ -3517,7 +3517,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "高速道路で故障などにより停止したときは、後続車に危険を知らせる措置をとる。",
-      "question_vi": "Khi xe hỏng và phải dừng trên cao tốc, cần thực hiện biện pháp cảnh báo nguy hiểm cho xe phía sau.",
+      "question_vi": "Khi phải dừng trên cao tốc do xe hỏng hoặc lý do tương tự, cần thực hiện biện pháp cảnh báo nguy hiểm cho xe phía sau.",
       "choices": [
         {
           "id": "true",
@@ -3617,7 +3617,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切内で車が動かなくなった場合は、列車に知らせるなど、直ちに危険を知らせる措置をとる。",
-      "question_vi": "Nếu xe chết máy trên đường ray, phải lập tức báo nguy hiểm cho tàu và thực hiện biện pháp khẩn cấp.",
+      "question_vi": "Nếu xe không thể di chuyển được trong khu vực đường ngang đường sắt (踏切), phải lập tức thực hiện biện pháp báo nguy hiểm, chẳng hạn báo cho tàu.",
       "choices": [
         {
           "id": "true",
@@ -3867,7 +3867,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "一般原動機付自転車には、原則として二人乗りをしてよい。",
-      "question_vi": "Về nguyên tắc, xe 原付 được phép chở hai người.",
+      "question_vi": "Về nguyên tắc, xe 原付 được phép chở thêm một người (đi hai người kể cả người lái).",
       "choices": [
         {
           "id": "true",
@@ -3883,7 +3883,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Nguyên tắc chung với 原付 là không chở hai người, trừ ngoại lệ luật định rất hẹp.",
+      "explanation_vi": "Xe 一般原付 không được chở thêm người; không có ngoại lệ chở người cho loại xe này.",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],
@@ -3983,7 +3983,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Xe 原付 thuộc nhóm có giới hạn tốc độ pháp định riêng; vẫn phải giảm tốc khi điều kiện yêu cầu.",
+      "explanation_vi": "Xe 原付 thuộc nhóm có giới hạn tốc độ tối đa theo luật riêng; vẫn phải giảm tốc khi điều kiện yêu cầu.",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],
@@ -4333,7 +4333,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Khi trường hợp pháp luật cho phép chở người, người ngồi sau cũng phải đội mũ bảo hiểm.",
+      "explanation_vi": "Riêng xe 一般原付 không được chở thêm người nên không có trường hợp ngoại lệ này; nếu một loại xe khác được luật cho phép chở người thì người ngồi sau cũng phải đội mũ bảo hiểm.",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],
@@ -4517,7 +4517,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切を通過するときは、原付も一時停止して安全を確認する。",
-      "question_vi": "Khi qua đường ray, xe 原付 cũng phải dừng hẳn và kiểm tra an toàn.",
+      "question_vi": "Khi qua đường ngang, xe 原付 cũng phải dừng hẳn và kiểm tra an toàn.",
       "choices": [
         {
           "id": "true",
@@ -4533,7 +4533,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Quy tắc dừng và xác nhận an toàn ở đường ray áp dụng cho cả 原付.",
+      "explanation_vi": "Quy tắc dừng và xác nhận an toàn ở đường ngang áp dụng cho cả 原付.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -4667,7 +4667,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "交差点で左方から来る車がある場合は、標識や信号による指定がなければ、左方の車の進行を妨げない。",
-      "question_vi": "Khi đến giao lộ không có đèn hoặc biển ưu tiên, phải chú ý quy tắc nhường xe từ bên trái.",
+      "question_vi": "Khi đến giao lộ không có đèn hoặc biển chỉ định ưu tiên, nếu có xe đến từ bên trái thì không được cản trở việc lưu thông của xe đó.",
       "choices": [
         {
           "id": "true",
@@ -4823,7 +4823,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "子供の通学路では、子供の動きに注意し、必要に応じて徐行または停止できる速度で進む。",
-      "question_vi": "Ở đường trẻ em đi học, cần chú ý hành động của trẻ và chạy với tốc độ có thể giảm hoặc dừng khi cần.",
+      "question_vi": "Ở đường trẻ em đi học, cần chú ý hành động của trẻ và khi cần thì đi chậm đến mức có thể dừng ngay, hoặc chạy với tốc độ có thể dừng được.",
       "choices": [
         {
           "id": "true",
@@ -5047,7 +5047,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Khi chuông cảnh báo hoạt động hoặc thanh chắn bắt đầu hạ, tuyệt đối không đi vào đường ray.",
+      "explanation_vi": "Khi chuông cảnh báo hoạt động hoặc thanh chắn bắt đầu hạ, tuyệt đối không đi vào đường ngang.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -5239,7 +5239,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "交差点またはその付近で緊急自動車が近づいたときは、交差点を避けて道路の左側に寄り、一時停止する。",
-      "question_vi": "Khi xe ưu tiên đến gần tại hoặc gần giao lộ, cần tránh giao lộ, nhường về bên trái và dừng lại theo quy định.",
+      "question_vi": "Khi xe ưu tiên đến gần tại hoặc gần giao lộ, cần tránh giao lộ, nép sát về bên trái và dừng hẳn.",
       "choices": [
         {
           "id": "true",
@@ -5811,7 +5811,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "眠気を起こす薬を服用した場合でも、本人が慣れていれば運転してよい。",
-      "question_vi": "Nếu đã quen với thuốc gây buồn ngủ thì vẫn được lái xe.",
+      "question_vi": "Ngay cả khi đã uống thuốc gây buồn ngủ, nếu bản thân đã quen với thuốc thì vẫn được lái xe.",
       "choices": [
         {
           "id": "true",
@@ -5967,7 +5967,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "幼児を自動車に乗せるときは、原則として年齢に応じたチャイルドシートを使用する。",
-      "question_vi": "Khi chở trẻ nhỏ bằng ô tô, về nguyên tắc phải sử dụng ghế an toàn phù hợp độ tuổi.",
+      "question_vi": "Khi chở trẻ dưới 6 tuổi bằng ô tô, về nguyên tắc phải sử dụng ghế an toàn trẻ em phù hợp độ tuổi.",
       "choices": [
         {
           "id": "true",
@@ -6175,7 +6175,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "踏切の先が渋滞していて出口を確保できない場合は、踏切内に進入しない。",
-      "question_vi": "Nếu phía bên kia đường ray đang ùn tắc và không có chỗ thoát, không được đi vào đường ray.",
+      "question_vi": "Nếu phía bên kia đường ngang đang ùn tắc và không có chỗ thoát, không được đi vào đường ngang.",
       "choices": [
         {
           "id": "true",
@@ -6191,7 +6191,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không dừng xe trên đường ray; chỉ đi vào khi chắc chắn có thể thoát khỏi khu vực đường sắt.",
+      "explanation_vi": "Không dừng xe trên đường ngang; chỉ đi vào khi chắc chắn có thể thoát khỏi khu vực đường sắt.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -6279,7 +6279,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "片側三車線以上など二段階右折が必要な場所では、原付は標識等に従って二段階右折をする。",
-      "question_vi": "Ở nơi xe 原付 phải rẽ phải hai giai đoạn, cần thực hiện theo biển báo và quy định áp dụng.",
+      "question_vi": "Ở nơi phải rẽ phải hai giai đoạn, chẳng hạn đường có từ ba làn xe trở lên ở một chiều, xe 原付 cần thực hiện theo biển báo và quy định áp dụng.",
       "choices": [
         {
           "id": "true",
@@ -6331,7 +6331,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "原付は、右折するとき常に自動車と同じ右折専用車線から直接右折する。",
-      "question_vi": "Khi rẽ phải, xe 原付 luôn được rẽ trực tiếp từ làn rẽ phải giống ô tô.",
+      "question_vi": "Khi rẽ phải, xe 原付 luôn rẽ trực tiếp từ làn dành riêng cho xe rẽ phải giống ô tô.",
       "choices": [
         {
           "id": "true",
@@ -6487,7 +6487,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "一般原動機付自転車は、通常、二人乗りをしてはならない。",
-      "question_vi": "Xe 原付 thông thường không được chở hai người.",
+      "question_vi": "Xe 原付 thông thường không được chở thêm người (chỉ đi một mình).",
       "choices": [
         {
           "id": "true",
@@ -7007,7 +7007,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "左折するときは、あらかじめ道路の左端に寄り、交差点の側端に沿って徐行する。",
-      "question_vi": "Khi rẽ trái, cần áp sát mép trái từ trước và đi chậm sát mép giao lộ.",
+      "question_vi": "Khi rẽ trái, cần áp sát mép trái từ trước và đi chậm đến mức có thể dừng ngay, sát mép bên của giao lộ.",
       "choices": [
         {
           "id": "true",
@@ -7059,7 +7059,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "右折するときは、あらかじめ道路の中央に寄り、交差点の中心の内側を徐行する。",
-      "question_vi": "Khi rẽ phải, cần đi gần giữa đường từ trước và giảm tốc, đi vòng phía trong tâm giao lộ.",
+      "question_vi": "Khi rẽ phải, cần đi gần giữa đường từ trước và đi chậm đến mức có thể dừng ngay ở phía trong tâm giao lộ.",
       "choices": [
         {
           "id": "true",
@@ -7319,7 +7319,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "踏切の先に自分の車が入れる余地がないときは、踏切に入ってはならない。",
-      "question_vi": "Nếu phía bên kia đường ray không đủ chỗ cho xe đi qua, không được tiến vào đường ray.",
+      "question_vi": "Nếu phía bên kia đường ngang không đủ chỗ cho xe đi qua, không được tiến vào đường ngang.",
       "choices": [
         {
           "id": "true",
@@ -7335,7 +7335,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không được dừng lại trên đường ray; phải bảo đảm có lối thoát trước khi đi vào.",
+      "explanation_vi": "Không được dừng lại trên đường ngang; phải bảo đảm có lối thoát trước khi đi vào.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -7371,7 +7371,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "歩行者のそばを通るときは、安全な間隔を保つか、徐行する。",
-      "question_vi": "Khi đi gần người đi bộ, phải giữ khoảng cách an toàn hoặc đi thật chậm.",
+      "question_vi": "Khi đi gần người đi bộ, phải giữ khoảng cách an toàn hoặc đi chậm đến mức có thể dừng ngay.",
       "choices": [
         {
           "id": "true",
@@ -7423,7 +7423,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "子供が道路で遊んでいるのを見たときは、飛び出しに備えて速度を落とす。",
-      "question_vi": "Khi thấy trẻ em chơi gần hoặc trên đường, cần giảm tốc để đề phòng trẻ bất ngờ chạy ra.",
+      "question_vi": "Khi thấy trẻ em chơi trên đường, cần giảm tốc để đề phòng trẻ bất ngờ chạy ra.",
       "choices": [
         {
           "id": "true",
@@ -7527,7 +7527,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "横断歩道や自転車横断帯の上と、その手前5メートル以内は、原則として駐停車禁止である。",
-      "question_vi": "Về nguyên tắc, cấm dừng hoặc đỗ trên vạch sang đường và trong phạm vi 5 mét phía trước.",
+      "question_vi": "Về nguyên tắc, cấm dừng hoặc đỗ trên vạch sang đường, trên làn qua đường dành cho xe đạp và trong phạm vi 5 mét phía trước các khu vực đó.",
       "choices": [
         {
           "id": "true",
@@ -7631,7 +7631,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "中央線や車両通行帯のない一般道路では、法定速度と標識による指定速度の両方を確認する。",
-      "question_vi": "Trên đường thông thường không có vạch giữa hoặc làn xe, cần kiểm tra cả tốc độ pháp định và tốc độ ghi trên biển.",
+      "question_vi": "Trên đường thông thường không có vạch giữa hoặc làn xe, cần kiểm tra cả tốc độ tối đa theo luật và tốc độ ghi trên biển.",
       "choices": [
         {
           "id": "true",
@@ -7735,7 +7735,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切や長い下り坂では、状況に応じてエンジンブレーキを活用する。",
-      "question_vi": "Ở đường ray hoặc dốc xuống dài, cần tận dụng phanh động cơ tùy tình huống.",
+      "question_vi": "Ở đường ngang hoặc dốc xuống dài, cần tận dụng phanh động cơ tùy tình huống.",
       "choices": [
         {
           "id": "true",
@@ -7943,7 +7943,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "雪道や凍結路では、乾燥した道路と同じ感覚で急加速や急ブレーキをしてよい。",
-      "question_vi": "Trên đường tuyết hoặc đóng băng, có thể tăng tốc và phanh gấp như đường khô.",
+      "question_vi": "Trên đường tuyết hoặc đóng băng, có thể tăng tốc đột ngột và phanh gấp như trên đường khô.",
       "choices": [
         {
           "id": "true",
@@ -8255,7 +8255,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "自動車を運行する場合は、自賠責保険など法律で義務付けられた備えを確認する。",
-      "question_vi": "Khi sử dụng ô tô, cần bảo đảm có bảo hiểm trách nhiệm bắt buộc theo pháp luật.",
+      "question_vi": "Khi vận hành ô tô, cần kiểm tra bảo hiểm trách nhiệm bồi thường bắt buộc (自賠責保険) và các biện pháp chuẩn bị khác theo quy định pháp luật.",
       "choices": [
         {
           "id": "true",
@@ -8359,7 +8359,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "夜間にやむを得ず道路上に停止するときは、非常点滅表示灯などで後続車に知らせる。",
-      "question_vi": "Nếu buộc phải dừng trên đường vào ban đêm, cần báo cho xe phía sau bằng đèn cảnh báo phù hợp.",
+      "question_vi": "Nếu buộc phải dừng trên đường vào ban đêm, cần báo cho xe phía sau bằng đèn cảnh báo nguy hiểm (đèn hazard) hoặc biện pháp tương tự.",
       "choices": [
         {
           "id": "true",
@@ -8411,7 +8411,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "橋の上やトンネル出口では横風を受けることがあるため、ハンドルをしっかり保持する。",
-      "question_vi": "Trên cầu hoặc cửa hầm có thể gặp gió ngang; cần giữ chắc vô-lăng.",
+      "question_vi": "Trên cầu hoặc ở lối ra đường hầm có thể gặp gió ngang; cần giữ chắc vô-lăng.",
       "choices": [
         {
           "id": "true",
@@ -8879,7 +8879,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "原付の二人乗りは、車両の種類や免許条件にかかわらず常に認められている。",
-      "question_vi": "Xe 原付 luôn được chở hai người bất kể loại xe hay điều kiện giấy phép.",
+      "question_vi": "Xe 原付 luôn được chở thêm một người (đi hai người kể cả người lái) bất kể loại xe hay điều kiện giấy phép.",
       "choices": [
         {
           "id": "true",
@@ -8895,7 +8895,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Xe 原付 thông thường không được chở hai người; không được tự suy rộng ngoại lệ của loại xe khác.",
+      "explanation_vi": "Xe 原付 thông thường không được chở thêm người (chỉ đi một mình); không được tự suy rộng ngoại lệ của loại xe khác.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -9035,7 +9035,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切では、原付も一時停止して左右の安全を確認してから通過する。",
-      "question_vi": "Tại đường ray, xe 原付 cũng phải dừng hẳn, quan sát hai phía rồi mới đi qua.",
+      "question_vi": "Tại đường ngang, xe 原付 cũng phải dừng hẳn, quan sát hai phía rồi mới đi qua.",
       "choices": [
         {
           "id": "true",
@@ -9051,7 +9051,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Quy tắc dừng và xác nhận an toàn tại đường ray áp dụng với xe cơ giới.",
+      "explanation_vi": "Quy tắc dừng và xác nhận an toàn tại đường ngang áp dụng với xe cơ giới.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -9415,7 +9415,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Đèn đỏ nhấp nháy yêu cầu dừng tạm thời trước khi đi tiếp.",
+      "explanation_vi": "Đèn đỏ nhấp nháy yêu cầu dừng hẳn trước khi đi tiếp.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -9503,7 +9503,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "横断歩道の手前で停止している車の側方を通過するときは、歩行者の有無を確認するため一時停止する。",
-      "question_vi": "Khi đi vòng qua bên cạnh xe đang dừng trước vạch sang đường, phải dừng lại để xác nhận có người đi bộ hay không.",
+      "question_vi": "Khi đi qua bên cạnh xe đang dừng trước vạch sang đường, phải dừng hẳn để xác nhận có người đi bộ hay không.",
       "choices": [
         {
           "id": "true",
@@ -9555,7 +9555,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "交差点の先が混雑しているときは、交差点内に停止するおそれがあれば進入しない。",
-      "question_vi": "Nếu phía bên kia giao lộ đang ùn tắc và có nguy cơ phải dừng trong giao lộ, không nên đi vào.",
+      "question_vi": "Nếu phía bên kia giao lộ đang ùn tắc và có nguy cơ phải dừng trong giao lộ, không được đi vào.",
       "choices": [
         {
           "id": "true",
@@ -10075,7 +10075,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "生活道路の法定速度に関する改正後も、標識による速度指定があれば標識を確認する。",
-      "question_vi": "Ngay cả sau khi quy định tốc độ pháp định ở đường dân sinh thay đổi, vẫn phải kiểm tra biển giới hạn tốc độ.",
+      "question_vi": "Ngay cả sau khi quy định tốc độ tối đa theo luật ở đường dân sinh thay đổi, vẫn phải kiểm tra biển giới hạn tốc độ.",
       "choices": [
         {
           "id": "true",
@@ -10595,7 +10595,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "前方に歩行者や自転車がいるときは、ハイビームで相手を幻惑しないようにする。",
-      "question_vi": "Khi phía trước có người đi bộ hoặc xe đạp, không được dùng đèn chiếu xa làm chói mắt họ.",
+      "question_vi": "Khi phía trước có người đi bộ hoặc xe đạp, phải tránh dùng đèn chiếu xa gây chói mắt họ.",
       "choices": [
         {
           "id": "true",
@@ -10751,7 +10751,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "2026年9月1日以降、中央線や車両通行帯のない一般道路の法定速度は、原則として時速30キロメートルとなる。",
-      "question_vi": "Từ 01/09/2026, tốc độ pháp định về nguyên tắc trên đường thông thường không có vạch giữa hoặc làn xe là 30 km/h.",
+      "question_vi": "Từ 01/09/2026, trên đường thông thường không có vạch tim đường và cũng không có vạch phân làn xe, tốc độ tối đa theo luật về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -10959,7 +10959,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "原付は車体が軽いので、雨の日でも停止距離は必ず短い。",
-      "question_vi": "Xe 原付 nhẹ nên ngày mưa quãng đường dừng luôn ngắn hơn.",
+      "question_vi": "Xe 原付 nhẹ nên ngày mưa quãng đường dừng luôn ngắn.",
       "choices": [
         {
           "id": "true",
@@ -11270,8 +11270,8 @@
       "topic": "gentsuki_highway",
       "difficulty": "basic",
       "format": "true_false",
-      "question_ja": "一般原付は、高速自動車国道だけでなく自動車専用道路にも通行できない場合があるため、標識を確認する。",
-      "question_vi": "Xe 原付 thông thường không được đi trên đường cao tốc và có thể bị cấm trên đường dành riêng cho ô tô; cần kiểm tra biển báo.",
+      "question_ja": "一般原付は、高速自動車国道や自動車専用道路を通行できない。",
+      "question_vi": "Xe 一般原付 không được đi trên đường cao tốc quốc gia dành cho ô tô và đường dành riêng cho ô tô.",
       "choices": [
         {
           "id": "true",
@@ -11287,7 +11287,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không được đi vào đường cấm xe 原付; phải kiểm tra loại đường và biển báo.",
+      "explanation_vi": "Xe 一般原付 không được đi trên đường cao tốc quốc gia dành cho ô tô và đường dành riêng cho ô tô; không phụ thuộc vào việc có biển cấm riêng hay không.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -11375,7 +11375,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "横断歩道を渡ろうとする歩行者がいるときは、原付も一時停止して歩行者を優先する。",
-      "question_vi": "Khi có người đi bộ định qua vạch, xe 原付 cũng phải dừng và nhường người đi bộ.",
+      "question_vi": "Khi có người đi bộ định qua vạch, xe 原付 cũng phải dừng hẳn (一時停止) và nhường người đi bộ.",
       "choices": [
         {
           "id": "true",
@@ -11391,7 +11391,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Người đi bộ được ưu tiên tại vạch qua đường; xe 原付 phải dừng khi cần.",
+      "explanation_vi": "Người đi bộ được ưu tiên tại vạch qua đường; xe 原付 phải dừng hẳn và nhường đường.",
       "source_ids": [
         "npa-crosswalk-priority"
       ],
@@ -11427,7 +11427,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "タイヤの溝がすり減っていても、原付なら雨の日以外は点検しなくてよい。",
-      "question_vi": "Dù gai lốp đã mòn, xe 原付 chỉ cần kiểm tra khi trời mưa.",
+      "question_vi": "Dù gai lốp đã mòn, xe 原付 cũng không cần kiểm tra, trừ ngày mưa.",
       "choices": [
         {
           "id": "true",
@@ -12415,7 +12415,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切では、警報機が鳴っていなくても、原則として直前で一時停止して安全を確認する。",
-      "question_vi": "Tại đường ray, về nguyên tắc vẫn phải dừng ngay trước đường ray và xác nhận an toàn dù chuông chưa kêu.",
+      "question_vi": "Tại đường ngang, về nguyên tắc vẫn phải dừng hẳn ngay trước đường ngang và xác nhận an toàn dù chuông chưa kêu.",
       "choices": [
         {
           "id": "true",
@@ -12431,7 +12431,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Dừng và kiểm tra an toàn trước khi qua đường ray.",
+      "explanation_vi": "Dừng và kiểm tra an toàn trước khi qua đường ngang.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -13039,7 +13039,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "左折時に横断歩道を横断する歩行者がいる場合は、その通行を妨げてはならない。",
-      "question_vi": "Khi rẽ trái mà có người đi bộ qua vạch, không được cản trở họ.",
+      "question_vi": "Khi rẽ trái, nếu có người đi bộ đang qua đường trên vạch qua đường dành cho người đi bộ, không được cản trở việc đi qua của họ.",
       "choices": [
         {
           "id": "true",
@@ -13107,7 +13107,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Biển giới hạn tốc độ vẫn phải được tuân thủ; tốc độ pháp định mặc định không thay thế biển báo.",
+      "explanation_vi": "Biển giới hạn tốc độ vẫn phải được tuân thủ; tốc độ tối đa theo luật mặc định không thay thế biển báo.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -13455,7 +13455,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "歩行者のそばを通るときは、原付も安全な間隔を保つか徐行する。",
-      "question_vi": "Khi đi gần người đi bộ, xe 原付 cũng phải giữ khoảng cách an toàn hoặc đi chậm.",
+      "question_vi": "Khi đi gần người đi bộ, xe 原付 cũng phải giữ khoảng cách an toàn hoặc đi thật chậm (徐行) để có thể dừng ngay.",
       "choices": [
         {
           "id": "true",
@@ -13663,7 +13663,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の手前では、原付も一時停止して左右の安全を確認する。",
-      "question_vi": "Trước đường ray, xe 原付 cũng phải dừng hẳn và kiểm tra an toàn hai phía.",
+      "question_vi": "Trước đường ngang, xe 原付 cũng phải dừng hẳn và kiểm tra an toàn hai phía.",
       "choices": [
         {
           "id": "true",
@@ -13679,7 +13679,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Dừng trước đường ray giúp kiểm tra tàu và tình trạng lối đi.",
+      "explanation_vi": "Dừng trước đường ngang giúp kiểm tra tàu và tình trạng lối đi.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -14183,7 +14183,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "一時停止の標識がある場所に停止線がない場合は、交差点の直前で停止する。",
-      "question_vi": "Nếu có biển dừng nhưng không có vạch dừng, phải dừng ngay trước giao lộ.",
+      "question_vi": "Nếu có biển dừng hẳn nhưng không có vạch dừng, phải dừng hẳn ngay trước giao lộ.",
       "choices": [
         {
           "id": "true",
@@ -14651,7 +14651,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "生活道路の法定速度の見直しは、2026年9月1日から施行されている。",
-      "question_vi": "Việc điều chỉnh tốc độ pháp định ở đường dân sinh đã có hiệu lực từ ngày 01/09/2026.",
+      "question_vi": "Việc điều chỉnh tốc độ tối đa theo luật ở đường dân sinh đã có hiệu lực từ ngày 01/09/2026.",
       "choices": [
         {
           "id": "true",
@@ -14703,7 +14703,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切を通過するときは、窓を開けるなどして左右の音も確認する。",
-      "question_vi": "Khi qua đường ray, cần mở cửa kính nếu phù hợp để lắng nghe âm thanh hai phía.",
+      "question_vi": "Khi qua đường ngang, cần mở cửa kính chẳng hạn để kiểm tra cả âm thanh ở hai phía.",
       "choices": [
         {
           "id": "true",
@@ -14807,7 +14807,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "見通しの悪い交差点では、歩行者や自転車が現れることを予測して徐行する。",
-      "question_vi": "Ở giao lộ khuất tầm nhìn, cần đi chậm và dự đoán người đi bộ hoặc xe đạp có thể xuất hiện.",
+      "question_vi": "Ở giao lộ khuất tầm nhìn, cần dự đoán người đi bộ hoặc xe đạp có thể xuất hiện và đi thật chậm ở tốc độ có thể dừng ngay (徐行).",
       "choices": [
         {
           "id": "true",
@@ -14963,7 +14963,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "赤信号で停止中に緊急自動車が近づいた場合も、周囲の安全を確認して進路を譲る。",
-      "question_vi": "Khi đang dừng đèn đỏ mà xe ưu tiên đến gần, cần kiểm tra an toàn và nhường đường theo quy định.",
+      "question_vi": "Khi đang dừng vì đèn đỏ mà xe khẩn cấp (緊急自動車) đến gần, cũng phải kiểm tra an toàn xung quanh và nhường đường.",
       "choices": [
         {
           "id": "true",
@@ -15067,7 +15067,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "生活道路の法定速度の改正は、2026年9月1日施行である。",
-      "question_vi": "Sửa đổi tốc độ pháp định ở đường dân sinh có hiệu lực từ 01/09/2026.",
+      "question_vi": "Sửa đổi tốc độ tối đa theo luật ở đường dân sinh có hiệu lực từ 01/09/2026.",
       "choices": [
         {
           "id": "true",
@@ -15083,7 +15083,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Cần phân biệt tốc độ pháp định mặc định và tốc độ ghi trên biển.",
+      "explanation_vi": "Cần phân biệt tốc độ tối đa theo luật mặc định và tốc độ ghi trên biển.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -15275,7 +15275,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の手前では、停止線がなくても安全確認のため一時停止する。",
-      "question_vi": "Trước đường ray, dù không có vạch dừng, vẫn phải dừng để kiểm tra an toàn.",
+      "question_vi": "Trước đường ngang đường sắt (踏切), dù không có vạch dừng, vẫn phải dừng hẳn (一時停止) để kiểm tra an toàn.",
       "choices": [
         {
           "id": "true",
@@ -15291,7 +15291,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Dừng trước đường ray là quy tắc cơ bản để tránh tai nạn tàu hỏa.",
+      "explanation_vi": "Dừng hẳn trước đường ngang đường sắt là quy tắc cơ bản để tránh tai nạn tàu hỏa.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -15483,7 +15483,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "物損事故であっても、必要な警察への報告を行う。",
-      "question_vi": "Ngay cả tai nạn chỉ gây thiệt hại tài sản, vẫn phải thực hiện nghĩa vụ báo cảnh sát khi luật yêu cầu.",
+      "question_vi": "Ngay cả tai nạn chỉ gây thiệt hại tài sản, vẫn phải thực hiện việc báo cảnh sát cần thiết.",
       "choices": [
         {
           "id": "true",
@@ -15535,7 +15535,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "高速道路の加速車線では、本線の交通状況を見ながら安全に速度を合わせる。",
-      "question_vi": "Trên làn tăng tốc cao tốc, cần quan sát tình hình làn chính và điều chỉnh tốc độ an toàn.",
+      "question_vi": "Trên làn tăng tốc cao tốc, cần quan sát tình hình giao thông trên làn chính và điều chỉnh tốc độ cho khớp với dòng xe một cách an toàn.",
       "choices": [
         {
           "id": "true",
@@ -16211,7 +16211,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "大型車とすれ違うときは、風圧で原付が不安定になることがある。",
-      "question_vi": "Khi tránh xe lớn, áp lực gió có thể làm xe 原付 mất ổn định.",
+      "question_vi": "Khi đi ngược chiều lướt qua xe lớn, áp lực gió có thể làm xe 原付 mất ổn định.",
       "choices": [
         {
           "id": "true",
@@ -16523,7 +16523,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の遮断機が下り始めたら、無理に進入してはならない。",
-      "question_vi": "Khi thanh chắn đường ray bắt đầu hạ, không được cố đi vào.",
+      "question_vi": "Khi thanh chắn đường ngang bắt đầu hạ, không được cố đi vào.",
       "choices": [
         {
           "id": "true",
@@ -16539,7 +16539,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không đi vào đường ray khi chuông hoặc thanh chắn báo hiệu nguy hiểm.",
+      "explanation_vi": "Không đi vào đường ngang khi chuông hoặc thanh chắn báo hiệu nguy hiểm.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -17303,7 +17303,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "大型車が左折するときは、内輪差により後輪が前輪より内側を通ることがある。",
-      "question_vi": "Khi xe lớn rẽ trái, bánh sau có thể đi vào phía trong hơn bánh trước do hiện tượng quét bánh trong.",
+      "question_vi": "Khi xe lớn rẽ trái, do chênh lệch quỹ đạo bánh trong (内輪差), bánh sau có thể đi vào phía trong hơn bánh trước.",
       "choices": [
         {
           "id": "true",
@@ -17823,7 +17823,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "生活道路の法定速度の見直し後も、道路標識による指定速度が優先して適用される。",
-      "question_vi": "Sau khi điều chỉnh tốc độ pháp định đường dân sinh, tốc độ ghi trên biển vẫn được ưu tiên áp dụng.",
+      "question_vi": "Sau khi điều chỉnh tốc độ tối đa theo luật đường dân sinh, tốc độ ghi trên biển vẫn được ưu tiên áp dụng.",
       "choices": [
         {
           "id": "true",
@@ -18551,7 +18551,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切内で停止しないよう、出口側の状況を確認してから進入する。",
-      "question_vi": "Để tránh dừng giữa đường ray, cần kiểm tra tình trạng phía bên kia trước khi đi vào.",
+      "question_vi": "Để tránh dừng giữa đường ngang, cần kiểm tra tình trạng phía bên kia trước khi đi vào.",
       "choices": [
         {
           "id": "true",
@@ -18567,7 +18567,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không vào đường ray nếu phía bên kia không đủ chỗ thoát.",
+      "explanation_vi": "Không vào đường ngang nếu phía bên kia không đủ chỗ thoát.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -18603,7 +18603,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "大型車とすれ違うときは、風圧で車体が揺れることを考えて余裕を持つ。",
-      "question_vi": "Khi tránh xe lớn, cần dự đoán áp lực gió có thể làm xe rung lắc và giữ khoảng trống an toàn.",
+      "question_vi": "Khi đi ngược chiều lướt qua xe lớn, cần dự đoán áp lực gió có thể làm xe rung lắc và giữ khoảng trống an toàn.",
       "choices": [
         {
           "id": "true",
@@ -18915,7 +18915,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の手前では、停止線があればその直前で一時停止する。",
-      "question_vi": "Trước đường ray, nếu có vạch dừng thì phải dừng ngay trước vạch.",
+      "question_vi": "Trước đường ngang, nếu có vạch dừng thì phải dừng hẳn ngay trước vạch.",
       "choices": [
         {
           "id": "true",
@@ -19191,7 +19191,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Tốc độ biển báo có thể khác tốc độ pháp định mặc định.",
+      "explanation_vi": "Tốc độ biển báo có thể khác tốc độ tối đa theo luật mặc định.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -19435,7 +19435,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "踏切の先に十分な空間がない場合は、踏切に進入しない。",
-      "question_vi": "Nếu phía bên kia đường ray không có đủ khoảng trống, không được đi vào đường ray.",
+      "question_vi": "Nếu phía bên kia đường ngang không có đủ khoảng trống, không được đi vào đường ngang.",
       "choices": [
         {
           "id": "true",
@@ -19451,7 +19451,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không để xe mắc kẹt trên đường ray.",
+      "explanation_vi": "Không để xe mắc kẹt trên đường ngang.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -20215,7 +20215,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "横断歩道を渡ろうとする歩行者がいるときは、停止して通行を妨げない。",
-      "question_vi": "Khi có người đi bộ định sang đường, phải dừng và không cản trở họ.",
+      "question_vi": "Khi có người đi bộ định qua vạch sang đường cho người đi bộ, phải dừng xe và không cản trở họ.",
       "choices": [
         {
           "id": "true",
@@ -20647,7 +20647,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không được vượt quá giới hạn ghi trên biển.",
+      "explanation_vi": "Không được vượt quá giới hạn ghi trên biển, và vẫn không được vượt giới hạn 30 km/h của xe 一般原付 nếu biển cho phép tốc độ cao hơn.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -20735,7 +20735,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の警報機が作動しているときは、原付も踏切に進入しない。",
-      "question_vi": "Khi chuông cảnh báo đường ray hoạt động, xe 原付 cũng không được đi vào.",
+      "question_vi": "Khi thiết bị cảnh báo tại đường ngang hoạt động, xe 原付 cũng không được đi vào.",
       "choices": [
         {
           "id": "true",
@@ -20751,7 +20751,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Cảnh báo đường ray yêu cầu dừng và chờ đến khi an toàn.",
+      "explanation_vi": "Cảnh báo đường ngang yêu cầu dừng và chờ đến khi an toàn.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -20943,7 +20943,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "トンネル出口や橋の上では、横風に備えて速度を調整する。",
-      "question_vi": "Ở cửa hầm hoặc trên cầu, cần điều chỉnh tốc độ để đề phòng gió ngang.",
+      "question_vi": "Ở lối ra của hầm hoặc trên cầu, cần điều chỉnh tốc độ để đề phòng gió ngang.",
       "choices": [
         {
           "id": "true",
@@ -21427,7 +21427,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Đèn đỏ nhấp nháy yêu cầu dừng tạm thời.",
+      "explanation_vi": "Đèn đỏ nhấp nháy yêu cầu dừng hẳn.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -21619,7 +21619,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "生活道路では、法定速度の変更後も標識の最高速度を必ず確認する。",
-      "question_vi": "Trên đường dân sinh, sau thay đổi tốc độ pháp định vẫn phải kiểm tra tốc độ tối đa trên biển.",
+      "question_vi": "Trên đường dân sinh, sau thay đổi tốc độ tối đa theo luật vẫn phải kiểm tra tốc độ tối đa trên biển.",
       "choices": [
         {
           "id": "true",
@@ -21671,7 +21671,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の警報機が鳴っているときは、遮断機が上がっていても進入しない。",
-      "question_vi": "Khi chuông đường ray đang kêu, không được đi vào dù thanh chắn chưa hạ.",
+      "question_vi": "Khi chuông đường ngang đang kêu, không được đi vào dù thanh chắn chưa hạ.",
       "choices": [
         {
           "id": "true",
@@ -21827,7 +21827,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "踏切とその手前30メートル以内では、原則として追越しをしてはならない。",
-      "question_vi": "Về nguyên tắc, không được vượt xe tại đường ray và trong phạm vi 30 mét trước đường ray.",
+      "question_vi": "Về nguyên tắc, không được vượt xe tại đường ngang và trong phạm vi 30 mét trước đường ngang.",
       "choices": [
         {
           "id": "true",
@@ -21843,7 +21843,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Khu vực đường ray có nguy cơ cao; cần tránh thao tác vượt xe.",
+      "explanation_vi": "Khu vực đường ngang có nguy cơ cao; cần tránh thao tác vượt xe.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -22035,7 +22035,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "路上駐車から降車するときは、後方から来る自転車などを確認してからドアを開ける。",
-      "question_vi": "Khi xuống xe đang đỗ ven đường, cần kiểm tra xe đạp phía sau trước khi mở cửa.",
+      "question_vi": "Khi xuống xe đang đỗ trên đường, cần kiểm tra xe đạp và các phương tiện khác từ phía sau trước khi mở cửa.",
       "choices": [
         {
           "id": "true",
@@ -22971,7 +22971,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "一般原付は、標識などで別の指定がない場合、法定速度を超えて走行してはならない。",
-      "question_vi": "Xe 原付 thông thường không được chạy quá tốc độ pháp định khi không có chỉ định khác.",
+      "question_vi": "Xe 原付 thông thường không được chạy quá tốc độ tối đa theo luật khi không có chỉ định khác.",
       "choices": [
         {
           "id": "true",
@@ -23179,7 +23179,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の警報機が鳴ったら、原付は踏切に入らず停止する。",
-      "question_vi": "Khi chuông cảnh báo đường ray kêu, xe 原付 phải dừng và không đi vào.",
+      "question_vi": "Khi thiết bị cảnh báo tại đường ngang phát tín hiệu, xe 原付 phải dừng và không đi vào.",
       "choices": [
         {
           "id": "true",
@@ -23491,7 +23491,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "歩行者のそばを通るときは、歩行者との間隔を十分に取るか徐行する。",
-      "question_vi": "Khi đi gần người đi bộ, cần giữ khoảng cách đủ hoặc đi chậm.",
+      "question_vi": "Khi đi gần người đi bộ, cần giữ khoảng cách đủ hoặc đi chậm đến mức có thể dừng ngay.",
       "choices": [
         {
           "id": "true",
@@ -23647,7 +23647,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切内では、列車が見えなければ停止してもよい。",
-      "question_vi": "Trong đường ray, nếu không nhìn thấy tàu thì có thể dừng xe.",
+      "question_vi": "Trong đường ngang, nếu không nhìn thấy tàu thì có thể dừng xe.",
       "choices": [
         {
           "id": "true",
@@ -23663,7 +23663,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Không được dừng trên đường ray; phải bảo đảm có thể đi qua hoàn toàn.",
+      "explanation_vi": "Không được dừng trên đường ngang; phải bảo đảm có thể đi qua hoàn toàn.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -24167,7 +24167,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "運転するときは、免許証など必要な携帯義務のあるものを携帯する。",
-      "question_vi": "Khi lái xe, phải mang theo giấy phép hoặc giấy tờ bắt buộc theo quy định.",
+      "question_vi": "Khi lái xe, phải mang theo giấy phép lái xe và các giấy tờ khác thuộc nghĩa vụ mang theo theo quy định.",
       "choices": [
         {
           "id": "true",
@@ -24479,7 +24479,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "夜間は、歩行者や自転車を早く発見できるよう、速度を控えめにする。",
-      "question_vi": "Ban đêm nên chạy với tốc độ phù hợp để phát hiện người đi bộ và xe đạp sớm.",
+      "question_vi": "Ban đêm nên chạy với tốc độ thấp hơn/vừa phải để phát hiện người đi bộ và xe đạp sớm.",
       "choices": [
         {
           "id": "true",
@@ -24791,7 +24791,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "生活道路の法定速度の改正後も、道路の状況に応じて安全な速度で運転する。",
-      "question_vi": "Sau khi tốc độ pháp định đường dân sinh thay đổi, vẫn phải lái ở tốc độ an toàn theo tình hình đường.",
+      "question_vi": "Sau khi tốc độ tối đa theo luật đường dân sinh thay đổi, vẫn phải lái ở tốc độ an toàn theo tình hình đường.",
       "choices": [
         {
           "id": "true",
@@ -25103,7 +25103,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "125cc以下の車両でも、最高出力の条件を満たさなければ新基準の一般原付にはならない。",
-      "question_vi": "Xe dưới 125cc nhưng không đáp ứng điều kiện công suất tối đa thì không thuộc nhóm 原付 tiêu chuẩn mới.",
+      "question_vi": "Xe có dung tích đến 125cc (không quá 125cc) nhưng không đáp ứng điều kiện công suất tối đa thì không thuộc nhóm 原付 tiêu chuẩn mới.",
       "choices": [
         {
           "id": "true",
@@ -25483,7 +25483,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Biển tốc độ cụ thể áp dụng theo loại phương tiện được ghi.",
+      "explanation_vi": "Phải tuân thủ biển tốc độ, nhưng vẫn không được vượt giới hạn 30 km/h của xe 一般原付 nếu biển cho phép tốc độ cao hơn.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -25519,7 +25519,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の出口側が渋滞しているときは、原付も踏切に入らない。",
-      "question_vi": "Khi phía bên kia đường ray ùn tắc, xe 原付 cũng không được đi vào.",
+      "question_vi": "Khi phía bên kia đường ngang ùn tắc, xe 原付 cũng không được đi vào.",
       "choices": [
         {
           "id": "true",
@@ -25535,7 +25535,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không vào đường ray nếu không có chỗ thoát.",
+      "explanation_vi": "Không vào đường ngang nếu không có chỗ thoát.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -25935,7 +25935,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "踏切内で動けなくなった場合は、非常ボタンなどで列車に知らせる。",
-      "question_vi": "Nếu xe bị mắc kẹt trên đường ray, cần dùng nút khẩn cấp hoặc biện pháp phù hợp để báo cho tàu.",
+      "question_vi": "Nếu xe bị mắc kẹt trên đường ngang, cần dùng nút khẩn cấp hoặc biện pháp phù hợp để báo cho tàu.",
       "choices": [
         {
           "id": "true",
@@ -25987,7 +25987,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "駐車車両の陰から歩行者が出る可能性がある場所では、徐行する。",
-      "question_vi": "Ở nơi người đi bộ có thể bước ra từ sau xe đang đỗ, cần đi chậm.",
+      "question_vi": "Ở nơi người đi bộ có thể bước ra từ sau xe đang đỗ, cần đi chậm đến mức có thể dừng ngay.",
       "choices": [
         {
           "id": "true",
@@ -26507,7 +26507,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "踏切内でエンストしたときは、列車の接近に注意し、直ちに脱出を試みる。",
-      "question_vi": "Nếu động cơ chết máy trên đường ray, cần chú ý tàu đến và lập tức tìm cách thoát khỏi đường ray.",
+      "question_vi": "Nếu động cơ chết máy trên đường ngang, cần chú ý tàu đến và lập tức tìm cách thoát khỏi đường ngang.",
       "choices": [
         {
           "id": "true",
@@ -26523,7 +26523,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Ưu tiên đưa người và xe ra khỏi đường ray; dùng cảnh báo khẩn cấp nếu cần.",
+      "explanation_vi": "Ưu tiên đưa người và xe ra khỏi đường ngang; dùng cảnh báo khẩn cấp nếu cần.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -26663,7 +26663,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "大型車の前後や側方では、死角や内輪差を考えて十分な距離を取る。",
-      "question_vi": "Ở trước, sau và bên cạnh xe lớn, cần giữ khoảng cách vì có điểm mù và hiện tượng quét bánh trong.",
+      "question_vi": "Ở trước, sau và bên cạnh xe lớn, cần giữ khoảng cách vì có điểm mù và chênh lệch quỹ đạo bánh trong (内輪差).",
       "choices": [
         {
           "id": "true",
@@ -27095,7 +27095,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không bỏ qua biển báo vì tốc độ pháp định mặc định đã thay đổi.",
+      "explanation_vi": "Không bỏ qua biển báo vì tốc độ tối đa theo luật mặc định đã thay đổi.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -27339,7 +27339,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の警報機が鳴り始めたら、原付は踏切に進入しない。",
-      "question_vi": "Khi chuông cảnh báo đường ray bắt đầu kêu, xe 原付 không được đi vào.",
+      "question_vi": "Khi thiết bị cảnh báo tại đường ngang bắt đầu kêu, xe 原付 không được đi vào.",
       "choices": [
         {
           "id": "true",
@@ -27615,7 +27615,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Chỉ dung tích dưới 125cc là chưa đủ để xác định phân loại.",
+      "explanation_vi": "Chỉ dung tích không quá 125cc là chưa đủ để xác định phân loại.",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],
@@ -27807,7 +27807,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "原付の通常の車両では、二人乗りをしてはならない。",
-      "question_vi": "Với xe 原付 thông thường, không được chở hai người.",
+      "question_vi": "Với xe 原付 thông thường, không được chở thêm người (chỉ đi một mình).",
       "choices": [
         {
           "id": "true",
@@ -28067,7 +28067,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "歩行者用信号が点滅し始めたときは、歩行者が渡り始めないよう注意する。",
-      "question_vi": "Khi đèn dành cho người đi bộ bắt đầu nhấp nháy, cần chú ý để người đi bộ không bắt đầu sang đường muộn.",
+      "question_vi": "Khi đèn dành cho người đi bộ bắt đầu nhấp nháy, cần chú ý để người đi bộ không bắt đầu sang đường.",
       "choices": [
         {
           "id": "true",
@@ -28223,7 +28223,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の警報機が鳴っている間は、遮断機が上がっていても進入しない。",
-      "question_vi": "Trong khi chuông đường ray đang kêu, không được đi vào dù thanh chắn còn mở.",
+      "question_vi": "Trong khi chuông đường ngang đang kêu, không được đi vào dù thanh chắn còn mở.",
       "choices": [
         {
           "id": "true",
@@ -28483,7 +28483,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "生活道路の法定速度の変更後も、道路標識の規制内容を確認する。",
-      "question_vi": "Sau khi tốc độ pháp định đường dân sinh thay đổi, vẫn cần kiểm tra nội dung biển báo.",
+      "question_vi": "Sau khi tốc độ tối đa theo luật đường dân sinh thay đổi, vẫn cần kiểm tra nội dung biển báo.",
       "choices": [
         {
           "id": "true",
@@ -30147,7 +30147,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の出口側に十分な空間がない場合、原付は進入しない。",
-      "question_vi": "Nếu phía bên kia đường ray không đủ chỗ trống, xe 原付 không được đi vào.",
+      "question_vi": "Nếu phía bên kia đường ngang không đủ chỗ trống, xe 原付 không được đi vào.",
       "choices": [
         {
           "id": "true",
@@ -30163,7 +30163,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không để xe mắc kẹt trên đường ray.",
+      "explanation_vi": "Không để xe mắc kẹt trên đường ngang.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -30267,7 +30267,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Biển báo tốc độ có hiệu lực đối với xe thuộc phạm vi áp dụng.",
+      "explanation_vi": "Phải tuân thủ biển báo tốc độ, nhưng vẫn không được vượt giới hạn 30 km/h của xe 一般原付 nếu biển cho phép tốc độ cao hơn.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -30355,7 +30355,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "大型車とすれ違うときは、風圧によるふらつきに注意する。",
-      "question_vi": "Khi tránh xe lớn, cần chú ý xe 原付 có thể bị chao đảo do áp lực gió.",
+      "question_vi": "Khi đi ngược chiều lướt qua xe lớn, cần chú ý xe 原付 có thể bị chao đảo do áp lực gió.",
       "choices": [
         {
           "id": "true",
@@ -30457,7 +30457,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "黄色の点滅信号では、他の交通に注意しながら徐行して進むことができる。",
-      "question_vi": "Khi gặp đèn vàng nhấp nháy, có thể đi tiếp với tốc độ chậm và chú ý các phương tiện khác.",
+      "question_vi": "Khi gặp đèn vàng nhấp nháy, có thể đi tiếp với tốc độ chậm đến mức có thể dừng ngay và chú ý các phương tiện khác.",
       "choices": [
         {
           "id": "true",
@@ -30607,7 +30607,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切では、警報機が鳴っていなくても、左右の安全を確かめてから通過する。",
-      "question_vi": "Tại đường ray, kể cả khi chuông chưa reo, vẫn phải xác nhận an toàn hai bên trước khi đi qua.",
+      "question_vi": "Tại đường ngang, kể cả khi chuông chưa reo, vẫn phải xác nhận an toàn hai bên trước khi đi qua.",
       "choices": [
         {
           "id": "true",
@@ -30657,7 +30657,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "狭い道路で緊急自動車が近づいたときは、左側に寄って一時停止し、進路を譲る。",
-      "question_vi": "Khi xe ưu tiên đang đến trên đường hẹp, cần né về bên trái, dừng lại và nhường đường.",
+      "question_vi": "Khi xe ưu tiên đang đến trên đường hẹp, cần nép sát về bên trái, dừng hẳn và nhường đường.",
       "choices": [
         {
           "id": "true",
@@ -31157,7 +31157,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "眠気や注意力低下を起こす薬を服用した後でも、運転に支障がなければ必ず運転してよい。",
-      "question_vi": "Sau khi uống thuốc gây buồn ngủ hoặc giảm tập trung, vẫn luôn được lái xe nếu nghĩ rằng mình không bị ảnh hưởng.",
+      "question_vi": "Sau khi uống thuốc gây buồn ngủ hoặc giảm tập trung, nếu không ảnh hưởng đến việc lái xe thì luôn được lái xe.",
       "choices": [
         {
           "id": "true",
@@ -31407,7 +31407,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "踏切の先が渋滞していて出口に進めないときは、踏切内に入って待つ。",
-      "question_vi": "Khi phía bên kia đường ray đang tắc và chưa thể thoát ra, hãy đi vào đường ray rồi chờ.",
+      "question_vi": "Khi phía bên kia đường ngang đang tắc và chưa thể thoát ra, hãy đi vào đường ngang rồi chờ.",
       "choices": [
         {
           "id": "true",
@@ -31423,7 +31423,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Không được đi vào đường ray nếu phía trước không có chỗ trống để thoát ra; phải tránh dừng trong khu vực đường ray.",
+      "explanation_vi": "Không được đi vào đường ngang nếu phía trước không có chỗ trống để thoát ra; phải tránh dừng trong khu vực đường ngang.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -31517,7 +31517,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "一般原動機付自転車では、二人乗りをしてはならない。",
-      "question_vi": "Xe máy 原付 loại thông thường không được chở hai người.",
+      "question_vi": "Xe máy 原付 loại thông thường không được chở thêm người (chỉ đi một mình).",
       "choices": [
         {
           "id": "true",
@@ -31817,7 +31817,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "踏切を通過するときは、原動機付自転車も直前で一時停止し、安全を確認する。",
-      "question_vi": "Khi qua đường ray, xe 原付 cũng phải dừng hẳn trước đường ray và xác nhận an toàn.",
+      "question_vi": "Khi qua đường ngang, xe 原付 cũng phải dừng hẳn trước đường ngang và xác nhận an toàn.",
       "choices": [
         {
           "id": "true",
@@ -31833,7 +31833,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Xe 原付 phải tuân thủ quy tắc qua đường ray như các phương tiện cơ giới khác.",
+      "explanation_vi": "Xe 原付 phải tuân thủ quy tắc qua đường ngang như các phương tiện cơ giới khác.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -32227,7 +32227,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "学校や幼稚園の近くで子供が道路に出るおそれがあるときは、徐行して安全を確かめる。",
-      "question_vi": "Khi gần trường học hoặc nhà trẻ và có nguy cơ trẻ em bước ra đường, phải đi chậm và kiểm tra an toàn.",
+      "question_vi": "Khi gần trường học hoặc nhà trẻ và có nguy cơ trẻ em bước ra đường, phải đi chậm đến mức có thể dừng ngay và kiểm tra an toàn.",
       "choices": [
         {
           "id": "true",
@@ -32427,7 +32427,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "道路上に障害物があるときは、対向車や歩行者の安全を確認し、必要に応じて一時停止する。",
-      "question_vi": "Khi có chướng ngại vật trên đường, phải kiểm tra an toàn của xe đối diện và người đi bộ, dừng tạm thời nếu cần.",
+      "question_vi": "Khi có chướng ngại vật trên đường, phải kiểm tra an toàn của xe đối diện và người đi bộ, dừng hẳn nếu cần.",
       "choices": [
         {
           "id": "true",
@@ -32777,7 +32777,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "トンネル内では、危険を避けるためであっても、必要がないのに駐停車してはならない。",
-      "question_vi": "Trong hầm, không được tự ý dừng hoặc đỗ xe nếu không cần thiết để tránh nguy hiểm.",
+      "question_vi": "Trong hầm, ngay cả khi nhằm tránh nguy hiểm, cũng không được dừng hoặc đỗ xe nếu việc đó không cần thiết.",
       "choices": [
         {
           "id": "true",
@@ -33327,7 +33327,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "踏切の遮断機が下り始めていても、急げば通過できるので進入してよい。",
-      "question_vi": "Dù cần chắn đường ray đang hạ xuống, vẫn được phép lao nhanh qua nếu kịp.",
+      "question_vi": "Dù cần chắn đường ngang đang hạ xuống, vẫn được phép lao nhanh qua nếu kịp.",
       "choices": [
         {
           "id": "true",
@@ -33343,7 +33343,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Tuyệt đối không đi vào đường ray khi cần chắn đang hạ hoặc tín hiệu cảnh báo hoạt động.",
+      "explanation_vi": "Tuyệt đối không đi vào đường ngang khi cần chắn đang hạ hoặc tín hiệu cảnh báo hoạt động.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -34843,7 +34843,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Xe lớn có内輪差; người đi xe đạp và người đi bộ cần tránh vùng quét của bánh sau.",
+      "explanation_vi": "Xe lớn có hiện tượng bánh sau quét vào phía trong (内輪差); người đi xe đạp và người đi bộ cần tránh vùng quét của bánh sau.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -34927,7 +34927,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "踏切の先に十分な空間がないときは、遮断機が上がっていても踏切に入らない。",
-      "question_vi": "Khi phía bên kia đường ray không có đủ chỗ trống, không được đi vào dù cần chắn đang mở.",
+      "question_vi": "Khi phía bên kia đường ngang không có đủ chỗ trống, không được đi vào dù cần chắn đang mở.",
       "choices": [
         {
           "id": "true",
@@ -34943,7 +34943,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không được vào đường ray nếu không thể đi qua hoàn toàn; tránh mắc kẹt trên đường ray.",
+      "explanation_vi": "Không được vào đường ngang nếu không thể đi qua hoàn toàn; tránh mắc kẹt trên đường ngang.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -35597,7 +35597,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "横断歩道を渡ろうとする歩行者がいるときは、原動機付自転車も一時停止して歩行者を優先する。",
-      "question_vi": "Khi có người đi bộ chuẩn bị sang đường, xe 原付 cũng phải dừng và nhường người đi bộ.",
+      "question_vi": "Khi có người đi bộ chuẩn bị sang đường, xe 原付 cũng phải dừng hẳn (一時停止) và nhường người đi bộ.",
       "choices": [
         {
           "id": "true",
@@ -35697,7 +35697,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "道路の左端に砂や落ち葉がたまっているときは、無理にその上を走らず、安全な位置を保つ。",
-      "question_vi": "Khi cát hoặc lá khô tích tụ ở mép trái đường, không nên cố chạy lên đó mà cần giữ vị trí an toàn.",
+      "question_vi": "Khi cát hoặc lá rụng tích tụ ở mép trái đường, không nên cố chạy lên đó mà cần giữ vị trí an toàn.",
       "choices": [
         {
           "id": "true",
@@ -35747,7 +35747,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "一般原動機付自転車では二人乗りが禁止されているため、同乗者にヘルメットを渡せば二人乗りできる。",
-      "question_vi": "Vì xe 原付 cấm chở hai người, nhưng nếu đưa mũ cho người ngồi sau thì vẫn có thể chở hai người.",
+      "question_vi": "Vì xe 原付 cấm chở thêm người, nhưng nếu đưa mũ cho người ngồi sau thì vẫn có thể chở thêm một người (đi hai người kể cả người lái).",
       "choices": [
         {
           "id": "true",
@@ -35763,7 +35763,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Đội mũ không làm thay đổi quy định cấm chở người trên xe 原付 loại 1.",
+      "explanation_vi": "Đội mũ không làm thay đổi quy định cấm chở người trên xe 一般原付 (loại thông thường).",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],
@@ -35813,7 +35813,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Xe dễ tăng tốc khi xuống dốc; cần chủ động giảm tốc và tuân thủ giới hạn 30 km/h với 原付 loại 1.",
+      "explanation_vi": "Xe dễ tăng tốc khi xuống dốc; cần chủ động giảm tốc và tuân thủ giới hạn 30 km/h với xe 一般原付 (loại thông thường).",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -36097,7 +36097,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "踏切を通過中は、途中で変速せず、前方の出口まで一気に通過する。",
-      "question_vi": "Khi đi qua đường ray, không nên đổi số giữa chừng mà cần đi qua liên tục đến phía bên kia.",
+      "question_vi": "Khi đi qua đường ngang, không đổi số giữa chừng mà đi qua một mạch đến phía bên kia.",
       "choices": [
         {
           "id": "true",
@@ -36113,7 +36113,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Nên chọn số phù hợp trước khi vào đường ray, tránh dừng hoặc đổi số giữa đường ray.",
+      "explanation_vi": "Nên chọn số phù hợp trước khi vào đường ngang, tránh dừng hoặc đổi số giữa đường ngang.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -36147,7 +36147,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "通学通園バスが児童などの乗降のため停車しているときは、周囲の安全を確認し、徐行する。",
-      "question_vi": "Khi xe buýt đưa đón học sinh dừng để đón/trả trẻ, cần quan sát và đi chậm.",
+      "question_vi": "Khi xe buýt đưa đón học sinh dừng để đón/trả trẻ, cần quan sát và đi chậm đến mức có thể dừng ngay.",
       "choices": [
         {
           "id": "true",
@@ -36297,7 +36297,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "安全地帯のある停留所で路面電車に乗り降りする人がいるときは、安全地帯の側方を徐行する。",
-      "question_vi": "Khi có người lên xuống tàu điện ở trạm có đảo an toàn, cần đi chậm qua bên cạnh đảo an toàn.",
+      "question_vi": "Khi có người lên xuống tàu điện ở trạm có đảo an toàn, cần đi chậm đến mức có thể dừng ngay qua bên cạnh đảo an toàn.",
       "choices": [
         {
           "id": "true",
@@ -36763,7 +36763,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Cần tạo khoảng cách an toàn với xe đạp; nếu không đủ khoảng cách thì giảm tốc và chờ.",
+      "explanation_vi": "Cần tạo khoảng cách an toàn với xe đạp; nếu không đủ khoảng cách thì giảm xuống tốc độ an toàn khi đi qua.",
       "source_ids": [
         "npa-bicycle-sidepass-2026"
       ],
@@ -36847,7 +36847,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "危険を避けるため必要な場合などを除き、原動機付自転車の警音器をむやみに鳴らしてはならない。",
-      "question_vi": "Ngoài trường hợp cần thiết để tránh nguy hiểm, không được bấm còi xe 原付 tùy tiện.",
+      "question_vi": "Ngoài các trường hợp như khi cần thiết để tránh nguy hiểm, không được bấm còi xe 原付 tùy tiện.",
       "choices": [
         {
           "id": "true",
@@ -36997,7 +36997,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "学校の近くで子供が道路に出るおそれがあるときは、原動機付自転車も徐行する。",
-      "question_vi": "Khi gần trường học có nguy cơ trẻ em bước ra đường, xe 原付 cũng phải đi chậm.",
+      "question_vi": "Khi gần trường học có nguy cơ trẻ em bước ra đường, xe 原付 cũng phải đi thật chậm (徐行) để có thể dừng ngay.",
       "choices": [
         {
           "id": "true",
@@ -37815,7 +37815,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切を通過するときは、原則として直前で一時停止し、安全を確認する」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi qua đường ray, về nguyên tắc phải dừng hẳn trước đường ray và xác nhận an toàn.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi qua đường ngang, về nguyên tắc phải dừng hẳn trước đường ngang và xác nhận an toàn.",
       "choices": [
         {
           "id": "true",
@@ -37831,7 +37831,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Cần dừng trước đường ray và kiểm tra an toàn trước khi đi qua. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Cần dừng trước đường ngang và kiểm tra an toàn trước khi đi qua. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -37867,7 +37867,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切を通過するときは、原則として直前で一時停止し、安全を確認する」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi qua đường ray, về nguyên tắc phải dừng hẳn trước đường ray và xác nhận an toàn.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi qua đường ngang, về nguyên tắc phải dừng hẳn trước đường ngang và xác nhận an toàn.",
       "choices": [
         {
           "id": "true",
@@ -37883,7 +37883,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Cần dừng trước đường ray và kiểm tra an toàn trước khi đi qua. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Cần dừng trước đường ngang và kiểm tra an toàn trước khi đi qua. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -37919,7 +37919,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切を通過するときは、原則として直前で一時停止し、安全を確認する」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi qua đường ray, về nguyên tắc phải dừng hẳn trước đường ray và xác nhận an toàn.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi qua đường ngang, về nguyên tắc phải dừng hẳn trước đường ngang và xác nhận an toàn.",
       "choices": [
         {
           "id": "true",
@@ -37935,7 +37935,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Cần dừng trước đường ray và kiểm tra an toàn trước khi đi qua. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Cần dừng trước đường ngang và kiểm tra an toàn trước khi đi qua. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -38907,7 +38907,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Từ 01/09/2026, trên đường sinh hoạt không có vạch tim đường và cũng không được phân tách hai chiều bằng kết cấu, tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Từ 01/09/2026, trên đường dân sinh không có vạch tim đường và cũng không được phân tách hai chiều bằng kết cấu, tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -38923,7 +38923,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Quy định mới áp dụng với đường sinh hoạt thuộc điều kiện luật định. Đường có biển tốc độ riêng thì phải theo tốc độ ghi trên biển. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Quy định mới áp dụng với đường dân sinh thuộc điều kiện luật định. Đường có biển tốc độ riêng thì phải theo tốc độ ghi trên biển. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -38959,7 +38959,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Từ 01/09/2026, trên đường sinh hoạt không có vạch tim đường và cũng không được phân tách hai chiều bằng kết cấu, tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Từ 01/09/2026, trên đường dân sinh không có vạch tim đường và cũng không được phân tách hai chiều bằng kết cấu, tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -38975,7 +38975,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Quy định mới áp dụng với đường sinh hoạt thuộc điều kiện luật định. Đường có biển tốc độ riêng thì phải theo tốc độ ghi trên biển. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Quy định mới áp dụng với đường dân sinh thuộc điều kiện luật định. Đường có biển tốc độ riêng thì phải theo tốc độ ghi trên biển. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -39011,7 +39011,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「中央線などがなく、構造上も往復方向が分離されていない生活道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Từ 01/09/2026, trên đường sinh hoạt không có vạch tim đường và cũng không được phân tách hai chiều bằng kết cấu, tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Từ 01/09/2026, trên đường dân sinh không có vạch tim đường và cũng không được phân tách hai chiều bằng kết cấu, tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -39027,7 +39027,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Quy định mới áp dụng với đường sinh hoạt thuộc điều kiện luật định. Đường có biển tốc độ riêng thì phải theo tốc độ ghi trên biển. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Quy định mới áp dụng với đường dân sinh thuộc điều kiện luật định. Đường có biển tốc độ riêng thì phải theo tốc độ ghi trên biển. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -39669,7 +39669,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切では、警報機が鳴っていなければ安全確認をせずに通過してよい」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Ở đường ray, nếu chuông chưa reo thì có thể đi qua mà không cần kiểm tra an toàn.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Ở đường ngang, nếu chuông chưa reo thì có thể đi qua mà không cần kiểm tra an toàn.",
       "choices": [
         {
           "id": "true",
@@ -39685,7 +39685,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Ngay cả khi chuông chưa reo, người lái vẫn phải dừng và xác nhận an toàn trước khi qua đường ray. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Ngay cả khi chuông chưa reo, người lái vẫn phải dừng và xác nhận an toàn trước khi qua đường ngang. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -39719,7 +39719,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切では、警報機が鳴っていなければ安全確認をせずに通過してよい」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Ở đường ray, nếu chuông chưa reo thì có thể đi qua mà không cần kiểm tra an toàn.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Ở đường ngang, nếu chuông chưa reo thì có thể đi qua mà không cần kiểm tra an toàn.",
       "choices": [
         {
           "id": "true",
@@ -39735,7 +39735,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Ngay cả khi chuông chưa reo, người lái vẫn phải dừng và xác nhận an toàn trước khi qua đường ray. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Ngay cả khi chuông chưa reo, người lái vẫn phải dừng và xác nhận an toàn trước khi qua đường ngang. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -39769,7 +39769,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切では、警報機が鳴っていなければ安全確認をせずに通過してよい」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Ở đường ray, nếu chuông chưa reo thì có thể đi qua mà không cần kiểm tra an toàn.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Ở đường ngang, nếu chuông chưa reo thì có thể đi qua mà không cần kiểm tra an toàn.",
       "choices": [
         {
           "id": "true",
@@ -39785,7 +39785,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Ngay cả khi chuông chưa reo, người lái vẫn phải dừng và xác nhận an toàn trước khi qua đường ray. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Ngay cả khi chuông chưa reo, người lái vẫn phải dừng và xác nhận an toàn trước khi qua đường ngang. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -40525,7 +40525,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しや追い抜きが禁止される」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Tại và gần trước vạch sang đường, việc vượt xe bị cấm trừ trường hợp rõ ràng không có người đi bộ.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Tại vạch sang đường cho người đi bộ và đoạn đường ngay trước vạch, việc vượt xe (追い越し) và đi vượt qua xe phía trước (追い抜き) bị cấm, trừ trường hợp rõ ràng không có người đi bộ.",
       "choices": [
         {
           "id": "true",
@@ -40577,7 +40577,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しや追い抜きが禁止される」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Tại và gần trước vạch sang đường, việc vượt xe bị cấm trừ trường hợp rõ ràng không có người đi bộ.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Tại vạch sang đường cho người đi bộ và đoạn đường ngay trước vạch, việc vượt xe (追い越し) và đi vượt qua xe phía trước (追い抜き) bị cấm, trừ trường hợp rõ ràng không có người đi bộ.",
       "choices": [
         {
           "id": "true",
@@ -40629,7 +40629,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「横断歩道とその手前では、歩行者がいないことが明らかな場合を除き、追い越しや追い抜きが禁止される」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Tại và gần trước vạch sang đường, việc vượt xe bị cấm trừ trường hợp rõ ràng không có người đi bộ.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Tại vạch sang đường cho người đi bộ và đoạn đường ngay trước vạch, việc vượt xe (追い越し) và đi vượt qua xe phía trước (追い抜き) bị cấm, trừ trường hợp rõ ràng không có người đi bộ.",
       "choices": [
         {
           "id": "true",
@@ -40837,7 +40837,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切の警報機が鳴っているときは、遮断機が上がっていても進入しない」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi chuông cảnh báo đường ray đang reo, không được đi vào dù cần chắn đang mở.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi thiết bị cảnh báo tại đường ngang đang hoạt động, không được đi vào dù cần chắn đang mở.",
       "choices": [
         {
           "id": "true",
@@ -40853,7 +40853,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không đi vào đường ray khi tín hiệu cảnh báo hoạt động; phải chờ an toàn. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Không đi vào đường ngang khi tín hiệu cảnh báo hoạt động; phải chờ an toàn. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -40889,7 +40889,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切の警報機が鳴っているときは、遮断機が上がっていても進入しない」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi chuông cảnh báo đường ray đang reo, không được đi vào dù cần chắn đang mở.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi thiết bị cảnh báo tại đường ngang đang hoạt động, không được đi vào dù cần chắn đang mở.",
       "choices": [
         {
           "id": "true",
@@ -40905,7 +40905,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không đi vào đường ray khi tín hiệu cảnh báo hoạt động; phải chờ an toàn. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Không đi vào đường ngang khi tín hiệu cảnh báo hoạt động; phải chờ an toàn. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -40941,7 +40941,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切の警報機が鳴っているときは、遮断機が上がっていても進入しない」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi chuông cảnh báo đường ray đang reo, không được đi vào dù cần chắn đang mở.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi thiết bị cảnh báo tại đường ngang đang hoạt động, không được đi vào dù cần chắn đang mở.",
       "choices": [
         {
           "id": "true",
@@ -40957,7 +40957,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không đi vào đường ray khi tín hiệu cảnh báo hoạt động; phải chờ an toàn. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Không đi vào đường ngang khi tín hiệu cảnh báo hoạt động; phải chờ an toàn. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -41617,7 +41617,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「幼児を乗せる場合、体格に合ったチャイルドシートを使用する」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi chở trẻ nhỏ, cần sử dụng ghế an toàn phù hợp với thể trạng của trẻ.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi chở trẻ nhỏ, cần sử dụng ghế an toàn phù hợp với vóc dáng của trẻ.",
       "choices": [
         {
           "id": "true",
@@ -41669,7 +41669,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「幼児を乗せる場合、体格に合ったチャイルドシートを使用する」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi chở trẻ nhỏ, cần sử dụng ghế an toàn phù hợp với thể trạng của trẻ.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi chở trẻ nhỏ, cần sử dụng ghế an toàn phù hợp với vóc dáng của trẻ.",
       "choices": [
         {
           "id": "true",
@@ -41721,7 +41721,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「幼児を乗せる場合、体格に合ったチャイルドシートを使用する」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi chở trẻ nhỏ, cần sử dụng ghế an toàn phù hợp với thể trạng của trẻ.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi chở trẻ nhỏ, cần sử dụng ghế an toàn phù hợp với vóc dáng của trẻ.",
       "choices": [
         {
           "id": "true",
@@ -41773,7 +41773,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「疲労や眠気が強いときでも、予定があれば運転を続けてよい」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Dù rất mệt hoặc buồn ngủ, vẫn nên tiếp tục lái nếu có lịch trình.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Dù rất mệt hoặc buồn ngủ, vẫn được tiếp tục lái nếu có lịch trình.",
       "choices": [
         {
           "id": "true",
@@ -41825,7 +41825,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「疲労や眠気が強いときでも、予定があれば運転を続けてよい」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Dù rất mệt hoặc buồn ngủ, vẫn nên tiếp tục lái nếu có lịch trình.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Dù rất mệt hoặc buồn ngủ, vẫn được tiếp tục lái nếu có lịch trình.",
       "choices": [
         {
           "id": "true",
@@ -41877,7 +41877,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「疲労や眠気が強いときでも、予定があれば運転を続けてよい」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Dù rất mệt hoặc buồn ngủ, vẫn nên tiếp tục lái nếu có lịch trình.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Dù rất mệt hoặc buồn ngủ, vẫn được tiếp tục lái nếu có lịch trình.",
       "choices": [
         {
           "id": "true",
@@ -41929,7 +41929,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「法定最高速度が30km/hとなる生活道路でも、道路標識等で40km/hと指定されている場合は、指定速度が最高速度となる」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Ngay cả trên đường sinh hoạt có tốc độ mặc định 30 km/h, nếu biển báo hoặc vạch báo quy định 40 km/h thì tốc độ tối đa là mức được chỉ định.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Ngay cả trên đường dân sinh có tốc độ tối đa theo luật là 30 km/h, nếu biển báo hoặc vạch kẻ đường quy định 40 km/h thì tốc độ tối đa là mức được chỉ định.",
       "choices": [
         {
           "id": "true",
@@ -41945,7 +41945,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Tốc độ được chỉ định bằng biển báo/vạch báo là mức áp dụng; không tự động lấy 30 km/h cho mọi đường nhỏ. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Tốc độ được chỉ định bằng biển báo/vạch kẻ đường là mức áp dụng; không tự động lấy 30 km/h cho mọi đường nhỏ. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -41981,7 +41981,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「法定最高速度が30km/hとなる生活道路でも、道路標識等で40km/hと指定されている場合は、指定速度が最高速度となる」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Ngay cả trên đường sinh hoạt có tốc độ mặc định 30 km/h, nếu biển báo hoặc vạch báo quy định 40 km/h thì tốc độ tối đa là mức được chỉ định.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Ngay cả trên đường dân sinh có tốc độ tối đa theo luật là 30 km/h, nếu biển báo hoặc vạch kẻ đường quy định 40 km/h thì tốc độ tối đa là mức được chỉ định.",
       "choices": [
         {
           "id": "true",
@@ -41997,7 +41997,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Tốc độ được chỉ định bằng biển báo/vạch báo là mức áp dụng; không tự động lấy 30 km/h cho mọi đường nhỏ. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Tốc độ được chỉ định bằng biển báo/vạch kẻ đường là mức áp dụng; không tự động lấy 30 km/h cho mọi đường nhỏ. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -42033,7 +42033,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「法定最高速度が30km/hとなる生活道路でも、道路標識等で40km/hと指定されている場合は、指定速度が最高速度となる」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Ngay cả trên đường sinh hoạt có tốc độ mặc định 30 km/h, nếu biển báo hoặc vạch báo quy định 40 km/h thì tốc độ tối đa là mức được chỉ định.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Ngay cả trên đường dân sinh có tốc độ tối đa theo luật là 30 km/h, nếu biển báo hoặc vạch kẻ đường quy định 40 km/h thì tốc độ tối đa là mức được chỉ định.",
       "choices": [
         {
           "id": "true",
@@ -42049,7 +42049,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Tốc độ được chỉ định bằng biển báo/vạch báo là mức áp dụng; không tự động lấy 30 km/h cho mọi đường nhỏ. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Tốc độ được chỉ định bằng biển báo/vạch kẻ đường là mức áp dụng; không tự động lấy 30 km/h cho mọi đường nhỏ. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -42101,7 +42101,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "警察庁 nêu khoảng 1 mét là mốc tham khảo an toàn; nếu không thể giữ khoảng cách đó thì cần giảm tốc độ phù hợp, khoảng 20–30 km/h là ví dụ tham khảo chứ không phải con số cứng cho mọi tình huống. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Cục Cảnh sát Quốc gia Nhật Bản nêu khoảng 1 mét là mốc tham khảo an toàn; nếu không thể giữ khoảng cách đó thì cần giảm tốc độ phù hợp, khoảng 20–30 km/h là ví dụ tham khảo chứ không phải con số cứng cho mọi tình huống. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-bicycle-sidepass-2026"
       ],
@@ -42153,7 +42153,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "警察庁 nêu khoảng 1 mét là mốc tham khảo an toàn; nếu không thể giữ khoảng cách đó thì cần giảm tốc độ phù hợp, khoảng 20–30 km/h là ví dụ tham khảo chứ không phải con số cứng cho mọi tình huống. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Cục Cảnh sát Quốc gia Nhật Bản nêu khoảng 1 mét là mốc tham khảo an toàn; nếu không thể giữ khoảng cách đó thì cần giảm tốc độ phù hợp, khoảng 20–30 km/h là ví dụ tham khảo chứ không phải con số cứng cho mọi tình huống. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-bicycle-sidepass-2026"
       ],
@@ -42205,7 +42205,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "警察庁 nêu khoảng 1 mét là mốc tham khảo an toàn; nếu không thể giữ khoảng cách đó thì cần giảm tốc độ phù hợp, khoảng 20–30 km/h là ví dụ tham khảo chứ không phải con số cứng cho mọi tình huống. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Cục Cảnh sát Quốc gia Nhật Bản nêu khoảng 1 mét là mốc tham khảo an toàn; nếu không thể giữ khoảng cách đó thì cần giảm tốc độ phù hợp, khoảng 20–30 km/h là ví dụ tham khảo chứ không phải con số cứng cho mọi tình huống. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-bicycle-sidepass-2026"
       ],
@@ -42391,7 +42391,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「中央線などがなく、法令上の生活道路の条件を満たす道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trên đường sinh hoạt đáp ứng điều kiện pháp luật và không có vạch tim đường, từ 01/09/2026 tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trên đường dân sinh đáp ứng điều kiện pháp luật và không có vạch tim đường hoặc vạch phân làn xe, từ 01/09/2026 tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -42441,7 +42441,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「中央線などがなく、法令上の生活道路の条件を満たす道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trên đường sinh hoạt đáp ứng điều kiện pháp luật và không có vạch tim đường, từ 01/09/2026 tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trên đường dân sinh đáp ứng điều kiện pháp luật và không có vạch tim đường hoặc vạch phân làn xe, từ 01/09/2026 tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -42491,7 +42491,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「中央線などがなく、法令上の生活道路の条件を満たす道路では、2026年9月1日から自動車の法定最高速度は原則30km/hとなる」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trên đường sinh hoạt đáp ứng điều kiện pháp luật và không có vạch tim đường, từ 01/09/2026 tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trên đường dân sinh đáp ứng điều kiện pháp luật và không có vạch tim đường hoặc vạch phân làn xe, từ 01/09/2026 tốc độ tối đa theo luật của ô tô về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -42991,7 +42991,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切の先に自車が入れる余地がないときは、踏切内に進入してはならない」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Nếu phía bên kia đường ray không còn chỗ cho xe đi qua, không được tiến vào đường ray.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Nếu phía bên kia đường ngang không còn chỗ cho xe đi qua, không được tiến vào đường ngang.",
       "choices": [
         {
           "id": "true",
@@ -43007,7 +43007,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không đi vào đường ray khi không thể thoát khỏi khu vực đường ray an toàn. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Không đi vào đường ngang khi không thể thoát khỏi khu vực đường ngang an toàn. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -43041,7 +43041,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切の先に自車が入れる余地がないときは、踏切内に進入してはならない」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Nếu phía bên kia đường ray không còn chỗ cho xe đi qua, không được tiến vào đường ray.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Nếu phía bên kia đường ngang không còn chỗ cho xe đi qua, không được tiến vào đường ngang.",
       "choices": [
         {
           "id": "true",
@@ -43057,7 +43057,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không đi vào đường ray khi không thể thoát khỏi khu vực đường ray an toàn. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Không đi vào đường ngang khi không thể thoát khỏi khu vực đường ngang an toàn. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -43091,7 +43091,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切の先に自車が入れる余地がないときは、踏切内に進入してはならない」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Nếu phía bên kia đường ray không còn chỗ cho xe đi qua, không được tiến vào đường ray.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Nếu phía bên kia đường ngang không còn chỗ cho xe đi qua, không được tiến vào đường ngang.",
       "choices": [
         {
           "id": "true",
@@ -43107,7 +43107,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Không đi vào đường ray khi không thể thoát khỏi khu vực đường ray an toàn. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Không đi vào đường ngang khi không thể thoát khỏi khu vực đường ngang an toàn. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -43291,7 +43291,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「トンネル内では、危険防止などやむを得ない場合を除き、駐車や停車をしない」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trong hầm, không được dừng hoặc đỗ xe trừ trường hợp bất khả kháng để phòng tránh nguy hiểm.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trong hầm, trừ trường hợp bất khả kháng như để phòng tránh nguy hiểm, không được đỗ hoặc dừng xe.",
       "choices": [
         {
           "id": "true",
@@ -43341,7 +43341,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「トンネル内では、危険防止などやむを得ない場合を除き、駐車や停車をしない」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trong hầm, không được dừng hoặc đỗ xe trừ trường hợp bất khả kháng để phòng tránh nguy hiểm.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trong hầm, trừ trường hợp bất khả kháng như để phòng tránh nguy hiểm, không được đỗ hoặc dừng xe.",
       "choices": [
         {
           "id": "true",
@@ -43391,7 +43391,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「トンネル内では、危険防止などやむを得ない場合を除き、駐車や停車をしない」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trong hầm, không được dừng hoặc đỗ xe trừ trường hợp bất khả kháng để phòng tránh nguy hiểm.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trong hầm, trừ trường hợp bất khả kháng như để phòng tránh nguy hiểm, không được đỗ hoặc dừng xe.",
       "choices": [
         {
           "id": "true",
@@ -44041,7 +44041,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路で故障などにより停止したときは、後続車に危険を知らせる措置をとる」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi xe hỏng và phải dừng trên cao tốc, cần thực hiện biện pháp cảnh báo nguy hiểm cho xe phía sau.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi phải dừng trên cao tốc do xe hỏng hoặc lý do tương tự, cần thực hiện biện pháp cảnh báo nguy hiểm cho xe phía sau.",
       "choices": [
         {
           "id": "true",
@@ -44091,7 +44091,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路で故障などにより停止したときは、後続車に危険を知らせる措置をとる」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi xe hỏng và phải dừng trên cao tốc, cần thực hiện biện pháp cảnh báo nguy hiểm cho xe phía sau.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi phải dừng trên cao tốc do xe hỏng hoặc lý do tương tự, cần thực hiện biện pháp cảnh báo nguy hiểm cho xe phía sau.",
       "choices": [
         {
           "id": "true",
@@ -44141,7 +44141,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路で故障などにより停止したときは、後続車に危険を知らせる措置をとる」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi xe hỏng và phải dừng trên cao tốc, cần thực hiện biện pháp cảnh báo nguy hiểm cho xe phía sau.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi phải dừng trên cao tốc do xe hỏng hoặc lý do tương tự, cần thực hiện biện pháp cảnh báo nguy hiểm cho xe phía sau.",
       "choices": [
         {
           "id": "true",
@@ -44341,7 +44341,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切内で車が動かなくなった場合は、列車に知らせるなど、直ちに危険を知らせる措置をとる」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Nếu xe chết máy trên đường ray, phải lập tức báo nguy hiểm cho tàu và thực hiện biện pháp khẩn cấp.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Nếu xe không thể di chuyển được trong khu vực đường ngang đường sắt (踏切), phải lập tức thực hiện biện pháp báo nguy hiểm, chẳng hạn báo cho tàu.",
       "choices": [
         {
           "id": "true",
@@ -44391,7 +44391,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切内で車が動かなくなった場合は、列車に知らせるなど、直ちに危険を知らせる措置をとる」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Nếu xe chết máy trên đường ray, phải lập tức báo nguy hiểm cho tàu và thực hiện biện pháp khẩn cấp.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Nếu xe không thể di chuyển được trong khu vực đường ngang đường sắt (踏切), phải lập tức thực hiện biện pháp báo nguy hiểm, chẳng hạn báo cho tàu.",
       "choices": [
         {
           "id": "true",
@@ -44441,7 +44441,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切内で車が動かなくなった場合は、列車に知らせるなど、直ちに危険を知らせる措置をとる」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Nếu xe chết máy trên đường ray, phải lập tức báo nguy hiểm cho tàu và thực hiện biện pháp khẩn cấp.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Nếu xe không thể di chuyển được trong khu vực đường ngang đường sắt (踏切), phải lập tức thực hiện biện pháp báo nguy hiểm, chẳng hạn báo cho tàu.",
       "choices": [
         {
           "id": "true",
@@ -45727,7 +45727,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「眠気を起こす薬を服用した場合でも、本人が慣れていれば運転してよい」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Nếu đã quen với thuốc gây buồn ngủ thì vẫn được lái xe.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Ngay cả khi đã uống thuốc gây buồn ngủ, nếu bản thân đã quen với thuốc thì vẫn được lái xe.",
       "choices": [
         {
           "id": "true",
@@ -45779,7 +45779,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「眠気を起こす薬を服用した場合でも、本人が慣れていれば運転してよい」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Nếu đã quen với thuốc gây buồn ngủ thì vẫn được lái xe.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Ngay cả khi đã uống thuốc gây buồn ngủ, nếu bản thân đã quen với thuốc thì vẫn được lái xe.",
       "choices": [
         {
           "id": "true",
@@ -45831,7 +45831,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「眠気を起こす薬を服用した場合でも、本人が慣れていれば運転してよい」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Nếu đã quen với thuốc gây buồn ngủ thì vẫn được lái xe.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Ngay cả khi đã uống thuốc gây buồn ngủ, nếu bản thân đã quen với thuốc thì vẫn được lái xe.",
       "choices": [
         {
           "id": "true",
@@ -46195,7 +46195,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「幼児を自動車に乗せるときは、原則として年齢に応じたチャイルドシートを使用する」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi chở trẻ nhỏ bằng ô tô, về nguyên tắc phải sử dụng ghế an toàn phù hợp độ tuổi.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi chở trẻ dưới 6 tuổi bằng ô tô, về nguyên tắc phải sử dụng ghế an toàn trẻ em phù hợp độ tuổi.",
       "choices": [
         {
           "id": "true",
@@ -46247,7 +46247,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「幼児を自動車に乗せるときは、原則として年齢に応じたチャイルドシートを使用する」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi chở trẻ nhỏ bằng ô tô, về nguyên tắc phải sử dụng ghế an toàn phù hợp độ tuổi.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi chở trẻ dưới 6 tuổi bằng ô tô, về nguyên tắc phải sử dụng ghế an toàn trẻ em phù hợp độ tuổi.",
       "choices": [
         {
           "id": "true",
@@ -46299,7 +46299,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「幼児を自動車に乗せるときは、原則として年齢に応じたチャイルドシートを使用する」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi chở trẻ nhỏ bằng ô tô, về nguyên tắc phải sử dụng ghế an toàn phù hợp độ tuổi.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi chở trẻ dưới 6 tuổi bằng ô tô, về nguyên tắc phải sử dụng ghế an toàn trẻ em phù hợp độ tuổi.",
       "choices": [
         {
           "id": "true",
@@ -47287,7 +47287,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「雪道や凍結路では、乾燥した道路と同じ感覚で急加速や急ブレーキをしてよい」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trên đường tuyết hoặc đóng băng, có thể tăng tốc và phanh gấp như đường khô.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trên đường tuyết hoặc đóng băng, có thể tăng tốc đột ngột và phanh gấp như trên đường khô.",
       "choices": [
         {
           "id": "true",
@@ -47339,7 +47339,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「雪道や凍結路では、乾燥した道路と同じ感覚で急加速や急ブレーキをしてよい」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trên đường tuyết hoặc đóng băng, có thể tăng tốc và phanh gấp như đường khô.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trên đường tuyết hoặc đóng băng, có thể tăng tốc đột ngột và phanh gấp như trên đường khô.",
       "choices": [
         {
           "id": "true",
@@ -47391,7 +47391,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「雪道や凍結路では、乾燥した道路と同じ感覚で急加速や急ブレーキをしてよい」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trên đường tuyết hoặc đóng băng, có thể tăng tốc và phanh gấp như đường khô.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trên đường tuyết hoặc đóng băng, có thể tăng tốc đột ngột và phanh gấp như trên đường khô.",
       "choices": [
         {
           "id": "true",
@@ -48223,7 +48223,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「自動車を運行する場合は、自賠責保険など法律で義務付けられた備えを確認する」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi sử dụng ô tô, cần bảo đảm có bảo hiểm trách nhiệm bắt buộc theo pháp luật.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi vận hành ô tô, cần kiểm tra bảo hiểm trách nhiệm bồi thường bắt buộc (自賠責保険) và các biện pháp chuẩn bị khác theo quy định pháp luật.",
       "choices": [
         {
           "id": "true",
@@ -48275,7 +48275,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「自動車を運行する場合は、自賠責保険など法律で義務付けられた備えを確認する」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi sử dụng ô tô, cần bảo đảm có bảo hiểm trách nhiệm bắt buộc theo pháp luật.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi vận hành ô tô, cần kiểm tra bảo hiểm trách nhiệm bồi thường bắt buộc (自賠責保険) và các biện pháp chuẩn bị khác theo quy định pháp luật.",
       "choices": [
         {
           "id": "true",
@@ -48327,7 +48327,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「自動車を運行する場合は、自賠責保険など法律で義務付けられた備えを確認する」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi sử dụng ô tô, cần bảo đảm có bảo hiểm trách nhiệm bắt buộc theo pháp luật.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi vận hành ô tô, cần kiểm tra bảo hiểm trách nhiệm bồi thường bắt buộc (自賠責保険) và các biện pháp chuẩn bị khác theo quy định pháp luật.",
       "choices": [
         {
           "id": "true",
@@ -48535,7 +48535,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「夜間にやむを得ず道路上に停止するときは、非常点滅表示灯などで後続車に知らせる」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Nếu buộc phải dừng trên đường vào ban đêm, cần báo cho xe phía sau bằng đèn cảnh báo phù hợp.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Nếu buộc phải dừng trên đường vào ban đêm, cần báo cho xe phía sau bằng đèn cảnh báo nguy hiểm (đèn hazard) hoặc biện pháp tương tự.",
       "choices": [
         {
           "id": "true",
@@ -48587,7 +48587,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「夜間にやむを得ず道路上に停止するときは、非常点滅表示灯などで後続車に知らせる」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Nếu buộc phải dừng trên đường vào ban đêm, cần báo cho xe phía sau bằng đèn cảnh báo phù hợp.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Nếu buộc phải dừng trên đường vào ban đêm, cần báo cho xe phía sau bằng đèn cảnh báo nguy hiểm (đèn hazard) hoặc biện pháp tương tự.",
       "choices": [
         {
           "id": "true",
@@ -48639,7 +48639,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「夜間にやむを得ず道路上に停止するときは、非常点滅表示灯などで後続車に知らせる」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Nếu buộc phải dừng trên đường vào ban đêm, cần báo cho xe phía sau bằng đèn cảnh báo phù hợp.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Nếu buộc phải dừng trên đường vào ban đêm, cần báo cho xe phía sau bằng đèn cảnh báo nguy hiểm (đèn hazard) hoặc biện pháp tương tự.",
       "choices": [
         {
           "id": "true",
@@ -48691,7 +48691,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「橋の上やトンネル出口では横風を受けることがあるため、ハンドルをしっかり保持する」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trên cầu hoặc cửa hầm có thể gặp gió ngang; cần giữ chắc vô-lăng.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trên cầu hoặc ở lối ra đường hầm có thể gặp gió ngang; cần giữ chắc vô-lăng.",
       "choices": [
         {
           "id": "true",
@@ -48743,7 +48743,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「橋の上やトンネル出口では横風を受けることがあるため、ハンドルをしっかり保持する」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trên cầu hoặc cửa hầm có thể gặp gió ngang; cần giữ chắc vô-lăng.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trên cầu hoặc ở lối ra đường hầm có thể gặp gió ngang; cần giữ chắc vô-lăng.",
       "choices": [
         {
           "id": "true",
@@ -48795,7 +48795,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「橋の上やトンネル出口では横風を受けることがあるため、ハンドルをしっかり保持する」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trên cầu hoặc cửa hầm có thể gặp gió ngang; cần giữ chắc vô-lăng.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trên cầu hoặc ở lối ra đường hầm có thể gặp gió ngang; cần giữ chắc vô-lăng.",
       "choices": [
         {
           "id": "true",
@@ -50563,7 +50563,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「前方に歩行者や自転車がいるときは、ハイビームで相手を幻惑しないようにする」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi phía trước có người đi bộ hoặc xe đạp, không được dùng đèn chiếu xa làm chói mắt họ.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi phía trước có người đi bộ hoặc xe đạp, phải tránh dùng đèn chiếu xa gây chói mắt họ.",
       "choices": [
         {
           "id": "true",
@@ -50615,7 +50615,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「前方に歩行者や自転車がいるときは、ハイビームで相手を幻惑しないようにする」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi phía trước có người đi bộ hoặc xe đạp, không được dùng đèn chiếu xa làm chói mắt họ.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi phía trước có người đi bộ hoặc xe đạp, phải tránh dùng đèn chiếu xa gây chói mắt họ.",
       "choices": [
         {
           "id": "true",
@@ -50667,7 +50667,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「前方に歩行者や自転車がいるときは、ハイビームで相手を幻惑しないようにする」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi phía trước có người đi bộ hoặc xe đạp, không được dùng đèn chiếu xa làm chói mắt họ.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi phía trước có người đi bộ hoặc xe đạp, phải tránh dùng đèn chiếu xa gây chói mắt họ.",
       "choices": [
         {
           "id": "true",
@@ -51031,7 +51031,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「2026年9月1日以降、中央線や車両通行帯のない一般道路の法定速度は、原則として時速30キロメートルとなる」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Từ 01/09/2026, tốc độ pháp định về nguyên tắc trên đường thông thường không có vạch giữa hoặc làn xe là 30 km/h.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Từ 01/09/2026, trên đường thông thường không có vạch tim đường và cũng không có vạch phân làn xe, tốc độ tối đa theo luật về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -51083,7 +51083,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「2026年9月1日以降、中央線や車両通行帯のない一般道路の法定速度は、原則として時速30キロメートルとなる」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Từ 01/09/2026, tốc độ pháp định về nguyên tắc trên đường thông thường không có vạch giữa hoặc làn xe là 30 km/h.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Từ 01/09/2026, trên đường thông thường không có vạch tim đường và cũng không có vạch phân làn xe, tốc độ tối đa theo luật về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -51135,7 +51135,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「2026年9月1日以降、中央線や車両通行帯のない一般道路の法定速度は、原則として時速30キロメートルとなる」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Từ 01/09/2026, tốc độ pháp định về nguyên tắc trên đường thông thường không có vạch giữa hoặc làn xe là 30 km/h.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Từ 01/09/2026, trên đường thông thường không có vạch tim đường và cũng không có vạch phân làn xe, tốc độ tối đa theo luật về nguyên tắc là 30 km/h.",
       "choices": [
         {
           "id": "true",
@@ -53059,7 +53059,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「左折時に横断歩道を横断する歩行者がいる場合は、その通行を妨げてはならない」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi rẽ trái mà có người đi bộ qua vạch, không được cản trở họ.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi rẽ trái, nếu có người đi bộ đang qua đường trên vạch qua đường dành cho người đi bộ, không được cản trở việc đi qua của họ.",
       "choices": [
         {
           "id": "true",
@@ -53111,7 +53111,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「左折時に横断歩道を横断する歩行者がいる場合は、その通行を妨げてはならない」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi rẽ trái mà có người đi bộ qua vạch, không được cản trở họ.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi rẽ trái, nếu có người đi bộ đang qua đường trên vạch qua đường dành cho người đi bộ, không được cản trở việc đi qua của họ.",
       "choices": [
         {
           "id": "true",
@@ -53163,7 +53163,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「左折時に横断歩道を横断する歩行者がいる場合は、その通行を妨げてはならない」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi rẽ trái mà có người đi bộ qua vạch, không được cản trở họ.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi rẽ trái, nếu có người đi bộ đang qua đường trên vạch qua đường dành cho người đi bộ, không được cản trở việc đi qua của họ.",
       "choices": [
         {
           "id": "true",
@@ -53231,7 +53231,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Biển giới hạn tốc độ vẫn phải được tuân thủ; tốc độ pháp định mặc định không thay thế biển báo. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Biển giới hạn tốc độ vẫn phải được tuân thủ; tốc độ tối đa theo luật mặc định không thay thế biển báo. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -53283,7 +53283,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Biển giới hạn tốc độ vẫn phải được tuân thủ; tốc độ pháp định mặc định không thay thế biển báo. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Biển giới hạn tốc độ vẫn phải được tuân thủ; tốc độ tối đa theo luật mặc định không thay thế biển báo. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -53335,7 +53335,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Biển giới hạn tốc độ vẫn phải được tuân thủ; tốc độ pháp định mặc định không thay thế biển báo. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Biển giới hạn tốc độ vẫn phải được tuân thủ; tốc độ tối đa theo luật mặc định không thay thế biển báo. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -53683,7 +53683,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「見通しの悪い交差点では、歩行者や自転車が現れることを予測して徐行する」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Ở giao lộ khuất tầm nhìn, cần đi chậm và dự đoán người đi bộ hoặc xe đạp có thể xuất hiện.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Ở giao lộ khuất tầm nhìn, cần dự đoán người đi bộ hoặc xe đạp có thể xuất hiện và đi thật chậm ở tốc độ có thể dừng ngay (徐行).",
       "choices": [
         {
           "id": "true",
@@ -53735,7 +53735,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「見通しの悪い交差点では、歩行者や自転車が現れることを予測して徐行する」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Ở giao lộ khuất tầm nhìn, cần đi chậm và dự đoán người đi bộ hoặc xe đạp có thể xuất hiện.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Ở giao lộ khuất tầm nhìn, cần dự đoán người đi bộ hoặc xe đạp có thể xuất hiện và đi thật chậm ở tốc độ có thể dừng ngay (徐行).",
       "choices": [
         {
           "id": "true",
@@ -53787,7 +53787,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「見通しの悪い交差点では、歩行者や自転車が現れることを予測して徐行する」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Ở giao lộ khuất tầm nhìn, cần đi chậm và dự đoán người đi bộ hoặc xe đạp có thể xuất hiện.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Ở giao lộ khuất tầm nhìn, cần dự đoán người đi bộ hoặc xe đạp có thể xuất hiện và đi thật chậm ở tốc độ có thể dừng ngay (徐行).",
       "choices": [
         {
           "id": "true",
@@ -54151,7 +54151,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「赤信号で停止中に緊急自動車が近づいた場合も、周囲の安全を確認して進路を譲る」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi đang dừng đèn đỏ mà xe ưu tiên đến gần, cần kiểm tra an toàn và nhường đường theo quy định.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi đang dừng vì đèn đỏ mà xe khẩn cấp (緊急自動車) đến gần, cũng phải kiểm tra an toàn xung quanh và nhường đường.",
       "choices": [
         {
           "id": "true",
@@ -54203,7 +54203,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「赤信号で停止中に緊急自動車が近づいた場合も、周囲の安全を確認して進路を譲る」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi đang dừng đèn đỏ mà xe ưu tiên đến gần, cần kiểm tra an toàn và nhường đường theo quy định.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi đang dừng vì đèn đỏ mà xe khẩn cấp (緊急自動車) đến gần, cũng phải kiểm tra an toàn xung quanh và nhường đường.",
       "choices": [
         {
           "id": "true",
@@ -54255,7 +54255,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「赤信号で停止中に緊急自動車が近づいた場合も、周囲の安全を確認して進路を譲る」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi đang dừng đèn đỏ mà xe ưu tiên đến gần, cần kiểm tra an toàn và nhường đường theo quy định.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi đang dừng vì đèn đỏ mà xe khẩn cấp (緊急自動車) đến gần, cũng phải kiểm tra an toàn xung quanh và nhường đường.",
       "choices": [
         {
           "id": "true",
@@ -54463,7 +54463,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「生活道路の法定速度の改正は、2026年9月1日施行である」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Sửa đổi tốc độ pháp định ở đường dân sinh có hiệu lực từ 01/09/2026.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Sửa đổi tốc độ tối đa theo luật ở đường dân sinh có hiệu lực từ 01/09/2026.",
       "choices": [
         {
           "id": "true",
@@ -54479,7 +54479,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Cần phân biệt tốc độ pháp định mặc định và tốc độ ghi trên biển. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Cần phân biệt tốc độ tối đa theo luật mặc định và tốc độ ghi trên biển. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -54515,7 +54515,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「生活道路の法定速度の改正は、2026年9月1日施行である」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Sửa đổi tốc độ pháp định ở đường dân sinh có hiệu lực từ 01/09/2026.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Sửa đổi tốc độ tối đa theo luật ở đường dân sinh có hiệu lực từ 01/09/2026.",
       "choices": [
         {
           "id": "true",
@@ -54531,7 +54531,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Cần phân biệt tốc độ pháp định mặc định và tốc độ ghi trên biển. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Cần phân biệt tốc độ tối đa theo luật mặc định và tốc độ ghi trên biển. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -54567,7 +54567,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「生活道路の法定速度の改正は、2026年9月1日施行である」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Sửa đổi tốc độ pháp định ở đường dân sinh có hiệu lực từ 01/09/2026.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Sửa đổi tốc độ tối đa theo luật ở đường dân sinh có hiệu lực từ 01/09/2026.",
       "choices": [
         {
           "id": "true",
@@ -54583,7 +54583,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Cần phân biệt tốc độ pháp định mặc định và tốc độ ghi trên biển. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Cần phân biệt tốc độ tối đa theo luật mặc định và tốc độ ghi trên biển. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-residential-speed-2026"
       ],
@@ -55087,7 +55087,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「踏切の手前では、停止線がなくても安全確認のため一時停止する」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trước đường ray, dù không có vạch dừng, vẫn phải dừng để kiểm tra an toàn.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trước đường ngang đường sắt (踏切), dù không có vạch dừng, vẫn phải dừng hẳn (一時停止) để kiểm tra an toàn.",
       "choices": [
         {
           "id": "true",
@@ -55103,7 +55103,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Dừng trước đường ray là quy tắc cơ bản để tránh tai nạn tàu hỏa. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Dừng hẳn trước đường ngang đường sắt là quy tắc cơ bản để tránh tai nạn tàu hỏa. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -55139,7 +55139,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「踏切の手前では、停止線がなくても安全確認のため一時停止する」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trước đường ray, dù không có vạch dừng, vẫn phải dừng để kiểm tra an toàn.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trước đường ngang đường sắt (踏切), dù không có vạch dừng, vẫn phải dừng hẳn (一時停止) để kiểm tra an toàn.",
       "choices": [
         {
           "id": "true",
@@ -55155,7 +55155,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Dừng trước đường ray là quy tắc cơ bản để tránh tai nạn tàu hỏa. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Dừng hẳn trước đường ngang đường sắt là quy tắc cơ bản để tránh tai nạn tàu hỏa. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -55191,7 +55191,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「踏切の手前では、停止線がなくても安全確認のため一時停止する」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trước đường ray, dù không có vạch dừng, vẫn phải dừng để kiểm tra an toàn.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trước đường ngang đường sắt (踏切), dù không có vạch dừng, vẫn phải dừng hẳn (一時停止) để kiểm tra an toàn.",
       "choices": [
         {
           "id": "true",
@@ -55207,7 +55207,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Dừng trước đường ray là quy tắc cơ bản để tránh tai nạn tàu hỏa. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Dừng hẳn trước đường ngang đường sắt là quy tắc cơ bản để tránh tai nạn tàu hỏa. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -55711,7 +55711,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「物損事故であっても、必要な警察への報告を行う」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Ngay cả tai nạn chỉ gây thiệt hại tài sản, vẫn phải thực hiện nghĩa vụ báo cảnh sát khi luật yêu cầu.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Ngay cả tai nạn chỉ gây thiệt hại tài sản, vẫn phải thực hiện việc báo cảnh sát cần thiết.",
       "choices": [
         {
           "id": "true",
@@ -55763,7 +55763,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「物損事故であっても、必要な警察への報告を行う」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Ngay cả tai nạn chỉ gây thiệt hại tài sản, vẫn phải thực hiện nghĩa vụ báo cảnh sát khi luật yêu cầu.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Ngay cả tai nạn chỉ gây thiệt hại tài sản, vẫn phải thực hiện việc báo cảnh sát cần thiết.",
       "choices": [
         {
           "id": "true",
@@ -55815,7 +55815,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「物損事故であっても、必要な警察への報告を行う」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Ngay cả tai nạn chỉ gây thiệt hại tài sản, vẫn phải thực hiện nghĩa vụ báo cảnh sát khi luật yêu cầu.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Ngay cả tai nạn chỉ gây thiệt hại tài sản, vẫn phải thực hiện việc báo cảnh sát cần thiết.",
       "choices": [
         {
           "id": "true",
@@ -55867,7 +55867,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「高速道路の加速車線では、本線の交通状況を見ながら安全に速度を合わせる」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trên làn tăng tốc cao tốc, cần quan sát tình hình làn chính và điều chỉnh tốc độ an toàn.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Trên làn tăng tốc cao tốc, cần quan sát tình hình giao thông trên làn chính và điều chỉnh tốc độ cho khớp với dòng xe một cách an toàn.",
       "choices": [
         {
           "id": "true",
@@ -55919,7 +55919,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「高速道路の加速車線では、本線の交通状況を見ながら安全に速度を合わせる」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trên làn tăng tốc cao tốc, cần quan sát tình hình làn chính và điều chỉnh tốc độ an toàn.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Trên làn tăng tốc cao tốc, cần quan sát tình hình giao thông trên làn chính và điều chỉnh tốc độ cho khớp với dòng xe một cách an toàn.",
       "choices": [
         {
           "id": "true",
@@ -55971,7 +55971,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「高速道路の加速車線では、本線の交通状況を見ながら安全に速度を合わせる」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trên làn tăng tốc cao tốc, cần quan sát tình hình làn chính và điều chỉnh tốc độ an toàn.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Trên làn tăng tốc cao tốc, cần quan sát tình hình giao thông trên làn chính và điều chỉnh tốc độ cho khớp với dòng xe một cách an toàn.",
       "choices": [
         {
           "id": "true",
@@ -56491,7 +56491,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「大型車が左折するときは、内輪差により後輪が前輪より内側を通ることがある」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi xe lớn rẽ trái, bánh sau có thể đi vào phía trong hơn bánh trước do hiện tượng quét bánh trong.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Khi xe lớn rẽ trái, do chênh lệch quỹ đạo bánh trong (内輪差), bánh sau có thể đi vào phía trong hơn bánh trước.",
       "choices": [
         {
           "id": "true",
@@ -56543,7 +56543,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「大型車が左折するときは、内輪差により後輪が前輪より内側を通ることがある」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi xe lớn rẽ trái, bánh sau có thể đi vào phía trong hơn bánh trước do hiện tượng quét bánh trong.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Khi xe lớn rẽ trái, do chênh lệch quỹ đạo bánh trong (内輪差), bánh sau có thể đi vào phía trong hơn bánh trước.",
       "choices": [
         {
           "id": "true",
@@ -56595,7 +56595,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「大型車が左折するときは、内輪差により後輪が前輪より内側を通ることがある」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi xe lớn rẽ trái, bánh sau có thể đi vào phía trong hơn bánh trước do hiện tượng quét bánh trong.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Khi xe lớn rẽ trái, do chênh lệch quỹ đạo bánh trong (内輪差), bánh sau có thể đi vào phía trong hơn bánh trước.",
       "choices": [
         {
           "id": "true",
@@ -58051,7 +58051,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「生活道路の法定速度の見直し後も、道路標識による指定速度が優先して適用される」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Sau khi điều chỉnh tốc độ pháp định đường dân sinh, tốc độ ghi trên biển vẫn được ưu tiên áp dụng.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Sau khi điều chỉnh tốc độ tối đa theo luật đường dân sinh, tốc độ ghi trên biển vẫn được ưu tiên áp dụng.",
       "choices": [
         {
           "id": "true",
@@ -58103,7 +58103,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「生活道路の法定速度の見直し後も、道路標識による指定速度が優先して適用される」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Sau khi điều chỉnh tốc độ pháp định đường dân sinh, tốc độ ghi trên biển vẫn được ưu tiên áp dụng.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Sau khi điều chỉnh tốc độ tối đa theo luật đường dân sinh, tốc độ ghi trên biển vẫn được ưu tiên áp dụng.",
       "choices": [
         {
           "id": "true",
@@ -58155,7 +58155,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「生活道路の法定速度の見直し後も、道路標識による指定速度が優先して適用される」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Sau khi điều chỉnh tốc độ pháp định đường dân sinh, tốc độ ghi trên biển vẫn được ưu tiên áp dụng.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Sau khi điều chỉnh tốc độ tối đa theo luật đường dân sinh, tốc độ ghi trên biển vẫn được ưu tiên áp dụng.",
       "choices": [
         {
           "id": "true",
@@ -58831,7 +58831,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「従来の総排気量50cc以下の二輪車は、原付免許で運転できる一般原付に含まれる」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Xe hai bánh truyền thống có dung tích đến 50cc thuộc nhóm xe máy phổ thông được lái bằng bằng 原付.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Xe hai bánh truyền thống có dung tích đến 50cc thuộc nhóm 一般原付 (xe gắn máy loại thông thường) được lái bằng bằng 原付.",
       "choices": [
         {
           "id": "true",
@@ -58883,7 +58883,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「従来の総排気量50cc以下の二輪車は、原付免許で運転できる一般原付に含まれる」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Xe hai bánh truyền thống có dung tích đến 50cc thuộc nhóm xe máy phổ thông được lái bằng bằng 原付.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Xe hai bánh truyền thống có dung tích đến 50cc thuộc nhóm 一般原付 (xe gắn máy loại thông thường) được lái bằng bằng 原付.",
       "choices": [
         {
           "id": "true",
@@ -58935,7 +58935,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「従来の総排気量50cc以下の二輪車は、原付免許で運転できる一般原付に含まれる」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Xe hai bánh truyền thống có dung tích đến 50cc thuộc nhóm xe máy phổ thông được lái bằng bằng 原付.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Xe hai bánh truyền thống có dung tích đến 50cc thuộc nhóm 一般原付 (xe gắn máy loại thông thường) được lái bằng bằng 原付.",
       "choices": [
         {
           "id": "true",
@@ -59455,7 +59455,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原付の法定最高速度は、標識などによる指定がない場合でも時速30kmである」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Tốc độ tối đa theo luật của xe 一般原付 là 30km/h, trừ trường hợp quy định/biển báo áp dụng khác.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Tốc độ tối đa theo luật của xe 一般原付 là 30km/h ngay cả khi không có biển báo hay quy định chỉ định khác.",
       "choices": [
         {
           "id": "true",
@@ -59507,7 +59507,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原付の法定最高速度は、標識などによる指定がない場合でも時速30kmである」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Tốc độ tối đa theo luật của xe 一般原付 là 30km/h, trừ trường hợp quy định/biển báo áp dụng khác.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Tốc độ tối đa theo luật của xe 一般原付 là 30km/h ngay cả khi không có biển báo hay quy định chỉ định khác.",
       "choices": [
         {
           "id": "true",
@@ -59559,7 +59559,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原付の法定最高速度は、標識などによる指定がない場合でも時速30kmである」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Tốc độ tối đa theo luật của xe 一般原付 là 30km/h, trừ trường hợp quy định/biển báo áp dụng khác.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Tốc độ tối đa theo luật của xe 一般原付 là 30km/h ngay cả khi không có biển báo hay quy định chỉ định khác.",
       "choices": [
         {
           "id": "true",
@@ -59767,7 +59767,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原付では、二人乗りをしてもよい」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Xe 一般原付 được phép chở hai người.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Xe 一般原付 được phép chở thêm một người (đi hai người kể cả người lái).",
       "choices": [
         {
           "id": "true",
@@ -59783,7 +59783,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Xe 一般原付 không được chở hai người; quy tắc này áp dụng với nhóm tiêu chuẩn mới tương tự. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Xe 一般原付 không được chở thêm người (chỉ đi một mình); quy tắc này áp dụng với nhóm tiêu chuẩn mới tương tự. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -59819,7 +59819,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原付では、二人乗りをしてもよい」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Xe 一般原付 được phép chở hai người.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Xe 一般原付 được phép chở thêm một người (đi hai người kể cả người lái).",
       "choices": [
         {
           "id": "true",
@@ -59835,7 +59835,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Xe 一般原付 không được chở hai người; quy tắc này áp dụng với nhóm tiêu chuẩn mới tương tự. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Xe 一般原付 không được chở thêm người (chỉ đi một mình); quy tắc này áp dụng với nhóm tiêu chuẩn mới tương tự. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -59871,7 +59871,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原付では、二人乗りをしてもよい」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Xe 一般原付 được phép chở hai người.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Xe 一般原付 được phép chở thêm một người (đi hai người kể cả người lái).",
       "choices": [
         {
           "id": "true",
@@ -59887,7 +59887,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Xe 一般原付 không được chở hai người; quy tắc này áp dụng với nhóm tiêu chuẩn mới tương tự. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Xe 一般原付 không được chở thêm người (chỉ đi một mình); quy tắc này áp dụng với nhóm tiêu chuẩn mới tương tự. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-traffic-rules-2026"
       ],
@@ -60235,7 +60235,7 @@
       "difficulty": "basic",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「新基準原付は、原付免許で運転できる区分に入っても、交通ルールが自動二輪車と同じになるわけではない」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Dù xe tiêu chuẩn mới thuộc nhóm lái bằng bằng 原付, quy tắc giao thông không tự chuyển thành quy tắc của mô tô phân khối lớn.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Dù xe tiêu chuẩn mới thuộc nhóm lái bằng bằng 原付, quy tắc giao thông không tự chuyển thành quy tắc của xe mô tô (自動二輪車).",
       "choices": [
         {
           "id": "true",
@@ -60287,7 +60287,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「新基準原付は、原付免許で運転できる区分に入っても、交通ルールが自動二輪車と同じになるわけではない」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Dù xe tiêu chuẩn mới thuộc nhóm lái bằng bằng 原付, quy tắc giao thông không tự chuyển thành quy tắc của mô tô phân khối lớn.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Dù xe tiêu chuẩn mới thuộc nhóm lái bằng bằng 原付, quy tắc giao thông không tự chuyển thành quy tắc của xe mô tô (自動二輪車).",
       "choices": [
         {
           "id": "true",
@@ -60339,7 +60339,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「新基準原付は、原付免許で運転できる区分に入っても、交通ルールが自動二輪車と同じになるわけではない」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Dù xe tiêu chuẩn mới thuộc nhóm lái bằng bằng 原付, quy tắc giao thông không tự chuyển thành quy tắc của mô tô phân khối lớn.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Dù xe tiêu chuẩn mới thuộc nhóm lái bằng bằng 原付, quy tắc giao thông không tự chuyển thành quy tắc của xe mô tô (自動二輪車).",
       "choices": [
         {
           "id": "true",
@@ -60697,7 +60697,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "教習で確認する次の記述は正しい。「一般原動機付自転車には、原則として二人乗りをしてよい」。",
-      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Về nguyên tắc, xe 原付 được phép chở hai người.",
+      "question_vi": "Nhận định sau đây trong nội dung học lái xe là đúng. Về nguyên tắc, xe 原付 được phép chở thêm một người (đi hai người kể cả người lái).",
       "choices": [
         {
           "id": "true",
@@ -60713,7 +60713,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Nguyên tắc chung với 原付 là không chở hai người, trừ ngoại lệ luật định rất hẹp. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Xe 一般原付 không được chở thêm người; không có ngoại lệ chở người cho loại xe này. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],
@@ -60747,7 +60747,7 @@
       "difficulty": "intermediate",
       "format": "true_false",
       "question_ja": "実際の道路で守るべき次の説明は正しい。「一般原動機付自転車には、原則として二人乗りをしてよい」。",
-      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Về nguyên tắc, xe 原付 được phép chở hai người.",
+      "question_vi": "Giải thích sau đây là quy tắc cần tuân thủ khi tham gia giao thông. Về nguyên tắc, xe 原付 được phép chở thêm một người (đi hai người kể cả người lái).",
       "choices": [
         {
           "id": "true",
@@ -60763,7 +60763,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Nguyên tắc chung với 原付 là không chở hai người, trừ ngoại lệ luật định rất hẹp. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Xe 一般原付 không được chở thêm người; không có ngoại lệ chở người cho loại xe này. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],
@@ -60797,7 +60797,7 @@
       "difficulty": "advanced",
       "format": "true_false",
       "question_ja": "安全運転の判断として、次の記述は正しい。「一般原動機付自転車には、原則として二人乗りをしてよい」。",
-      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Về nguyên tắc, xe 原付 được phép chở hai người.",
+      "question_vi": "Nhận định sau đây về phán đoán lái xe an toàn là đúng. Về nguyên tắc, xe 原付 được phép chở thêm một người (đi hai người kể cả người lái).",
       "choices": [
         {
           "id": "true",
@@ -60813,7 +60813,7 @@
         }
       ],
       "correct_answer": false,
-      "explanation_vi": "Nguyên tắc chung với 原付 là không chở hai người, trừ ngoại lệ luật định rất hẹp. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Xe 一般原付 không được chở thêm người; không có ngoại lệ chở người cho loại xe này. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],
@@ -61013,7 +61013,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Xe 原付 thuộc nhóm có giới hạn tốc độ pháp định riêng; vẫn phải giảm tốc khi điều kiện yêu cầu. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
+      "explanation_vi": "Xe 原付 thuộc nhóm có giới hạn tốc độ tối đa theo luật riêng; vẫn phải giảm tốc khi điều kiện yêu cầu. Hãy đọc kỹ tình huống và đối chiếu với quy tắc giao thông Nhật Bản.",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],
@@ -61063,7 +61063,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Xe 原付 thuộc nhóm có giới hạn tốc độ pháp định riêng; vẫn phải giảm tốc khi điều kiện yêu cầu. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
+      "explanation_vi": "Xe 原付 thuộc nhóm có giới hạn tốc độ tối đa theo luật riêng; vẫn phải giảm tốc khi điều kiện yêu cầu. Không chỉ ghi nhớ đáp án; cần hiểu điều kiện áp dụng của quy tắc.",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],
@@ -61113,7 +61113,7 @@
         }
       ],
       "correct_answer": true,
-      "explanation_vi": "Xe 原付 thuộc nhóm có giới hạn tốc độ pháp định riêng; vẫn phải giảm tốc khi điều kiện yêu cầu. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
+      "explanation_vi": "Xe 原付 thuộc nhóm có giới hạn tốc độ tối đa theo luật riêng; vẫn phải giảm tốc khi điều kiện yêu cầu. Khi gặp tình huống thực tế, ưu tiên an toàn và tuân thủ biển báo, tín hiệu cùng quy định hiện hành.",
       "source_ids": [
         "npa-new-gentsuki-2025"
       ],

@@ -10,6 +10,7 @@ import '../user_account_auth.dart';
 import 'supabase_social_service.dart';
 import 'minami_profile_page.dart';
 import 'minami_browser_info.dart';
+import '../widgets/minami_logo_mark.dart';
 
 // ============================================================
 // ĐĂNG NHẬP / ĐĂNG KÝ CỘNG ĐỒNG
@@ -1057,7 +1058,7 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
 
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Cộng đồng học tiếng Nhật'),
+            title: const MinamiAppBarTitle('Cộng đồng học tiếng Nhật'),
             backgroundColor: const Color(0xFF963D43),
             foregroundColor: Colors.white,
           ),

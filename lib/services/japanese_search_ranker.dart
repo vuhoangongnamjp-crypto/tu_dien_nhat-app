@@ -1,3 +1,20 @@
+/// Query fields normalized once and reused for every dictionary record.
+class PreparedJapaneseQuery {
+  const PreparedJapaneseQuery({
+    required this.raw,
+    required this.query,
+    required this.kana,
+    required this.romaji,
+    required this.plain,
+  });
+
+  final String raw;
+  final String query;
+  final String kana;
+  final String romaji;
+  final String plain;
+}
+
 /// Ranking helpers shared by Japanese dictionary search surfaces.
 class JapaneseSearchRanker {
   JapaneseSearchRanker._();
@@ -40,7 +57,7 @@ class JapaneseSearchRanker {
   }
 
   static String kanaToRomaji(String input) {
-    var kana = input.replaceAll('ー', '');
+    var kana = input;
     const pairs = <String, String>{
       'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho',
       'ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo',
@@ -73,6 +90,12 @@ class JapaneseSearchRanker {
             final syllable = pairs[next] ?? '';
             if (syllable.isNotEmpty) out.write(syllable[0]);
           }
+        } else if (char == 'ー') {
+          final current = out.toString();
+          if (current.isNotEmpty) {
+            final last = current[current.length - 1];
+            if ('aiueo'.contains(last)) out.write(last);
+          }
         } else {
           out.write(pairs[char] ?? char);
         }
@@ -96,6 +119,8 @@ class JapaneseSearchRanker {
     copy['tokenLen'] = romaji.length.toString();
     copy['meaningVi'] = meaning;
     copy['meaningViPlain'] = normalizeVietnamese(meaning);
+    copy['meaningLower'] = meaning.toLowerCase();
+    copy['exampleLower'] = example.toLowerCase();
     copy['examplePlain'] = example.isEmpty ? '' : normalizeVietnamese(example);
     return copy;
   }
@@ -103,34 +128,47 @@ class JapaneseSearchRanker {
   /// Exact headword/readings outrank romaji, then prefix, then contains.
   /// Vietnamese primary meanings outrank examples; accent-sensitive matches
   /// receive a bonus over accent-insensitive fallback matches.
-  static int score(Map<String, String> entry, String rawQuery) {
+  static PreparedJapaneseQuery prepareQuery(String rawQuery) {
     final query = rawQuery.trim().toLowerCase();
+    return PreparedJapaneseQuery(
+      raw: rawQuery,
+      query: query,
+      kana: query.replaceAll(' ', ''),
+      romaji: normalizeRomaji(query),
+      plain: normalizeVietnamese(query),
+    );
+  }
+
+  static int score(Map<String, String> entry, String rawQuery) =>
+      scorePrepared(entry, prepareQuery(rawQuery));
+
+  static int scorePrepared(
+    Map<String, String> entry,
+    PreparedJapaneseQuery prepared,
+  ) {
+    final query = prepared.query;
     if (query.isEmpty) return 0;
     final kanji = entry['kanjiNorm'] ?? (entry['kanji'] ?? '').trim().toLowerCase();
     final kana = entry['kanaNorm'] ?? (entry['hiragana'] ?? '').trim().toLowerCase();
     final kanaPlain = kana.replaceAll(' ', '');
-    final qKana = query.replaceAll(' ', '');
     final romaji = entry['romajiNorm'] ?? kanaToRomaji(kana);
-    final qRomaji = normalizeRomaji(query);
-    final meaning = (entry['meaningVi'] ?? entry['meaning'] ?? '').toLowerCase();
+    final meaning = entry['meaningLower'] ??
+        (entry['meaningVi'] ?? entry['meaning'] ?? '').toLowerCase();
     final meaningPlain = entry['meaningViPlain'] ?? normalizeVietnamese(meaning);
-    final qPlain = normalizeVietnamese(query);
-    final example = (entry['example'] ?? '').toLowerCase();
+    final example = entry['exampleLower'] ?? (entry['example'] ?? '').toLowerCase();
     final examplePlain = entry['examplePlain'] ??
         (example.isEmpty ? '' : normalizeVietnamese(example));
 
-    if (query == kanji || query == kana || qKana == kanaPlain) return 1000;
-    if (qRomaji.isNotEmpty && qRomaji == romaji) return 900;
+    if (query == kanji || query == kana || prepared.kana == kanaPlain) return 1000;
+    if (prepared.romaji.isNotEmpty && prepared.romaji == romaji) return 900;
     if (kanji.startsWith(query) || kana.startsWith(query)) return 700;
-    if (qRomaji.length >= 2 && romaji.startsWith(qRomaji)) return 650;
+    if (prepared.romaji.length >= 2 && romaji.startsWith(prepared.romaji)) return 650;
     if (meaning.contains(query)) return 520;
-    if (meaningPlain.contains(qPlain) && qPlain.isNotEmpty) {
-      return meaning.contains(query) ? 520 : 460;
-    }
+    if (prepared.plain.isNotEmpty && meaningPlain.contains(prepared.plain)) return 460;
     if (kanji.contains(query) || kana.contains(query)) return 400;
-    if (qRomaji.length >= 2 && romaji.contains(qRomaji)) return 350;
+    if (prepared.romaji.length >= 2 && romaji.contains(prepared.romaji)) return 350;
     if (example.contains(query)) return 180;
-    if (qPlain.isNotEmpty && examplePlain.contains(qPlain)) return 120;
+    if (prepared.plain.isNotEmpty && examplePlain.contains(prepared.plain)) return 120;
     return 0;
   }
 
@@ -144,8 +182,9 @@ class JapaneseSearchRanker {
     Iterable<Map<String, String>> entries,
     String query,
   ) {
+    final prepared = prepareQuery(query);
     final ranked = entries
-        .map((entry) => (entry: entry, score: score(entry, query)))
+        .map((entry) => (entry: entry, score: scorePrepared(entry, prepared)))
         .where((item) => item.score > 0)
         .toList();
     ranked.sort((a, b) {

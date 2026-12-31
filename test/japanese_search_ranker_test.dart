@@ -65,6 +65,18 @@ void main() {
       JapaneseSearchRanker.score(entry, 'an')));
   });
 
+  test('long vowel mark extends the previous romaji vowel', () {
+    expect(JapaneseSearchRanker.kanaToRomaji('コーヒー'), 'koohii');
+    expect(JapaneseSearchRanker.kanaToRomaji('ラーメン'), 'raamen');
+    expect(JapaneseSearchRanker.kanaToRomaji('スーパー'), 'suupaa');
+  });
+
+  test('prepared query can be reused for scoring', () {
+    final prepared = JapaneseSearchRanker.prepareQuery('taberu');
+    expect(JapaneseSearchRanker.scorePrepared(taberu, prepared), 900);
+    expect(JapaneseSearchRanker.scorePrepared(taberuLong, prepared), 0);
+  });
+
   test('JLPT common level is only a tie-breaker after relevance', () {
     const n5 = <String, String>{
       'level': 'N5', 'kanji': '食べる', 'hiragana': 'たべる', 'meaning': 'ăn',

@@ -154,16 +154,14 @@ void main() {
 
 
   for (final level in [7, 8, 9]) {
-    test('HSK $level advanced band has four MINAMI study groups with 25 words', () async {
+    test('HSK $level advanced band has 20 lessons with 25 vocabulary entries', () async {
       final records = await MinamiChineseHskLoader.loadLevel(level);
-      expect(records, hasLength(4));
-      expect(records.map((e) => e['id']).toSet(), hasLength(4));
+      expect(records, hasLength(20));
+      expect(records.map((e) => e['id']).toSet(), hasLength(20));
       for (final record in records) {
         expect(record['script'], 'Hans');
         expect(record['level'], level);
         expect((record['vocabulary'] as List), hasLength(25));
-        expect((record['grammarNotes'] as List).length, inInclusiveRange(3, 5));
-        expect((record['examples'] as List).length, greaterThanOrEqualTo(2));
         expect((record['exercises'] as List).length, greaterThanOrEqualTo(4));
         expect(record['verified'], isFalse);
         expect(record['needs_review'], isTrue);
@@ -171,38 +169,43 @@ void main() {
     });
   }
 
-
-  test('HSK 7-9 advanced vocabulary and sentence fields are complete and unique', () async {
+  test('HSK 7-9 advanced lessons retain source trace and avoid invented examples', () async {
     final all = <Map<String, dynamic>>[];
     for (final level in [7, 8, 9]) {
       all.addAll(await MinamiChineseHskLoader.loadLevel(level));
     }
-    final newLessons = all.where((lesson) =>
-      ['zh-hsk7-04', 'zh-hsk8-04', 'zh-hsk9-04'].contains(lesson['id']));
-    expect(newLessons, hasLength(3));
+    expect(all, hasLength(60));
+    final added = all.where((lesson) =>
+      (lesson['id'] as String).split('-').last.compareTo('04') > 0);
+    expect(added, hasLength(48));
     final allWords = <String>[];
-    for (final lesson in newLessons) {
+    for (final lesson in added) {
       final vocabulary = lesson['vocabulary'] as List;
       expect(vocabulary, hasLength(25));
       for (final item in vocabulary) {
         expect((item['hanzi'] as String).trim(), isNotEmpty);
         expect((item['pinyin'] as String).trim(), isNotEmpty);
         expect((item['meaningVi'] as String).trim(), isNotEmpty);
-        allWords.add(item['hanzi'] as String);
+        expect(item['referenceEntryId'], isA<int>());
+        expect(item['referencePdfPage'], isA<int>());
+        allWords.add('${item['hanzi']}|${item['pinyin']}');
       }
-      for (final example in lesson['examples'] as List) {
-        expect((example['hanzi'] as String).trim(), isNotEmpty);
-        expect((example['pinyin'] as String).trim(), isNotEmpty);
-        expect((example['meaningVi'] as String).trim(), isNotEmpty);
-      }
-      for (final exercise in lesson['exercises'] as List) {
-        expect((exercise['options'] as List), hasLength(3));
-        expect(exercise['answerIndex'], inInclusiveRange(0, 2));
+      expect(lesson['examples'], isEmpty);
+      expect(lesson['grammarNotes'], isEmpty);
+      final exercises = lesson['exercises'] as List;
+      expect(exercises, hasLength(5));
+      for (var i = 0; i < exercises.length; i++) {
+        final exercise = exercises[i] as Map;
+        final options = exercise['options'] as List;
+        expect(options.length, greaterThanOrEqualTo(3));
+        expect(exercise['answerIndex'], inInclusiveRange(0, options.length - 1));
+        expect(options[exercise['answerIndex']], vocabulary[i]['meaningVi']);
       }
       expect(lesson['verified'], isFalse);
       expect(lesson['needs_review'], isTrue);
     }
-    expect(allWords.toSet(), hasLength(75));
+    expect(allWords, hasLength(1200));
+    expect(allWords.toSet(), hasLength(1200));
   });
 
   test('loader rejects mismatched metadata', () async {

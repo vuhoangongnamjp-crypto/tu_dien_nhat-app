@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../tts_reader.dart';
 import '../data/minami_chinese_hsk_loader.dart';
+import '../widgets/minami_logo_mark.dart';
 
 part 'minami_chinese_hsk_curriculum.dart';
 
@@ -104,16 +105,16 @@ class _MinamiChineseLessonsScreenState
     final progress = lessons.isEmpty ? 0.0 : completedInLevel / lessons.length;
     return Scaffold(
       backgroundColor: const Color(0xFFF6F8FA),
-      appBar: AppBar(title: const Text('Học tiếng Trung'), backgroundColor: _brand, foregroundColor: Colors.white),
+      appBar: AppBar(title: const MinamiAppBarTitle('Học tiếng Trung'), backgroundColor: _brand, foregroundColor: Colors.white),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(elevation: 0, color: Colors.white, child: Padding(
             padding: const EdgeInsets.all(18),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Lộ trình tiếng Trung cơ bản', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              const Text('Lộ trình tiếng Trung HSK 1–9', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
-              const Text('HSK 1–9 · Chữ Hán giản thể · Giải thích tiếng Việt'),
+              const Text('Chữ Hán giản thể · Giải thích tiếng Việt'),
               const SizedBox(height: 14),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (var level = 1; level <= 9; level++)
@@ -124,6 +125,13 @@ class _MinamiChineseLessonsScreenState
                   ),
               ]),
               const SizedBox(height: 14),
+              if (_selectedLevel >= 7) ...[
+                const SizedBox(height: 8),
+                const Text(
+                  'HSK 7–9 là một dải nâng cao chung. MINAMI chia thành 3 chặng học nội bộ, mỗi chặng có 20 bài; nội dung đang tiếp tục được rà soát và bổ sung.',
+                  style: TextStyle(color: Colors.black54, height: 1.4),
+                ),
+              ],
               if (!_curriculumReady)
                 Text('Đang tải nội dung HSK ' + _selectedLevel.toString() + '…'),
               if (_curriculumReady && lessons.isNotEmpty) ...[
@@ -153,7 +161,7 @@ class _MinamiChineseLessonsScreenState
                 onTap: () => _openLesson(lesson),
               )),
           const SizedBox(height: 8),
-          const Text('Bốn bài nền tảng ban đầu được giữ nguyên; tiến độ cũ tiếp tục dùng khóa lưu trữ hiện tại.', style: TextStyle(color: Colors.black54, fontSize: 12)),
+          const Text('Tiến độ học được lưu bằng khóa hiện tại; các bài và kết quả đã lưu trước đây vẫn được giữ nguyên.', style: TextStyle(color: Colors.black54, fontSize: 12)),
         ],
       ),
     );
@@ -230,7 +238,7 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
     return Scaffold(
-      appBar: AppBar(title: Text(lesson.titleVi)),
+      appBar: AppBar(title: MinamiAppBarTitle(lesson.titleVi)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -268,8 +276,10 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                 ),
               ),
             ),
-          const SizedBox(height: 8),
-          const Text('MẪU CÂU', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+          if (lesson.examples.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            const Text('MẪU CÂU', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+          ],
           for (final example in lesson.examples)
             Card(
               elevation: 0,
@@ -294,6 +304,13 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                 ),
               ),
             ),
+          const SizedBox(height: 12),
+          const Text('NGHE & ĐỌC HIỂU', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+          const SizedBox(height: 6),
+          const Text(
+            'Bài nghe và đoạn đọc hiểu sẽ được bổ sung sau khi có nội dung và đáp án được rà soát. Phát âm từng từ hiện có thể nghe bằng nút loa.',
+            style: TextStyle(color: Colors.black54, height: 1.4),
+          ),
           const SizedBox(height: 12),
           const Text('LUYỆN TẬP', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
           const SizedBox(height: 8),

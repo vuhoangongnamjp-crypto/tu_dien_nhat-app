@@ -17,9 +17,11 @@ import 'screens/minami_voice_translate_screen.dart';
 import 'screens/minami_3d_studio_screen.dart';
 import 'cuoc_song_nhat_ban_section.dart';
 import 'tts_reader.dart';
+import 'services/minami_cjk_font.dart';
 import 'social/japanese_social_hub.dart';
 import 'social/minami_profile_page.dart';
 import 'social/supabase_social_service.dart';
+import 'social/minami_browser_info.dart';
 import 'user_account_auth.dart';
 import 'screens/minami_home_shell.dart';
 import 'screens/minami_bjt_lessons_screen.dart';
@@ -133,8 +135,17 @@ void installMinamiErrorHandlers() {
   };
 }
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Register the bundled CJK subset before first paint so Japanese and
+  // Chinese text does not flash as tofu squares on web. Never block the
+  // app on it: after a short timeout, start anyway and let the font
+  // apply when it finishes loading.
+  try {
+    await loadMinamiCjkFont().timeout(const Duration(milliseconds: 2500));
+  } catch (_) {
+    // System/downloaded fallback fonts remain available.
+  }
   // Supabase OAuth redirects back to a clean path URL. Flutter's default
   // hash URL strategy can prevent the web callback from being processed.
   // Keep the app on path URLs so Google login works after returning from
@@ -164,6 +175,20 @@ class JapaneseDictionaryApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF963D43)),
         useMaterial3: true,
+        // Bundled CJK subset first (no tofu flash on web), then system
+        // Japanese/Chinese fonts, then the engine's downloaded fallback
+        // for any glyph outside the subset.
+        fontFamilyFallback: const [
+          'MinamiCJK',
+          'Hiragino Sans',
+          'Yu Gothic',
+          'Meiryo',
+          'PingFang SC',
+          'Microsoft YaHei',
+          'Noto Sans JP',
+          'Noto Sans SC',
+          'sans-serif',
+        ],
       ),
       builder: (context, child) => Column(
         children: [
@@ -216,7 +241,11 @@ class JapaneseDictionaryApp extends StatelessWidget {
           case '/chinese-lessons':
             return MaterialPageRoute(
               settings: settings,
-              builder: (_) => const MinamiChineseLessonsScreen(),
+              builder: (_) => Title(
+                title: 'Học tiếng Trung HSK 1–9 | Nhật Ngữ MINAMI',
+                color: Color(0xFF963D43),
+                child: const MinamiChineseLessonsScreen(),
+              ),
             );
           case '/chinese-reader':
             return MaterialPageRoute(
@@ -271,6 +300,15 @@ class JapaneseDictionaryApp extends StatelessWidget {
               ),
             );
           case '/dictionary':
+            if (q.isNotEmpty) {
+              return MaterialPageRoute(
+                settings: settings,
+                builder: (_) => MinamiDictionaryScreen(
+                  entries: const [],
+                  initialQuery: q,
+                ),
+              );
+            }
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => DictionaryHomeScreen(
@@ -279,6 +317,15 @@ class JapaneseDictionaryApp extends StatelessWidget {
             );
           case '/':
           default:
+            if (q.isNotEmpty) {
+              return MaterialPageRoute(
+                settings: settings,
+                builder: (_) => MinamiDictionaryScreen(
+                  entries: const [],
+                  initialQuery: q,
+                ),
+              );
+            }
             final requestedTab = int.tryParse(query['tab'] ?? '') ?? 0;
             final initialTab = requestedTab.clamp(0, 4);
             return MaterialPageRoute(
@@ -429,6 +476,15 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
 
   Future<void> _continueWithGoogle() async {
     if (_googleLoginLoading) return;
+    if (isMinamiSocialInAppBrowser) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(minamiInAppGoogleLoginGuidance),
+          duration: Duration(seconds: 8),
+        ),
+      );
+      return;
+    }
     setState(() => _googleLoginLoading = true);
     try {
       await SupabaseSocialService.instance.signInWithGoogle();

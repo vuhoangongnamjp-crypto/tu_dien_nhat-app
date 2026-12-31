@@ -124,7 +124,14 @@ class _MinamiChineseLessonsScreenState
                   ),
               ]),
               const SizedBox(height: 14),
-              if (_selectedLevel >= 7) ...[\n                const SizedBox(height: 8),\n                const Text('HSK 7–9 là một dải nâng cao chung. MINAMI chia thành 3 chặng học nội bộ, mỗi chặng có 20 bài; nội dung đang tiếp tục được rà soát và bổ sung.', style: TextStyle(color: Colors.black54, height: 1.4)),\n              ],\n              if (!_curriculumReady)
+              if (_selectedLevel >= 7) ...[
+                const SizedBox(height: 8),
+                const Text(
+                  'HSK 7–9 là một dải nâng cao chung. MINAMI chia thành 3 chặng học nội bộ, mỗi chặng có 20 bài; nội dung đang tiếp tục được rà soát và bổ sung.',
+                  style: TextStyle(color: Colors.black54, height: 1.4),
+                ),
+              ],
+              if (!_curriculumReady)
                 Text('Đang tải nội dung HSK ' + _selectedLevel.toString() + '…'),
               if (_curriculumReady && lessons.isNotEmpty) ...[
                 LinearProgressIndicator(value: progress, minHeight: 8),
@@ -294,6 +301,21 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                 ),
               ),
             ),
+          if (lesson.examples.isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(top: 6),
+              child: Text(
+                'Ví dụ câu đang được biên tập và đối chiếu nguồn trước khi phát hành.',
+                style: TextStyle(color: Colors.black54),
+              ),
+            ),
+          const SizedBox(height: 12),
+          const Text('NGHE & ĐỌC HIỂU', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+          const SizedBox(height: 6),
+          const Text(
+            'Bài nghe và đoạn đọc hiểu sẽ được bổ sung sau khi có nội dung và đáp án được rà soát. Phát âm từng từ hiện có thể nghe bằng nút loa.',
+            style: TextStyle(color: Colors.black54, height: 1.4),
+          ),
           const SizedBox(height: 12),
           const Text('LUYỆN TẬP', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
           const SizedBox(height: 8),

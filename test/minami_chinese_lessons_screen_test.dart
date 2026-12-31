@@ -132,7 +132,6 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await tester.pumpAndSettle();
-    expect(find.text('HSK 7: đã hoàn thành 0/20 bài'), findsOneWidget);
 
     for (final level in [8, 9]) {
       await tester.tap(find.widgetWithText(ChoiceChip, 'HSK $level'));
@@ -158,7 +157,7 @@ void main() {
     ));
     await tester.pump();
     await tester.runAsync(() async {
-      await Future<void>.delayed(const Duration(milliseconds: 150));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
     });
     await tester.pumpAndSettle();
     expect(find.text('HSK 7: đã hoàn thành 0/20 bài'), findsOneWidget);

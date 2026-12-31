@@ -347,6 +347,14 @@ class WorldEngine {
     player.position = next;
   }
 
+  /// Door within action-button distance, if any.
+  Door? nearbyDoor({double range = 110}) {
+    for (final door in scene.doors) {
+      if (door.zone.center.distanceTo(player.position) <= range) return door;
+    }
+    return null;
+  }
+
   /// NPC within talking distance, if any.
   SceneNpc? nearbyNpc({double range = 120}) {
     for (final npc in scene.npcs) {
@@ -379,5 +387,43 @@ Vec cameraOffset({
   return Vec(
     clampAxis(player.x, sceneWidth, viewWidth),
     clampAxis(player.y, sceneHeight, viewHeight),
+  );
+}
+
+/// Third-person camera: player anchored lower-centre (behind/above feel),
+/// so more of the street ahead is visible like the reference screenshot.
+Vec thirdPersonCameraOffset({
+  required Vec player,
+  required double sceneWidth,
+  required double sceneHeight,
+  required double viewWidth,
+  required double viewHeight,
+  double anchorX = 0.5,
+  double anchorY = 0.68,
+}) {
+  double clampAxis(double pos, double scene, double view, double anchor) {
+    if (scene <= view) return (scene - view) / 2;
+    return (pos - view * anchor).clamp(0, scene - view);
+  }
+
+  return Vec(
+    clampAxis(player.x, sceneWidth, viewWidth, anchorX),
+    clampAxis(player.y, sceneHeight, viewHeight, anchorY),
+  );
+}
+
+/// Depth scale: characters lower in the scene (closer to camera) are bigger.
+double depthScale(double y, double sceneHeight) {
+  if (sceneHeight <= 0) return 1;
+  final t = (y / sceneHeight).clamp(0.0, 1.0);
+  return 0.72 + 0.5 * t;
+}
+
+/// Project a world point into minimap coordinates (0..width, 0..height).
+Vec minimapPoint(
+    Vec p, double sceneWidth, double sceneHeight, double width, double height) {
+  return Vec(
+    (p.x / sceneWidth).clamp(0.0, 1.0) * width,
+    (p.y / sceneHeight).clamp(0.0, 1.0) * height,
   );
 }

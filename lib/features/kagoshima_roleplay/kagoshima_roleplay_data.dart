@@ -89,8 +89,10 @@ class RoleplayCharacter {
   final List<DialogueStep> steps;
   final String doneVi;
 
-  int get maxPoints =>
-      steps.fold(0, (sum, s) => sum + s.choices.map((c) => c.points).reduce((a, b) => a > b ? a : b));
+  int get maxPoints => steps.fold(
+      0,
+      (sum, s) =>
+          sum + s.choices.map((c) => c.points).reduce((a, b) => a > b ? a : b));
 }
 
 /// A playable city in the roleplay world. Future cities plug in by adding
@@ -220,7 +222,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'sumimasen, onigiri wa doko desu ka?',
             vi: 'Xin lỗi, onigiri ở đâu ạ?',
             points: 10,
-            feedbackVi: 'Rất lịch sự! Mở đầu bằng すみません khi hỏi nhân viên là chuẩn.',
+            feedbackVi:
+                'Rất lịch sự! Mở đầu bằng すみません khi hỏi nhân viên là chuẩn.',
             keywords: ['おにぎりはどこ', 'おにぎり'],
           ),
           ReplyChoice(
@@ -228,7 +231,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'onigiri, doko?',
             vi: 'Onigiri đâu?',
             points: 5,
-            feedbackVi: 'Hiểu được nhưng hơi cụt. Thêm すみません và ですか sẽ lịch sự hơn.',
+            feedbackVi:
+                'Hiểu được nhưng hơi cụt. Thêm すみません và ですか sẽ lịch sự hơn.',
             keywords: ['おにぎりどこ'],
           ),
           ReplyChoice(
@@ -236,7 +240,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'onigiri o kudasai, ima sugu!',
             vi: 'Cho tôi onigiri, ngay lập tức!',
             points: 0,
-            feedbackVi: '今すぐ (ngay lập tức) nghe như ra lệnh, dễ làm nhân viên khó xử.',
+            feedbackVi:
+                '今すぐ (ngay lập tức) nghe như ra lệnh, dễ làm nhân viên khó xử.',
             keywords: ['今すぐ'],
           ),
         ],
@@ -259,7 +264,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'un, atatamete.',
             vi: 'Ừ, hâm đi.',
             points: 5,
-            feedbackVi: 'うん chỉ dùng với bạn bè thân. Với nhân viên nên nói はい.',
+            feedbackVi:
+                'うん chỉ dùng với bạn bè thân. Với nhân viên nên nói はい.',
             keywords: ['うん'],
           ),
           ReplyChoice(
@@ -267,7 +273,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'iranai.',
             vi: 'Không cần.',
             points: 0,
-            feedbackVi: 'いらない nói trống không nghe cộc. Hãy nói 大丈夫です (không sao ạ).',
+            feedbackVi:
+                'いらない nói trống không nghe cộc. Hãy nói 大丈夫です (không sao ạ).',
             keywords: ['いらない'],
           ),
         ],
@@ -290,7 +297,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'fukuro, choudai.',
             vi: 'Cho cái túi.',
             points: 5,
-            feedbackVi: 'ちょうだい là cách nói trẻ con/bạn bè. Người lớn dùng ください.',
+            feedbackVi:
+                'ちょうだい là cách nói trẻ con/bạn bè. Người lớn dùng ください.',
             keywords: ['ちょうだい'],
           ),
           ReplyChoice(
@@ -348,7 +356,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
       ),
       DialogueStep(
         npcJa: 'ご注文はお決まりですか？おすすめは黒豚ラーメンです。',
-        npcReading: 'gochuumon wa okimari desu ka? osusume wa kurobuta raamen desu.',
+        npcReading:
+            'gochuumon wa okimari desu ka? osusume wa kurobuta raamen desu.',
         npcVi: 'Bạn đã quyết định món chưa? Món gợi ý là ramen thịt heo đen.',
         choices: [
           ReplyChoice(
@@ -395,7 +404,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'maa maa.',
             vi: 'Tạm tạm.',
             points: 5,
-            feedbackVi: 'まあまあ nghe không hào hứng. Khen một câu sẽ thân thiện hơn.',
+            feedbackVi:
+                'まあまあ nghe không hào hứng. Khen một câu sẽ thân thiện hơn.',
             keywords: ['まあまあ'],
           ),
           ReplyChoice(
@@ -427,7 +437,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: '桜島へ行きたいんですが、フェリー乗り場はどこですか？',
-            reading: 'sakurajima e ikitai n desu ga, ferii noriba wa doko desu ka?',
+            reading:
+                'sakurajima e ikitai n desu ga, ferii noriba wa doko desu ka?',
             vi: 'Tôi muốn đi Sakurajima, bến phà ở đâu ạ?',
             points: 10,
             feedbackVi: '〜たいんですが là cách mở lời nhờ giúp đỡ rất tự nhiên.',
@@ -453,7 +464,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
       ),
       DialogueStep(
         npcJa: 'フェリー乗り場は市電で水族館口まで行ってください。',
-        npcReading: 'ferii noriba wa shiden de suizokukanguchi made itte kudasai.',
+        npcReading:
+            'ferii noriba wa shiden de suizokukanguchi made itte kudasai.',
         npcVi: 'Bến phà thì đi tàu điện thành phố đến ga Suizokukanguchi ạ.',
         choices: [
           ReplyChoice(
@@ -484,7 +496,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
       ),
       DialogueStep(
         npcJa: '市電は一回170円です。ICカードはお持ちですか？',
-        npcReading: 'shiden wa ikkai hyaku nanajuu en desu. IC kaado wa omochi desu ka?',
+        npcReading:
+            'shiden wa ikkai hyaku nanajuu en desu. IC kaado wa omochi desu ka?',
         npcVi: 'Tàu điện 170 yên một lượt ạ. Bạn có thẻ IC không?',
         choices: [
           ReplyChoice(
@@ -532,7 +545,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: '鹿児島に引っ越してきたので、住所の登録をお願いしたいです。',
-            reading: 'kagoshima ni hikkoshite kita node, juusho no touroku o onegai shitai desu.',
+            reading:
+                'kagoshima ni hikkoshite kita node, juusho no touroku o onegai shitai desu.',
             vi: 'Tôi vừa chuyển đến Kagoshima nên muốn đăng ký địa chỉ ạ.',
             points: 10,
             feedbackVi: 'Nêu lý do + お願いしたいです, rất lịch sự và rõ ràng.',
@@ -589,12 +603,15 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
       ),
       DialogueStep(
         npcJa: '登録が完了しました。国民健康保険の手続きも必要です。',
-        npcReading: 'touroku ga kanryou shimashita. kokumin kenkou hoken no tetsuzuki mo hitsuyou desu.',
-        npcVi: 'Đăng ký đã hoàn tất. Bạn cũng cần làm thủ tục bảo hiểm y tế quốc dân ạ.',
+        npcReading:
+            'touroku ga kanryou shimashita. kokumin kenkou hoken no tetsuzuki mo hitsuyou desu.',
+        npcVi:
+            'Đăng ký đã hoàn tất. Bạn cũng cần làm thủ tục bảo hiểm y tế quốc dân ạ.',
         choices: [
           ReplyChoice(
             ja: 'ありがとうございます。保険の窓口はどちらですか？',
-            reading: 'arigatou gozaimasu. hoken no madoguchi wa dochira desu ka?',
+            reading:
+                'arigatou gozaimasu. hoken no madoguchi wa dochira desu ka?',
             vi: 'Cảm ơn bạn. Quầy bảo hiểm ở phía nào ạ?',
             points: 10,
             feedbackVi: 'Hỏi 窓口 (quầy) rất đúng ngữ cảnh cơ quan.',
@@ -632,7 +649,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
     steps: [
       DialogueStep(
         npcJa: 'あら、こんにちは。日本語が上手ですね。どこから来たの？',
-        npcReading: 'ara, konnichiwa. nihongo ga jouzu desu ne. doko kara kita no?',
+        npcReading:
+            'ara, konnichiwa. nihongo ga jouzu desu ne. doko kara kita no?',
         npcVi: 'Ồ, chào cháu. Tiếng Nhật giỏi nhỉ. Cháu từ đâu đến vậy?',
         choices: [
           ReplyChoice(
@@ -640,7 +658,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'arigatou gozaimasu. betonamu kara kimashita.',
             vi: 'Cảm ơn bà ạ. Cháu đến từ Việt Nam.',
             points: 10,
-            feedbackVi: 'Cảm ơn lời khen rồi giới thiệu quê hương, rất thân thiện.',
+            feedbackVi:
+                'Cảm ơn lời khen rồi giới thiệu quê hương, rất thân thiện.',
             keywords: ['ベトナムから来ました', 'ありがとう'],
           ),
           ReplyChoice(
@@ -656,7 +675,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'himitsu desu.',
             vi: 'Bí mật ạ.',
             points: 0,
-            feedbackVi: 'Bà cụ hỏi thăm thân thiện mà trả lời bí mật thì hơi lạnh lùng.',
+            feedbackVi:
+                'Bà cụ hỏi thăm thân thiện mà trả lời bí mật thì hơi lạnh lùng.',
             keywords: ['秘密'],
           ),
         ],
@@ -668,7 +688,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: 'とても綺麗で、人が優しいです。桜島も見ました。',
-            reading: 'totemo kirei de, hito ga yasashii desu. sakurajima mo mimashita.',
+            reading:
+                'totemo kirei de, hito ga yasashii desu. sakurajima mo mimashita.',
             vi: 'Rất đẹp và mọi người hiền ạ. Cháu đã xem Sakurajima rồi.',
             points: 10,
             feedbackVi: 'Khen thành phố của bà, bà sẽ rất vui.',
@@ -727,38 +748,164 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
   ),
 ];
 
-/// Normalizes Japanese text for speech fuzzy matching: removes spaces,
-/// punctuation and long-vowel marks that recognizers often drop.
+/// Normalizes Japanese text for tolerant speech matching: katakana ->
+/// hiragana, common kanji/kana variants, dropped long vowels, small kana,
+/// spaces and punctuation that recognizers often change.
 String normalizeJapaneseSpeech(String input) {
-  return input
-      .replaceAll(RegExp(r'[\s、。！？!?・…「」『』（）()ー〜~]'), '')
-      .toLowerCase();
+  var out = input.toLowerCase();
+  const variants = {
+    '下さい': 'ください',
+    '有難う': 'ありがとう',
+    '有り難う': 'ありがとう',
+    '要りません': 'いりません',
+    '要らない': 'いらない',
+    '御座います': 'ございます',
+    '宜しく': 'よろしく',
+    '御願い': 'おねがい',
+    'お願い': 'おねがい',
+    '下さいませ': 'ください',
+    '出来ます': 'できます',
+    '分かりません': 'わかりません',
+    '解りません': 'わかりません',
+    '行きたい': 'いきたい',
+    '行きます': 'いきます',
+    '買います': 'かいます',
+    '買って': 'かって',
+    '教えて': 'おしえて',
+    '教え': 'おしえ',
+    '大丈夫': 'だいじょうぶ',
+    '結構': 'けっこう',
+    '少し': 'すこし',
+    '私': 'わたし',
+    '僕': 'ぼく',
+    '円': 'えん',
+    '駅': 'えき',
+    '店': 'みせ',
+    'ー': '',
+    '〜': '',
+    '~': '',
+    'ぁ': 'あ',
+    'ぃ': 'い',
+    'ぅ': 'う',
+    'ぇ': 'え',
+    'ぉ': 'お',
+    'ゃ': 'や',
+    'ゅ': 'ゆ',
+    'ょ': 'よ',
+    'っ': 'つ',
+    'を': 'お',
+    'づ': 'ず',
+    'ぢ': 'じ',
+  };
+  variants.forEach((k, v) => out = out.replaceAll(k, v));
+  final buf = StringBuffer();
+  for (final rune in out.runes) {
+    // Katakana -> hiragana
+    if (rune >= 0x30A1 && rune <= 0x30F6) {
+      buf.writeCharCode(rune - 0x60);
+    } else {
+      buf.writeCharCode(rune);
+    }
+  }
+  return buf.toString().replaceAll(RegExp(r'[\s、。！？!?・…「」『』（）()\-]'), '');
+}
+
+int _editDistance(String a, String b) {
+  final dp = List.generate(a.length + 1, (i) => List.filled(b.length + 1, 0));
+  for (var i = 0; i <= a.length; i++) dp[i][0] = i;
+  for (var j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (var i = 1; i <= a.length; i++) {
+    for (var j = 1; j <= b.length; j++) {
+      final cost = a[i - 1] == b[j - 1] ? 0 : 1;
+      var best = dp[i - 1][j] + 1;
+      if (dp[i][j - 1] + 1 < best) best = dp[i][j - 1] + 1;
+      if (dp[i - 1][j - 1] + cost < best) best = dp[i - 1][j - 1] + cost;
+      dp[i][j] = best;
+    }
+  }
+  return dp[a.length][b.length];
+}
+
+/// True when [needle] appears in [haystack] allowing small mishearings:
+/// exact substring, or a window with edit distance <= 1 (len>=4) / <=2 (len>=8).
+bool _fuzzyContains(String haystack, String needle) {
+  if (needle.isEmpty) return false;
+  if (haystack.contains(needle)) return true;
+  if (needle.length < 4) return false;
+  final allowed = needle.length >= 8 ? 2 : 1;
+  for (var len = needle.length - allowed;
+      len <= needle.length + allowed;
+      len++) {
+    if (len <= 0) continue;
+    for (var i = 0; i + len <= haystack.length; i++) {
+      if (_editDistance(haystack.substring(i, i + len), needle) <= allowed) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+double _bigramOverlap(String a, String b) {
+  if (a.length < 2 || b.length < 2) return 0;
+  final gramsA = {
+    for (var i = 0; i + 2 <= a.length; i++) a.substring(i, i + 2)
+  };
+  final gramsB = {
+    for (var i = 0; i + 2 <= b.length; i++) b.substring(i, i + 2)
+  };
+  final hit = gramsA.intersection(gramsB).length;
+  return hit / gramsB.length;
 }
 
 /// Returns the choice index whose keywords best match recognized speech,
-/// or -1 when nothing matches confidently.
+/// tolerant of mishearings, or -1 when nothing matches confidently.
 int matchSpokenReply(String recognized, List<ReplyChoice> choices) {
   final spoken = normalizeJapaneseSpeech(recognized);
   if (spoken.isEmpty) return -1;
   var bestIndex = -1;
-  var bestScore = 0;
+  var bestScore = 0.0;
   for (var i = 0; i < choices.length; i++) {
-    var score = 0;
+    var score = 0.0;
     for (final keyword in choices[i].keywords) {
       final key = normalizeJapaneseSpeech(keyword);
-      if (key.isNotEmpty && spoken.contains(key)) {
-        score += key.length;
+      if (key.isEmpty) continue;
+      if (spoken.contains(key)) {
+        score += key.length * 2;
+      } else if (_fuzzyContains(spoken, key)) {
+        score += key.length * 1.4;
       }
     }
-    // Also accept a strong overlap with the full sentence.
     final full = normalizeJapaneseSpeech(choices[i].ja);
-    if (full.isNotEmpty && spoken.contains(full)) score += full.length;
+    if (full.isNotEmpty && spoken.contains(full)) score += full.length * 2;
+    score += _bigramOverlap(spoken, full) * 6;
+    // Polite markers heard clearly should favour the polite sentence even
+    // when the casual core phrase is contained inside it.
+    for (final marker in [
+      'すみません',
+      'ですか',
+      'ください',
+      'ございます',
+      'お願い'.replaceAll('お願い', 'おねがい')
+    ]) {
+      if (spoken.contains(marker) && full.contains(marker)) score += 8;
+    }
     if (score > bestScore) {
       bestScore = score;
       bestIndex = i;
     }
   }
-  return bestScore >= 2 ? bestIndex : -1;
+  return bestScore >= 3 ? bestIndex : -1;
+}
+
+/// Pick the recognizer alternative that best matches an expected answer.
+int matchSpokenAlternatives(
+    List<String> alternatives, List<ReplyChoice> choices) {
+  for (final alt in alternatives) {
+    final index = matchSpokenReply(alt, choices);
+    if (index >= 0) return index;
+  }
+  return -1;
 }
 
 /// Star rating for a finished quest: 3 stars at >=90% of max points.

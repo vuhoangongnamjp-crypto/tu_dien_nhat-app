@@ -1,0 +1,313 @@
+/// Walkable world logic for the Kagoshima roleplay game.
+///
+/// Pure Dart: player movement, collision, doors between the street and
+/// building interiors, and NPC proximity. The screen renders this state
+/// and feeds it joystick / keyboard / tap-to-move input each frame.
+library;
+
+import 'dart:math' as math;
+
+class Vec {
+  const Vec(this.x, this.y);
+  final double x;
+  final double y;
+
+  Vec operator +(Vec o) => Vec(x + o.x, y + o.y);
+  Vec operator -(Vec o) => Vec(x - o.x, y - o.y);
+  Vec scale(double s) => Vec(x * s, y * s);
+  double get length => math.sqrt(x * x + y * y);
+  Vec get normalized {
+    final l = length;
+    return l == 0 ? const Vec(0, 0) : Vec(x / l, y / l);
+  }
+
+  double distanceTo(Vec o) => (this - o).length;
+}
+
+class WorldRect {
+  const WorldRect(this.left, this.top, this.width, this.height);
+  final double left;
+  final double top;
+  final double width;
+  final double height;
+  double get right => left + width;
+  double get bottom => top + height;
+  Vec get center => Vec(left + width / 2, top + height / 2);
+
+  bool contains(Vec p, {double margin = 0}) =>
+      p.x >= left - margin &&
+      p.x <= right + margin &&
+      p.y >= top - margin &&
+      p.y <= bottom + margin;
+
+  /// Circle-vs-rect overlap for the player body.
+  bool overlapsCircle(Vec center, double radius) {
+    final cx = center.x.clamp(left, right);
+    final cy = center.y.clamp(top, bottom);
+    final dx = center.x - cx;
+    final dy = center.y - cy;
+    return dx * dx + dy * dy < radius * radius;
+  }
+}
+
+class Door {
+  const Door({
+    required this.zone,
+    required this.toSceneId,
+    required this.spawn,
+    required this.labelVi,
+  });
+
+  /// Walk into this zone to travel.
+  final WorldRect zone;
+  final String toSceneId;
+
+  /// Where the player appears in the destination scene.
+  final Vec spawn;
+  final String labelVi;
+}
+
+class SceneNpc {
+  const SceneNpc({required this.characterId, required this.position});
+  final String characterId;
+  final Vec position;
+}
+
+class WorldScene {
+  const WorldScene({
+    required this.id,
+    required this.nameVi,
+    required this.width,
+    required this.height,
+    required this.obstacles,
+    required this.doors,
+    required this.npcs,
+    this.isInterior = false,
+  });
+
+  final String id;
+  final String nameVi;
+  final double width;
+  final double height;
+  final List<WorldRect> obstacles;
+  final List<Door> doors;
+  final List<SceneNpc> npcs;
+  final bool isInterior;
+}
+
+/// Street buildings: id, rect. Doors sit on the front (bottom) edge.
+const Map<String, WorldRect> streetBuildings = {
+  'station': WorldRect(60, 120, 240, 210),
+  'tenmonkan': WorldRect(400, 90, 230, 240),
+  'combini': WorldRect(720, 150, 250, 180),
+  'ramen': WorldRect(1060, 110, 220, 220),
+  'shiyakusho': WorldRect(1360, 90, 240, 240),
+};
+
+Vec streetDoorSpawn(String locationId) {
+  final b = streetBuildings[locationId]!;
+  return Vec(b.center.x, b.bottom + 70);
+}
+
+WorldScene buildStreetScene() {
+  return WorldScene(
+    id: 'street',
+    nameVi: 'Phố Kagoshima',
+    width: 1680,
+    height: 760,
+    obstacles: streetBuildings.values.toList(),
+    doors: [
+      for (final entry in streetBuildings.entries)
+        Door(
+          zone: WorldRect(
+            entry.value.center.x - 42,
+            entry.value.bottom - 6,
+            84,
+            52,
+          ),
+          toSceneId: entry.key,
+          spawn: const Vec(450, 520),
+          labelVi: 'Vào trong',
+        ),
+    ],
+    npcs: const [],
+  );
+}
+
+/// Interior layout per location. Combini is the fullest (shelves + counter);
+/// others share a themed room with counter/desk obstacles so every
+/// building is enterable and walkable.
+WorldScene buildInteriorScene(String locationId, String nameVi) {
+  final obstacles = switch (locationId) {
+    'combini' => const [
+        WorldRect(90, 150, 300, 46), // shelf row
+        WorldRect(90, 270, 300, 46),
+        WorldRect(90, 390, 300, 46),
+        WorldRect(520, 120, 300, 70), // counter
+        WorldRect(700, 300, 120, 46), // drink fridge
+      ],
+    'ramen' => const [
+        WorldRect(180, 130, 540, 64), // counter
+        WorldRect(140, 330, 120, 80),
+        WorldRect(640, 330, 120, 80),
+      ],
+    'station' => const [
+        WorldRect(120, 210, 660, 40), // ticket gates
+        WorldRect(620, 90, 200, 64), // ticket counter
+      ],
+    'shiyakusho' => const [
+        WorldRect(200, 150, 500, 64), // service desk
+        WorldRect(140, 360, 110, 60),
+        WorldRect(650, 360, 110, 60),
+      ],
+    _ => const [
+        WorldRect(110, 160, 220, 60),
+        WorldRect(570, 160, 220, 60),
+        WorldRect(340, 330, 220, 60),
+      ],
+  };
+  final npcPos = switch (locationId) {
+    'combini' => const Vec(670, 96),
+    'ramen' => const Vec(450, 106),
+    'station' => const Vec(720, 66),
+    'shiyakusho' => const Vec(450, 126),
+    _ => const Vec(450, 120),
+  };
+  return WorldScene(
+    id: locationId,
+    nameVi: nameVi,
+    width: 900,
+    height: 600,
+    obstacles: obstacles,
+    isInterior: true,
+    doors: [
+      Door(
+        zone: const WorldRect(408, 556, 84, 44),
+        toSceneId: 'street',
+        spawn: streetDoorSpawn(locationId),
+        labelVi: 'Ra phố',
+      ),
+    ],
+    npcs: [SceneNpc(characterId: locationId, position: npcPos)],
+  );
+}
+
+class PlayerState {
+  PlayerState({required this.sceneId, required this.position});
+
+  String sceneId;
+  Vec position;
+
+  /// -1 facing left, 1 facing right.
+  int facing = 1;
+  bool moving = false;
+
+  /// Walk-cycle phase in radians; advances while moving.
+  double walkPhase = 0;
+
+  static const double radius = 16;
+  static const double speed = 230; // world units / second
+}
+
+class WorldEngine {
+  WorldEngine({required this.scenes})
+      : player = PlayerState(
+          sceneId: 'street',
+          position: streetDoorSpawn('tenmonkan'),
+        );
+
+  final Map<String, WorldScene> scenes;
+  final PlayerState player;
+
+  /// Tap-to-move destination in current scene, if any.
+  Vec? moveTarget;
+
+  WorldScene get scene => scenes[player.sceneId]!;
+
+  /// Advance one frame. [input] is joystick/keyboard direction (-1..1).
+  /// Returns a door the player just walked through, if any.
+  Door? update(double dtSeconds, Vec input) {
+    var dir = input;
+    if (dir.length < 0.08 && moveTarget != null) {
+      final to = moveTarget! - player.position;
+      if (to.length < 8) {
+        moveTarget = null;
+      } else {
+        dir = to.normalized;
+      }
+    } else if (dir.length >= 0.08) {
+      moveTarget = null;
+    }
+    if (dir.length > 1) dir = dir.normalized;
+
+    player.moving = dir.length >= 0.08;
+    if (!player.moving) return null;
+    if (dir.x.abs() > 0.1) player.facing = dir.x > 0 ? 1 : -1;
+    player.walkPhase += dtSeconds * 11;
+
+    final step = dir.scale(PlayerState.speed * dtSeconds);
+    // Axis-separated movement gives wall sliding.
+    _tryMove(Vec(step.x, 0));
+    _tryMove(Vec(0, step.y));
+
+    for (final door in scene.doors) {
+      if (door.zone.contains(player.position)) {
+        player.sceneId = door.toSceneId;
+        player.position = door.spawn;
+        moveTarget = null;
+        return door;
+      }
+    }
+    return null;
+  }
+
+  void _tryMove(Vec delta) {
+    if (delta.x == 0 && delta.y == 0) return;
+    final next = player.position + delta;
+    final r = PlayerState.radius;
+    if (next.x < r + 6 ||
+        next.x > scene.width - r - 6 ||
+        next.y < r + 40 ||
+        next.y > scene.height - r - 6) {
+      return;
+    }
+    for (final obstacle in scene.obstacles) {
+      if (obstacle.overlapsCircle(next, r)) return;
+    }
+    player.position = next;
+  }
+
+  /// NPC within talking distance, if any.
+  SceneNpc? nearbyNpc({double range = 120}) {
+    for (final npc in scene.npcs) {
+      if (npc.position.distanceTo(player.position) <= range) return npc;
+    }
+    return null;
+  }
+
+  void teleport(String sceneId, Vec position) {
+    player.sceneId = sceneId;
+    player.position = position;
+    moveTarget = null;
+  }
+}
+
+/// Camera offset keeping the player centred, clamped to scene bounds.
+/// Returns top-left of the visible world window.
+Vec cameraOffset({
+  required Vec player,
+  required double sceneWidth,
+  required double sceneHeight,
+  required double viewWidth,
+  required double viewHeight,
+}) {
+  double clampAxis(double playerPos, double scene, double view) {
+    if (scene <= view) return (scene - view) / 2;
+    return (playerPos - view / 2).clamp(0, scene - view);
+  }
+
+  return Vec(
+    clampAxis(player.x, sceneWidth, viewWidth),
+    clampAxis(player.y, sceneHeight, viewHeight),
+  );
+}

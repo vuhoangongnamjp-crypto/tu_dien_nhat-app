@@ -149,7 +149,8 @@ def main():
     provenance = read_json(ASSETS / "hsk7_9_provenance.json")
     advanced_ids = set()
     advanced_entries = set()
-    advanced_source_ids = set()\n    advanced_reference_ids = set()
+    advanced_source_ids = set()
+    advanced_reference_ids = set()
     provenance_by_id = {lesson["id"]: lesson for lesson in provenance.get("lessons", [])}
     for level in range(7, 10):
         data = read_json(ASSETS / f"hsk{level}.json")

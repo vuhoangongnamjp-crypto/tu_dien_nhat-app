@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/minami_translation_service.dart';
 import '../tts_reader.dart';
 import 'minami_voice_translate_screen.dart';
+import '../widgets/minami_logo_mark.dart';
 
 class MinamiChineseDictionaryScreen extends StatefulWidget {
   final String initialQuery;
@@ -613,7 +614,7 @@ class _MinamiChineseDictionaryScreenState
                 onPressed: () => Navigator.of(context).maybePop(),
               )
             : null,
-        title: const Text('Từ điển Trung – Việt'),
+        title: const MinamiAppBarTitle('Từ điển Trung – Việt'),
         backgroundColor: _brand,
         foregroundColor: Colors.white,
       ),
@@ -677,7 +678,7 @@ class _MinamiChineseDictionaryScreenState
                   onPressed: () => Navigator.of(context).maybePop(),
                 )
               : null,
-          title: const Text('Từ điển Trung – Việt'),
+          title: const MinamiAppBarTitle('Từ điển Trung – Việt'),
           backgroundColor: _brand,
           foregroundColor: Colors.white,
           actions: [

@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../tts_reader.dart';
 import '../data/minami_chinese_hsk_loader.dart';
+import '../widgets/minami_logo_mark.dart';
 
 part 'minami_chinese_hsk_curriculum.dart';
 
@@ -104,7 +105,7 @@ class _MinamiChineseLessonsScreenState
     final progress = lessons.isEmpty ? 0.0 : completedInLevel / lessons.length;
     return Scaffold(
       backgroundColor: const Color(0xFFF6F8FA),
-      appBar: AppBar(title: const Text('Học tiếng Trung'), backgroundColor: _brand, foregroundColor: Colors.white),
+      appBar: AppBar(title: const MinamiAppBarTitle('Học tiếng Trung'), backgroundColor: _brand, foregroundColor: Colors.white),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -237,7 +238,7 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
     return Scaffold(
-      appBar: AppBar(title: Text(lesson.titleVi)),
+      appBar: AppBar(title: MinamiAppBarTitle(lesson.titleVi)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -275,8 +276,10 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                 ),
               ),
             ),
-          const SizedBox(height: 8),
-          const Text('MẪU CÂU', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+          if (lesson.examples.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            const Text('MẪU CÂU', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+          ],
           for (final example in lesson.examples)
             Card(
               elevation: 0,
@@ -299,14 +302,6 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                     ),
                   ],
                 ),
-              ),
-            ),
-          if (lesson.examples.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(top: 6),
-              child: Text(
-                'Ví dụ câu đang được biên tập và đối chiếu nguồn trước khi phát hành.',
-                style: TextStyle(color: Colors.black54),
               ),
             ),
           const SizedBox(height: 12),

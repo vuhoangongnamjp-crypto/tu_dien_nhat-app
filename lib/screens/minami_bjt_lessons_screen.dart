@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../widgets/minami_logo_mark.dart';
+
 const String _bjtProgressKey = 'minami_bjt_lessons_completed_v1';
 
 class MinamiBjtLessonsScreen extends StatefulWidget {
@@ -64,7 +66,7 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
       appBar: AppBar(
-        title: const Text('BJT · Tiếng Nhật thương mại', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const MinamiAppBarTitle('BJT · Tiếng Nhật thương mại', style: TextStyle(fontWeight: FontWeight.w800)),
         backgroundColor: const Color(0xFFFAF8F6),
         surfaceTintColor: Colors.transparent,
       ),

@@ -7,6 +7,7 @@ import '../cuoc_song_nhat_ban_section.dart';
 import '../social/japanese_social_hub.dart';
 import '../social/minami_profile_page.dart';
 import '../social/supabase_social_service.dart';
+import '../social/minami_browser_info.dart';
 import '../tts_reader.dart';
 import 'dokkai_screen.dart';
 import 'minami_chinese_dictionary_screen.dart';
@@ -16,6 +17,7 @@ import 'minami_voice_translate_screen.dart';
 import 'minami_3d_studio_screen.dart';
 import 'minami_section_navigation.dart';
 import '../features/driving_license/driving_license_screens.dart';
+import '../widgets/minami_logo_mark.dart';
 
 /// New, additive MINAMI information architecture. Existing feature screens
 /// remain intact and are opened through their established widgets/routes.
@@ -110,6 +112,15 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
 
   Future<void> _continueWithGoogle() async {
     if (_googleLoginLoading) return;
+    if (isMinamiSocialInAppBrowser) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(minamiInAppGoogleLoginGuidance),
+          duration: Duration(seconds: 8),
+        ),
+      );
+      return;
+    }
     final social = SupabaseSocialService.instance;
     if (social.isLoggedIn) {
       _open(const MinamiProfilePage());
@@ -421,7 +432,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
       appBar: AppBar(
-        title: Text(titles[_selectedIndex], style: const TextStyle(fontWeight: FontWeight.w800)),
+        title: MinamiAppBarTitle(titles[_selectedIndex], style: const TextStyle(fontWeight: FontWeight.w800)),
         backgroundColor: const Color(0xFFFAF8F6),
         surfaceTintColor: Colors.transparent,
         actions: [

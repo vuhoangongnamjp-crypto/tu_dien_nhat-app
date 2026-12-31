@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -325,6 +328,13 @@ class _MinamiKagoshimaRoleplayScreenState
           ),
           const SizedBox(height: 14),
           _streetScene(),
+          const Padding(
+            padding: EdgeInsets.only(top: 4),
+            child: Text(
+              'Ảnh Kagoshima: Nam',
+              style: TextStyle(fontSize: 11, color: Color(0xFF99928C)),
+            ),
+          ),
           const SizedBox(height: 14),
           if (_active == null) _questList() else _dialoguePanel(),
         ],
@@ -345,6 +355,15 @@ class _MinamiKagoshimaRoleplayScreenState
             return Stack(
               children: [
                 const Positioned.fill(child: CustomPaint(painter: _StreetPainter())),
+                Positioned.fill(
+                  child: Opacity(
+                    opacity: 0.55,
+                    child: _PhotoImage(
+                      asset: _locationPhotos['station']!,
+                      height: h,
+                    ),
+                  ),
+                ),
                 for (final location in kagoshimaLocations)
                   Positioned(
                     left: location.x * w - 34,
@@ -550,6 +569,16 @@ class _MinamiKagoshimaRoleplayScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (_locationPhotos.containsKey(character.locationId)) ...[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: _PhotoImage(
+                  asset: _locationPhotos[character.locationId]!,
+                  height: 110,
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
             Row(
               children: [
                 Text(character.face, style: const TextStyle(fontSize: 34)),
@@ -784,6 +813,46 @@ class _MinamiKagoshimaRoleplayScreenState
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Real Kagoshima photos by Nam, stored as base64 text assets (same
+/// pattern as the bundled CJK font) and decoded at runtime.
+const Map<String, String> _locationPhotos = {
+  'station': 'assets/images/kagoshima_station.jpg.b64',
+  'tenmonkan': 'assets/images/kagoshima_amu.jpg.b64',
+  'combini': 'assets/images/kagoshima_aeon.jpg.b64',
+};
+
+class _PhotoImage extends StatelessWidget {
+  const _PhotoImage({required this.asset, required this.height});
+
+  final String asset;
+  final double height;
+
+  static final Map<String, Future<Uint8List>> _cache = {};
+
+  Future<Uint8List> _load() => _cache.putIfAbsent(asset, () async {
+        final encoded = await rootBundle.loadString(asset);
+        return base64Decode(encoded.trim());
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Uint8List>(
+      future: _load(),
+      builder: (context, snapshot) {
+        if (!snapshot.hasData) {
+          return SizedBox(height: height);
+        }
+        return Image.memory(
+          snapshot.data!,
+          height: height,
+          width: double.infinity,
+          fit: BoxFit.cover,
+        );
+      },
     );
   }
 }

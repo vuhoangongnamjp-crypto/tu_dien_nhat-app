@@ -17,6 +17,8 @@ import 'minami_voice_translate_screen.dart';
 import 'minami_3d_studio_screen.dart';
 import 'minami_section_navigation.dart';
 import '../features/driving_license/driving_license_screens.dart';
+import '../services/affiliate_links.dart';
+import '../widgets/affiliate_card.dart';
 import '../widgets/minami_logo_mark.dart';
 
 /// New, additive MINAMI information architecture. Existing feature screens
@@ -458,6 +460,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         }),
       ),
       _featureCard(icon: Icons.record_voice_over_rounded, title: 'Từ điển Trung – Việt', subtitle: 'Tra cứu và nghe phát âm', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
+      const SizedBox(height: 14),
+      const AffiliateCard(program: affiliateItalki, icon: Icons.video_call_rounded, accentColor: Color(0xFF0F766E)),
     ],
   );
 

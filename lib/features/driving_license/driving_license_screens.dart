@@ -6,6 +6,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../affiliate/affiliate_guides.dart';
+import '../../services/affiliate_links.dart';
+import '../../widgets/affiliate_card.dart';
 import '../../widgets/minami_logo_mark.dart';
 import 'data/driving_license_question_bank.dart';
 import 'data/driving_license_storage.dart';
@@ -95,7 +97,9 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
           final subtitle=switch(e.key){'karimen'=>'Bằng tạm thời · 50 câu · 30 phút','honmen'=>'Luyện mở rộng 100 câu · đề thi chính thức 95 câu','gentsuki'=>'Bằng xe máy 原付 · 48 câu · 30 phút',_=>'Luyện thi bằng lái xe Nhật Bản'};
           return _card(e.value,subtitle,'$n câu luyện tập hiện có',Icons.directions_car_filled_rounded,()=>exam(e.key));
         }),
-        const SizedBox(height:12),_section('BÀI HỌC THEO CHỦ ĐỀ'),
+        const SizedBox(height:12),
+        const AffiliateCard(program:affiliateDrivingCamp,icon:Icons.school_rounded),
+        _section('BÀI HỌC THEO CHỦ ĐỀ'),
 
         _lesson(Icons.directions_walk_rounded,'Người đi bộ và giao lộ','Ưu tiên người đi bộ, vạch qua đường và giao lộ.'),
         _lesson(Icons.speed_rounded,'Tốc độ và khoảng cách','Tốc độ theo loại đường, giữ khoảng cách và phanh.'),

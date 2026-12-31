@@ -25,6 +25,7 @@ class MinamiSectionNavigation extends StatefulWidget {
       return requestedTab.clamp(0, 4);
     }
 
+    if (path.startsWith('/profile/')) return 4;
     switch (path) {
       case '/dictionary':
       case '/dictionary-ja':
@@ -44,6 +45,7 @@ class MinamiSectionNavigation extends StatefulWidget {
         return 3;
       case '/social':
       case '/register':
+      case '/profile':
         return 4;
       default:
         return 0;

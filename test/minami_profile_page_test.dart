@@ -53,4 +53,40 @@ void main() {
     expect(find.text('Đăng xuất khỏi MINAMI?'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  test('profile deep link parsing and share url carry UTM', () {
+    expect(
+      minamiProfileIdFromUri(Uri.parse(
+        'https://tudien.nhatnguminami.online/profile/abc-123?utm_source=facebook',
+      )),
+      'abc-123',
+    );
+    expect(minamiProfileIdFromUri(Uri.parse('/profile')), isNull);
+    expect(minamiProfileIdFromUri(Uri.parse('/dictionary-ja')), isNull);
+    final url = minamiProfileShareUrl('abc-123');
+    expect(url, contains('/profile/abc-123'));
+    expect(url, contains('utm_source=facebook'));
+    expect(url, contains('utm_medium=share'));
+  });
+
+  testWidgets('public profile fits a small phone without overflow',
+      (tester) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      const MaterialApp(home: MinamiProfilePage(userId: 'abc-123')),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('Trang cá nhân'), findsOneWidget);
+    expect(find.text('Kết bạn'), findsOneWidget);
+    expect(find.text('Nhắn tin'), findsOneWidget);
+    expect(find.byTooltip('Chia sẻ trang cá nhân'), findsOneWidget);
+    expect(find.text('Bạn đang nghĩ gì?'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

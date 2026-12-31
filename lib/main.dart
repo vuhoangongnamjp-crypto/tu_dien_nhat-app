@@ -212,6 +212,13 @@ class JapaneseDictionaryApp extends StatelessWidget {
         }
         final query = uri?.queryParameters ?? const <String, String>{};
         final q = (query['q'] ?? '').trim();
+        final profileId = minamiProfileIdFromUri(Uri(path: path));
+        if (profileId != null) {
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (_) => MinamiProfilePage(userId: profileId),
+          );
+        }
 
         switch (path) {
           case '/dictionary-ja':
@@ -272,6 +279,11 @@ class JapaneseDictionaryApp extends StatelessWidget {
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => const JapaneseSocialHub(),
+            );
+          case '/profile':
+            return MaterialPageRoute(
+              settings: settings,
+              builder: (_) => const MinamiProfilePage(),
             );
           case '/bjt':
           case '/luyen-thi-bjt':

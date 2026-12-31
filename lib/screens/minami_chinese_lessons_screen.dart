@@ -111,9 +111,9 @@ class _MinamiChineseLessonsScreenState
           Card(elevation: 0, color: Colors.white, child: Padding(
             padding: const EdgeInsets.all(18),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Lộ trình tiếng Trung cơ bản', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              const Text('Lộ trình tiếng Trung HSK 1–9', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
-              const Text('HSK 1–9 · Chữ Hán giản thể · Giải thích tiếng Việt'),
+              const Text('Chữ Hán giản thể · Giải thích tiếng Việt'),
               const SizedBox(height: 14),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (var level = 1; level <= 9; level++)
@@ -124,7 +124,7 @@ class _MinamiChineseLessonsScreenState
                   ),
               ]),
               const SizedBox(height: 14),
-              if (!_curriculumReady)
+              if (_selectedLevel >= 7) ...[\n                const SizedBox(height: 8),\n                const Text('HSK 7–9 là một dải nâng cao chung. MINAMI chia thành 3 chặng học nội bộ, mỗi chặng có 20 bài; nội dung đang tiếp tục được rà soát và bổ sung.', style: TextStyle(color: Colors.black54, height: 1.4)),\n              ],\n              if (!_curriculumReady)
                 Text('Đang tải nội dung HSK ' + _selectedLevel.toString() + '…'),
               if (_curriculumReady && lessons.isNotEmpty) ...[
                 LinearProgressIndicator(value: progress, minHeight: 8),
@@ -153,7 +153,7 @@ class _MinamiChineseLessonsScreenState
                 onTap: () => _openLesson(lesson),
               )),
           const SizedBox(height: 8),
-          const Text('Bốn bài nền tảng ban đầu được giữ nguyên; tiến độ cũ tiếp tục dùng khóa lưu trữ hiện tại.', style: TextStyle(color: Colors.black54, fontSize: 12)),
+          const Text('Tiến độ học được lưu bằng khóa hiện tại; các bài và kết quả đã lưu trước đây vẫn được giữ nguyên.', style: TextStyle(color: Colors.black54, fontSize: 12)),
         ],
       ),
     );

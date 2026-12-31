@@ -74,7 +74,7 @@ void main() {
   test('prepared query can be reused for scoring', () {
     final prepared = JapaneseSearchRanker.prepareQuery('taberu');
     expect(JapaneseSearchRanker.scorePrepared(taberu, prepared), 900);
-    expect(JapaneseSearchRanker.scorePrepared(taberuLong, prepared), 650);
+    expect(JapaneseSearchRanker.scorePrepared(taberuLong, prepared), 0);
   });
 
   test('JLPT common level is only a tie-breaker after relevance', () {

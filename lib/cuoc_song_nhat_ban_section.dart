@@ -10,6 +10,7 @@ import 'features/driving_license/driving_license_screens.dart';
 import 'features/affiliate/affiliate_guides.dart';
 import 'services/affiliate_links.dart';
 import 'widgets/affiliate_card.dart';
+import 'widgets/life_guide_articles.dart';
 
 class CuocSongNhatBanSection extends StatefulWidget {
   final bool initiallyExpanded;
@@ -969,6 +970,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             },
           ),
           const SizedBox(height: 18),
+          const LifeGuideArticleList(),
+          const SizedBox(height: 10),
           const Text(
             'Dịch vụ hỗ trợ đời sống tại Nhật',
             style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
@@ -979,7 +982,9 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             style: TextStyle(fontSize: 12.5, height: 1.45, color: Color(0xFF625B57)),
           ),
           const SizedBox(height: 14),
-          const Text('SIM / eSIM', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+          const Text('Mới sang Nhật: chọn SIM không cần thẻ tín dụng', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, height: 1.35)),
+          const SizedBox(height: 4),
+          const Text('Người mới sang thường chưa có thẻ tín dụng Nhật. Hãy so sánh: SIM trả tại combini nếu chưa có thẻ, eSIM nếu điện thoại hỗ trợ và cần mạng ngay, hoặc SIM nhà mạng lớn khi đã có giấy tờ và phương thức thanh toán. Luôn kiểm tra thẻ cư trú, địa chỉ nhận SIM và máy có bị khóa mạng hay không.', style: TextStyle(fontSize: 12.5, height: 1.55, color: Color(0xFF4B5563))),
           const SizedBox(height: 8),
           const AffiliateCard(
             program: affiliateRakutenMobile,
@@ -997,7 +1002,9 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             accentColor: Color(0xFF76506C),
           ),
           const SizedBox(height: 6),
-          const Text('Internet nhà', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+          const Text('Internet nhà khi thuê nhà tại Nhật', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, height: 1.35)),
+          const SizedBox(height: 4),
+          const Text('Nhà thuê dài hạn thường hợp cáp quang cố định; ở ngắn hạn hoặc không muốn chờ thi công thì WiFi cắm điện tiện hơn. Trước khi đăng ký, kiểm tra tòa nhà có đường truyền không, phí lắp đặt, thời hạn hợp đồng và phí hủy sớm.', style: TextStyle(fontSize: 12.5, height: 1.55, color: Color(0xFF4B5563))),
           const SizedBox(height: 8),
           const AffiliateCard(
             program: affiliateAuHikari,
@@ -1010,7 +1017,9 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             accentColor: Color(0xFF334155),
           ),
           const SizedBox(height: 6),
-          const Text('Nhà ở tại Nhật', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+          const Text('Tìm nhà / share house cho người nước ngoài', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, height: 1.35)),
+          const SizedBox(height: 4),
+          const Text('Share house giúp giảm tiền đầu vào (đặt cọc, lễ kim) và có sẵn đồ dùng chung, phù hợp giai đoạn mới sang. Hãy xem kỹ vị trí đi làm/đi học, tiền nhà gồm điện nước wifi chưa, quy định khách thăm và thời hạn ở tối thiểu.', style: TextStyle(fontSize: 12.5, height: 1.55, color: Color(0xFF4B5563))),
           const SizedBox(height: 8),
           const AffiliateCard(
             program: affiliateXrossHouse,
@@ -1023,7 +1032,9 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             accentColor: Color(0xFFB56B35),
           ),
           const SizedBox(height: 6),
-          const Text('Chuyển nhà / dọn đồ', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900)),
+          const Text('Thu gom đồ cũ khi chuyển nhà', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, height: 1.35)),
+          const SizedBox(height: 4),
+          const Text('Tủ lạnh, máy giặt, sofa cồng kềnh không bỏ rác thường được. Hãy yêu cầu báo giá thu gom, hỏi rõ phí theo món, lịch đến lấy và có cần tháo/dọn ra cửa hay không để tránh phát sinh.', style: TextStyle(fontSize: 12.5, height: 1.55, color: Color(0xFF4B5563))),
           const SizedBox(height: 8),
           const AffiliateCard(
             program: affiliatePoimitsu,

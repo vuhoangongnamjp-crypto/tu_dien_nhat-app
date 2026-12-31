@@ -28,7 +28,7 @@
       var exact={fbclid:1,gclid:1,igshid:1,igsh:1,ttclid:1,yclid:1,mc_cid:1,mc_eid:1,fb_action_ids:1,fb_action_types:1,fb_source:1,si:1};
       function isTrack(k){var x=String(k||'').toLowerCase();return x.indexOf('utm_')===0||Boolean(exact[x]);}
       window.__minamiCleanUrl=function(raw){var u=new URL(raw||location.href);Array.from(u.searchParams.keys()).forEach(function(k){if(isTrack(k))u.searchParams.delete(k);});return u.toString();};
-      try{var u=new URL(location.href),changed=false;Array.from(u.searchParams.keys()).forEach(function(k){if(isTrack(k)){u.searchParams.delete(k);changed=true;}});if(changed&&history.replaceState)history.replaceState({},document.title,u.pathname+u.search+u.hash);}catch(_){}
+      try{var u=new URL(location.href),changed=false;Array.from(u.searchParams.keys()).forEach(function(k){if(Boolean(exact[String(k||'').toLowerCase()])){u.searchParams.delete(k);changed=true;}});if(changed&&history.replaceState)history.replaceState({},document.title,u.pathname+u.search+u.hash);}catch(_){}
     })();
     (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|Instagram)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;b.style.display='block';
     document.getElementById('minami-dismiss-banner').addEventListener('click',function(){b.style.display='none';});

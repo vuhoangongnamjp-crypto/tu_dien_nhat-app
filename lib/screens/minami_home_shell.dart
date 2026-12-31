@@ -224,37 +224,98 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('MINAMI', style: TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2)),
-              SizedBox(height: 10),
-              Text('Học ngôn ngữ,\nmở rộng tương lai.', style: TextStyle(color: Colors.white, fontSize: heroTitleSize, height: 1.15, fontWeight: FontWeight.w800)),
-              SizedBox(height: 10),
-              Text('Tiếng Nhật · Tiếng Trung · Cuộc sống tại Nhật', style: TextStyle(color: Colors.white, fontSize: 13)),
-              SizedBox(height: 18),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: SizedBox(
-                  width: double.infinity,
-                  child: FilledButton.icon(
-                    onPressed: (_googleLoginLoading || !_socialInitializationComplete) ? null : _continueWithGoogle,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: Color(0xFF762F39),
-                    padding: EdgeInsets.symmetric(horizontal: 18, vertical: 13),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
-                  ),
-                  icon: Icon(Icons.g_mobiledata_rounded, size: 28),
-                    label: Text(
-                      _googleLoginLoading
-                          ? 'Đang kết nối Google...'
-                          : (SupabaseSocialService.instance.isLoggedIn
-                              ? 'Tài khoản của tôi'
-                              : (_socialInitializationComplete
-                                  ? 'Đăng nhập bằng Google'
-                                  : 'Đang chuẩn bị đăng nhập...')),
-                      style: TextStyle(fontWeight: FontWeight.w800),
+              Row(
+                children: [
+                  const MinamiLogoMark(size: 40),
+                  const SizedBox(width: 10),
+                  const Expanded(
+                    child: Text(
+                      'NHẬT NGỮ MINAMI',
+                      style: TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2),
                     ),
                   ),
+                ],
+              ),
+              SizedBox(height: 14),
+              Text(
+                'Học tiếng Nhật & tiếng Trung cho người Việt sống tại Nhật',
+                style: TextStyle(color: Colors.white, fontSize: heroTitleSize, height: 1.2, fontWeight: FontWeight.w800),
+              ),
+              SizedBox(height: 10),
+              Text(
+                'JLPT N5–N1, BJT đi làm, HSK 1–9, thi thử bằng lái và hướng dẫn cuộc sống tại Nhật — miễn phí, học thử ngay không cần đăng nhập.',
+                style: TextStyle(color: Colors.white, fontSize: 13.5, height: 1.45),
+              ),
+              SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    setState(() => _selectedIndex = 1);
+                    minamiSelectedSection.value = 1;
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: const Color(0xFF762F39),
+                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+                  ),
+                  icon: const Icon(Icons.school_rounded, size: 22),
+                  label: const Text(
+                    'Học thử miễn phí — không cần đăng nhập',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
+              ),
+              SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: _openDictionary,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: const BorderSide(color: Colors.white70),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+                      ),
+                      icon: const Icon(Icons.search_rounded, size: 20),
+                      label: const Text('Tra từ ngay', style: TextStyle(fontWeight: FontWeight.w700)),
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: (_googleLoginLoading || !_socialInitializationComplete) ? null : _continueWithGoogle,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        disabledForegroundColor: Colors.white54,
+                        side: const BorderSide(color: Colors.white70),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+                      ),
+                      icon: const Icon(Icons.g_mobiledata_rounded, size: 24),
+                      label: Text(
+                        _googleLoginLoading
+                            ? 'Đang kết nối...'
+                            : (SupabaseSocialService.instance.isLoggedIn
+                                ? 'Tài khoản của tôi'
+                                : (_socialInitializationComplete
+                                    ? 'Đăng nhập Google'
+                                    : 'Đang chuẩn bị...')),
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 10),
+              Text(
+                'Đăng nhập Google để kết bạn, chat và tìm bạn học gần mình.',
+                style: TextStyle(color: Colors.white70, fontSize: 12.5, height: 1.4),
               ),
             ],
           ),

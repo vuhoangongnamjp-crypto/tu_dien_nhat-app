@@ -964,50 +964,50 @@
         {
           "prompt": "“畅谈” có nghĩa nào phù hợp nhất?",
           "options": [
-            "vượt quá giới hạn; vượt mức chấp nhận; quá mức",
-            "tiền giấy; tờ tiền (ví dụ: 100 nhân dân tệ); LT:張|张[zhang1],紮|扎[za1]",
+            "đề nghị; khởi xướng; đề xuất",
             "nói chuyện thoải mái; thảo luận không kiêng dè",
-            "đề nghị; khởi xướng; đề xuất"
+            "vượt quá giới hạn; vượt mức chấp nhận; quá mức",
+            "tiền giấy; tờ tiền (ví dụ: 100 nhân dân tệ); LT:張|张[zhang1],紮|扎[za1]"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“倡议” có nghĩa nào phù hợp nhất?",
           "options": [
-            "thuỷ triều; ẩm ướt; ẩm; thời trang; hợp xu hướng",
-            "đề nghị; khởi xướng; đề xuất",
             "đi trước thời đại; vượt qua người đi trước; dẫn đầu",
-            "đạo văn; sao chép; tấn công sườn hoặc phía sau của địch"
+            "đạo văn; sao chép; tấn công sườn hoặc phía sau của địch",
+            "đề nghị; khởi xướng; đề xuất",
+            "thuỷ triều; ẩm ướt; ẩm; thời trang; hợp xu hướng"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“超标” có nghĩa nào phù hợp nhất?",
           "options": [
-            "vượt quá giới hạn; vượt mức chấp nhận; quá mức",
             "chế giễu; chọc ghẹo; đùa cợt",
             "thủy triều",
-            "hang ổ; tổ; nơi ẩn náu"
+            "hang ổ; tổ; nơi ẩn náu",
+            "vượt quá giới hạn; vượt mức chấp nhận; quá mức"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“钞票” có nghĩa nào phù hợp nhất?",
           "options": [
+            "tiền giấy; tờ tiền (ví dụ: 100 nhân dân tệ); LT:張|张[zhang1],紮|扎[za1]",
             "quảng cáo rầm rộ; quảng bá (trên truyền thông)",
             "phân xưởng; LT:個|个[ge4]",
-            "kéo; xé; (vải, sợi, v.v.) mua",
-            "tiền giấy; tờ tiền (ví dụ: 100 nhân dân tệ); LT:張|张[zhang1],紮|扎[za1]"
+            "kéo; xé; (vải, sợi, v.v.) mua"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“超前” có nghĩa nào phù hợp nhất?",
           "options": [
-            "rút khỏi; sơ tán",
-            "rút lui",
+            "gỡ bỏ; dời đi",
             "đi trước thời đại; vượt qua người đi trước; dẫn đầu",
-            "gỡ bỏ; dời đi"
+            "rút khỏi; sơ tán",
+            "rút lui"
           ],
           "answerIndex": 1
         }
@@ -1206,50 +1206,50 @@
         {
           "prompt": "“沉睡” có nghĩa nào phù hợp nhất?",
           "options": [
-            "vững vàng; bình tĩnh và điềm đạm; không căng thẳng",
-            "ngủ say; (nghĩa bóng) tiềm ẩn; chưa được phát hiện",
             "suy ngẫm; suy tư; sự suy ngẫm",
-            "vững vàng; bình tĩnh; điềm đạm"
+            "vững vàng; bình tĩnh; điềm đạm",
+            "ngủ say; (nghĩa bóng) tiềm ẩn; chưa được phát hiện",
+            "vững vàng; bình tĩnh và điềm đạm; không căng thẳng"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“沉思” có nghĩa nào phù hợp nhất?",
           "options": [
-            "suy ngẫm; suy tư; sự suy ngẫm",
             "nắm bắt cơ hội",
             "làm nổi bật; làm nền hoặc yếu tố tương phản",
-            "(thành ngữ) hợp ý nguyện; thỏa mãn; vừa ý; mọi điều như mong muốn"
+            "(thành ngữ) hợp ý nguyện; thỏa mãn; vừa ý; mọi điều như mong muốn",
+            "suy ngẫm; suy tư; sự suy ngẫm"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“沉稳” có nghĩa nào phù hợp nhất?",
           "options": [
+            "vững vàng; bình tĩnh; điềm đạm",
             "càng sớm càng tốt; ngay khi có thể; càng sớm càng hay",
             "trình lên cấp trên; sớ; kiến nghị",
-            "hợp đồng; đảm nhận (một công việc)",
-            "vững vàng; bình tĩnh; điềm đạm"
+            "hợp đồng; đảm nhận (một công việc)"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“沉着” có nghĩa nào phù hợp nhất?",
           "options": [
-            "ổn định và kết hôn (đối với nam giới); trở thành chuyên gia được công nhận",
-            "kết hôn và bắt đầu sự nghiệp (thành ngữ); ổn định cuộc sống; tự lập",
+            "thành đạt; trở thành người đáng kính trọng",
             "vững vàng; bình tĩnh và điềm đạm; không căng thẳng",
-            "thành đạt; trở thành người đáng kính trọng"
+            "ổn định và kết hôn (đối với nam giới); trở thành chuyên gia được công nhận",
+            "kết hôn và bắt đầu sự nghiệp (thành ngữ); ổn định cuộc sống; tự lập"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“趁机” có nghĩa nào phù hợp nhất?",
           "options": [
-            "trưởng thành; đã trưởng thành; người lớn; cả năm",
-            "nắm bắt cơ hội",
             "tiếp nhận; chấp nhận; tiếp nối",
-            "chân thành; thật thà; thân mật"
+            "chân thành; thật thà; thân mật",
+            "nắm bắt cơ hội",
+            "trưởng thành; đã trưởng thành; người lớn; cả năm"
           ],
           "answerIndex": 2
         }
@@ -1448,50 +1448,50 @@
         {
           "prompt": "“承载” có nghĩa nào phù hợp nhất?",
           "options": [
-            "chịu tải; chịu đựng",
             "chân thành; thân mật",
             "phô trương; tỏ ra dũng cảm",
-            "biến thể của 稱|称[cheng1], cân"
+            "biến thể của 稱|称[cheng1], cân",
+            "chịu tải; chịu đựng"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“诚挚” có nghĩa nào phù hợp nhất?",
           "options": [
+            "chân thành; thân mật",
             "lú lẫn; chứng sa sút trí tuệ",
             "ăn uống vui chơi (thành ngữ); đắm mình trong cuộc sống hưởng lạc",
-            "chịu khổ",
-            "chân thành; thân mật"
+            "chịu khổ"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“逞强” có nghĩa nào phù hợp nhất?",
           "options": [
-            "đòi hỏi nỗ lực vất vả; lao lực ở một nhiệm vụ; vất vả",
-            "si mê; ám ảnh",
+            "bị thua lỗ; gặp chuyện không may; bị thiệt",
             "phô trương; tỏ ra dũng cảm",
-            "bị thua lỗ; gặp chuyện không may; bị thiệt"
+            "đòi hỏi nỗ lực vất vả; lao lực ở một nhiệm vụ; vất vả",
+            "si mê; ám ảnh"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“秤” có nghĩa nào phù hợp nhất?",
           "options": [
-            "muộn (với một nhiệm vụ, v.v.); chậm",
-            "biến thể của 稱|称[cheng1], cân",
             "say mê",
-            "cầm; nắm; hỗ trợ"
+            "cầm; nắm; hỗ trợ",
+            "biến thể của 稱|称[cheng1], cân",
+            "muộn (với một nhiệm vụ, v.v.); chậm"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“痴呆” có nghĩa nào phù hợp nhất?",
           "options": [
-            "lú lẫn; chứng sa sút trí tuệ",
             "chậm chạp trong phản ứng; đờ đẫn (trong cử động hoặc suy nghĩ)",
             "chậm; chậm chạp",
-            "nổi tiếng"
+            "nổi tiếng",
+            "lú lẫn; chứng sa sút trí tuệ"
           ],
           "answerIndex": 3
         }
@@ -1690,50 +1690,50 @@
         {
           "prompt": "“赤字” có nghĩa nào phù hợp nhất?",
           "options": [
+            "thâm hụt (tài chính); chữ đỏ",
             "đủ; đầy; làm đầy; làm; đóng vai",
             "đầy rẫy; ngập tràn; tắc nghẽn",
-            "(thể thao) chạy nước rút; bứt phá; lao tới; dốc sức để đạt mục tiêu khi gần đến hạn chót",
-            "thâm hụt (tài chính); chữ đỏ"
+            "(thể thao) chạy nước rút; bứt phá; lao tới; dốc sức để đạt mục tiêu khi gần đến hạn chót"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“充” có nghĩa nào phù hợp nhất?",
           "options": [
-            "khao khát; mong chờ",
-            "lướt sóng; môn lướt sóng",
+            "đóng vai; trong vai; trong vai trò của",
             "đủ; đầy; làm đầy; làm; đóng vai",
-            "đóng vai; trong vai; trong vai trò của"
+            "khao khát; mong chờ",
+            "lướt sóng; môn lướt sóng"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“充斥” có nghĩa nào phù hợp nhất?",
           "options": [
-            "dồi dào; dư dả; phong phú",
-            "đầy rẫy; ngập tràn; tắc nghẽn",
             "dồi dào; phong phú",
-            "rửa; tráng; rửa phim (ảnh)"
+            "rửa; tráng; rửa phim (ảnh)",
+            "đầy rẫy; ngập tràn; tắc nghẽn",
+            "dồi dào; dư dả; phong phú"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“冲刺” có nghĩa nào phù hợp nhất?",
           "options": [
-            "(thể thao) chạy nước rút; bứt phá; lao tới; dốc sức để đạt mục tiêu khi gần đến hạn chót",
             "va chạm; chuyển động giật; cấn phạm",
             "từng lớp từng lớp; một cái sau cái khác",
-            "chồng chéo; chồng lên; chéo nhau"
+            "chồng chéo; chồng lên; chéo nhau",
+            "(thể thao) chạy nước rút; bứt phá; lao tới; dốc sức để đạt mục tiêu khi gần đến hạn chót"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“充当” có nghĩa nào phù hợp nhất?",
           "options": [
+            "đóng vai; trong vai; trong vai trò của",
             "trở về",
             "tráng lệ; cao cả",
-            "trùng khớp; trùng hợp",
-            "đóng vai; trong vai; trong vai trò của"
+            "trùng khớp; trùng hợp"
           ],
           "answerIndex": 0
         }
@@ -1932,50 +1932,50 @@
         {
           "prompt": "“抽屉” có nghĩa nào phù hợp nhất?",
           "options": [
-            "hận; thù địch; căm ghét",
-            "dày; đông đúc; đặc",
+            "mẫu; lấy mẫu",
             "ngăn kéo",
-            "mẫu; lấy mẫu"
+            "hận; thù địch; căm ghét",
+            "dày; đông đúc; đặc"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“抽样” có nghĩa nào phù hợp nhất?",
           "options": [
-            "huy động (tiền)",
-            "mẫu; lấy mẫu",
             "phỉnh (trong đánh bạc); vật đánh dấu (để đếm); vé; chuẩn bị; lên kế hoạch; gây quỹ; tài nguyên; cách; phương tiện",
-            "sắp xếp; chuẩn bị"
+            "sắp xếp; chuẩn bị",
+            "mẫu; lấy mẫu",
+            "huy động (tiền)"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“仇” có nghĩa nào phù hợp nhất?",
           "options": [
-            "hận; thù địch; căm ghét",
             "ghét; thù hận; thù địch",
             "lên kế hoạch và chuẩn bị",
-            "quyên góp; gây quỹ"
+            "quyên góp; gây quỹ",
+            "hận; thù địch; căm ghét"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“稠” có nghĩa nào phù hợp nhất?",
           "options": [
+            "dày; đông đúc; đặc",
             "quân bài thương lượng; phỉnh chơi game; chip ở sòng bạc",
             "trông lo âu (thành ngữ); trông khổ sở",
-            "dày đặc",
-            "dày; đông đúc; đặc"
+            "dày đặc"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“筹” có nghĩa nào phù hợp nhất?",
           "options": [
-            "(thổ ngữ) nhìn",
-            "xấu xí; đáng ghét",
+            "kẻ thù; kẻ địch cá nhân của mình",
             "phỉnh (trong đánh bạc); vật đánh dấu (để đếm); vé; chuẩn bị; lên kế hoạch; gây quỹ; tài nguyên; cách; phương tiện",
-            "kẻ thù; kẻ địch cá nhân của mình"
+            "(thổ ngữ) nhìn",
+            "xấu xí; đáng ghét"
           ],
           "answerIndex": 1
         }
@@ -2174,50 +2174,50 @@
         {
           "prompt": "“出口成章” có nghĩa nào phù hợp nhất?",
           "options": [
-            "đích thân xuất hiện; xen vào; bước ra",
-            "(thành ngữ) (lời nói) lưu loát; rõ ràng",
             "lối thoát (nghĩa đen và bóng); cơ hội thăng tiến; một con đường phía trước; lối ra (cho sản phẩm)",
-            "rao bán; bán; bán đứng; phản bội"
+            "rao bán; bán; bán đứng; phản bội",
+            "(thành ngữ) (lời nói) lưu loát; rõ ràng",
+            "đích thân xuất hiện; xen vào; bước ra"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“出路” có nghĩa nào phù hợp nhất?",
           "options": [
-            "lối thoát (nghĩa đen và bóng); cơ hội thăng tiến; một con đường phía trước; lối ra (cho sản phẩm)",
             "đảm nhận chức vụ; bắt đầu công việc mới",
             "không ngờ tới (thành ngữ); đầy bất ngờ",
-            "mải mê; đắm chìm; thẫn thờ"
+            "mải mê; đắm chìm; thẫn thờ",
+            "lối thoát (nghĩa đen và bóng); cơ hội thăng tiến; một con đường phía trước; lối ra (cho sản phẩm)"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“出卖” có nghĩa nào phù hợp nhất?",
           "options": [
+            "rao bán; bán; bán đứng; phản bội",
             "sinh ra từ; đến từ; hoàn cảnh gia đình",
             "xử lý; tiêu tiền; bắt đầu một nhiệm vụ",
-            "chính thức ra mắt (chính sách, chương trình,...); xuất hiện trên sân khấu; xuất hiện trước công chúng",
-            "rao bán; bán; bán đứng; phản bội"
+            "chính thức ra mắt (chính sách, chương trình,...); xuất hiện trên sân khấu; xuất hiện trước công chúng"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“出面” có nghĩa nào phù hợp nhất?",
           "options": [
-            "đào lên; xuất hiện trong khai quật; được khai quật",
-            "sinh lãi, có lãi,...; thở ra (Phật giáo)",
+            "thoát khỏi tình cảnh khó khăn; nhô ra; chủ động",
             "đích thân xuất hiện; xen vào; bước ra",
-            "thoát khỏi tình cảnh khó khăn; nhô ra; chủ động"
+            "đào lên; xuất hiện trong khai quật; được khai quật",
+            "sinh lãi, có lãi,...; thở ra (Phật giáo)"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“出任” có nghĩa nào phù hợp nhất?",
           "options": [
-            "ý định ban đầu",
-            "đảm nhận chức vụ; bắt đầu công việc mới",
             "ra trận; chiến dịch (quân sự)",
-            "nổi bật; xuất sắc"
+            "nổi bật; xuất sắc",
+            "đảm nhận chức vụ; bắt đầu công việc mới",
+            "ý định ban đầu"
           ],
           "answerIndex": 2
         }
@@ -2416,50 +2416,50 @@
         {
           "prompt": "“处境” có nghĩa nào phù hợp nhất?",
           "options": [
-            "tình cảnh (của một người)",
             "số lượng còn lại; trữ lượng (tài nguyên thiên nhiên, dầu mỏ,...)",
             "xử lý công việc; giải quyết vấn đề",
-            "xử lý; chăm sóc; trừng phạt"
+            "xử lý; chăm sóc; trừng phạt",
+            "tình cảnh (của một người)"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“储量” có nghĩa nào phù hợp nhất?",
           "options": [
+            "số lượng còn lại; trữ lượng (tài nguyên thiên nhiên, dầu mỏ,...)",
             "chạm; gây ra (rắc rối hoặc cảm xúc); làm xúc động (cảm xúc hoặc lo lắng)",
             "vi phạm; xúc phạm",
-            "cảm giác xúc giác; cảm giác chạm",
-            "số lượng còn lại; trữ lượng (tài nguyên thiên nhiên, dầu mỏ,...)"
+            "cảm giác xúc giác; cảm giác chạm"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“处事” có nghĩa nào phù hợp nhất?",
           "options": [
-            "chạm",
-            "nghĩa đen: chấn động mắt, kinh ngạc tim (thành ngữ); sốc; kinh khủng khi thấy; cảnh tượng kinh hoàng",
+            "vươn cao; đứng cao và thẳng (về tòa nhà lớn)",
             "xử lý công việc; giải quyết vấn đề",
-            "vươn cao; đứng cao và thẳng (về tòa nhà lớn)"
+            "chạm",
+            "nghĩa đen: chấn động mắt, kinh ngạc tim (thành ngữ); sốc; kinh khủng khi thấy; cảnh tượng kinh hoàng"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“处置” có nghĩa nào phù hợp nhất?",
           "options": [
-            "phân tích; cố gắng tìm hiểu; cố gắng nắm bắt",
-            "xử lý; chăm sóc; trừng phạt",
             "bỏ vào (túi, quần áo); Phiên âm Đài Loan [chuai3]",
-            "phỏng đoán; suy đoán"
+            "phỏng đoán; suy đoán",
+            "xử lý; chăm sóc; trừng phạt",
+            "phân tích; cố gắng tìm hiểu; cố gắng nắm bắt"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“触动” có nghĩa nào phù hợp nhất?",
           "options": [
-            "chạm; gây ra (rắc rối hoặc cảm xúc); làm xúc động (cảm xúc hoặc lo lắng)",
             "đá; giẫm; đạp lên",
             "dòng chảy không ngừng (thành ngữ); dòng chảy không dứt",
-            "di chuyển tới lui; đi qua đi lại"
+            "di chuyển tới lui; đi qua đi lại",
+            "chạm; gây ra (rắc rối hoặc cảm xúc); làm xúc động (cảm xúc hoặc lo lắng)"
           ],
           "answerIndex": 3
         }
@@ -2658,50 +2658,50 @@
         {
           "prompt": "“磁带” có nghĩa nào phù hợp nhất?",
           "options": [
+            "băng từ; LT:盤|盘[pan2],盒[he2]",
             "từ điển (biến thể của 詞典|词典[ci2 dian3]); LT:本[ben3],部[bu4]",
             "nhân từ; từ thiện",
-            "nam châm",
-            "băng từ; LT:盤|盘[pan2],盒[he2]"
+            "nam châm"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“辞典” có nghĩa nào phù hợp nhất?",
           "options": [
-            "hiền lành; nhân từ (thường dùng cho người lớn tuổi)",
-            "giống cái",
+            "sa thải; cho nghỉ việc; đuổi việc",
             "từ điển (biến thể của 詞典|词典[ci2 dian3]); LT:本[ben3],部[bu4]",
-            "sa thải; cho nghỉ việc; đuổi việc"
+            "hiền lành; nhân từ (thường dùng cho người lớn tuổi)",
+            "giống cái"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“慈善” có nghĩa nào phù hợp nhất?",
           "options": [
-            "hình thức hạn chế) phong tặng; ban cho; cấp cho; (văn học) quà tặng; ân huệ; phiên âm Đài Loan [si4]",
-            "nhân từ; từ thiện",
             "chỗ này nổi lên, chỗ kia lặn xuống (thành ngữ); nổi lên và chìm xuống liên tiếp; chưa kịp lắng xuống cái này, cái tiếp theo đã phát sinh; lặp đi lặp lại",
-            "(dùng ở cuối thư để bắt đầu lời chào lịch sự)"
+            "(dùng ở cuối thư để bắt đầu lời chào lịch sự)",
+            "nhân từ; từ thiện",
+            "hình thức hạn chế) phong tặng; ban cho; cấp cho; (văn học) quà tặng; ân huệ; phiên âm Đài Loan [si4]"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“磁铁” có nghĩa nào phù hợp nhất?",
           "options": [
-            "nam châm",
             "chói tai",
             "thấu xương; cắt da; cắt thịt",
-            "phục vụ; hầu hạ"
+            "phục vụ; hầu hạ",
+            "nam châm"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“辞退” có nghĩa nào phù hợp nhất?",
           "options": [
+            "sa thải; cho nghỉ việc; đuổi việc",
             "(kính ngữ) chỉ giáo; khai sáng",
             "sản phẩm kém chất lượng; lỗi; hàng loại hai",
-            "ngày hôm sau",
-            "sa thải; cho nghỉ việc; đuổi việc"
+            "ngày hôm sau"
           ],
           "answerIndex": 0
         }
@@ -2900,50 +2900,50 @@
         {
           "prompt": "“从头” có nghĩa nào phù hợp nhất?",
           "options": [
-            "tập hợp; chịu đựng trong tình huống xấu; cố gắng xoay xở",
-            "một cách tình cờ; may mắn; tình cờ mà",
+            "tập hợp, gom góp; tình cờ; gần gũi",
             "làm lại từ đầu; từ đầu",
-            "tập hợp, gom góp; tình cờ; gần gũi"
+            "tập hợp; chịu đựng trong tình huống xấu; cố gắng xoay xở",
+            "một cách tình cờ; may mắn; tình cờ mà"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“凑” có nghĩa nào phù hợp nhất?",
           "options": [
-            "thô lỗ; thô tục (trong cách cư xử); cục cằn",
-            "tập hợp, gom góp; tình cờ; gần gũi",
             "thô lỗ; cục cằn; thô bạo; dữ dội; khắc nghiệt",
-            "thô; không mịn; mộc mạc"
+            "thô; không mịn; mộc mạc",
+            "tập hợp, gom góp; tình cờ; gần gũi",
+            "thô lỗ; thô tục (trong cách cư xử); cục cằn"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“凑合” có nghĩa nào phù hợp nhất?",
           "options": [
-            "tập hợp; chịu đựng trong tình huống xấu; cố gắng xoay xở",
             "thô (không chính xác hoặc không chuẩn); qua loa",
             "bất cẩn; cẩu thả; vô ý",
-            "tạo điều kiện; giúp đạt được"
+            "tạo điều kiện; giúp đạt được",
+            "tập hợp; chịu đựng trong tình huống xấu; cố gắng xoay xở"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“凑巧” có nghĩa nào phù hợp nhất?",
           "options": [
+            "một cách tình cờ; may mắn; tình cờ mà",
             "vây quanh; hộ tống",
             "chạy trốn; chạy vụt; lưu đày hoặc đày ải",
-            "tàn phá; hủy hoại",
-            "một cách tình cờ; may mắn; tình cờ mà"
+            "tàn phá; hủy hoại"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“粗暴” có nghĩa nào phù hợp nhất?",
           "options": [
-            "phá hủy; phá hoại",
-            "thôi miên",
+            "thúc giục",
             "thô lỗ; cục cằn; thô bạo; dữ dội; khắc nghiệt",
-            "thúc giục"
+            "phá hủy; phá hoại",
+            "thôi miên"
           ],
           "answerIndex": 1
         }
@@ -3142,50 +3142,50 @@
         {
           "prompt": "“错别字” có nghĩa nào phù hợp nhất?",
           "options": [
-            "bị đặt sai vị trí; bị trật khớp; bị đặt không đúng; (y học) sai vị trí; (nghĩa bóng) sai lầm; lập dị",
-            "chữ viết sai hoặc phát âm sai",
             "nhầm lẫn; ảo giác; nhận thức sai",
-            "không có thời gian ứng phó (thành ngữ); bị bất ngờ"
+            "không có thời gian ứng phó (thành ngữ); bị bất ngờ",
+            "chữ viết sai hoặc phát âm sai",
+            "bị đặt sai vị trí; bị trật khớp; bị đặt không đúng; (y học) sai vị trí; (nghĩa bóng) sai lầm; lập dị"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“错觉” có nghĩa nào phù hợp nhất?",
           "options": [
-            "nhầm lẫn; ảo giác; nhận thức sai",
             "rắc rối và phức tạp (thành ngữ)",
             "đi với tư cách hành khách; di chuyển bằng (xe hơi, máy bay, v.v.)",
-            "hợp tác; cộng sự"
+            "hợp tác; cộng sự",
+            "nhầm lẫn; ảo giác; nhận thức sai"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“措手不及” có nghĩa nào phù hợp nhất?",
           "options": [
+            "không có thời gian ứng phó (thành ngữ); bị bất ngờ",
             "xây dựng (đặc biệt với vật liệu đơn giản); dựng lên (một cái chòi tạm); lắp ráp",
             "trả lời (một cáo buộc); bảo vệ luận án",
-            "đạt tiêu chuẩn đặt ra",
-            "không có thời gian ứng phó (thành ngữ); bị bất ngờ"
+            "đạt tiêu chuẩn đặt ra"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“错位” có nghĩa nào phù hợp nhất?",
           "options": [
-            "hắt xì",
-            "đóng vai trò hỗ trợ; nghĩa bóng: đóng vai phụ",
+            "tá (từ mượn)",
             "bị đặt sai vị trí; bị trật khớp; bị đặt không đúng; (y học) sai vị trí; (nghĩa bóng) sai lầm; lập dị",
-            "tá (từ mượn)"
+            "hắt xì",
+            "đóng vai trò hỗ trợ; nghĩa bóng: đóng vai phụ"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“错综复杂” có nghĩa nào phù hợp nhất?",
           "options": [
-            "cá cược; đánh cuộc; đặt cược",
-            "rắc rối và phức tạp (thành ngữ)",
             "gián đoạn; ngắt lời (đặc biệt là nói chuyện); đổi chủ đề",
-            "lật đổ; đánh ngã; Đả đảo ... !"
+            "lật đổ; đánh ngã; Đả đảo ... !",
+            "rắc rối và phức tạp (thành ngữ)",
+            "cá cược; đánh cuộc; đặt cược"
           ],
           "answerIndex": 2
         }
@@ -3384,50 +3384,50 @@
         {
           "prompt": "“大大咧咧” có nghĩa nào phù hợp nhất?",
           "options": [
-            "vô tư; tuỳ tiện; tự nhiên",
             "tóm tắt; đề cương; chương trình",
             "vị tha; công bằng",
-            "phố lớn ngõ nhỏ (thành ngữ); khắp mọi nơi trong thành phố"
+            "phố lớn ngõ nhỏ (thành ngữ); khắp mọi nơi trong thành phố",
+            "vô tư; tuỳ tiện; tự nhiên"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“大纲” có nghĩa nào phù hợp nhất?",
           "options": [
+            "tóm tắt; đề cương; chương trình",
             "làm ầm ĩ chuyện không đáng (thành ngữ)",
             "tình hình tổng thể; bức tranh toàn cảnh",
-            "Trung Quốc đại lục (nhắc đến CHND Trung Hoa)",
-            "tóm tắt; đề cương; chương trình"
+            "Trung Quốc đại lục (nhắc đến CHND Trung Hoa)"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“大公无私” có nghĩa nào phù hợp nhất?",
           "options": [
-            "khu vực rộng lớn; diện tích lớn; trải dài mênh mông",
-            "khí quyển (bao quanh trái đất); hùng vĩ; ấn tượng; phong cách",
+            "danh tiếng lẫy lừng; nổi tiếng; rất nổi danh",
             "vị tha; công bằng",
-            "danh tiếng lẫy lừng; nổi tiếng; rất nổi danh"
+            "khu vực rộng lớn; diện tích lớn; trải dài mênh mông",
+            "khí quyển (bao quanh trái đất); hùng vĩ; ấn tượng; phong cách"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“大街小巷” có nghĩa nào phù hợp nhất?",
           "options": [
-            "nói chung; hơn kém; về đại thể; cơ bản; nhìn chung; tình hình tổng thể; bức tranh toàn cảnh; tử thi để giải phẫu trong đào tạo sinh viên y khoa",
-            "phố lớn ngõ nhỏ (thành ngữ); khắp mọi nơi trong thành phố",
             "dữ liệu lớn (tin học)",
-            "một cách tùy tiện; không kiềm chế (của kẻ địch hoặc kẻ xấu); không kiểm soát"
+            "một cách tùy tiện; không kiềm chế (của kẻ địch hoặc kẻ xấu); không kiểm soát",
+            "phố lớn ngõ nhỏ (thành ngữ); khắp mọi nơi trong thành phố",
+            "nói chung; hơn kém; về đại thể; cơ bản; nhìn chung; tình hình tổng thể; bức tranh toàn cảnh; tử thi để giải phẫu trong đào tạo sinh viên y khoa"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“大惊小怪” có nghĩa nào phù hợp nhất?",
           "options": [
-            "làm ầm ĩ chuyện không đáng (thành ngữ)",
             "hầu như giống nhau; chỉ khác nhau ở những điểm nhỏ",
             "rất; rất nhiều",
-            "ngỗng trời; LT:隻|只[zhi1]"
+            "ngỗng trời; LT:隻|只[zhi1]",
+            "làm ầm ĩ chuyện không đáng (thành ngữ)"
           ],
           "answerIndex": 3
         }
@@ -3626,50 +3626,50 @@
         {
           "prompt": "“代号” có nghĩa nào phù hợp nhất?",
           "options": [
+            "tên mã",
             "đại diện",
             "dẫn đường; hướng dẫn; chỉ đường; (ví) chỉ dạy",
-            "coi nhẹ; sao lãng",
-            "tên mã"
+            "coi nhẹ; sao lãng"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“代理人” có nghĩa nào phù hợp nhất?",
           "options": [
-            "làm người phát ngôn; làm đại sứ (thương hiệu); đại diện quảng bá",
-            "đảm nhận; mang; vác",
+            "dẫn đầu; là người đầu tiên; làm gương",
             "đại diện",
-            "dẫn đầu; là người đầu tiên; làm gương"
+            "làm người phát ngôn; làm đại sứ (thương hiệu); đại diện quảng bá",
+            "đảm nhận; mang; vác"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“带路” có nghĩa nào phù hợp nhất?",
           "options": [
-            "yếu ớt; mỏng manh; mảnh mai",
-            "dẫn đường; hướng dẫn; chỉ đường; (ví) chỉ dạy",
             "bảo đảm; đảm bảo cho",
-            "đơn phương"
+            "đơn phương",
+            "dẫn đường; hướng dẫn; chỉ đường; (ví) chỉ dạy",
+            "yếu ớt; mỏng manh; mảnh mai"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“怠慢” có nghĩa nào phù hợp nhất?",
           "options": [
-            "coi nhẹ; sao lãng",
             "đảm nhận; gánh vác",
             "đơn phương",
-            "gánh vác; chịu đựng; đảm nhận"
+            "gánh vác; chịu đựng; đảm nhận",
+            "coi nhẹ; sao lãng"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“带头” có nghĩa nào phù hợp nhất?",
           "options": [
+            "dẫn đầu; là người đầu tiên; làm gương",
             "chậm trễ; trì hoãn; dừng lại",
             "đơn giá",
-            "chưa kết hôn; độc thân; một mình",
-            "dẫn đầu; là người đầu tiên; làm gương"
+            "chưa kết hôn; độc thân; một mình"
           ],
           "answerIndex": 0
         }
@@ -3868,50 +3868,50 @@
         {
           "prompt": "“担子” có nghĩa nào phù hợp nhất?",
           "options": [
-            "quyết định nhanh chóng (thành ngữ)",
-            "vào ngày đó",
+            "ngay lập tức; tại chỗ",
             "đòn gánh và vật nặng trên đó; gánh nặng; nhiệm vụ",
-            "ngay lập tức; tại chỗ"
+            "quyết định nhanh chóng (thành ngữ)",
+            "vào ngày đó"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“当即” có nghĩa nào phù hợp nhất?",
           "options": [
-            "cẩn thận; để ý",
-            "ngay lập tức; tại chỗ",
             "người liên quan hoặc bị lôi kéo; bên (trong một vụ việc)",
-            "(thành ngữ) công việc ưu tiên hàng đầu; việc quan trọng sống còn"
+            "(thành ngữ) công việc ưu tiên hàng đầu; việc quan trọng sống còn",
+            "ngay lập tức; tại chỗ",
+            "cẩn thận; để ý"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“当机立断” có nghĩa nào phù hợp nhất?",
           "options": [
-            "quyết định nhanh chóng (thành ngữ)",
             "hoàn toàn xứng đáng, không chút do dự (thành ngữ); hoàn toàn xứng đáng (với danh hiệu, vinh dự, v.v.)",
             "trước công chúng; trước mặt mọi người",
-            "họ [Dang3]"
+            "họ [Dang3]",
+            "quyết định nhanh chóng (thành ngữ)"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“当日” có nghĩa nào phù hợp nhất?",
           "options": [
+            "vào ngày đó",
             "hạng; lớp; chất lượng",
             "vào buổi tối hôm đó",
-            "gợn sóng; dập dờn; cũng viết 蕩漾|荡漾[dang4 yang4]",
-            "vào ngày đó"
+            "gợn sóng; dập dờn; cũng viết 蕩漾|荡漾[dang4 yang4]"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“当事人” có nghĩa nào phù hợp nhất?",
           "options": [
-            "tên lửa (có điều khiển); LT:枚[mei2]",
-            "(nghĩa đen và bóng) điều hướng",
+            "coi là thật; nghiêm túc; Không đùa đâu, thật đấy!",
             "người liên quan hoặc bị lôi kéo; bên (trong một vụ việc)",
-            "coi là thật; nghiêm túc; Không đùa đâu, thật đấy!"
+            "tên lửa (có điều khiển); LT:枚[mei2]",
+            "(nghĩa đen và bóng) điều hướng"
           ],
           "answerIndex": 1
         }
@@ -4110,50 +4110,50 @@
         {
           "prompt": "“稻草” có nghĩa nào phù hợp nhất?",
           "options": [
-            "đau buồn",
-            "rơm rạ",
             "đếm ngược; đếm giờ ngược",
-            "đạo cụ (sân khấu); dụng cụ; vật phẩm (trò chơi); hiện vật"
+            "đạo cụ (sân khấu); dụng cụ; vật phẩm (trò chơi); hiện vật",
+            "rơm rạ",
+            "đau buồn"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“倒计时” có nghĩa nào phù hợp nhất?",
           "options": [
-            "đếm ngược; đếm giờ ngược",
             "ăn trộm",
             "đếm ngược (từ 10 đến 0); đếm ngược; từ dưới lên (dòng trên trang giấy)",
-            "cuối cùng; thành ra"
+            "cuối cùng; thành ra",
+            "đếm ngược; đếm giờ ngược"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“道具” có nghĩa nào phù hợp nhất?",
           "options": [
+            "đạo cụ (sân khấu); dụng cụ; vật phẩm (trò chơi); hiện vật",
             "rút lui; đi giật lùi",
             "đến đúng vị trí; ở đúng chỗ; vào vị trí",
-            "được không bù mất (thành ngữ)",
-            "đạo cụ (sân khấu); dụng cụ; vật phẩm (trò chơi); hiện vật"
+            "được không bù mất (thành ngữ)"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“悼念” có nghĩa nào phù hợp nhất?",
           "options": [
-            "thích hợp; phù hợp",
-            "có tài; có năng lực; giỏi",
+            "có cả tài lẫn đức (thành ngữ)",
             "đau buồn",
-            "có cả tài lẫn đức (thành ngữ)"
+            "thích hợp; phù hợp",
+            "có tài; có năng lực; giỏi"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“盗窃” có nghĩa nào phù hợp nhất?",
           "options": [
-            "thích hợp với hoàn cảnh; phù hợp",
-            "ăn trộm",
             "được và mất; thành công và thất bại; công và tội",
-            "thuận lợi; thành công"
+            "thuận lợi; thành công",
+            "ăn trộm",
+            "thích hợp với hoàn cảnh; phù hợp"
           ],
           "answerIndex": 2
         }
@@ -4352,50 +4352,50 @@
         {
           "prompt": "“灯泡” có nghĩa nào phù hợp nhất?",
           "options": [
-            "bóng đèn; xem thêm 電燈泡|电灯泡[dian4 deng1 pao4]; người thứ ba hoặc người không mời mà đến phá đám hẹn hò của cặp đôi (tiếng lóng)",
             "mở to mắt; nhìn chằm chằm; lườm",
             "ghế đẩu; ghế nhỏ",
-            "đê; Phát âm Đài Loan [ti2]"
+            "đê; Phát âm Đài Loan [ti2]",
+            "bóng đèn; xem thêm 電燈泡|电灯泡[dian4 deng1 pao4]; người thứ ba hoặc người không mời mà đến phá đám hẹn hò của cặp đôi (tiếng lóng)"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“瞪” có nghĩa nào phù hợp nhất?",
           "options": [
+            "mở to mắt; nhìn chằm chằm; lườm",
             "đập; đê",
             "giọng thấp; yên lặng (giọng); trầm",
-            "đề phòng; cảnh giác; coi chừng không (sẩy chân)",
-            "mở to mắt; nhìn chằm chằm; lườm"
+            "đề phòng; cảnh giác; coi chừng không (sẩy chân)"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“凳子” có nghĩa nào phù hợp nhất?",
           "options": [
-            "đánh giá thấp; coi nhẹ",
-            "chán nản; u sầu; suy giảm; trở nên tồi tệ hơn",
+            "thung lũng; đáy (trái ngược với đỉnh); ẩn dụ: điểm thấp nhất",
             "ghế đẩu; ghế nhỏ",
-            "thung lũng; đáy (trái ngược với đỉnh); ẩn dụ: điểm thấp nhất"
+            "đánh giá thấp; coi nhẹ",
+            "chán nản; u sầu; suy giảm; trở nên tồi tệ hơn"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“堤” có nghĩa nào phù hợp nhất?",
           "options": [
-            "lẩm bẩm; cảm thấy lo lắng",
-            "đê; Phát âm Đài Loan [ti2]",
             "mờ mịt (cảnh vật, v.v.); thấp (tinh thần); suy thoái (kinh tế)",
-            "địa vị thấp; thấp kém; cúi (đầu)"
+            "địa vị thấp; thấp kém; cúi (đầu)",
+            "đê; Phát âm Đài Loan [ti2]",
+            "lẩm bẩm; cảm thấy lo lắng"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“堤坝” có nghĩa nào phù hợp nhất?",
           "options": [
-            "đập; đê",
             "thù địch; ác ý; đối kháng",
             "sáo trúc; LT:管[guan3]",
-            "ấn vào; hỗ trợ; chống đỡ"
+            "ấn vào; hỗ trợ; chống đỡ",
+            "đập; đê"
           ],
           "answerIndex": 3
         }
@@ -4594,50 +4594,50 @@
         {
           "prompt": "“底子” có nghĩa nào phù hợp nhất?",
           "options": [
+            "nền tảng; cơ sở; đáy",
             "sàn nhà",
             "giai đoạn; mức độ (mà tình huống đã phát triển); một tình huống (thường xấu); dư địa",
-            "vùng; LT:個|个[ge4]",
-            "nền tảng; cơ sở; đáy"
+            "vùng; LT:個|个[ge4]"
           ],
           "answerIndex": 0
         },
         {
           "prompt": "“地板” có nghĩa nào phù hợp nhất?",
           "options": [
-            "đoạn; khu vực",
-            "đế quốc; thuộc về đế quốc",
+            "đường hầm; đường đắp cao",
             "sàn nhà",
-            "đường hầm; đường đắp cao"
+            "đoạn; khu vực",
+            "đế quốc; thuộc về đế quốc"
           ],
           "answerIndex": 1
         },
         {
           "prompt": "“地步” có nghĩa nào phù hợp nhất?",
           "options": [
-            "thảm; thảm trải sàn",
-            "giai đoạn; mức độ (mà tình huống đã phát triển); một tình huống (thường xấu); dư địa",
             "trình bày; đưa; nộp",
-            "địa hình; địa thế"
+            "địa hình; địa thế",
+            "giai đoạn; mức độ (mà tình huống đã phát triển); một tình huống (thường xấu); dư địa",
+            "thảm; thảm trải sàn"
           ],
           "answerIndex": 2
         },
         {
           "prompt": "“地带” có nghĩa nào phù hợp nhất?",
           "options": [
-            "vùng; LT:個|个[ge4]",
             "nước ngầm",
             "trực tiếp",
-            "địa ngục; âm ti; âm phủ"
+            "địa ngục; âm ti; âm phủ",
+            "vùng; LT:個|个[ge4]"
           ],
           "answerIndex": 3
         },
         {
           "prompt": "“地道” có nghĩa nào phù hợp nhất?",
           "options": [
+            "đường hầm; đường đắp cao",
             "tăng theo từng bước; theo thứ tự tăng dần; tăng trưởng",
             "đệ tử; người theo",
-            "bị lắc lư (xe trên đường gồ ghề, thuyền trên biển động, máy bay gặp nhiễu loạn); (bóng) trải qua kinh nghiệm khó khăn",
-            "đường hầm; đường đắp cao"
+            "bị lắc lư (xe trên đường gồ ghề, thuyền trên biển động, máy bay gặp nhiễu loạn); (bóng) trải qua kinh nghiệm khó khăn"
           ],
           "answerIndex": 0
         }

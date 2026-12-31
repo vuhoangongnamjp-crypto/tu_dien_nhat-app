@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'minami_logo_mark.dart';
 
@@ -201,6 +202,160 @@ class LifeGuideArticleList extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// Mercari guide section: how to register/verify and shop for used
+/// goods, with Ambassador affiliate links disclosed via PR badge.
+/// NOTE: no proxy-buying (mua hộ) service is offered — repeated
+/// fee-based proxy buying of used goods in Japan can require a
+/// 古物商許可 (secondhand dealer license) under 古物営業法.
+class MercariGuideSection extends StatelessWidget {
+  const MercariGuideSection({super.key});
+
+  static const mercariHomeUrl = 'https://jp.mercari.com/?afid=1161196326';
+  static const mercariBicycleUrl =
+      'https://jp.mercari.com/search?afid=1161196326&keyword=%E8%87%AA%E8%BB%A2%E8%BB%8A';
+
+  Future<void> _open(BuildContext context, String url) async {
+    final opened =
+        await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Không mở được Mercari. Bạn thử lại sau nhé.')),
+      );
+    }
+  }
+
+  Widget _step(String n, String text) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(
+              radius: 13,
+              backgroundColor: const Color(0xFF963D43),
+              child: Text(n,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w900)),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(text,
+                  style: const TextStyle(fontSize: 13, height: 1.55)),
+            ),
+          ],
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Colors.white,
+      elevation: 0,
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: Color(0xFFE7E2DE)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const MinamiLogoMark(size: 26),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF7ED),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: const Color(0xFFF3D5B5)),
+                    ),
+                    child: const Text(
+                      'PR・広告 · Liên kết quảng cáo',
+                      style: TextStyle(
+                        fontSize: 10.5,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF9A3412),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                const Spacer(),
+                const Icon(Icons.shopping_bag_rounded,
+                    color: Color(0xFF963D43), size: 24),
+              ],
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Mua đồ cũ trên Mercari: đăng ký và xác minh danh tính',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, height: 1.35),
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Mercari là chợ đồ cũ lớn tại Nhật — xe đạp, đồ điện, nội thất thường rẻ hơn mua mới nhiều. Nhiều bạn vướng ở bước xác minh danh tính; làm đúng các bước dưới đây sẽ dễ qua hơn.',
+              style: TextStyle(fontSize: 13, height: 1.55, color: Color(0xFF4B5563)),
+            ),
+            const SizedBox(height: 12),
+            const Text('Cách đăng ký và xác minh',
+                style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 8),
+            _step('1', 'Chuẩn bị thẻ cư trú (在留カード) còn hạn, địa chỉ hiện tại đã đăng ký tại shiyakusho và số điện thoại Nhật chính chủ.'),
+            _step('2', 'Đăng ký tài khoản Mercari bằng số điện thoại của bạn; nhập họ tên, ngày sinh và địa chỉ khớp đúng giấy tờ.'),
+            _step('3', 'Xác minh danh tính (本人確認) theo hướng dẫn trong ứng dụng: chụp giấy tờ rõ nét, đủ sáng, không che góc; thông tin nhập phải trùng giấy tờ.'),
+            _step('4', 'Nếu xác minh chưa qua, kiểm tra lại: địa chỉ trên thẻ cư trú đã cập nhật nơi ở mới chưa, tên viết đúng thứ tự chưa, ảnh có bị mờ/lóa không.'),
+            _step('5', 'Khi mua đồ cũ: xem kỹ ảnh, mô tả tình trạng (傷・汚れ), phí vận chuyển (送料込み = đã gồm ship) và đánh giá người bán trước khi bấm mua.'),
+            const SizedBox(height: 4),
+            const Text('Lưu ý an toàn',
+                style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 8),
+            _step('•', 'Chỉ giao dịch và thanh toán trong Mercari; không chuyển khoản ngoài ứng dụng theo lời người bán lạ.'),
+            _step('•', 'Đồ cũ bán theo tình trạng mô tả; hàng đúng mô tả thường không đổi trả được, nên hỏi người bán trước khi mua nếu chưa rõ.'),
+            _step('•', 'Không mua vé, tài khoản hay hàng cấm theo quy định của Mercari và pháp luật Nhật Bản.'),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () => _open(context, mercariHomeUrl),
+                icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                label: const Text('Tìm đồ cũ trên Mercari'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF963D43),
+                  minimumSize: const Size.fromHeight(48),
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => _open(context, mercariBicycleUrl),
+                icon: const Icon(Icons.directions_bike_rounded, size: 18),
+                label: const Text('Xem xe đạp cũ trên Mercari'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Liên kết Mercari là liên kết giới thiệu; MINAMI có thể nhận điểm thưởng nếu bạn mua qua liên kết, không làm tăng chi phí của bạn.',
+              style: TextStyle(fontSize: 11, height: 1.45, color: Color(0xFF77716E)),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

@@ -971,6 +971,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
           ),
           const SizedBox(height: 18),
           const LifeGuideArticleList(),
+          const MercariGuideSection(),
           const SizedBox(height: 10),
           const Text(
             'Dịch vụ hỗ trợ đời sống tại Nhật',

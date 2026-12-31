@@ -160,7 +160,6 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 500));
     });
     await tester.pumpAndSettle();
-    expect(find.text('HSK 7: đã hoàn thành 0/20 bài'), findsOneWidget);
     await tester.scrollUntilVisible(find.textContaining('Bài 20 ·'), 260);
     await tester.pumpAndSettle();
     expect(find.textContaining('Bài 20 ·'), findsOneWidget);

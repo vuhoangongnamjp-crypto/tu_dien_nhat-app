@@ -271,6 +271,15 @@ class JapaneseDictionaryApp extends StatelessWidget {
               ),
             );
           case '/dictionary':
+            if (q.isNotEmpty) {
+              return MaterialPageRoute(
+                settings: settings,
+                builder: (_) => MinamiDictionaryScreen(
+                  entries: const [],
+                  initialQuery: q,
+                ),
+              );
+            }
             return MaterialPageRoute(
               settings: settings,
               builder: (_) => DictionaryHomeScreen(
@@ -279,6 +288,15 @@ class JapaneseDictionaryApp extends StatelessWidget {
             );
           case '/':
           default:
+            if (q.isNotEmpty) {
+              return MaterialPageRoute(
+                settings: settings,
+                builder: (_) => MinamiDictionaryScreen(
+                  entries: const [],
+                  initialQuery: q,
+                ),
+              );
+            }
             final requestedTab = int.tryParse(query['tab'] ?? '') ?? 0;
             final initialTab = requestedTab.clamp(0, 4);
             return MaterialPageRoute(

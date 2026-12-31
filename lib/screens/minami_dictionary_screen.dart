@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../services/common_japanese_words.dart';
 import '../services/minami_translation_service.dart';
 import '../services/japanese_search_ranker.dart';
 import '../tts_reader.dart';
@@ -79,7 +80,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   void initState() {
     super.initState();
     _search = TextEditingController(text: widget.initialQuery.trim());
-    _indexedEntries = widget.entries
+    _indexedEntries = mergeCommonJapaneseWords(widget.entries)
         .map(JapaneseSearchRanker.prepare)
         .toList(growable: false);
     if (widget.entries.isEmpty) _loadBundledEntries();
@@ -109,7 +110,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
         };
       }).toList(growable: false);
       setState(() {
-        _indexedEntries = entries
+        _indexedEntries = mergeCommonJapaneseWords(entries)
             .map(JapaneseSearchRanker.prepare)
             .toList(growable: false);
         _invalidateLocalCache();

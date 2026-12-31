@@ -213,8 +213,8 @@ def main():
                     advanced_source_ids.add(source_word["source_id"])
     if len(advanced_ids) != 60 or len(provenance_by_id) != 12:
         fail("expected 60 advanced lessons and 12 legacy provenance lesson records")
-    if len(advanced_entries) != 1500 or len(advanced_source_ids) != 1500:
-        fail("expected 1,500 unique HSK 7–9 vocabulary entries with source IDs")
+    if len(advanced_entries) != 1500 or len(advanced_source_ids) != 300 or len(advanced_reference_ids) != 1200:
+        fail("expected 1,500 unique HSK 7–9 vocabulary entries with 300 legacy provenance IDs and 1,200 dataset reference IDs")
 
     print("PASS: JSON schema declaration, HSK level/script, Hanzi, Vietnamese explanations")
     print("PASS: HSK 1: 16 supplemental + 4 legacy lessons; all meet 20 words and 3-4 grammar structures")

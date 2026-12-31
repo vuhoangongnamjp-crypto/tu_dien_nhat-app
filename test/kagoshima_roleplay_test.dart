@@ -157,13 +157,14 @@ void main() {
     });
 
     Future<void> pumpGame(WidgetTester tester,
-        {bool micEnabled = false}) async {
+        {bool micEnabled = false, bool? facebookWebview}) async {
       tester.view.physicalSize = const Size(390, 2000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          home: MinamiKagoshimaRoleplayScreen(micEnabled: micEnabled),
+          home: MinamiKagoshimaRoleplayScreen(
+              micEnabled: micEnabled, facebookWebview: facebookWebview),
         ),
       );
       await tester.pumpAndSettle();
@@ -173,7 +174,13 @@ void main() {
       await pumpGame(tester);
       expect(find.text('Phố Nhật nhập vai MINAMI'), findsWidgets);
       expect(find.textContaining('Kagoshima 鹿児島'), findsOneWidget);
-      expect(find.textContaining('Hakata · Sắp ra mắt'), findsOneWidget);
+      // City selector is one compact horizontal row, not a vertical stack.
+      final kagoshimaChip =
+          tester.getTopLeft(find.byKey(const Key('city-kagoshima')));
+      final dazaifuChip =
+          tester.getTopLeft(find.byKey(const Key('city-dazaifu')));
+      expect(dazaifuChip.dy, kagoshimaChip.dy);
+      expect(dazaifuChip.dx, greaterThan(kagoshimaChip.dx));
       expect(find.textContaining('NHIỆM VỤ TRÊN PHỐ'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -230,6 +237,17 @@ void main() {
       expect(
           find.textContaining('Gợi ý: bạn có thể nói câu này'), findsOneWidget);
       expect(find.textContaining('giảm nhẹ điểm'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Facebook webview shows mic banner and copy link button',
+        (tester) async {
+      await pumpGame(tester, facebookWebview: true);
+      expect(find.byKey(const Key('facebook-mic-banner')), findsOneWidget);
+      expect(find.textContaining('Mic không dùng được trong Facebook'),
+          findsOneWidget);
+      expect(find.textContaining('Mở bằng Safari/Chrome'), findsOneWidget);
+      expect(find.byKey(const Key('copy-game-link')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

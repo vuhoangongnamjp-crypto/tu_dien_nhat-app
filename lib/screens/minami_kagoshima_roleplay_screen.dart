@@ -4,7 +4,13 @@ import 'dart:typed_data';
 
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/services.dart'
-    show rootBundle, LogicalKeyboardKey, KeyDownEvent, KeyUpEvent;
+    show
+        rootBundle,
+        Clipboard,
+        ClipboardData,
+        LogicalKeyboardKey,
+        KeyDownEvent,
+        KeyUpEvent;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -12,17 +18,23 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../features/kagoshima_roleplay/kagoshima_roleplay_data.dart';
 import '../features/kagoshima_roleplay/roleplay_world.dart';
 import '../tts_reader.dart';
+import '../utils/browser_environment.dart';
 import '../widgets/minami_logo_mark.dart';
+import 'minami_section_navigation.dart';
 
 /// Kagoshima roleplay street: walk a stylized 2D street, tap a location,
 /// and hold a scripted Japanese conversation with an AI-roleplay local.
 /// Tap choices always work (including the Facebook in-app browser);
 /// microphone replies need Safari/Chrome and degrade to guidance text.
 class MinamiKagoshimaRoleplayScreen extends StatefulWidget {
-  const MinamiKagoshimaRoleplayScreen({super.key, this.micEnabled = true});
+  const MinamiKagoshimaRoleplayScreen(
+      {super.key, this.micEnabled = true, this.facebookWebview});
 
   /// False forces the microphone-unavailable guidance (used in tests).
   final bool micEnabled;
+
+  /// Override Facebook in-app detection (used in tests).
+  final bool? facebookWebview;
 
   @override
   State<MinamiKagoshimaRoleplayScreen> createState() =>
@@ -147,12 +159,14 @@ class _MinamiKagoshimaRoleplayScreenState
   @override
   void initState() {
     super.initState();
+    minamiHideSectionNavigation.value = true;
     _loadProgress();
     _ticker = Ticker(_onTick);
   }
 
   @override
   void dispose() {
+    minamiHideSectionNavigation.value = false;
     _hintTimer?.cancel();
     _ticker?.dispose();
     // FocusNode is left to GC: disposing while the Focus widget is still
@@ -375,84 +389,126 @@ class _MinamiKagoshimaRoleplayScreenState
     }
   }
 
+  bool get _inFacebook => widget.facebookWebview ?? isFacebookInAppBrowser;
+
+  Future<void> _copyGameLink() async {
+    await Clipboard.setData(const ClipboardData(
+        text:
+            'https://tudien.nhatnguminami.online?utm_source=facebook&utm_medium=share&utm_campaign=game-nhap-vai'));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text(
+            'Đã sao chép link. Dán vào Safari/Chrome để bật mic nói tiếng Nhật nhé!')));
+  }
+
+  Widget _facebookMicBanner() {
+    return Container(
+      key: const Key('facebook-mic-banner'),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF3D6),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFE8C87A)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.mic_off_rounded, color: Color(0xFF8A6D1F)),
+          const SizedBox(width: 10),
+          const Expanded(
+            child: Text(
+              'Mic không dùng được trong Facebook. Bấm … ở góc trên, chọn “Mở bằng Safari/Chrome” để nói tiếng Nhật. Trong Facebook bạn vẫn đi lại và chạm chọn câu trả lời được.',
+              style: TextStyle(height: 1.35, fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(width: 8),
+          FilledButton.icon(
+            key: const Key('copy-game-link'),
+            onPressed: _copyGameLink,
+            icon: const Icon(Icons.link_rounded, size: 18),
+            label: const Text('Sao chép link'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const MinamiAppBarTitle('Phố Nhật nhập vai MINAMI'),
+        actions: [
+          Chip(
+            avatar: const Icon(Icons.stars_rounded, size: 18),
+            label: Text('$_totalPoints điểm'),
+          ),
+          const SizedBox(width: 10),
+        ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
-          Row(
-            children: [
-              const MinamiLogoMark(size: 36),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  _cityId == 'dazaifu'
-                      ? 'Đi dạo đường hoa anh đào Dazaifu, vào trường nói tiếng Nhật'
-                      : 'Đi dạo Kagoshima, nói tiếng Nhật với người bản xứ AI',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w800),
-                ),
-              ),
-              Chip(
-                avatar: const Icon(Icons.stars_rounded, size: 18),
-                label: Text('$_totalPoints điểm'),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          const Text(
-            'Dùng cần điều khiển (hoặc WASD/phím mũi tên, chạm điểm đến) để đi dạo phố, vào combini/quán, đi lại bên trong và nói chuyện. Bật mic nói tiếng Nhật, hoặc chạm chọn câu trả lời.',
-            style: TextStyle(color: Color(0xFF686868), height: 1.4),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            '🎮 Quyền lợi thành viên MINAMI: chơi thử miễn phí, đăng nhập để lưu điểm, kết bạn và tìm bạn học cùng luyện hội thoại.',
-            style: TextStyle(color: Color(0xFF963D43), height: 1.4),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final city in roleplayCities)
-                ChoiceChip(
-                  key: Key('city-${city.id}'),
-                  avatar: Icon(
-                    city.unlocked
-                        ? Icons.location_city_rounded
-                        : Icons.lock_rounded,
-                    size: 16,
+          // Compact horizontal city selector (never stacks vertically).
+          SizedBox(
+            height: 40,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                for (final city in roleplayCities)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      key: Key('city-${city.id}'),
+                      visualDensity: VisualDensity.compact,
+                      avatar: Icon(
+                        city.unlocked
+                            ? Icons.location_city_rounded
+                            : Icons.lock_rounded,
+                        size: 15,
+                      ),
+                      label: Text(
+                        city.unlocked
+                            ? '${city.nameVi} ${city.nameJa}'
+                            : '${city.nameVi} · ${city.noteVi}',
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                      selected: _cityId == city.id,
+                      onSelected:
+                          city.unlocked ? (_) => _switchCity(city.id) : null,
+                    ),
                   ),
-                  label: Text(
-                    city.unlocked
-                        ? '${city.nameVi} ${city.nameJa}'
-                        : '${city.nameVi} · ${city.noteVi}',
-                  ),
-                  selected: _cityId == city.id,
-                  onSelected:
-                      city.unlocked ? (_) => _switchCity(city.id) : null,
-                ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          _streetScene(),
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              _cityId == 'dazaifu'
-                  ? 'Ảnh Dazaifu (trường của Nam & đền Tenmangu): Nam'
-                  : 'Ảnh Kagoshima: Nam',
-              style: TextStyle(fontSize: 11, color: Color(0xFF99928C)),
+              ],
             ),
           ),
-          const SizedBox(height: 14),
-          if (_active == null) _questList() else _dialoguePanel(),
+          const SizedBox(height: 8),
+          if (_inFacebook) ...[
+            _facebookMicBanner(),
+            const SizedBox(height: 8),
+          ],
+          // Tall game scene; dialogue overlays its bottom edge.
+          Stack(
+            children: [
+              _streetScene(),
+              if (_active != null)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 430),
+                    child: SingleChildScrollView(child: _dialoguePanel()),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (_active == null) _questList(),
+          const SizedBox(height: 8),
+          const Text(
+            '🎮 Chơi thử miễn phí · đăng nhập để lưu điểm, kết bạn và tìm bạn học cùng luyện hội thoại.',
+            style: TextStyle(color: Color(0xFF963D43), height: 1.35),
+          ),
         ],
       ),
     );
@@ -467,7 +523,7 @@ class _MinamiKagoshimaRoleplayScreenState
         ClipRRect(
           borderRadius: BorderRadius.circular(20),
           child: AspectRatio(
-            aspectRatio: 4 / 3,
+            aspectRatio: 0.85,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final viewW = constraints.maxWidth;
@@ -505,6 +561,18 @@ class _MinamiKagoshimaRoleplayScreenState
                     },
                     child: Stack(
                       children: [
+                        // Real photo background, fully visible.
+                        if (!scene.isInterior || scene.id == 'dz-tenmangu')
+                          Positioned.fill(
+                            child: _PhotoImage(
+                              asset: scene.id == 'dz-tenmangu'
+                                  ? _locationPhotos['dz-tenmangu']!
+                                  : (_cityId == 'dazaifu'
+                                      ? _locationPhotos['dz-gate']!
+                                      : _locationPhotos['station']!),
+                              height: viewH,
+                            ),
+                          ),
                         Positioned.fill(
                           child: CustomPaint(
                             painter: _WorldPainter(
@@ -516,6 +584,8 @@ class _MinamiKagoshimaRoleplayScreenState
                                   ? dazaifuBuildings
                                   : streetBuildings,
                               petalPhase: _world.player.walkPhase,
+                              photoBackground: !scene.isInterior ||
+                                  scene.id == 'dz-tenmangu',
                               completed: {
                                 for (final c in _characters)
                                   if (_completed.contains(c.id)) c.locationId
@@ -523,28 +593,6 @@ class _MinamiKagoshimaRoleplayScreenState
                             ),
                           ),
                         ),
-                        if (scene.id == 'dz-tenmangu')
-                          Positioned.fill(
-                            child: Opacity(
-                              opacity: 0.5,
-                              child: _PhotoImage(
-                                asset: _locationPhotos['dz-tenmangu']!,
-                                height: viewH,
-                              ),
-                            ),
-                          ),
-                        if (!scene.isInterior)
-                          Positioned.fill(
-                            child: Opacity(
-                              opacity: _cityId == 'dazaifu' ? 0.55 : 0.35,
-                              child: _PhotoImage(
-                                asset: _cityId == 'dazaifu'
-                                    ? _locationPhotos['dz-gate']!
-                                    : _locationPhotos['station']!,
-                                height: viewH,
-                              ),
-                            ),
-                          ),
                         // NPCs
                         for (final n in scene.npcs)
                           Positioned(
@@ -1221,6 +1269,7 @@ class _WorldPainter extends CustomPainter {
     required this.locations,
     required this.buildings,
     this.petalPhase = 0,
+    this.photoBackground = false,
   });
   final WorldScene scene;
   final Vec cam;
@@ -1229,6 +1278,9 @@ class _WorldPainter extends CustomPainter {
   final List<RoleplayLocation> locations;
   final Map<String, WorldRect> buildings;
   final double petalPhase;
+
+  /// Real photo sits behind; paint only buildings/labels, no opaque bands.
+  final bool photoBackground;
 
   bool get _isDazaifu =>
       scene.id.startsWith('dz-') || scene.id == 'dazaifu-street';
@@ -1250,30 +1302,32 @@ class _WorldPainter extends CustomPainter {
   }
 
   void _paintStreet(Canvas canvas, Size size) {
-    canvas.drawRect(
-        Offset.zero & size, Paint()..color = const Color(0xFFBFE3F2));
-    // Ground / sidewalk / road bands in world space
-    canvas.drawRect(
-      _r(WorldRect(0, 330, scene.width, 430)),
-      Paint()..color = const Color(0xFFDDE8D5),
-    );
-    canvas.drawRect(
-      _r(WorldRect(0, 560, scene.width, 130)),
-      Paint()..color = const Color(0xFF5B6670),
-    );
-    final dash = Paint()..color = Colors.white;
-    for (var x = 10.0; x < scene.width; x += 70) {
-      canvas.drawRect(_r(WorldRect(x, 618, 36, 6)), dash);
+    if (!photoBackground) {
+      canvas.drawRect(
+          Offset.zero & size, Paint()..color = const Color(0xFFBFE3F2));
+      // Ground / sidewalk / road bands in world space
+      canvas.drawRect(
+        _r(WorldRect(0, 330, scene.width, 430)),
+        Paint()..color = const Color(0xFFDDE8D5),
+      );
+      canvas.drawRect(
+        _r(WorldRect(0, 560, scene.width, 130)),
+        Paint()..color = const Color(0xFF5B6670),
+      );
+      final dash = Paint()..color = Colors.white;
+      for (var x = 10.0; x < scene.width; x += 70) {
+        canvas.drawRect(_r(WorldRect(x, 618, 36, 6)), dash);
+      }
+      // Sakurajima backdrop
+      final volcano = Path()
+        ..moveTo((1050 - cam.x) * scale, (330 - cam.y) * scale)
+        ..lineTo((1330 - cam.x) * scale, (40 - cam.y) * scale)
+        ..lineTo((1420 - cam.x) * scale, (80 - cam.y) * scale)
+        ..lineTo((1680 - cam.x) * scale, (330 - cam.y) * scale)
+        ..close();
+      canvas.drawPath(volcano,
+          Paint()..color = const Color(0xFF7A8B99).withValues(alpha: 0.55));
     }
-    // Sakurajima backdrop
-    final volcano = Path()
-      ..moveTo((1050 - cam.x) * scale, (330 - cam.y) * scale)
-      ..lineTo((1330 - cam.x) * scale, (40 - cam.y) * scale)
-      ..lineTo((1420 - cam.x) * scale, (80 - cam.y) * scale)
-      ..lineTo((1680 - cam.x) * scale, (330 - cam.y) * scale)
-      ..close();
-    canvas.drawPath(volcano,
-        Paint()..color = const Color(0xFF7A8B99).withValues(alpha: 0.55));
 
     if (_isDazaifu) _paintSakuraRoad(canvas, size);
     for (final location in locations) {
@@ -1281,7 +1335,9 @@ class _WorldPainter extends CustomPainter {
       final r = _r(rect);
       canvas.drawRRect(
         RRect.fromRectAndRadius(r, const Radius.circular(10)),
-        Paint()..color = Color(location.colorValue),
+        Paint()
+          ..color = Color(location.colorValue)
+              .withValues(alpha: photoBackground ? 0.72 : 1),
       );
       // Roof
       canvas.drawRect(
@@ -1289,7 +1345,8 @@ class _WorldPainter extends CustomPainter {
         Paint()..color = const Color(0xFF37424D),
       );
       // Windows
-      final win = Paint()..color = Colors.white.withValues(alpha: 0.85);
+      final win = Paint()
+        ..color = Colors.white.withValues(alpha: photoBackground ? 0.45 : 0.85);
       for (var i = 0; i < 3; i++) {
         for (var j = 0; j < 2; j++) {
           canvas.drawRect(
@@ -1311,51 +1368,21 @@ class _WorldPainter extends CustomPainter {
       _text(canvas, location.sign, Offset(r.center.dx, r.top + 12), 15,
           Colors.white,
           bold: true);
-      _text(
+      _labelPill(
         canvas,
         completed.contains(location.id)
             ? '✓ ${location.nameVi}'
             : location.nameVi,
-        Offset(r.center.dx, r.bottom + 8),
-        11,
-        const Color(0xFF293D43),
-        bold: true,
+        Offset(r.center.dx, r.bottom + 10),
       );
     }
   }
 
-  /// Sakura tree road: tree canopies along the road + falling petals
-  /// drifting while the player walks (petalPhase advances with steps).
+  /// Subtle falling petals only — the real sakura photo stays visible.
   void _paintSakuraRoad(Canvas canvas, Size size) {
-    // Road band down the middle of the campus
-    canvas.drawRect(
-      _r(WorldRect(0, 400, scene.width, 180)),
-      Paint()..color = const Color(0xFF9AA0A3).withValues(alpha: 0.85),
-    );
-    final trunk = Paint()..color = const Color(0xFF5D4037);
-    final canopy = Paint()
-      ..color = const Color(0xFFF6C6D5).withValues(alpha: 0.92);
-    final canopy2 = Paint()
-      ..color = const Color(0xFFF9DCE6).withValues(alpha: 0.92);
-    for (var i = 0; i < (scene.width / 122).ceil(); i++) {
-      final x = 60.0 + i * 122;
-      for (final y in [372.0, 612.0]) {
-        canvas.drawRect(_r(WorldRect(x - 5, y - 46, 10, 52)), trunk);
-        canvas.drawCircle(
-          Offset((x - cam.x) * scale, (y - 78 - cam.y) * scale),
-          52 * scale,
-          i.isEven ? canopy : canopy2,
-        );
-        canvas.drawCircle(
-          Offset((x + 34 - cam.x) * scale, (y - 52 - cam.y) * scale),
-          36 * scale,
-          canopy2,
-        );
-      }
-    }
-    // Falling petals
-    final petal = Paint()..color = const Color(0xFFF8BBD0);
-    for (var i = 0; i < 46; i++) {
+    final petal = Paint()
+      ..color = const Color(0xFFF8BBD0).withValues(alpha: 0.5);
+    for (var i = 0; i < 18; i++) {
       final seed = i * 137.5;
       final fall = (petalPhase * 26 + seed) % 520;
       final x = (seed * 7.3) % scene.width + 18 * ((fall / 60) % 2 - 1);
@@ -1363,8 +1390,8 @@ class _WorldPainter extends CustomPainter {
       canvas.drawOval(
         Rect.fromCenter(
           center: Offset((x - cam.x) * scale, (y - cam.y) * scale),
-          width: 9 * scale,
-          height: 6 * scale,
+          width: 7 * scale,
+          height: 5 * scale,
         ),
         petal,
       );
@@ -1372,11 +1399,17 @@ class _WorldPainter extends CustomPainter {
   }
 
   void _paintInterior(Canvas canvas, Size size) {
-    canvas.drawRect(
-        Offset.zero & size, Paint()..color = const Color(0xFFF3EAD9));
+    if (photoBackground) {
+      canvas.drawRect(Offset.zero & size,
+          Paint()..color = Colors.white.withValues(alpha: 0.14));
+    } else {
+      canvas.drawRect(
+          Offset.zero & size, Paint()..color = const Color(0xFFF3EAD9));
+    }
     // Floor tiles
     final tile = Paint()
-      ..color = const Color(0xFFE2D5BE)
+      ..color =
+          const Color(0xFFE2D5BE).withValues(alpha: photoBackground ? 0.35 : 1)
       ..strokeWidth = 1;
     for (var x = 0.0; x <= scene.width; x += 75) {
       canvas.drawLine(
@@ -1393,8 +1426,11 @@ class _WorldPainter extends CustomPainter {
       );
     }
     // Back wall
-    canvas.drawRect(_r(const WorldRect(0, 0, 900, 70)),
-        Paint()..color = const Color(0xFF8A6D4F));
+    canvas.drawRect(
+        _r(const WorldRect(0, 0, 900, 70)),
+        Paint()
+          ..color = const Color(0xFF8A6D4F)
+              .withValues(alpha: photoBackground ? 0.75 : 1));
     final location = locations.firstWhere((l) => l.id == scene.id);
     _text(canvas, '${location.sign}  ${location.nameJa}',
         Offset((450 - cam.x) * scale, (24 - cam.y) * scale), 18, Colors.white,
@@ -1442,6 +1478,31 @@ class _WorldPainter extends CustomPainter {
         bold: true);
   }
 
+  void _labelPill(Canvas canvas, String text, Offset center) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: const TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+          color: Color(0xFF293D43),
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final rect = RRect.fromRectAndRadius(
+      Rect.fromCenter(
+        center: Offset(center.dx, center.dy + 8),
+        width: painter.width + 14,
+        height: 20,
+      ),
+      const Radius.circular(10),
+    );
+    canvas.drawRRect(
+        rect, Paint()..color = Colors.white.withValues(alpha: 0.88));
+    painter.paint(canvas, Offset(center.dx - painter.width / 2, center.dy + 1));
+  }
+
   void _text(
       Canvas canvas, String text, Offset center, double fontSize, Color color,
       {bool bold = false}) {
@@ -1465,5 +1526,6 @@ class _WorldPainter extends CustomPainter {
       old.cam.x != cam.x ||
       old.cam.y != cam.y ||
       old.petalPhase != petalPhase ||
-      old.completed != completed;
+      old.completed != completed ||
+      old.photoBackground != photoBackground;
 }

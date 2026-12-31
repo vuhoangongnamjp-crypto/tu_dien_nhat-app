@@ -774,6 +774,3877 @@
       "verification_source": null,
       "needs_review": true,
       "review_note": "Từ vựng và pinyin đối chiếu danh mục HSK 3.0 đề cương 2025; nghĩa tiếng Việt đối chiếu CVDICT theo đúng giản thể và pinyin. Ngữ pháp và câu ví dụ lấy từ các dòng được ghi nguồn trong danh mục ngữ pháp HSK 3.0. Bản dịch tiếng Việt và pinyin câu ví dụ là phần biên tập MINAMI, cần giáo viên rà soát độc lập; không đánh dấu xác minh."
+    },
+    {
+      "id": "zh-hsk9-05",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 05 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "垫",
+          "pinyin": "diàn",
+          "meaningVi": "đệm; lót; thảm",
+          "sourceId": 6279,
+          "sourcePdfPage": 236
+        },
+        {
+          "hanzi": "垫底",
+          "pinyin": "diàndǐ",
+          "meaningVi": "để cái gì đó xuống đáy; ăn tạm để cầm cự đến bữa; làm nền tảng",
+          "sourceId": 6280,
+          "sourcePdfPage": 236
+        },
+        {
+          "hanzi": "奠定",
+          "pinyin": "diàndìng",
+          "meaningVi": "thiết lập; ổn định; xác định",
+          "sourceId": 6281,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "淀粉",
+          "pinyin": "diànfěn",
+          "meaningVi": "tinh bột; amylum (C6H10O5)n",
+          "sourceId": 6282,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "惦记",
+          "pinyin": "diànjì",
+          "meaningVi": "nghĩ đến; cứ nghĩ về; quan tâm đến",
+          "sourceId": 6283,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "电台",
+          "pinyin": "diàntái",
+          "meaningVi": "máy phát thu; trạm phát sóng; đài phát thanh",
+          "sourceId": 6284,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "殿堂",
+          "pinyin": "diàntáng",
+          "meaningVi": "cung điện; đại sảnh; tòa nhà đền chùa",
+          "sourceId": 6285,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "电网",
+          "pinyin": "diànwǎng",
+          "meaningVi": "lưới điện; mạng lưới điện; lưới dây điện có điện",
+          "sourceId": 6286,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "电线",
+          "pinyin": "diànxiàn",
+          "meaningVi": "dây điện; dây nguồn; LT:根[gen1]",
+          "sourceId": 6287,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "电信",
+          "pinyin": "diànxìn",
+          "meaningVi": "viễn thông",
+          "sourceId": 6288,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "电讯",
+          "pinyin": "diànxùn",
+          "meaningVi": "viễn thông; telecom",
+          "sourceId": 6289,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "垫子",
+          "pinyin": "diànzi",
+          "meaningVi": "đệm; thảm; miếng lót",
+          "sourceId": 6290,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "叼",
+          "pinyin": "diāo",
+          "meaningVi": "ngậm trong miệng (như người hút thuốc ngậm điếu thuốc hoặc chó ngậm khúc xương)",
+          "sourceId": 6291,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "雕",
+          "pinyin": "diāo",
+          "meaningVi": "biến thể của 雕[diao1], chạm khắc",
+          "sourceId": 6292,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "雕刻",
+          "pinyin": "diāokè",
+          "meaningVi": "khắc; chạm khắc; điêu khắc",
+          "sourceId": 6293,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "刁难",
+          "pinyin": "diāonàn",
+          "meaningVi": "gây khó dễ cho ai; cố tình làm cho khó khăn; Phát âm Đài Loan [diao1 nan2]",
+          "sourceId": 6294,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "雕塑",
+          "pinyin": "diāosù",
+          "meaningVi": "bức tượng; tượng Phật; tác phẩm điêu khắc",
+          "sourceId": 6295,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "雕像",
+          "pinyin": "diāoxiàng",
+          "meaningVi": "tượng điêu khắc; tượng (khắc); LT:尊[zun1]",
+          "sourceId": 6296,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "凋谢",
+          "pinyin": "diāoxiè",
+          "meaningVi": "héo úa; tàn úa; khô héo",
+          "sourceId": 6297,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "调",
+          "pinyin": "diào",
+          "meaningVi": "điều chuyển; di chuyển (quân đội hoặc cán bộ); điều tra",
+          "sourceId": 6298,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "调度",
+          "pinyin": "diàodù",
+          "meaningVi": "điều phối (xe cộ, nhân viên, v.v.); lên lịch; quản lý",
+          "sourceId": 6299,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "掉队",
+          "pinyin": "diàoduì",
+          "meaningVi": "bị tụt lại; phải rời khỏi",
+          "sourceId": 6300,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "掉头",
+          "pinyin": "diàotóu",
+          "meaningVi": "quay đầu; quay lại; quay hướng",
+          "sourceId": 6301,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "吊销",
+          "pinyin": "diàoxiāo",
+          "meaningVi": "đình chỉ (một thỏa thuận); thu hồi",
+          "sourceId": 6302,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "爹",
+          "pinyin": "diē",
+          "meaningVi": "ba",
+          "sourceId": 6303,
+          "sourcePdfPage": 237
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“垫” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "thiết lập; ổn định; xác định",
+            "tinh bột; amylum (C6H10O5)n",
+            "đệm; lót; thảm",
+            "để cái gì đó xuống đáy; ăn tạm để cầm cự đến bữa; làm nền tảng"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“垫底” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "cung điện; đại sảnh; tòa nhà đền chùa",
+            "để cái gì đó xuống đáy; ăn tạm để cầm cự đến bữa; làm nền tảng",
+            "nghĩ đến; cứ nghĩ về; quan tâm đến",
+            "máy phát thu; trạm phát sóng; đài phát thanh"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“奠定” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "thiết lập; ổn định; xác định",
+            "lưới điện; mạng lưới điện; lưới dây điện có điện",
+            "dây điện; dây nguồn; LT:根[gen1]",
+            "viễn thông"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“淀粉” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "viễn thông; telecom",
+            "đệm; thảm; miếng lót",
+            "ngậm trong miệng (như người hút thuốc ngậm điếu thuốc hoặc chó ngậm khúc xương)",
+            "tinh bột; amylum (C6H10O5)n"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“惦记” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "khắc; chạm khắc; điêu khắc",
+            "gây khó dễ cho ai; cố tình làm cho khó khăn; Phát âm Đài Loan [diao1 nan2]",
+            "nghĩ đến; cứ nghĩ về; quan tâm đến",
+            "biến thể của 雕[diao1], chạm khắc"
+          ],
+          "answerIndex": 1
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-06",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 06 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "跌幅",
+          "pinyin": "diēfú",
+          "meaningVi": "sự giảm (về giá trị); mức độ sụt giảm",
+          "sourceId": 6304,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "叠",
+          "pinyin": "dié",
+          "meaningVi": "biến thể của 疊|叠[die2]",
+          "sourceId": 6305,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "碟",
+          "pinyin": "dié",
+          "meaningVi": "đĩa; dĩa",
+          "sourceId": 6306,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "迭起",
+          "pinyin": "diéqǐ",
+          "meaningVi": "liên tục phát sinh; phát sinh lặp đi lặp lại",
+          "sourceId": 6307,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "丁",
+          "pinyin": "dīng",
+          "meaningVi": "họ [Ding1]",
+          "sourceId": 6308,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "盯",
+          "pinyin": "dīng",
+          "meaningVi": "nhìn chăm chú; tập trung chú ý; nhìn chằm chằm",
+          "sourceId": 6309,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "叮嘱",
+          "pinyin": "dīngzhǔ",
+          "meaningVi": "cảnh báo nhiều lần; khuyên nhủ; nhắc đi nhắc lại",
+          "sourceId": 6310,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "钉子",
+          "pinyin": "dīngzi",
+          "meaningVi": "đinh; vấn đề trở ngại; người phá hoại",
+          "sourceId": 6311,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "顶多",
+          "pinyin": "dǐngduō",
+          "meaningVi": "nhiều nhất; tối đa",
+          "sourceId": 6312,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "顶级",
+          "pinyin": "dǐngjí",
+          "meaningVi": "hàng đầu; hạng nhất",
+          "sourceId": 6313,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "顶尖",
+          "pinyin": "dǐngjiān",
+          "meaningVi": "đỉnh; điểm cao nhất; tốt nhất thế giới",
+          "sourceId": 6314,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "钉",
+          "pinyin": "dìng",
+          "meaningVi": "cái đinh; theo sát; giục ai đó (làm gì đó)",
+          "sourceId": 6315,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "订购",
+          "pinyin": "dìnggòu",
+          "meaningVi": "đặt hàng; đăng ký mua",
+          "sourceId": 6316,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "定金",
+          "pinyin": "dìngjīn",
+          "meaningVi": "tiền đặt cọc; thanh toán trước",
+          "sourceId": 6317,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "定居",
+          "pinyin": "dìngjū",
+          "meaningVi": "định cư (ở một thành phố, quốc gia,...); sinh sống",
+          "sourceId": 6318,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "订立",
+          "pinyin": "dìnglì",
+          "meaningVi": "ký kết (hiệp ước, hợp đồng, thỏa thuận, v.v.); thiết lập (quy tắc, v.v.)",
+          "sourceId": 6319,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "定律",
+          "pinyin": "dìnglǜ",
+          "meaningVi": "định luật khoa học (ví dụ: định luật bảo toàn năng lượng); (trong quan hệ con người) khái quát dựa trên quan sát (ví dụ: \"quyền lực làm tha hóa\")",
+          "sourceId": 6320,
+          "sourcePdfPage": 237
+        },
+        {
+          "hanzi": "定论",
+          "pinyin": "dìnglùn",
+          "meaningVi": "kết luận cuối cùng; lập luận được chấp nhận",
+          "sourceId": 6321,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "定向",
+          "pinyin": "dìngxiàng",
+          "meaningVi": "định hướng; có tính hướng dẫn; được hướng dẫn",
+          "sourceId": 6322,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "定心丸",
+          "pinyin": "dìngxīnwán",
+          "meaningVi": "thuốc an thần; điều gì đó làm yên tâm",
+          "sourceId": 6323,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "订阅",
+          "pinyin": "dìngyuè",
+          "meaningVi": "sự đăng ký; theo dõi",
+          "sourceId": 6324,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "定做",
+          "pinyin": "dìngzuò",
+          "meaningVi": "đặt làm theo yêu cầu",
+          "sourceId": 6325,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "丢脸",
+          "pinyin": "diūliǎn",
+          "meaningVi": "mất mặt; nhục nhã",
+          "sourceId": 6326,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "丢弃",
+          "pinyin": "diūqì",
+          "meaningVi": "vứt bỏ; từ bỏ",
+          "sourceId": 6327,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "丢人",
+          "pinyin": "diūrén",
+          "meaningVi": "mất mặt",
+          "sourceId": 6328,
+          "sourcePdfPage": 238
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“跌幅” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "liên tục phát sinh; phát sinh lặp đi lặp lại",
+            "sự giảm (về giá trị); mức độ sụt giảm",
+            "biến thể của 疊|叠[die2]",
+            "đĩa; dĩa"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“叠” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "biến thể của 疊|叠[die2]",
+            "họ [Ding1]",
+            "nhìn chăm chú; tập trung chú ý; nhìn chằm chằm",
+            "cảnh báo nhiều lần; khuyên nhủ; nhắc đi nhắc lại"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“碟” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "đinh; vấn đề trở ngại; người phá hoại",
+            "nhiều nhất; tối đa",
+            "hàng đầu; hạng nhất",
+            "đĩa; dĩa"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“迭起” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "cái đinh; theo sát; giục ai đó (làm gì đó)",
+            "đặt hàng; đăng ký mua",
+            "liên tục phát sinh; phát sinh lặp đi lặp lại",
+            "đỉnh; điểm cao nhất; tốt nhất thế giới"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“丁” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "ký kết (hiệp ước, hợp đồng, thỏa thuận, v.v.); thiết lập (quy tắc, v.v.)",
+            "họ [Ding1]",
+            "tiền đặt cọc; thanh toán trước",
+            "định cư (ở một thành phố, quốc gia,...); sinh sống"
+          ],
+          "answerIndex": 2
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-07",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 07 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "丢三落四",
+          "pinyin": "diūsān-làsì",
+          "meaningVi": "đãng trí; đầu óc trống rỗng",
+          "sourceId": 6329,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "东奔西走",
+          "pinyin": "dōngbēn-xīzǒu",
+          "meaningVi": "chạy đông chạy tây (thành ngữ); bận rộn chạy đi chạy lại; bận tối mắt tối mũi; nhảy lò cò",
+          "sourceId": 6330,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "东道主",
+          "pinyin": "dōngdàozhǔ",
+          "meaningVi": "chủ nhà; chủ trì chính thức (ví dụ: địa điểm tổ chức trò chơi hoặc hội nghị)",
+          "sourceId": 6331,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "东张西望",
+          "pinyin": "dōngzhāng-xīwàng",
+          "meaningVi": "nhìn tứ phía (thành ngữ); nhìn quanh quất",
+          "sourceId": 6332,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "董事",
+          "pinyin": "dǒngshì",
+          "meaningVi": "thành viên hội đồng quản trị",
+          "sourceId": 6333,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "懂事",
+          "pinyin": "dǒngshì",
+          "meaningVi": "trưởng thành, không còn ngây thơ của trẻ con; nhận biết được chuyện gì đang xảy ra trên thế giới; (đặc biệt là trẻ em) hiểu chuyện; chu đáo; thông minh",
+          "sourceId": 6334,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "董事会",
+          "pinyin": "dǒngshìhuì",
+          "meaningVi": "hội đồng quản trị",
+          "sourceId": 6335,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "董事长",
+          "pinyin": "dǒngshìzhǎng",
+          "meaningVi": "chủ tịch hội đồng quản trị",
+          "sourceId": 6336,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动不动",
+          "pinyin": "dòngbudòng",
+          "meaningVi": "(thường theo sau bởi 就[jiu4]) dễ dàng (nổi giận, cảm lạnh, v.v.); ngay lập tức",
+          "sourceId": 6337,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动荡",
+          "pinyin": "dòngdàng",
+          "meaningVi": "biến thể của 動蕩|动荡[dong4 dang4]",
+          "sourceId": 6338,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动感",
+          "pinyin": "dònggǎn",
+          "meaningVi": "cảm giác chuyển động (thường trong tác phẩm nghệ thuật tĩnh); năng động; sinh động",
+          "sourceId": 6339,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动工",
+          "pinyin": "dònggōng",
+          "meaningVi": "bắt đầu (một dự án xây dựng)",
+          "sourceId": 6340,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "冻结",
+          "pinyin": "dòngjié",
+          "meaningVi": "đóng băng (nước, v.v.); (nghĩa bóng) đóng băng (tài sản, giá cả, v.v.)",
+          "sourceId": 6341,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动静",
+          "pinyin": "dòngjing",
+          "meaningVi": "chuyển động (có thể phát hiện); dấu hiệu của hoạt động; động và tĩnh",
+          "sourceId": 6342,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "栋梁",
+          "pinyin": "dòngliáng",
+          "meaningVi": "xà nhà; xà nhà và dầm; người có thể gánh vác trách nhiệm nặng nề",
+          "sourceId": 6343,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动脉",
+          "pinyin": "dòngmài",
+          "meaningVi": "động mạch",
+          "sourceId": 6344,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动身",
+          "pinyin": "dòngshēn",
+          "meaningVi": "lên đường; rời đi",
+          "sourceId": 6345,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动弹",
+          "pinyin": "dòngtan",
+          "meaningVi": "nhúc nhích",
+          "sourceId": 6346,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动向",
+          "pinyin": "dòngxiàng",
+          "meaningVi": "xu hướng; khuynh hướng",
+          "sourceId": 6347,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "洞穴",
+          "pinyin": "dòngxué",
+          "meaningVi": "hang; động",
+          "sourceId": 6348,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动摇",
+          "pinyin": "dòngyáo",
+          "meaningVi": "lung lay; do dự; đung đưa",
+          "sourceId": 6349,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动用",
+          "pinyin": "dòngyòng",
+          "meaningVi": "sử dụng; đưa vào sử dụng",
+          "sourceId": 6350,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "动员",
+          "pinyin": "dòngyuán",
+          "meaningVi": "huy động; sự huy động; LT:次[ci4]",
+          "sourceId": 6351,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "兜",
+          "pinyin": "dōu",
+          "meaningVi": "túi; bao; gói lại hoặc chứa trong túi",
+          "sourceId": 6352,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "兜售",
+          "pinyin": "dōushòu",
+          "meaningVi": "rao bán; bán dạo",
+          "sourceId": 6353,
+          "sourcePdfPage": 238
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“丢三落四” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "đãng trí; đầu óc trống rỗng",
+            "chạy đông chạy tây (thành ngữ); bận rộn chạy đi chạy lại; bận tối mắt tối mũi; nhảy lò cò",
+            "chủ nhà; chủ trì chính thức (ví dụ: địa điểm tổ chức trò chơi hoặc hội nghị)",
+            "nhìn tứ phía (thành ngữ); nhìn quanh quất"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“东奔西走” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "thành viên hội đồng quản trị",
+            "trưởng thành, không còn ngây thơ của trẻ con; nhận biết được chuyện gì đang xảy ra trên thế giới; (đặc biệt là trẻ em) hiểu chuyện; chu đáo; thông minh",
+            "hội đồng quản trị",
+            "chạy đông chạy tây (thành ngữ); bận rộn chạy đi chạy lại; bận tối mắt tối mũi; nhảy lò cò"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“东道主” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "(thường theo sau bởi 就[jiu4]) dễ dàng (nổi giận, cảm lạnh, v.v.); ngay lập tức",
+            "biến thể của 動蕩|动荡[dong4 dang4]",
+            "chủ nhà; chủ trì chính thức (ví dụ: địa điểm tổ chức trò chơi hoặc hội nghị)",
+            "chủ tịch hội đồng quản trị"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“东张西望” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "đóng băng (nước, v.v.); (nghĩa bóng) đóng băng (tài sản, giá cả, v.v.)",
+            "nhìn tứ phía (thành ngữ); nhìn quanh quất",
+            "cảm giác chuyển động (thường trong tác phẩm nghệ thuật tĩnh); năng động; sinh động",
+            "bắt đầu (một dự án xây dựng)"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“董事” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "thành viên hội đồng quản trị",
+            "chuyển động (có thể phát hiện); dấu hiệu của hoạt động; động và tĩnh",
+            "xà nhà; xà nhà và dầm; người có thể gánh vác trách nhiệm nặng nề",
+            "động mạch"
+          ],
+          "answerIndex": 3
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-08",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 08 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "抖",
+          "pinyin": "dǒu",
+          "meaningVi": "run rẩy; rung lên; tiết lộ",
+          "sourceId": 6354,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "陡",
+          "pinyin": "dǒu",
+          "meaningVi": "dốc; dựng đứng; đột ngột",
+          "sourceId": 6355,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "陡峭",
+          "pinyin": "dǒuqiào",
+          "meaningVi": "dựng đứng",
+          "sourceId": 6356,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "斗",
+          "pinyin": "dòu",
+          "meaningVi": "viết tắt của chòm sao Đại Hùng 北斗星[Bei3 dou3 xing1]",
+          "sourceId": 6357,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "逗留",
+          "pinyin": "dòuliú",
+          "meaningVi": "ở lại; dừng chân",
+          "sourceId": 6358,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "斗志",
+          "pinyin": "dòuzhì",
+          "meaningVi": "ý chí chiến đấu; tinh thần chiến đấu",
+          "sourceId": 6359,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "豆子",
+          "pinyin": "dòuzi",
+          "meaningVi": "đậu; đỗ; LT:顆|颗[ke1]",
+          "sourceId": 6360,
+          "sourcePdfPage": 238
+        },
+        {
+          "hanzi": "督促",
+          "pinyin": "dūcù",
+          "meaningVi": "giám sát và thúc đẩy hoàn thành nhiệm vụ; thúc giục",
+          "sourceId": 6361,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "都会",
+          "pinyin": "dūhuì",
+          "meaningVi": "thành phố; đô thị",
+          "sourceId": 6362,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "独",
+          "pinyin": "dú",
+          "meaningVi": "một mình; độc lập; đơn lẻ",
+          "sourceId": 6363,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "独家",
+          "pinyin": "dújiā",
+          "meaningVi": "độc quyền",
+          "sourceId": 6364,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "毒品",
+          "pinyin": "dúpǐn",
+          "meaningVi": "ma túy; ma dược; chất độc",
+          "sourceId": 6365,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "独身",
+          "pinyin": "dúshēn",
+          "meaningVi": "chưa kết hôn; độc thân; một mình",
+          "sourceId": 6366,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "读物",
+          "pinyin": "dúwù",
+          "meaningVi": "tài liệu đọc",
+          "sourceId": 6367,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "独一无二",
+          "pinyin": "dúyī-wú’èr",
+          "meaningVi": "độc nhất vô nhị (thành ngữ); không ai sánh kịp; không gì so sánh được",
+          "sourceId": 6368,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "赌",
+          "pinyin": "dǔ",
+          "meaningVi": "cá cược; đánh bạc",
+          "sourceId": 6369,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "赌博",
+          "pinyin": "dǔbó",
+          "meaningVi": "đánh bạc",
+          "sourceId": 6370,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "堵塞",
+          "pinyin": "dǔsè",
+          "meaningVi": "làm tắc; nghẽn",
+          "sourceId": 6371,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "杜绝",
+          "pinyin": "dùjué",
+          "meaningVi": "chấm dứt",
+          "sourceId": 6372,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "端正",
+          "pinyin": "duānzhèng",
+          "meaningVi": "ngay thẳng; đều đặn; đúng mực",
+          "sourceId": 6373,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "短暂",
+          "pinyin": "duǎnzàn",
+          "meaningVi": "thời gian ngắn; ngắn gọn; chốc lát",
+          "sourceId": 6374,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "断定",
+          "pinyin": "duàndìng",
+          "meaningVi": "kết luận; xác định; đi đến phán đoán",
+          "sourceId": 6375,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "断断续续",
+          "pinyin": "duànduànxùxù",
+          "meaningVi": "gián đoạn; lúc có lúc không; không liên tục",
+          "sourceId": 6376,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "断绝",
+          "pinyin": "duànjué",
+          "meaningVi": "cắt đứt; chấm dứt",
+          "sourceId": 6377,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "断裂",
+          "pinyin": "duànliè",
+          "meaningVi": "gãy; vỡ; đứt rời",
+          "sourceId": 6378,
+          "sourcePdfPage": 239
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“抖” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "dốc; dựng đứng; đột ngột",
+            "dựng đứng",
+            "viết tắt của chòm sao Đại Hùng 北斗星[Bei3 dou3 xing1]",
+            "run rẩy; rung lên; tiết lộ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“陡” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "ý chí chiến đấu; tinh thần chiến đấu",
+            "đậu; đỗ; LT:顆|颗[ke1]",
+            "dốc; dựng đứng; đột ngột",
+            "ở lại; dừng chân"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“陡峭” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "một mình; độc lập; đơn lẻ",
+            "dựng đứng",
+            "giám sát và thúc đẩy hoàn thành nhiệm vụ; thúc giục",
+            "thành phố; đô thị"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“斗” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "viết tắt của chòm sao Đại Hùng 北斗星[Bei3 dou3 xing1]",
+            "độc quyền",
+            "ma túy; ma dược; chất độc",
+            "chưa kết hôn; độc thân; một mình"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“逗留” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "tài liệu đọc",
+            "độc nhất vô nhị (thành ngữ); không ai sánh kịp; không gì so sánh được",
+            "cá cược; đánh bạc",
+            "ở lại; dừng chân"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-09",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 09 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "段落",
+          "pinyin": "duànluò",
+          "meaningVi": "đoạn; khoảng thời gian; đoạn văn",
+          "sourceId": 6379,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "断然",
+          "pinyin": "duànrán",
+          "meaningVi": "dứt khoát; dứt điểm; nhất quyết",
+          "sourceId": 6380,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "断章取义",
+          "pinyin": "duànzhāng-qǔyì",
+          "meaningVi": "(thành ngữ) trích dẫn sai ngữ cảnh",
+          "sourceId": 6381,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "堆积",
+          "pinyin": "duījī",
+          "meaningVi": "chất đống; chất thành đống; tích lũy",
+          "sourceId": 6382,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "堆砌",
+          "pinyin": "duīqì",
+          "meaningVi": "nghĩa đen: chất đống (gạch); nhồi nhét; bóng: viết văn hoa mỹ",
+          "sourceId": 6383,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "兑",
+          "pinyin": "duì",
+          "meaningVi": "họ [Dui4]",
+          "sourceId": 6384,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对岸",
+          "pinyin": "duì’àn",
+          "meaningVi": "bờ đối diện (của một vùng nước)",
+          "sourceId": 6385,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对白",
+          "pinyin": "duìbái",
+          "meaningVi": "lời thoại (trong phim hoặc vở kịch)",
+          "sourceId": 6386,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对策",
+          "pinyin": "duìcè",
+          "meaningVi": "biện pháp đối phó với tình huống",
+          "sourceId": 6387,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对得起",
+          "pinyin": "duìdeqǐ",
+          "meaningVi": "không phụ lòng; đối xử công bằng; xứng đáng với",
+          "sourceId": 6388,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对付",
+          "pinyin": "duìfu",
+          "meaningVi": "xử lý; đối phó; giải quyết; tạm xoay xở; làm cho xong; (tiếng địa phương) (thường dùng ở dạng phủ định) hòa hợp với (ai đó)",
+          "sourceId": 6389,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "兑换",
+          "pinyin": "duìhuàn",
+          "meaningVi": "chuyển đổi; trao đổi",
+          "sourceId": 6390,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对联",
+          "pinyin": "duìlián",
+          "meaningVi": "câu đối; cặp câu thơ đối nhau viết dọc hai bên cửa; LT:副[fu4],幅[fu2]",
+          "sourceId": 6391,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对流",
+          "pinyin": "duìliú",
+          "meaningVi": "đối lưu",
+          "sourceId": 6392,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对牛弹琴",
+          "pinyin": "duìniú-tánqín",
+          "meaningVi": "nghĩa đen: đàn gảy tai trâu (thành ngữ); nghĩa bóng: dâng món ngon cho người không biết thưởng thức; đàn gảy tai trâu",
+          "sourceId": 6393,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "兑现",
+          "pinyin": "duìxiàn",
+          "meaningVi": "(séc, v.v.) đổi tiền mặt; thực hiện cam kết",
+          "sourceId": 6394,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "队形",
+          "pinyin": "duìxíng",
+          "meaningVi": "đội hình",
+          "sourceId": 6395,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对弈",
+          "pinyin": "duìyì",
+          "meaningVi": "đánh cờ vây, cờ vua v.v.",
+          "sourceId": 6396,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对照",
+          "pinyin": "duìzhào",
+          "meaningVi": "đối chiếu; so sánh; đặt cạnh nhau để so sánh (như văn bản song song)",
+          "sourceId": 6397,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对症下药",
+          "pinyin": "duìzhèng-xiàyào",
+          "meaningVi": "nghĩa đen: kê đúng thuốc cho bệnh (thành ngữ); nghĩa bóng: nghiên cứu vấn đề để tìm cách giải quyết đúng; phải có bước đi thích hợp",
+          "sourceId": 6398,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "对峙",
+          "pinyin": "duìzhì",
+          "meaningVi": "(như núi, v.v.) đứng đối diện nhau; (nghĩa bóng) đối đầu nhau",
+          "sourceId": 6399,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "敦促",
+          "pinyin": "dūncù",
+          "meaningVi": "thúc giục; giục giã; thúc đẩy",
+          "sourceId": 6400,
+          "sourcePdfPage": 239
+        },
+        {
+          "hanzi": "敦厚",
+          "pinyin": "dūnhòu",
+          "meaningVi": "chân thành; thật thà và thành thật",
+          "sourceId": 6401,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "炖",
+          "pinyin": "dùn",
+          "meaningVi": "hầm",
+          "sourceId": 6402,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "多年来",
+          "pinyin": "duō nián lái",
+          "meaningVi": "trong nhiều năm qua",
+          "sourceId": 6403,
+          "sourcePdfPage": 240
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“段落” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "(thành ngữ) trích dẫn sai ngữ cảnh",
+            "chất đống; chất thành đống; tích lũy",
+            "đoạn; khoảng thời gian; đoạn văn",
+            "dứt khoát; dứt điểm; nhất quyết"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“断然” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "bờ đối diện (của một vùng nước)",
+            "dứt khoát; dứt điểm; nhất quyết",
+            "nghĩa đen: chất đống (gạch); nhồi nhét; bóng: viết văn hoa mỹ",
+            "họ [Dui4]"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“断章取义” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "(thành ngữ) trích dẫn sai ngữ cảnh",
+            "lời thoại (trong phim hoặc vở kịch)",
+            "biện pháp đối phó với tình huống",
+            "không phụ lòng; đối xử công bằng; xứng đáng với"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“堆积” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "xử lý; đối phó; giải quyết; tạm xoay xở; làm cho xong; (tiếng địa phương) (thường dùng ở dạng phủ định) hòa hợp với (ai đó)",
+            "chuyển đổi; trao đổi",
+            "câu đối; cặp câu thơ đối nhau viết dọc hai bên cửa; LT:副[fu4],幅[fu2]",
+            "chất đống; chất thành đống; tích lũy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“堆砌” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "nghĩa đen: đàn gảy tai trâu (thành ngữ); nghĩa bóng: dâng món ngon cho người không biết thưởng thức; đàn gảy tai trâu",
+            "(séc, v.v.) đổi tiền mặt; thực hiện cam kết",
+            "nghĩa đen: chất đống (gạch); nhồi nhét; bóng: viết văn hoa mỹ",
+            "đối lưu"
+          ],
+          "answerIndex": 1
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-10",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 10 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "多半",
+          "pinyin": "duōbàn",
+          "meaningVi": "phần lớn; phần nhiều; có khả năng nhất",
+          "sourceId": 6404,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "多边",
+          "pinyin": "duōbiān",
+          "meaningVi": "đa phương",
+          "sourceId": 6405,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "哆嗦",
+          "pinyin": "duōsuo",
+          "meaningVi": "run rẩy; lạnh cóng",
+          "sourceId": 6406,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "多心",
+          "pinyin": "duōxīn",
+          "meaningVi": "quá nhạy cảm; nghi ngờ",
+          "sourceId": 6407,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "夺冠",
+          "pinyin": "duóguàn",
+          "meaningVi": "giành ngôi quán quân; bóng gió: vô địch; thắng huy chương vàng",
+          "sourceId": 6408,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "夺魁",
+          "pinyin": "duókuí",
+          "meaningVi": "giành được; thắng",
+          "sourceId": 6409,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "堕落",
+          "pinyin": "duòluò",
+          "meaningVi": "sa đọa; thoái hóa; trở nên đồi bại",
+          "sourceId": 6410,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "鹅",
+          "pinyin": "é",
+          "meaningVi": "biến thể của 鵝|鹅[e2]",
+          "sourceId": 6411,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "额度",
+          "pinyin": "édù",
+          "meaningVi": "hạn ngạch; hạn mức (tín dụng)",
+          "sourceId": 6412,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "额外",
+          "pinyin": "éwài",
+          "meaningVi": "thêm; bổ sung",
+          "sourceId": 6413,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "讹诈",
+          "pinyin": "ézhà",
+          "meaningVi": "tống tiền bằng giả dối; tống tiền; lừa gạt",
+          "sourceId": 6414,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "恶",
+          "pinyin": "è",
+          "meaningVi": "dùng trong 惡心|恶心[e3 xin1]",
+          "sourceId": 6415,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "噩耗",
+          "pinyin": "èhào",
+          "meaningVi": "tin ai đó qua đời; tin buồn",
+          "sourceId": 6416,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "恶化",
+          "pinyin": "èhuà",
+          "meaningVi": "trở nên tồi tệ",
+          "sourceId": 6417,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "恶性",
+          "pinyin": "èxìng",
+          "meaningVi": "ác tính; độc ác; gây hại",
+          "sourceId": 6418,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "恶意",
+          "pinyin": "èyì",
+          "meaningVi": "ác ý; ý định xấu",
+          "sourceId": 6419,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "鳄鱼",
+          "pinyin": "èyú",
+          "meaningVi": "cá sấu (LT:條|条[tiao2])",
+          "sourceId": 6420,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "厄运",
+          "pinyin": "èyùn",
+          "meaningVi": "xui xẻo; bất hạnh; nghịch cảnh",
+          "sourceId": 6421,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "遏制",
+          "pinyin": "èzhì",
+          "meaningVi": "ngăn chặn; kiềm chế; giữ lại",
+          "sourceId": 6422,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "恶作剧",
+          "pinyin": "èzuòjù",
+          "meaningVi": "trò đùa chơi khăm; trò chơi khăm; chơi khăm",
+          "sourceId": 6423,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "恩爱",
+          "pinyin": "ēn’ài",
+          "meaningVi": "tình yêu thương (trong một cặp đôi); tình nghĩa vợ chồng",
+          "sourceId": 6424,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "恩情",
+          "pinyin": "ēnqíng",
+          "meaningVi": "lòng tốt; tình cảm; ân sủng",
+          "sourceId": 6425,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "恩人",
+          "pinyin": "ēnrén",
+          "meaningVi": "ân nhân; một người đã giúp đỡ ai đó một cách đáng kể",
+          "sourceId": 6426,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "恩怨",
+          "pinyin": "ēnyuàn",
+          "meaningVi": "lòng biết ơn và mối hận; thù hận; mối hận",
+          "sourceId": 6427,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "而已",
+          "pinyin": "éryǐ",
+          "meaningVi": "chỉ vậy; không hơn",
+          "sourceId": 6428,
+          "sourcePdfPage": 240
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“多半” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "quá nhạy cảm; nghi ngờ",
+            "phần lớn; phần nhiều; có khả năng nhất",
+            "đa phương",
+            "run rẩy; lạnh cóng"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“多边” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "đa phương",
+            "giành ngôi quán quân; bóng gió: vô địch; thắng huy chương vàng",
+            "giành được; thắng",
+            "sa đọa; thoái hóa; trở nên đồi bại"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“哆嗦” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "biến thể của 鵝|鹅[e2]",
+            "hạn ngạch; hạn mức (tín dụng)",
+            "thêm; bổ sung",
+            "run rẩy; lạnh cóng"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“多心” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "dùng trong 惡心|恶心[e3 xin1]",
+            "tin ai đó qua đời; tin buồn",
+            "quá nhạy cảm; nghi ngờ",
+            "tống tiền bằng giả dối; tống tiền; lừa gạt"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“夺冠” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "ác ý; ý định xấu",
+            "giành ngôi quán quân; bóng gió: vô địch; thắng huy chương vàng",
+            "trở nên tồi tệ",
+            "ác tính; độc ác; gây hại"
+          ],
+          "answerIndex": 2
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-11",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 11 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "耳光",
+          "pinyin": "ěrguāng",
+          "meaningVi": "cái tát vào mặt; LT:記|记[ji4]",
+          "sourceId": 6429,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "耳目一新",
+          "pinyin": "ěrmù-yìxīn",
+          "meaningVi": "một sự thay đổi thú vị; một làn gió mới; sảng khoái",
+          "sourceId": 6430,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "耳熟能详",
+          "pinyin": "ěrshú-néngxiáng",
+          "meaningVi": "điều gì nghe thường xuyên có thể kể chi tiết (thành ngữ)",
+          "sourceId": 6431,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "发财",
+          "pinyin": "fācái",
+          "meaningVi": "phát tài",
+          "sourceId": 6432,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "发呆",
+          "pinyin": "fādāi",
+          "meaningVi": "ngây người; bị sững sờ; mải mê suy nghĩ",
+          "sourceId": 6433,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "发抖",
+          "pinyin": "fādǒu",
+          "meaningVi": "run rẩy; rung; lập cập",
+          "sourceId": 6434,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "发火",
+          "pinyin": "fāhuǒ",
+          "meaningVi": "bắt lửa; cháy; kích nổ",
+          "sourceId": 6435,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "发酵",
+          "pinyin": "fājiào",
+          "meaningVi": "lên men; (nghĩa bóng) (về xu hướng, cảm xúc hoặc tác động, v.v.) âm ỉ; diễn ra; phát triển",
+          "sourceId": 6436,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "发觉",
+          "pinyin": "fājué",
+          "meaningVi": "nhận ra; phát hiện; hiểu ra",
+          "sourceId": 6437,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "发掘",
+          "pinyin": "fājué",
+          "meaningVi": "khai quật; thám hiểm; (nghĩa bóng) khám phá",
+          "sourceId": 6438,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "发愣",
+          "pinyin": "fālèng",
+          "meaningVi": "ngẩn người; đờ đẫn",
+          "sourceId": 6439,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "发怒",
+          "pinyin": "fānù",
+          "meaningVi": "nổi giận",
+          "sourceId": 6440,
+          "sourcePdfPage": 240
+        },
+        {
+          "hanzi": "发热",
+          "pinyin": "fārè",
+          "meaningVi": "bị sốt; phát sốt; không thể suy nghĩ bình tĩnh",
+          "sourceId": 6441,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发射",
+          "pinyin": "fāshè",
+          "meaningVi": "bắn (một vật thể); phóng (tên lửa); phóng ra",
+          "sourceId": 6442,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发誓",
+          "pinyin": "fāshì",
+          "meaningVi": "thề; nguyện; thề thốt",
+          "sourceId": 6443,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发泄",
+          "pinyin": "fāxiè",
+          "meaningVi": "trút, phát ra ngoài (cảm xúc)",
+          "sourceId": 6444,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发芽",
+          "pinyin": "fāyá",
+          "meaningVi": "nảy mầm",
+          "sourceId": 6445,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发扬",
+          "pinyin": "fāyáng",
+          "meaningVi": "phát huy; tận dụng triệt để",
+          "sourceId": 6446,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发扬光大",
+          "pinyin": "fāyáng-guāngdà",
+          "meaningVi": "phát triển và quảng bá; phát huy; phát triển rực rỡ",
+          "sourceId": 6447,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发言人",
+          "pinyin": "fāyánrén",
+          "meaningVi": "người phát ngôn",
+          "sourceId": 6448,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发源",
+          "pinyin": "fāyuán",
+          "meaningVi": "bắt nguồn; khởi nguồn; nguồn gốc",
+          "sourceId": 6449,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发源地",
+          "pinyin": "fāyuándì",
+          "meaningVi": "nơi bắt nguồn; nơi sinh ra; nguồn gốc",
+          "sourceId": 6450,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发作",
+          "pinyin": "fāzuò",
+          "meaningVi": "bộc phát; bùng lên",
+          "sourceId": 6451,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "乏力",
+          "pinyin": "fálì",
+          "meaningVi": "thiếu sức mạnh; yếu; kiệt quệ; không đủ khả năng",
+          "sourceId": 6452,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "阀门",
+          "pinyin": "fámén",
+          "meaningVi": "van (cơ khí)",
+          "sourceId": 6453,
+          "sourcePdfPage": 241
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“耳光” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "cái tát vào mặt; LT:記|记[ji4]",
+            "một sự thay đổi thú vị; một làn gió mới; sảng khoái",
+            "điều gì nghe thường xuyên có thể kể chi tiết (thành ngữ)",
+            "phát tài"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“耳目一新” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "ngây người; bị sững sờ; mải mê suy nghĩ",
+            "run rẩy; rung; lập cập",
+            "bắt lửa; cháy; kích nổ",
+            "một sự thay đổi thú vị; một làn gió mới; sảng khoái"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“耳熟能详” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "nhận ra; phát hiện; hiểu ra",
+            "khai quật; thám hiểm; (nghĩa bóng) khám phá",
+            "điều gì nghe thường xuyên có thể kể chi tiết (thành ngữ)",
+            "lên men; (nghĩa bóng) (về xu hướng, cảm xúc hoặc tác động, v.v.) âm ỉ; diễn ra; phát triển"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“发财” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "bị sốt; phát sốt; không thể suy nghĩ bình tĩnh",
+            "phát tài",
+            "ngẩn người; đờ đẫn",
+            "nổi giận"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“发呆” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "ngây người; bị sững sờ; mải mê suy nghĩ",
+            "bắn (một vật thể); phóng (tên lửa); phóng ra",
+            "thề; nguyện; thề thốt",
+            "trút, phát ra ngoài (cảm xúc)"
+          ],
+          "answerIndex": 3
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-12",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 12 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "法人",
+          "pinyin": "fǎrén",
+          "meaningVi": "pháp nhân; tập đoàn; xem thêm 自然人[zi4 ran2 ren2]",
+          "sourceId": 6454,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "法庭",
+          "pinyin": "fǎtíng",
+          "meaningVi": "tòa án",
+          "sourceId": 6455,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "法则",
+          "pinyin": "fǎzé",
+          "meaningVi": "luật; quy tắc; bộ luật",
+          "sourceId": 6456,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "法制",
+          "pinyin": "fǎzhì",
+          "meaningVi": "hệ thống và thể chế pháp luật",
+          "sourceId": 6457,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "法治",
+          "pinyin": "fǎzhì",
+          "meaningVi": "pháp trị; cai trị bằng pháp luật",
+          "sourceId": 6458,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "发型",
+          "pinyin": "fàxíng",
+          "meaningVi": "kiểu tóc; mẫu tóc; tóc tai",
+          "sourceId": 6459,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "帆",
+          "pinyin": "fān",
+          "meaningVi": "biến thể của 帆[fan1]",
+          "sourceId": 6460,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "帆船",
+          "pinyin": "fānchuán",
+          "meaningVi": "thuyền buồm",
+          "sourceId": 6461,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "翻番",
+          "pinyin": "fānfān",
+          "meaningVi": "tăng gấp đôi; tăng lên một số lần nhất định",
+          "sourceId": 6462,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "翻来覆去",
+          "pinyin": "fānlái-fùqù",
+          "meaningVi": "trằn trọc (khó ngủ); lặp đi lặp lại",
+          "sourceId": 6463,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "翻身",
+          "pinyin": "fānshēn",
+          "meaningVi": "xoay người (khi nằm); (nghĩa bóng) tự giải phóng; tự mình thoát khỏi",
+          "sourceId": 6464,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "翻天覆地",
+          "pinyin": "fāntiān-fùdì",
+          "meaningVi": "trời đất đảo lộn (thành ngữ); nghĩa là hoàn toàn rối loạn; mọi thứ bị đảo ngược",
+          "sourceId": 6465,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "翻新",
+          "pinyin": "fānxīn",
+          "meaningVi": "tân trang; căng da mặt; tái chế (lốp xe)",
+          "sourceId": 6466,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "繁多",
+          "pinyin": "fánduō",
+          "meaningVi": "nhiều và đa dạng; nhiều loại khác nhau",
+          "sourceId": 6467,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "繁华",
+          "pinyin": "fánhuá",
+          "meaningVi": "phồn hoa; nhộn nhịp",
+          "sourceId": 6468,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "烦闷",
+          "pinyin": "fánmèn",
+          "meaningVi": "buồn bực; u sầu",
+          "sourceId": 6469,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "繁体字",
+          "pinyin": "fántǐzì",
+          "meaningVi": "chữ Hán phồn thể",
+          "sourceId": 6470,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "繁衍",
+          "pinyin": "fányǎn",
+          "meaningVi": "sinh sôi; sinh sản; tăng dần về số lượng hoặc khối lượng",
+          "sourceId": 6471,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "繁杂",
+          "pinyin": "fánzá",
+          "meaningVi": "nhiều; đa dạng",
+          "sourceId": 6472,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "烦躁",
+          "pinyin": "fánzào",
+          "meaningVi": "bồn chồn; bứt rứt; đứng ngồi không yên",
+          "sourceId": 6473,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "繁重",
+          "pinyin": "fánzhòng",
+          "meaningVi": "nặng nề; mệt nhọc; hạng nặng",
+          "sourceId": 6474,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "反驳",
+          "pinyin": "fǎnbó",
+          "meaningVi": "phản bác; bác bỏ",
+          "sourceId": 6475,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "反差",
+          "pinyin": "fǎnchā",
+          "meaningVi": "tương phản; chênh lệch",
+          "sourceId": 6476,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "反常",
+          "pinyin": "fǎncháng",
+          "meaningVi": "bất thường; khác thường",
+          "sourceId": 6477,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "反倒",
+          "pinyin": "fǎndào",
+          "meaningVi": "nhưng ngược lại; nhưng đúng như dự đoán",
+          "sourceId": 6478,
+          "sourcePdfPage": 241
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“法人” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "tòa án",
+            "luật; quy tắc; bộ luật",
+            "hệ thống và thể chế pháp luật",
+            "pháp nhân; tập đoàn; xem thêm 自然人[zi4 ran2 ren2]"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“法庭” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "kiểu tóc; mẫu tóc; tóc tai",
+            "biến thể của 帆[fan1]",
+            "tòa án",
+            "pháp trị; cai trị bằng pháp luật"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“法则” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "trằn trọc (khó ngủ); lặp đi lặp lại",
+            "luật; quy tắc; bộ luật",
+            "thuyền buồm",
+            "tăng gấp đôi; tăng lên một số lần nhất định"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“法制” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "hệ thống và thể chế pháp luật",
+            "xoay người (khi nằm); (nghĩa bóng) tự giải phóng; tự mình thoát khỏi",
+            "trời đất đảo lộn (thành ngữ); nghĩa là hoàn toàn rối loạn; mọi thứ bị đảo ngược",
+            "tân trang; căng da mặt; tái chế (lốp xe)"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“法治” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "nhiều và đa dạng; nhiều loại khác nhau",
+            "phồn hoa; nhộn nhịp",
+            "buồn bực; u sầu",
+            "pháp trị; cai trị bằng pháp luật"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-13",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 13 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "反感",
+          "pinyin": "fǎngǎn",
+          "meaningVi": "phản cảm; không thích; phản ứng xấu",
+          "sourceId": 6479,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "返还",
+          "pinyin": "fǎnhuán",
+          "meaningVi": "hoàn trả; trả lại cho chủ sở hữu ban đầu; chuyển trả",
+          "sourceId": 6480,
+          "sourcePdfPage": 241
+        },
+        {
+          "hanzi": "反击",
+          "pinyin": "fǎnjī",
+          "meaningVi": "phản kích; đánh trả; phản công",
+          "sourceId": 6481,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "反抗",
+          "pinyin": "fǎnkàng",
+          "meaningVi": "kháng cự; nổi loạn",
+          "sourceId": 6482,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "反面",
+          "pinyin": "fǎnmiàn",
+          "meaningVi": "mặt trái; mặt sau; mặt khác (của vấn đề, v.v.)",
+          "sourceId": 6483,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "反射",
+          "pinyin": "fǎnshè",
+          "meaningVi": "phản chiếu; phản xạ (từ gương, v.v.); phản xạ (tức phản ứng tự động của sinh vật)",
+          "sourceId": 6484,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "反弹",
+          "pinyin": "fǎntán",
+          "meaningVi": "nảy; phản ứng trở lại; gây tác dụng ngược",
+          "sourceId": 6485,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "反问",
+          "pinyin": "fǎnwèn",
+          "meaningVi": "hỏi lại (một câu hỏi); đáp lại bằng một câu hỏi; câu hỏi tu từ",
+          "sourceId": 6486,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "反响",
+          "pinyin": "fǎnxiǎng",
+          "meaningVi": "dư âm; phản ứng; tiếng vang",
+          "sourceId": 6487,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "反省",
+          "pinyin": "fǎnxǐng",
+          "meaningVi": "tự phản tỉnh; kiểm điểm lương tâm; tự vấn bản thân",
+          "sourceId": 6488,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "反之",
+          "pinyin": "fǎnzhī",
+          "meaningVi": "mặt khác...; ngược lại...",
+          "sourceId": 6489,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "犯愁",
+          "pinyin": "fànchóu",
+          "meaningVi": "lo lắng; bồn chồn",
+          "sourceId": 6490,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "范畴",
+          "pinyin": "fànchóu",
+          "meaningVi": "phạm trù",
+          "sourceId": 6491,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "犯规",
+          "pinyin": "fànguī",
+          "meaningVi": "phạm luật; phá vỡ quy tắc; một hành vi phạm pháp",
+          "sourceId": 6492,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "泛滥",
+          "pinyin": "fànlàn",
+          "meaningVi": "bị lũ lụt; tràn bờ; ngập lụt",
+          "sourceId": 6493,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "贩卖",
+          "pinyin": "fànmài",
+          "meaningVi": "bán; buôn bán; mua bán",
+          "sourceId": 6494,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "饭碗",
+          "pinyin": "fànwǎn",
+          "meaningVi": "cái bát cơm; bóng: kế sinh nhai; công việc",
+          "sourceId": 6495,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "犯罪",
+          "pinyin": "fànzuì",
+          "meaningVi": "phạm tội; tội phạm; hành vi phạm tội",
+          "sourceId": 6496,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "方向盘",
+          "pinyin": "fāngxiàngpán",
+          "meaningVi": "vô lăng",
+          "sourceId": 6497,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "方圆",
+          "pinyin": "fāngyuán",
+          "meaningVi": "chu vi; phạm vi; (trong) bán kính ...",
+          "sourceId": 6498,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "方针",
+          "pinyin": "fāngzhēn",
+          "meaningVi": "chính sách; hướng dẫn; LT:個|个[ge4]",
+          "sourceId": 6499,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "防盗",
+          "pinyin": "fángdào",
+          "meaningVi": "chống trộm",
+          "sourceId": 6500,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "房地产",
+          "pinyin": "fángdìchǎn",
+          "meaningVi": "bất động sản",
+          "sourceId": 6501,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "防范",
+          "pinyin": "fángfàn",
+          "meaningVi": "cảnh giác; phòng bị; đề phòng",
+          "sourceId": 6502,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "防护",
+          "pinyin": "fánghù",
+          "meaningVi": "phòng thủ; bảo vệ",
+          "sourceId": 6503,
+          "sourcePdfPage": 242
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“反感” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "phản kích; đánh trả; phản công",
+            "kháng cự; nổi loạn",
+            "phản cảm; không thích; phản ứng xấu",
+            "hoàn trả; trả lại cho chủ sở hữu ban đầu; chuyển trả"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“返还” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "nảy; phản ứng trở lại; gây tác dụng ngược",
+            "hoàn trả; trả lại cho chủ sở hữu ban đầu; chuyển trả",
+            "mặt trái; mặt sau; mặt khác (của vấn đề, v.v.)",
+            "phản chiếu; phản xạ (từ gương, v.v.); phản xạ (tức phản ứng tự động của sinh vật)"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“反击” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "phản kích; đánh trả; phản công",
+            "hỏi lại (một câu hỏi); đáp lại bằng một câu hỏi; câu hỏi tu từ",
+            "dư âm; phản ứng; tiếng vang",
+            "tự phản tỉnh; kiểm điểm lương tâm; tự vấn bản thân"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“反抗” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "mặt khác...; ngược lại...",
+            "lo lắng; bồn chồn",
+            "phạm trù",
+            "kháng cự; nổi loạn"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“反面” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "bị lũ lụt; tràn bờ; ngập lụt",
+            "bán; buôn bán; mua bán",
+            "mặt trái; mặt sau; mặt khác (của vấn đề, v.v.)",
+            "phạm luật; phá vỡ quy tắc; một hành vi phạm pháp"
+          ],
+          "answerIndex": 1
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-14",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 14 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "防火墙",
+          "pinyin": "fánghuǒqiáng",
+          "meaningVi": "tường lửa; LT:堵[du3]",
+          "sourceId": 6504,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "防守",
+          "pinyin": "fángshǒu",
+          "meaningVi": "phòng thủ; bảo vệ (chống lại)",
+          "sourceId": 6505,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "防卫",
+          "pinyin": "fángwèi",
+          "meaningVi": "phòng thủ; mang tính phòng thủ; phòng vệ",
+          "sourceId": 6506,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "防汛",
+          "pinyin": "fángxùn",
+          "meaningVi": "kiểm soát lũ; lực lượng chống lũ (các biện pháp phòng ngừa)",
+          "sourceId": 6507,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "防疫",
+          "pinyin": "fángyì",
+          "meaningVi": "phòng ngừa dịch bệnh",
+          "sourceId": 6508,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "防御",
+          "pinyin": "fángyù",
+          "meaningVi": "phòng thủ",
+          "sourceId": 6509,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "仿",
+          "pinyin": "fǎng",
+          "meaningVi": "bắt chước; sao chép",
+          "sourceId": 6510,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "仿真",
+          "pinyin": "fǎngzhēn",
+          "meaningVi": "mô phỏng",
+          "sourceId": 6511,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "仿制",
+          "pinyin": "fǎngzhì",
+          "meaningVi": "sao chép; bắt chước; sản xuất bằng cách bắt chước mô hình",
+          "sourceId": 6512,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "纺织",
+          "pinyin": "fǎngzhī",
+          "meaningVi": "dệt may",
+          "sourceId": 6513,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "放过",
+          "pinyin": "fàngguò",
+          "meaningVi": "tha thứ; để tuột mất; để ai đó thoát",
+          "sourceId": 6514,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "放宽",
+          "pinyin": "fàngkuān",
+          "meaningVi": "nới lỏng (quy tắc); giảm bớt (hạn chế); gia hạn (thời gian)",
+          "sourceId": 6515,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "放射",
+          "pinyin": "fàngshè",
+          "meaningVi": "phóng xạ",
+          "sourceId": 6516,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "放水",
+          "pinyin": "fàngshuǐ",
+          "meaningVi": "mở nước; xả nước; (thể thao) bán độ",
+          "sourceId": 6517,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "放肆",
+          "pinyin": "fàngsì",
+          "meaningVi": "buông thả; không kiềm chế; xấc xược",
+          "sourceId": 6518,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "放映",
+          "pinyin": "fàngyìng",
+          "meaningVi": "chiếu (phim); trình chiếu",
+          "sourceId": 6519,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "放置",
+          "pinyin": "fàngzhì",
+          "meaningVi": "đặt",
+          "sourceId": 6520,
+          "sourcePdfPage": 242
+        },
+        {
+          "hanzi": "放纵",
+          "pinyin": "fàngzòng",
+          "meaningVi": "nuông chiều; chiều chuộng; tha thứ",
+          "sourceId": 6521,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "非",
+          "pinyin": "fēi",
+          "meaningVi": "viết tắt của 非洲[Fei1 zhou1], Châu Phi",
+          "sourceId": 6522,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "飞船",
+          "pinyin": "fēichuán",
+          "meaningVi": "tàu vũ trụ; phi thuyền; khí cầu",
+          "sourceId": 6523,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "非但",
+          "pinyin": "fēidàn",
+          "meaningVi": "không những",
+          "sourceId": 6524,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "非得",
+          "pinyin": "fēiděi",
+          "meaningVi": "(theo sau bởi một cụm động từ, sau đó – tùy chọn – 不可, hoặc 不行 v.v.) phải",
+          "sourceId": 6525,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "飞碟",
+          "pinyin": "fēidié",
+          "meaningVi": "đĩa bay; đĩa ném",
+          "sourceId": 6526,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "非法",
+          "pinyin": "fēifǎ",
+          "meaningVi": "bất hợp pháp",
+          "sourceId": 6527,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "非凡",
+          "pinyin": "fēifán",
+          "meaningVi": "khác thường; đặc biệt (tốt, tài năng, v.v.)",
+          "sourceId": 6528,
+          "sourcePdfPage": 243
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“防火墙” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "kiểm soát lũ; lực lượng chống lũ (các biện pháp phòng ngừa)",
+            "tường lửa; LT:堵[du3]",
+            "phòng thủ; bảo vệ (chống lại)",
+            "phòng thủ; mang tính phòng thủ; phòng vệ"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“防守” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "phòng thủ; bảo vệ (chống lại)",
+            "phòng ngừa dịch bệnh",
+            "phòng thủ",
+            "bắt chước; sao chép"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“防卫” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "mô phỏng",
+            "sao chép; bắt chước; sản xuất bằng cách bắt chước mô hình",
+            "dệt may",
+            "phòng thủ; mang tính phòng thủ; phòng vệ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“防汛” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "nới lỏng (quy tắc); giảm bớt (hạn chế); gia hạn (thời gian)",
+            "phóng xạ",
+            "kiểm soát lũ; lực lượng chống lũ (các biện pháp phòng ngừa)",
+            "tha thứ; để tuột mất; để ai đó thoát"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“防疫” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "chiếu (phim); trình chiếu",
+            "phòng ngừa dịch bệnh",
+            "mở nước; xả nước; (thể thao) bán độ",
+            "buông thả; không kiềm chế; xấc xược"
+          ],
+          "answerIndex": 2
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-15",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 15 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "飞禽走兽",
+          "pinyin": "fēiqín-zǒushòu",
+          "meaningVi": "chim chóc và muông thú; dã thú và chim trời",
+          "sourceId": 6529,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "绯闻",
+          "pinyin": "fēiwén",
+          "meaningVi": "bê bối tình dục",
+          "sourceId": 6530,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "飞翔",
+          "pinyin": "fēixiáng",
+          "meaningVi": "bay lượn trong không trung; lượn cao",
+          "sourceId": 6531,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "飞跃",
+          "pinyin": "fēiyuè",
+          "meaningVi": "nhảy vọt",
+          "sourceId": 6532,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "肥料",
+          "pinyin": "féiliào",
+          "meaningVi": "phân bón; phân chuồng",
+          "sourceId": 6533,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "肥皂",
+          "pinyin": "féizào",
+          "meaningVi": "xà phòng; LT:塊|块[kuai4],條|条[tiao2]",
+          "sourceId": 6534,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "诽谤",
+          "pinyin": "fěibàng",
+          "meaningVi": "phỉ báng; bôi nhọ",
+          "sourceId": 6535,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "废",
+          "pinyin": "fèi",
+          "meaningVi": "bãi bỏ; từ bỏ; hủy bỏ",
+          "sourceId": 6536,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "废除",
+          "pinyin": "fèichú",
+          "meaningVi": "bãi bỏ; phế trừ; bãi miễn",
+          "sourceId": 6537,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "沸沸扬扬",
+          "pinyin": "fèifèiyángyáng",
+          "meaningVi": "sôi sùng sục; ồn ào; rộn ràng",
+          "sourceId": 6538,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "废话",
+          "pinyin": "fèihuà",
+          "meaningVi": "vô nghĩa; vớ vẩn; lời thừa; Thật vậy sao!; Không đùa chứ! (mỉa mai nhẹ nhàng)",
+          "sourceId": 6539,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "费劲",
+          "pinyin": "fèijìn",
+          "meaningVi": "tốn sức; cần nỗ lực",
+          "sourceId": 6540,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "费力",
+          "pinyin": "fèilì",
+          "meaningVi": "tốn nhiều công sức",
+          "sourceId": 6541,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "废品",
+          "pinyin": "fèipǐn",
+          "meaningVi": "sản phẩm lỗi; hàng loại hai; phế liệu",
+          "sourceId": 6542,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "废弃",
+          "pinyin": "fèiqì",
+          "meaningVi": "vứt bỏ; từ bỏ (cách cũ); làm cho vô hiệu lực",
+          "sourceId": 6543,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "废寝忘食",
+          "pinyin": "fèiqǐn-wàngshí",
+          "meaningVi": "(thành ngữ) quên ăn quên ngủ; hoàn toàn đắm chìm trong công việc",
+          "sourceId": 6544,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "沸腾",
+          "pinyin": "fèiténg",
+          "meaningVi": "(chất lỏng) sôi; (cảm xúc, v.v.) bùng lên; bùng cháy",
+          "sourceId": 6545,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "废物",
+          "pinyin": "fèiwù",
+          "meaningVi": "rác rưởi; vật liệu phế thải; người vô dụng",
+          "sourceId": 6546,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "废墟",
+          "pinyin": "fèixū",
+          "meaningVi": "tàn tích",
+          "sourceId": 6547,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分辨",
+          "pinyin": "fēnbiàn",
+          "meaningVi": "phân biệt; phân định; giải quyết",
+          "sourceId": 6548,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分成",
+          "pinyin": "fēnchéng",
+          "meaningVi": "chia (thành); chia tiền thưởng; chia thành",
+          "sourceId": 6549,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分寸",
+          "pinyin": "fēncun",
+          "meaningVi": "sự đúng mực; hành vi phù hợp; lời nói hoặc hành động đúng chuẩn",
+          "sourceId": 6550,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分担",
+          "pinyin": "fēndān",
+          "meaningVi": "chia sẻ (gánh nặng, chi phí, trách nhiệm)",
+          "sourceId": 6551,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分发",
+          "pinyin": "fēnfā",
+          "meaningVi": "phân phát; phân phối; phân công (ai đó vào một công việc)",
+          "sourceId": 6552,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "芬芳",
+          "pinyin": "fēnfāng",
+          "meaningVi": "nước hoa; thơm phức",
+          "sourceId": 6553,
+          "sourcePdfPage": 243
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“飞禽走兽” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "chim chóc và muông thú; dã thú và chim trời",
+            "bê bối tình dục",
+            "bay lượn trong không trung; lượn cao",
+            "nhảy vọt"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“绯闻” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "phân bón; phân chuồng",
+            "xà phòng; LT:塊|块[kuai4],條|条[tiao2]",
+            "phỉ báng; bôi nhọ",
+            "bê bối tình dục"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“飞翔” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "bãi bỏ; phế trừ; bãi miễn",
+            "sôi sùng sục; ồn ào; rộn ràng",
+            "bay lượn trong không trung; lượn cao",
+            "bãi bỏ; từ bỏ; hủy bỏ"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“飞跃” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "tốn nhiều công sức",
+            "nhảy vọt",
+            "vô nghĩa; vớ vẩn; lời thừa; Thật vậy sao!; Không đùa chứ! (mỉa mai nhẹ nhàng)",
+            "tốn sức; cần nỗ lực"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“肥料” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "phân bón; phân chuồng",
+            "sản phẩm lỗi; hàng loại hai; phế liệu",
+            "vứt bỏ; từ bỏ (cách cũ); làm cho vô hiệu lực",
+            "(thành ngữ) quên ăn quên ngủ; hoàn toàn đắm chìm trong công việc"
+          ],
+          "answerIndex": 3
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-16",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 16 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "吩咐",
+          "pinyin": "fēnfù",
+          "meaningVi": "bảo; hướng dẫn; ra lệnh",
+          "sourceId": 6554,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分割",
+          "pinyin": "fēngē",
+          "meaningVi": "cắt ra; chia nhỏ",
+          "sourceId": 6555,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分红",
+          "pinyin": "fēnhóng",
+          "meaningVi": "cổ tức; thưởng tiền",
+          "sourceId": 6556,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分化",
+          "pinyin": "fēnhuà",
+          "meaningVi": "phân tách; biệt hóa",
+          "sourceId": 6557,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分解",
+          "pinyin": "fēnjiě",
+          "meaningVi": "phân giải; phân hủy; phá vỡ",
+          "sourceId": 6558,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分裂",
+          "pinyin": "fēnliè",
+          "meaningVi": "chia rẽ; chia thành; đổ vỡ",
+          "sourceId": 6559,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分泌",
+          "pinyin": "fēnmì",
+          "meaningVi": "tiết ra; bài tiết",
+          "sourceId": 6560,
+          "sourcePdfPage": 243
+        },
+        {
+          "hanzi": "分明",
+          "pinyin": "fēnmíng",
+          "meaningVi": "rõ ràng; minh bạch; rõ rệt",
+          "sourceId": 6561,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "分歧",
+          "pinyin": "fēnqí",
+          "meaningVi": "khác biệt; sự khác nhau (về ý kiến, lập trường); sự không đồng ý; (toán học) phân nhánh",
+          "sourceId": 6562,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "分支",
+          "pinyin": "fēnzhī",
+          "meaningVi": "chi nhánh (công ty, sông ngòi, v.v.); phân nhánh; rẽ nhánh",
+          "sourceId": 6563,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "坟",
+          "pinyin": "fén",
+          "meaningVi": "mộ; mả; LT:座[zuo4]",
+          "sourceId": 6564,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "坟墓",
+          "pinyin": "fénmù",
+          "meaningVi": "mộ; mộ phần",
+          "sourceId": 6565,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "焚烧",
+          "pinyin": "fénshāo",
+          "meaningVi": "đốt; châm lửa",
+          "sourceId": 6566,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "粉末",
+          "pinyin": "fěnmò",
+          "meaningVi": "bột mịn; bụi",
+          "sourceId": 6567,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "粉丝",
+          "pinyin": "fěnsī",
+          "meaningVi": "bún tàu; bún tinh bột đậu xanh; bún Trung Quốc",
+          "sourceId": 6568,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "粉丝",
+          "pinyin": "fěnsī",
+          "meaningVi": "bún tàu; bún tinh bột đậu xanh; bún Trung Quốc",
+          "sourceId": 6569,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "粉碎",
+          "pinyin": "fěnsuì",
+          "meaningVi": "nghiền nát; đập vỡ; làm tan tành",
+          "sourceId": 6570,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "粪",
+          "pinyin": "fèn",
+          "meaningVi": "phân; chất thải",
+          "sourceId": 6571,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "粪便",
+          "pinyin": "fènbiàn",
+          "meaningVi": "phân; chất bài tiết; phân người",
+          "sourceId": 6572,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "份额",
+          "pinyin": "fèn’é",
+          "meaningVi": "cổ phần; phần",
+          "sourceId": 6573,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "奋力",
+          "pinyin": "fènlì",
+          "meaningVi": "làm hết sức mình; không tiếc nỗ lực; phấn đấu",
+          "sourceId": 6574,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "分量",
+          "pinyin": "fènliàng",
+          "meaningVi": "thành phần (véctơ)",
+          "sourceId": 6575,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "分外",
+          "pinyin": "fènwài",
+          "meaningVi": "cực kỳ; không phải trách nhiệm hoặc công việc của mình",
+          "sourceId": 6576,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "奋勇",
+          "pinyin": "fènyǒng",
+          "meaningVi": "không nao núng; dồn hết can đảm và quyết tâm; sử dụng ý chí mãnh liệt",
+          "sourceId": 6577,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "疯",
+          "pinyin": "fēng",
+          "meaningVi": "điên; khùng; hoang dại",
+          "sourceId": 6578,
+          "sourcePdfPage": 244
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“吩咐” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "cắt ra; chia nhỏ",
+            "cổ tức; thưởng tiền",
+            "phân tách; biệt hóa",
+            "bảo; hướng dẫn; ra lệnh"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“分割” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "chia rẽ; chia thành; đổ vỡ",
+            "tiết ra; bài tiết",
+            "cắt ra; chia nhỏ",
+            "phân giải; phân hủy; phá vỡ"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“分红” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "chi nhánh (công ty, sông ngòi, v.v.); phân nhánh; rẽ nhánh",
+            "cổ tức; thưởng tiền",
+            "rõ ràng; minh bạch; rõ rệt",
+            "khác biệt; sự khác nhau (về ý kiến, lập trường); sự không đồng ý; (toán học) phân nhánh"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“分化” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "phân tách; biệt hóa",
+            "mộ; mả; LT:座[zuo4]",
+            "mộ; mộ phần",
+            "đốt; châm lửa"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“分解” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "phân giải; phân hủy; phá vỡ",
+            "bột mịn; bụi",
+            "bún tàu; bún tinh bột đậu xanh; bún Trung Quốc"
+          ],
+          "answerIndex": 2
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-17",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 17 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "风暴",
+          "pinyin": "fēngbào",
+          "meaningVi": "bão; cơn bão; chấn động dữ dội; bóng: khủng hoảng (ví dụ: cách mạng, nổi dậy, khủng hoảng tài chính,...)",
+          "sourceId": 6579,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风波",
+          "pinyin": "fēngbō",
+          "meaningVi": "sự xáo trộn; khủng hoảng; tranh chấp",
+          "sourceId": 6580,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风采",
+          "pinyin": "fēngcǎi",
+          "meaningVi": "thon thả; phong thái thanh lịch; dáng vẻ duyên dáng",
+          "sourceId": 6581,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风餐露宿",
+          "pinyin": "fēngcān-lùsù",
+          "meaningVi": "nghĩa đen: ăn gió ngủ sương (thành ngữ); nghĩa bóng: chịu đựng gian khổ",
+          "sourceId": 6582,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风吹雨打",
+          "pinyin": "fēngchuī-yǔdǎ",
+          "meaningVi": "nghĩa đen: gió thổi mưa vùi; trải qua gian khổ (thành ngữ)",
+          "sourceId": 6583,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "封顶",
+          "pinyin": "fēngdǐng",
+          "meaningVi": "lợp mái (một tòa nhà); lợp nóc (hoàn thành công trình xây dựng); (ví von) đặt mức trần (cho chi tiêu, giải thưởng, tham vọng, v.v.)",
+          "sourceId": 6584,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风度",
+          "pinyin": "fēngdù",
+          "meaningVi": "sự tao nhã (dành cho nam); phong thái thanh lịch; duyên dáng",
+          "sourceId": 6585,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风范",
+          "pinyin": "fēngfàn",
+          "meaningVi": "phong thái; tác phong; hình mẫu",
+          "sourceId": 6586,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风和日丽",
+          "pinyin": "fēnghé-rìlì",
+          "meaningVi": "gió nhẹ, nắng đẹp (thành ngữ); thời tiết đẹp, đặc biệt vào mùa xuân",
+          "sourceId": 6587,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "丰厚",
+          "pinyin": "fēnghòu",
+          "meaningVi": "hào phóng; dồi dào",
+          "sourceId": 6588,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "峰会",
+          "pinyin": "fēnghuì",
+          "meaningVi": "hội nghị thượng đỉnh",
+          "sourceId": 6589,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "峰回路转",
+          "pinyin": "fēnghuí-lùzhuǎn",
+          "meaningVi": "đường núi quanh co uốn lượn (thành ngữ); (đường núi) quanh co khúc khuỷu; bóng gió cơ hội đến bất ngờ",
+          "sourceId": 6590,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "封建",
+          "pinyin": "fēngjiàn",
+          "meaningVi": "chế độ phong kiến; phong kiến",
+          "sourceId": 6591,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风景线",
+          "pinyin": "fēngjǐngxiàn",
+          "meaningVi": "một dải cảnh quan đẹp (bờ biển, sông, đường,...); (bóng) một đặc điểm nổi bật thu hút sự chú ý",
+          "sourceId": 6592,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风浪",
+          "pinyin": "fēnglàng",
+          "meaningVi": "gió và sóng; nước động; (ví von) gian khổ",
+          "sourceId": 6593,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "锋利",
+          "pinyin": "fēnglì",
+          "meaningVi": "sắc bén (ví dụ: lưỡi dao); sắc sảo; đúng trọng tâm",
+          "sourceId": 6594,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风流",
+          "pinyin": "fēngliú",
+          "meaningVi": "xuất chúng và tài hoa; nổi bật; tài năng văn chương và lối sống không theo khuôn mẫu",
+          "sourceId": 6595,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "丰满",
+          "pinyin": "fēngmǎn",
+          "meaningVi": "quận Fengman của thành phố Cát Lâm 吉林市, tỉnh Cát Lâm",
+          "sourceId": 6596,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风貌",
+          "pinyin": "fēngmào",
+          "meaningVi": "phong cách; tác phong; tinh thần",
+          "sourceId": 6597,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "蜂蜜",
+          "pinyin": "fēngmì",
+          "meaningVi": "mật ong",
+          "sourceId": 6598,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "封面",
+          "pinyin": "fēngmiàn",
+          "meaningVi": "bìa (của ấn phẩm)",
+          "sourceId": 6599,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风气",
+          "pinyin": "fēngqì",
+          "meaningVi": "tâm lý chung; bầu không khí; thói quen phổ biến",
+          "sourceId": 6600,
+          "sourcePdfPage": 244
+        },
+        {
+          "hanzi": "风情",
+          "pinyin": "fēngqíng",
+          "meaningVi": "dung mạo; phong thái; duyên dáng",
+          "sourceId": 6601,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "风趣",
+          "pinyin": "fēngqù",
+          "meaningVi": "duyên dáng; hài hước; dí dỏm",
+          "sourceId": 6602,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "风沙",
+          "pinyin": "fēngshā",
+          "meaningVi": "cát bị gió cuốn; bão cát",
+          "sourceId": 6603,
+          "sourcePdfPage": 245
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“风暴” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "thon thả; phong thái thanh lịch; dáng vẻ duyên dáng",
+            "nghĩa đen: ăn gió ngủ sương (thành ngữ); nghĩa bóng: chịu đựng gian khổ",
+            "bão; cơn bão; chấn động dữ dội; bóng: khủng hoảng (ví dụ: cách mạng, nổi dậy, khủng hoảng tài chính,...)",
+            "sự xáo trộn; khủng hoảng; tranh chấp"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“风波” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "sự tao nhã (dành cho nam); phong thái thanh lịch; duyên dáng",
+            "sự xáo trộn; khủng hoảng; tranh chấp",
+            "nghĩa đen: gió thổi mưa vùi; trải qua gian khổ (thành ngữ)",
+            "lợp mái (một tòa nhà); lợp nóc (hoàn thành công trình xây dựng); (ví von) đặt mức trần (cho chi tiêu, giải thưởng, tham vọng, v.v.)"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“风采” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "thon thả; phong thái thanh lịch; dáng vẻ duyên dáng",
+            "phong thái; tác phong; hình mẫu",
+            "gió nhẹ, nắng đẹp (thành ngữ); thời tiết đẹp, đặc biệt vào mùa xuân",
+            "hào phóng; dồi dào"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“风餐露宿” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "hội nghị thượng đỉnh",
+            "đường núi quanh co uốn lượn (thành ngữ); (đường núi) quanh co khúc khuỷu; bóng gió cơ hội đến bất ngờ",
+            "chế độ phong kiến; phong kiến",
+            "nghĩa đen: ăn gió ngủ sương (thành ngữ); nghĩa bóng: chịu đựng gian khổ"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“风吹雨打” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "gió và sóng; nước động; (ví von) gian khổ",
+            "sắc bén (ví dụ: lưỡi dao); sắc sảo; đúng trọng tâm",
+            "nghĩa đen: gió thổi mưa vùi; trải qua gian khổ (thành ngữ)",
+            "một dải cảnh quan đẹp (bờ biển, sông, đường,...); (bóng) một đặc điểm nổi bật thu hút sự chú ý"
+          ],
+          "answerIndex": 1
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-18",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 18 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "风尚",
+          "pinyin": "fēngshàng",
+          "meaningVi": "phong tục hiện tại; cách làm hiện tại",
+          "sourceId": 6604,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "丰盛",
+          "pinyin": "fēngshèng",
+          "meaningVi": "phong phú; thịnh soạn",
+          "sourceId": 6605,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "风水",
+          "pinyin": "fēngshuǐ",
+          "meaningVi": "phong thủy; thuật phong thủy",
+          "sourceId": 6606,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "丰硕",
+          "pinyin": "fēngshuò",
+          "meaningVi": "dồi dào; to lớn; phong phú (về tài nguyên v.v.)",
+          "sourceId": 6607,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "封锁",
+          "pinyin": "fēngsuǒ",
+          "meaningVi": "phong tỏa; niêm phong; phong tỏa hoàn toàn",
+          "sourceId": 6608,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "风土人情",
+          "pinyin": "fēngtǔ-rénqíng",
+          "meaningVi": "điều kiện và phong tục địa phương (thành ngữ)",
+          "sourceId": 6609,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "风味",
+          "pinyin": "fēngwèi",
+          "meaningVi": "hương vị đặc trưng; phong cách đặc biệt",
+          "sourceId": 6610,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "风云",
+          "pinyin": "fēngyún",
+          "meaningVi": "thời tiết; tình hình bất ổn",
+          "sourceId": 6611,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "风雨无阻",
+          "pinyin": "fēngyǔ-wúzǔ",
+          "meaningVi": "bất kể mưa nắng; mưa gió cũng không ngừng",
+          "sourceId": 6612,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "风筝",
+          "pinyin": "fēngzheng",
+          "meaningVi": "diều",
+          "sourceId": 6613,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "疯子",
+          "pinyin": "fēngzi",
+          "meaningVi": "người điên; kẻ điên",
+          "sourceId": 6614,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "逢",
+          "pinyin": "féng",
+          "meaningVi": "gặp tình cờ; tình cờ gặp; (sự kiện lịch) đến",
+          "sourceId": 6615,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "缝",
+          "pinyin": "féng",
+          "meaningVi": "khâu; may",
+          "sourceId": 6616,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "缝合",
+          "pinyin": "fénghé",
+          "meaningVi": "khâu lại; khâu phẫu thuật; khâu vết thương",
+          "sourceId": 6617,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "讽刺",
+          "pinyin": "fěngcì",
+          "meaningVi": "châm biếm; chế nhạo; mỉa mai",
+          "sourceId": 6618,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "缝",
+          "pinyin": "fèng",
+          "meaningVi": "khâu; may",
+          "sourceId": 6619,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "凤凰",
+          "pinyin": "fènghuáng",
+          "meaningVi": "huyện Phượng Hoàng ở Châu tự trị dân tộc Thổ Gia và Miêu Tương Tây 湘西土家族苗族自治州[Xiang1 xi1 Tu3 jia1 zu2 Miao2 zu2 Zi4 zhi4 zhou1]",
+          "sourceId": 6620,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "凤毛麟角",
+          "pinyin": "fèngmáo-línjiǎo",
+          "meaningVi": "nghĩa đen: hiếm như lông phượng và sừng lân (thành ngữ); nghĩa bóng: hiếm có khó tìm",
+          "sourceId": 6621,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "佛",
+          "pinyin": "fó",
+          "meaningVi": "Phật; Phật giáo (viết tắt của 佛陀[Fo2tuo2])",
+          "sourceId": 6622,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "否决",
+          "pinyin": "fǒujué",
+          "meaningVi": "phủ quyết; bác bỏ",
+          "sourceId": 6623,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "敷",
+          "pinyin": "fū",
+          "meaningVi": "phết; trải; thoa (phấn, thuốc mỡ, v.v.)",
+          "sourceId": 6624,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "孵化",
+          "pinyin": "fūhuà",
+          "meaningVi": "sinh sản; ấp; đổi mới (đặc biệt trong thương mại và tiếp thị)",
+          "sourceId": 6625,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "肤浅",
+          "pinyin": "fūqiǎn",
+          "meaningVi": "nông cạn; hời hợt; cạn",
+          "sourceId": 6626,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "敷衍",
+          "pinyin": "fūyǎn",
+          "meaningVi": "triển khai (một chủ đề); diễn giải (kinh điển); qua loa",
+          "sourceId": 6627,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "扶持",
+          "pinyin": "fúchí",
+          "meaningVi": "giúp đỡ; hỗ trợ",
+          "sourceId": 6628,
+          "sourcePdfPage": 245
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“风尚” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "dồi dào; to lớn; phong phú (về tài nguyên v.v.)",
+            "phong tục hiện tại; cách làm hiện tại",
+            "phong phú; thịnh soạn",
+            "phong thủy; thuật phong thủy"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“丰盛” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "phong phú; thịnh soạn",
+            "phong tỏa; niêm phong; phong tỏa hoàn toàn",
+            "điều kiện và phong tục địa phương (thành ngữ)",
+            "hương vị đặc trưng; phong cách đặc biệt"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“风水” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "thời tiết; tình hình bất ổn",
+            "bất kể mưa nắng; mưa gió cũng không ngừng",
+            "diều",
+            "phong thủy; thuật phong thủy"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“丰硕” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "gặp tình cờ; tình cờ gặp; (sự kiện lịch) đến",
+            "khâu; may",
+            "dồi dào; to lớn; phong phú (về tài nguyên v.v.)",
+            "người điên; kẻ điên"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“封锁” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "khâu; may",
+            "phong tỏa; niêm phong; phong tỏa hoàn toàn",
+            "khâu lại; khâu phẫu thuật; khâu vết thương",
+            "châm biếm; chế nhạo; mỉa mai"
+          ],
+          "answerIndex": 2
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-19",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 19 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "浮动",
+          "pinyin": "fúdòng",
+          "meaningVi": "trôi nổi; không ổn định",
+          "sourceId": 6629,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "俘获",
+          "pinyin": "fúhuò",
+          "meaningVi": "bắt giữ (tài sản hoặc nhân sự địch); bắt giữ (vật lý: hấp thụ hạt hạ nguyên tử bởi nguyên tử hoặc hạt nhân)",
+          "sourceId": 6630,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "浮力",
+          "pinyin": "fúlì",
+          "meaningVi": "lực nổi",
+          "sourceId": 6631,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "俘虏",
+          "pinyin": "fúlǔ",
+          "meaningVi": "tù binh",
+          "sourceId": 6632,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "福气",
+          "pinyin": "fúqi",
+          "meaningVi": "vận may; một phước lành",
+          "sourceId": 6633,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "服气",
+          "pinyin": "fúqì",
+          "meaningVi": "bị thuyết phục; chấp nhận",
+          "sourceId": 6634,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "辐射",
+          "pinyin": "fúshè",
+          "meaningVi": "bức xạ",
+          "sourceId": 6635,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "服饰",
+          "pinyin": "fúshì",
+          "meaningVi": "trang phục; quần áo và đồ trang sức cá nhân",
+          "sourceId": 6636,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "服务器",
+          "pinyin": "fúwùqì",
+          "meaningVi": "máy chủ (máy tính); LT:臺|台[tai2]",
+          "sourceId": 6637,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "浮现",
+          "pinyin": "fúxiàn",
+          "meaningVi": "xuất hiện trước mắt; hiện ra; trôi nổi mà xuất hiện",
+          "sourceId": 6638,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "浮躁",
+          "pinyin": "fúzào",
+          "meaningVi": "hay thay đổi và thiếu kiên nhẫn; bồn chồn; chóng mặt",
+          "sourceId": 6639,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "腐败",
+          "pinyin": "fǔbài",
+          "meaningVi": "tham nhũng; tham ô; mục nát",
+          "sourceId": 6640,
+          "sourcePdfPage": 245
+        },
+        {
+          "hanzi": "腐烂",
+          "pinyin": "fǔlàn",
+          "meaningVi": "thối rữa; phân hủy; (nghĩa bóng) tham nhũng",
+          "sourceId": 6641,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "抚摸",
+          "pinyin": "fǔmō",
+          "meaningVi": "vuốt ve nhẹ nhàng; xoa; âu yếm",
+          "sourceId": 6642,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "腐蚀",
+          "pinyin": "fǔshí",
+          "meaningVi": "sự ăn mòn; ăn mòn (phân hủy hóa học); mục nát",
+          "sourceId": 6643,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "俯视",
+          "pinyin": "fǔshì",
+          "meaningVi": "nhìn bao quát; nhìn xuống",
+          "sourceId": 6644,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "复原",
+          "pinyin": "fùyuán",
+          "meaningVi": "khôi phục (cái gì) về trạng thái ban đầu; phục hồi sau bệnh; phục hồi",
+          "sourceId": 6670,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "负重",
+          "pinyin": "fùzhòng",
+          "meaningVi": "(nghĩa đen và bóng) mang gánh nặng; chịu gánh nặng",
+          "sourceId": 6671,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "富足",
+          "pinyin": "fùzú",
+          "meaningVi": "giàu có; dồi dào",
+          "sourceId": 6672,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "副作用",
+          "pinyin": "fùzuòyòng",
+          "meaningVi": "tác dụng phụ",
+          "sourceId": 6673,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "改版",
+          "pinyin": "gǎibǎn",
+          "meaningVi": "sửa đổi phiên bản hiện tại; phiên bản đã sửa đổi",
+          "sourceId": 6674,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "改动",
+          "pinyin": "gǎidòng",
+          "meaningVi": "thay đổi; chỉnh sửa; sửa đổi",
+          "sourceId": 6675,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "改观",
+          "pinyin": "gǎiguān",
+          "meaningVi": "thay đổi diện mạo; sửa đổi quan điểm",
+          "sourceId": 6676,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "改良",
+          "pinyin": "gǎiliáng",
+          "meaningVi": "cải thiện (cái gì đó); cải cách (một hệ thống)",
+          "sourceId": 6677,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "改日",
+          "pinyin": "gǎirì",
+          "meaningVi": "một ngày khác; một ngày nào đó",
+          "sourceId": 6678,
+          "sourcePdfPage": 246
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“浮动” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "trôi nổi; không ổn định",
+            "bắt giữ (tài sản hoặc nhân sự địch); bắt giữ (vật lý: hấp thụ hạt hạ nguyên tử bởi nguyên tử hoặc hạt nhân)",
+            "lực nổi",
+            "tù binh"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“俘获” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "vận may; một phước lành",
+            "bị thuyết phục; chấp nhận",
+            "bức xạ",
+            "bắt giữ (tài sản hoặc nhân sự địch); bắt giữ (vật lý: hấp thụ hạt hạ nguyên tử bởi nguyên tử hoặc hạt nhân)"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“浮力” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "máy chủ (máy tính); LT:臺|台[tai2]",
+            "xuất hiện trước mắt; hiện ra; trôi nổi mà xuất hiện",
+            "lực nổi",
+            "trang phục; quần áo và đồ trang sức cá nhân"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“俘虏” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "thối rữa; phân hủy; (nghĩa bóng) tham nhũng",
+            "tù binh",
+            "hay thay đổi và thiếu kiên nhẫn; bồn chồn; chóng mặt",
+            "tham nhũng; tham ô; mục nát"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“福气” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "vận may; một phước lành",
+            "vuốt ve nhẹ nhàng; xoa; âu yếm",
+            "sự ăn mòn; ăn mòn (phân hủy hóa học); mục nát",
+            "nhìn bao quát; nhìn xuống"
+          ],
+          "answerIndex": 3
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
+    },
+    {
+      "id": "zh-hsk9-20",
+      "level": 9,
+      "script": "Hans",
+      "titleVi": "Chặng 20 · Từ vựng HSK 7–9",
+      "introduction": "Từ vựng thuộc dải HSK 7–9 nâng cao theo danh sách HSK 3.0 bản 2025-11. Pinyin đối chiếu dữ liệu đề cương; nghĩa tiếng Việt tham khảo CVDICT (CC BY-SA 4.0), cần giáo viên rà soát trước khi dùng như đáp án chuẩn. Ví dụ câu, nghe và đọc hiểu đang chờ biên tập có nguồn; MINAMI không tự tạo nội dung để lấp chỗ trống.",
+      "grammarNotes": [],
+      "vocabulary": [
+        {
+          "hanzi": "改邪归正",
+          "pinyin": "gǎixié-guīzhèng",
+          "meaningVi": "sửa đổi cách sống (thành ngữ); làm lại cuộc đời",
+          "sourceId": 6679,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "改装",
+          "pinyin": "gǎizhuāng",
+          "meaningVi": "thay đổi trang phục; tái đóng gói; cải tạo",
+          "sourceId": 6680,
+          "sourcePdfPage": 246
+        },
+        {
+          "hanzi": "钙",
+          "pinyin": "gài",
+          "meaningVi": "canxi (hóa học)",
+          "sourceId": 6681,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "概",
+          "pinyin": "gài",
+          "meaningVi": "chung; ước chừng",
+          "sourceId": 6682,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "概况",
+          "pinyin": "gàikuàng",
+          "meaningVi": "tình hình chung; tóm tắt",
+          "sourceId": 6683,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "概论",
+          "pinyin": "gàilùn",
+          "meaningVi": "đề cương; giới thiệu; khảo sát",
+          "sourceId": 6684,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "干戈",
+          "pinyin": "gāngē",
+          "meaningVi": "vũ khí chiến tranh; vũ trang",
+          "sourceId": 6685,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "干枯",
+          "pinyin": "gānkū",
+          "meaningVi": "héo úa; nhăn nheo; khô cằn",
+          "sourceId": 6686,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "干涉",
+          "pinyin": "gānshè",
+          "meaningVi": "can thiệp; xen vào; nhiễu",
+          "sourceId": 6687,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "甘心",
+          "pinyin": "gānxīn",
+          "meaningVi": "bằng lòng; chấp nhận",
+          "sourceId": 6688,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "干预",
+          "pinyin": "gānyù",
+          "meaningVi": "can thiệp; xen vào; sự can thiệp",
+          "sourceId": 6689,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "杆",
+          "pinyin": "gǎn",
+          "meaningVi": "cái sào; LT:條|条[tiao2],根[gen1]",
+          "sourceId": 6690,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "感触",
+          "pinyin": "gǎnchù",
+          "meaningVi": "suy nghĩ và cảm xúc; xúc động; cảm động",
+          "sourceId": 6691,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "感恩",
+          "pinyin": "gǎnēn",
+          "meaningVi": "biết ơn",
+          "sourceId": 6692,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "赶赴",
+          "pinyin": "gǎnfù",
+          "meaningVi": "vội vã; lao đến",
+          "sourceId": 6693,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "感慨",
+          "pinyin": "gǎnkǎi",
+          "meaningVi": "thở dài với sự buồn bã, tiếc nuối, v.v.; cảm thấy tiếc nuối; xúc động sâu sắc",
+          "sourceId": 6694,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "感叹",
+          "pinyin": "gǎntàn",
+          "meaningVi": "thở dài (vì cảm xúc); than thở",
+          "sourceId": 6695,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "感悟",
+          "pinyin": "gǎnwù",
+          "meaningVi": "nhận ra; cảm kích (tình cảm)",
+          "sourceId": 6696,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "感性",
+          "pinyin": "gǎnxìng",
+          "meaningVi": "nhận thức; thuộc về nhận thức; tính nhạy cảm",
+          "sourceId": 6697,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "干部",
+          "pinyin": "gànbù",
+          "meaningVi": "cán bộ; quan chức; sĩ quan",
+          "sourceId": 6698,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "干劲",
+          "pinyin": "gànjìn",
+          "meaningVi": "nhiệt tình làm việc",
+          "sourceId": 6699,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "干事",
+          "pinyin": "gànshi",
+          "meaningVi": "người quản lý; thư ký điều hành",
+          "sourceId": 6700,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "缸",
+          "pinyin": "gāng",
+          "meaningVi": "chum; vại; lượng từ cho mẻ đồ giặt",
+          "sourceId": 6701,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "纲领",
+          "pinyin": "gānglǐng",
+          "meaningVi": "chương trình (tức là kế hoạch hành động); nguyên tắc chỉ đạo",
+          "sourceId": 6702,
+          "sourcePdfPage": 247
+        },
+        {
+          "hanzi": "钢铁",
+          "pinyin": "gāngtiě",
+          "meaningVi": "thép",
+          "sourceId": 6703,
+          "sourcePdfPage": 247
+        }
+      ],
+      "examples": [],
+      "exercises": [
+        {
+          "prompt": "“改邪归正” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "thay đổi trang phục; tái đóng gói; cải tạo",
+            "canxi (hóa học)",
+            "chung; ước chừng",
+            "sửa đổi cách sống (thành ngữ); làm lại cuộc đời"
+          ],
+          "answerIndex": 0
+        },
+        {
+          "prompt": "“改装” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "đề cương; giới thiệu; khảo sát",
+            "vũ khí chiến tranh; vũ trang",
+            "thay đổi trang phục; tái đóng gói; cải tạo",
+            "tình hình chung; tóm tắt"
+          ],
+          "answerIndex": 1
+        },
+        {
+          "prompt": "“钙” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "bằng lòng; chấp nhận",
+            "canxi (hóa học)",
+            "héo úa; nhăn nheo; khô cằn",
+            "can thiệp; xen vào; nhiễu"
+          ],
+          "answerIndex": 2
+        },
+        {
+          "prompt": "“概” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "chung; ước chừng",
+            "can thiệp; xen vào; sự can thiệp",
+            "cái sào; LT:條|条[tiao2],根[gen1]",
+            "suy nghĩ và cảm xúc; xúc động; cảm động"
+          ],
+          "answerIndex": 3
+        },
+        {
+          "prompt": "“概况” có nghĩa nào phù hợp nhất?",
+          "options": [
+            "biết ơn",
+            "vội vã; lao đến",
+            "thở dài với sự buồn bã, tiếc nuối, v.v.; cảm thấy tiếc nuối; xúc động sâu sắc",
+            "tình hình chung; tóm tắt"
+          ],
+          "answerIndex": 0
+        }
+      ],
+      "verified": false,
+      "verification_source": null,
+      "needs_review": true,
+      "review_note": "Pinyin được chép từ danh sách HSK 3.0 2025-11; nghĩa tiếng Việt đối chiếu CVDICT theo mục từ và pinyin. Đây là nguồn tham khảo thứ cấp, cần giáo viên rà soát từng nghĩa. Chưa có ví dụ câu, bài nghe và đọc hiểu được xác minh; không đánh dấu hoàn tất học thuật."
     }
   ]
 }

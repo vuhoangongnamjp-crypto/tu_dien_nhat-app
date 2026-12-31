@@ -35,20 +35,17 @@ void main() {
       }
     });
 
-    test('city list: Kagoshima + Dazaifu open, other lived cities locked',
-        () {
+    test('city list: Kagoshima + Dazaifu open, other lived cities locked', () {
       expect(roleplayCities.first.id, 'kagoshima');
       expect(roleplayCities.first.unlocked, isTrue);
-      final unlocked =
-          roleplayCities.where((c) => c.unlocked).map((c) => c.id);
+      final unlocked = roleplayCities.where((c) => c.unlocked).map((c) => c.id);
       expect(unlocked, containsAll(['kagoshima', 'dazaifu']));
       final locked = roleplayCities.where((c) => !c.unlocked).map((c) => c.id);
       expect(locked, containsAll(['hakata', 'fukuyama', 'hiroshima']));
       expect(locked, isNot(contains('dazaifu')));
     });
 
-    test('Dazaifu school chapter: 5 locations, 5 characters, full quests',
-        () {
+    test('Dazaifu school chapter: 5 locations, 5 characters, full quests', () {
       expect(dazaifuLocations, hasLength(5));
       expect(dazaifuCharacters, hasLength(5));
       final ids = dazaifuLocations.map((l) => l.id).toSet();
@@ -101,6 +98,34 @@ void main() {
       expect(matchSpokenReply('要りません', negChoices), 2);
       expect(matchSpokenReply('いりまん', negChoices), 2);
       expect(matchSpokenReply('イリマセン', negChoices), 2);
+    });
+
+    test('unrelated transcript is unclear, not wrong', () {
+      final dzChoices = dazaifuCharacters[2].steps.first.choices;
+      final match = matchSpokenInContext(['今日はいい天気ですね', 'ラーメンが食べたい'], dzChoices,
+          locationId: 'dz-classroom');
+      expect(match.index, -1);
+      expect(match.isClear, isFalse);
+      expect(match.confidence, lessThan(0.5));
+    });
+
+    test('context vocabulary prefers in-context alternative', () {
+      final dzChoices = dazaifuCharacters[3].steps.first.choices;
+      final match = matchSpokenInContext(
+          ['お金がほしいです', 'すみません、奨学金の申し込みについて聞きたいんですが'], dzChoices,
+          locationId: 'dz-office');
+      expect(match.index, 0);
+      expect(match.inContext, isTrue);
+      expect(match.confidence, greaterThan(0.8));
+    });
+
+    test('partial polite key phrase counts as progress', () {
+      final dzChoices = dazaifuCharacters[4].steps.last.choices;
+      final match =
+          matchSpokenInContext(['お願いします'], dzChoices, locationId: 'dz-library');
+      expect(match.isClear, isTrue);
+      expect(match.partial, isTrue);
+      expect(dzChoices[match.index].points, greaterThan(0));
     });
 
     test('star rating thresholds', () {
@@ -206,7 +231,6 @@ void main() {
       expect(find.textContaining('Thầy Mori'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
-
   });
 
   group('walkable world', () {
@@ -304,7 +328,6 @@ void main() {
         expect(scene.doors.single.toSceneId, 'dazaifu-street');
       }
     });
-
 
     test('camera clamps to scene bounds', () {
       final cam = cameraOffset(

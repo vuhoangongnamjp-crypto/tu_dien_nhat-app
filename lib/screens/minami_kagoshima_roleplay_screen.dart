@@ -331,16 +331,27 @@ class _MinamiKagoshimaRoleplayScreenState
               for (final alt in result.alternates) alt.recognizedWords,
               result.recognizedWords,
             ];
-            final index = matchSpokenAlternatives(alternatives, step.choices);
+            final match = matchSpokenInContext(alternatives, step.choices,
+                locationId: character.locationId);
             setState(() => _listening = false);
-            if (index >= 0) {
-              _choose(step.choices[index]);
+            if (match.isClear) {
+              if (match.partial) {
+                setState(() => _micMessage =
+                    'Nghe được cụm lịch sự “${match.heard}” — tốt lắm, tính là tiến bộ! '
+                        'Lần sau nói cả câu mẫu “${step.choices[match.index].ja}” nhé.');
+              }
+              _choose(step.choices[match.index]);
             } else {
               _showHint();
+              final alts = alternatives
+                  .where((a) => a.trim().isNotEmpty)
+                  .take(3)
+                  .join(' / ');
               setState(() => _micMessage =
-                  'Mình nghe được: “${result.recognizedWords}” — chưa khớp câu mẫu “${_suggestedChoice.ja}”. '
-                      'Không sao đâu! Nói lại chậm hơn, gần mic, nơi yên tĩnh (Safari/Chrome nghe rõ nhất), '
-                      'xem gợi ý bên trên hoặc chạm chọn câu trả lời. Không bị trừ nặng điểm.');
+                  'Máy nghe chưa rõ${alts.isEmpty ? '' : ': “$alts”'} — câu này nghe không liên quan tới ngữ cảnh, '
+                      'có thể mic nghe nhầm, không tính là trả lời sai đâu. '
+                      'Bạn nói lại chậm hơn, gần mic, nơi yên tĩnh (Safari/Chrome nghe rõ nhất), '
+                      'xem gợi ý câu mẫu “${_suggestedChoice.ja}” bên trên hoặc chạm chọn câu trả lời.');
             }
           }
         },

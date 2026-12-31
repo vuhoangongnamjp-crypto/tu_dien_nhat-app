@@ -1498,6 +1498,124 @@ int matchSpokenAlternatives(
   return -1;
 }
 
+/// Topic vocabulary per scene so speech recognition results are judged
+/// in context: a transcript full of school words at school is trusted,
+/// unrelated words are treated as "not heard clearly", never as a harsh
+/// wrong answer.
+const Map<String, List<String>> roleplayContextVocabulary = {
+  'combini': ['おにぎり', '袋', '温め', 'カード', '円', 'ください'],
+  'ramen': ['ラーメン', '一人', 'カウンター', '美味しい', '注文'],
+  'station': ['桜島', 'フェリー', '市電', '駅', '切符', '現金'],
+  'shiyakusho': ['住所', '登録', '在留カード', '保険', '窓口', '引っ越し'],
+  'tenmonkan': ['ベトナム', '桜島', 'お土産', 'かるかん', '綺麗'],
+  'dz-gate': ['ベトナム', '天満宮', '週末', '新入生', 'よろしく'],
+  'dz-stairs': ['桜', 'クラス', '授業', '食堂', '日本語'],
+  'dz-classroom': ['教室', '授業', '休みたい', '熱', '病院', '先生'],
+  'dz-office': ['奨学金', '申し込み', '書類', '在留カード', '締め切り', '学生課'],
+  'dz-library': ['図書館', '教科書', '借りたい', '学生証', '食堂', 'カレー'],
+};
+
+/// Polite key phrases accepted as progress even when the rest of the
+/// sentence was misheard.
+const List<String> politeKeyPhrases = [
+  'お願いします',
+  'すみません',
+  'ありがとうございます',
+  'よろしくお願いします',
+  'ください',
+  'わかりました',
+];
+
+class SpeechMatchResult {
+  const SpeechMatchResult({
+    required this.index,
+    required this.confidence,
+    required this.partial,
+    required this.heard,
+    required this.inContext,
+  });
+
+  /// Matched choice index, or -1 when unclear/unrelated.
+  final int index;
+
+  /// 0..1 rough confidence.
+  final double confidence;
+
+  /// True when only a key phrase was heard clearly.
+  final bool partial;
+
+  /// Best transcript heard.
+  final String heard;
+
+  /// True when transcript contains scene topic vocabulary.
+  final bool inContext;
+
+  bool get isClear => index >= 0;
+}
+
+/// Context-aware matching over recognizer alternatives: score each
+/// alternative against expected answers + scene vocabulary, prefer the
+/// in-context interpretation, accept partial polite key phrases, and
+/// return index -1 (unclear, not wrong) for unrelated transcripts.
+SpeechMatchResult matchSpokenInContext(
+  List<String> alternatives,
+  List<ReplyChoice> choices, {
+  String? locationId,
+}) {
+  final vocab = roleplayContextVocabulary[locationId] ?? const <String>[];
+  var best = const SpeechMatchResult(
+      index: -1, confidence: 0, partial: false, heard: '', inContext: false);
+  for (final alt in alternatives) {
+    final spoken = normalizeJapaneseSpeech(alt);
+    if (spoken.isEmpty) continue;
+    final inContext =
+        vocab.any((w) => spoken.contains(normalizeJapaneseSpeech(w)));
+    final index = matchSpokenReply(alt, choices);
+    if (index >= 0) {
+      final full = normalizeJapaneseSpeech(choices[index].ja);
+      final isPartial = spoken.length < full.length * 0.6 &&
+          politeKeyPhrases.any(
+              (ph) => spoken.contains(normalizeJapaneseSpeech(ph)));
+      final conf = isPartial ? 0.55 : (inContext ? 0.95 : 0.8);
+      if (conf > best.confidence) {
+        best = SpeechMatchResult(
+            index: index,
+            confidence: conf,
+            partial: isPartial,
+            heard: alt,
+            inContext: inContext);
+      }
+      continue;
+    }
+    // Partial progress: a polite key phrase from an expected answer.
+    for (final phrase in politeKeyPhrases) {
+      final key = normalizeJapaneseSpeech(phrase);
+      if (!spoken.contains(key)) continue;
+      for (var i = 0; i < choices.length; i++) {
+        if (normalizeJapaneseSpeech(choices[i].ja).contains(key) &&
+            choices[i].points > 0 &&
+            best.confidence < 0.55) {
+          best = SpeechMatchResult(
+              index: i,
+              confidence: 0.55,
+              partial: true,
+              heard: alt,
+              inContext: inContext);
+        }
+      }
+    }
+    if (best.heard.isEmpty) {
+      best = SpeechMatchResult(
+          index: -1,
+          confidence: inContext ? 0.3 : 0.05,
+          partial: false,
+          heard: alt,
+          inContext: inContext);
+    }
+  }
+  return best;
+}
+
 /// Star rating for a finished quest: 3 stars at >=90% of max points.
 int questStars(int points, int maxPoints) {
   if (maxPoints <= 0) return 0;

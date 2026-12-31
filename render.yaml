@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: minami-3d-api
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r backend/minami_3d_api/requirements.txt
+    startCommand: uvicorn backend.minami_3d_api.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: MINAMI_3D_ALLOWED_ORIGINS
+        value: https://tudien.nhatnguminami.online,http://localhost:8080
+      - key: MINAMI_3D_MAX_UPLOAD_BYTES
+        value: "125829120"
+      - key: MINAMI_3D_SIGNED_URL_TTL_SECONDS
+        value: "900"
+      - key: MINAMI_3D_STORAGE_BACKEND
+        value: supabase
+      - key: MINAMI_3D_BUCKET
+        value: minami-3d-private
+      - key: MINAMI_3D_PROVIDER
+        value: tripo
+      - key: MINAMI_3D_PROVIDER_BASE_URL
+        value: https://api.tripo3d.ai/v2/openapi
+      - key: TRIPO_MODEL_VERSION
+        value: v3.1-20260211
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: MINAMI_3D_PROVIDER_API_KEY
+        sync: false
+      - key: MINAMI_3D_WEBHOOK_URL
+        sync: false
+      - key: MINAMI_3D_WEBHOOK_SECRET
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false

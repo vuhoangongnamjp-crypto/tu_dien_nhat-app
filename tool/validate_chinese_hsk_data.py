@@ -187,13 +187,13 @@ def main():
                     fail(f"duplicate HSK 7–9 vocabulary entry: {word['hanzi']} / {word['pinyin']}")
                 advanced_entries.add(entry_key)
                 if item["id"].endswith(tuple(f"-{n:02d}" for n in range(5, 21))):
-                    if not isinstance(word.get("sourceId"), int) or not isinstance(word.get("sourcePdfPage"), int):
+                    if not isinstance(word.get("referenceEntryId"), int) or not isinstance(word.get("referencePdfPage"), int):
                         fail(f"{item['id']}: missing syllabus source ID/page for {word['hanzi']}")
                     if not word["meaningVi"].strip():
                         fail(f"{item['id']}: empty Vietnamese gloss for {word['hanzi']}")
                     if item.get("examples") != [] or item.get("grammarNotes") != []:
                         fail(f"{item['id']}: do not add unsourced examples or grammar notes")
-                    advanced_source_ids.add(word["sourceId"])
+                    advanced_reference_ids.add(word["referenceEntryId"])
                 else:
                     source_record = provenance_by_id.get(item["id"])
                     if source_record is None or len(source_record.get("vocabulary", [])) != 25:

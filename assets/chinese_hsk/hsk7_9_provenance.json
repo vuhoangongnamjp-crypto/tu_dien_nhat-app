@@ -4119,5 +4119,34 @@
         }
       ]
     }
-  ]
+  ],
+  "phase1Expansion": {
+    "status": "needs_teacher_review",
+    "notice": "MINAMI uses HSK 7, 8 and 9 as internal learning stages within the shared HSK 7–9 advanced band. These are not separate official vocabulary bands.",
+    "lessonCountPerStage": 20,
+    "newLessonsPerStage": 16,
+    "newVocabularyPerStage": 400,
+    "newVocabularyTotal": 1200,
+    "vocabularySource": {
+      "title": "New HSK 3.0 Vocabulary List & Dataset — HSK 7–9",
+      "url": "https://github.com/uranbekanarbaev/hsk-3.0-vocabulary-dataset",
+      "sourceEdition": "2025-11",
+      "pinnedCommit": "6859875bf3ba3b7209dee3b23171f893f7493776",
+      "sourceBand": "7-9 combined",
+      "use": "Hanzi, tone-marked pinyin, source entry ID and PDF page are retained per vocabulary record. Treat as a compiled secondary transcription of the syllabus pending independent teacher review."
+    },
+    "dictionaryMatch": {
+      "title": "CVDICT Chinese–Vietnamese Dictionary",
+      "url": "https://github.com/ph0ngp/CVDICT",
+      "license": "CC BY-SA 4.0",
+      "use": "Vietnamese glosses matched by simplified Hanzi and normalized pinyin reading. CVDICT itself warns that AI-assisted translations may contain errors; all new lessons remain verified=false and needs_review=true."
+    },
+    "contentPolicy": {
+      "examples": "Not generated for the 48 new lessons; pending sourced editorial writing and teacher review.",
+      "listening": "Not generated; pending sourced audio and transcript review.",
+      "reading": "Not generated; pending sourced passages and question review.",
+      "quizzes": "Vocabulary-meaning checks generated from matched dictionary glosses. These remain provisional until teacher review.",
+      "grammar": "No new grammar notes generated without a source."
+    }
+  }
 }

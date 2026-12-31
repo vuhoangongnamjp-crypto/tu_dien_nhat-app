@@ -1,6 +1,6 @@
 
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -69,7 +69,7 @@ class _DrivingLicenseHomeScreenState extends State<DrivingLicenseHomeScreen> {
                     child: const Text('MINAMI  ·  DRIVING IN JAPAN', style: TextStyle(color: Colors.white, fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w900)),
                   ),
                   const SizedBox(height: 15),
-                  const Text('Chinh phục bằng lái\\ntại Nhật Bản.', style: TextStyle(color: Colors.white, fontSize: 27, height: 1.15, fontWeight: FontWeight.w900)),
+                  const Text('Chinh phục bằng lái\ntại Nhật Bản.', style: TextStyle(color: Colors.white, fontSize: 27, height: 1.15, fontWeight: FontWeight.w900)),
                   const SizedBox(height: 9),
                   const Text('Học luật bằng tiếng Việt · Hiểu thuật ngữ tiếng Nhật · Luyện thi từng bước.', style: TextStyle(color: Colors.white, height: 1.45, fontSize: 13)),
                   const SizedBox(height: 17),
@@ -366,7 +366,7 @@ class _DrivingSchoolFinderScreenState extends State<DrivingSchoolFinderScreen> {
                       ),
                       const SizedBox(height: 14),
                       const Text(
-                        'Tìm trường lái xe\\ngay gần bạn',
+                        'Tìm trường lái xe\nngay gần bạn',
                         style: TextStyle(color: Colors.white, fontSize: 24, height: 1.18, fontWeight: FontWeight.w900),
                       ),
                       const SizedBox(height: 8),

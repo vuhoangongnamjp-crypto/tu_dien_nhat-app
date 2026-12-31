@@ -1,0 +1,772 @@
+/// Data + scoring for the Kagoshima roleplay street game.
+///
+/// Pure Dart (no Flutter imports) so dialogue integrity, scoring and
+/// speech fuzzy-matching can be unit-tested without widgets.
+library;
+
+class RoleplayLocation {
+  const RoleplayLocation({
+    required this.id,
+    required this.nameJa,
+    required this.nameVi,
+    required this.sign,
+    required this.x,
+    required this.y,
+    required this.colorValue,
+  });
+
+  final String id;
+  final String nameJa;
+  final String nameVi;
+
+  /// Short Japanese sign painted on the building.
+  final String sign;
+
+  /// Position on the street scene, 0..1 fractions.
+  final double x;
+  final double y;
+  final int colorValue;
+}
+
+class ReplyChoice {
+  const ReplyChoice({
+    required this.ja,
+    required this.reading,
+    required this.vi,
+    required this.points,
+    required this.feedbackVi,
+    required this.keywords,
+  });
+
+  final String ja;
+  final String reading;
+  final String vi;
+
+  /// 10 = polite/correct, 5 = understandable but casual, 0 = wrong/rude.
+  final int points;
+  final String feedbackVi;
+
+  /// Core phrases used to fuzzy-match microphone speech recognition.
+  final List<String> keywords;
+}
+
+class DialogueStep {
+  const DialogueStep({
+    required this.npcJa,
+    required this.npcReading,
+    required this.npcVi,
+    required this.choices,
+  });
+
+  final String npcJa;
+  final String npcReading;
+  final String npcVi;
+  final List<ReplyChoice> choices;
+}
+
+class RoleplayCharacter {
+  const RoleplayCharacter({
+    required this.id,
+    required this.locationId,
+    required this.name,
+    required this.roleVi,
+    required this.face,
+    required this.questVi,
+    required this.level,
+    required this.steps,
+    required this.doneVi,
+  });
+
+  final String id;
+  final String locationId;
+  final String name;
+  final String roleVi;
+
+  /// Emoji face shown on the street and in dialogue.
+  final String face;
+  final String questVi;
+  final String level;
+  final List<DialogueStep> steps;
+  final String doneVi;
+
+  int get maxPoints =>
+      steps.fold(0, (sum, s) => sum + s.choices.map((c) => c.points).reduce((a, b) => a > b ? a : b));
+}
+
+/// A playable city in the roleplay world. Future cities plug in by adding
+/// their own locations/characters and flipping [unlocked] to true.
+class RoleplayCity {
+  const RoleplayCity({
+    required this.id,
+    required this.nameJa,
+    required this.nameVi,
+    required this.unlocked,
+    required this.noteVi,
+  });
+
+  final String id;
+  final String nameJa;
+  final String nameVi;
+  final bool unlocked;
+  final String noteVi;
+}
+
+/// Kagoshima first (where the user lives); Dazaifu, Hakata, Fukuyama and
+/// Hiroshima are places he has lived and will open in later updates.
+const List<RoleplayCity> roleplayCities = [
+  RoleplayCity(
+    id: 'kagoshima',
+    nameJa: '鹿児島',
+    nameVi: 'Kagoshima',
+    unlocked: true,
+    noteVi: 'Đang mở',
+  ),
+  RoleplayCity(
+    id: 'dazaifu',
+    nameJa: '太宰府',
+    nameVi: 'Dazaifu',
+    unlocked: false,
+    noteVi: 'Sắp ra mắt',
+  ),
+  RoleplayCity(
+    id: 'hakata',
+    nameJa: '博多',
+    nameVi: 'Hakata',
+    unlocked: false,
+    noteVi: 'Sắp ra mắt',
+  ),
+  RoleplayCity(
+    id: 'fukuyama',
+    nameJa: '福山',
+    nameVi: 'Fukuyama',
+    unlocked: false,
+    noteVi: 'Sắp ra mắt',
+  ),
+  RoleplayCity(
+    id: 'hiroshima',
+    nameJa: '広島',
+    nameVi: 'Hiroshima',
+    unlocked: false,
+    noteVi: 'Sắp ra mắt',
+  ),
+];
+
+const List<RoleplayLocation> kagoshimaLocations = [
+  RoleplayLocation(
+    id: 'station',
+    nameJa: '鹿児島中央駅',
+    nameVi: 'Ga Kagoshima-Chuo',
+    sign: '駅',
+    x: 0.08,
+    y: 0.30,
+    colorValue: 0xFF3D5368,
+  ),
+  RoleplayLocation(
+    id: 'tenmonkan',
+    nameJa: '天文館',
+    nameVi: 'Phố Tenmonkan',
+    sign: '天文館',
+    x: 0.32,
+    y: 0.18,
+    colorValue: 0xFF963D43,
+  ),
+  RoleplayLocation(
+    id: 'combini',
+    nameJa: 'コンビニ',
+    nameVi: 'Cửa hàng tiện lợi',
+    sign: 'コンビニ',
+    x: 0.55,
+    y: 0.34,
+    colorValue: 0xFF1E7A5A,
+  ),
+  RoleplayLocation(
+    id: 'ramen',
+    nameJa: 'ラーメン屋',
+    nameVi: 'Quán ramen',
+    sign: 'ラーメン',
+    x: 0.76,
+    y: 0.16,
+    colorValue: 0xFFB56B35,
+  ),
+  RoleplayLocation(
+    id: 'shiyakusho',
+    nameJa: '市役所',
+    nameVi: 'Ủy ban thành phố',
+    sign: '市役所',
+    x: 0.90,
+    y: 0.36,
+    colorValue: 0xFF476A78,
+  ),
+];
+
+const List<RoleplayCharacter> kagoshimaCharacters = [
+  RoleplayCharacter(
+    id: 'combini-staff',
+    locationId: 'combini',
+    name: 'Yuki',
+    roleVi: 'Nhân viên combini',
+    face: '🧑‍💼',
+    questVi: 'Mua onigiri và thanh toán',
+    level: 'N5',
+    doneVi: 'Bạn đã mua xong onigiri ở combini!',
+    steps: [
+      DialogueStep(
+        npcJa: 'いらっしゃいませ！何をお探しですか？',
+        npcReading: 'irasshaimase! nani o osagashi desu ka?',
+        npcVi: 'Xin chào quý khách! Bạn đang tìm gì ạ?',
+        choices: [
+          ReplyChoice(
+            ja: 'すみません、おにぎりはどこですか？',
+            reading: 'sumimasen, onigiri wa doko desu ka?',
+            vi: 'Xin lỗi, onigiri ở đâu ạ?',
+            points: 10,
+            feedbackVi: 'Rất lịch sự! Mở đầu bằng すみません khi hỏi nhân viên là chuẩn.',
+            keywords: ['おにぎりはどこ', 'おにぎり'],
+          ),
+          ReplyChoice(
+            ja: 'おにぎり、どこ？',
+            reading: 'onigiri, doko?',
+            vi: 'Onigiri đâu?',
+            points: 5,
+            feedbackVi: 'Hiểu được nhưng hơi cụt. Thêm すみません và ですか sẽ lịch sự hơn.',
+            keywords: ['おにぎりどこ'],
+          ),
+          ReplyChoice(
+            ja: 'おにぎりをください、今すぐ！',
+            reading: 'onigiri o kudasai, ima sugu!',
+            vi: 'Cho tôi onigiri, ngay lập tức!',
+            points: 0,
+            feedbackVi: '今すぐ (ngay lập tức) nghe như ra lệnh, dễ làm nhân viên khó xử.',
+            keywords: ['今すぐ'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: 'おにぎりはあちらです。温めますか？',
+        npcReading: 'onigiri wa achira desu. atatamemasu ka?',
+        npcVi: 'Onigiri ở phía kia ạ. Bạn có hâm nóng không?',
+        choices: [
+          ReplyChoice(
+            ja: 'はい、お願いします。',
+            reading: 'hai, onegai shimasu.',
+            vi: 'Vâng, nhờ bạn hâm giúp.',
+            points: 10,
+            feedbackVi: 'お願いします là câu cửa miệng lịch sự khi nhờ việc.',
+            keywords: ['お願いします', '温めて'],
+          ),
+          ReplyChoice(
+            ja: 'うん、温めて。',
+            reading: 'un, atatamete.',
+            vi: 'Ừ, hâm đi.',
+            points: 5,
+            feedbackVi: 'うん chỉ dùng với bạn bè thân. Với nhân viên nên nói はい.',
+            keywords: ['うん'],
+          ),
+          ReplyChoice(
+            ja: 'いらない。',
+            reading: 'iranai.',
+            vi: 'Không cần.',
+            points: 0,
+            feedbackVi: 'いらない nói trống không nghe cộc. Hãy nói 大丈夫です (không sao ạ).',
+            keywords: ['いらない'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: '合計150円です。袋はご利用ですか？',
+        npcReading: 'goukei hyaku gojuu en desu. fukuro wa goriyou desu ka?',
+        npcVi: 'Tổng cộng 150 yên ạ. Bạn có dùng túi không?',
+        choices: [
+          ReplyChoice(
+            ja: '袋は大丈夫です。カードで払います。',
+            reading: 'fukuro wa daijoubu desu. kaado de haraimasu.',
+            vi: 'Túi thì không cần ạ. Tôi trả bằng thẻ.',
+            points: 10,
+            feedbackVi: '大丈夫です là cách từ chối nhẹ nhàng rất hay dùng ở Nhật.',
+            keywords: ['大丈夫', 'カードで払'],
+          ),
+          ReplyChoice(
+            ja: '袋、ちょうだい。',
+            reading: 'fukuro, choudai.',
+            vi: 'Cho cái túi.',
+            points: 5,
+            feedbackVi: 'ちょうだい là cách nói trẻ con/bạn bè. Người lớn dùng ください.',
+            keywords: ['ちょうだい'],
+          ),
+          ReplyChoice(
+            ja: '高い！安くして。',
+            reading: 'takai! yasuku shite.',
+            vi: 'Đắt quá! Giảm giá đi.',
+            points: 0,
+            feedbackVi: 'Combini không mặc cả được đâu bạn nhé.',
+            keywords: ['安くして', '高い'],
+          ),
+        ],
+      ),
+    ],
+  ),
+  RoleplayCharacter(
+    id: 'ramen-owner',
+    locationId: 'ramen',
+    name: 'Tanaka',
+    roleVi: 'Chủ quán ramen',
+    face: '👨‍🍳',
+    questVi: 'Gọi một bát ramen Kagoshima',
+    level: 'N5–N4',
+    doneVi: 'Bát ramen Kagoshima đã sẵn sàng, mời bạn!',
+    steps: [
+      DialogueStep(
+        npcJa: 'いらっしゃい！何名様ですか？',
+        npcReading: 'irasshai! nanmei-sama desu ka?',
+        npcVi: 'Xin chào! Quý khách đi mấy người ạ?',
+        choices: [
+          ReplyChoice(
+            ja: '一人です。カウンターでお願いします。',
+            reading: 'hitori desu. kauntaa de onegai shimasu.',
+            vi: 'Một người ạ. Cho tôi ngồi quầy.',
+            points: 10,
+            feedbackVi: '一人です + お願いします, gọn gàng lịch sự.',
+            keywords: ['一人です', 'カウンター'],
+          ),
+          ReplyChoice(
+            ja: '一人。',
+            reading: 'hitori.',
+            vi: 'Một người.',
+            points: 5,
+            feedbackVi: 'Đúng ý nhưng thêm です sẽ lịch sự hơn.',
+            keywords: ['一人'],
+          ),
+          ReplyChoice(
+            ja: '早く座りたい。',
+            reading: 'hayaku suwaritai.',
+            vi: 'Tôi muốn ngồi nhanh lên.',
+            points: 0,
+            feedbackVi: 'Chưa trả lời câu hỏi số người, lại nghe hối thúc.',
+            keywords: ['早く座り'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: 'ご注文はお決まりですか？おすすめは黒豚ラーメンです。',
+        npcReading: 'gochuumon wa okimari desu ka? osusume wa kurobuta raamen desu.',
+        npcVi: 'Bạn đã quyết định món chưa? Món gợi ý là ramen thịt heo đen.',
+        choices: [
+          ReplyChoice(
+            ja: 'じゃあ、黒豚ラーメンを一つください。',
+            reading: 'jaa, kurobuta raamen o hitotsu kudasai.',
+            vi: 'Vậy cho tôi một bát ramen thịt heo đen.',
+            points: 10,
+            feedbackVi: '〜を一つください là mẫu gọi món chuẩn.',
+            keywords: ['黒豚ラーメン', '一つください'],
+          ),
+          ReplyChoice(
+            ja: 'ラーメンちょうだい。',
+            reading: 'raamen choudai.',
+            vi: 'Cho bát ramen.',
+            points: 5,
+            feedbackVi: 'Hiểu được, nhưng ください lịch sự hơn ちょうだい.',
+            keywords: ['ラーメンちょうだい'],
+          ),
+          ReplyChoice(
+            ja: '何でもいい。',
+            reading: 'nan demo ii.',
+            vi: 'Gì cũng được.',
+            points: 0,
+            feedbackVi: '何でもいい nghe thờ ơ, chủ quán khó chọn giúp bạn.',
+            keywords: ['何でもいい'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: 'お待たせしました。麺の硬さはいかがですか？',
+        npcReading: 'omatase shimashita. men no katasa wa ikaga desu ka?',
+        npcVi: 'Xin lỗi đã để bạn chờ. Độ cứng của mì thế nào ạ?',
+        choices: [
+          ReplyChoice(
+            ja: 'ちょうどいいです。とても美味しいです！',
+            reading: 'choudo ii desu. totemo oishii desu!',
+            vi: 'Vừa ngon ạ. Rất ngon!',
+            points: 10,
+            feedbackVi: 'Khen 美味しいです làm chủ quán rất vui.',
+            keywords: ['ちょうどいい', '美味しい'],
+          ),
+          ReplyChoice(
+            ja: 'まあまあ。',
+            reading: 'maa maa.',
+            vi: 'Tạm tạm.',
+            points: 5,
+            feedbackVi: 'まあまあ nghe không hào hứng. Khen một câu sẽ thân thiện hơn.',
+            keywords: ['まあまあ'],
+          ),
+          ReplyChoice(
+            ja: 'まずい。',
+            reading: 'mazui.',
+            vi: 'Dở quá.',
+            points: 0,
+            feedbackVi: 'まずい nói thẳng mặt là rất mất lịch sự.',
+            keywords: ['まずい'],
+          ),
+        ],
+      ),
+    ],
+  ),
+  RoleplayCharacter(
+    id: 'station-staff',
+    locationId: 'station',
+    name: 'Sato',
+    roleVi: 'Nhân viên ga',
+    face: '👩‍✈️',
+    questVi: 'Hỏi tàu đi Sakurajima và mua vé',
+    level: 'N4',
+    doneVi: 'Bạn đã mua vé và biết đường ra phà Sakurajima!',
+    steps: [
+      DialogueStep(
+        npcJa: 'こんにちは。どちらまで行かれますか？',
+        npcReading: 'konnichiwa. dochira made ikaremasu ka?',
+        npcVi: 'Xin chào. Bạn đi đến đâu ạ?',
+        choices: [
+          ReplyChoice(
+            ja: '桜島へ行きたいんですが、フェリー乗り場はどこですか？',
+            reading: 'sakurajima e ikitai n desu ga, ferii noriba wa doko desu ka?',
+            vi: 'Tôi muốn đi Sakurajima, bến phà ở đâu ạ?',
+            points: 10,
+            feedbackVi: '〜たいんですが là cách mở lời nhờ giúp đỡ rất tự nhiên.',
+            keywords: ['桜島', 'フェリー乗り場'],
+          ),
+          ReplyChoice(
+            ja: '桜島、どこ？',
+            reading: 'sakurajima, doko?',
+            vi: 'Sakurajima đâu?',
+            points: 5,
+            feedbackVi: 'Ngắn gọn nhưng nên thêm すみません và ですか.',
+            keywords: ['桜島どこ'],
+          ),
+          ReplyChoice(
+            ja: '案内して。',
+            reading: 'annai shite.',
+            vi: 'Dẫn đường đi.',
+            points: 0,
+            feedbackVi: '案内して nói trống nghe như mệnh lệnh.',
+            keywords: ['案内して'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: 'フェリー乗り場は市電で水族館口まで行ってください。',
+        npcReading: 'ferii noriba wa shiden de suizokukanguchi made itte kudasai.',
+        npcVi: 'Bến phà thì đi tàu điện thành phố đến ga Suizokukanguchi ạ.',
+        choices: [
+          ReplyChoice(
+            ja: 'ありがとうございます。市電の乗り場はどちらですか？',
+            reading: 'arigatou gozaimasu. shiden no noriba wa dochira desu ka?',
+            vi: 'Cảm ơn bạn. Điểm lên tàu điện ở phía nào ạ?',
+            points: 10,
+            feedbackVi: 'Cảm ơn rồi hỏi tiếp, hội thoại rất mượt.',
+            keywords: ['ありがとう', '市電の乗り場'],
+          ),
+          ReplyChoice(
+            ja: 'わかった。',
+            reading: 'wakatta.',
+            vi: 'Hiểu rồi.',
+            points: 5,
+            feedbackVi: 'わかった là thể thường. Với nhân viên nên nói わかりました.',
+            keywords: ['わかった'],
+          ),
+          ReplyChoice(
+            ja: '遠い！タクシーを呼んで。',
+            reading: 'tooi! takushii o yonde.',
+            vi: 'Xa quá! Gọi taxi đi.',
+            points: 0,
+            feedbackVi: 'Hơi gắt. Nhờ gọi taxi nên nói 呼んでいただけますか.',
+            keywords: ['タクシーを呼んで'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: '市電は一回170円です。ICカードはお持ちですか？',
+        npcReading: 'shiden wa ikkai hyaku nanajuu en desu. IC kaado wa omochi desu ka?',
+        npcVi: 'Tàu điện 170 yên một lượt ạ. Bạn có thẻ IC không?',
+        choices: [
+          ReplyChoice(
+            ja: '持っていません。現金で払えますか？',
+            reading: 'motte imasen. genkin de haraemasu ka?',
+            vi: 'Tôi không có. Trả tiền mặt được không ạ?',
+            points: 10,
+            feedbackVi: '持っていません + 〜えますか, hỏi khả năng rất chuẩn.',
+            keywords: ['持っていません', '現金'],
+          ),
+          ReplyChoice(
+            ja: 'ない。',
+            reading: 'nai.',
+            vi: 'Không có.',
+            points: 5,
+            feedbackVi: 'ない quá cụt. ありません lịch sự hơn.',
+            keywords: ['ない'],
+          ),
+          ReplyChoice(
+            ja: 'カードを作って。',
+            reading: 'kaado o tsukutte.',
+            vi: 'Làm thẻ cho tôi.',
+            points: 0,
+            feedbackVi: 'Nhờ làm thẻ nên nói 作りたいんですが.',
+            keywords: ['作って'],
+          ),
+        ],
+      ),
+    ],
+  ),
+  RoleplayCharacter(
+    id: 'shiyakusho-staff',
+    locationId: 'shiyakusho',
+    name: 'Nakamura',
+    roleVi: 'Nhân viên shiyakusho',
+    face: '👩‍💼',
+    questVi: 'Đăng ký địa chỉ khi mới chuyển đến',
+    level: 'N4',
+    doneVi: 'Thủ tục đăng ký địa chỉ đã hoàn tất!',
+    steps: [
+      DialogueStep(
+        npcJa: '本日はどのようなご用件でしょうか？',
+        npcReading: 'honjitsu wa dono you na goyouken deshou ka?',
+        npcVi: 'Hôm nay bạn đến có việc gì ạ?',
+        choices: [
+          ReplyChoice(
+            ja: '鹿児島に引っ越してきたので、住所の登録をお願いしたいです。',
+            reading: 'kagoshima ni hikkoshite kita node, juusho no touroku o onegai shitai desu.',
+            vi: 'Tôi vừa chuyển đến Kagoshima nên muốn đăng ký địa chỉ ạ.',
+            points: 10,
+            feedbackVi: 'Nêu lý do + お願いしたいです, rất lịch sự và rõ ràng.',
+            keywords: ['引っ越して', '住所の登録'],
+          ),
+          ReplyChoice(
+            ja: '住所、登録したい。',
+            reading: 'juusho, touroku shitai.',
+            vi: 'Muốn đăng ký địa chỉ.',
+            points: 5,
+            feedbackVi: 'Đúng ý, thêm です và お願いします sẽ tốt hơn.',
+            keywords: ['登録したい'],
+          ),
+          ReplyChoice(
+            ja: '早く手続きして。',
+            reading: 'hayaku tetsuzuki shite.',
+            vi: 'Làm thủ tục nhanh lên.',
+            points: 0,
+            feedbackVi: 'Ở cơ quan hành chính càng cần nói lịch sự bạn nhé.',
+            keywords: ['早く手続き'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: '在留カードをお持ちですか？',
+        npcReading: 'zairyuu kaado o omochi desu ka?',
+        npcVi: 'Bạn có mang thẻ cư trú không ạ?',
+        choices: [
+          ReplyChoice(
+            ja: 'はい、こちらです。',
+            reading: 'hai, kochira desu.',
+            vi: 'Vâng, đây ạ.',
+            points: 10,
+            feedbackVi: 'こちらです khi đưa giấy tờ là cách nói chuẩn.',
+            keywords: ['こちらです'],
+          ),
+          ReplyChoice(
+            ja: 'うん、あるよ。',
+            reading: 'un, aru yo.',
+            vi: 'Ừ, có đây.',
+            points: 5,
+            feedbackVi: 'あるよ là nói với bạn bè. Ở shiyakusho dùng あります.',
+            keywords: ['あるよ'],
+          ),
+          ReplyChoice(
+            ja: '家に忘れた。どうにかして。',
+            reading: 'ie ni wasureta. dou ni ka shite.',
+            vi: 'Quên ở nhà rồi. Làm sao đó đi.',
+            points: 0,
+            feedbackVi: 'どうにかして nghe đẩy việc cho nhân viên, không nên nói.',
+            keywords: ['どうにかして'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: '登録が完了しました。国民健康保険の手続きも必要です。',
+        npcReading: 'touroku ga kanryou shimashita. kokumin kenkou hoken no tetsuzuki mo hitsuyou desu.',
+        npcVi: 'Đăng ký đã hoàn tất. Bạn cũng cần làm thủ tục bảo hiểm y tế quốc dân ạ.',
+        choices: [
+          ReplyChoice(
+            ja: 'ありがとうございます。保険の窓口はどちらですか？',
+            reading: 'arigatou gozaimasu. hoken no madoguchi wa dochira desu ka?',
+            vi: 'Cảm ơn bạn. Quầy bảo hiểm ở phía nào ạ?',
+            points: 10,
+            feedbackVi: 'Hỏi 窓口 (quầy) rất đúng ngữ cảnh cơ quan.',
+            keywords: ['ありがとう', '窓口'],
+          ),
+          ReplyChoice(
+            ja: 'オーケー。',
+            reading: 'ookee.',
+            vi: 'Ok.',
+            points: 5,
+            feedbackVi: 'オーケー hơi suồng sã ở cơ quan hành chính.',
+            keywords: ['オーケー'],
+          ),
+          ReplyChoice(
+            ja: 'もう帰る。',
+            reading: 'mou kaeru.',
+            vi: 'Tôi về đây.',
+            points: 0,
+            feedbackVi: 'Chưa làm bảo hiểm mà về thì sau này phiền lắm.',
+            keywords: ['もう帰る'],
+          ),
+        ],
+      ),
+    ],
+  ),
+  RoleplayCharacter(
+    id: 'elderly-local',
+    locationId: 'tenmonkan',
+    name: 'Bà Haru',
+    roleVi: 'Bà cụ người Kagoshima',
+    face: '👵',
+    questVi: 'Trò chuyện và hỏi đường ở Tenmonkan',
+    level: 'N5–N4',
+    doneVi: 'Bà Haru khen tiếng Nhật của bạn giỏi!',
+    steps: [
+      DialogueStep(
+        npcJa: 'あら、こんにちは。日本語が上手ですね。どこから来たの？',
+        npcReading: 'ara, konnichiwa. nihongo ga jouzu desu ne. doko kara kita no?',
+        npcVi: 'Ồ, chào cháu. Tiếng Nhật giỏi nhỉ. Cháu từ đâu đến vậy?',
+        choices: [
+          ReplyChoice(
+            ja: 'ありがとうございます。ベトナムから来ました。',
+            reading: 'arigatou gozaimasu. betonamu kara kimashita.',
+            vi: 'Cảm ơn bà ạ. Cháu đến từ Việt Nam.',
+            points: 10,
+            feedbackVi: 'Cảm ơn lời khen rồi giới thiệu quê hương, rất thân thiện.',
+            keywords: ['ベトナムから来ました', 'ありがとう'],
+          ),
+          ReplyChoice(
+            ja: 'ベトナム。',
+            reading: 'betonamu.',
+            vi: 'Việt Nam.',
+            points: 5,
+            feedbackVi: 'Thêm から来ました sẽ thành câu đầy đủ.',
+            keywords: ['ベトナム'],
+          ),
+          ReplyChoice(
+            ja: '秘密です。',
+            reading: 'himitsu desu.',
+            vi: 'Bí mật ạ.',
+            points: 0,
+            feedbackVi: 'Bà cụ hỏi thăm thân thiện mà trả lời bí mật thì hơi lạnh lùng.',
+            keywords: ['秘密'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: 'ベトナム！鹿児島はどう？桜島は見た？',
+        npcReading: 'betonamu! kagoshima wa dou? sakurajima wa mita?',
+        npcVi: 'Việt Nam à! Kagoshima thế nào? Cháu xem Sakurajima chưa?',
+        choices: [
+          ReplyChoice(
+            ja: 'とても綺麗で、人が優しいです。桜島も見ました。',
+            reading: 'totemo kirei de, hito ga yasashii desu. sakurajima mo mimashita.',
+            vi: 'Rất đẹp và mọi người hiền ạ. Cháu đã xem Sakurajima rồi.',
+            points: 10,
+            feedbackVi: 'Khen thành phố của bà, bà sẽ rất vui.',
+            keywords: ['綺麗', '優しい', '見ました'],
+          ),
+          ReplyChoice(
+            ja: 'まあまあです。',
+            reading: 'maa maa desu.',
+            vi: 'Cũng tạm ạ.',
+            points: 5,
+            feedbackVi: 'まあまあ làm câu chuyện cụt hứng.',
+            keywords: ['まあまあ'],
+          ),
+          ReplyChoice(
+            ja: '暑すぎます。',
+            reading: 'atsusugimasu.',
+            vi: 'Nóng quá ạ.',
+            points: 0,
+            feedbackVi: 'Chỉ chê thời tiết thì bà cụ buồn đấy.',
+            keywords: ['暑すぎ'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: '天文館でお土産を買うなら、かるかんがおすすめよ。',
+        npcReading: 'tenmonkan de omiyage o kau nara, karukan ga osusume yo.',
+        npcVi: 'Mua quà ở Tenmonkan thì bánh karukan là gợi ý đấy cháu.',
+        choices: [
+          ReplyChoice(
+            ja: '教えてくれてありがとうございます。買ってみます！',
+            reading: 'oshiete kurete arigatou gozaimasu. katte mimasu!',
+            vi: 'Cảm ơn bà đã chỉ cho cháu. Cháu sẽ mua thử ạ!',
+            points: 10,
+            feedbackVi: '教えてくれてありがとう là câu cảm ơn rất ấm áp.',
+            keywords: ['教えてくれて', '買ってみます'],
+          ),
+          ReplyChoice(
+            ja: 'へえ。',
+            reading: 'hee.',
+            vi: 'Ồ vậy à.',
+            points: 5,
+            feedbackVi: 'へえ chỉ là phản ứng, chưa cảm ơn bà.',
+            keywords: ['へえ'],
+          ),
+          ReplyChoice(
+            ja: 'いりません。',
+            reading: 'irimasen.',
+            vi: 'Cháu không cần.',
+            points: 0,
+            feedbackVi: 'Từ chối thẳng gợi ý của bà cụ hơi phũ.',
+            keywords: ['いりません'],
+          ),
+        ],
+      ),
+    ],
+  ),
+];
+
+/// Normalizes Japanese text for speech fuzzy matching: removes spaces,
+/// punctuation and long-vowel marks that recognizers often drop.
+String normalizeJapaneseSpeech(String input) {
+  return input
+      .replaceAll(RegExp(r'[\s、。！？!?・…「」『』（）()ー〜~]'), '')
+      .toLowerCase();
+}
+
+/// Returns the choice index whose keywords best match recognized speech,
+/// or -1 when nothing matches confidently.
+int matchSpokenReply(String recognized, List<ReplyChoice> choices) {
+  final spoken = normalizeJapaneseSpeech(recognized);
+  if (spoken.isEmpty) return -1;
+  var bestIndex = -1;
+  var bestScore = 0;
+  for (var i = 0; i < choices.length; i++) {
+    var score = 0;
+    for (final keyword in choices[i].keywords) {
+      final key = normalizeJapaneseSpeech(keyword);
+      if (key.isNotEmpty && spoken.contains(key)) {
+        score += key.length;
+      }
+    }
+    // Also accept a strong overlap with the full sentence.
+    final full = normalizeJapaneseSpeech(choices[i].ja);
+    if (full.isNotEmpty && spoken.contains(full)) score += full.length;
+    if (score > bestScore) {
+      bestScore = score;
+      bestIndex = i;
+    }
+  }
+  return bestScore >= 2 ? bestIndex : -1;
+}
+
+/// Star rating for a finished quest: 3 stars at >=90% of max points.
+int questStars(int points, int maxPoints) {
+  if (maxPoints <= 0) return 0;
+  final ratio = points / maxPoints;
+  if (ratio >= 0.9) return 3;
+  if (ratio >= 0.6) return 2;
+  if (ratio > 0) return 1;
+  return 0;
+}

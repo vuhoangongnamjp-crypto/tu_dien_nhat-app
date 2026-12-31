@@ -15,6 +15,7 @@ import 'minami_chinese_lessons_screen.dart';
 import 'minami_bjt_lessons_screen.dart';
 import 'minami_voice_translate_screen.dart';
 import 'minami_3d_studio_screen.dart';
+import 'minami_kagoshima_roleplay_screen.dart';
 import 'minami_section_navigation.dart';
 import '../features/driving_license/driving_license_screens.dart';
 import '../services/affiliate_links.dart';
@@ -340,6 +341,13 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           onTap: () => _open(const MinamiBjtLessonsScreen()),
         ),
         _featureCard(
+          icon: Icons.sports_esports_rounded,
+          title: 'Phố Kagoshima nhập vai',
+          subtitle: 'Đi dạo phố, bật mic nói tiếng Nhật với người bản xứ AI',
+          color: const Color(0xFF1E7A5A),
+          onTap: () => _open(const MinamiKagoshimaRoleplayScreen()),
+        ),
+        _featureCard(
           icon: Icons.translate_rounded,
           title: 'Từ điển Trung – Việt',
           subtitle: 'Tra chữ Hán, Pinyin và nghĩa tiếng Việt',
@@ -445,6 +453,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         )).toList(),
       ),
       _featureCard(icon: Icons.business_center_rounded, title: 'BJT – tiếng Nhật thương mại', subtitle: '12 bài học thực tế: kính ngữ, email, họp, khách hàng và đàm phán', color: const Color(0xFF3D5368), onTap: () => _open(const MinamiBjtLessonsScreen())),
+      _featureCard(icon: Icons.sports_esports_rounded, title: 'Phố Kagoshima nhập vai', subtitle: 'Game hội thoại: combini, ramen, ga tàu, shiyakusho — bật mic nói tiếng Nhật', color: const Color(0xFF1E7A5A), onTap: () => _open(const MinamiKagoshimaRoleplayScreen())),
       _featureCard(icon: Icons.chat_rounded, title: 'Giao tiếp tiếng Nhật', subtitle: 'Luyện tình huống thực tế tại Nhật', color: const Color(0xFFB56B35), onTap: () => _open(const MinamiVoiceTranslateScreen())),
       _featureCard(icon: Icons.school_rounded, title: 'HSK 1–6', subtitle: 'Lộ trình tiếng Trung theo cấp độ', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseLessonsScreen())),
       const SizedBox(height: 8),

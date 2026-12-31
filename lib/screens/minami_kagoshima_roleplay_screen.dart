@@ -763,16 +763,6 @@ class _MinamiKagoshimaRoleplayScreenState
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (_locationPhotos.containsKey(character.locationId)) ...[
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: _PhotoImage(
-                  asset: _locationPhotos[character.locationId]!,
-                  height: 110,
-                ),
-              ),
-              const SizedBox(height: 12),
-            ],
             Row(
               children: [
                 Text(character.face, style: const TextStyle(fontSize: 34)),

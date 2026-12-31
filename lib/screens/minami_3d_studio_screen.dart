@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../features/studio_3d/minami_3d_api_client.dart';
 import '../features/studio_3d/minami_3d_models.dart';
+import '../widgets/minami_logo_mark.dart';
 
 /// MINAMI 3D Studio screen for photorealistic custom human figures.
 /// API base URL: --dart-define=MINAMI_3D_API_BASE_URL=https://your-api.example.com
@@ -115,7 +116,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         _error = null;
         _resetGeneratedModel();
         _status = selected.exceedsSoftLimit
-            ? 'Ảnh lớn hơn 100 MB (giới hạn mềm). Bạn vẫn có thể thử tạo mô hình, hoặc nén nhẹ trước để tải nhanh hơn.'
+            ? 'Ảnh lớn hơn 20 MB, vượt giới hạn của AI 3D. Hãy nén ảnh xuống dưới 20 MB rồi chọn lại.'
             : 'Đã chọn ảnh. Ảnh mới chỉ hiển thị trên máy của bạn; hãy nhập link Facebook rồi nhấn “Tạo mô hình 3D” để bắt đầu tải lên và dựng mô hình.';
       });
     } catch (e) {
@@ -349,7 +350,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
     final hasModel = _previewUrl != null && _glbUrl != null;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('MINAMI 3D STUDIO'),
+        title: const MinamiAppBarTitle('MINAMI 3D STUDIO', style: TextStyle(fontWeight: FontWeight.w800)),
         backgroundColor: _brand,
         foregroundColor: Colors.white,
       ),
@@ -363,7 +364,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
           const SizedBox(height: 8),
           _buildPhotoSlot(
             title: 'Một ảnh duy nhất (bắt buộc)',
-            subtitle: 'Ảnh cá nhân hoặc ảnh cưới của hai người • JPG • PNG • WEBP • TIFF',
+            subtitle: 'Ảnh cá nhân hoặc ảnh cưới của hai người • JPG • PNG • WEBP • tối đa 20 MB',
             photo: _primaryPhoto,
             buttonKey: const ValueKey('minami-3d-primary-upload'),
           ),
@@ -376,7 +377,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
           const SizedBox(height: 18),
           FilledButton.icon(
             key: const ValueKey('minami-3d-generate-btn'),
-            onPressed: _busy || _primaryPhoto == null ? null : _generate,
+            onPressed: _busy || _primaryPhoto == null || _primaryPhoto!.exceedsSoftLimit ? null : _generate,
             style: FilledButton.styleFrom(
               backgroundColor: _brand,
               padding: const EdgeInsets.symmetric(vertical: 15),
@@ -599,7 +600,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                             const SizedBox(height: 2),
                             Text(
                               '${formatFileSizeMb(photo.sizeBytes)} MB'
-                              '${photo.exceedsSoftLimit ? ' • Vượt ngưỡng mềm 100 MB' : ''}',
+                              '${photo.exceedsSoftLimit ? ' • Vượt giới hạn 20 MB' : ''}',
                               style: TextStyle(
                                 fontSize: 12,
                                 color: photo.exceedsSoftLimit

@@ -13,7 +13,7 @@ services:
       - key: MINAMI_3D_ALLOWED_ORIGINS
         value: https://tudien.nhatnguminami.online,http://localhost:8080
       - key: MINAMI_3D_MAX_UPLOAD_BYTES
-        value: "125829120"
+        value: "20971520"
       - key: MINAMI_3D_SIGNED_URL_TTL_SECONDS
         value: "900"
       - key: MINAMI_3D_STORAGE_BACKEND
@@ -23,9 +23,9 @@ services:
       - key: MINAMI_3D_PROVIDER
         value: tripo
       - key: MINAMI_3D_PROVIDER_BASE_URL
-        value: https://api.tripo3d.ai/v2/openapi
+        value: https://openapi.tripo3d.ai/v3
       - key: TRIPO_MODEL_VERSION
-        value: v3.1-20260211
+        value: v3.5-20261108
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_SERVICE_ROLE_KEY

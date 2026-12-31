@@ -1,7 +1,7 @@
 import 'dart:math';
 
-/// Soft guidance threshold for uploaded photos (100 MB).
-const int minami3DSoftLimitBytes = 100 * 1024 * 1024;
+/// Tripo image-to-3D input limit (20 MB).
+const int minami3DSoftLimitBytes = 20 * 1024 * 1024;
 
 /// Allowed source image extensions for MINAMI 3D Studio.
 const List<String> minami3DAllowedExtensions = [
@@ -9,8 +9,6 @@ const List<String> minami3DAllowedExtensions = [
   'jpeg',
   'png',
   'webp',
-  'tif',
-  'tiff',
 ];
 
 enum Minami3DHeight {

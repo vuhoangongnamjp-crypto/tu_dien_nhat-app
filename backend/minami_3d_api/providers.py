@@ -72,10 +72,12 @@ class Human3DProviderAdapter(ABC):
 
 
 class TripoHumanAdapter(Human3DProviderAdapter):
-    """Tripo3D OpenAPI v2 adapter tuned for photorealistic human figures.
+    """Tripo OpenAPI v3 adapter (image-to-model, H series).
 
-    Uses model v3.1-20260211 (photorealistic fidelity) with PBR textures & UVs.
-    Switches to multiview_to_model when a secondary 45-degree or back photo is supplied.
+    Docs (checked 31/12/2026): POST https://openapi.tripo3d.ai/v3/generation/image-to-model
+    with {"input": <image URL>, "model": "v3.5-20261108", ...}; poll
+    GET /v3/tasks/{task_id}; output.model_url is the GLB, rendered_image_url the preview.
+    Input image: PNG/JPEG/WebP, max 20 MB. Standard texture+geometry = 40 credits (~US$0.40).
     """
 
     def __init__(
@@ -88,79 +90,59 @@ class TripoHumanAdapter(Human3DProviderAdapter):
         self.api_key = api_key if api_key is not None else os.getenv("MINAMI_3D_PROVIDER_API_KEY", "")
         self.base_url = (
             base_url
-            or os.getenv("MINAMI_3D_PROVIDER_BASE_URL", "https://api.tripo3d.ai/v2/openapi")
+            or os.getenv("MINAMI_3D_PROVIDER_BASE_URL", "https://openapi.tripo3d.ai/v3")
         ).rstrip("/")
-        self.model_version = model_version or os.getenv("TRIPO_MODEL_VERSION", "v3.1-20260211")
+        self.model_version = model_version or os.getenv("TRIPO_MODEL_VERSION", "v3.5-20261108")
+        self.texture_quality = os.getenv("TRIPO_TEXTURE_QUALITY", "standard")
+        self.geometry_quality = os.getenv("TRIPO_GEOMETRY_QUALITY", "standard")
 
     def build_task_payload(self, job_input: GenerationJobInput) -> Dict[str, object]:
-        is_human_photo = job_input.style == "photorealistic_human"
-        base_options: Dict[str, object] = {
-            "model_version": self.model_version,
+        # Single-photo product decision: secondary angles are ignored even if sent.
+        payload: Dict[str, object] = {
+            "input": job_input.primary_image_url,
+            "model": self.model_version,
             "texture": True,
             "pbr": True,
             "export_uv": True,
-            "texture_quality": "detailed" if is_human_photo else "standard",
-            "geometry_quality": "detailed" if is_human_photo else "standard",
+            "texture_quality": self.texture_quality,
+            "geometry_quality": self.geometry_quality,
+            "texture_alignment": "original_image",
         }
-        if job_input.secondary_image_url:
-            files = [{"type": "url", "url": job_input.primary_image_url}]
-            if job_input.secondary_angle == "back":
-                files.extend(
-                    [
-                        {},
-                        {"type": "url", "url": job_input.secondary_image_url},
-                        {},
-                    ]
-                )
-            else:
-                files.extend(
-                    [
-                        {"type": "url", "url": job_input.secondary_image_url},
-                        {},
-                        {},
-                    ]
-                )
-            return {
-                "type": "multiview_to_model",
-                "files": files,
-                **base_options,
-            }
-        return {
-            "type": "image_to_model",
-            "file": {"type": "url", "url": job_input.primary_image_url},
-            **base_options,
-        }
+        if self.model_version == "v3.5-20261108":
+            payload["upscale"] = True
+        return payload
+
+    def _headers(self) -> Dict[str, str]:
+        return {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
 
     async def submit(self, job_input: GenerationJobInput) -> NormalizedJobStatus:
         if not self.api_key:
-            raise RuntimeError("MINAMI_3D_PROVIDER_API_KEY is not configured")
-        payload = self.build_task_payload(job_input)
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "Content-Type": "application/json",
-        }
+            raise RuntimeError("Chưa cấu hình khóa AI 3D trên máy chủ.")
         async with httpx.AsyncClient(timeout=60.0) as client:
-            resp = await client.post(f"{self.base_url}/task", headers=headers, json=payload)
+            resp = await client.post(
+                f"{self.base_url}/generation/image-to-model",
+                headers=self._headers(),
+                json=self.build_task_payload(job_input),
+            )
             resp.raise_for_status()
             data = resp.json()
         if data.get("code") != 0:
-            raise RuntimeError(data.get("message") or "Tripo rejected task creation")
+            raise RuntimeError("AI 3D từ chối tạo mô hình từ ảnh này. Hãy thử ảnh rõ nét hơn.")
         task_id = (data.get("data") or {}).get("task_id")
         if not task_id:
-            raise RuntimeError("Tripo response missing task_id")
+            raise RuntimeError("AI 3D không trả về mã tác vụ. Hãy thử lại sau.")
         return NormalizedJobStatus(
             job_id=task_id,
             status="queued",
             progress=10,
-            message="Đã đưa vào hàng đợi AI 3D (chế độ Photorealistic Human).",
+            message="Đã đưa vào hàng đợi AI 3D.",
         )
 
     async def poll(self, job_id: str) -> NormalizedJobStatus:
         if not self.api_key:
-            raise RuntimeError("MINAMI_3D_PROVIDER_API_KEY is not configured")
-        headers = {"Authorization": f"Bearer {self.api_key}"}
+            raise RuntimeError("Chưa cấu hình khóa AI 3D trên máy chủ.")
         async with httpx.AsyncClient(timeout=30.0) as client:
-            resp = await client.get(f"{self.base_url}/task/{job_id}", headers=headers)
+            resp = await client.get(f"{self.base_url}/tasks/{job_id}", headers=self._headers())
             resp.raise_for_status()
             body = resp.json()
         if body.get("code") != 0:
@@ -168,7 +150,7 @@ class TripoHumanAdapter(Human3DProviderAdapter):
                 job_id=job_id,
                 status="failed",
                 progress=0,
-                error=body.get("message") or "Tripo task check failed",
+                error="Không đọc được trạng thái mô hình từ AI 3D.",
             )
         task = body.get("data") or {}
         raw_status = str(task.get("status") or "processing").lower()
@@ -176,29 +158,38 @@ class TripoHumanAdapter(Human3DProviderAdapter):
         output = task.get("output") or {}
 
         if raw_status == "success":
-            glb_url = output.get("pbr_model") or output.get("model") or output.get("base_model")
-            obj_url = output.get("obj_model") or output.get("model_obj")
+            if task.get("files_expired"):
+                return NormalizedJobStatus(
+                    job_id=job_id, status="failed", progress=100,
+                    error="File mô hình đã hết hạn lưu trữ. Hãy tạo lại hoặc liên hệ MINAMI qua Facebook.",
+                )
+            glb_url = output.get("model_url") or output.get("pbr_model") or output.get("model")
+            if isinstance(glb_url, dict):
+                glb_url = glb_url.get("url")
+            preview = output.get("rendered_image_url") or glb_url
+            if isinstance(preview, dict):
+                preview = preview.get("url")
             return NormalizedJobStatus(
                 job_id=job_id,
                 status="completed",
                 progress=100,
                 message="Preview 3D đã hoàn tất.",
                 glb_url=glb_url,
-                preview_url=glb_url,
-                obj_url=obj_url,
+                preview_url=preview,
+                obj_url=None,  # OBJ needs a separate Tripo convert task; GLB is the print source.
             )
         if raw_status in {"failed", "cancelled", "banned", "expired"}:
             return NormalizedJobStatus(
                 job_id=job_id,
                 status="failed",
                 progress=progress,
-                error=task.get("message") or f"AI 3D job ended with status: {raw_status}",
+                error="AI 3D không dựng được mô hình từ ảnh này. Hãy thử ảnh rõ, đủ sáng, thấy toàn thân.",
             )
         return NormalizedJobStatus(
             job_id=job_id,
             status="processing",
             progress=max(progress, 15),
-            message="Đang dựng lưới & texture màu độ phân giải cao…",
+            message="Đang dựng mô hình 3D…",
         )
 
 

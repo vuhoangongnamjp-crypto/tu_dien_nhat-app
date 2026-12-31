@@ -109,6 +109,45 @@ Vec streetDoorSpawn(String locationId) {
   return Vec(b.center.x, b.bottom + 70);
 }
 
+/// Dazaifu school buildings along the sakura tree road.
+const Map<String, WorldRect> dazaifuBuildings = {
+  'dz-gate': WorldRect(60, 120, 240, 210),
+  'dz-stairs': WorldRect(400, 90, 230, 240),
+  'dz-classroom': WorldRect(720, 150, 250, 180),
+  'dz-office': WorldRect(1060, 110, 220, 220),
+  'dz-library': WorldRect(1360, 90, 240, 240),
+};
+
+Vec dazaifuDoorSpawn(String locationId) {
+  final b = dazaifuBuildings[locationId]!;
+  return Vec(b.center.x, b.bottom + 70);
+}
+
+WorldScene buildDazaifuStreetScene() {
+  return WorldScene(
+    id: 'dazaifu-street',
+    nameVi: 'Đường hoa anh đào Dazaifu',
+    width: 1680,
+    height: 760,
+    obstacles: dazaifuBuildings.values.toList(),
+    doors: [
+      for (final entry in dazaifuBuildings.entries)
+        Door(
+          zone: WorldRect(
+            entry.value.center.x - 42,
+            entry.value.bottom - 6,
+            84,
+            52,
+          ),
+          toSceneId: entry.key,
+          spawn: const Vec(450, 520),
+          labelVi: 'Vào trong',
+        ),
+    ],
+    npcs: const [],
+  );
+}
+
 WorldScene buildStreetScene() {
   return WorldScene(
     id: 'street',
@@ -137,7 +176,8 @@ WorldScene buildStreetScene() {
 /// Interior layout per location. Combini is the fullest (shelves + counter);
 /// others share a themed room with counter/desk obstacles so every
 /// building is enterable and walkable.
-WorldScene buildInteriorScene(String locationId, String nameVi) {
+WorldScene buildInteriorScene(String locationId, String nameVi,
+    {String returnSceneId = 'street', Vec? returnSpawn}) {
   final obstacles = switch (locationId) {
     'combini' => const [
         WorldRect(90, 150, 300, 46), // shelf row
@@ -155,10 +195,29 @@ WorldScene buildInteriorScene(String locationId, String nameVi) {
         WorldRect(120, 210, 660, 40), // ticket gates
         WorldRect(620, 90, 200, 64), // ticket counter
       ],
-    'shiyakusho' => const [
+    'shiyakusho' || 'dz-office' => const [
         WorldRect(200, 150, 500, 64), // service desk
         WorldRect(140, 360, 110, 60),
         WorldRect(650, 360, 110, 60),
+      ],
+    'dz-classroom' => const [
+        WorldRect(180, 110, 540, 56), // blackboard / teacher desk
+        WorldRect(140, 300, 130, 70), // student desks
+        WorldRect(385, 300, 130, 70),
+        WorldRect(630, 300, 130, 70),
+        WorldRect(260, 440, 130, 70),
+        WorldRect(510, 440, 130, 70),
+      ],
+    'dz-library' => const [
+        WorldRect(90, 150, 300, 46), // bookshelves
+        WorldRect(90, 270, 300, 46),
+        WorldRect(520, 120, 300, 70), // counter
+        WorldRect(600, 330, 160, 80), // canteen table
+      ],
+    'dz-gate' || 'dz-stairs' => const [
+        WorldRect(110, 180, 200, 60),
+        WorldRect(590, 180, 200, 60),
+        WorldRect(340, 360, 220, 60),
       ],
     _ => const [
         WorldRect(110, 160, 220, 60),
@@ -170,7 +229,9 @@ WorldScene buildInteriorScene(String locationId, String nameVi) {
     'combini' => const Vec(670, 96),
     'ramen' => const Vec(450, 106),
     'station' => const Vec(720, 66),
-    'shiyakusho' => const Vec(450, 126),
+    'shiyakusho' || 'dz-office' => const Vec(450, 126),
+    'dz-classroom' => const Vec(450, 92),
+    'dz-library' => const Vec(670, 96),
     _ => const Vec(450, 120),
   };
   return WorldScene(
@@ -183,9 +244,9 @@ WorldScene buildInteriorScene(String locationId, String nameVi) {
     doors: [
       Door(
         zone: const WorldRect(408, 556, 84, 44),
-        toSceneId: 'street',
-        spawn: streetDoorSpawn(locationId),
-        labelVi: 'Ra phố',
+        toSceneId: returnSceneId,
+        spawn: returnSpawn ?? streetDoorSpawn(locationId),
+        labelVi: returnSceneId == 'street' ? 'Ra phố' : 'Ra đường cây',
       ),
     ],
     npcs: [SceneNpc(characterId: locationId, position: npcPos)],

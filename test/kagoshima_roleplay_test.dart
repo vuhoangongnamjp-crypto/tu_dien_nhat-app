@@ -35,12 +35,35 @@ void main() {
       }
     });
 
-    test('city list is extensible: Kagoshima open, lived cities locked', () {
+    test('city list: Kagoshima + Dazaifu open, other lived cities locked',
+        () {
       expect(roleplayCities.first.id, 'kagoshima');
       expect(roleplayCities.first.unlocked, isTrue);
+      final unlocked =
+          roleplayCities.where((c) => c.unlocked).map((c) => c.id);
+      expect(unlocked, containsAll(['kagoshima', 'dazaifu']));
       final locked = roleplayCities.where((c) => !c.unlocked).map((c) => c.id);
-      expect(
-          locked, containsAll(['dazaifu', 'hakata', 'fukuyama', 'hiroshima']));
+      expect(locked, containsAll(['hakata', 'fukuyama', 'hiroshima']));
+      expect(locked, isNot(contains('dazaifu')));
+    });
+
+    test('Dazaifu school chapter: 5 locations, 5 characters, full quests',
+        () {
+      expect(dazaifuLocations, hasLength(5));
+      expect(dazaifuCharacters, hasLength(5));
+      final ids = dazaifuLocations.map((l) => l.id).toSet();
+      for (final c in dazaifuCharacters) {
+        expect(ids, contains(c.locationId));
+        expect(c.steps, hasLength(3));
+        expect(c.maxPoints, 30);
+        for (final step in c.steps) {
+          expect(step.choices.map((x) => x.points).toSet(),
+              containsAll(<int>[10, 5, 0]));
+        }
+      }
+      // Tenmangu is mentioned in the sempai quest.
+      final sempai = dazaifuCharacters.first;
+      expect(sempai.steps.map((s) => s.npcJa).join(), contains('天満宮'));
     });
   });
 
@@ -108,7 +131,7 @@ void main() {
 
     testWidgets('renders street, cities and quests at 390px', (tester) async {
       await pumpGame(tester);
-      expect(find.text('Phố Kagoshima nhập vai'), findsWidgets);
+      expect(find.text('Phố Nhật nhập vai MINAMI'), findsWidgets);
       expect(find.textContaining('Kagoshima 鹿児島'), findsOneWidget);
       expect(find.textContaining('Hakata · Sắp ra mắt'), findsOneWidget);
       expect(find.textContaining('NHIỆM VỤ TRÊN PHỐ'), findsOneWidget);
@@ -169,6 +192,21 @@ void main() {
       expect(find.textContaining('giảm nhẹ điểm'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('switch to Dazaifu shows school quests and photo credit',
+        (tester) async {
+      await pumpGame(tester);
+      await tester.tap(find.byKey(const Key('city-dazaifu')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Đường hoa anh đào Dazaifu'), findsWidgets);
+      expect(find.textContaining('Ảnh Dazaifu'), findsWidgets);
+      await tester.ensureVisible(find.textContaining('Chị Linh'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('NHIỆM VỤ Ở TRƯỜNG DAZAIFU'), findsOneWidget);
+      expect(find.textContaining('Thầy Mori'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
   });
 
   group('walkable world', () {
@@ -235,6 +273,38 @@ void main() {
         expect(scene.obstacles, isNotEmpty);
       }
     });
+
+    test('Dazaifu sakura road: walk in classroom door and back out', () {
+      final e = WorldEngine(scenes: {
+        'street': buildStreetScene(),
+        'dazaifu-street': buildDazaifuStreetScene(),
+        for (final l in dazaifuLocations)
+          l.id: buildInteriorScene(l.id, l.nameVi,
+              returnSceneId: 'dazaifu-street',
+              returnSpawn: dazaifuDoorSpawn(l.id)),
+      });
+      e.teleport('dazaifu-street', dazaifuDoorSpawn('dz-classroom'));
+      Door? door;
+      for (var i = 0; i < 60 && door == null; i++) {
+        door = e.update(1 / 60, const Vec(0, -1));
+      }
+      expect(e.player.sceneId, 'dz-classroom');
+      expect(e.scene.isInterior, isTrue);
+      e.teleport('dz-classroom', const Vec(450, 500));
+      door = null;
+      for (var i = 0; i < 120 && door == null; i++) {
+        door = e.update(1 / 60, const Vec(0, 1));
+      }
+      expect(e.player.sceneId, 'dazaifu-street');
+      for (final l in dazaifuLocations) {
+        final scene = buildInteriorScene(l.id, l.nameVi,
+            returnSceneId: 'dazaifu-street',
+            returnSpawn: dazaifuDoorSpawn(l.id));
+        expect(scene.npcs, hasLength(1));
+        expect(scene.doors.single.toSceneId, 'dazaifu-street');
+      }
+    });
+
 
     test('camera clamps to scene bounds', () {
       final cam = cameraOffset(

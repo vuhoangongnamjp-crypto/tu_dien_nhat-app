@@ -45,9 +45,7 @@ class Minami3DApiClient {
             : configured,
       );
     }
-    final origin = Uri.base.origin;
-    if (origin.isEmpty) return null;
-    return Uri.tryParse(origin);
+    return Uri.tryParse('https://minami-3d-api.onrender.com');
   }
 
   Uri endpoint(String path) {

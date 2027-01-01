@@ -83,7 +83,7 @@ class HybridKagoshima3DPreview extends StatelessWidget {
           ),
         Positioned(
           left: 10,
-          bottom: 10,
+          top: 10,
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: Colors.black.withValues(alpha: 0.62),

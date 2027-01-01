@@ -8,6 +8,7 @@ import '../social/japanese_social_hub.dart';
 import '../social/minami_profile_page.dart';
 import '../social/supabase_social_service.dart';
 import '../social/minami_browser_info.dart';
+import '../social/minami_facebook_login_button.dart';
 import '../tts_reader.dart';
 import 'dokkai_screen.dart';
 import 'minami_chinese_dictionary_screen.dart';
@@ -36,6 +37,7 @@ class MinamiHomeShell extends StatefulWidget {
 class _MinamiHomeShellState extends State<MinamiHomeShell> {
   late int _selectedIndex = widget.initialIndex.clamp(0, 4);
   bool _googleLoginLoading = false;
+  bool _facebookLoginLoading = false;
   bool _socialInitializationComplete = false;
   // OAuth redirects reload Flutter Web. Supabase restores the session as
   // initialSession (not signedIn), so remember whether this page load is the
@@ -52,6 +54,15 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     final isOAuthCallback = _isOAuthCallback;
     debugPrint('MINAMI OAuth callback detected: $isOAuthCallback');
     minamiSelectedSection.value = _selectedIndex;
+    final oauthError = SupabaseSocialService.oauthCallbackErrorMessage(Uri.base);
+    if (oauthError != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(oauthError), duration: const Duration(seconds: 10)),
+        );
+      });
+    }
     _prepareSocialAuth();
   }
 
@@ -113,13 +124,18 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     super.dispose();
   }
 
-  Future<void> _continueWithGoogle() async {
-    if (_googleLoginLoading) return;
-    if (isMinamiSocialInAppBrowser) {
+  Future<void> _continueWithOAuth(OAuthProvider provider) async {
+    final isFacebook = provider == OAuthProvider.facebook;
+    if (_googleLoginLoading || _facebookLoginLoading) return;
+    if (!isFacebook && isMinamiSocialInAppBrowser) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(minamiInAppGoogleLoginGuidance),
-          duration: Duration(seconds: 8),
+        SnackBar(
+          content: const Text(minamiInAppGoogleLoginGuidance),
+          duration: const Duration(seconds: 10),
+          action: SnackBarAction(
+            label: 'Đăng nhập Facebook',
+            onPressed: () => _continueWithOAuth(OAuthProvider.facebook),
+          ),
         ),
       );
       return;
@@ -129,24 +145,45 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
       _open(const MinamiProfilePage());
       return;
     }
-    setState(() => _googleLoginLoading = true);
+    setState(() {
+      if (isFacebook) {
+        _facebookLoginLoading = true;
+      } else {
+        _googleLoginLoading = true;
+      }
+    });
     try {
       if (!_socialInitializationComplete || social.client == null) {
         throw Exception('MINAMI đang chuẩn bị đăng nhập. Vui lòng thử lại sau giây lát.');
       }
       // Keep this call directly in the original tap flow; do not await any
       // setup/network work before Supabase starts the OAuth navigation.
-      await social.signInWithGoogle();
+      if (isFacebook) {
+        await social.signInWithFacebook();
+      } else {
+        await social.signInWithGoogle();
+      }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Không thể kết nối Google: $e')),
+          SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
         );
       }
     } finally {
-      if (mounted) setState(() => _googleLoginLoading = false);
+      if (mounted) {
+        setState(() {
+          _googleLoginLoading = false;
+          _facebookLoginLoading = false;
+        });
+      }
     }
   }
+
+  Future<void> _continueWithGoogle() =>
+      _continueWithOAuth(OAuthProvider.google);
+
+  Future<void> _continueWithFacebook() =>
+      _continueWithOAuth(OAuthProvider.facebook);
 
   void _openDictionary() {
     TtsReader.stop();
@@ -284,13 +321,13 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
                       ),
                       icon: const Icon(Icons.search_rounded, size: 20),
-                      label: const Text('Tra từ ngay', style: TextStyle(fontWeight: FontWeight.w700)),
+                      label: const Text('Tra từ', maxLines: 1, softWrap: false, style: TextStyle(fontWeight: FontWeight.w700)),
                     ),
                   ),
                   SizedBox(width: 10),
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: (_googleLoginLoading || !_socialInitializationComplete) ? null : _continueWithGoogle,
+                      onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete) ? null : _continueWithGoogle,
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.white,
                         disabledForegroundColor: Colors.white54,
@@ -298,15 +335,15 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
                       ),
-                      icon: const Icon(Icons.g_mobiledata_rounded, size: 24),
+                      icon: const Icon(Icons.g_mobiledata_rounded, size: 22),
                       label: Text(
                         _googleLoginLoading
-                            ? 'Đang kết nối...'
+                            ? 'Đang nối...'
                             : (SupabaseSocialService.instance.isLoggedIn
-                                ? 'Tài khoản của tôi'
+                                ? 'Tài khoản'
                                 : (_socialInitializationComplete
-                                    ? 'Đăng nhập Google'
-                                    : 'Đang chuẩn bị...')),
+                                    ? 'Google'
+                                    : 'Chuẩn bị...')),
                         style: const TextStyle(fontWeight: FontWeight.w700),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -315,9 +352,20 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                   ),
                 ],
               ),
+              if (!SupabaseSocialService.instance.isLoggedIn) ...[
+                SizedBox(height: 10),
+                MinamiFacebookLoginButton(
+                  loading: _facebookLoginLoading,
+                  onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete)
+                      ? null
+                      : _continueWithFacebook,
+                ),
+              ],
               SizedBox(height: 10),
               Text(
-                'Đăng nhập Google để kết bạn, chat và tìm bạn học gần mình.',
+                isMinamiSocialInAppBrowser
+                    ? 'Đang mở từ Facebook: bấm “Đăng nhập Facebook” để vào ngay, không cần rời ứng dụng.'
+                    : 'Đăng nhập Facebook hoặc Google để kết bạn, chat và tìm bạn học gần mình.',
                 style: TextStyle(color: Colors.white70, fontSize: 12.5, height: 1.4),
               ),
             ],
@@ -494,6 +542,26 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
       const SizedBox(height: 6),
       const Text('Quản lý tài khoản, kết nối cộng đồng và theo dõi hành trình học.'),
       const SizedBox(height: 18),
+      if (!SupabaseSocialService.instance.isLoggedIn) ...[
+        MinamiFacebookLoginButton(
+          loading: _facebookLoginLoading,
+          onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete)
+              ? null
+              : _continueWithFacebook,
+        ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete)
+                ? null
+                : _continueWithGoogle,
+            icon: const Icon(Icons.g_mobiledata_rounded, size: 22),
+            label: Text(_googleLoginLoading ? 'Đang nối Google...' : 'Đăng nhập Google'),
+          ),
+        ),
+        const SizedBox(height: 18),
+      ],
       _featureCard(icon: Icons.account_circle_rounded, title: 'Hồ sơ học viên', subtitle: 'Thông tin tài khoản và cá nhân', color: const Color(0xFF963D43), onTap: () => _open(const MinamiProfilePage())),
       _featureCard(icon: Icons.groups_rounded, title: 'Cộng đồng MINAMI', subtitle: 'Kết nối và trao đổi cùng người học', color: const Color(0xFF1E5A78), onTap: () => _open(const JapaneseSocialHub())),
     ],

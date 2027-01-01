@@ -30,27 +30,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('explicit logout requires confirmation', (tester) async {
+  testWidgets('unauthenticated own profile shows Facebook login, not logout', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: MinamiProfilePage()));
     await tester.pump();
 
     expect(find.text('Trang cá nhân'), findsOneWidget);
-    expect(find.byTooltip('Đăng xuất'), findsNothing);
-
-    await tester.scrollUntilVisible(
-      find.text('Đăng xuất'),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Đăng xuất'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Đăng xuất khỏi MINAMI?'), findsOneWidget);
-    await tester.tap(find.text('Ở lại'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Đăng xuất khỏi MINAMI?'), findsNothing);
+    expect(find.text('Đăng nhập Facebook'), findsOneWidget);
+    expect(find.text('Đăng xuất'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

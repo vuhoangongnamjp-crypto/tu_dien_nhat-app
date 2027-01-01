@@ -1190,7 +1190,7 @@ class _MinamiKagoshimaRoleplayScreenState
                                 final nearNpc = _world.nearbyNpc(range: 220);
                                 return _personFigure(
                                   face: '',
-                                  label: 'Bạn',
+                                  label: _gameUserName ?? 'Bạn',
                                   shirt: const Color(0xFFE8E2D8),
                                   walkPhase: _world.player.walkPhase,
                                   moving: _world.player.moving,

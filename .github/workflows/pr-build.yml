@@ -81,6 +81,10 @@ jobs:
         run: flutter test test/minami_3d_studio_screen_test.dart
       - name: Test mobile voice interpreter
         run: flutter test test/minami_voice_translate_screen_test.dart
+      - name: Analyze Kagoshima hybrid preview and game screen
+        run: flutter analyze lib/features/kagoshima_roleplay/hybrid_kagoshima_3d_preview.dart
+      - name: Test Kagoshima roleplay gameplay preservation
+        run: flutter test test/kagoshima_roleplay_test.dart test/hybrid_kagoshima_3d_asset_test.dart
       - run: flutter build web --release --base-href "/"
 
   three-d-studio-web-build:
@@ -131,3 +135,21 @@ jobs:
           grep -Fq '<base href="/minami/">' "$PWD/build/web-subpath/404.html" || { echo "Missing subpath base href in 404.html"; exit 1; }
           grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' "$PWD/build/web-subpath/index.html" || { echo "Missing model-viewer script tag in subpath index.html"; exit 1; }
           grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' "$PWD/build/web-subpath/404.html" || { echo "Missing model-viewer script tag in subpath 404.html"; exit 1; }
+
+
+  android-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build MINAMI Android APK
+        run: flutter build apk --release

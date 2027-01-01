@@ -17,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../features/kagoshima_roleplay/game_sfx.dart';
+import '../features/kagoshima_roleplay/hybrid_kagoshima_3d_preview.dart';
 import '../features/kagoshima_roleplay/kagoshima_roleplay_data.dart';
 import '../features/kagoshima_roleplay/roleplay_world.dart';
 import '../tts_reader.dart';
@@ -96,6 +97,9 @@ class _MinamiKagoshimaRoleplayScreenState
   /// Lite mode for weak phones: skips parallax layers, petals,
   /// lighting wash and ambient crowds. 2.5D side-scrolling stays.
   bool _liteEffects = false;
+
+  /// Separate photographic 3D orbit preview; 2.5D remains the playable mode.
+  bool _hybrid3dPreview = false;
 
   /// Audio race guard (DazaifuAudioPlayer equivalent): every playLine /
   /// stopAll bumps the token; stale async audio never overlaps.
@@ -181,6 +185,7 @@ class _MinamiKagoshimaRoleplayScreenState
     if (_cityId == cityId) return;
     setState(() {
       _cityId = cityId;
+      _hybrid3dPreview = false;
       _active = null;
       _questFinished = false;
       _sceneToast = cityId == 'dazaifu'
@@ -310,6 +315,7 @@ class _MinamiKagoshimaRoleplayScreenState
       _world.teleport(character.locationId, const Vec(450, 300));
     }
     setState(() {
+      _hybrid3dPreview = false;
       _active = character;
       _stepIndex = 0;
       _questPoints = 0;
@@ -815,6 +821,8 @@ class _MinamiKagoshimaRoleplayScreenState
                   child: GestureDetector(
                     key: const Key('kagoshima-game-viewport'),
                     onTapDown: (d) {
+                      // Let the embedded 3D viewer own taps and orbit gestures.
+                      if (_hybrid3dPreview) return;
                       // iOS/Facebook WebView: unlock audio on first tap,
                       // never autoplay.
                       if (!_audioUnlocked) {
@@ -830,8 +838,12 @@ class _MinamiKagoshimaRoleplayScreenState
                     },
                     child: Stack(
                       children: [
+                        if (_hybrid3dPreview && _cityId == 'kagoshima' && !scene.isInterior)
+                          const Positioned.fill(
+                            child: HybridKagoshima3DPreview(),
+                          ),
                         // Real photo background, fully visible.
-                        if (scene.id == 'dz-tenmangu')
+                        if (!_hybrid3dPreview && scene.id == 'dz-tenmangu')
                           // Tenmangu approach: Nam's real video frames
                           // anchored to world zones with layered parallax
                           // (far layer drifts slower than the path).
@@ -841,7 +853,7 @@ class _MinamiKagoshimaRoleplayScreenState
                             viewW: viewW,
                             viewH: viewH,
                           )
-                        else if (!scene.isInterior)
+                        else if (!_hybrid3dPreview && !scene.isInterior)
                           Positioned(
                             left: 0,
                             right: 0,
@@ -874,7 +886,8 @@ class _MinamiKagoshimaRoleplayScreenState
                               ),
                             ),
                           ),
-                        Positioned.fill(
+                        if (!_hybrid3dPreview)
+                          Positioned.fill(
                           child: CustomPaint(
                             painter: _WorldPainter(
                               scene: scene,
@@ -901,7 +914,8 @@ class _MinamiKagoshimaRoleplayScreenState
                           ),
                         ),
                         // NPCs: idle/stroll/wave/bow, head turns to player.
-                        for (final n in scene.npcs)
+                        if (!_hybrid3dPreview)
+                          for (final n in scene.npcs)
                           ValueListenableBuilder<double>(
                             valueListenable: _ambient,
                             builder: (context, t, _) {
@@ -973,7 +987,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           ),
                         // Player (hidden in first-person view)
                         // Large back-view player, camera behind/above.
-                        if (!_firstPerson)
+                        if (!_hybrid3dPreview && !_firstPerson)
                           Positioned(
                             left: toScreen(_world.player.position).dx -
                                 46 *
@@ -1029,8 +1043,10 @@ class _MinamiKagoshimaRoleplayScreenState
                               },
                             ),
                           ),
-                        Positioned(left: 10, top: 10, child: _minimap(scene)),
-                        const Positioned(
+                        if (!_hybrid3dPreview)
+                          Positioned(left: 10, top: 10, child: _minimap(scene)),
+                        if (!_hybrid3dPreview)
+                          const Positioned(
                           left: 10,
                           top: 86,
                           child: Text(
@@ -1049,19 +1065,42 @@ class _MinamiKagoshimaRoleplayScreenState
                         Positioned(
                           right: 10,
                           top: 10,
-                          child: Chip(
-                            avatar: Icon(
-                              scene.isInterior
-                                  ? Icons.storefront_rounded
-                                  : Icons.location_city_rounded,
-                              size: 16,
-                            ),
-                            label: Text(scene.nameVi),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Chip(
+                                avatar: Icon(
+                                  scene.isInterior
+                                      ? Icons.storefront_rounded
+                                      : Icons.location_city_rounded,
+                                  size: 16,
+                                ),
+                                label: Text(scene.nameVi),
+                              ),
+                              if (_cityId == 'kagoshima' &&
+                                  !scene.isInterior &&
+                                  _active == null) ...[
+                                const SizedBox(width: 6),
+                                Tooltip(
+                                  message: _hybrid3dPreview
+                                      ? 'Quay về chế độ 2.5D'
+                                      : 'Xem thử đồ họa 3D',
+                                  child: _cameraButton(
+                                    key: const Key('toggle-hybrid-3d-preview'),
+                                    icon: Icons.view_in_ar_rounded,
+                                    onTap: () => setState(
+                                      () => _hybrid3dPreview = !_hybrid3dPreview,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
-                        if (_active == null)
+                        if (_active == null && !_hybrid3dPreview)
                           Positioned(left: 14, bottom: 14, child: _joystick()),
-                        Positioned(
+                        if (!_hybrid3dPreview)
+                          Positioned(
                           right: 10,
                           top: 56,
                           child: Column(
@@ -1106,7 +1145,7 @@ class _MinamiKagoshimaRoleplayScreenState
                             ],
                           ),
                         ),
-                        if (_active == null)
+                        if (_active == null && !_hybrid3dPreview)
                           Positioned(
                             right: 14,
                             bottom: 14,

@@ -68,6 +68,13 @@ class _MinamiKagoshimaRoleplayScreenState
 
   String _cityId = 'kagoshima';
 
+  /// Adjustable third-person camera zoom (buttons in scene corner).
+  double _cameraZoom = 0.92;
+
+  /// Ambient street-life clock; repaints only the world painter.
+  final ValueNotifier<double> _ambient = ValueNotifier(0);
+  int _ambientFramesLeft = 0;
+
   List<RoleplayLocation> get _locations =>
       _cityId == 'dazaifu' ? dazaifuLocations : kagoshimaLocations;
   List<RoleplayCharacter> get _characters =>
@@ -98,6 +105,8 @@ class _MinamiKagoshimaRoleplayScreenState
           ? 'Chào mừng đến Dazaifu! Đi dạo trên đường hàng cây anh đào vào trường của Nam.'
           : 'Bạn đã về phố Kagoshima.';
     });
+    _ambientFramesLeft = 360;
+    _ensureTicker();
     _world.teleport(
       cityId == 'dazaifu' ? 'dazaifu-street' : 'street',
       cityId == 'dazaifu'
@@ -137,8 +146,11 @@ class _MinamiKagoshimaRoleplayScreenState
     final dt = (elapsed - _lastTick).inMicroseconds / 1e6;
     _lastTick = elapsed;
     if (dt <= 0 || dt > 0.1) return;
+    _ambient.value += dt;
+    if (_ambientFramesLeft > 0) _ambientFramesLeft--;
     final before = _world.player.position;
     final door = _world.update(dt, _input);
+    if (door != null) _ambientFramesLeft = 360;
     if (door != null) {
       _sceneToast = _world.scene.isInterior
           ? 'Bạn đã vào ${_world.scene.nameVi}. Đi lại gần nhân vật để nói chuyện.'
@@ -152,7 +164,10 @@ class _MinamiKagoshimaRoleplayScreenState
       if (mounted) setState(() {});
     }
     // Stop the loop when idle so the page can settle / save battery.
-    if (_input.length < 0.08 && _world.moveTarget == null) {
+    // Ambient life runs a few seconds after entering a scene, then rests.
+    if (_input.length < 0.08 &&
+        _world.moveTarget == null &&
+        _ambientFramesLeft <= 0) {
       _ticker?.stop();
     }
   }
@@ -163,6 +178,8 @@ class _MinamiKagoshimaRoleplayScreenState
     minamiHideSectionNavigation.value = true;
     _loadProgress();
     _ticker = Ticker(_onTick);
+    _ambientFramesLeft = 360;
+    _ensureTicker();
   }
 
   @override
@@ -533,8 +550,9 @@ class _MinamiKagoshimaRoleplayScreenState
               builder: (context, constraints) {
                 final viewW = constraints.maxWidth;
                 final viewH = constraints.maxHeight;
-                // Zoomed-in third-person view behind the character.
-                const scale = 0.92;
+                // Zoomed-in third-person view behind the character,
+                // adjustable with the +/- camera buttons.
+                final scale = _cameraZoom;
                 final cam = thirdPersonCameraOffset(
                   player: _world.player.position,
                   sceneWidth: scene.width,
@@ -599,6 +617,7 @@ class _MinamiKagoshimaRoleplayScreenState
                                   ? dazaifuBuildings
                                   : streetBuildings,
                               petalPhase: _world.player.walkPhase,
+                              ambient: _ambient,
                               photoBackground: !scene.isInterior ||
                                   scene.id == 'dz-tenmangu',
                               completed: {
@@ -677,6 +696,27 @@ class _MinamiKagoshimaRoleplayScreenState
                           left: 14,
                           bottom: 14,
                           child: _joystick(),
+                        ),
+                        Positioned(
+                          right: 10,
+                          top: 56,
+                          child: Column(
+                            children: [
+                              _cameraButton(
+                                key: const Key('camera-zoom-in'),
+                                icon: Icons.add_rounded,
+                                onTap: () => setState(() => _cameraZoom =
+                                    (_cameraZoom + 0.14).clamp(0.62, 1.34)),
+                              ),
+                              const SizedBox(height: 6),
+                              _cameraButton(
+                                key: const Key('camera-zoom-out'),
+                                icon: Icons.remove_rounded,
+                                onTap: () => setState(() => _cameraZoom =
+                                    (_cameraZoom - 0.14).clamp(0.62, 1.34)),
+                              ),
+                            ],
+                          ),
                         ),
                         if (_active == null)
                           Positioned(
@@ -773,6 +813,25 @@ class _MinamiKagoshimaRoleplayScreenState
           ),
         ),
       ],
+    );
+  }
+
+  Widget _cameraButton(
+      {required Key key, required IconData icon, required VoidCallback onTap}) {
+    return Material(
+      color: Colors.black.withValues(alpha: 0.42),
+      shape: const CircleBorder(
+          side: BorderSide(color: Colors.white70, width: 1.2)),
+      child: InkWell(
+        key: key,
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 38,
+          height: 38,
+          child: Icon(icon, color: Colors.white, size: 20),
+        ),
+      ),
     );
   }
 
@@ -1512,7 +1571,8 @@ class _WorldPainter extends CustomPainter {
     required this.buildings,
     this.petalPhase = 0,
     this.photoBackground = false,
-  });
+    this.ambient,
+  }) : super(repaint: ambient);
   final WorldScene scene;
   final Vec cam;
   final double scale;
@@ -1520,6 +1580,7 @@ class _WorldPainter extends CustomPainter {
   final List<RoleplayLocation> locations;
   final Map<String, WorldRect> buildings;
   final double petalPhase;
+  final ValueNotifier<double>? ambient;
 
   /// Real photo sits behind; paint only buildings/labels, no opaque bands.
   final bool photoBackground;
@@ -1571,8 +1632,10 @@ class _WorldPainter extends CustomPainter {
           Paint()..color = const Color(0xFF7A8B99).withValues(alpha: 0.55));
     }
 
+    _paintDepthLayers(canvas, size);
     _paintPerspectiveRoad(canvas, size);
     if (_isDazaifu) _paintSakuraRoad(canvas, size);
+    _paintStreetProps(canvas, size);
     for (final location in locations) {
       final rect = buildings[location.id]!;
       final r = _r(rect);
@@ -1618,6 +1681,298 @@ class _WorldPainter extends CustomPainter {
             : location.nameVi,
         Offset(r.center.dx, r.bottom + 10),
       );
+    }
+  }
+
+  /// Far skyline + mid houses at parallax factors, so the street has
+  /// depth layers instead of one flat photo: distant roofs move slowly,
+  /// near props move with the world.
+  void _paintDepthLayers(Canvas canvas, Size size) {
+    if (scene.isInterior) return;
+    // Far layer: soft house silhouettes + roofs (parallax 0.35).
+    final far = Paint()
+      ..color = const Color(0xFF8FA6B5).withValues(alpha: 0.35);
+    final farRoof = Paint()
+      ..color = const Color(0xFF5B6B78).withValues(alpha: 0.4);
+    for (var i = 0; i < 14; i++) {
+      final wx = i * 210.0 + (i % 3) * 40;
+      final x = (wx - cam.x * 0.35) * scale;
+      final w = (120 + (i % 4) * 26) * scale;
+      final h = (70 + (i % 3) * 34) * scale;
+      final baseY = (360 - cam.y * 0.35) * scale;
+      canvas.drawRect(Rect.fromLTWH(x, baseY - h, w, h), far);
+      final roof = Path()
+        ..moveTo(x - 6 * scale, baseY - h)
+        ..lineTo(x + w / 2, baseY - h - 26 * scale)
+        ..lineTo(x + w + 6 * scale, baseY - h)
+        ..close();
+      canvas.drawPath(roof, farRoof);
+    }
+    // Power poles + sagging wires (mid layer, world space).
+    final pole = Paint()
+      ..color = const Color(0xFF4A4038).withValues(alpha: 0.85)
+      ..strokeWidth = 4 * scale;
+    final wire = Paint()
+      ..color = Colors.black.withValues(alpha: 0.35)
+      ..strokeWidth = 1.4 * scale
+      ..style = PaintingStyle.stroke;
+    for (var wx = 180.0; wx < scene.width; wx += 340) {
+      final top = Offset((wx - cam.x) * scale, (70 - cam.y) * scale);
+      final bottom = Offset((wx - cam.x) * scale, (470 - cam.y) * scale);
+      canvas.drawLine(top, bottom, pole);
+      canvas.drawLine(top + Offset(-26 * scale, 18 * scale),
+          top + Offset(26 * scale, 18 * scale), pole);
+      final nextTop = Offset((wx + 340 - cam.x) * scale, (70 - cam.y) * scale);
+      final sag = Path()
+        ..moveTo(top.dx, top.dy + 18 * scale)
+        ..quadraticBezierTo((top.dx + nextTop.dx) / 2, top.dy + 58 * scale,
+            nextTop.dx, nextTop.dy + 18 * scale);
+      canvas.drawPath(sag, wire);
+    }
+    // Crosswalks on the road.
+    final zebra = Paint()..color = Colors.white.withValues(alpha: 0.5);
+    for (var wx = 420.0; wx < scene.width; wx += 680) {
+      for (var i = 0; i < 5; i++) {
+        canvas.drawRect(_r(WorldRect(wx + i * 26, 572, 16, 108)), zebra);
+      }
+    }
+    // Station rails + waiting bench near the station building.
+    if (!_isDazaifu) {
+      final rail = Paint()
+        ..color = const Color(0xFF9AA7B1)
+        ..strokeWidth = 3 * scale;
+      for (final dy in [0.0, 14.0]) {
+        canvas.drawLine(
+            Offset((20 - cam.x) * scale, (545 + dy - cam.y) * scale),
+            Offset((640 - cam.x) * scale, (545 + dy - cam.y) * scale),
+            rail);
+      }
+      final tie = Paint()..color = const Color(0xFF6B4F35);
+      for (var wx = 30.0; wx < 640; wx += 34) {
+        canvas.drawRect(_r(WorldRect(wx, 540, 18, 24)), tie);
+      }
+    }
+  }
+
+  /// Near props with depth: vending machines, trees, bicycles, signs,
+  /// plus animated pedestrians / cars / bicycle from ambient logic.
+  void _paintStreetProps(Canvas canvas, Size size) {
+    // Trees along the sidewalk.
+    for (var wx = 330.0; wx < scene.width; wx += 430) {
+      final base = Offset((wx - cam.x) * scale, (500 - cam.y) * scale);
+      canvas.drawRect(
+          Rect.fromLTWH(
+              base.dx - 4 * scale, base.dy - 64 * scale, 8 * scale, 64 * scale),
+          Paint()..color = const Color(0xFF6B4F35));
+      final leaf = Paint()
+        ..color =
+            (_isDazaifu ? const Color(0xFFF4A9C0) : const Color(0xFF5E9C59))
+                .withValues(alpha: 0.9);
+      canvas.drawCircle(base + Offset(0, -84 * scale), 34 * scale, leaf);
+      canvas.drawCircle(
+          base + Offset(-26 * scale, -62 * scale), 24 * scale, leaf);
+      canvas.drawCircle(
+          base + Offset(26 * scale, -62 * scale), 24 * scale, leaf);
+    }
+    if (!_isDazaifu) {
+      // Vending machines beside combini + supermarket.
+      for (final wx in [985.0, 2280.0]) {
+        final r = _r(WorldRect(wx, 392, 54, 96));
+        canvas.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(6 * scale)),
+            Paint()..color = const Color(0xFFD64545));
+        canvas.drawRect(
+            Rect.fromLTWH(r.left + 7 * scale, r.top + 10 * scale,
+                r.width - 14 * scale, r.height * 0.52),
+            Paint()..color = const Color(0xFFBFE9FF));
+        for (var i = 0; i < 4; i++) {
+          canvas.drawRect(
+              Rect.fromLTWH(r.left + (10 + i * 11) * scale, r.top + 16 * scale,
+                  7 * scale, 16 * scale),
+              Paint()
+                ..color = [
+                  const Color(0xFFF2C14E),
+                  const Color(0xFF4EA5D9),
+                  const Color(0xFF7FB069),
+                  const Color(0xFFE4572E)
+                ][i]);
+        }
+        _text(canvas, '飲み物', Offset(r.center.dx, r.bottom - 20 * scale),
+            10 * scale, Colors.white,
+            bold: true);
+      }
+      // Street signs.
+      for (final (wx, label) in [
+        (360.0, '天文館 →'),
+        (1300.0, '市役所 →'),
+        (1960.0, '郵便局 →'),
+        (2320.0, 'スーパー →'),
+      ]) {
+        final post = Offset((wx - cam.x) * scale, (430 - cam.y) * scale);
+        canvas.drawLine(
+            post,
+            post + Offset(0, 70 * scale),
+            Paint()
+              ..color = const Color(0xFF37424D)
+              ..strokeWidth = 4 * scale);
+        final signRect = Rect.fromCenter(
+            center: post + Offset(30 * scale, 6 * scale),
+            width: 92 * scale,
+            height: 26 * scale);
+        canvas.drawRRect(
+            RRect.fromRectAndRadius(signRect, Radius.circular(5 * scale)),
+            Paint()..color = const Color(0xFF1F5FA8));
+        _text(
+            canvas,
+            label,
+            Offset(signRect.center.dx, signRect.top + 5 * scale),
+            11 * scale,
+            Colors.white,
+            bold: true);
+      }
+      // Parked bicycles.
+      for (final wx in [700.0, 1650.0, 2430.0]) {
+        _paintBicycle(
+            canvas, Offset((wx - cam.x) * scale, (512 - cam.y) * scale), 1, 0);
+      }
+    }
+    // Animated ambient life.
+    final t = ambient?.value ?? 0;
+    for (final actor in ambientActorsAt(t, scene.width)) {
+      final pos = Offset((actor.position.x - cam.x) * scale,
+          (actor.position.y - cam.y) * scale);
+      if (pos.dx < -160 || pos.dx > size.width + 160) continue;
+      switch (actor.kind) {
+        case AmbientKind.pedestrian:
+          _paintPedestrian(canvas, pos, actor);
+        case AmbientKind.car:
+          _paintCar(canvas, pos, actor);
+        case AmbientKind.bicycle:
+          _paintBicycle(canvas, pos, actor.facing, actor.phase,
+              riderColor: Color(actor.colorValue));
+      }
+    }
+    // Foreground shrubs (fastest layer, bottom edge).
+    final shrub = Paint()
+      ..color = const Color(0xFF3F7A44).withValues(alpha: 0.55);
+    for (var i = 0; i < 16; i++) {
+      final wx = i * 190.0;
+      final x = (wx - cam.x * 1.25) * scale;
+      canvas.drawCircle(Offset(x, size.height + 18 * scale), 42 * scale, shrub);
+    }
+  }
+
+  void _paintPedestrian(Canvas canvas, Offset feet, AmbientActor actor) {
+    final s = scale * depthScale(actor.position.y, scene.height);
+    final swing = math.sin(actor.phase);
+    canvas.drawOval(
+        Rect.fromCenter(
+            center: feet + Offset(0, 3 * s), width: 30 * s, height: 8 * s),
+        Paint()..color = Colors.black.withValues(alpha: 0.25));
+    final hip = feet + Offset(0, -34 * s);
+    for (final side in [-1, 1]) {
+      canvas.drawLine(
+          hip,
+          feet +
+              Offset(side * swing * 11 * s, -math.max(0, side * swing) * 5 * s),
+          Paint()
+            ..color = const Color(0xFF33506E)
+            ..strokeWidth = 6 * s
+            ..strokeCap = StrokeCap.round);
+    }
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            Rect.fromLTWH(feet.dx - 11 * s, feet.dy - 62 * s, 22 * s, 30 * s),
+            Radius.circular(7 * s)),
+        Paint()..color = Color(actor.colorValue));
+    canvas.drawCircle(feet + Offset(0, -72 * s), 10 * s,
+        Paint()..color = const Color(0xFFF0C8A0));
+    canvas.drawArc(
+        Rect.fromCircle(center: feet + Offset(0, -74 * s), radius: 10 * s),
+        math.pi,
+        math.pi,
+        true,
+        Paint()..color = const Color(0xFF2B211C));
+  }
+
+  void _paintCar(Canvas canvas, Offset center, AmbientActor actor) {
+    final s = scale;
+    final dir = actor.facing.toDouble();
+    canvas.drawOval(
+        Rect.fromCenter(
+            center: center + Offset(0, 26 * s), width: 150 * s, height: 16 * s),
+        Paint()..color = Colors.black.withValues(alpha: 0.3));
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            Rect.fromCenter(center: center, width: 150 * s, height: 42 * s),
+            Radius.circular(14 * s)),
+        Paint()..color = Color(actor.colorValue));
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            Rect.fromCenter(
+                center: center + Offset(-6 * dir * s, -30 * s),
+                width: 82 * s,
+                height: 34 * s),
+            Radius.circular(12 * s)),
+        Paint()..color = Color(actor.colorValue));
+    canvas.drawRect(
+        Rect.fromCenter(
+            center: center + Offset(-6 * dir * s, -32 * s),
+            width: 68 * s,
+            height: 20 * s),
+        Paint()..color = const Color(0xFFBFE9FF));
+    for (final dx in [-48.0, 48.0]) {
+      canvas.drawCircle(center + Offset(dx * s, 22 * s), 15 * s,
+          Paint()..color = const Color(0xFF22262B));
+      canvas.drawCircle(center + Offset(dx * s, 22 * s), 6 * s,
+          Paint()..color = const Color(0xFFC9D2D9));
+    }
+    canvas.drawCircle(center + Offset(72 * dir * s, 2 * s), 6 * s,
+        Paint()..color = const Color(0xFFFFF3A6));
+  }
+
+  void _paintBicycle(Canvas canvas, Offset ground, int facing, double phase,
+      {Color? riderColor}) {
+    final s = scale;
+    final wheel = Paint()
+      ..color = const Color(0xFF2B3138)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3 * s;
+    final rear = ground + Offset(-24 * s, -16 * s);
+    final front = ground + Offset(24 * s, -16 * s);
+    canvas.drawCircle(rear, 16 * s, wheel);
+    canvas.drawCircle(front, 16 * s, wheel);
+    final frame = Paint()
+      ..color = const Color(0xFF2E7D6B)
+      ..strokeWidth = 3.4 * s
+      ..strokeCap = StrokeCap.round;
+    final seat = ground + Offset(-10 * s, -42 * s);
+    final bars = ground + Offset(20 * s, -46 * s);
+    canvas.drawLine(rear, seat, frame);
+    canvas.drawLine(seat, ground + Offset(2 * s, -18 * s), frame);
+    canvas.drawLine(ground + Offset(2 * s, -18 * s), bars, frame);
+    canvas.drawLine(bars, front, frame);
+    canvas.drawLine(seat + Offset(-8 * s, 0), seat + Offset(8 * s, 0), frame);
+    if (riderColor != null) {
+      final hip = seat + Offset(0, -16 * s);
+      final pedal = math.sin(phase);
+      for (final side in [-1, 1]) {
+        canvas.drawLine(
+            hip,
+            ground + Offset((2 + side * pedal * 9) * s, -18 * s),
+            Paint()
+              ..color = const Color(0xFF33506E)
+              ..strokeWidth = 5.4 * s
+              ..strokeCap = StrokeCap.round);
+      }
+      canvas.drawLine(
+          hip,
+          hip + Offset(10 * facing * s, -30 * s),
+          Paint()
+            ..color = riderColor
+            ..strokeWidth = 11 * s
+            ..strokeCap = StrokeCap.round);
+      canvas.drawCircle(hip + Offset(13 * facing * s, -42 * s), 9 * s,
+          Paint()..color = const Color(0xFFF0C8A0));
     }
   }
 
@@ -1741,6 +2096,20 @@ class _WorldPainter extends CustomPainter {
           Paint()..color = goods[i % goods.length],
         );
       }
+    }
+    // Themed aisle / counter signs so each interior teaches its vocab.
+    final signs = switch (scene.id) {
+      'supermarket' => const ['野菜', '肉', '魚', 'レジ'],
+      'postoffice' => const ['荷物窓口', '切手', '伝票'],
+      'vending' => const ['飲み物', 'お茶', 'コーヒー'],
+      'combini' => const ['おにぎり', '飲み物', 'レジ'],
+      'station' => const ['改札', 'きっぷ', 'ホーム'],
+      'ramen' => const ['ラーメン', '餃子', '水'],
+      _ => const <String>[],
+    };
+    for (var i = 0; i < signs.length && i < scene.obstacles.length; i++) {
+      final r = _r(scene.obstacles[i]);
+      _labelPill(canvas, signs[i], Offset(r.center.dx, r.top - 16));
     }
     // Exit door
     final exit = _r(const WorldRect(408, 548, 84, 52));

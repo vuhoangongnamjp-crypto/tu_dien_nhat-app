@@ -7,9 +7,12 @@ import 'package:tu_dien_nhat/screens/minami_kagoshima_roleplay_screen.dart';
 
 void main() {
   group('Kagoshima roleplay data', () {
-    test('five locations and five characters, each with a quest', () {
-      expect(kagoshimaLocations, hasLength(5));
-      expect(kagoshimaCharacters, hasLength(5));
+    test('eight locations and eight characters, each with a quest', () {
+      expect(kagoshimaLocations, hasLength(8));
+      expect(kagoshimaCharacters, hasLength(8));
+      final ids = kagoshimaLocations.map((l) => l.id).toSet();
+      expect(ids,
+          containsAll(['postoffice', 'supermarket', 'vending', 'combini']));
       final locationIds = kagoshimaLocations.map((l) => l.id).toSet();
       for (final character in kagoshimaCharacters) {
         expect(locationIds, contains(character.locationId));
@@ -109,7 +112,11 @@ void main() {
 
     test('negative phrase variants are understood', () {
       // Last step of elderly-local has いりません as wrong choice.
-      final negChoices = kagoshimaCharacters.last.steps.last.choices;
+      final negChoices = kagoshimaCharacters
+          .firstWhere((c) => c.id == 'elderly-local')
+          .steps
+          .last
+          .choices;
       expect(matchSpokenReply('要りません', negChoices), 2);
       expect(matchSpokenReply('いりまん', negChoices), 2);
       expect(matchSpokenReply('イリマセン', negChoices), 2);
@@ -312,7 +319,9 @@ void main() {
       expect(e.player.facing, 1);
       expect(e.player.moving, isTrue);
       expect(e.player.walkPhase, greaterThan(0));
-      e.update(1 / 60, const Vec(-1, 0));
+      for (var i = 0; i < 30; i++) {
+        e.update(1 / 60, const Vec(-1, 0));
+      }
       expect(e.player.facing, -1);
     });
 
@@ -427,6 +436,49 @@ void main() {
       expect(e.nearbyDoor(), isNotNull);
       e.teleport('street', const Vec(840, 720));
       expect(e.nearbyDoor(), isNull);
+    });
+
+    test('ambient street life moves: pedestrians, cars, bicycle', () {
+      final a = ambientActorsAt(0, 2620);
+      final b = ambientActorsAt(5, 2620);
+      expect(a.where((x) => x.kind == AmbientKind.pedestrian), hasLength(5));
+      expect(a.where((x) => x.kind == AmbientKind.car), hasLength(2));
+      expect(a.where((x) => x.kind == AmbientKind.bicycle), hasLength(1));
+      for (var i = 0; i < a.length; i++) {
+        expect(b[i].position.x, isNot(closeTo(a[i].position.x, 0.01)));
+        expect(b[i].position.x, inInclusiveRange(0, 2620));
+      }
+    });
+
+    test('movement eases in and out instead of snapping', () {
+      final e = engine();
+      e.teleport('street', const Vec(1000, 620));
+      e.update(1 / 60, const Vec(1, 0));
+      final early = e.player.velocity.length;
+      expect(early, greaterThan(0));
+      expect(early, lessThan(PlayerState.speed));
+      for (var i = 0; i < 40; i++) {
+        e.update(1 / 60, const Vec(1, 0));
+      }
+      expect(e.player.velocity.length, closeTo(PlayerState.speed, 5));
+      for (var i = 0; i < 40; i++) {
+        e.update(1 / 60, const Vec(0, 0));
+      }
+      expect(e.player.moving, isFalse);
+    });
+
+    test('new locations teach real vocab in context', () {
+      final post =
+          kagoshimaCharacters.firstWhere((c) => c.locationId == 'postoffice');
+      final match = matchSpokenInContext(
+          ['この荷物をベトナムへ送りたいです'], post.steps.first.choices,
+          locationId: 'postoffice');
+      expect(match.index, 0);
+      expect(match.inContext, isTrue);
+      final market =
+          kagoshimaCharacters.firstWhere((c) => c.locationId == 'supermarket');
+      expect(market.steps.expand((s) => s.choices.map((c) => c.ja)).join(),
+          contains('賞味期限'));
     });
 
     test('camera clamps to scene bounds', () {

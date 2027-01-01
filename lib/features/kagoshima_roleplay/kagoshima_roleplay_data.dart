@@ -90,10 +90,11 @@ class RoleplayCharacter {
   final String doneVi;
 
   int get maxPoints => steps.fold(
-    0,
-    (sum, s) =>
-        sum + s.choices.map((c) => c.points).reduce((a, b) => a > b ? a : b),
-  );
+        0,
+        (sum, s) =>
+            sum +
+            s.choices.map((c) => c.points).reduce((a, b) => a > b ? a : b),
+      );
 }
 
 /// A playable city in the roleplay world. Future cities plug in by adding
@@ -177,7 +178,8 @@ const List<RoleplayLocation> kagoshimaLocations = [
     id: 'combini',
     nameJa: 'コンビニ',
     nameVi: 'Cửa hàng tiện lợi',
-    sign: 'コンビニ',
+    // Brand sign (was コンビニ twice: vertical board + top sign).
+    sign: 'MINAMI マート',
     x: 0.55,
     y: 0.34,
     colorValue: 0xFF1E7A5A,
@@ -524,7 +526,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
       ),
       DialogueStep(
         npcJa: '市電は一回170円です。ICカードはお持ちですか？',
-        npcReading: 'shiden wa ikkai hyaku nanajuu en desu. IC kaado wa omochi desu ka?',
+        npcReading:
+            'shiden wa ikkai hyaku nanajuu en desu. IC kaado wa omochi desu ka?',
         npcVi: 'Tàu điện 170 yên một lượt ạ. Bạn có thẻ IC không?',
         choices: [
           ReplyChoice(
@@ -572,7 +575,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: '鹿児島に引っ越してきたので、住所の登録をお願いしたいです。',
-            reading: 'kagoshima ni hikkoshite kita node, juusho no touroku o onegai shitai desu.',
+            reading:
+                'kagoshima ni hikkoshite kita node, juusho no touroku o onegai shitai desu.',
             vi: 'Tôi vừa chuyển đến Kagoshima nên muốn đăng ký địa chỉ ạ.',
             points: 10,
             feedbackVi: 'Nêu lý do + お願いしたいです, rất lịch sự và rõ ràng.',
@@ -629,8 +633,10 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
       ),
       DialogueStep(
         npcJa: '登録が完了しました。国民健康保険の手続きも必要です。',
-        npcReading: 'touroku ga kanryou shimashita. kokumin kenkou hoken no tetsuzuki mo hitsuyou desu.',
-        npcVi: 'Đăng ký đã hoàn tất. Bạn cũng cần làm thủ tục bảo hiểm y tế quốc dân ạ.',
+        npcReading:
+            'touroku ga kanryou shimashita. kokumin kenkou hoken no tetsuzuki mo hitsuyou desu.',
+        npcVi:
+            'Đăng ký đã hoàn tất. Bạn cũng cần làm thủ tục bảo hiểm y tế quốc dân ạ.',
         choices: [
           ReplyChoice(
             ja: 'ありがとうございます。保険の窓口はどちらですか？',
@@ -699,7 +705,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'himitsu desu.',
             vi: 'Bí mật ạ.',
             points: 0,
-            feedbackVi: 'Bà cụ hỏi thăm thân thiện mà trả lời bí mật thì hơi lạnh lùng.',
+            feedbackVi:
+                'Bà cụ hỏi thăm thân thiện mà trả lời bí mật thì hơi lạnh lùng.',
             keywords: ['秘密'],
           ),
         ],
@@ -711,7 +718,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: 'とても綺麗で、人が優しいです。桜島も見ました。',
-            reading: 'totemo kirei de, hito ga yasashii desu. sakurajima mo mimashita.',
+            reading:
+                'totemo kirei de, hito ga yasashii desu. sakurajima mo mimashita.',
             vi: 'Rất đẹp và mọi người hiền ạ. Cháu đã xem Sakurajima rồi.',
             points: 10,
             feedbackVi: 'Khen thành phố của bà, bà sẽ rất vui.',
@@ -846,7 +854,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: '分かりました。書き方が分からないところを教えてください。',
-            reading: 'wakarimashita. kakikata ga wakaranai tokoro o oshiete kudasai.',
+            reading:
+                'wakarimashita. kakikata ga wakaranai tokoro o oshiete kudasai.',
             vi: 'Tôi hiểu rồi. Chỗ nào tôi không biết cách viết, chỉ giúp tôi ạ.',
             points: 10,
             feedbackVi: '分かりました + 教えてください, nhờ hướng dẫn rất lịch sự.',
@@ -871,7 +880,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         ],
       ),
     ],
-    doneVi: 'Bạn đã gửi được gói hàng về Việt Nam và học từ vựng bưu điện: 荷物・航空便・伝票・住所。',
+    doneVi:
+        'Bạn đã gửi được gói hàng về Việt Nam và học từ vựng bưu điện: 荷物・航空便・伝票・住所。',
   ),
   RoleplayCharacter(
     id: 'supermarket-staff',
@@ -939,7 +949,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'furui?',
             vi: 'Cũ à?',
             points: 0,
-            feedbackVi: 'Hỏi 古い？ thẳng thừng dễ làm nhân viên khó xử. Hãy hỏi hạn sử dụng.',
+            feedbackVi:
+                'Hỏi 古い？ thẳng thừng dễ làm nhân viên khó xử. Hãy hỏi hạn sử dụng.',
             keywords: ['古い'],
           ),
         ],
@@ -970,7 +981,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'fukuro, choudai.',
             vi: 'Cho túi đi.',
             points: 0,
-            feedbackVi: 'ちょうだい là cách nói thân mật với người thân, không hợp ở quầy thu ngân.',
+            feedbackVi:
+                'ちょうだい là cách nói thân mật với người thân, không hợp ở quầy thu ngân.',
             keywords: ['袋ちょうだい'],
           ),
         ],
@@ -1061,7 +1073,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: 'はい、近くのマンションに住んでいます。よろしくお願いします。',
-            reading: 'hai, chikaku no manshon ni sunde imasu. yoroshiku onegai shimasu.',
+            reading:
+                'hai, chikaku no manshon ni sunde imasu. yoroshiku onegai shimasu.',
             vi: 'Vâng, tôi sống ở chung cư gần đây. Mong được anh giúp đỡ ạ.',
             points: 10,
             feedbackVi: '住んでいます + よろしくお願いします, chào hàng xóm chuẩn mực.',
@@ -1196,7 +1209,8 @@ const List<RoleplayCharacter> dazaifuCharacters = [
       ),
       DialogueStep(
         npcJa: '太宰府天満宮はもう行きましたか？学校から歩いて行けますよ。',
-        npcReading: 'dazaifu tenmanguu wa mou ikimashita ka? gakkou kara aruite ikemasu yo.',
+        npcReading:
+            'dazaifu tenmanguu wa mou ikimashita ka? gakkou kara aruite ikemasu yo.',
         npcVi: 'Em đi Dazaifu Tenmangu chưa? Từ trường đi bộ tới được đấy.',
         choices: [
           ReplyChoice(
@@ -1492,7 +1506,8 @@ const List<RoleplayCharacter> dazaifuCharacters = [
         choices: [
           ReplyChoice(
             ja: 'すみません、奨学金の申し込みについて聞きたいんですが。',
-            reading: 'sumimasen, shougakukin no moushikomi ni tsuite kikitai n desu ga.',
+            reading:
+                'sumimasen, shougakukin no moushikomi ni tsuite kikitai n desu ga.',
             vi: 'Em xin lỗi, em muốn hỏi về việc đăng ký học bổng ạ.',
             points: 10,
             feedbackVi: '〜について聞きたいんですが là mẫu hỏi việc chuẩn mực.',
@@ -1518,7 +1533,8 @@ const List<RoleplayCharacter> dazaifuCharacters = [
       ),
       DialogueStep(
         npcJa: '申し込み用紙はこちらです。締め切りは来週の金曜日です。',
-        npcReading: 'moushikomi youshi wa kochira desu. shimekiri wa raishuu no kinyoubi desu.',
+        npcReading:
+            'moushikomi youshi wa kochira desu. shimekiri wa raishuu no kinyoubi desu.',
         npcVi: 'Đơn đăng ký đây ạ. Hạn nộp là thứ Sáu tuần sau.',
         choices: [
           ReplyChoice(
@@ -1694,19 +1710,22 @@ const List<RoleplayCharacter> dazaifuCharacters = [
     face: '⛩️',
     questVi: 'Vào đền Tenmangu cầu thi đỗ, mua omamori và bánh umegae mochi',
     level: 'N5–N4',
-    doneVi: 'Bạn đã cầu nguyện ở Dazaifu Tenmangu, mua omamori và umegae mochi. Chúc bạn thi đỗ!',
+    doneVi:
+        'Bạn đã cầu nguyện ở Dazaifu Tenmangu, mua omamori và umegae mochi. Chúc bạn thi đỗ!',
     steps: [
       DialogueStep(
         npcJa: 'ようこそ太宰府天満宮へ。今日はお参りですか？',
         npcReading: 'youkoso dazaifu tenmanguu e. kyou wa omairi desu ka?',
-        npcVi: 'Chào mừng bạn đến Dazaifu Tenmangu. Hôm nay bạn đến cầu nguyện phải không?',
+        npcVi:
+            'Chào mừng bạn đến Dazaifu Tenmangu. Hôm nay bạn đến cầu nguyện phải không?',
         choices: [
           ReplyChoice(
             ja: 'はい、試験に合格できるようにお参りしたいです。',
             reading: 'hai, shiken ni goukaku dekiru you ni omairi shitai desu.',
             vi: 'Vâng, em muốn cầu nguyện để thi đỗ ạ.',
             points: 10,
-            feedbackVi: '〜できるように + お参りしたいです, nói rõ nguyện vọng rất hay. Tenmangu là đền thờ thần học vấn!',
+            feedbackVi:
+                '〜できるように + お参りしたいです, nói rõ nguyện vọng rất hay. Tenmangu là đền thờ thần học vấn!',
             keywords: ['合格できるように', 'お参りしたいです'],
           ),
           ReplyChoice(
@@ -1764,7 +1783,8 @@ const List<RoleplayCharacter> dazaifuCharacters = [
       DialogueStep(
         npcJa: '参道の梅ヶ枝餅も有名ですよ。食べましたか？',
         npcReading: 'sandou no umegae mochi mo yuumei desu yo. tabemashita ka?',
-        npcVi: 'Bánh umegae mochi trên đường vào đền cũng nổi tiếng lắm. Bạn ăn chưa?',
+        npcVi:
+            'Bánh umegae mochi trên đường vào đền cũng nổi tiếng lắm. Bạn ăn chưa?',
         choices: [
           ReplyChoice(
             ja: 'まだです。梅ヶ枝餅を二つ買いたいです。',
@@ -1910,9 +1930,9 @@ String normalizeJapaneseSpeech(String input) {
     }
   }
   var normalized = buf.toString().replaceAll(
-    RegExp(r'[\s、。！？!?・…「」『』（）()\-]'),
-    '',
-  );
+        RegExp(r'[\s、。！？!?・…「」『』（）()\-]'),
+        '',
+      );
   // Katakana fillers only become hiragana above, so strip them again here.
   for (final filler in ['えつと']) {
     if (normalized.startsWith(filler)) {
@@ -1945,11 +1965,9 @@ bool _fuzzyContains(String haystack, String needle) {
   if (haystack.contains(needle)) return true;
   if (needle.length < 4) return false;
   final allowed = needle.length >= 8 ? 2 : 1;
-  for (
-    var len = needle.length - allowed;
-    len <= needle.length + allowed;
-    len++
-  ) {
+  for (var len = needle.length - allowed;
+      len <= needle.length + allowed;
+      len++) {
     if (len <= 0) continue;
     for (var i = 0; i + len <= haystack.length; i++) {
       if (_editDistance(haystack.substring(i, i + len), needle) <= allowed) {
@@ -2204,6 +2222,12 @@ const Map<String, List<String>> roleplayContextVocabulary = {
     'しゅくだい',
     '質問',
     'しつもん',
+    '日本経済大学',
+    'にほんけいざいだいがく',
+    '建物はどちら',
+    'たてものはどちら',
+    '授業は何時から',
+    'じゅぎょうはなんじから',
   ],
   'dz-office': [
     '奨学金',
@@ -2261,6 +2285,18 @@ const Map<String, List<String>> roleplayContextVocabulary = {
     'ひとつ',
     'お願いします',
     'ありがとうございます',
+    // Mic sample sentences: torii / red bridge / main hall.
+    '太宰府天満宮はどこ',
+    '鳥居をくぐります',
+    'とりいをくぐります',
+    '赤い橋',
+    'あかいはし',
+    '写真を撮ってもいい',
+    'しゃしんをとってもいい',
+    '学業成就',
+    'がくぎょうじょうじゅ',
+    'いい天気',
+    'いいてんき',
   ],
   'postoffice': [
     '郵便局',
@@ -2420,9 +2456,9 @@ SpeechMatchResult matchSpokenInContext(
         final conf = isPartial
             ? 0.6
             : (0.75 +
-                      (contextHits > 0 ? 0.15 : 0) +
-                      (choiceScore > 20 ? 0.08 : 0))
-                  .clamp(0.0, 0.98);
+                    (contextHits > 0 ? 0.15 : 0) +
+                    (choiceScore > 20 ? 0.08 : 0))
+                .clamp(0.0, 0.98);
         best = SpeechMatchResult(
           index: choiceIndex,
           confidence: conf,
@@ -2477,4 +2513,313 @@ int questStars(int points, int maxPoints) {
   if (ratio >= 0.6) return 2;
   if (ratio > 0) return 1;
   return 0;
+}
+
+/// Mic practice sample sentences per landmark, with romaji + Vietnamese
+/// hints shown in the dialogue box so players can read aloud.
+const Map<String, List<({String ja, String romaji, String vi})>>
+    micSampleSentences = {
+  'torii': [
+    (
+      ja: 'こんにちは、太宰府天満宮はどこですか？',
+      romaji: 'konnichiwa, Dazaifu Tenmanguu wa doko desu ka?',
+      vi: 'Xin chào, đền Dazaifu Tenmangu ở đâu ạ?',
+    ),
+    (
+      ja: '鳥居をくぐります。',
+      romaji: 'torii o kugurimasu.',
+      vi: 'Tôi đi qua cổng torii.',
+    ),
+  ],
+  'bridge': [
+    (
+      ja: '赤い橋がとてもきれいですね。',
+      romaji: 'akai hashi ga totemo kirei desu ne.',
+      vi: 'Cầu đỏ đẹp quá nhỉ.',
+    ),
+    (
+      ja: 'ここで写真を撮ってもいいですか？',
+      romaji: 'koko de shashin o totte mo ii desu ka?',
+      vi: 'Tôi chụp ảnh ở đây được không ạ?',
+    ),
+  ],
+  'hall': [
+    (
+      ja: '学業成就をお願いします。',
+      romaji: 'gakugyou jouju o onegai shimasu.',
+      vi: 'Con xin cầu học hành thành đạt.',
+    ),
+    (
+      ja: '今日はいい天気ですね。',
+      romaji: 'kyou wa ii tenki desu ne.',
+      vi: 'Hôm nay trời đẹp nhỉ.',
+    ),
+  ],
+  'university': [
+    (
+      ja: '日本経済大学の建物はどちらですか？',
+      romaji: 'Nihon Keizai Daigaku no tatemono wa dochira desu ka?',
+      vi: 'Tòa nhà trường Đại học Kinh tế Nhật Bản ở phía nào ạ?',
+    ),
+    (
+      ja: '授業は何時からですか？',
+      romaji: 'jugyou wa nanji kara desu ka?',
+      vi: 'Buổi học bắt đầu lúc mấy giờ ạ?',
+    ),
+  ],
+};
+
+/// Which sample sets belong to a location's dialogue.
+List<({String ja, String romaji, String vi})> micSamplesForLocation(
+  String locationId,
+) =>
+    switch (locationId) {
+      'dz-tenmangu' => [
+          ...micSampleSentences['torii']!,
+          ...micSampleSentences['bridge']!,
+          ...micSampleSentences['hall']!,
+        ],
+      'dz-gate' ||
+      'dz-classroom' ||
+      'dz-stairs' =>
+        micSampleSentences['university']!,
+      _ => const [],
+    };
+
+/// Full Dazaifu companion route: 4 scenes, each with intro, keywords,
+/// reply chips (polite / short / ask_back, scoring: false), NPC
+/// replies, expressions, audioKeys (played via Japanese TTS until real
+/// audio files exist) and synthesized sfx names.
+class DazaifuRouteChip {
+  const DazaifuRouteChip({
+    required this.type,
+    required this.jp,
+    required this.romaji,
+    required this.vi,
+    required this.replyJp,
+    required this.replyVi,
+    required this.expression,
+    required this.audioKey,
+    required this.sfx,
+  });
+  final String type; // polite | short | ask_back
+  final String jp;
+  final String romaji;
+  final String vi;
+  final String replyJp;
+  final String replyVi;
+  final String expression; // smile_nod | smile | gentle
+  final String audioKey; // TTS text key, e.g. torii_polite
+  final String sfx; // synthesized: soft_chime | door_chime | ...
+}
+
+class DazaifuRouteScene {
+  const DazaifuRouteScene({
+    required this.id,
+    required this.introJp,
+    required this.introVi,
+    required this.keywords,
+    required this.chips,
+  });
+  final String id;
+  final String introJp;
+  final String introVi;
+  final List<({String jp, String romaji, String vi})> keywords;
+  final List<DazaifuRouteChip> chips;
+  bool get scoring => false;
+}
+
+const List<DazaifuRouteScene> dazaifuRoute = [
+  DazaifuRouteScene(
+    id: 'torii',
+    introJp: '鳥居の前に着きました。',
+    introVi: 'Mình đã tới trước cổng torii rồi.',
+    keywords: [
+      (jp: '鳥居', romaji: 'torii', vi: 'cổng torii'),
+      (jp: '境内', romaji: 'keidai', vi: 'khuôn viên đền'),
+    ],
+    chips: [
+      DazaifuRouteChip(
+        type: 'polite',
+        jp: 'こんにちは、太宰府天満宮はどこですか？',
+        romaji: 'konnichiwa, Dazaifu Tenmanguu wa doko desu ka?',
+        vi: 'Xin chào, đền Dazaifu Tenmangu ở đâu ạ?',
+        replyJp: 'ええ、ここから境内に入りますよ。',
+        replyVi: 'Vâng, từ đây vào khuôn viên đền.',
+        expression: 'smile_nod',
+        audioKey: 'torii_polite',
+        sfx: 'soft_chime',
+      ),
+      DazaifuRouteChip(
+        type: 'short',
+        jp: '鳥居をくぐります。',
+        romaji: 'torii o kugurimasu.',
+        vi: 'Tôi đi qua cổng torii.',
+        replyJp: 'うん、行きましょう。',
+        replyVi: 'Ừ, mình đi thôi.',
+        expression: 'smile',
+        audioKey: 'torii_short',
+        sfx: 'soft_chime',
+      ),
+      DazaifuRouteChip(
+        type: 'ask_back',
+        jp: '境内は広いですか？',
+        romaji: 'keidai wa hiroi desu ka?',
+        vi: 'Khuôn viên đền có rộng không ạ?',
+        replyJp: 'ええ、ゆっくり歩きましょう。',
+        replyVi: 'Vâng, mình đi thong thả nhé.',
+        expression: 'smile_nod',
+        audioKey: 'torii_ask_back',
+        sfx: 'soft_chime',
+      ),
+    ],
+  ),
+  DazaifuRouteScene(
+    id: 'bridge',
+    introJp: '赤い太鼓橋が見えます。',
+    introVi: 'Thấy cầu đỏ Taikobashi rồi.',
+    keywords: [
+      (jp: '赤い橋', romaji: 'akai hashi', vi: 'cầu đỏ'),
+      (jp: '写真', romaji: 'shashin', vi: 'ảnh'),
+    ],
+    chips: [
+      DazaifuRouteChip(
+        type: 'polite',
+        jp: '赤い橋がとてもきれいですね。',
+        romaji: 'akai hashi ga totemo kirei desu ne.',
+        vi: 'Cầu đỏ đẹp quá nhỉ.',
+        replyJp: 'ええ、心字池もきれいですよ。',
+        replyVi: 'Vâng, hồ Shinji cũng đẹp lắm.',
+        expression: 'smile_nod',
+        audioKey: 'bridge_polite',
+        sfx: 'soft_chime',
+      ),
+      DazaifuRouteChip(
+        type: 'short',
+        jp: 'きれいですね。',
+        romaji: 'kirei desu ne.',
+        vi: 'Đẹp quá nhỉ.',
+        replyJp: 'うん、いい景色ですね。',
+        replyVi: 'Ừ, cảnh đẹp thật.',
+        expression: 'smile',
+        audioKey: 'bridge_short',
+        sfx: 'soft_chime',
+      ),
+      DazaifuRouteChip(
+        type: 'ask_back',
+        jp: 'ここで写真を撮ってもいいですか？',
+        romaji: 'koko de shashin o totte mo ii desu ka?',
+        vi: 'Tôi chụp ảnh ở đây được không ạ?',
+        replyJp: 'ええ、どうぞ。',
+        replyVi: 'Vâng, mời bạn cứ chụp.',
+        expression: 'smile_nod',
+        audioKey: 'bridge_ask_back',
+        sfx: 'soft_chime',
+      ),
+    ],
+  ),
+  DazaifuRouteScene(
+    id: 'hall',
+    introJp: '本殿の前に来ました。',
+    introVi: 'Mình đã tới trước chính điện.',
+    keywords: [
+      (jp: '学業成就', romaji: 'gakugyou jouju', vi: 'học hành thành đạt'),
+      (jp: '天気', romaji: 'tenki', vi: 'thời tiết'),
+    ],
+    chips: [
+      DazaifuRouteChip(
+        type: 'polite',
+        jp: '学業成就をお願いします。',
+        romaji: 'gakugyou jouju o onegai shimasu.',
+        vi: 'Con xin cầu học hành thành đạt.',
+        replyJp: 'ええ、きっと大丈夫ですよ。',
+        replyVi: 'Vâng, chắc chắn sẽ ổn thôi.',
+        expression: 'smile_nod',
+        audioKey: 'hall_polite',
+        sfx: 'soft_chime',
+      ),
+      DazaifuRouteChip(
+        type: 'short',
+        jp: '今日はいい天気ですね。',
+        romaji: 'kyou wa ii tenki desu ne.',
+        vi: 'Hôm nay trời đẹp nhỉ.',
+        replyJp: 'うん、気持ちいいですね。',
+        replyVi: 'Ừ, dễ chịu thật.',
+        expression: 'smile',
+        audioKey: 'hall_short',
+        sfx: 'soft_chime',
+      ),
+      DazaifuRouteChip(
+        type: 'ask_back',
+        jp: 'お守りはどこで買えますか？',
+        romaji: 'omamori wa doko de kaemasu ka?',
+        vi: 'Bùa omamori mua ở đâu ạ?',
+        replyJp: 'ええ、あちらの授与所ですよ。',
+        replyVi: 'Vâng, ở quầy bên kia đó.',
+        expression: 'smile_nod',
+        audioKey: 'hall_ask_back',
+        sfx: 'soft_chime',
+      ),
+    ],
+  ),
+  DazaifuRouteScene(
+    id: 'university',
+    introJp: '日本経済大学に着きました。',
+    introVi: 'Mình đã tới trường Đại học Kinh tế Nhật Bản.',
+    keywords: [
+      (jp: '日本経済大学', romaji: 'Nihon Keizai Daigaku', vi: 'ĐH Kinh tế Nhật Bản'),
+      (jp: '授業', romaji: 'jugyou', vi: 'buổi học'),
+    ],
+    chips: [
+      DazaifuRouteChip(
+        type: 'polite',
+        jp: '日本経済大学の建物はどちらですか？',
+        romaji: 'Nihon Keizai Daigaku no tatemono wa dochira desu ka?',
+        vi: 'Tòa nhà trường ở phía nào ạ?',
+        replyJp: 'ええ、あの建物ですよ。',
+        replyVi: 'Vâng, tòa nhà kia đó.',
+        expression: 'smile_nod',
+        audioKey: 'university_polite',
+        sfx: 'soft_chime',
+      ),
+      DazaifuRouteChip(
+        type: 'short',
+        jp: '授業は何時からですか？',
+        romaji: 'jugyou wa nanji kara desu ka?',
+        vi: 'Buổi học bắt đầu lúc mấy giờ ạ?',
+        replyJp: 'うん、九時からですよ。',
+        replyVi: 'Ừ, từ 9 giờ đó.',
+        expression: 'smile',
+        audioKey: 'university_short',
+        sfx: 'soft_chime',
+      ),
+      DazaifuRouteChip(
+        type: 'ask_back',
+        jp: '教室はどこですか？',
+        romaji: 'kyoushitsu wa doko desu ka?',
+        vi: 'Phòng học ở đâu ạ?',
+        replyJp: 'ええ、一緒に行きましょう。',
+        replyVi: 'Vâng, mình cùng đi nhé.',
+        expression: 'smile_nod',
+        audioKey: 'university_ask_back',
+        sfx: 'soft_chime',
+      ),
+    ],
+  ),
+];
+
+/// Audio files (when recorded) live under this base:
+/// audio_base + audioKey + '.mp3', e.g. audio/dazaifu/torii_intro.mp3.
+/// Missing files fall back to Web Speech TTS ja-JP.
+const String dazaifuAudioBase = 'audio/dazaifu/';
+String dazaifuAudioPath(String audioKey) => '$dazaifuAudioBase$audioKey.mp3';
+
+/// TTS text for an audioKey (no audio files yet): the chip sentence.
+String? dazaifuAudioKeyText(String audioKey) {
+  for (final scene in dazaifuRoute) {
+    for (final chip in scene.chips) {
+      if (chip.audioKey == audioKey) return chip.jp;
+    }
+  }
+  return null;
 }

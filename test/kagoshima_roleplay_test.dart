@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tu_dien_nhat/features/kagoshima_roleplay/game_sfx.dart';
 import 'package:tu_dien_nhat/features/kagoshima_roleplay/kagoshima_roleplay_data.dart';
 import 'package:tu_dien_nhat/features/kagoshima_roleplay/roleplay_world.dart';
 import 'package:tu_dien_nhat/screens/minami_kagoshima_roleplay_screen.dart';
@@ -162,10 +163,7 @@ void main() {
     });
 
     test('noise, fillers and misheard polite phrases still match', () {
-      expect(
-        matchSpokenReply('えっと、すいません、おにぎりはどこですか', choices),
-        0,
-      );
+      expect(matchSpokenReply('えっと、すいません、おにぎりはどこですか', choices), 0);
       final dzChoices = dazaifuCharacters[4].steps.last.choices;
       final partial = matchSpokenInContext(
         ['おねがいしまん'],
@@ -269,9 +267,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('いらっしゃいませ'), findsOneWidget);
 
-      await tester.ensureVisible(find.text('すみません、おにぎりはどこですか？'));
+      await tester.ensureVisible(find.textContaining('すみません、おにぎりはどこですか？'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('すみません、おにぎりはどこですか？'));
+      await tester.tap(find.textContaining('すみません、おにぎりはどこですか？'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Rất lịch sự'), findsOneWidget);
       expect(find.text('Tiếp tục'), findsOneWidget);
@@ -288,13 +286,92 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Tanaka · Chủ quán ramen'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Bật mic nói tiếng Nhật (giữ để nói)'));
+      await tester.ensureVisible(
+        find.text('Bật mic nói tiếng Nhật (giữ để nói)'),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Bật mic nói tiếng Nhật (giữ để nói)'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Safari/Chrome'), findsOneWidget);
       expect(find.textContaining('Hoặc chạm chọn câu trả lời'), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+
+    test('combini sign is MINAMI マート, not コンビニ twice', () {
+      final combini = kagoshimaLocations.firstWhere((l) => l.id == 'combini');
+      expect(combini.sign, 'MINAMI マート');
+      expect(combini.nameJa, 'コンビニ');
+    });
+
+    test('synthesized SFX recipes: door two-tone, beep, ting', () {
+      final door = sfxNotes(GameSfx.doorChime);
+      expect(door, hasLength(2));
+      expect(door.first.freq, greaterThan(door.last.freq));
+      expect(sfxNotes(GameSfx.barcodeBeep).first.freq, greaterThan(1500));
+      expect(sfxNotes(GameSfx.scoreTing), hasLength(3));
+      for (final sfx in GameSfx.values) {
+        for (final note in sfxNotes(sfx)) {
+          expect(note.gain, lessThan(0.25));
+          expect(note.dur, greaterThan(0));
+        }
+      }
+    });
+
+    testWidgets('dialogue shows avatar expression and vocab chips', (
+      tester,
+    ) async {
+      await pumpGame(tester);
+      await tester.ensureVisible(
+        find.textContaining('Yuki · Nhân viên combini'),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Yuki · Nhân viên combini'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('npc-avatar')), findsOneWidget);
+      await tester.ensureVisible(find.textContaining('Từ vựng nhanh'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Từ vựng nhanh'), findsOneWidget);
+      expect(find.byType(ActionChip), findsWidgets);
+      expect(tester.takeException(), isNull);
+    });
+
+    test('mic sample sentences cover torii, bridge, hall, university', () {
+      expect(micSampleSentences.keys,
+          containsAll(['torii', 'bridge', 'hall', 'university']));
+      for (final samples in micSampleSentences.values) {
+        expect(samples, hasLength(2));
+        for (final sample in samples) {
+          expect(sample.ja, isNotEmpty);
+          expect(sample.romaji, isNotEmpty);
+          expect(sample.vi, isNotEmpty);
+        }
+      }
+      expect(micSamplesForLocation('dz-tenmangu'), hasLength(6));
+      expect(micSamplesForLocation('dz-classroom'), hasLength(2));
+      // Context vocab recognises the sample phrases in-scene.
+      expect(roleplayContextVocabulary['dz-tenmangu'],
+          containsAll(['鳥居をくぐります', '赤い橋', '学業成就']));
+      expect(roleplayContextVocabulary['dz-classroom'],
+          containsAll(['日本経済大学', '授業は何時から']));
+    });
+
+    test('Dazaifu route: 4 scenes, chips, no scoring, audioKeys', () {
+      expect(dazaifuRoute.map((e) => e.id),
+          ['torii', 'bridge', 'hall', 'university']);
+      for (final scene in dazaifuRoute) {
+        expect(scene.scoring, isFalse);
+        expect(scene.introJp, isNotEmpty);
+        expect(scene.keywords, hasLength(2));
+        expect(scene.chips.map((c) => c.type), ['polite', 'short', 'ask_back']);
+        for (final chip in scene.chips) {
+          expect(chip.expression, isNotEmpty);
+          expect(chip.sfx, 'soft_chime');
+          expect(dazaifuAudioKeyText(chip.audioKey), chip.jp);
+        }
+      }
+      final toriiPolite = dazaifuRoute.first.chips.first;
+      expect(toriiPolite.replyJp, 'ええ、ここから境内に入りますよ。');
+      expect(toriiPolite.expression, 'smile_nod');
     });
 
     testWidgets('hint shows suggested answer for beginners', (tester) async {
@@ -313,7 +390,7 @@ void main() {
         find.textContaining('Gợi ý: bạn có thể nói câu này'),
         findsOneWidget,
       );
-      expect(find.textContaining('giảm nhẹ điểm'), findsOneWidget);
+      expect(find.textContaining('không trừ điểm'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -489,10 +566,14 @@ void main() {
     });
 
     test('Tenmangu photo approach: torii to hall zones, Mei at hall', () {
-      expect(
-        tenmanguZones.map((z) => z.id),
-        ['torii', 'bridge', 'pond', 'approach', 'hall', 'temizuya'],
-      );
+      expect(tenmanguZones.map((z) => z.id), [
+        'torii',
+        'bridge',
+        'pond',
+        'approach',
+        'hall',
+        'temizuya',
+      ]);
       final scene = buildInteriorScene(
         'dz-tenmangu',
         'Đền Dazaifu Tenmangu',

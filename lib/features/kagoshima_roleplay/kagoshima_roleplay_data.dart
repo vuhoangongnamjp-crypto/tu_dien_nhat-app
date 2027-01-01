@@ -191,6 +191,33 @@ const List<RoleplayLocation> kagoshimaLocations = [
     colorValue: 0xFFB56B35,
   ),
   RoleplayLocation(
+    id: 'postoffice',
+    nameJa: '郵便局',
+    nameVi: 'Bưu điện',
+    sign: '郵便局',
+    x: 0.94,
+    y: 0.18,
+    colorValue: 0xFFC0392B,
+  ),
+  RoleplayLocation(
+    id: 'supermarket',
+    nameJa: 'スーパー',
+    nameVi: 'Siêu thị',
+    sign: 'スーパー',
+    x: 0.97,
+    y: 0.34,
+    colorValue: 0xFF2E7D32,
+  ),
+  RoleplayLocation(
+    id: 'vending',
+    nameJa: '自動販売機',
+    nameVi: 'Máy bán nước tự động',
+    sign: '自販機',
+    x: 0.99,
+    y: 0.20,
+    colorValue: 0xFF1565C0,
+  ),
+  RoleplayLocation(
     id: 'shiyakusho',
     nameJa: '市役所',
     nameVi: 'Ủy ban thành phố',
@@ -745,6 +772,333 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         ],
       ),
     ],
+  ),
+  RoleplayCharacter(
+    id: 'postoffice-staff',
+    locationId: 'postoffice',
+    name: 'Sakura',
+    roleVi: 'Nhân viên bưu điện',
+    face: '📮',
+    questVi: 'Gửi một gói hàng về Việt Nam',
+    level: 'N5',
+    steps: [
+      DialogueStep(
+        npcJa: 'いらっしゃいませ。今日はどのようなご用件ですか？',
+        npcReading: 'irasshaimase. kyou wa dono you na goyouken desu ka?',
+        npcVi: 'Kính chào quý khách. Hôm nay anh/chị cần việc gì ạ?',
+        choices: [
+          ReplyChoice(
+            ja: 'すみません、この荷物をベトナムへ送りたいです。',
+            reading: 'sumimasen, kono nimotsu o betonamu e okuritai desu.',
+            vi: 'Xin lỗi, tôi muốn gửi gói hàng này về Việt Nam.',
+            points: 10,
+            feedbackVi: 'すみません + 〜へ送りたいです, nói rõ nhu cầu rất lịch sự.',
+            keywords: ['荷物をベトナムへ送りたい'],
+          ),
+          ReplyChoice(
+            ja: 'これ、ベトナムに送りたい。',
+            reading: 'kore, betonamu ni okuritai.',
+            vi: 'Cái này, muốn gửi về Việt Nam.',
+            points: 5,
+            feedbackVi: 'Hiểu được nhưng thêm すみません và です sẽ lịch sự hơn.',
+            keywords: ['ベトナムに送りたい'],
+          ),
+          ReplyChoice(
+            ja: '早く送って。',
+            reading: 'hayaku okutte.',
+            vi: 'Gửi nhanh lên.',
+            points: 0,
+            feedbackVi: 'Ra lệnh 早く送って rất thô với nhân viên. Hãy dùng 送りたいです。',
+            keywords: ['早く送って'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: '航空便と船便があります。どちらにしますか？',
+        npcReading: 'koukuubin to funabin ga arimasu. dochira ni shimasu ka?',
+        npcVi: 'Có đường hàng không và đường biển. Anh/chị chọn loại nào ạ?',
+        choices: [
+          ReplyChoice(
+            ja: '航空便でお願いします。いくらですか？',
+            reading: 'koukuubin de onegai shimasu. ikura desu ka?',
+            vi: 'Cho tôi đường hàng không ạ. Bao nhiêu tiền ạ?',
+            points: 10,
+            feedbackVi: '〜でお願いします + いくらですか, chọn dịch vụ và hỏi giá chuẩn.',
+            keywords: ['航空便でお願いします'],
+          ),
+          ReplyChoice(
+            ja: '航空便。いくら？',
+            reading: 'koukuubin. ikura?',
+            vi: 'Hàng không. Bao nhiêu?',
+            points: 5,
+            feedbackVi: 'Ngắn gọn kiểu bạn bè; thêm でお願いします sẽ lịch sự hơn.',
+            keywords: ['航空便'],
+          ),
+          ReplyChoice(
+            ja: '安いの。',
+            reading: 'yasui no.',
+            vi: 'Loại rẻ.',
+            points: 0,
+            feedbackVi: 'Nói cụt 安いの dễ gây hiểu nhầm. Hãy nói rõ 船便でお願いします。',
+            keywords: ['安いの'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: 'こちらの伝票に住所と名前を書いてください。',
+        npcReading: 'kochira no denpyou ni juusho to namae o kaite kudasai.',
+        npcVi: 'Anh/chị viết địa chỉ và tên vào phiếu này giúp em ạ.',
+        choices: [
+          ReplyChoice(
+            ja: '分かりました。書き方が分からないところを教えてください。',
+            reading:
+                'wakarimashita. kakikata ga wakaranai tokoro o oshiete kudasai.',
+            vi: 'Tôi hiểu rồi. Chỗ nào tôi không biết cách viết, chỉ giúp tôi ạ.',
+            points: 10,
+            feedbackVi: '分かりました + 教えてください, nhờ hướng dẫn rất lịch sự.',
+            keywords: ['書き方を教えてください', '教えてください'],
+          ),
+          ReplyChoice(
+            ja: '分かった。ここ、どう書く？',
+            reading: 'wakatta. koko, dou kaku?',
+            vi: 'Hiểu rồi. Chỗ này viết sao?',
+            points: 5,
+            feedbackVi: 'Thêm ください và ですか sẽ lịch sự hơn.',
+            keywords: ['どう書く'],
+          ),
+          ReplyChoice(
+            ja: '書けない。',
+            reading: 'kakenai.',
+            vi: 'Không viết được.',
+            points: 0,
+            feedbackVi: 'Nói cụt 書けない nghe như từ chối. Hãy nhờ 教えてください。',
+            keywords: ['書けない'],
+          ),
+        ],
+      ),
+    ],
+    doneVi:
+        'Bạn đã gửi được gói hàng về Việt Nam và học từ vựng bưu điện: 荷物・航空便・伝票・住所。',
+  ),
+  RoleplayCharacter(
+    id: 'supermarket-staff',
+    locationId: 'supermarket',
+    name: 'Mio',
+    roleVi: 'Nhân viên siêu thị',
+    face: '🛒',
+    questVi: 'Mua rau, thịt và hỏi hạn sử dụng',
+    level: 'N5',
+    steps: [
+      DialogueStep(
+        npcJa: 'いらっしゃいませ。何かお探しですか？',
+        npcReading: 'irasshaimase. nanika osagashi desu ka?',
+        npcVi: 'Kính chào quý khách. Anh/chị đang tìm gì ạ?',
+        choices: [
+          ReplyChoice(
+            ja: 'すみません、野菜売り場はどこですか？',
+            reading: 'sumimasen, yasai uriba wa doko desu ka?',
+            vi: 'Xin lỗi, quầy rau ở đâu ạ?',
+            points: 10,
+            feedbackVi: 'すみません + 〜売り場はどこですか, hỏi quầy hàng chuẩn.',
+            keywords: ['野菜売り場はどこですか'],
+          ),
+          ReplyChoice(
+            ja: '野菜はどこ？',
+            reading: 'yasai wa doko?',
+            vi: 'Rau ở đâu?',
+            points: 5,
+            feedbackVi: 'Thêm すみません và ですか sẽ lịch sự hơn.',
+            keywords: ['野菜はどこ'],
+          ),
+          ReplyChoice(
+            ja: '野菜、早く。',
+            reading: 'yasai, hayaku.',
+            vi: 'Rau, nhanh lên.',
+            points: 0,
+            feedbackVi: 'Nói cụt và thúc giục nghe thô. Hãy hỏi どこですか。',
+            keywords: ['野菜早く'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: 'こちらが今日のおすすめの鶏肉です。',
+        npcReading: 'kochira ga kyou no osusume no toriniku desu.',
+        npcVi: 'Đây là thịt gà được giới thiệu hôm nay ạ.',
+        choices: [
+          ReplyChoice(
+            ja: '賞味期限はいつまでですか？',
+            reading: 'shoumi kigen wa itsu made desu ka?',
+            vi: 'Hạn sử dụng ngon nhất tới khi nào ạ?',
+            points: 10,
+            feedbackVi: '賞味期限はいつまでですか, câu hỏi hạn dùng rất thực tế.',
+            keywords: ['賞味期限はいつまでですか'],
+          ),
+          ReplyChoice(
+            ja: 'いつまで食べられる？',
+            reading: 'itsu made taberareru?',
+            vi: 'Ăn được tới khi nào?',
+            points: 5,
+            feedbackVi: 'Hiểu được; dùng 賞味期限 sẽ rõ và lịch sự hơn.',
+            keywords: ['いつまで食べられる'],
+          ),
+          ReplyChoice(
+            ja: '古い？',
+            reading: 'furui?',
+            vi: 'Cũ à?',
+            points: 0,
+            feedbackVi:
+                'Hỏi 古い？ thẳng thừng dễ làm nhân viên khó xử. Hãy hỏi hạn sử dụng.',
+            keywords: ['古い'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: 'レジ袋はご利用ですか？',
+        npcReading: 'reji bukuro wa goriyou desu ka?',
+        npcVi: 'Anh/chị có dùng túi nilon không ạ?',
+        choices: [
+          ReplyChoice(
+            ja: '袋は要りません。エコバッグを持っています。',
+            reading: 'fukuro wa irimasen. eko baggu o motte imasu.',
+            vi: 'Tôi không cần túi ạ. Tôi có túi eco.',
+            points: 10,
+            feedbackVi: '要りません + lý do, từ chối túi lịch sự và rõ ràng.',
+            keywords: ['袋は要りません'],
+          ),
+          ReplyChoice(
+            ja: '要らない。',
+            reading: 'iranai.',
+            vi: 'Không cần.',
+            points: 5,
+            feedbackVi: 'Thêm です: 要りません sẽ lịch sự hơn.',
+            keywords: ['要らない'],
+          ),
+          ReplyChoice(
+            ja: '袋、ちょうだい。',
+            reading: 'fukuro, choudai.',
+            vi: 'Cho túi đi.',
+            points: 0,
+            feedbackVi:
+                'ちょうだい là cách nói thân mật với người thân, không hợp ở quầy thu ngân.',
+            keywords: ['袋ちょうだい'],
+          ),
+        ],
+      ),
+    ],
+    doneVi:
+        'Bạn đã mua sắm ở siêu thị và học từ vựng thực phẩm: 野菜・鶏肉・賞味期限・レジ袋。',
+  ),
+  RoleplayCharacter(
+    id: 'vending-local',
+    locationId: 'vending',
+    name: 'Ken',
+    roleVi: 'Người dân khu phố',
+    face: '🥤',
+    questVi: 'Mua nước ở máy bán tự động, trò chuyện khu dân cư',
+    level: 'N5',
+    steps: [
+      DialogueStep(
+        npcJa: 'こんにちは。この自動販売機、冷たいお茶が美味しいですよ。',
+        npcReading:
+            'konnichiwa. kono jidouhanbaiki, tsumetai ocha ga oishii desu yo.',
+        npcVi: 'Chào bạn. Máy bán nước này, trà lạnh ngon lắm đấy.',
+        choices: [
+          ReplyChoice(
+            ja: 'こんにちは。おすすめを教えてください。',
+            reading: 'konnichiwa. osusume o oshiete kudasai.',
+            vi: 'Chào anh. Chỉ giúp tôi loại được giới thiệu ạ.',
+            points: 10,
+            feedbackVi:
+                'Chào lại + 教えてください, bắt chuyện khu dân cư rất tự nhiên.',
+            keywords: ['おすすめを教えてください'],
+          ),
+          ReplyChoice(
+            ja: '何が美味しい？',
+            reading: 'nani ga oishii?',
+            vi: 'Cái nào ngon?',
+            points: 5,
+            feedbackVi: 'Thêm ですか: 何が美味しいですか sẽ lịch sự hơn.',
+            keywords: ['何が美味しい'],
+          ),
+          ReplyChoice(
+            ja: '知らない。',
+            reading: 'shiranai.',
+            vi: 'Không biết.',
+            points: 0,
+            feedbackVi: 'Trả lời cụt 知らない làm cuộc trò chuyện tắt ngay.',
+            keywords: ['知らない'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: 'お茶は百五十円です。小銭はありますか？',
+        npcReading: 'ocha wa hyaku gojuu en desu. kozeni wa arimasu ka?',
+        npcVi: 'Trà 150 yên. Bạn có tiền xu không?',
+        choices: [
+          ReplyChoice(
+            ja: 'あります。百円玉と五十円玉を入れます。',
+            reading: 'arimasu. hyakuendama to gojuuendama o iremasu.',
+            vi: 'Có ạ. Tôi cho đồng 100 yên và 50 yên vào.',
+            points: 10,
+            feedbackVi:
+                'Nói rõ tiền xu 百円玉・五十円玉, từ vựng đời sống rất hữu ích.',
+            keywords: ['百円玉と五十円玉'],
+          ),
+          ReplyChoice(
+            ja: 'あるよ。',
+            reading: 'aru yo.',
+            vi: 'Có chứ.',
+            points: 5,
+            feedbackVi: 'Thêm あります sẽ lịch sự với người mới quen.',
+            keywords: ['あるよ'],
+          ),
+          ReplyChoice(
+            ja: 'お金ない。',
+            reading: 'okane nai.',
+            vi: 'Không có tiền.',
+            points: 0,
+            feedbackVi:
+                'Nói cụt dễ gây hiểu nhầm; nếu thiếu xu hãy nói 小銭がありません。',
+            keywords: ['お金ない'],
+          ),
+        ],
+      ),
+      DialogueStep(
+        npcJa: 'この辺に住んでいるんですか？',
+        npcReading: 'kono hen ni sunde iru n desu ka?',
+        npcVi: 'Bạn sống quanh khu này à?',
+        choices: [
+          ReplyChoice(
+            ja: 'はい、近くのマンションに住んでいます。よろしくお願いします。',
+            reading:
+                'hai, chikaku no manshon ni sunde imasu. yoroshiku onegai shimasu.',
+            vi: 'Vâng, tôi sống ở chung cư gần đây. Mong được anh giúp đỡ ạ.',
+            points: 10,
+            feedbackVi: '住んでいます + よろしくお願いします, chào hàng xóm chuẩn mực.',
+            keywords: ['マンションに住んでいます'],
+          ),
+          ReplyChoice(
+            ja: 'うん、近く。',
+            reading: 'un, chikaku.',
+            vi: 'Ừ, gần đây.',
+            points: 5,
+            feedbackVi: 'Thêm はい và です sẽ lịch sự hơn với hàng xóm.',
+            keywords: ['近く'],
+          ),
+          ReplyChoice(
+            ja: '秘密。',
+            reading: 'himitsu.',
+            vi: 'Bí mật.',
+            points: 0,
+            feedbackVi:
+                'Trả lời 秘密 nghe lạnh lùng; chỉ cần nói 近くに住んでいます là đủ.',
+            keywords: ['秘密'],
+          ),
+        ],
+      ),
+    ],
+    doneVi:
+        'Bạn đã mua nước, chào hàng xóm và học từ vựng: 自動販売機・小銭・百円玉・住んでいます。',
   ),
 ];
 
@@ -1667,6 +2021,9 @@ const Map<String, List<String>> roleplayContextVocabulary = {
   'dz-office': ['奨学金', '申し込み', '書類', '在留カード', '締め切り', '学生課'],
   'dz-library': ['図書館', '教科書', '借りたい', '学生証', '食堂', 'カレー'],
   'dz-tenmangu': ['天満宮', 'お参り', '合格', 'お守り', '梅ヶ枝餅', '試験', '太宰府駅'],
+  'postoffice': ['郵便局', '荷物', 'ベトナム', '航空便', '船便', '伝票', '住所'],
+  'supermarket': ['野菜', '鶏肉', '賞味期限', 'レジ袋', '売り場', 'スーパー'],
+  'vending': ['自動販売機', 'お茶', '小銭', '百円玉', '住んでいます', 'マンション'],
 };
 
 /// Polite key phrases accepted as progress even when the rest of the

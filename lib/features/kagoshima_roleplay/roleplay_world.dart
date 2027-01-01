@@ -102,6 +102,9 @@ const Map<String, WorldRect> streetBuildings = {
   'combini': WorldRect(720, 150, 250, 180),
   'ramen': WorldRect(1060, 110, 220, 220),
   'shiyakusho': WorldRect(1360, 90, 240, 240),
+  'postoffice': WorldRect(1680, 110, 230, 220),
+  'supermarket': WorldRect(1990, 90, 270, 240),
+  'vending': WorldRect(2340, 150, 190, 180),
 };
 
 Vec streetDoorSpawn(String locationId) {
@@ -153,7 +156,7 @@ WorldScene buildStreetScene() {
   return WorldScene(
     id: 'street',
     nameVi: 'Phố Kagoshima',
-    width: 1680,
+    width: 2620,
     height: 760,
     obstacles: streetBuildings.values.toList(),
     doors: [
@@ -215,6 +218,24 @@ WorldScene buildInteriorScene(String locationId, String nameVi,
         WorldRect(520, 120, 300, 70), // counter
         WorldRect(600, 330, 160, 80), // canteen table
       ],
+    'postoffice' => const [
+        WorldRect(200, 150, 500, 64), // parcel counter 荷物窓口
+        WorldRect(90, 300, 260, 46), // parcel shelves
+        WorldRect(90, 420, 260, 46),
+        WorldRect(600, 330, 180, 60), // writing desk 伝票
+      ],
+    'supermarket' => const [
+        WorldRect(80, 140, 320, 44), // vegetable aisle 野菜
+        WorldRect(80, 260, 320, 44), // meat aisle 肉
+        WorldRect(80, 380, 320, 44), // fish / food aisle 魚
+        WorldRect(540, 120, 280, 64), // checkout レジ
+        WorldRect(580, 320, 200, 70), // basket stack
+      ],
+    'vending' => const [
+        WorldRect(300, 90, 300, 90), // vending machines 自動販売機
+        WorldRect(120, 340, 180, 56), // bench
+        WorldRect(600, 340, 180, 56), // bicycle parking
+      ],
     'dz-tenmangu' => const [
         WorldRect(250, 80, 400, 70), // main hall 本殿
         WorldRect(120, 220, 50, 90), // stone lantern 石灯籠
@@ -240,6 +261,9 @@ WorldScene buildInteriorScene(String locationId, String nameVi,
     'shiyakusho' || 'dz-office' => const Vec(450, 126),
     'dz-classroom' => const Vec(450, 92),
     'dz-library' => const Vec(670, 96),
+    'postoffice' => const Vec(450, 126),
+    'supermarket' => const Vec(680, 96),
+    'vending' => const Vec(450, 240),
     'dz-tenmangu' => const Vec(450, 190),
     _ => const Vec(450, 120),
   };
@@ -262,6 +286,68 @@ WorldScene buildInteriorScene(String locationId, String nameVi,
   );
 }
 
+/// Ambient street life: pedestrians on the sidewalk, a car on the road
+/// and a bicycle, all positioned deterministically from elapsed time so
+/// the street feels alive and can be unit-tested.
+enum AmbientKind { pedestrian, car, bicycle }
+
+class AmbientActor {
+  const AmbientActor({
+    required this.kind,
+    required this.position,
+    required this.facing,
+    required this.phase,
+    required this.colorValue,
+  });
+  final AmbientKind kind;
+  final Vec position;
+  final int facing;
+  final double phase;
+  final int colorValue;
+}
+
+List<AmbientActor> ambientActorsAt(double seconds, double sceneWidth) {
+  double wrap(double v) => ((v % sceneWidth) + sceneWidth) % sceneWidth;
+  final actors = <AmbientActor>[];
+  const shirts = [0xFF4EA5D9, 0xFFE4572E, 0xFF7FB069, 0xFFF2C14E, 0xFF9B5DE5];
+  for (var i = 0; i < 5; i++) {
+    final dir = i.isEven ? 1 : -1;
+    final speed = 34.0 + i * 7;
+    actors.add(AmbientActor(
+      kind: AmbientKind.pedestrian,
+      position: Vec(
+        wrap(i * 520 + dir * seconds * speed),
+        i.isEven ? 452.0 + (i % 3) * 26 : 505.0,
+      ),
+      facing: dir,
+      phase: seconds * 9 + i * 1.7,
+      colorValue: shirts[i],
+    ));
+  }
+  actors.add(AmbientActor(
+    kind: AmbientKind.car,
+    position: Vec(wrap(seconds * 150 + 300), 640),
+    facing: 1,
+    phase: seconds,
+    colorValue: 0xFFD64545,
+  ));
+  actors.add(AmbientActor(
+    kind: AmbientKind.car,
+    position: Vec(wrap(sceneWidth - seconds * 120), 585),
+    facing: -1,
+    phase: seconds,
+    colorValue: 0xFF3D7EA6,
+  ));
+  actors.add(AmbientActor(
+    kind: AmbientKind.bicycle,
+    position: Vec(wrap(seconds * 78 + 900), 535),
+    facing: 1,
+    phase: seconds * 12,
+    colorValue: 0xFF2E7D6B,
+  ));
+  return actors;
+}
+
 class PlayerState {
   PlayerState({required this.sceneId, required this.position});
 
@@ -274,6 +360,10 @@ class PlayerState {
 
   /// Walk-cycle phase in radians; advances while moving.
   double walkPhase = 0;
+
+  /// Smoothed velocity (world units/sec): input is eased toward the
+  /// target so starting/stopping/turning feels stable, not jerky.
+  Vec velocity = const Vec(0, 0);
 
   static const double radius = 16;
   static const double speed = 230; // world units / second
@@ -310,12 +400,26 @@ class WorldEngine {
     }
     if (dir.length > 1) dir = dir.normalized;
 
-    player.moving = dir.length >= 0.08;
-    if (!player.moving) return null;
-    if (dir.x.abs() > 0.1) player.facing = dir.x > 0 ? 1 : -1;
-    player.walkPhase += dtSeconds * 11;
+    // Ease velocity toward the input direction (stable movement before
+    // outfits/animation polish): quick to respond, no instant snaps.
+    final target = dir.scale(PlayerState.speed);
+    final blend = (dtSeconds * 9).clamp(0.0, 1.0);
+    player.velocity = Vec(
+      player.velocity.x + (target.x - player.velocity.x) * blend,
+      player.velocity.y + (target.y - player.velocity.y) * blend,
+    );
+    player.moving = player.velocity.length > 14;
+    if (!player.moving) {
+      player.velocity = const Vec(0, 0);
+      return null;
+    }
+    if (player.velocity.x.abs() > 12) {
+      player.facing = player.velocity.x > 0 ? 1 : -1;
+    }
+    player.walkPhase +=
+        dtSeconds * 11 * (player.velocity.length / PlayerState.speed);
 
-    final step = dir.scale(PlayerState.speed * dtSeconds);
+    final step = player.velocity.scale(dtSeconds);
     // Axis-separated movement gives wall sliding.
     _tryMove(Vec(step.x, 0));
     _tryMove(Vec(0, step.y));

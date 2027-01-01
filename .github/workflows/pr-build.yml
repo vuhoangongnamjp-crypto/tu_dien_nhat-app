@@ -135,3 +135,21 @@ jobs:
           grep -Fq '<base href="/minami/">' "$PWD/build/web-subpath/404.html" || { echo "Missing subpath base href in 404.html"; exit 1; }
           grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' "$PWD/build/web-subpath/index.html" || { echo "Missing model-viewer script tag in subpath index.html"; exit 1; }
           grep -q 'assets/packages/model_viewer_plus/assets/model-viewer.min.js' "$PWD/build/web-subpath/404.html" || { echo "Missing model-viewer script tag in subpath 404.html"; exit 1; }
+
+
+  android-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build MINAMI Android APK
+        run: flutter build apk --release

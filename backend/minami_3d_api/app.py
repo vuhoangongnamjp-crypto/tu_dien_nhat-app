@@ -27,6 +27,7 @@ from pydantic import BaseModel, Field
 from .providers import (
     GenerationJobInput,
     Human3DProviderAdapter,
+    ProviderUpstreamError,
     create_provider_adapter,
 )
 from .storage import (
@@ -149,6 +150,9 @@ def create_app(
             "provider": os.getenv("MINAMI_3D_PROVIDER", "tripo"),
             "missing_storage_env": st.missing_env_vars(),
             "allowed_origins": allowed_origins,
+            "provider_key_configured": bool(os.getenv("MINAMI_3D_PROVIDER_API_KEY", "").strip()),
+            "provider_base_url": os.getenv("MINAMI_3D_PROVIDER_BASE_URL", "https://openapi.tripo3d.ai/v3"),
+            "provider_model": os.getenv("TRIPO_MODEL_VERSION", "v3.5-20261108"),
         }
 
     @app.post("/api/3d/uploads/sign")
@@ -217,10 +221,12 @@ def create_app(
                     notes=payload.notes,
                 )
             )
+        except ProviderUpstreamError as exc:
+            raise HTTPException(status_code=502, detail=f"AI 3D từ chối yêu cầu (Tripo {exc.status_code}, mã {exc.code}): {exc.upstream_message}") from exc
         except RuntimeError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
         except httpx.HTTPError as exc:
-            raise HTTPException(status_code=502, detail="Máy chủ AI 3D tạm thời không phản hồi. Hãy thử lại sau ít phút.") from exc
+            raise HTTPException(status_code=502, detail=f"Máy chủ AI 3D tạm thời không phản hồi ({type(exc).__name__}). Hãy thử lại sau ít phút.") from exc
 
         job_metadata[job.job_id] = {
             "order_code": order_code,
@@ -238,6 +244,8 @@ def create_app(
     async def get_job_status(job_id: str) -> Dict[str, object]:
         try:
             status = await _provider().poll(job_id)
+        except ProviderUpstreamError as exc:
+            raise HTTPException(status_code=502, detail=f"AI 3D từ chối đọc trạng thái (Tripo {exc.status_code}, mã {exc.code}): {exc.upstream_message}") from exc
         except RuntimeError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
         except httpx.HTTPError as exc:

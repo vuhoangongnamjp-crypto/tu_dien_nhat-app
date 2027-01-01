@@ -50,6 +50,21 @@ void main() {
     }
   });
 
+  test('hybrid player camera follows the shared game position', () {
+    expect(
+      HybridKagoshima3DPreview.cameraTargetFor(const Offset(1310, 380)),
+      '0.00m 20m -18.00m',
+    );
+    expect(
+      HybridKagoshima3DPreview.cameraTargetFor(const Offset(0, 0)),
+      '-27.00m 20m -30.90m',
+    );
+    expect(
+      HybridKagoshima3DPreview.cameraTargetFor(const Offset(2620, 760)),
+      '27.00m 20m -5.10m',
+    );
+  });
+
   test('web model URL matches Flutter Web bundled asset output', () {
     expect(
       HybridKagoshima3DPreview.assetPath,

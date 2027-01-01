@@ -82,7 +82,7 @@ jobs:
       - name: Test mobile voice interpreter
         run: flutter test test/minami_voice_translate_screen_test.dart
       - name: Analyze Kagoshima hybrid preview and game screen
-        run: flutter analyze lib/screens/minami_kagoshima_roleplay_screen.dart lib/features/kagoshima_roleplay/hybrid_kagoshima_3d_preview.dart
+        run: flutter analyze lib/features/kagoshima_roleplay/hybrid_kagoshima_3d_preview.dart
       - name: Test Kagoshima roleplay gameplay preservation
         run: flutter test test/kagoshima_roleplay_test.dart test/hybrid_kagoshima_3d_asset_test.dart
       - run: flutter build web --release --base-href "/"

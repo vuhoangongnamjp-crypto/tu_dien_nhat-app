@@ -69,6 +69,19 @@ class _MinamiKagoshimaRoleplayScreenState
   String _recognized = '';
   String? _micMessage;
 
+  /// Continuous listening: the player asked for the mic, so browser
+  /// session drops / unclear finals restart listening instead of ending
+  /// the turn. Stops on a clear match, manual stop, or 3 unclear tries.
+  bool _wantListening = false;
+  bool _pushToTalk = false;
+  bool _micStarting = false;
+  int _micRestarts = 0;
+  int _micUnclearTries = 0;
+  Timer? _micRestartTimer;
+
+  /// Recent sound levels (0..1) for the waveform bars.
+  final List<double> _soundLevels = List.filled(24, 0.08);
+
   String _cityId = 'kagoshima';
 
   /// Adjustable third-person camera zoom (buttons in scene corner).
@@ -134,13 +147,17 @@ class _MinamiKagoshimaRoleplayScreenState
   Vec get _input {
     var x = _joyInput.x, y = _joyInput.y;
     if (_keys.contains(LogicalKeyboardKey.arrowLeft) ||
-        _keys.contains(LogicalKeyboardKey.keyA)) x -= 1;
+        _keys.contains(LogicalKeyboardKey.keyA))
+      x -= 1;
     if (_keys.contains(LogicalKeyboardKey.arrowRight) ||
-        _keys.contains(LogicalKeyboardKey.keyD)) x += 1;
+        _keys.contains(LogicalKeyboardKey.keyD))
+      x += 1;
     if (_keys.contains(LogicalKeyboardKey.arrowUp) ||
-        _keys.contains(LogicalKeyboardKey.keyW)) y -= 1;
+        _keys.contains(LogicalKeyboardKey.keyW))
+      y -= 1;
     if (_keys.contains(LogicalKeyboardKey.arrowDown) ||
-        _keys.contains(LogicalKeyboardKey.keyS)) y += 1;
+        _keys.contains(LogicalKeyboardKey.keyS))
+      y += 1;
     return Vec(x, y);
   }
 
@@ -164,8 +181,8 @@ class _MinamiKagoshimaRoleplayScreenState
       _sceneToast = _world.scene.isInterior
           ? 'Bạn đã vào ${_world.scene.nameVi}. Đi lại gần nhân vật để nói chuyện.'
           : (_world.scene.id == 'dazaifu-street'
-              ? 'Bạn đã ra đường hàng cây anh đào Dazaifu.'
-              : 'Bạn đã ra phố Kagoshima.');
+                ? 'Bạn đã ra đường hàng cây anh đào Dazaifu.'
+                : 'Bạn đã ra phố Kagoshima.');
     }
     if (door != null ||
         before.distanceTo(_world.player.position) > 0.01 ||
@@ -195,6 +212,7 @@ class _MinamiKagoshimaRoleplayScreenState
   void dispose() {
     minamiHideSectionNavigation.value = false;
     _hintTimer?.cancel();
+    _micRestartTimer?.cancel();
     _ticker?.dispose();
     // FocusNode is left to GC: disposing while the Focus widget is still
     // finalizing throws in this Flutter version.
@@ -225,6 +243,7 @@ class _MinamiKagoshimaRoleplayScreenState
   }
 
   void _startQuest(RoleplayCharacter character) {
+    _stopMicSession();
     _world.teleport(character.locationId, const Vec(450, 300));
     setState(() {
       _active = character;
@@ -273,6 +292,7 @@ class _MinamiKagoshimaRoleplayScreenState
   void _choose(ReplyChoice choice) {
     final character = _active;
     if (character == null || _lastChoice != null) return;
+    _stopMicSession();
     _hintTimer?.cancel();
     // Using a hint only reduces points slightly (10 -> 7, 5 -> 4).
     final earned = _hintUsedThisStep && choice.points > 0
@@ -288,6 +308,8 @@ class _MinamiKagoshimaRoleplayScreenState
   void _nextStep() {
     final character = _active;
     if (character == null) return;
+    _stopMicSession();
+    _micUnclearTries = 0;
     if (_stepIndex + 1 >= character.steps.length) {
       final firstTime = !_completed.contains(character.id);
       setState(() {
@@ -316,101 +338,188 @@ class _MinamiKagoshimaRoleplayScreenState
     await TtsReader.speakJapanese(character.steps[_stepIndex].npcJa);
   }
 
+  void _stopMicSession() {
+    _wantListening = false;
+    _pushToTalk = false;
+    _micRestarts = 0;
+    _micRestartTimer?.cancel();
+    if (_listening) {
+      _speech.stop();
+      _listening = false;
+    }
+  }
+
   Future<void> _toggleMic() async {
+    if (_listening || _wantListening) {
+      _stopMicSession();
+      if (mounted) {
+        setState(
+          () => _micMessage = 'Đã dừng mic. Chạm mic để nói lại, giữ mic để nói rồi thả, hoặc chạm chọn câu trả lời.',
+        );
+      }
+      return;
+    }
+    await _startMic(pushToTalk: false);
+  }
+
+  Future<void> _startMic({required bool pushToTalk}) async {
     final character = _active;
     if (character == null || _questFinished || _lastChoice != null) return;
     if (!widget.micEnabled) {
       setState(
-        () => _micMessage =
-            'Mic chưa dùng được ở đây. Nếu bạn mở từ Facebook, hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
+        () => _micMessage = 'Mic chưa dùng được ở đây. Nếu bạn mở từ Facebook, hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
       );
       return;
     }
-    if (_listening) {
-      await _speech.stop();
-      if (mounted) setState(() => _listening = false);
-      return;
-    }
+    if (_micStarting || _listening) return;
+    _micStarting = true;
+    _wantListening = true;
+    _pushToTalk = pushToTalk;
     bool available = false;
     try {
-      available = await _speech.initialize(
-        onStatus: (status) {
-          if ((status == 'done' || status == 'notListening') && mounted) {
-            setState(() => _listening = false);
-          }
-        },
-        onError: (_) {
-          if (mounted) {
-            setState(() {
-              _listening = false;
-              _micMessage =
-                  'Không nghe được mic. Hãy mở bằng Safari/Chrome và cho phép dùng micro, hoặc chạm chọn câu trả lời.';
-            });
-          }
-        },
-      ).timeout(const Duration(seconds: 10), onTimeout: () => false);
+      available = await _speech
+          .initialize(
+            onStatus: (status) {
+              if (!mounted) return;
+              if (status == 'done' || status == 'notListening') {
+                setState(() => _listening = false);
+                // Browser ended the session by itself: keep the turn alive.
+                _scheduleMicRestart();
+              }
+            },
+            onError: (error) {
+              if (!mounted) return;
+              setState(() => _listening = false);
+              final msg = error.errorMsg.toLowerCase();
+              final transient = !error.permanent ||
+                  msg.contains('no-speech') ||
+                  msg.contains('no speech') ||
+                  msg.contains('network') ||
+                  msg.contains('aborted') ||
+                  msg.contains('audio-capture');
+              if (transient && _wantListening) {
+                _scheduleMicRestart();
+              } else {
+                _wantListening = false;
+                setState(
+                  () => _micMessage = 'Không nghe được mic. Hãy mở bằng Safari/Chrome và cho phép dùng micro, hoặc chạm chọn câu trả lời.',
+                );
+              }
+            },
+          )
+          .timeout(const Duration(seconds: 10), onTimeout: () => false);
     } catch (_) {
       available = false;
     }
+    _micStarting = false;
     if (!mounted) return;
     if (!available) {
+      _wantListening = false;
       setState(
-        () => _micMessage =
-            'Trình duyệt này chưa cấp mic (Facebook trong điện thoại thường chặn mic). Hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
+        () => _micMessage = 'Trình duyệt này chưa cấp mic (Facebook trong điện thoại thường chặn mic). Hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
       );
       return;
     }
+    await _listenOnce();
+  }
+
+  void _scheduleMicRestart() {
+    if (!_wantListening ||
+        _pushToTalk ||
+        !mounted ||
+        _active == null ||
+        _questFinished ||
+        _lastChoice != null ||
+        _micUnclearTries >= 3 ||
+        _micRestarts >= 8) {
+      return;
+    }
+    _micRestartTimer?.cancel();
+    _micRestartTimer = Timer(const Duration(milliseconds: 450), () {
+      if (!_wantListening || _listening || !mounted) return;
+      _micRestarts++;
+      _listenOnce();
+    });
+  }
+
+  Future<void> _listenOnce() async {
+    final character = _active;
+    if (character == null || _questFinished || _lastChoice != null) return;
     setState(() {
       _listening = true;
-      _recognized = '';
-      _micMessage = 'Đang nghe… nói gần mic, chậm và rõ, nơi yên tĩnh nhé.';
+      _micMessage = _pushToTalk
+          ? 'Đang nghe… giữ mic, nói chậm và rõ, thả ra khi nói xong nhé.'
+          : 'Đang nghe liên tục… nói gần mic, chậm và rõ, nơi yên tĩnh nhé. Chạm mic để dừng.';
     });
     try {
       await _speech.listen(
+        onSoundLevelChange: (level) {
+          if (!mounted) return;
+          // speech_to_text levels are roughly -2..10 dB-ish on web.
+          final normalized = ((level + 2) / 12).clamp(0.05, 1.0);
+          setState(() {
+            _soundLevels.removeAt(0);
+            _soundLevels.add(normalized);
+          });
+        },
         onResult: (result) {
           if (!mounted) return;
-          setState(() => _recognized = result.recognizedWords);
-          if (result.finalResult) {
-            final step = character.steps[_stepIndex];
-            final alternatives = [
-              for (final alt in result.alternates) alt.recognizedWords,
-              result.recognizedWords,
-            ];
-            final match = matchSpokenInContext(
-              alternatives,
-              step.choices,
-              locationId: character.locationId,
-            );
-            setState(() => _listening = false);
-            if (match.isClear) {
-              if (match.partial) {
-                setState(
-                  () => _micMessage =
-                      'Nghe được cụm lịch sự “${match.heard}” — tốt lắm, tính là tiến bộ! '
-                          'Lần sau nói cả câu mẫu “${step.choices[match.index].ja}” nhé.',
-                );
-              }
-              _choose(step.choices[match.index]);
-            } else {
-              _showHint();
-              final alts = alternatives
-                  .where((a) => a.trim().isNotEmpty)
-                  .take(3)
-                  .join(' / ');
+          // Interim transcript: show words as they are heard.
+          if (result.recognizedWords.trim().isNotEmpty) {
+            setState(() {
+              _recognized = result.recognizedWords;
+              _soundLevels.removeAt(0);
+              _soundLevels.add(0.55);
+            });
+          }
+          if (!result.finalResult) return;
+          final step = character.steps[_stepIndex];
+          final alternatives = [
+            for (final alt in result.alternates) alt.recognizedWords,
+            result.recognizedWords,
+          ];
+          final match = matchSpokenInContext(
+            alternatives,
+            step.choices,
+            locationId: character.locationId,
+          );
+          if (match.isClear) {
+            _stopMicSession();
+            if (match.partial) {
               setState(
                 () => _micMessage =
-                    'Máy nghe chưa rõ${alts.isEmpty ? '' : ': “$alts”'} — câu này nghe không liên quan tới ngữ cảnh, '
-                        'có thể mic nghe nhầm, không tính là trả lời sai đâu. '
-                        'Bạn nói lại chậm hơn, gần mic, nơi yên tĩnh (Safari/Chrome nghe rõ nhất), '
-                        'xem gợi ý câu mẫu “${_suggestedChoice.ja}” bên trên hoặc chạm chọn câu trả lời.',
+                    'Nghe được cụm lịch sự “${match.heard}” — tốt lắm, tính là tiến bộ! '
+                    'Lần sau nói cả câu mẫu “${step.choices[match.index].ja}” nhé.',
               );
+            }
+            _choose(step.choices[match.index]);
+          } else {
+            _micUnclearTries++;
+            _showHint();
+            final alts = alternatives
+                .where((a) => a.trim().isNotEmpty)
+                .take(3)
+                .join(' / ');
+            final keepListening =
+                _wantListening && !_pushToTalk && _micUnclearTries < 3;
+            setState(
+              () => _micMessage =
+                  'Máy nghe chưa rõ${alts.isEmpty ? '' : ': “$alts”'} — câu này nghe không liên quan tới ngữ cảnh, '
+                  'có thể mic nghe nhầm, không tính là trả lời sai đâu. '
+                  '${keepListening ? 'Mình vẫn đang nghe, bạn nói lại chậm hơn, gần mic nhé. ' : ''}'
+                  'Xem gợi ý câu mẫu “${_suggestedChoice.ja}” bên trên hoặc chạm chọn câu trả lời.',
+            );
+            if (keepListening) {
+              _scheduleMicRestart();
+            } else {
+              _stopMicSession();
             }
           }
         },
         listenOptions: stt.SpeechListenOptions(
           localeId: 'ja-JP',
-          listenFor: const Duration(seconds: 20),
-          pauseFor: const Duration(seconds: 3),
+          listenFor: const Duration(seconds: 30),
+          pauseFor: const Duration(seconds: 5),
           partialResults: true,
           cancelOnError: false,
           listenMode: stt.ListenMode.dictation,
@@ -418,13 +527,35 @@ class _MinamiKagoshimaRoleplayScreenState
       );
     } catch (_) {
       if (mounted) {
+        _wantListening = false;
         setState(() {
           _listening = false;
-          _micMessage =
-              'Không mở được mic. Hãy thử Safari/Chrome hoặc chạm chọn câu trả lời.';
+          _micMessage = 'Không mở được mic. Hãy thử Safari/Chrome hoặc chạm chọn câu trả lời.';
         });
       }
     }
+  }
+
+  Widget _micWaveform() {
+    return Row(
+      key: const Key('mic-waveform'),
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        for (final level in _soundLevels)
+          Container(
+            width: 4,
+            height: 6 + level * 26,
+            margin: const EdgeInsets.symmetric(horizontal: 1.5),
+            decoration: BoxDecoration(
+              color: _listening
+                  ? const Color(0xFFB3261E)
+                  : const Color(0xFFD8D2CC),
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+      ],
+    );
   }
 
   bool get _inFacebook => widget.facebookWebview ?? isFacebookInAppBrowser;
@@ -432,8 +563,7 @@ class _MinamiKagoshimaRoleplayScreenState
   Future<void> _copyGameLink() async {
     await Clipboard.setData(
       const ClipboardData(
-        text:
-            'https://tudien.nhatnguminami.online?utm_source=facebook&utm_medium=share&utm_campaign=game-nhap-vai',
+        text: 'https://tudien.nhatnguminami.online?utm_source=facebook&utm_medium=share&utm_campaign=game-nhap-vai',
       ),
     );
     if (!mounted) return;
@@ -519,8 +649,9 @@ class _MinamiKagoshimaRoleplayScreenState
                         style: const TextStyle(fontSize: 13),
                       ),
                       selected: _cityId == city.id,
-                      onSelected:
-                          city.unlocked ? (_) => _switchCity(city.id) : null,
+                      onSelected: city.unlocked
+                          ? (_) => _switchCity(city.id)
+                          : null,
                     ),
                   ),
               ],
@@ -568,8 +699,8 @@ class _MinamiKagoshimaRoleplayScreenState
             // Fullscreen-ish: tall in portrait, wide in landscape.
             aspectRatio:
                 MediaQuery.orientationOf(context) == Orientation.landscape
-                    ? 1.9
-                    : 0.85,
+                ? 1.9
+                : 0.85,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final viewW = constraints.maxWidth;
@@ -650,7 +781,8 @@ class _MinamiKagoshimaRoleplayScreenState
                                   : streetBuildings,
                               petalPhase: _world.player.walkPhase,
                               ambient: _ambient,
-                              photoBackground: !scene.isInterior ||
+                              photoBackground:
+                                  !scene.isInterior ||
                                   scene.id == 'dz-tenmangu',
                               completed: {
                                 for (final c in _characters)
@@ -665,7 +797,8 @@ class _MinamiKagoshimaRoleplayScreenState
                           ValueListenableBuilder<double>(
                             valueListenable: _ambient,
                             builder: (context, t, _) {
-                              final near = n.position.distanceTo(
+                              final near =
+                                  n.position.distanceTo(
                                     _world.player.position,
                                   ) <=
                                   170;
@@ -724,13 +857,15 @@ class _MinamiKagoshimaRoleplayScreenState
                         // Large back-view player, camera behind/above.
                         if (!_firstPerson)
                           Positioned(
-                            left: toScreen(_world.player.position).dx -
+                            left:
+                                toScreen(_world.player.position).dx -
                                 46 *
                                     depthScale(
                                       _world.player.position.y,
                                       scene.height,
                                     ),
-                            top: toScreen(_world.player.position).dy -
+                            top:
+                                toScreen(_world.player.position).dy -
                                 140 *
                                     depthScale(
                                       _world.player.position.y,
@@ -762,11 +897,11 @@ class _MinamiKagoshimaRoleplayScreenState
                                       : headTurnToward(p, nearNpc.position),
                                   bowDepth:
                                       _active != null && _lastChoice != null
-                                          ? 0.45
-                                          : (_world.nearbyDoor() != null &&
-                                                  !_world.player.moving
-                                              ? 0.18
-                                              : 0),
+                                      ? 0.45
+                                      : (_world.nearbyDoor() != null &&
+                                                !_world.player.moving
+                                            ? 0.18
+                                            : 0),
                                   idleBob: _world.player.moving
                                       ? 0
                                       : math.sin(_ambient.value * 1.9) * 0.8,
@@ -801,8 +936,8 @@ class _MinamiKagoshimaRoleplayScreenState
                                 key: const Key('camera-zoom-in'),
                                 icon: Icons.add_rounded,
                                 onTap: () => setState(
-                                  () => _cameraZoom =
-                                      (_cameraZoom + 0.14).clamp(0.62, 1.34),
+                                  () => _cameraZoom = (_cameraZoom + 0.14)
+                                      .clamp(0.62, 1.34),
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -810,8 +945,8 @@ class _MinamiKagoshimaRoleplayScreenState
                                 key: const Key('camera-zoom-out'),
                                 icon: Icons.remove_rounded,
                                 onTap: () => setState(
-                                  () => _cameraZoom =
-                                      (_cameraZoom - 0.14).clamp(0.62, 1.34),
+                                  () => _cameraZoom = (_cameraZoom - 0.14)
+                                      .clamp(0.62, 1.34),
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -1418,25 +1553,46 @@ class _MinamiKagoshimaRoleplayScreenState
             ],
             SizedBox(
               width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: last == null ? _toggleMic : null,
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
-                  backgroundColor: _listening ? const Color(0xFFB3261E) : null,
-                ),
-                icon: Icon(_listening ? Icons.stop_rounded : Icons.mic_rounded),
-                label: Text(
-                  _listening
-                      ? 'Đang nghe… chạm để dừng'
-                      : 'Bật mic nói tiếng Nhật',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+              child: GestureDetector(
+                // Hold to talk: press and hold, speak, release to finish.
+                onLongPressStart: last == null
+                    ? (_) => _startMic(pushToTalk: true)
+                    : null,
+                onLongPressEnd: last == null
+                    ? (_) {
+                        if (_pushToTalk) _stopMicSession();
+                        if (mounted) setState(() {});
+                      }
+                    : null,
+                child: FilledButton.icon(
+                  onPressed: last == null ? _toggleMic : null,
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    backgroundColor: _listening
+                        ? const Color(0xFFB3261E)
+                        : null,
+                  ),
+                  icon: Icon(
+                    _listening ? Icons.stop_rounded : Icons.mic_rounded,
+                  ),
+                  label: Text(
+                    _listening
+                        ? (_pushToTalk
+                              ? 'Đang nghe… thả mic khi nói xong'
+                              : 'Đang nghe liên tục… chạm để dừng')
+                        : 'Bật mic nói tiếng Nhật (giữ để nói)',
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
                 ),
               ),
             ),
+            if (_listening) ...[const SizedBox(height: 10), _micWaveform()],
             if (_recognized.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
-                '🎧 Mình nghe được: $_recognized',
+                _listening
+                    ? '🎧 Đang nghe: $_recognized'
+                    : '🎧 Mình nghe được: $_recognized',
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ],
@@ -1468,10 +1624,10 @@ class _MinamiKagoshimaRoleplayScreenState
                     side: BorderSide(
                       color: last == choice
                           ? (choice.points >= 10
-                              ? const Color(0xFF1E7A5A)
-                              : choice.points > 0
-                                  ? const Color(0xFFB56B35)
-                                  : const Color(0xFFB3261E))
+                                ? const Color(0xFF1E7A5A)
+                                : choice.points > 0
+                                ? const Color(0xFFB56B35)
+                                : const Color(0xFFB3261E))
                           : const Color(0xFFD8D2CC),
                       width: last == choice ? 2 : 1,
                     ),
@@ -1505,12 +1661,16 @@ class _MinamiKagoshimaRoleplayScreenState
                   color: last.points >= 10
                       ? const Color(0xFFE6F4EA)
                       : last.points > 0
-                          ? const Color(0xFFFFF4E0)
-                          : const Color(0xFFFCE8E6),
+                      ? const Color(0xFFFFF4E0)
+                      : const Color(0xFFFCE8E6),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  '${last.points >= 10 ? '🎉' : last.points > 0 ? '🙂' : '💡'} '
+                  '${last.points >= 10
+                      ? '🎉'
+                      : last.points > 0
+                      ? '🙂'
+                      : '💡'} '
                   '${_hintUsedThisStep && last.points > 0 ? 'Đã dùng gợi ý, điểm giảm nhẹ. ' : ''}${last.feedbackVi}',
                   style: const TextStyle(height: 1.4),
                 ),
@@ -1572,9 +1732,9 @@ class _PhotoImage extends StatelessWidget {
   static final Map<String, Future<Uint8List>> _cache = {};
 
   Future<Uint8List> _load() => _cache.putIfAbsent(asset, () async {
-        final encoded = await rootBundle.loadString(asset);
-        return base64Decode(encoded.trim());
-      });
+    final encoded = await rootBundle.loadString(asset);
+    return base64Decode(encoded.trim());
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1637,7 +1797,8 @@ class _PersonPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final u = size.width / 68; // unit scale
     final swing = moving ? math.sin(walkPhase) : 0.0;
-    final bob = (moving
+    final bob =
+        (moving
             ? -2.4 * u * (0.5 + 0.5 * math.cos(walkPhase * 2))
             : idleBob * u) +
         bowDepth * 7 * u;
@@ -1909,11 +2070,11 @@ class _WorldPainter extends CustomPainter {
       scene.id.startsWith('dz-') || scene.id == 'dazaifu-street';
 
   Rect _r(WorldRect r) => Rect.fromLTWH(
-        (r.left - cam.x) * scale,
-        (r.top - cam.y) * scale,
-        r.width * scale,
-        r.height * scale,
-      );
+    (r.left - cam.x) * scale,
+    (r.top - cam.y) * scale,
+    r.width * scale,
+    r.height * scale,
+  );
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -2886,8 +3047,8 @@ class _WorldPainter extends CustomPainter {
     }
     // Floor tiles
     final tile = Paint()
-      ..color =
-          const Color(0xFFE2D5BE).withValues(alpha: photoBackground ? 0.35 : 1)
+      ..color = const Color(0xFFE2D5BE)
+          .withValues(alpha: photoBackground ? 0.35 : 1)
       ..strokeWidth = 1;
     for (var x = 0.0; x <= scene.width; x += 75) {
       canvas.drawLine(
@@ -2946,8 +3107,9 @@ class _WorldPainter extends CustomPainter {
       canvas.drawRRect(
         RRect.fromRectAndRadius(r, const Radius.circular(8)),
         Paint()
-          ..color =
-              isCounter ? const Color(0xFF6B4F35) : const Color(0xFF2E7D6B),
+          ..color = isCounter
+              ? const Color(0xFF6B4F35)
+              : const Color(0xFF2E7D6B),
       );
       // Goods on shelves / counter items
       final goods = [

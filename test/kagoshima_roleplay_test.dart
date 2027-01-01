@@ -161,6 +161,42 @@ void main() {
       expect(dzChoices[match.index].points, greaterThan(0));
     });
 
+    test('noise, fillers and misheard polite phrases still match', () {
+      expect(
+        matchSpokenReply('えっと、すいません、おにぎりはどこですか', choices),
+        0,
+      );
+      final dzChoices = dazaifuCharacters[4].steps.last.choices;
+      final partial = matchSpokenInContext(
+        ['おねがいしまん'],
+        dzChoices,
+        locationId: 'dz-library',
+      );
+      expect(partial.isClear, isTrue);
+      expect(partial.partial, isTrue);
+    });
+
+    test('alternatives scoring prefers in-context interpretation', () {
+      final office = dazaifuCharacters[3].steps.first.choices;
+      final match = matchSpokenInContext(
+        ['すみません', 'すみません、奨学金の申し込みについて聞きたいんですが'],
+        office,
+        locationId: 'dz-office',
+      );
+      expect(match.index, 0);
+      expect(match.partial, isFalse);
+      expect(match.inContext, isTrue);
+      expect(match.heard, contains('奨学金'));
+    });
+
+    test('expanded scene vocabulary covers every location', () {
+      for (final location in [...kagoshimaLocations, ...dazaifuLocations]) {
+        final vocab = roleplayContextVocabulary[location.id];
+        expect(vocab, isNotNull, reason: location.id);
+        expect(vocab!.length, greaterThanOrEqualTo(10), reason: location.id);
+      }
+    });
+
     test('star rating thresholds', () {
       expect(questStars(30, 30), 3);
       expect(questStars(20, 30), 2);
@@ -252,9 +288,9 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Tanaka · Chủ quán ramen'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Bật mic nói tiếng Nhật'));
+      await tester.ensureVisible(find.text('Bật mic nói tiếng Nhật (giữ để nói)'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Bật mic nói tiếng Nhật'));
+      await tester.tap(find.text('Bật mic nói tiếng Nhật (giữ để nói)'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Safari/Chrome'), findsOneWidget);
       expect(find.textContaining('Hoặc chạm chọn câu trả lời'), findsOneWidget);

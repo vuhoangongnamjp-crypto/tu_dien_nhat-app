@@ -51,6 +51,8 @@ void main() {
     expect(find.byKey(const ValueKey('minami-3d-contact-channel')), findsNothing);
     expect(find.byKey(const ValueKey('minami-3d-contact-value')), findsOneWidget);
     expect(find.text('Link Facebook liên hệ'), findsOneWidget);
+    expect(find.byKey(const ValueKey('minami-3d-messenger-btn')), findsOneWidget);
+    expect(find.text('Nhắn Messenger cho MINAMI để đặt cọc'), findsOneWidget);
 
     final createButton = tester.widget<FilledButton>(
       find.byKey(const ValueKey('minami-3d-generate-btn')),

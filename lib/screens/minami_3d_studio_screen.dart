@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -53,6 +54,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   static const _headingColor = Color(0xFF713238);
   static const _borderColor = Color(0xFFE7D9D6);
   static const _noteTextColor = Color(0xFF68494B);
+  static const _messengerUrl = 'https://m.me/nhatnguminami';
 
   late final Minami3DApiClient _api = widget.apiClient ?? Minami3DApiClient();
   final _notesController = TextEditingController();
@@ -301,6 +303,22 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _error = 'Không mở được tệp .$extension: $e');
+      }
+    }
+  }
+
+  Future<void> _openMessenger() async {
+    final uri = Uri.parse(_messengerUrl);
+    try {
+      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (opened) return;
+      throw Exception('launch failed');
+    } catch (_) {
+      await Clipboard.setData(const ClipboardData(text: _messengerUrl));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Đã sao chép link Messenger: m.me/nhatnguminami')),
+        );
       }
     }
   }
@@ -800,6 +818,22 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               child: const Text(
                 'Mỗi lần render tốn phí AI thật (khoảng 60 yên/mô hình) nên MINAMI chỉ render sau khi đặt cọc. Liên hệ MINAMI qua Facebook để đặt cọc và nhận mã xác nhận; mỗi mã dùng cho 1 lần render. Chưa có mã thì hệ thống sẽ không tạo mô hình.',
                 style: TextStyle(fontSize: 12, height: 1.45, color: _headingColor),
+              ),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const ValueKey('minami-3d-messenger-btn'),
+                onPressed: _openMessenger,
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF0084FF),
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(48),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+                icon: const Icon(Icons.chat_bubble_rounded),
+                label: const Text('Nhắn Messenger cho MINAMI để đặt cọc'),
               ),
             ),
             const SizedBox(height: 12),

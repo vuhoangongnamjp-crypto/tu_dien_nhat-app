@@ -747,6 +747,24 @@ void main() {
       expect(e.player.moving, isFalse);
     });
 
+    test('partial stick input controls walking speed and braking settles smoothly', () {
+      final e = engine();
+      e.teleport('street', const Vec(1000, 620));
+      for (var i = 0; i < 12; i++) {
+        e.update(1 / 60, const Vec(0.35, 0));
+      }
+      final walkingSpeed = e.player.velocity.length;
+      expect(walkingSpeed, greaterThan(0));
+      expect(walkingSpeed, lessThan(PlayerState.speed * 0.7));
+      e.update(1 / 60, const Vec(0, 0));
+      expect(e.player.velocity.length, lessThan(walkingSpeed));
+      for (var i = 0; i < 45; i++) {
+        e.update(1 / 60, const Vec(0, 0));
+      }
+      expect(e.player.velocity.length, lessThan(3));
+      expect(e.player.moving, isFalse);
+    });
+
     test('new locations teach real vocab in context', () {
       final post = kagoshimaCharacters.firstWhere(
         (c) => c.locationId == 'postoffice',

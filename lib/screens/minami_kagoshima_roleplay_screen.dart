@@ -839,8 +839,29 @@ class _MinamiKagoshimaRoleplayScreenState
                     child: Stack(
                       children: [
                         if (_hybrid3dPreview && _cityId == 'kagoshima' && !scene.isInterior)
-                          const Positioned.fill(
-                            child: HybridKagoshima3DPreview(),
+                          Positioned.fill(
+                            child: HybridKagoshima3DPreview(
+                              playerPosition: Offset(
+                                _world.player.position.x,
+                                _world.player.position.y,
+                              ),
+                              playerOverlay: _firstPerson
+                                  ? null
+                                  : _personFigure(
+                                      face: '',
+                                      label: 'Bạn',
+                                      shirt: const Color(0xFFE8E2D8),
+                                      walkPhase: _world.player.walkPhase,
+                                      moving: _world.player.moving,
+                                      facing: _world.player.facing,
+                                      backView: true,
+                                      sizeScale: 1.25,
+                                      headTurn: _world.player.facing * 0.35,
+                                      shadowOffsetX: 18,
+                                      shadowLength: 52,
+                                      shadowAlpha: 0.34,
+                                    ),
+                            ),
                           ),
                         // Real photo background, fully visible.
                         if (!_hybrid3dPreview && scene.id == 'dz-tenmangu')
@@ -1097,7 +1118,7 @@ class _MinamiKagoshimaRoleplayScreenState
                             ],
                           ),
                         ),
-                        if (_active == null && !_hybrid3dPreview)
+                        if (_active == null)
                           Positioned(left: 14, bottom: 14, child: _joystick()),
                         if (!_hybrid3dPreview)
                           Positioned(

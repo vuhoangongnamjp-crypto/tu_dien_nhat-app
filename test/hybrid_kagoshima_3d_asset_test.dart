@@ -14,9 +14,9 @@ void main() {
 
     expect((decoded['asset'] as Map<String, dynamic>)['version'], '2.0');
     expect(decoded['scenes'], isNotEmpty);
-    expect(decoded['nodes'], hasLength(2));
-    expect(decoded['meshes'], hasLength(2));
-    expect(decoded['materials'], hasLength(2));
+    expect((decoded['nodes'] as List).length, greaterThanOrEqualTo(12));
+    expect((decoded['meshes'] as List).length, greaterThanOrEqualTo(12));
+    expect((decoded['materials'] as List).length, greaterThanOrEqualTo(12));
 
     final buffers = (decoded['buffers'] as List).cast<Map<String, dynamic>>();
     expect(buffers, hasLength(1));
@@ -28,8 +28,11 @@ void main() {
     );
 
     final images = (decoded['images'] as List).cast<Map<String, dynamic>>();
-    expect(images, hasLength(1));
-    expect(images.single['uri'], startsWith('data:image/jpeg;base64,'));
+    expect(images.length, greaterThanOrEqualTo(10));
+    for (final image in images) {
+      expect(image['uri'], startsWith('data:image/jpeg;base64,'));
+    }
+    expect((decoded['extras'] as Map<String, dynamic>)['notGaussianSplatting'], isTrue);
 
     final views =
         (decoded['bufferViews'] as List).cast<Map<String, dynamic>>();

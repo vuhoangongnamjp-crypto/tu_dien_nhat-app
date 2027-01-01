@@ -1,17 +1,42 @@
 {
-  "name":"Nhật Ngữ MINAMI – Từ điển Nhật Việt",
-  "short_name":"MINAMI",
-  "start_url":"/",
-  "display":"standalone",
-  "background_color":"#FAF8F6",
-  "theme_color":"#963D43",
-  "description":"Từ điển Nhật – Việt N5–N1, tra Kanji, Kana, Romaji và luyện thi JLPT.",
-  "orientation":"portrait-primary",
-  "prefer_related_applications":false,
-  "icons":[
-    {"src":"icons/Icon-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"icons/Icon-512.png","sizes":"512x512","type":"image/png"},
-    {"src":"icons/Icon-maskable-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},
-    {"src":"icons/Icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  "name": "Nhật Ngữ MINAMI – Từ điển Nhật Việt",
+  "short_name": "MINAMI",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F6",
+  "theme_color": "#963D43",
+  "description": "Học tiếng Nhật, tiếng Trung cho người Việt tại Nhật: từ điển Nhật–Việt, JLPT, BJT, HSK, thi thử bằng lái và cẩm nang đời sống.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "lang": "vi",
+  "scope": "/",
+  "categories": [
+    "education",
+    "productivity"
   ]
 }

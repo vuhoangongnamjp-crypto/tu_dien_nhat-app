@@ -1578,21 +1578,48 @@ class _MinamiKagoshimaRoleplayScreenState
     );
   }
 
+  void _updateJoystick(Offset localPosition) {
+    const center = 64.0;
+    const travel = 40.0;
+    const deadZone = 0.12;
+    var dx = localPosition.dx - center;
+    var dy = localPosition.dy - center;
+    final distance = math.sqrt(dx * dx + dy * dy);
+    final clampedDistance = distance.clamp(0.0, travel);
+    if (distance > travel && distance > 0) {
+      final scale = travel / distance;
+      dx *= scale;
+      dy *= scale;
+    }
+    var strength = clampedDistance / travel;
+    if (strength <= deadZone) {
+      dx = 0;
+      dy = 0;
+      strength = 0;
+    } else {
+      strength = (strength - deadZone) / (1 - deadZone);
+    }
+    final length = math.sqrt(dx * dx + dy * dy);
+    final directionScale = length > 0 ? strength / (length / travel) : 0.0;
+    _ensureTicker();
+    setState(() {
+      _joyInput = length > 0
+          ? Vec(dx / travel * directionScale, dy / travel * directionScale)
+          : const Vec(0, 0);
+    });
+  }
+
   Widget _joystick() {
     return GestureDetector(
       key: const Key('kagoshima-joystick'),
-      onPanUpdate: (d) {
-        const radius = 52.0;
-        var v = Vec(d.localPosition.dx - radius, d.localPosition.dy - radius);
-        if (v.length > radius) v = v.normalized.scale(radius);
-        _ensureTicker();
-        setState(() => _joyInput = Vec(v.x / radius, v.y / radius));
-      },
+      behavior: HitTestBehavior.opaque,
+      onPanStart: (d) => _updateJoystick(d.localPosition),
+      onPanUpdate: (d) => _updateJoystick(d.localPosition),
       onPanEnd: (_) => setState(() => _joyInput = const Vec(0, 0)),
       onPanCancel: () => setState(() => _joyInput = const Vec(0, 0)),
       child: Container(
-        width: 104,
-        height: 104,
+        width: 128,
+        height: 128,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: Colors.black.withValues(alpha: 0.22),
@@ -1600,10 +1627,10 @@ class _MinamiKagoshimaRoleplayScreenState
         ),
         child: Center(
           child: Transform.translate(
-            offset: Offset(_joyInput.x * 30, _joyInput.y * 30),
+            offset: Offset(_joyInput.x * 40, _joyInput.y * 40),
             child: Container(
-              width: 46,
-              height: 46,
+              width: 48,
+              height: 48,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.white,

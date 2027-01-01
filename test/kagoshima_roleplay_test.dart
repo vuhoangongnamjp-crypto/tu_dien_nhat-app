@@ -337,12 +337,12 @@ void main() {
 
   group('walkable world', () {
     WorldEngine engine() => WorldEngine(
-      scenes: {
-        'street': buildStreetScene(),
-        for (final l in kagoshimaLocations)
-          l.id: buildInteriorScene(l.id, l.nameVi),
-      },
-    );
+          scenes: {
+            'street': buildStreetScene(),
+            for (final l in kagoshimaLocations)
+              l.id: buildInteriorScene(l.id, l.nameVi),
+          },
+        );
 
     test('player walks smoothly and facing flips', () {
       final e = engine();
@@ -448,8 +448,28 @@ void main() {
         door = e.update(1 / 60, const Vec(0, -1));
       }
       expect(e.player.sceneId, 'dz-tenmangu');
-      e.teleport('dz-tenmangu', const Vec(450, 300));
+      e.teleport('dz-tenmangu', const Vec(1620, 470));
       expect(e.nearbyNpc(), isNotNull);
+    });
+
+    test('Tenmangu photo approach: torii to hall zones, Mei at hall', () {
+      expect(
+        tenmanguZones.map((z) => z.id),
+        ['torii', 'bridge', 'pond', 'approach', 'hall', 'temizuya'],
+      );
+      final scene = buildInteriorScene(
+        'dz-tenmangu',
+        'Đền Dazaifu Tenmangu',
+        returnSceneId: 'dazaifu-street',
+        returnSpawn: dazaifuDoorSpawn('dz-tenmangu'),
+      );
+      expect(scene.width, tenmanguSceneWidth);
+      expect(scene.npcs.single.position.x, 1620);
+      expect(scene.doors.single.zone.left, lessThan(100));
+      // Walkable path band stays clear of obstacles.
+      for (final o in scene.obstacles) {
+        expect(o.bottom, lessThanOrEqualTo(430));
+      }
     });
 
     test('third-person camera anchors player lower-centre', () {

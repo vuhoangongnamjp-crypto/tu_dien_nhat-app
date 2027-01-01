@@ -74,6 +74,10 @@ class _MinamiKagoshimaRoleplayScreenState
   /// Adjustable third-person camera zoom (buttons in scene corner).
   double _cameraZoom = 0.92;
 
+  /// First-person toggle: hides the player figure and pushes the camera
+  /// in, like standing there yourself (nice inside Tenmangu/combini).
+  bool _firstPerson = false;
+
   /// Ambient street-life clock; repaints only the world painter.
   final ValueNotifier<double> _ambient = ValueNotifier(0);
   int _ambientFramesLeft = 0;
@@ -130,17 +134,13 @@ class _MinamiKagoshimaRoleplayScreenState
   Vec get _input {
     var x = _joyInput.x, y = _joyInput.y;
     if (_keys.contains(LogicalKeyboardKey.arrowLeft) ||
-        _keys.contains(LogicalKeyboardKey.keyA))
-      x -= 1;
+        _keys.contains(LogicalKeyboardKey.keyA)) x -= 1;
     if (_keys.contains(LogicalKeyboardKey.arrowRight) ||
-        _keys.contains(LogicalKeyboardKey.keyD))
-      x += 1;
+        _keys.contains(LogicalKeyboardKey.keyD)) x += 1;
     if (_keys.contains(LogicalKeyboardKey.arrowUp) ||
-        _keys.contains(LogicalKeyboardKey.keyW))
-      y -= 1;
+        _keys.contains(LogicalKeyboardKey.keyW)) y -= 1;
     if (_keys.contains(LogicalKeyboardKey.arrowDown) ||
-        _keys.contains(LogicalKeyboardKey.keyS))
-      y += 1;
+        _keys.contains(LogicalKeyboardKey.keyS)) y += 1;
     return Vec(x, y);
   }
 
@@ -164,8 +164,8 @@ class _MinamiKagoshimaRoleplayScreenState
       _sceneToast = _world.scene.isInterior
           ? 'Bạn đã vào ${_world.scene.nameVi}. Đi lại gần nhân vật để nói chuyện.'
           : (_world.scene.id == 'dazaifu-street'
-                ? 'Bạn đã ra đường hàng cây anh đào Dazaifu.'
-                : 'Bạn đã ra phố Kagoshima.');
+              ? 'Bạn đã ra đường hàng cây anh đào Dazaifu.'
+              : 'Bạn đã ra phố Kagoshima.');
     }
     if (door != null ||
         before.distanceTo(_world.player.position) > 0.01 ||
@@ -321,7 +321,8 @@ class _MinamiKagoshimaRoleplayScreenState
     if (character == null || _questFinished || _lastChoice != null) return;
     if (!widget.micEnabled) {
       setState(
-        () => _micMessage = 'Mic chưa dùng được ở đây. Nếu bạn mở từ Facebook, hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
+        () => _micMessage =
+            'Mic chưa dùng được ở đây. Nếu bạn mở từ Facebook, hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
       );
       return;
     }
@@ -332,30 +333,30 @@ class _MinamiKagoshimaRoleplayScreenState
     }
     bool available = false;
     try {
-      available = await _speech
-          .initialize(
-            onStatus: (status) {
-              if ((status == 'done' || status == 'notListening') && mounted) {
-                setState(() => _listening = false);
-              }
-            },
-            onError: (_) {
-              if (mounted) {
-                setState(() {
-                  _listening = false;
-                  _micMessage = 'Không nghe được mic. Hãy mở bằng Safari/Chrome và cho phép dùng micro, hoặc chạm chọn câu trả lời.';
-                });
-              }
-            },
-          )
-          .timeout(const Duration(seconds: 10), onTimeout: () => false);
+      available = await _speech.initialize(
+        onStatus: (status) {
+          if ((status == 'done' || status == 'notListening') && mounted) {
+            setState(() => _listening = false);
+          }
+        },
+        onError: (_) {
+          if (mounted) {
+            setState(() {
+              _listening = false;
+              _micMessage =
+                  'Không nghe được mic. Hãy mở bằng Safari/Chrome và cho phép dùng micro, hoặc chạm chọn câu trả lời.';
+            });
+          }
+        },
+      ).timeout(const Duration(seconds: 10), onTimeout: () => false);
     } catch (_) {
       available = false;
     }
     if (!mounted) return;
     if (!available) {
       setState(
-        () => _micMessage = 'Trình duyệt này chưa cấp mic (Facebook trong điện thoại thường chặn mic). Hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
+        () => _micMessage =
+            'Trình duyệt này chưa cấp mic (Facebook trong điện thoại thường chặn mic). Hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
       );
       return;
     }
@@ -386,7 +387,7 @@ class _MinamiKagoshimaRoleplayScreenState
                 setState(
                   () => _micMessage =
                       'Nghe được cụm lịch sự “${match.heard}” — tốt lắm, tính là tiến bộ! '
-                      'Lần sau nói cả câu mẫu “${step.choices[match.index].ja}” nhé.',
+                          'Lần sau nói cả câu mẫu “${step.choices[match.index].ja}” nhé.',
                 );
               }
               _choose(step.choices[match.index]);
@@ -399,9 +400,9 @@ class _MinamiKagoshimaRoleplayScreenState
               setState(
                 () => _micMessage =
                     'Máy nghe chưa rõ${alts.isEmpty ? '' : ': “$alts”'} — câu này nghe không liên quan tới ngữ cảnh, '
-                    'có thể mic nghe nhầm, không tính là trả lời sai đâu. '
-                    'Bạn nói lại chậm hơn, gần mic, nơi yên tĩnh (Safari/Chrome nghe rõ nhất), '
-                    'xem gợi ý câu mẫu “${_suggestedChoice.ja}” bên trên hoặc chạm chọn câu trả lời.',
+                        'có thể mic nghe nhầm, không tính là trả lời sai đâu. '
+                        'Bạn nói lại chậm hơn, gần mic, nơi yên tĩnh (Safari/Chrome nghe rõ nhất), '
+                        'xem gợi ý câu mẫu “${_suggestedChoice.ja}” bên trên hoặc chạm chọn câu trả lời.',
               );
             }
           }
@@ -419,7 +420,8 @@ class _MinamiKagoshimaRoleplayScreenState
       if (mounted) {
         setState(() {
           _listening = false;
-          _micMessage = 'Không mở được mic. Hãy thử Safari/Chrome hoặc chạm chọn câu trả lời.';
+          _micMessage =
+              'Không mở được mic. Hãy thử Safari/Chrome hoặc chạm chọn câu trả lời.';
         });
       }
     }
@@ -430,7 +432,8 @@ class _MinamiKagoshimaRoleplayScreenState
   Future<void> _copyGameLink() async {
     await Clipboard.setData(
       const ClipboardData(
-        text: 'https://tudien.nhatnguminami.online?utm_source=facebook&utm_medium=share&utm_campaign=game-nhap-vai',
+        text:
+            'https://tudien.nhatnguminami.online?utm_source=facebook&utm_medium=share&utm_campaign=game-nhap-vai',
       ),
     );
     if (!mounted) return;
@@ -516,9 +519,8 @@ class _MinamiKagoshimaRoleplayScreenState
                         style: const TextStyle(fontSize: 13),
                       ),
                       selected: _cityId == city.id,
-                      onSelected: city.unlocked
-                          ? (_) => _switchCity(city.id)
-                          : null,
+                      onSelected:
+                          city.unlocked ? (_) => _switchCity(city.id) : null,
                     ),
                   ),
               ],
@@ -566,15 +568,15 @@ class _MinamiKagoshimaRoleplayScreenState
             // Fullscreen-ish: tall in portrait, wide in landscape.
             aspectRatio:
                 MediaQuery.orientationOf(context) == Orientation.landscape
-                ? 1.9
-                : 0.85,
+                    ? 1.9
+                    : 0.85,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final viewW = constraints.maxWidth;
                 final viewH = constraints.maxHeight;
                 // Zoomed-in third-person view behind the character,
                 // adjustable with the +/- camera buttons.
-                final scale = _cameraZoom;
+                final scale = _cameraZoom * (_firstPerson ? 1.28 : 1);
                 final cam = thirdPersonCameraOffset(
                   player: _world.player.position,
                   sceneWidth: scene.width,
@@ -611,18 +613,26 @@ class _MinamiKagoshimaRoleplayScreenState
                     child: Stack(
                       children: [
                         // Real photo background, fully visible.
-                        if (!scene.isInterior || scene.id == 'dz-tenmangu')
+                        if (scene.id == 'dz-tenmangu')
+                          // Tenmangu approach: Nam's real video frames
+                          // anchored to world zones with layered parallax
+                          // (far layer drifts slower than the path).
+                          ..._tenmanguPhotoLayers(
+                            cam: cam,
+                            scale: scale,
+                            viewW: viewW,
+                            viewH: viewH,
+                          )
+                        else if (!scene.isInterior)
                           Positioned.fill(
                             child: Transform.translate(
                               offset: parallax,
                               child: Transform.scale(
                                 scale: 1.12,
                                 child: _PhotoImage(
-                                  asset: scene.id == 'dz-tenmangu'
-                                      ? _locationPhotos['dz-tenmangu']!
-                                      : (_cityId == 'dazaifu'
-                                            ? _locationPhotos['dz-gate']!
-                                            : _locationPhotos['station']!),
+                                  asset: _cityId == 'dazaifu'
+                                      ? _locationPhotos['dz-gate']!
+                                      : _locationPhotos['station']!,
                                   height: viewH,
                                 ),
                               ),
@@ -640,8 +650,7 @@ class _MinamiKagoshimaRoleplayScreenState
                                   : streetBuildings,
                               petalPhase: _world.player.walkPhase,
                               ambient: _ambient,
-                              photoBackground:
-                                  !scene.isInterior ||
+                              photoBackground: !scene.isInterior ||
                                   scene.id == 'dz-tenmangu',
                               completed: {
                                 for (final c in _characters)
@@ -656,8 +665,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           ValueListenableBuilder<double>(
                             valueListenable: _ambient,
                             builder: (context, t, _) {
-                              final near =
-                                  n.position.distanceTo(
+                              final near = n.position.distanceTo(
                                     _world.player.position,
                                   ) <=
                                   170;
@@ -712,62 +720,63 @@ class _MinamiKagoshimaRoleplayScreenState
                               );
                             },
                           ),
-                        // Player
+                        // Player (hidden in first-person view)
                         // Large back-view player, camera behind/above.
-                        Positioned(
-                          left:
-                              toScreen(_world.player.position).dx -
-                              46 *
-                                  depthScale(
-                                    _world.player.position.y,
-                                    scene.height,
-                                  ),
-                          top:
-                              toScreen(_world.player.position).dy -
-                              140 *
-                                  depthScale(
-                                    _world.player.position.y,
-                                    scene.height,
-                                  ),
-                          child: Builder(
-                            builder: (context) {
-                              final p = _world.player.position;
-                              final sh = sunShadow(
-                                p.y,
-                                scene.height,
-                                seconds: _ambient.value,
-                              );
-                              final nearNpc = _world.nearbyNpc(range: 220);
-                              return _personFigure(
-                                face: '',
-                                label: 'Bạn',
-                                shirt: const Color(0xFFE8E2D8),
-                                walkPhase: _world.player.walkPhase,
-                                moving: _world.player.moving,
-                                facing: _world.player.facing,
-                                backView: true,
-                                sizeScale: depthScale(p.y, scene.height) * 1.35,
-                                // Head turns toward the NPC being approached;
-                                // a small bow at the counter after answering.
-                                headTurn: nearNpc == null
-                                    ? _world.player.facing * 0.35
-                                    : headTurnToward(p, nearNpc.position),
-                                bowDepth: _active != null && _lastChoice != null
-                                    ? 0.45
-                                    : (_world.nearbyDoor() != null &&
-                                              !_world.player.moving
-                                          ? 0.18
-                                          : 0),
-                                idleBob: _world.player.moving
-                                    ? 0
-                                    : math.sin(_ambient.value * 1.9) * 0.8,
-                                shadowOffsetX: sh.offsetX,
-                                shadowLength: sh.length,
-                                shadowAlpha: sh.alpha,
-                              );
-                            },
+                        if (!_firstPerson)
+                          Positioned(
+                            left: toScreen(_world.player.position).dx -
+                                46 *
+                                    depthScale(
+                                      _world.player.position.y,
+                                      scene.height,
+                                    ),
+                            top: toScreen(_world.player.position).dy -
+                                140 *
+                                    depthScale(
+                                      _world.player.position.y,
+                                      scene.height,
+                                    ),
+                            child: Builder(
+                              builder: (context) {
+                                final p = _world.player.position;
+                                final sh = sunShadow(
+                                  p.y,
+                                  scene.height,
+                                  seconds: _ambient.value,
+                                );
+                                final nearNpc = _world.nearbyNpc(range: 220);
+                                return _personFigure(
+                                  face: '',
+                                  label: 'Bạn',
+                                  shirt: const Color(0xFFE8E2D8),
+                                  walkPhase: _world.player.walkPhase,
+                                  moving: _world.player.moving,
+                                  facing: _world.player.facing,
+                                  backView: true,
+                                  sizeScale:
+                                      depthScale(p.y, scene.height) * 1.35,
+                                  // Head turns toward the NPC being approached;
+                                  // a small bow at the counter after answering.
+                                  headTurn: nearNpc == null
+                                      ? _world.player.facing * 0.35
+                                      : headTurnToward(p, nearNpc.position),
+                                  bowDepth:
+                                      _active != null && _lastChoice != null
+                                          ? 0.45
+                                          : (_world.nearbyDoor() != null &&
+                                                  !_world.player.moving
+                                              ? 0.18
+                                              : 0),
+                                  idleBob: _world.player.moving
+                                      ? 0
+                                      : math.sin(_ambient.value * 1.9) * 0.8,
+                                  shadowOffsetX: sh.offsetX,
+                                  shadowLength: sh.length,
+                                  shadowAlpha: sh.alpha,
+                                );
+                              },
+                            ),
                           ),
-                        ),
                         Positioned(left: 10, top: 10, child: _minimap(scene)),
                         Positioned(
                           right: 10,
@@ -792,8 +801,8 @@ class _MinamiKagoshimaRoleplayScreenState
                                 key: const Key('camera-zoom-in'),
                                 icon: Icons.add_rounded,
                                 onTap: () => setState(
-                                  () => _cameraZoom = (_cameraZoom + 0.14)
-                                      .clamp(0.62, 1.34),
+                                  () => _cameraZoom =
+                                      (_cameraZoom + 0.14).clamp(0.62, 1.34),
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -801,8 +810,18 @@ class _MinamiKagoshimaRoleplayScreenState
                                 key: const Key('camera-zoom-out'),
                                 icon: Icons.remove_rounded,
                                 onTap: () => setState(
-                                  () => _cameraZoom = (_cameraZoom - 0.14)
-                                      .clamp(0.62, 1.34),
+                                  () => _cameraZoom =
+                                      (_cameraZoom - 0.14).clamp(0.62, 1.34),
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              _cameraButton(
+                                key: const Key('camera-first-person'),
+                                icon: _firstPerson
+                                    ? Icons.person_rounded
+                                    : Icons.visibility_rounded,
+                                onTap: () => setState(
+                                  () => _firstPerson = !_firstPerson,
                                 ),
                               ),
                             ],
@@ -910,6 +929,81 @@ class _MinamiKagoshimaRoleplayScreenState
         ),
       ],
     );
+  }
+
+  /// Layered real-photo approach for Tenmangu: each zone frame sits at
+  /// its world x with a 0.82 parallax factor, the koi pond detail rides
+  /// faster in the foreground, and a soft ground gradient blends the
+  /// photo bottoms into the walkable path. Photo-parallax prototype
+  /// from Nam's video — not yet Gaussian Splatting.
+  List<Widget> _tenmanguPhotoLayers({
+    required Vec cam,
+    required double scale,
+    required double viewW,
+    required double viewH,
+  }) {
+    const zoneWidth = 460.0;
+    return [
+      const Positioned.fill(child: ColoredBox(color: Color(0xFFBFD9E8))),
+      for (final zone in tenmanguZones)
+        Positioned(
+          left: (zone.centerX - cam.x * 0.82) * scale - zoneWidth * scale / 2,
+          top: -viewH * 0.04,
+          width: zoneWidth * scale,
+          height: viewH * 1.04,
+          child: _PhotoImage(
+            asset: _locationPhotos['dz-tenmangu-${zone.id}']!,
+            height: viewH,
+            width: zoneWidth * scale,
+          ),
+        ),
+      // Koi foreground detail near the pond, faster parallax.
+      Positioned(
+        left: (940 - cam.x * 1.12) * scale - 95 * scale,
+        bottom: viewH * 0.05,
+        width: 190 * scale,
+        height: 110 * scale,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(14),
+          child: _PhotoImage(
+            asset: _locationPhotos['dz-tenmangu-koi']!,
+            height: 110 * scale,
+            width: 190 * scale,
+          ),
+        ),
+      ),
+      Positioned(
+        left: 0,
+        right: 0,
+        bottom: 0,
+        height: viewH * 0.3,
+        child: const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Colors.transparent, Color(0x8C5A4632)],
+            ),
+          ),
+        ),
+      ),
+      const Positioned(
+        left: 0,
+        right: 0,
+        bottom: 4,
+        child: Center(
+          child: Text(
+            'Ảnh/video: Nam · góc đền theo ảnh thật',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              shadows: [Shadow(color: Colors.black54, blurRadius: 4)],
+            ),
+          ),
+        ),
+      ),
+    ];
   }
 
   Widget _cameraButton({
@@ -1374,10 +1468,10 @@ class _MinamiKagoshimaRoleplayScreenState
                     side: BorderSide(
                       color: last == choice
                           ? (choice.points >= 10
-                                ? const Color(0xFF1E7A5A)
-                                : choice.points > 0
-                                ? const Color(0xFFB56B35)
-                                : const Color(0xFFB3261E))
+                              ? const Color(0xFF1E7A5A)
+                              : choice.points > 0
+                                  ? const Color(0xFFB56B35)
+                                  : const Color(0xFFB3261E))
                           : const Color(0xFFD8D2CC),
                       width: last == choice ? 2 : 1,
                     ),
@@ -1411,16 +1505,12 @@ class _MinamiKagoshimaRoleplayScreenState
                   color: last.points >= 10
                       ? const Color(0xFFE6F4EA)
                       : last.points > 0
-                      ? const Color(0xFFFFF4E0)
-                      : const Color(0xFFFCE8E6),
+                          ? const Color(0xFFFFF4E0)
+                          : const Color(0xFFFCE8E6),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  '${last.points >= 10
-                      ? '🎉'
-                      : last.points > 0
-                      ? '🙂'
-                      : '💡'} '
+                  '${last.points >= 10 ? '🎉' : last.points > 0 ? '🙂' : '💡'} '
                   '${_hintUsedThisStep && last.points > 0 ? 'Đã dùng gợi ý, điểm giảm nhẹ. ' : ''}${last.feedbackVi}',
                   style: const TextStyle(height: 1.4),
                 ),
@@ -1460,22 +1550,31 @@ const Map<String, String> _locationPhotos = {
   'dz-classroom': 'assets/images/dazaifu_university.jpg.b64',
   'dz-office': 'assets/images/dazaifu_gate.jpg.b64',
   'dz-tenmangu': 'assets/images/dazaifu_tenmangu.jpg.b64',
+  // Frames extracted from Nam's Tenmangu walk video (torii→hall).
+  'dz-tenmangu-torii': 'assets/images/dazaifu_tenmangu_torii.jpg.b64',
+  'dz-tenmangu-bridge': 'assets/images/dazaifu_tenmangu_bridge.jpg.b64',
+  'dz-tenmangu-pond': 'assets/images/dazaifu_tenmangu_pond.jpg.b64',
+  'dz-tenmangu-approach': 'assets/images/dazaifu_tenmangu_approach.jpg.b64',
+  'dz-tenmangu-hall': 'assets/images/dazaifu_tenmangu_hall.jpg.b64',
+  'dz-tenmangu-temizuya': 'assets/images/dazaifu_tenmangu_temizuya.jpg.b64',
+  'dz-tenmangu-koi': 'assets/images/dazaifu_tenmangu_koi.jpg.b64',
   'dz-tenmangu-lantern': 'assets/images/dazaifu_tenmangu_lantern.jpg.b64',
   'dz-umegae': 'assets/images/dazaifu_umegae.jpg.b64',
 };
 
 class _PhotoImage extends StatelessWidget {
-  const _PhotoImage({required this.asset, required this.height});
+  const _PhotoImage({required this.asset, required this.height, this.width});
 
   final String asset;
   final double height;
+  final double? width;
 
   static final Map<String, Future<Uint8List>> _cache = {};
 
   Future<Uint8List> _load() => _cache.putIfAbsent(asset, () async {
-    final encoded = await rootBundle.loadString(asset);
-    return base64Decode(encoded.trim());
-  });
+        final encoded = await rootBundle.loadString(asset);
+        return base64Decode(encoded.trim());
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -1488,7 +1587,7 @@ class _PhotoImage extends StatelessWidget {
         return Image.memory(
           snapshot.data!,
           height: height,
-          width: double.infinity,
+          width: width ?? double.infinity,
           fit: BoxFit.cover,
         );
       },
@@ -1538,8 +1637,7 @@ class _PersonPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final u = size.width / 68; // unit scale
     final swing = moving ? math.sin(walkPhase) : 0.0;
-    final bob =
-        (moving
+    final bob = (moving
             ? -2.4 * u * (0.5 + 0.5 * math.cos(walkPhase * 2))
             : idleBob * u) +
         bowDepth * 7 * u;
@@ -1811,11 +1909,11 @@ class _WorldPainter extends CustomPainter {
       scene.id.startsWith('dz-') || scene.id == 'dazaifu-street';
 
   Rect _r(WorldRect r) => Rect.fromLTWH(
-    (r.left - cam.x) * scale,
-    (r.top - cam.y) * scale,
-    r.width * scale,
-    r.height * scale,
-  );
+        (r.left - cam.x) * scale,
+        (r.top - cam.y) * scale,
+        r.width * scale,
+        r.height * scale,
+      );
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -2716,7 +2814,65 @@ class _WorldPainter extends CustomPainter {
     }
   }
 
+  /// Stone sandō path + zone labels over the real-photo layers, so the
+  /// walk torii→bridge→pond→hall reads as one continuous approach.
+  void _paintTenmanguApproach(Canvas canvas, Size size) {
+    // Paved path band the player walks on.
+    final path = _r(const WorldRect(0, 430, tenmanguSceneWidth, 170));
+    canvas.drawRect(
+      path,
+      Paint()..color = const Color(0xFFD8CDB8).withValues(alpha: 0.55),
+    );
+    final joint = Paint()
+      ..color = const Color(0xFF9A8B72).withValues(alpha: 0.5)
+      ..strokeWidth = 1.2;
+    for (var x = 0.0; x <= tenmanguSceneWidth; x += 90) {
+      canvas.drawLine(
+        Offset((x - cam.x) * scale, path.top),
+        Offset((x - cam.x) * scale, path.bottom),
+        joint,
+      );
+    }
+    // Red bridge rails hint at the bridge zone.
+    final rail = Paint()
+      ..color = const Color(0xFFC0392B).withValues(alpha: 0.85)
+      ..strokeWidth = 5 * scale
+      ..strokeCap = StrokeCap.round;
+    for (final y in [428.0, 596.0]) {
+      canvas.drawLine(
+        Offset((430 - cam.x) * scale, (y - cam.y) * scale),
+        Offset((770 - cam.x) * scale, (y - cam.y) * scale),
+        rail,
+      );
+    }
+    for (final zone in tenmanguZones) {
+      _labelPill(
+        canvas,
+        '${zone.labelJa} ${zone.labelVi}',
+        Offset((zone.centerX - cam.x) * scale, (402 - cam.y) * scale),
+      );
+    }
+    // Exit back to the sakura road at the torii end.
+    final exit = _r(const WorldRect(40, 536, 140, 56));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(exit, const Radius.circular(10)),
+      Paint()..color = const Color(0xFFFFF3D6).withValues(alpha: 0.92),
+    );
+    _text(
+      canvas,
+      '出口 Ra đường cây',
+      exit.center,
+      13,
+      const Color(0xFF7A4A21),
+      bold: true,
+    );
+  }
+
   void _paintInterior(Canvas canvas, Size size) {
+    if (scene.id == 'dz-tenmangu') {
+      _paintTenmanguApproach(canvas, size);
+      return;
+    }
     if (photoBackground) {
       canvas.drawRect(
         Offset.zero & size,
@@ -2730,8 +2886,8 @@ class _WorldPainter extends CustomPainter {
     }
     // Floor tiles
     final tile = Paint()
-      ..color = const Color(0xFFE2D5BE)
-          .withValues(alpha: photoBackground ? 0.35 : 1)
+      ..color =
+          const Color(0xFFE2D5BE).withValues(alpha: photoBackground ? 0.35 : 1)
       ..strokeWidth = 1;
     for (var x = 0.0; x <= scene.width; x += 75) {
       canvas.drawLine(
@@ -2790,9 +2946,8 @@ class _WorldPainter extends CustomPainter {
       canvas.drawRRect(
         RRect.fromRectAndRadius(r, const Radius.circular(8)),
         Paint()
-          ..color = isCounter
-              ? const Color(0xFF6B4F35)
-              : const Color(0xFF2E7D6B),
+          ..color =
+              isCounter ? const Color(0xFF6B4F35) : const Color(0xFF2E7D6B),
       );
       // Goods on shelves / counter items
       final goods = [

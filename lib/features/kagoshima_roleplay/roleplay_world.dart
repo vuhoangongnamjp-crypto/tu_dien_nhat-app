@@ -127,6 +127,23 @@ Vec dazaifuDoorSpawn(String locationId) {
   return Vec(b.center.x, b.bottom + 70);
 }
 
+/// Photo-approach zones inside Dazaifu Tenmangu, west to east along the
+/// sandō: torii → red bridge → pond → approach → main hall → temizuya.
+/// Centres are world x coordinates; the screen anchors Nam's real video
+/// frames to them with layered parallax (photo prototype, not yet a
+/// Gaussian-splat reconstruction).
+const List<({String id, double centerX, String labelJa, String labelVi})>
+    tenmanguZones = [
+  (id: 'torii', centerX: 260, labelJa: '鳥居', labelVi: 'Cổng torii'),
+  (id: 'bridge', centerX: 600, labelJa: '太鼓橋', labelVi: 'Cầu đỏ'),
+  (id: 'pond', centerX: 940, labelJa: '心字池', labelVi: 'Hồ phun nước'),
+  (id: 'approach', centerX: 1280, labelJa: '参道', labelVi: 'Đường vào đền'),
+  (id: 'hall', centerX: 1620, labelJa: '楼門・本殿', labelVi: 'Chính điện'),
+  (id: 'temizuya', centerX: 1960, labelJa: '手水舎', labelVi: 'Chỗ rửa tay'),
+];
+
+const double tenmanguSceneWidth = 2220;
+
 WorldScene buildDazaifuStreetScene() {
   return WorldScene(
     id: 'dazaifu-street',
@@ -144,8 +161,11 @@ WorldScene buildDazaifuStreetScene() {
             52,
           ),
           toSceneId: entry.key,
-          spawn: const Vec(450, 520),
-          labelVi: 'Vào trong',
+          // Tenmangu starts at the torii, west end of the approach.
+          spawn: entry.key == 'dz-tenmangu'
+              ? const Vec(150, 490)
+              : const Vec(450, 520),
+          labelVi: entry.key == 'dz-tenmangu' ? 'Qua cổng torii' : 'Vào trong',
         ),
     ],
     npcs: const [],
@@ -186,77 +206,106 @@ WorldScene buildInteriorScene(
   String returnSceneId = 'street',
   Vec? returnSpawn,
 }) {
+  if (locationId == 'dz-tenmangu') {
+    // Wide shrine approach walked west→east; Mei waits by the main hall.
+    return WorldScene(
+      id: locationId,
+      nameVi: nameVi,
+      width: tenmanguSceneWidth,
+      height: 600,
+      isInterior: true,
+      obstacles: const [
+        WorldRect(180, 300, 46, 90), // torii pillar / lantern 石灯籠
+        WorldRect(760, 330, 300, 60), // pond edge 心字池
+        WorldRect(1120, 300, 46, 90), // stone lantern
+        WorldRect(1460, 250, 320, 60), // main hall steps 本殿
+        WorldRect(1810, 330, 200, 55), // omamori counter お守り
+        WorldRect(2050, 300, 120, 70), // temizuya basin 手水舎
+      ],
+      doors: [
+        Door(
+          zone: const WorldRect(40, 536, 140, 56),
+          toSceneId: returnSceneId,
+          spawn: returnSpawn ?? dazaifuDoorSpawn(locationId),
+          labelVi: 'Ra đường cây',
+        ),
+      ],
+      npcs: const [
+        SceneNpc(characterId: 'dz-tenmangu', position: Vec(1620, 380))
+      ],
+    );
+  }
   final obstacles = switch (locationId) {
     'combini' => const [
-      WorldRect(90, 150, 300, 46), // shelf row
-      WorldRect(90, 270, 300, 46),
-      WorldRect(90, 390, 300, 46),
-      WorldRect(520, 120, 300, 70), // counter
-      WorldRect(700, 300, 120, 46), // drink fridge
-    ],
+        WorldRect(90, 150, 300, 46), // shelf row
+        WorldRect(90, 270, 300, 46),
+        WorldRect(90, 390, 300, 46),
+        WorldRect(520, 120, 300, 70), // counter
+        WorldRect(700, 300, 120, 46), // drink fridge
+      ],
     'ramen' => const [
-      WorldRect(180, 130, 540, 64), // counter
-      WorldRect(140, 330, 120, 80),
-      WorldRect(640, 330, 120, 80),
-    ],
+        WorldRect(180, 130, 540, 64), // counter
+        WorldRect(140, 330, 120, 80),
+        WorldRect(640, 330, 120, 80),
+      ],
     'station' => const [
-      WorldRect(120, 210, 660, 40), // ticket gates
-      WorldRect(620, 90, 200, 64), // ticket counter
-    ],
+        WorldRect(120, 210, 660, 40), // ticket gates
+        WorldRect(620, 90, 200, 64), // ticket counter
+      ],
     'shiyakusho' || 'dz-office' => const [
-      WorldRect(200, 150, 500, 64), // service desk
-      WorldRect(140, 360, 110, 60),
-      WorldRect(650, 360, 110, 60),
-    ],
+        WorldRect(200, 150, 500, 64), // service desk
+        WorldRect(140, 360, 110, 60),
+        WorldRect(650, 360, 110, 60),
+      ],
     'dz-classroom' => const [
-      WorldRect(180, 110, 540, 56), // blackboard / teacher desk
-      WorldRect(140, 300, 130, 70), // student desks
-      WorldRect(385, 300, 130, 70),
-      WorldRect(630, 300, 130, 70),
-      WorldRect(260, 440, 130, 70),
-      WorldRect(510, 440, 130, 70),
-    ],
+        WorldRect(180, 110, 540, 56), // blackboard / teacher desk
+        WorldRect(140, 300, 130, 70), // student desks
+        WorldRect(385, 300, 130, 70),
+        WorldRect(630, 300, 130, 70),
+        WorldRect(260, 440, 130, 70),
+        WorldRect(510, 440, 130, 70),
+      ],
     'dz-library' => const [
-      WorldRect(90, 150, 300, 46), // bookshelves
-      WorldRect(90, 270, 300, 46),
-      WorldRect(520, 120, 300, 70), // counter
-      WorldRect(600, 330, 160, 80), // canteen table
-    ],
+        WorldRect(90, 150, 300, 46), // bookshelves
+        WorldRect(90, 270, 300, 46),
+        WorldRect(520, 120, 300, 70), // counter
+        WorldRect(600, 330, 160, 80), // canteen table
+      ],
     'postoffice' => const [
-      WorldRect(200, 150, 500, 64), // parcel counter 荷物窓口
-      WorldRect(90, 300, 260, 46), // parcel shelves
-      WorldRect(90, 420, 260, 46),
-      WorldRect(600, 330, 180, 60), // writing desk 伝票
-    ],
+        WorldRect(200, 150, 500, 64), // parcel counter 荷物窓口
+        WorldRect(90, 300, 260, 46), // parcel shelves
+        WorldRect(90, 420, 260, 46),
+        WorldRect(600, 330, 180, 60), // writing desk 伝票
+      ],
     'supermarket' => const [
-      WorldRect(80, 140, 320, 44), // vegetable aisle 野菜
-      WorldRect(80, 260, 320, 44), // meat aisle 肉
-      WorldRect(80, 380, 320, 44), // fish / food aisle 魚
-      WorldRect(540, 120, 280, 64), // checkout レジ
-      WorldRect(580, 320, 200, 70), // basket stack
-    ],
+        WorldRect(80, 140, 320, 44), // vegetable aisle 野菜
+        WorldRect(80, 260, 320, 44), // meat aisle 肉
+        WorldRect(80, 380, 320, 44), // fish / food aisle 魚
+        WorldRect(540, 120, 280, 64), // checkout レジ
+        WorldRect(580, 320, 200, 70), // basket stack
+      ],
     'vending' => const [
-      WorldRect(300, 90, 300, 90), // vending machines 自動販売機
-      WorldRect(120, 340, 180, 56), // bench
-      WorldRect(600, 340, 180, 56), // bicycle parking
-    ],
+        WorldRect(300, 90, 300, 90), // vending machines 自動販売機
+        WorldRect(120, 340, 180, 56), // bench
+        WorldRect(600, 340, 180, 56), // bicycle parking
+      ],
     'dz-tenmangu' => const [
-      WorldRect(250, 80, 400, 70), // main hall 本殿
-      WorldRect(120, 220, 50, 90), // stone lantern 石灯籠
-      WorldRect(730, 220, 50, 90),
-      WorldRect(110, 380, 220, 55), // omamori counter
-      WorldRect(570, 380, 220, 55), // umegae mochi stall
-    ],
+        WorldRect(250, 80, 400, 70), // main hall 本殿
+        WorldRect(120, 220, 50, 90), // stone lantern 石灯籠
+        WorldRect(730, 220, 50, 90),
+        WorldRect(110, 380, 220, 55), // omamori counter
+        WorldRect(570, 380, 220, 55), // umegae mochi stall
+      ],
     'dz-gate' || 'dz-stairs' => const [
-      WorldRect(110, 180, 200, 60),
-      WorldRect(590, 180, 200, 60),
-      WorldRect(340, 360, 220, 60),
-    ],
+        WorldRect(110, 180, 200, 60),
+        WorldRect(590, 180, 200, 60),
+        WorldRect(340, 360, 220, 60),
+      ],
     _ => const [
-      WorldRect(110, 160, 220, 60),
-      WorldRect(570, 160, 220, 60),
-      WorldRect(340, 330, 220, 60),
-    ],
+        WorldRect(110, 160, 220, 60),
+        WorldRect(570, 160, 220, 60),
+        WorldRect(340, 330, 220, 60),
+      ],
   };
   final npcPos = switch (locationId) {
     'combini' => const Vec(670, 96),
@@ -538,10 +587,10 @@ class PlayerState {
 
 class WorldEngine {
   WorldEngine({required this.scenes})
-    : player = PlayerState(
-        sceneId: 'street',
-        position: streetDoorSpawn('tenmonkan'),
-      );
+      : player = PlayerState(
+          sceneId: 'street',
+          position: streetDoorSpawn('tenmonkan'),
+        );
 
   final Map<String, WorldScene> scenes;
   final PlayerState player;

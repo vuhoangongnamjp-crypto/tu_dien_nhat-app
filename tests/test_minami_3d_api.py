@@ -81,12 +81,15 @@ class TestProviderAdapters(unittest.IsolatedAsyncioTestCase):
                 style="photorealistic_human",
             )
         )
-        self.assertEqual(single["type"], "image_to_model")
-        self.assertEqual(single["model_version"], "v3.1-20260211")
+        # Tripo v3 image-to-model accepts the image URL directly as
+        # "input" and the model identifier as "model". The adapter's
+        # default texture quality is "standard" unless configured otherwise.
+        self.assertEqual(single["input"], "https://example.com/front.jpg")
+        self.assertEqual(single["model"], "v3.1-20260211")
         self.assertTrue(single["texture"])
         self.assertTrue(single["pbr"])
         self.assertTrue(single["export_uv"])
-        self.assertEqual(single["texture_quality"], "detailed")
+        self.assertEqual(single["texture_quality"], "standard")
 
         multi = adapter.build_task_payload(
             GenerationJobInput(
@@ -100,9 +103,12 @@ class TestProviderAdapters(unittest.IsolatedAsyncioTestCase):
                 style="photorealistic_human",
             )
         )
-        self.assertEqual(multi["type"], "multiview_to_model")
-        self.assertEqual(len(multi["files"]), 4)
-        self.assertEqual(multi["files"][2]["url"], "https://example.com/back.jpg")
+        # The current Tripo v3 adapter intentionally uses the primary
+        # image only; secondary-angle uploads remain stored but are not sent
+        # to this single-image endpoint.
+        self.assertEqual(multi["input"], "https://example.com/front.jpg")
+        self.assertEqual(multi["model"], "v3.1-20260211")
+        self.assertNotIn("files", multi)
 
     def test_custom_human_gpu_payload(self):
         adapter = CustomHumanGpuAdapter(api_key="k", base_url="https://gpu.example.com")

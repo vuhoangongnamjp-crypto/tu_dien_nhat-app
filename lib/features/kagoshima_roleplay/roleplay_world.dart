@@ -180,79 +180,83 @@ WorldScene buildStreetScene() {
 /// Interior layout per location. Combini is the fullest (shelves + counter);
 /// others share a themed room with counter/desk obstacles so every
 /// building is enterable and walkable.
-WorldScene buildInteriorScene(String locationId, String nameVi,
-    {String returnSceneId = 'street', Vec? returnSpawn}) {
+WorldScene buildInteriorScene(
+  String locationId,
+  String nameVi, {
+  String returnSceneId = 'street',
+  Vec? returnSpawn,
+}) {
   final obstacles = switch (locationId) {
     'combini' => const [
-        WorldRect(90, 150, 300, 46), // shelf row
-        WorldRect(90, 270, 300, 46),
-        WorldRect(90, 390, 300, 46),
-        WorldRect(520, 120, 300, 70), // counter
-        WorldRect(700, 300, 120, 46), // drink fridge
-      ],
+      WorldRect(90, 150, 300, 46), // shelf row
+      WorldRect(90, 270, 300, 46),
+      WorldRect(90, 390, 300, 46),
+      WorldRect(520, 120, 300, 70), // counter
+      WorldRect(700, 300, 120, 46), // drink fridge
+    ],
     'ramen' => const [
-        WorldRect(180, 130, 540, 64), // counter
-        WorldRect(140, 330, 120, 80),
-        WorldRect(640, 330, 120, 80),
-      ],
+      WorldRect(180, 130, 540, 64), // counter
+      WorldRect(140, 330, 120, 80),
+      WorldRect(640, 330, 120, 80),
+    ],
     'station' => const [
-        WorldRect(120, 210, 660, 40), // ticket gates
-        WorldRect(620, 90, 200, 64), // ticket counter
-      ],
+      WorldRect(120, 210, 660, 40), // ticket gates
+      WorldRect(620, 90, 200, 64), // ticket counter
+    ],
     'shiyakusho' || 'dz-office' => const [
-        WorldRect(200, 150, 500, 64), // service desk
-        WorldRect(140, 360, 110, 60),
-        WorldRect(650, 360, 110, 60),
-      ],
+      WorldRect(200, 150, 500, 64), // service desk
+      WorldRect(140, 360, 110, 60),
+      WorldRect(650, 360, 110, 60),
+    ],
     'dz-classroom' => const [
-        WorldRect(180, 110, 540, 56), // blackboard / teacher desk
-        WorldRect(140, 300, 130, 70), // student desks
-        WorldRect(385, 300, 130, 70),
-        WorldRect(630, 300, 130, 70),
-        WorldRect(260, 440, 130, 70),
-        WorldRect(510, 440, 130, 70),
-      ],
+      WorldRect(180, 110, 540, 56), // blackboard / teacher desk
+      WorldRect(140, 300, 130, 70), // student desks
+      WorldRect(385, 300, 130, 70),
+      WorldRect(630, 300, 130, 70),
+      WorldRect(260, 440, 130, 70),
+      WorldRect(510, 440, 130, 70),
+    ],
     'dz-library' => const [
-        WorldRect(90, 150, 300, 46), // bookshelves
-        WorldRect(90, 270, 300, 46),
-        WorldRect(520, 120, 300, 70), // counter
-        WorldRect(600, 330, 160, 80), // canteen table
-      ],
+      WorldRect(90, 150, 300, 46), // bookshelves
+      WorldRect(90, 270, 300, 46),
+      WorldRect(520, 120, 300, 70), // counter
+      WorldRect(600, 330, 160, 80), // canteen table
+    ],
     'postoffice' => const [
-        WorldRect(200, 150, 500, 64), // parcel counter 荷物窓口
-        WorldRect(90, 300, 260, 46), // parcel shelves
-        WorldRect(90, 420, 260, 46),
-        WorldRect(600, 330, 180, 60), // writing desk 伝票
-      ],
+      WorldRect(200, 150, 500, 64), // parcel counter 荷物窓口
+      WorldRect(90, 300, 260, 46), // parcel shelves
+      WorldRect(90, 420, 260, 46),
+      WorldRect(600, 330, 180, 60), // writing desk 伝票
+    ],
     'supermarket' => const [
-        WorldRect(80, 140, 320, 44), // vegetable aisle 野菜
-        WorldRect(80, 260, 320, 44), // meat aisle 肉
-        WorldRect(80, 380, 320, 44), // fish / food aisle 魚
-        WorldRect(540, 120, 280, 64), // checkout レジ
-        WorldRect(580, 320, 200, 70), // basket stack
-      ],
+      WorldRect(80, 140, 320, 44), // vegetable aisle 野菜
+      WorldRect(80, 260, 320, 44), // meat aisle 肉
+      WorldRect(80, 380, 320, 44), // fish / food aisle 魚
+      WorldRect(540, 120, 280, 64), // checkout レジ
+      WorldRect(580, 320, 200, 70), // basket stack
+    ],
     'vending' => const [
-        WorldRect(300, 90, 300, 90), // vending machines 自動販売機
-        WorldRect(120, 340, 180, 56), // bench
-        WorldRect(600, 340, 180, 56), // bicycle parking
-      ],
+      WorldRect(300, 90, 300, 90), // vending machines 自動販売機
+      WorldRect(120, 340, 180, 56), // bench
+      WorldRect(600, 340, 180, 56), // bicycle parking
+    ],
     'dz-tenmangu' => const [
-        WorldRect(250, 80, 400, 70), // main hall 本殿
-        WorldRect(120, 220, 50, 90), // stone lantern 石灯籠
-        WorldRect(730, 220, 50, 90),
-        WorldRect(110, 380, 220, 55), // omamori counter
-        WorldRect(570, 380, 220, 55), // umegae mochi stall
-      ],
+      WorldRect(250, 80, 400, 70), // main hall 本殿
+      WorldRect(120, 220, 50, 90), // stone lantern 石灯籠
+      WorldRect(730, 220, 50, 90),
+      WorldRect(110, 380, 220, 55), // omamori counter
+      WorldRect(570, 380, 220, 55), // umegae mochi stall
+    ],
     'dz-gate' || 'dz-stairs' => const [
-        WorldRect(110, 180, 200, 60),
-        WorldRect(590, 180, 200, 60),
-        WorldRect(340, 360, 220, 60),
-      ],
+      WorldRect(110, 180, 200, 60),
+      WorldRect(590, 180, 200, 60),
+      WorldRect(340, 360, 220, 60),
+    ],
     _ => const [
-        WorldRect(110, 160, 220, 60),
-        WorldRect(570, 160, 220, 60),
-        WorldRect(340, 330, 220, 60),
-      ],
+      WorldRect(110, 160, 220, 60),
+      WorldRect(570, 160, 220, 60),
+      WorldRect(340, 330, 220, 60),
+    ],
   };
   final npcPos = switch (locationId) {
     'combini' => const Vec(670, 96),
@@ -289,7 +293,7 @@ WorldScene buildInteriorScene(String locationId, String nameVi,
 /// Ambient street life: pedestrians on the sidewalk, a car on the road
 /// and a bicycle, all positioned deterministically from elapsed time so
 /// the street feels alive and can be unit-tested.
-enum AmbientKind { pedestrian, car, bicycle }
+enum AmbientKind { pedestrian, car, bicycle, train, bus, bird }
 
 class AmbientActor {
   const AmbientActor({
@@ -313,39 +317,202 @@ List<AmbientActor> ambientActorsAt(double seconds, double sceneWidth) {
   for (var i = 0; i < 5; i++) {
     final dir = i.isEven ? 1 : -1;
     final speed = 34.0 + i * 7;
-    actors.add(AmbientActor(
-      kind: AmbientKind.pedestrian,
-      position: Vec(
-        wrap(i * 520 + dir * seconds * speed),
-        i.isEven ? 452.0 + (i % 3) * 26 : 505.0,
+    actors.add(
+      AmbientActor(
+        kind: AmbientKind.pedestrian,
+        position: Vec(
+          wrap(i * 520 + dir * seconds * speed),
+          i.isEven ? 452.0 + (i % 3) * 26 : 505.0,
+        ),
+        facing: dir,
+        phase: seconds * 9 + i * 1.7,
+        colorValue: shirts[i],
       ),
-      facing: dir,
-      phase: seconds * 9 + i * 1.7,
-      colorValue: shirts[i],
-    ));
+    );
   }
-  actors.add(AmbientActor(
-    kind: AmbientKind.car,
-    position: Vec(wrap(seconds * 150 + 300), 640),
-    facing: 1,
-    phase: seconds,
-    colorValue: 0xFFD64545,
-  ));
-  actors.add(AmbientActor(
-    kind: AmbientKind.car,
-    position: Vec(wrap(sceneWidth - seconds * 120), 585),
-    facing: -1,
-    phase: seconds,
-    colorValue: 0xFF3D7EA6,
-  ));
-  actors.add(AmbientActor(
-    kind: AmbientKind.bicycle,
-    position: Vec(wrap(seconds * 78 + 900), 535),
-    facing: 1,
-    phase: seconds * 12,
-    colorValue: 0xFF2E7D6B,
-  ));
+  actors.add(
+    AmbientActor(
+      kind: AmbientKind.car,
+      position: Vec(wrap(seconds * 150 + 300), 640),
+      facing: 1,
+      phase: seconds,
+      colorValue: 0xFFD64545,
+    ),
+  );
+  actors.add(
+    AmbientActor(
+      kind: AmbientKind.car,
+      position: Vec(wrap(sceneWidth - seconds * 120), 585),
+      facing: -1,
+      phase: seconds,
+      colorValue: 0xFF3D7EA6,
+    ),
+  );
+  actors.add(
+    AmbientActor(
+      kind: AmbientKind.bicycle,
+      position: Vec(wrap(seconds * 78 + 900), 535),
+      facing: 1,
+      phase: seconds * 12,
+      colorValue: 0xFF2E7D6B,
+    ),
+  );
+  // A local train glides past the station rails, a city bus shares the
+  // road with cars, and birds cross the sky — the town keeps moving
+  // even while the player stands still.
+  actors.add(
+    AmbientActor(
+      kind: AmbientKind.train,
+      position: Vec(wrap(seconds * 210 + 1200), 528),
+      facing: 1,
+      phase: seconds,
+      colorValue: 0xFF2E7D6B,
+    ),
+  );
+  actors.add(
+    AmbientActor(
+      kind: AmbientKind.bus,
+      position: Vec(wrap(sceneWidth - seconds * 92 + 500), 648),
+      facing: -1,
+      phase: seconds,
+      colorValue: 0xFFF2C14E,
+    ),
+  );
+  for (var i = 0; i < 3; i++) {
+    actors.add(
+      AmbientActor(
+        kind: AmbientKind.bird,
+        position: Vec(
+          wrap(seconds * (46 + i * 9) + i * 640),
+          74.0 + i * 34 + math.sin(seconds * 1.6 + i * 2.1) * 9,
+        ),
+        facing: 1,
+        phase: seconds * 10 + i * 1.9,
+        colorValue: 0xFF37424D,
+      ),
+    );
+  }
   return actors;
+}
+
+/// What an NPC is doing right now. NPCs idle with breathing and head
+/// turns, stroll a few steps, wave when the player is near, and bow
+/// while talking — deterministic from time so it can be unit-tested.
+enum NpcGesture { idle, stroll, wave, bow }
+
+class NpcAnimation {
+  const NpcAnimation({
+    required this.gesture,
+    required this.headTurn,
+    required this.bob,
+    required this.armRaise,
+    required this.bowDepth,
+    required this.offsetX,
+    required this.walkPhase,
+  });
+
+  final NpcGesture gesture;
+
+  /// -1 looking left … 1 looking right.
+  final double headTurn;
+
+  /// Vertical breathing/idle bob in world units.
+  final double bob;
+
+  /// 0 arm down … 1 arm fully raised (wave).
+  final double armRaise;
+
+  /// 0 upright … 1 deep bow.
+  final double bowDepth;
+
+  /// Small stroll offset from the NPC's home position.
+  final double offsetX;
+  final double walkPhase;
+}
+
+NpcAnimation npcAnimationAt(
+  double seconds, {
+  double seed = 0,
+  bool playerNear = false,
+  bool talking = false,
+}) {
+  final t = seconds + seed * 3.7;
+  if (talking) {
+    // Bow at the start of the conversation, then nod while listening.
+    final bowCycle = (t % 6) / 6;
+    final bow = bowCycle < 0.18
+        ? math.sin(bowCycle / 0.18 * math.pi)
+        : 0.12 + 0.08 * math.sin(t * 2.2);
+    return NpcAnimation(
+      gesture: NpcGesture.bow,
+      headTurn: 0.25 * math.sin(t * 0.9),
+      bob: math.sin(t * 2.2) * 0.8,
+      armRaise: 0,
+      bowDepth: bow.clamp(0.0, 1.0),
+      offsetX: 0,
+      walkPhase: 0,
+    );
+  }
+  if (playerNear) {
+    return NpcAnimation(
+      gesture: NpcGesture.wave,
+      headTurn: 0.35 * math.sin(t * 1.4),
+      bob: math.sin(t * 3.1) * 1.1,
+      armRaise: 0.75 + 0.25 * math.sin(t * 7),
+      bowDepth: 0.08 + 0.05 * math.sin(t * 1.8),
+      offsetX: 0,
+      walkPhase: 0,
+    );
+  }
+  // Free time: stroll a short beat, then stand and look around.
+  final cycle = t % 14;
+  if (cycle < 5) {
+    final dir = (t ~/ 14).isEven ? 1 : -1;
+    final progress = cycle / 5;
+    return NpcAnimation(
+      gesture: NpcGesture.stroll,
+      headTurn: dir * 0.55,
+      bob: math.sin(t * 9) * 1.2,
+      armRaise: 0,
+      bowDepth: 0,
+      offsetX: dir * math.sin(progress * math.pi) * 26,
+      walkPhase: t * 9,
+    );
+  }
+  return NpcAnimation(
+    gesture: NpcGesture.idle,
+    headTurn: math.sin(t * 0.55) * 0.8,
+    bob: math.sin(t * 1.9) * 0.9,
+    armRaise: 0,
+    bowDepth: 0.03 + 0.02 * math.sin(t * 1.3),
+    offsetX: 0,
+    walkPhase: 0,
+  );
+}
+
+/// Head-turn amount (-1..1) for looking from [from] toward [to].
+double headTurnToward(Vec from, Vec to) {
+  final dx = to.x - from.x;
+  if (dx.abs() < 6) return 0;
+  return (dx / 140).clamp(-1.0, 1.0);
+}
+
+/// Sun shadow for a character/prop at [y]: shadows stretch away from a
+/// low afternoon sun and soften with depth. Returns (offsetX, length,
+/// alpha) in world units.
+({double offsetX, double length, double alpha}) sunShadow(
+  double y,
+  double sceneHeight, {
+  double seconds = 0,
+}) {
+  final depth = sceneHeight <= 0 ? 0.5 : (y / sceneHeight).clamp(0.0, 1.0);
+  // The sun drifts very slowly so shadows feel alive, not static decals.
+  final drift = math.sin(seconds * 0.05) * 3;
+  return (
+    offsetX: 14 + depth * 16 + drift,
+    length: 34 + depth * 30,
+    alpha: 0.34 - depth * 0.08,
+  );
 }
 
 class PlayerState {
@@ -371,10 +538,10 @@ class PlayerState {
 
 class WorldEngine {
   WorldEngine({required this.scenes})
-      : player = PlayerState(
-          sceneId: 'street',
-          position: streetDoorSpawn('tenmonkan'),
-        );
+    : player = PlayerState(
+        sceneId: 'street',
+        position: streetDoorSpawn('tenmonkan'),
+      );
 
   final Map<String, WorldScene> scenes;
   final PlayerState player;
@@ -525,7 +692,12 @@ double depthScale(double y, double sceneHeight) {
 
 /// Project a world point into minimap coordinates (0..width, 0..height).
 Vec minimapPoint(
-    Vec p, double sceneWidth, double sceneHeight, double width, double height) {
+  Vec p,
+  double sceneWidth,
+  double sceneHeight,
+  double width,
+  double height,
+) {
   return Vec(
     (p.x / sceneWidth).clamp(0.0, 1.0) * width,
     (p.y / sceneHeight).clamp(0.0, 1.0) * height,

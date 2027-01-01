@@ -28,8 +28,11 @@ import 'minami_section_navigation.dart';
 /// Tap choices always work (including the Facebook in-app browser);
 /// microphone replies need Safari/Chrome and degrade to guidance text.
 class MinamiKagoshimaRoleplayScreen extends StatefulWidget {
-  const MinamiKagoshimaRoleplayScreen(
-      {super.key, this.micEnabled = true, this.facebookWebview});
+  const MinamiKagoshimaRoleplayScreen({
+    super.key,
+    this.micEnabled = true,
+    this.facebookWebview,
+  });
 
   /// False forces the microphone-unavailable guidance (used in tests).
   final bool micEnabled;
@@ -81,19 +84,21 @@ class _MinamiKagoshimaRoleplayScreenState
       _cityId == 'dazaifu' ? dazaifuCharacters : kagoshimaCharacters;
   static const _allCharacters = [...kagoshimaCharacters, ...dazaifuCharacters];
 
-  late final WorldEngine _world = WorldEngine(scenes: {
-    'street': buildStreetScene(),
-    for (final l in kagoshimaLocations)
-      l.id: buildInteriorScene(l.id, l.nameVi),
-    'dazaifu-street': buildDazaifuStreetScene(),
-    for (final l in dazaifuLocations)
-      l.id: buildInteriorScene(
-        l.id,
-        l.nameVi,
-        returnSceneId: 'dazaifu-street',
-        returnSpawn: dazaifuDoorSpawn(l.id),
-      ),
-  });
+  late final WorldEngine _world = WorldEngine(
+    scenes: {
+      'street': buildStreetScene(),
+      for (final l in kagoshimaLocations)
+        l.id: buildInteriorScene(l.id, l.nameVi),
+      'dazaifu-street': buildDazaifuStreetScene(),
+      for (final l in dazaifuLocations)
+        l.id: buildInteriorScene(
+          l.id,
+          l.nameVi,
+          returnSceneId: 'dazaifu-street',
+          returnSpawn: dazaifuDoorSpawn(l.id),
+        ),
+    },
+  );
 
   void _switchCity(String cityId) {
     if (_cityId == cityId) return;
@@ -105,7 +110,7 @@ class _MinamiKagoshimaRoleplayScreenState
           ? 'Chào mừng đến Dazaifu! Đi dạo trên đường hàng cây anh đào vào trường của Nam.'
           : 'Bạn đã về phố Kagoshima.';
     });
-    _ambientFramesLeft = 360;
+    _ambientFramesLeft = 900;
     _ensureTicker();
     _world.teleport(
       cityId == 'dazaifu' ? 'dazaifu-street' : 'street',
@@ -125,13 +130,17 @@ class _MinamiKagoshimaRoleplayScreenState
   Vec get _input {
     var x = _joyInput.x, y = _joyInput.y;
     if (_keys.contains(LogicalKeyboardKey.arrowLeft) ||
-        _keys.contains(LogicalKeyboardKey.keyA)) x -= 1;
+        _keys.contains(LogicalKeyboardKey.keyA))
+      x -= 1;
     if (_keys.contains(LogicalKeyboardKey.arrowRight) ||
-        _keys.contains(LogicalKeyboardKey.keyD)) x += 1;
+        _keys.contains(LogicalKeyboardKey.keyD))
+      x += 1;
     if (_keys.contains(LogicalKeyboardKey.arrowUp) ||
-        _keys.contains(LogicalKeyboardKey.keyW)) y -= 1;
+        _keys.contains(LogicalKeyboardKey.keyW))
+      y -= 1;
     if (_keys.contains(LogicalKeyboardKey.arrowDown) ||
-        _keys.contains(LogicalKeyboardKey.keyS)) y += 1;
+        _keys.contains(LogicalKeyboardKey.keyS))
+      y += 1;
     return Vec(x, y);
   }
 
@@ -150,13 +159,13 @@ class _MinamiKagoshimaRoleplayScreenState
     if (_ambientFramesLeft > 0) _ambientFramesLeft--;
     final before = _world.player.position;
     final door = _world.update(dt, _input);
-    if (door != null) _ambientFramesLeft = 360;
+    if (door != null) _ambientFramesLeft = 900;
     if (door != null) {
       _sceneToast = _world.scene.isInterior
           ? 'Bạn đã vào ${_world.scene.nameVi}. Đi lại gần nhân vật để nói chuyện.'
           : (_world.scene.id == 'dazaifu-street'
-              ? 'Bạn đã ra đường hàng cây anh đào Dazaifu.'
-              : 'Bạn đã ra phố Kagoshima.');
+                ? 'Bạn đã ra đường hàng cây anh đào Dazaifu.'
+                : 'Bạn đã ra phố Kagoshima.');
     }
     if (door != null ||
         before.distanceTo(_world.player.position) > 0.01 ||
@@ -178,7 +187,7 @@ class _MinamiKagoshimaRoleplayScreenState
     minamiHideSectionNavigation.value = true;
     _loadProgress();
     _ticker = Ticker(_onTick);
-    _ambientFramesLeft = 360;
+    _ambientFramesLeft = 900;
     _ensureTicker();
   }
 
@@ -311,8 +320,9 @@ class _MinamiKagoshimaRoleplayScreenState
     final character = _active;
     if (character == null || _questFinished || _lastChoice != null) return;
     if (!widget.micEnabled) {
-      setState(() => _micMessage =
-          'Mic chưa dùng được ở đây. Nếu bạn mở từ Facebook, hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.');
+      setState(
+        () => _micMessage = 'Mic chưa dùng được ở đây. Nếu bạn mở từ Facebook, hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
+      );
       return;
     }
     if (_listening) {
@@ -322,29 +332,31 @@ class _MinamiKagoshimaRoleplayScreenState
     }
     bool available = false;
     try {
-      available = await _speech.initialize(
-        onStatus: (status) {
-          if ((status == 'done' || status == 'notListening') && mounted) {
-            setState(() => _listening = false);
-          }
-        },
-        onError: (_) {
-          if (mounted) {
-            setState(() {
-              _listening = false;
-              _micMessage =
-                  'Không nghe được mic. Hãy mở bằng Safari/Chrome và cho phép dùng micro, hoặc chạm chọn câu trả lời.';
-            });
-          }
-        },
-      ).timeout(const Duration(seconds: 10), onTimeout: () => false);
+      available = await _speech
+          .initialize(
+            onStatus: (status) {
+              if ((status == 'done' || status == 'notListening') && mounted) {
+                setState(() => _listening = false);
+              }
+            },
+            onError: (_) {
+              if (mounted) {
+                setState(() {
+                  _listening = false;
+                  _micMessage = 'Không nghe được mic. Hãy mở bằng Safari/Chrome và cho phép dùng micro, hoặc chạm chọn câu trả lời.';
+                });
+              }
+            },
+          )
+          .timeout(const Duration(seconds: 10), onTimeout: () => false);
     } catch (_) {
       available = false;
     }
     if (!mounted) return;
     if (!available) {
-      setState(() => _micMessage =
-          'Trình duyệt này chưa cấp mic (Facebook trong điện thoại thường chặn mic). Hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.');
+      setState(
+        () => _micMessage = 'Trình duyệt này chưa cấp mic (Facebook trong điện thoại thường chặn mic). Hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
+      );
       return;
     }
     setState(() {
@@ -363,14 +375,19 @@ class _MinamiKagoshimaRoleplayScreenState
               for (final alt in result.alternates) alt.recognizedWords,
               result.recognizedWords,
             ];
-            final match = matchSpokenInContext(alternatives, step.choices,
-                locationId: character.locationId);
+            final match = matchSpokenInContext(
+              alternatives,
+              step.choices,
+              locationId: character.locationId,
+            );
             setState(() => _listening = false);
             if (match.isClear) {
               if (match.partial) {
-                setState(() => _micMessage =
-                    'Nghe được cụm lịch sự “${match.heard}” — tốt lắm, tính là tiến bộ! '
-                        'Lần sau nói cả câu mẫu “${step.choices[match.index].ja}” nhé.');
+                setState(
+                  () => _micMessage =
+                      'Nghe được cụm lịch sự “${match.heard}” — tốt lắm, tính là tiến bộ! '
+                      'Lần sau nói cả câu mẫu “${step.choices[match.index].ja}” nhé.',
+                );
               }
               _choose(step.choices[match.index]);
             } else {
@@ -379,11 +396,13 @@ class _MinamiKagoshimaRoleplayScreenState
                   .where((a) => a.trim().isNotEmpty)
                   .take(3)
                   .join(' / ');
-              setState(() => _micMessage =
-                  'Máy nghe chưa rõ${alts.isEmpty ? '' : ': “$alts”'} — câu này nghe không liên quan tới ngữ cảnh, '
-                      'có thể mic nghe nhầm, không tính là trả lời sai đâu. '
-                      'Bạn nói lại chậm hơn, gần mic, nơi yên tĩnh (Safari/Chrome nghe rõ nhất), '
-                      'xem gợi ý câu mẫu “${_suggestedChoice.ja}” bên trên hoặc chạm chọn câu trả lời.');
+              setState(
+                () => _micMessage =
+                    'Máy nghe chưa rõ${alts.isEmpty ? '' : ': “$alts”'} — câu này nghe không liên quan tới ngữ cảnh, '
+                    'có thể mic nghe nhầm, không tính là trả lời sai đâu. '
+                    'Bạn nói lại chậm hơn, gần mic, nơi yên tĩnh (Safari/Chrome nghe rõ nhất), '
+                    'xem gợi ý câu mẫu “${_suggestedChoice.ja}” bên trên hoặc chạm chọn câu trả lời.',
+              );
             }
           }
         },
@@ -400,8 +419,7 @@ class _MinamiKagoshimaRoleplayScreenState
       if (mounted) {
         setState(() {
           _listening = false;
-          _micMessage =
-              'Không mở được mic. Hãy thử Safari/Chrome hoặc chạm chọn câu trả lời.';
+          _micMessage = 'Không mở được mic. Hãy thử Safari/Chrome hoặc chạm chọn câu trả lời.';
         });
       }
     }
@@ -410,13 +428,19 @@ class _MinamiKagoshimaRoleplayScreenState
   bool get _inFacebook => widget.facebookWebview ?? isFacebookInAppBrowser;
 
   Future<void> _copyGameLink() async {
-    await Clipboard.setData(const ClipboardData(
-        text:
-            'https://tudien.nhatnguminami.online?utm_source=facebook&utm_medium=share&utm_campaign=game-nhap-vai'));
+    await Clipboard.setData(
+      const ClipboardData(
+        text: 'https://tudien.nhatnguminami.online?utm_source=facebook&utm_medium=share&utm_campaign=game-nhap-vai',
+      ),
+    );
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
         content: Text(
-            'Đã sao chép link. Dán vào Safari/Chrome để bật mic nói tiếng Nhật nhé!')));
+          'Đã sao chép link. Dán vào Safari/Chrome để bật mic nói tiếng Nhật nhé!',
+        ),
+      ),
+    );
   }
 
   Widget _facebookMicBanner() {
@@ -492,18 +516,16 @@ class _MinamiKagoshimaRoleplayScreenState
                         style: const TextStyle(fontSize: 13),
                       ),
                       selected: _cityId == city.id,
-                      onSelected:
-                          city.unlocked ? (_) => _switchCity(city.id) : null,
+                      onSelected: city.unlocked
+                          ? (_) => _switchCity(city.id)
+                          : null,
                     ),
                   ),
               ],
             ),
           ),
           const SizedBox(height: 8),
-          if (_inFacebook) ...[
-            _facebookMicBanner(),
-            const SizedBox(height: 8),
-          ],
+          if (_inFacebook) ...[_facebookMicBanner(), const SizedBox(height: 8)],
           // Tall game scene; dialogue overlays its bottom edge.
           Stack(
             children: [
@@ -544,8 +566,8 @@ class _MinamiKagoshimaRoleplayScreenState
             // Fullscreen-ish: tall in portrait, wide in landscape.
             aspectRatio:
                 MediaQuery.orientationOf(context) == Orientation.landscape
-                    ? 1.9
-                    : 0.85,
+                ? 1.9
+                : 0.85,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final viewW = constraints.maxWidth;
@@ -599,8 +621,8 @@ class _MinamiKagoshimaRoleplayScreenState
                                   asset: scene.id == 'dz-tenmangu'
                                       ? _locationPhotos['dz-tenmangu']!
                                       : (_cityId == 'dazaifu'
-                                          ? _locationPhotos['dz-gate']!
-                                          : _locationPhotos['station']!),
+                                            ? _locationPhotos['dz-gate']!
+                                            : _locationPhotos['station']!),
                                   height: viewH,
                                 ),
                               ),
@@ -618,67 +640,135 @@ class _MinamiKagoshimaRoleplayScreenState
                                   : streetBuildings,
                               petalPhase: _world.player.walkPhase,
                               ambient: _ambient,
-                              photoBackground: !scene.isInterior ||
+                              photoBackground:
+                                  !scene.isInterior ||
                                   scene.id == 'dz-tenmangu',
                               completed: {
                                 for (final c in _characters)
-                                  if (_completed.contains(c.id)) c.locationId
+                                  if (_completed.contains(c.id)) c.locationId,
                               },
+                              player: _world.player.position,
                             ),
                           ),
                         ),
-                        // NPCs
+                        // NPCs: idle/stroll/wave/bow, head turns to player.
                         for (final n in scene.npcs)
-                          Positioned(
-                            left: toScreen(n.position).dx -
-                                34 * depthScale(n.position.y, scene.height),
-                            top: toScreen(n.position).dy -
-                                104 * depthScale(n.position.y, scene.height),
-                            child: _personFigure(
-                              face: _allCharacters
-                                  .firstWhere(
-                                      (c) => c.locationId == n.characterId)
-                                  .face,
-                              label: _allCharacters
-                                  .firstWhere(
-                                      (c) => c.locationId == n.characterId)
-                                  .name,
-                              shirt: const Color(0xFF1E7A5A),
-                              walkPhase: 0,
-                              moving: false,
-                              facing: -1,
-                              sizeScale: depthScale(n.position.y, scene.height),
-                            ),
+                          ValueListenableBuilder<double>(
+                            valueListenable: _ambient,
+                            builder: (context, t, _) {
+                              final near =
+                                  n.position.distanceTo(
+                                    _world.player.position,
+                                  ) <=
+                                  170;
+                              final anim = npcAnimationAt(
+                                t,
+                                seed: n.characterId.length.toDouble(),
+                                playerNear: near && _active == null,
+                                talking: _active?.locationId == n.characterId,
+                              );
+                              final pos = Vec(
+                                n.position.x + anim.offsetX,
+                                n.position.y,
+                              );
+                              final ds = depthScale(pos.y, scene.height);
+                              final sh = sunShadow(
+                                pos.y,
+                                scene.height,
+                                seconds: t,
+                              );
+                              return Positioned(
+                                left: toScreen(pos).dx - 34 * ds,
+                                top: toScreen(pos).dy - 104 * ds,
+                                child: _personFigure(
+                                  face: _allCharacters
+                                      .firstWhere(
+                                        (c) => c.locationId == n.characterId,
+                                      )
+                                      .face,
+                                  label: _allCharacters
+                                      .firstWhere(
+                                        (c) => c.locationId == n.characterId,
+                                      )
+                                      .name,
+                                  shirt: const Color(0xFF1E7A5A),
+                                  walkPhase: anim.walkPhase,
+                                  moving: anim.gesture == NpcGesture.stroll,
+                                  facing: anim.headTurn >= 0 ? 1 : -1,
+                                  sizeScale: ds,
+                                  headTurn: near
+                                      ? headTurnToward(
+                                          pos,
+                                          _world.player.position,
+                                        )
+                                      : anim.headTurn,
+                                  bowDepth: anim.bowDepth,
+                                  armRaise: anim.armRaise,
+                                  idleBob: anim.bob,
+                                  shadowOffsetX: sh.offsetX,
+                                  shadowLength: sh.length,
+                                  shadowAlpha: sh.alpha,
+                                ),
+                              );
+                            },
                           ),
                         // Player
                         // Large back-view player, camera behind/above.
                         Positioned(
-                          left: toScreen(_world.player.position).dx -
+                          left:
+                              toScreen(_world.player.position).dx -
                               46 *
                                   depthScale(
-                                      _world.player.position.y, scene.height),
-                          top: toScreen(_world.player.position).dy -
+                                    _world.player.position.y,
+                                    scene.height,
+                                  ),
+                          top:
+                              toScreen(_world.player.position).dy -
                               140 *
                                   depthScale(
-                                      _world.player.position.y, scene.height),
-                          child: _personFigure(
-                            face: '',
-                            label: 'Bạn',
-                            shirt: const Color(0xFFE8E2D8),
-                            walkPhase: _world.player.walkPhase,
-                            moving: _world.player.moving,
-                            facing: _world.player.facing,
-                            backView: true,
-                            sizeScale: depthScale(
-                                    _world.player.position.y, scene.height) *
-                                1.35,
+                                    _world.player.position.y,
+                                    scene.height,
+                                  ),
+                          child: Builder(
+                            builder: (context) {
+                              final p = _world.player.position;
+                              final sh = sunShadow(
+                                p.y,
+                                scene.height,
+                                seconds: _ambient.value,
+                              );
+                              final nearNpc = _world.nearbyNpc(range: 220);
+                              return _personFigure(
+                                face: '',
+                                label: 'Bạn',
+                                shirt: const Color(0xFFE8E2D8),
+                                walkPhase: _world.player.walkPhase,
+                                moving: _world.player.moving,
+                                facing: _world.player.facing,
+                                backView: true,
+                                sizeScale: depthScale(p.y, scene.height) * 1.35,
+                                // Head turns toward the NPC being approached;
+                                // a small bow at the counter after answering.
+                                headTurn: nearNpc == null
+                                    ? _world.player.facing * 0.35
+                                    : headTurnToward(p, nearNpc.position),
+                                bowDepth: _active != null && _lastChoice != null
+                                    ? 0.45
+                                    : (_world.nearbyDoor() != null &&
+                                              !_world.player.moving
+                                          ? 0.18
+                                          : 0),
+                                idleBob: _world.player.moving
+                                    ? 0
+                                    : math.sin(_ambient.value * 1.9) * 0.8,
+                                shadowOffsetX: sh.offsetX,
+                                shadowLength: sh.length,
+                                shadowAlpha: sh.alpha,
+                              );
+                            },
                           ),
                         ),
-                        Positioned(
-                          left: 10,
-                          top: 10,
-                          child: _minimap(scene),
-                        ),
+                        Positioned(left: 10, top: 10, child: _minimap(scene)),
                         Positioned(
                           right: 10,
                           top: 10,
@@ -692,11 +782,7 @@ class _MinamiKagoshimaRoleplayScreenState
                             label: Text(scene.nameVi),
                           ),
                         ),
-                        Positioned(
-                          left: 14,
-                          bottom: 14,
-                          child: _joystick(),
-                        ),
+                        Positioned(left: 14, bottom: 14, child: _joystick()),
                         Positioned(
                           right: 10,
                           top: 56,
@@ -705,15 +791,19 @@ class _MinamiKagoshimaRoleplayScreenState
                               _cameraButton(
                                 key: const Key('camera-zoom-in'),
                                 icon: Icons.add_rounded,
-                                onTap: () => setState(() => _cameraZoom =
-                                    (_cameraZoom + 0.14).clamp(0.62, 1.34)),
+                                onTap: () => setState(
+                                  () => _cameraZoom = (_cameraZoom + 0.14)
+                                      .clamp(0.62, 1.34),
+                                ),
                               ),
                               const SizedBox(height: 6),
                               _cameraButton(
                                 key: const Key('camera-zoom-out'),
                                 icon: Icons.remove_rounded,
-                                onTap: () => setState(() => _cameraZoom =
-                                    (_cameraZoom - 0.14).clamp(0.62, 1.34)),
+                                onTap: () => setState(
+                                  () => _cameraZoom = (_cameraZoom - 0.14)
+                                      .clamp(0.62, 1.34),
+                                ),
                               ),
                             ],
                           ),
@@ -729,17 +819,21 @@ class _MinamiKagoshimaRoleplayScreenState
                                   Container(
                                     margin: const EdgeInsets.only(bottom: 8),
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 6),
+                                      horizontal: 10,
+                                      vertical: 6,
+                                    ),
                                     decoration: BoxDecoration(
-                                      color:
-                                          Colors.black.withValues(alpha: 0.55),
+                                      color: Colors.black.withValues(
+                                        alpha: 0.55,
+                                      ),
                                       borderRadius: BorderRadius.circular(999),
                                     ),
                                     child: Text(
                                       _world.nearbyDoor()!.labelVi,
                                       style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w700),
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w700,
+                                      ),
                                     ),
                                   ),
                                 if (npc != null)
@@ -763,8 +857,9 @@ class _MinamiKagoshimaRoleplayScreenState
                                             padding: EdgeInsets.zero,
                                           ),
                                           child: const Icon(
-                                              Icons.chat_bubble_rounded,
-                                              size: 30),
+                                            Icons.chat_bubble_rounded,
+                                            size: 30,
+                                          ),
                                         ),
                                       ),
                                       const SizedBox(height: 4),
@@ -777,8 +872,9 @@ class _MinamiKagoshimaRoleplayScreenState
                                           fontWeight: FontWeight.w800,
                                           shadows: [
                                             Shadow(
-                                                color: Colors.black87,
-                                                blurRadius: 4)
+                                              color: Colors.black87,
+                                              blurRadius: 4,
+                                            ),
                                           ],
                                         ),
                                       ),
@@ -816,12 +912,16 @@ class _MinamiKagoshimaRoleplayScreenState
     );
   }
 
-  Widget _cameraButton(
-      {required Key key, required IconData icon, required VoidCallback onTap}) {
+  Widget _cameraButton({
+    required Key key,
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
     return Material(
       color: Colors.black.withValues(alpha: 0.42),
       shape: const CircleBorder(
-          side: BorderSide(color: Colors.white70, width: 1.2)),
+        side: BorderSide(color: Colors.white70, width: 1.2),
+      ),
       child: InkWell(
         key: key,
         customBorder: const CircleBorder(),
@@ -906,6 +1006,13 @@ class _MinamiKagoshimaRoleplayScreenState
     required int facing,
     bool backView = false,
     double sizeScale = 1,
+    double headTurn = 0,
+    double bowDepth = 0,
+    double armRaise = 0,
+    double idleBob = 0,
+    double shadowOffsetX = 12,
+    double shadowLength = 46,
+    double shadowAlpha = 0.3,
   }) {
     return SizedBox(
       width: 68 * sizeScale,
@@ -917,6 +1024,13 @@ class _MinamiKagoshimaRoleplayScreenState
           moving: moving,
           facing: facing,
           backView: backView,
+          headTurn: headTurn,
+          bowDepth: bowDepth,
+          armRaise: armRaise,
+          idleBob: idleBob,
+          shadowOffsetX: shadowOffsetX,
+          shadowLength: shadowLength,
+          shadowAlpha: shadowAlpha,
         ),
         child: Column(
           children: [
@@ -964,8 +1078,10 @@ class _MinamiKagoshimaRoleplayScreenState
               side: const BorderSide(color: Color(0xFFE8E5E2)),
             ),
             child: ListTile(
-              leading:
-                  Text(character.face, style: const TextStyle(fontSize: 28)),
+              leading: Text(
+                character.face,
+                style: const TextStyle(fontSize: 28),
+              ),
               title: Text(
                 '${character.name} · ${character.roleVi}',
                 style: const TextStyle(fontWeight: FontWeight.w700),
@@ -1001,15 +1117,19 @@ class _MinamiKagoshimaRoleplayScreenState
               Text(
                 character.doneVi,
                 textAlign: TextAlign.center,
-                style:
-                    const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
                 '${'⭐' * stars}${'☆' * (3 - stars)}  '
                 '$_questPoints/${character.maxPoints} điểm',
-                style:
-                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 14),
               Row(
@@ -1092,7 +1212,7 @@ class _MinamiKagoshimaRoleplayScreenState
                   for (final key in [
                     'dz-tenmangu',
                     'dz-tenmangu-lantern',
-                    'dz-umegae'
+                    'dz-umegae',
                   ])
                     Expanded(
                       child: Padding(
@@ -1221,8 +1341,10 @@ class _MinamiKagoshimaRoleplayScreenState
             ),
             if (_recognized.isNotEmpty) ...[
               const SizedBox(height: 8),
-              Text('🎧 Mình nghe được: $_recognized',
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text(
+                '🎧 Mình nghe được: $_recognized',
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
             ],
             if (_micMessage != null) ...[
               const SizedBox(height: 8),
@@ -1252,10 +1374,10 @@ class _MinamiKagoshimaRoleplayScreenState
                     side: BorderSide(
                       color: last == choice
                           ? (choice.points >= 10
-                              ? const Color(0xFF1E7A5A)
-                              : choice.points > 0
-                                  ? const Color(0xFFB56B35)
-                                  : const Color(0xFFB3261E))
+                                ? const Color(0xFF1E7A5A)
+                                : choice.points > 0
+                                ? const Color(0xFFB56B35)
+                                : const Color(0xFFB3261E))
                           : const Color(0xFFD8D2CC),
                       width: last == choice ? 2 : 1,
                     ),
@@ -1289,12 +1411,16 @@ class _MinamiKagoshimaRoleplayScreenState
                   color: last.points >= 10
                       ? const Color(0xFFE6F4EA)
                       : last.points > 0
-                          ? const Color(0xFFFFF4E0)
-                          : const Color(0xFFFCE8E6),
+                      ? const Color(0xFFFFF4E0)
+                      : const Color(0xFFFCE8E6),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  '${last.points >= 10 ? '🎉' : last.points > 0 ? '🙂' : '💡'} '
+                  '${last.points >= 10
+                      ? '🎉'
+                      : last.points > 0
+                      ? '🙂'
+                      : '💡'} '
                   '${_hintUsedThisStep && last.points > 0 ? 'Đã dùng gợi ý, điểm giảm nhẹ. ' : ''}${last.feedbackVi}',
                   style: const TextStyle(height: 1.4),
                 ),
@@ -1347,9 +1473,9 @@ class _PhotoImage extends StatelessWidget {
   static final Map<String, Future<Uint8List>> _cache = {};
 
   Future<Uint8List> _load() => _cache.putIfAbsent(asset, () async {
-        final encoded = await rootBundle.loadString(asset);
-        return base64Decode(encoded.trim());
-      });
+    final encoded = await rootBundle.loadString(asset);
+    return base64Decode(encoded.trim());
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -1379,6 +1505,13 @@ class _PersonPainter extends CustomPainter {
     required this.moving,
     required this.facing,
     this.backView = false,
+    this.headTurn = 0,
+    this.bowDepth = 0,
+    this.armRaise = 0,
+    this.idleBob = 0,
+    this.shadowOffsetX = 12,
+    this.shadowLength = 46,
+    this.shadowAlpha = 0.3,
   });
   final Color shirt;
   final double walkPhase;
@@ -1386,20 +1519,50 @@ class _PersonPainter extends CustomPainter {
   final int facing;
   final bool backView;
 
+  /// -1 looking left … 1 looking right (head shifts/turns).
+  final double headTurn;
+
+  /// 0 upright … 1 deep bow.
+  final double bowDepth;
+
+  /// 0 arm down … 1 arm raised waving.
+  final double armRaise;
+  final double idleBob;
+
+  /// Dynamic sun shadow: stretched away from the light.
+  final double shadowOffsetX;
+  final double shadowLength;
+  final double shadowAlpha;
+
   @override
   void paint(Canvas canvas, Size size) {
     final u = size.width / 68; // unit scale
     final swing = moving ? math.sin(walkPhase) : 0.0;
-    final bob = moving ? -2.4 * u * (0.5 + 0.5 * math.cos(walkPhase * 2)) : 0.0;
+    final bob =
+        (moving
+            ? -2.4 * u * (0.5 + 0.5 * math.cos(walkPhase * 2))
+            : idleBob * u) +
+        bowDepth * 7 * u;
     final cx = size.width / 2;
     final groundY = size.height - 12 * u;
-    // Soft shadow
+    // Dynamic sun shadow: offset + stretched, softer with depth.
     canvas.drawOval(
       Rect.fromCenter(
-          center: Offset(cx, groundY + 6 * u), width: 44 * u, height: 11 * u),
-      Paint()..color = Colors.black.withValues(alpha: 0.32),
+        center: Offset(cx + shadowOffsetX * u, groundY + 6 * u),
+        width: shadowLength * u,
+        height: 11 * u,
+      ),
+      Paint()..color = Colors.black.withValues(alpha: shadowAlpha),
     );
-    final hipY = size.height * 0.58 + bob;
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(cx + shadowOffsetX * 0.4 * u, groundY + 5 * u),
+        width: 34 * u,
+        height: 9 * u,
+      ),
+      Paint()..color = Colors.black.withValues(alpha: shadowAlpha * 0.55),
+    );
+    final hipY = size.height * 0.58 + bob * 0.4;
     final shoulderY = size.height * 0.34 + bob;
     // Legs (jeans) with shoes, opposite swing + lift
     for (final side in [-1, 1]) {
@@ -1413,44 +1576,68 @@ class _PersonPainter extends CustomPainter {
         ..strokeWidth = 10 * u
         ..strokeCap = StrokeCap.round;
       canvas.drawLine(
-          Offset(cx + side * 6 * u, hipY), Offset(kneeX, kneeY), leg);
+        Offset(cx + side * 6 * u, hipY),
+        Offset(kneeX, kneeY),
+        leg,
+      );
       canvas.drawLine(Offset(kneeX, kneeY), Offset(footX, footY - 3 * u), leg);
       // Shoe
       canvas.drawOval(
         Rect.fromCenter(
-            center: Offset(footX + 2 * u, footY), width: 16 * u, height: 7 * u),
+          center: Offset(footX + 2 * u, footY),
+          width: 16 * u,
+          height: 7 * u,
+        ),
         Paint()..color = const Color(0xFF6B4A2F),
       );
     }
     // Torso: shirt back with shading and fold lines
-    final torsoRect =
-        Rect.fromLTWH(cx - 17 * u, shoulderY, 34 * u, hipY - shoulderY + 6 * u);
+    final torsoRect = Rect.fromLTWH(
+      cx - 17 * u,
+      shoulderY,
+      34 * u,
+      hipY - shoulderY + 6 * u,
+    );
     canvas.drawRRect(
       RRect.fromRectAndRadius(torsoRect, Radius.circular(10 * u)),
       Paint()..color = shirt,
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-          Rect.fromLTWH(cx + 4 * u, shoulderY, 13 * u, torsoRect.height),
-          Radius.circular(10 * u)),
+        Rect.fromLTWH(cx + 4 * u, shoulderY, 13 * u, torsoRect.height),
+        Radius.circular(10 * u),
+      ),
       Paint()..color = Colors.black.withValues(alpha: 0.10),
     );
     if (backView) {
       final fold = Paint()
         ..color = Colors.black.withValues(alpha: 0.14)
         ..strokeWidth = 1.6 * u;
-      canvas.drawLine(Offset(cx - 8 * u, shoulderY + 8 * u),
-          Offset(cx - 6 * u, hipY), fold);
-      canvas.drawLine(Offset(cx + 8 * u, shoulderY + 8 * u),
-          Offset(cx + 6 * u, hipY), fold);
+      canvas.drawLine(
+        Offset(cx - 8 * u, shoulderY + 8 * u),
+        Offset(cx - 6 * u, hipY),
+        fold,
+      );
+      canvas.drawLine(
+        Offset(cx + 8 * u, shoulderY + 8 * u),
+        Offset(cx + 6 * u, hipY),
+        fold,
+      );
     }
     // Arms: sleeves + skin forearms/hands, swing opposite legs
     for (final side in [-1, 1]) {
       final phase = -side * swing;
-      final handX = cx + side * 24 * u + phase * 9 * u;
-      final handY = hipY + 4 * u - (moving ? math.max(0, phase) * 4 * u : 0);
-      final elbowX = cx + side * 21 * u + phase * 4 * u;
-      final elbowY = (shoulderY + handY) / 2 + 4 * u;
+      final waving = side == 1 && armRaise > 0.05;
+      final handX = waving
+          ? cx + 27 * u + math.sin(walkPhase * 2.4) * 5 * u * armRaise
+          : cx + side * 24 * u + phase * 9 * u;
+      final handY = waving
+          ? shoulderY - 26 * u * armRaise
+          : hipY + 4 * u - (moving ? math.max(0, phase) * 4 * u : 0);
+      final elbowX = waving ? cx + 23 * u : cx + side * 21 * u + phase * 4 * u;
+      final elbowY = waving
+          ? shoulderY - 8 * u * armRaise
+          : (shoulderY + handY) / 2 + 4 * u;
       canvas.drawLine(
         Offset(cx + side * 16 * u, shoulderY + 6 * u),
         Offset(elbowX, elbowY),
@@ -1467,23 +1654,37 @@ class _PersonPainter extends CustomPainter {
           ..strokeWidth = 7 * u
           ..strokeCap = StrokeCap.round,
       );
-      canvas.drawCircle(Offset(handX, handY), 4.5 * u,
-          Paint()..color = const Color(0xFFF0C8A0));
+      canvas.drawCircle(
+        Offset(handX, handY),
+        4.5 * u,
+        Paint()..color = const Color(0xFFF0C8A0),
+      );
     }
     // Head: back of hair for player; NPC emoji sits on top instead.
     if (backView) {
-      final headC = Offset(cx, shoulderY - 13 * u);
+      final headC = Offset(
+        cx + headTurn * 6 * u,
+        shoulderY - 13 * u + bowDepth * 4 * u,
+      );
       // Neck + ears
       canvas.drawRect(
-          Rect.fromCenter(
-              center: Offset(cx, shoulderY - 2 * u),
-              width: 10 * u,
-              height: 10 * u),
-          Paint()..color = const Color(0xFFF0C8A0));
-      canvas.drawCircle(Offset(cx - 13 * u, headC.dy + 2 * u), 4 * u,
-          Paint()..color = const Color(0xFFF0C8A0));
-      canvas.drawCircle(Offset(cx + 13 * u, headC.dy + 2 * u), 4 * u,
-          Paint()..color = const Color(0xFFF0C8A0));
+        Rect.fromCenter(
+          center: Offset(cx, shoulderY - 2 * u),
+          width: 10 * u,
+          height: 10 * u,
+        ),
+        Paint()..color = const Color(0xFFF0C8A0),
+      );
+      canvas.drawCircle(
+        Offset(cx - 13 * u, headC.dy + 2 * u),
+        4 * u,
+        Paint()..color = const Color(0xFFF0C8A0),
+      );
+      canvas.drawCircle(
+        Offset(cx + 13 * u, headC.dy + 2 * u),
+        4 * u,
+        Paint()..color = const Color(0xFFF0C8A0),
+      );
       // Hair mass with highlight strands
       canvas.drawOval(
         Rect.fromCenter(center: headC, width: 30 * u, height: 34 * u),
@@ -1508,7 +1709,12 @@ class _PersonPainter extends CustomPainter {
       old.walkPhase != walkPhase ||
       old.moving != moving ||
       old.shirt != shirt ||
-      old.backView != backView;
+      old.backView != backView ||
+      old.headTurn != headTurn ||
+      old.bowDepth != bowDepth ||
+      old.armRaise != armRaise ||
+      old.idleBob != idleBob ||
+      old.shadowOffsetX != shadowOffsetX;
 }
 
 class _MinimapPainter extends CustomPainter {
@@ -1527,25 +1733,37 @@ class _MinimapPainter extends CustomPainter {
       ..color = Colors.white.withValues(alpha: 0.35)
       ..strokeWidth = 7
       ..strokeCap = StrokeCap.round;
-    canvas.drawLine(Offset(8, size.height * 0.72),
-        Offset(size.width - 8, size.height * 0.72), road);
+    canvas.drawLine(
+      Offset(8, size.height * 0.72),
+      Offset(size.width - 8, size.height * 0.72),
+      road,
+    );
     Offset pt(Vec v) {
       final m = minimapPoint(
-          v, scene.width, scene.height, size.width - 16, size.height - 16);
+        v,
+        scene.width,
+        scene.height,
+        size.width - 16,
+        size.height - 16,
+      );
       return Offset(m.x + 8, m.y + 8);
     }
 
     for (final b in buildings.values) {
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-            Rect.fromCenter(center: pt(b.center), width: 13, height: 10),
-            const Radius.circular(2)),
+          Rect.fromCenter(center: pt(b.center), width: 13, height: 10),
+          const Radius.circular(2),
+        ),
         Paint()..color = Colors.white.withValues(alpha: 0.75),
       );
     }
     for (final n in scene.npcs) {
       canvas.drawCircle(
-          pt(n.position), 3.5, Paint()..color = const Color(0xFF7BE3A8));
+        pt(n.position),
+        3.5,
+        Paint()..color = const Color(0xFF7BE3A8),
+      );
     }
     // Player dot with white ring + facing tick
     final p = pt(player);
@@ -1572,10 +1790,14 @@ class _WorldPainter extends CustomPainter {
     this.petalPhase = 0,
     this.photoBackground = false,
     this.ambient,
+    this.player,
   }) : super(repaint: ambient);
   final WorldScene scene;
   final Vec cam;
   final double scale;
+
+  /// Player position for door-open animation and local shadows.
+  final Vec? player;
   final Set<String> completed;
   final List<RoleplayLocation> locations;
   final Map<String, WorldRect> buildings;
@@ -1589,11 +1811,11 @@ class _WorldPainter extends CustomPainter {
       scene.id.startsWith('dz-') || scene.id == 'dazaifu-street';
 
   Rect _r(WorldRect r) => Rect.fromLTWH(
-        (r.left - cam.x) * scale,
-        (r.top - cam.y) * scale,
-        r.width * scale,
-        r.height * scale,
-      );
+    (r.left - cam.x) * scale,
+    (r.top - cam.y) * scale,
+    r.width * scale,
+    r.height * scale,
+  );
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1602,12 +1824,64 @@ class _WorldPainter extends CustomPainter {
     } else {
       _paintStreet(canvas, size);
     }
+    _paintLighting(canvas, size);
+  }
+
+  /// Sunlight, depth fog and vignette: warm light from the upper right,
+  /// distant street fades into haze, edges darken so the centre (the
+  /// player) pops — spatial depth without hurting mobile performance.
+  void _paintLighting(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    // Warm sunlight wash.
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+          colors: [
+            const Color(0xFFFFE3A3).withValues(alpha: 0.20),
+            Colors.transparent,
+            const Color(0xFF35506B).withValues(alpha: 0.10),
+          ],
+          stops: const [0, 0.55, 1],
+        ).createShader(rect),
+    );
+    if (!scene.isInterior) {
+      // Depth fog toward the horizon.
+      final fogRect = Rect.fromLTWH(0, 0, size.width, size.height * 0.52);
+      canvas.drawRect(
+        fogRect,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Colors.white.withValues(alpha: 0.34),
+              Colors.white.withValues(alpha: 0),
+            ],
+          ).createShader(fogRect),
+      );
+    }
+    // Vignette.
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, 0.25),
+          radius: 1.05,
+          colors: [Colors.transparent, Colors.black.withValues(alpha: 0.26)],
+          stops: const [0.62, 1],
+        ).createShader(rect),
+    );
   }
 
   void _paintStreet(Canvas canvas, Size size) {
     if (!photoBackground) {
       canvas.drawRect(
-          Offset.zero & size, Paint()..color = const Color(0xFFBFE3F2));
+        Offset.zero & size,
+        Paint()..color = const Color(0xFFBFE3F2),
+      );
       // Ground / sidewalk / road bands in world space
       canvas.drawRect(
         _r(WorldRect(0, 330, scene.width, 430)),
@@ -1628,8 +1902,10 @@ class _WorldPainter extends CustomPainter {
         ..lineTo((1420 - cam.x) * scale, (80 - cam.y) * scale)
         ..lineTo((1680 - cam.x) * scale, (330 - cam.y) * scale)
         ..close();
-      canvas.drawPath(volcano,
-          Paint()..color = const Color(0xFF7A8B99).withValues(alpha: 0.55));
+      canvas.drawPath(
+        volcano,
+        Paint()..color = const Color(0xFF7A8B99).withValues(alpha: 0.55),
+      );
     }
 
     _paintDepthLayers(canvas, size);
@@ -1639,6 +1915,17 @@ class _WorldPainter extends CustomPainter {
     for (final location in locations) {
       final rect = buildings[location.id]!;
       final r = _r(rect);
+      // Long afternoon shadow cast across the sidewalk.
+      final shadowPath = Path()
+        ..moveTo(r.left, r.bottom)
+        ..lineTo(r.right, r.bottom)
+        ..lineTo(r.right + 64 * scale, r.bottom + 34 * scale)
+        ..lineTo(r.left + 40 * scale, r.bottom + 34 * scale)
+        ..close();
+      canvas.drawPath(
+        shadowPath,
+        Paint()..color = Colors.black.withValues(alpha: 0.18),
+      );
       canvas.drawRRect(
         RRect.fromRectAndRadius(r, const Radius.circular(10)),
         Paint()
@@ -1657,23 +1944,102 @@ class _WorldPainter extends CustomPainter {
         for (var j = 0; j < 2; j++) {
           canvas.drawRect(
             Rect.fromLTWH(
-                r.left + 14 + i * (r.width / 3), r.top + 34 + j * 44, 26, 30),
+              r.left + 14 + i * (r.width / 3),
+              r.top + 34 + j * 44,
+              26,
+              30,
+            ),
             win,
           );
         }
       }
-      // Door
-      final door = Rect.fromLTWH(r.center.dx - 20, r.bottom - 52, 40, 52);
-      canvas.drawRect(door, Paint()..color = const Color(0xFFFFF3D6));
+      // Real-life facade details: AC outdoor units, awning, vertical sign.
+      for (var i = 0; i < 2; i++) {
+        final ac = Rect.fromLTWH(
+          r.left + 16 + i * (r.width - 62),
+          r.bottom - 92 * scale,
+          34 * scale,
+          26 * scale,
+        );
+        canvas.drawRect(ac, Paint()..color = const Color(0xFFE8ECEF));
+        canvas.drawCircle(
+          ac.center,
+          8 * scale,
+          Paint()..color = const Color(0xFF9AA7B1),
+        );
+      }
+      final awning = Path()
+        ..moveTo(r.left + 8 * scale, r.bottom - 62 * scale)
+        ..lineTo(r.right - 8 * scale, r.bottom - 62 * scale)
+        ..lineTo(r.right - 18 * scale, r.bottom - 48 * scale)
+        ..lineTo(r.left + 18 * scale, r.bottom - 48 * scale)
+        ..close();
+      canvas.drawPath(
+        awning,
+        Paint()..color = Color(location.colorValue).withValues(alpha: 0.92),
+      );
+      final signBoard = Rect.fromLTWH(
+        r.right - 30 * scale,
+        r.top + 18 * scale,
+        22 * scale,
+        96 * scale,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(signBoard, Radius.circular(4 * scale)),
+        Paint()..color = Colors.white.withValues(alpha: 0.94),
+      );
+      for (var i = 0; i < location.nameJa.length && i < 4; i++) {
+        _text(
+          canvas,
+          location.nameJa[i],
+          Offset(signBoard.center.dx, signBoard.top + (6 + i * 22) * scale),
+          15 * scale,
+          const Color(0xFFB03A2E),
+          bold: true,
+        );
+      }
+      // Sliding glass door opens as the player approaches.
+      final doorCenter = Vec(rect.center.x, rect.bottom);
+      final doorDist = player == null ? 999.0 : player!.distanceTo(doorCenter);
+      final open = (1 - (doorDist - 40) / 130).clamp(0.0, 1.0);
+      final door = Rect.fromLTWH(r.center.dx - 26, r.bottom - 52, 52, 52);
+      canvas.drawRect(door, Paint()..color = const Color(0xFF2E3B45));
+      final glass = Paint()
+        ..color = const Color(0xFFBFE9FF).withValues(alpha: 0.82);
+      final panelW = 25 * (1 - open * 0.82);
       canvas.drawRect(
-          door,
-          Paint()
-            ..color = const Color(0xFF37424D)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2);
-      _text(canvas, location.sign, Offset(r.center.dx, r.top + 12), 15,
+        Rect.fromLTWH(door.left + 1, door.top + 2, panelW, 48),
+        glass,
+      );
+      canvas.drawRect(
+        Rect.fromLTWH(door.right - 1 - panelW, door.top + 2, panelW, 48),
+        glass,
+      );
+      canvas.drawRect(
+        door,
+        Paint()
+          ..color = const Color(0xFF37424D)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+      if (open > 0.25) {
+        _text(
+          canvas,
+          'いらっしゃいませ',
+          Offset(r.center.dx, r.bottom - 78 * scale),
+          10 * scale,
           Colors.white,
-          bold: true);
+          bold: true,
+        );
+      }
+      _text(
+        canvas,
+        location.sign,
+        Offset(r.center.dx, r.top + 12),
+        15,
+        Colors.white,
+        bold: true,
+      );
       _labelPill(
         canvas,
         completed.contains(location.id)
@@ -1720,13 +2086,20 @@ class _WorldPainter extends CustomPainter {
       final top = Offset((wx - cam.x) * scale, (70 - cam.y) * scale);
       final bottom = Offset((wx - cam.x) * scale, (470 - cam.y) * scale);
       canvas.drawLine(top, bottom, pole);
-      canvas.drawLine(top + Offset(-26 * scale, 18 * scale),
-          top + Offset(26 * scale, 18 * scale), pole);
+      canvas.drawLine(
+        top + Offset(-26 * scale, 18 * scale),
+        top + Offset(26 * scale, 18 * scale),
+        pole,
+      );
       final nextTop = Offset((wx + 340 - cam.x) * scale, (70 - cam.y) * scale);
       final sag = Path()
         ..moveTo(top.dx, top.dy + 18 * scale)
-        ..quadraticBezierTo((top.dx + nextTop.dx) / 2, top.dy + 58 * scale,
-            nextTop.dx, nextTop.dy + 18 * scale);
+        ..quadraticBezierTo(
+          (top.dx + nextTop.dx) / 2,
+          top.dy + 58 * scale,
+          nextTop.dx,
+          nextTop.dy + 18 * scale,
+        );
       canvas.drawPath(sag, wire);
     }
     // Crosswalks on the road.
@@ -1743,9 +2116,10 @@ class _WorldPainter extends CustomPainter {
         ..strokeWidth = 3 * scale;
       for (final dy in [0.0, 14.0]) {
         canvas.drawLine(
-            Offset((20 - cam.x) * scale, (545 + dy - cam.y) * scale),
-            Offset((640 - cam.x) * scale, (545 + dy - cam.y) * scale),
-            rail);
+          Offset((20 - cam.x) * scale, (545 + dy - cam.y) * scale),
+          Offset((640 - cam.x) * scale, (545 + dy - cam.y) * scale),
+          rail,
+        );
       }
       final tie = Paint()..color = const Color(0xFF6B4F35);
       for (var wx = 30.0; wx < 640; wx += 34) {
@@ -1761,44 +2135,81 @@ class _WorldPainter extends CustomPainter {
     for (var wx = 330.0; wx < scene.width; wx += 430) {
       final base = Offset((wx - cam.x) * scale, (500 - cam.y) * scale);
       canvas.drawRect(
-          Rect.fromLTWH(
-              base.dx - 4 * scale, base.dy - 64 * scale, 8 * scale, 64 * scale),
-          Paint()..color = const Color(0xFF6B4F35));
+        Rect.fromLTWH(
+          base.dx - 4 * scale,
+          base.dy - 64 * scale,
+          8 * scale,
+          64 * scale,
+        ),
+        Paint()..color = const Color(0xFF6B4F35),
+      );
       final leaf = Paint()
         ..color =
             (_isDazaifu ? const Color(0xFFF4A9C0) : const Color(0xFF5E9C59))
                 .withValues(alpha: 0.9);
       canvas.drawCircle(base + Offset(0, -84 * scale), 34 * scale, leaf);
       canvas.drawCircle(
-          base + Offset(-26 * scale, -62 * scale), 24 * scale, leaf);
+        base + Offset(-26 * scale, -62 * scale),
+        24 * scale,
+        leaf,
+      );
       canvas.drawCircle(
-          base + Offset(26 * scale, -62 * scale), 24 * scale, leaf);
+        base + Offset(26 * scale, -62 * scale),
+        24 * scale,
+        leaf,
+      );
     }
     if (!_isDazaifu) {
       // Vending machines beside combini + supermarket.
       for (final wx in [985.0, 2280.0]) {
         final r = _r(WorldRect(wx, 392, 54, 96));
-        canvas.drawRRect(RRect.fromRectAndRadius(r, Radius.circular(6 * scale)),
-            Paint()..color = const Color(0xFFD64545));
+        // Lit vending-machine glow spilling onto the sidewalk + shadow.
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(r.center.dx + 16 * scale, r.bottom + 8 * scale),
+            width: 96 * scale,
+            height: 20 * scale,
+          ),
+          Paint()..color = const Color(0xFFFFD98A).withValues(alpha: 0.35),
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(r, Radius.circular(6 * scale)),
+          Paint()..color = const Color(0xFFD64545),
+        );
         canvas.drawRect(
-            Rect.fromLTWH(r.left + 7 * scale, r.top + 10 * scale,
-                r.width - 14 * scale, r.height * 0.52),
-            Paint()..color = const Color(0xFFBFE9FF));
+          Rect.fromLTWH(
+            r.left + 7 * scale,
+            r.top + 10 * scale,
+            r.width - 14 * scale,
+            r.height * 0.52,
+          ),
+          Paint()..color = const Color(0xFFBFE9FF),
+        );
         for (var i = 0; i < 4; i++) {
           canvas.drawRect(
-              Rect.fromLTWH(r.left + (10 + i * 11) * scale, r.top + 16 * scale,
-                  7 * scale, 16 * scale),
-              Paint()
-                ..color = [
-                  const Color(0xFFF2C14E),
-                  const Color(0xFF4EA5D9),
-                  const Color(0xFF7FB069),
-                  const Color(0xFFE4572E)
-                ][i]);
+            Rect.fromLTWH(
+              r.left + (10 + i * 11) * scale,
+              r.top + 16 * scale,
+              7 * scale,
+              16 * scale,
+            ),
+            Paint()
+              ..color = [
+                const Color(0xFFF2C14E),
+                const Color(0xFF4EA5D9),
+                const Color(0xFF7FB069),
+                const Color(0xFFE4572E),
+              ][i],
+          );
         }
-        _text(canvas, '飲み物', Offset(r.center.dx, r.bottom - 20 * scale),
-            10 * scale, Colors.white,
-            bold: true);
+        _text(
+          canvas,
+          '飲み物',
+          Offset(r.center.dx, r.bottom - 20 * scale),
+          10 * scale,
+          Colors.white,
+          bold: true,
+        );
       }
       // Street signs.
       for (final (wx, label) in [
@@ -1809,37 +2220,102 @@ class _WorldPainter extends CustomPainter {
       ]) {
         final post = Offset((wx - cam.x) * scale, (430 - cam.y) * scale);
         canvas.drawLine(
-            post,
-            post + Offset(0, 70 * scale),
-            Paint()
-              ..color = const Color(0xFF37424D)
-              ..strokeWidth = 4 * scale);
+          post,
+          post + Offset(0, 70 * scale),
+          Paint()
+            ..color = const Color(0xFF37424D)
+            ..strokeWidth = 4 * scale,
+        );
         final signRect = Rect.fromCenter(
-            center: post + Offset(30 * scale, 6 * scale),
-            width: 92 * scale,
-            height: 26 * scale);
+          center: post + Offset(30 * scale, 6 * scale),
+          width: 92 * scale,
+          height: 26 * scale,
+        );
         canvas.drawRRect(
-            RRect.fromRectAndRadius(signRect, Radius.circular(5 * scale)),
-            Paint()..color = const Color(0xFF1F5FA8));
+          RRect.fromRectAndRadius(signRect, Radius.circular(5 * scale)),
+          Paint()..color = const Color(0xFF1F5FA8),
+        );
         _text(
-            canvas,
-            label,
-            Offset(signRect.center.dx, signRect.top + 5 * scale),
-            11 * scale,
-            Colors.white,
-            bold: true);
+          canvas,
+          label,
+          Offset(signRect.center.dx, signRect.top + 5 * scale),
+          11 * scale,
+          Colors.white,
+          bold: true,
+        );
       }
       // Parked bicycles.
       for (final wx in [700.0, 1650.0, 2430.0]) {
         _paintBicycle(
-            canvas, Offset((wx - cam.x) * scale, (512 - cam.y) * scale), 1, 0);
+          canvas,
+          Offset((wx - cam.x) * scale, (512 - cam.y) * scale),
+          1,
+          0,
+        );
+      }
+      // Trash bins + paper lanterns: small details that read as Japan.
+      for (final wx in [560.0, 1180.0, 1880.0]) {
+        final bin = _r(WorldRect(wx, 468, 30, 42));
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(bin, Radius.circular(4 * scale)),
+          Paint()..color = const Color(0xFF4A5A54),
+        );
+        canvas.drawRect(
+          Rect.fromLTWH(
+            bin.left - 2 * scale,
+            bin.top - 6 * scale,
+            bin.width + 4 * scale,
+            7 * scale,
+          ),
+          Paint()..color = const Color(0xFF37424D),
+        );
+        _text(
+          canvas,
+          'ごみ',
+          Offset(bin.center.dx, bin.top + 12 * scale),
+          9 * scale,
+          Colors.white,
+          bold: true,
+        );
+      }
+      for (final wx in [820.0, 1120.0, 2050.0]) {
+        final top = Offset((wx - cam.x) * scale, (356 - cam.y) * scale);
+        canvas.drawLine(
+          top,
+          top + Offset(0, 18 * scale),
+          Paint()
+            ..color = const Color(0xFF37424D)
+            ..strokeWidth = 2 * scale,
+        );
+        final lantern = Rect.fromCenter(
+          center: top + Offset(0, 42 * scale),
+          width: 34 * scale,
+          height: 48 * scale,
+        );
+        // Warm glow halo.
+        canvas.drawCircle(
+          lantern.center,
+          34 * scale,
+          Paint()..color = const Color(0xFFFFC46B).withValues(alpha: 0.22),
+        );
+        canvas.drawOval(lantern, Paint()..color = const Color(0xFFFFE8C2));
+        _text(
+          canvas,
+          '祭',
+          Offset(lantern.center.dx, lantern.top + 14 * scale),
+          16 * scale,
+          const Color(0xFFB03A2E),
+          bold: true,
+        );
       }
     }
     // Animated ambient life.
     final t = ambient?.value ?? 0;
     for (final actor in ambientActorsAt(t, scene.width)) {
-      final pos = Offset((actor.position.x - cam.x) * scale,
-          (actor.position.y - cam.y) * scale);
+      final pos = Offset(
+        (actor.position.x - cam.x) * scale,
+        (actor.position.y - cam.y) * scale,
+      );
       if (pos.dx < -160 || pos.dx > size.width + 160) continue;
       switch (actor.kind) {
         case AmbientKind.pedestrian:
@@ -1847,8 +2323,45 @@ class _WorldPainter extends CustomPainter {
         case AmbientKind.car:
           _paintCar(canvas, pos, actor);
         case AmbientKind.bicycle:
-          _paintBicycle(canvas, pos, actor.facing, actor.phase,
-              riderColor: Color(actor.colorValue));
+          _paintBicycle(
+            canvas,
+            pos,
+            actor.facing,
+            actor.phase,
+            riderColor: Color(actor.colorValue),
+          );
+          // Bicycle bell rings as it passes: expanding sound arcs.
+          final bell = (t * 1.4) % 1;
+          if (bell < 0.5) {
+            final bellPaint = Paint()
+              ..color = Colors.white.withValues(alpha: 0.65 - bell)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 2 * scale;
+            canvas.drawArc(
+              Rect.fromCircle(
+                center: pos + Offset(26 * scale, -52 * scale),
+                radius: (8 + bell * 30) * scale,
+              ),
+              -0.9,
+              1.8,
+              false,
+              bellPaint,
+            );
+            _text(
+              canvas,
+              '♪',
+              pos + Offset(34 * scale, -78 * scale),
+              16 * scale,
+              Colors.white,
+              bold: true,
+            );
+          }
+        case AmbientKind.train:
+          if (!_isDazaifu) _paintTrain(canvas, pos, actor);
+        case AmbientKind.bus:
+          _paintBus(canvas, pos, actor);
+        case AmbientKind.bird:
+          _paintBird(canvas, pos, actor);
       }
     }
     // Foreground shrubs (fastest layer, bottom edge).
@@ -1865,73 +2378,109 @@ class _WorldPainter extends CustomPainter {
     final s = scale * depthScale(actor.position.y, scene.height);
     final swing = math.sin(actor.phase);
     canvas.drawOval(
-        Rect.fromCenter(
-            center: feet + Offset(0, 3 * s), width: 30 * s, height: 8 * s),
-        Paint()..color = Colors.black.withValues(alpha: 0.25));
+      Rect.fromCenter(
+        center: feet + Offset(0, 3 * s),
+        width: 30 * s,
+        height: 8 * s,
+      ),
+      Paint()..color = Colors.black.withValues(alpha: 0.25),
+    );
     final hip = feet + Offset(0, -34 * s);
     for (final side in [-1, 1]) {
       canvas.drawLine(
-          hip,
-          feet +
-              Offset(side * swing * 11 * s, -math.max(0, side * swing) * 5 * s),
-          Paint()
-            ..color = const Color(0xFF33506E)
-            ..strokeWidth = 6 * s
-            ..strokeCap = StrokeCap.round);
+        hip,
+        feet +
+            Offset(side * swing * 11 * s, -math.max(0, side * swing) * 5 * s),
+        Paint()
+          ..color = const Color(0xFF33506E)
+          ..strokeWidth = 6 * s
+          ..strokeCap = StrokeCap.round,
+      );
     }
     canvas.drawRRect(
-        RRect.fromRectAndRadius(
-            Rect.fromLTWH(feet.dx - 11 * s, feet.dy - 62 * s, 22 * s, 30 * s),
-            Radius.circular(7 * s)),
-        Paint()..color = Color(actor.colorValue));
-    canvas.drawCircle(feet + Offset(0, -72 * s), 10 * s,
-        Paint()..color = const Color(0xFFF0C8A0));
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(feet.dx - 11 * s, feet.dy - 62 * s, 22 * s, 30 * s),
+        Radius.circular(7 * s),
+      ),
+      Paint()..color = Color(actor.colorValue),
+    );
+    canvas.drawCircle(
+      feet + Offset(0, -72 * s),
+      10 * s,
+      Paint()..color = const Color(0xFFF0C8A0),
+    );
     canvas.drawArc(
-        Rect.fromCircle(center: feet + Offset(0, -74 * s), radius: 10 * s),
-        math.pi,
-        math.pi,
-        true,
-        Paint()..color = const Color(0xFF2B211C));
+      Rect.fromCircle(center: feet + Offset(0, -74 * s), radius: 10 * s),
+      math.pi,
+      math.pi,
+      true,
+      Paint()..color = const Color(0xFF2B211C),
+    );
   }
 
   void _paintCar(Canvas canvas, Offset center, AmbientActor actor) {
     final s = scale;
     final dir = actor.facing.toDouble();
     canvas.drawOval(
+      Rect.fromCenter(
+        center: center + Offset(0, 26 * s),
+        width: 150 * s,
+        height: 16 * s,
+      ),
+      Paint()..color = Colors.black.withValues(alpha: 0.3),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: center, width: 150 * s, height: 42 * s),
+        Radius.circular(14 * s),
+      ),
+      Paint()..color = Color(actor.colorValue),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
         Rect.fromCenter(
-            center: center + Offset(0, 26 * s), width: 150 * s, height: 16 * s),
-        Paint()..color = Colors.black.withValues(alpha: 0.3));
-    canvas.drawRRect(
-        RRect.fromRectAndRadius(
-            Rect.fromCenter(center: center, width: 150 * s, height: 42 * s),
-            Radius.circular(14 * s)),
-        Paint()..color = Color(actor.colorValue));
-    canvas.drawRRect(
-        RRect.fromRectAndRadius(
-            Rect.fromCenter(
-                center: center + Offset(-6 * dir * s, -30 * s),
-                width: 82 * s,
-                height: 34 * s),
-            Radius.circular(12 * s)),
-        Paint()..color = Color(actor.colorValue));
+          center: center + Offset(-6 * dir * s, -30 * s),
+          width: 82 * s,
+          height: 34 * s,
+        ),
+        Radius.circular(12 * s),
+      ),
+      Paint()..color = Color(actor.colorValue),
+    );
     canvas.drawRect(
-        Rect.fromCenter(
-            center: center + Offset(-6 * dir * s, -32 * s),
-            width: 68 * s,
-            height: 20 * s),
-        Paint()..color = const Color(0xFFBFE9FF));
+      Rect.fromCenter(
+        center: center + Offset(-6 * dir * s, -32 * s),
+        width: 68 * s,
+        height: 20 * s,
+      ),
+      Paint()..color = const Color(0xFFBFE9FF),
+    );
     for (final dx in [-48.0, 48.0]) {
-      canvas.drawCircle(center + Offset(dx * s, 22 * s), 15 * s,
-          Paint()..color = const Color(0xFF22262B));
-      canvas.drawCircle(center + Offset(dx * s, 22 * s), 6 * s,
-          Paint()..color = const Color(0xFFC9D2D9));
+      canvas.drawCircle(
+        center + Offset(dx * s, 22 * s),
+        15 * s,
+        Paint()..color = const Color(0xFF22262B),
+      );
+      canvas.drawCircle(
+        center + Offset(dx * s, 22 * s),
+        6 * s,
+        Paint()..color = const Color(0xFFC9D2D9),
+      );
     }
-    canvas.drawCircle(center + Offset(72 * dir * s, 2 * s), 6 * s,
-        Paint()..color = const Color(0xFFFFF3A6));
+    canvas.drawCircle(
+      center + Offset(72 * dir * s, 2 * s),
+      6 * s,
+      Paint()..color = const Color(0xFFFFF3A6),
+    );
   }
 
-  void _paintBicycle(Canvas canvas, Offset ground, int facing, double phase,
-      {Color? riderColor}) {
+  void _paintBicycle(
+    Canvas canvas,
+    Offset ground,
+    int facing,
+    double phase, {
+    Color? riderColor,
+  }) {
     final s = scale;
     final wheel = Paint()
       ..color = const Color(0xFF2B3138)
@@ -1957,23 +2506,150 @@ class _WorldPainter extends CustomPainter {
       final pedal = math.sin(phase);
       for (final side in [-1, 1]) {
         canvas.drawLine(
-            hip,
-            ground + Offset((2 + side * pedal * 9) * s, -18 * s),
-            Paint()
-              ..color = const Color(0xFF33506E)
-              ..strokeWidth = 5.4 * s
-              ..strokeCap = StrokeCap.round);
+          hip,
+          ground + Offset((2 + side * pedal * 9) * s, -18 * s),
+          Paint()
+            ..color = const Color(0xFF33506E)
+            ..strokeWidth = 5.4 * s
+            ..strokeCap = StrokeCap.round,
+        );
       }
       canvas.drawLine(
-          hip,
-          hip + Offset(10 * facing * s, -30 * s),
-          Paint()
-            ..color = riderColor
-            ..strokeWidth = 11 * s
-            ..strokeCap = StrokeCap.round);
-      canvas.drawCircle(hip + Offset(13 * facing * s, -42 * s), 9 * s,
-          Paint()..color = const Color(0xFFF0C8A0));
+        hip,
+        hip + Offset(10 * facing * s, -30 * s),
+        Paint()
+          ..color = riderColor
+          ..strokeWidth = 11 * s
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawCircle(
+        hip + Offset(13 * facing * s, -42 * s),
+        9 * s,
+        Paint()..color = const Color(0xFFF0C8A0),
+      );
     }
+  }
+
+  void _paintTrain(Canvas canvas, Offset center, AmbientActor actor) {
+    final s = scale;
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: center + Offset(18 * s, 30 * s),
+        width: 430 * s,
+        height: 18 * s,
+      ),
+      Paint()..color = Colors.black.withValues(alpha: 0.28),
+    );
+    for (var car = 0; car < 2; car++) {
+      final body = Rect.fromCenter(
+        center: center + Offset((car * 216 - 108) * s, 0),
+        width: 208 * s,
+        height: 58 * s,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(body, Radius.circular(10 * s)),
+        Paint()..color = const Color(0xFFE8ECEF),
+      );
+      canvas.drawRect(
+        Rect.fromLTWH(body.left, body.top + 34 * s, body.width, 10 * s),
+        Paint()..color = Color(actor.colorValue),
+      );
+      for (var i = 0; i < 6; i++) {
+        canvas.drawRect(
+          Rect.fromLTWH(
+            body.left + (14 + i * 32) * s,
+            body.top + 10 * s,
+            22 * s,
+            18 * s,
+          ),
+          Paint()..color = const Color(0xFF8FC7DE),
+        );
+      }
+    }
+    _text(
+      canvas,
+      '鹿児島中央',
+      center + Offset(0, -44 * s),
+      13 * s,
+      Colors.white,
+      bold: true,
+    );
+  }
+
+  void _paintBus(Canvas canvas, Offset center, AmbientActor actor) {
+    final s = scale;
+    final dir = actor.facing.toDouble();
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: center + Offset(14 * s, 34 * s),
+        width: 220 * s,
+        height: 18 * s,
+      ),
+      Paint()..color = Colors.black.withValues(alpha: 0.3),
+    );
+    final body = Rect.fromCenter(
+      center: center,
+      width: 214 * s,
+      height: 62 * s,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(body, Radius.circular(12 * s)),
+      Paint()..color = Color(actor.colorValue),
+    );
+    for (var i = 0; i < 5; i++) {
+      canvas.drawRect(
+        Rect.fromLTWH(
+          body.left + (16 + i * 38) * s,
+          body.top + 10 * s,
+          28 * s,
+          22 * s,
+        ),
+        Paint()..color = const Color(0xFFBFE9FF),
+      );
+    }
+    _text(
+      canvas,
+      '鹿児島バス',
+      Offset(body.center.dx, body.bottom - 22 * s),
+      12 * s,
+      const Color(0xFF37424D),
+      bold: true,
+    );
+    for (final dx in [-72.0, 72.0]) {
+      canvas.drawCircle(
+        center + Offset(dx * s, 32 * s),
+        16 * s,
+        Paint()..color = const Color(0xFF22262B),
+      );
+    }
+    canvas.drawCircle(
+      center + Offset(104 * dir * s, 8 * s),
+      6 * s,
+      Paint()..color = const Color(0xFFFFF3A6),
+    );
+  }
+
+  void _paintBird(Canvas canvas, Offset pos, AmbientActor actor) {
+    final s = scale;
+    final flap = math.sin(actor.phase) * 7 * s;
+    final wing = Paint()
+      ..color = Color(actor.colorValue).withValues(alpha: 0.8)
+      ..strokeWidth = 2.6 * s
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    final left = Path()
+      ..moveTo(pos.dx - 16 * s, pos.dy + flap)
+      ..quadraticBezierTo(pos.dx - 7 * s, pos.dy - 6 * s, pos.dx, pos.dy);
+    final right = Path()
+      ..moveTo(pos.dx, pos.dy)
+      ..quadraticBezierTo(
+        pos.dx + 7 * s,
+        pos.dy - 6 * s,
+        pos.dx + 16 * s,
+        pos.dy + flap,
+      );
+    canvas.drawPath(left, wing);
+    canvas.drawPath(right, wing);
   }
 
   /// Perspective road trapezoid converging to a horizon vanishing point,
@@ -1988,15 +2664,23 @@ class _WorldPainter extends CustomPainter {
       ..lineTo(size.width * 0.08, size.height)
       ..close();
     canvas.drawPath(
-        road, Paint()..color = const Color(0xFF4A4F55).withValues(alpha: 0.34));
+      road,
+      Paint()..color = const Color(0xFF4A4F55).withValues(alpha: 0.34),
+    );
     // Edge lines
     final edge = Paint()
       ..color = Colors.white.withValues(alpha: 0.55)
       ..strokeWidth = 3;
-    canvas.drawLine(Offset(cx - size.width * 0.06, horizonY),
-        Offset(size.width * 0.08, size.height), edge);
-    canvas.drawLine(Offset(cx + size.width * 0.06, horizonY),
-        Offset(size.width * 0.92, size.height), edge);
+    canvas.drawLine(
+      Offset(cx - size.width * 0.06, horizonY),
+      Offset(size.width * 0.08, size.height),
+      edge,
+    );
+    canvas.drawLine(
+      Offset(cx + size.width * 0.06, horizonY),
+      Offset(size.width * 0.92, size.height),
+      edge,
+    );
     // Centre dashes, larger near camera, scrolling with player depth.
     final dashPaint = Paint()..color = Colors.white.withValues(alpha: 0.75);
     final scroll = (cam.y % 90) / 90;
@@ -2006,8 +2690,9 @@ class _WorldPainter extends CustomPainter {
       final w = 2 + 10 * t;
       final h = 3 + 22 * t;
       canvas.drawRect(
-          Rect.fromCenter(center: Offset(cx, y), width: w, height: h),
-          dashPaint);
+        Rect.fromCenter(center: Offset(cx, y), width: w, height: h),
+        dashPaint,
+      );
     }
   }
 
@@ -2033,16 +2718,20 @@ class _WorldPainter extends CustomPainter {
 
   void _paintInterior(Canvas canvas, Size size) {
     if (photoBackground) {
-      canvas.drawRect(Offset.zero & size,
-          Paint()..color = Colors.white.withValues(alpha: 0.14));
+      canvas.drawRect(
+        Offset.zero & size,
+        Paint()..color = Colors.white.withValues(alpha: 0.14),
+      );
     } else {
       canvas.drawRect(
-          Offset.zero & size, Paint()..color = const Color(0xFFF3EAD9));
+        Offset.zero & size,
+        Paint()..color = const Color(0xFFF3EAD9),
+      );
     }
     // Floor tiles
     final tile = Paint()
-      ..color =
-          const Color(0xFFE2D5BE).withValues(alpha: photoBackground ? 0.35 : 1)
+      ..color = const Color(0xFFE2D5BE)
+          .withValues(alpha: photoBackground ? 0.35 : 1)
       ..strokeWidth = 1;
     for (var x = 0.0; x <= scene.width; x += 75) {
       canvas.drawLine(
@@ -2060,37 +2749,68 @@ class _WorldPainter extends CustomPainter {
     }
     // Back wall
     canvas.drawRect(
-        _r(const WorldRect(0, 0, 900, 70)),
-        Paint()
-          ..color = const Color(0xFF8A6D4F)
-              .withValues(alpha: photoBackground ? 0.75 : 1));
+      _r(const WorldRect(0, 0, 900, 70)),
+      Paint()
+        ..color = const Color(0xFF8A6D4F)
+            .withValues(alpha: photoBackground ? 0.75 : 1),
+    );
     final location = locations.firstWhere((l) => l.id == scene.id);
-    _text(canvas, '${location.sign}  ${location.nameJa}',
-        Offset((450 - cam.x) * scale, (24 - cam.y) * scale), 18, Colors.white,
-        bold: true);
+    _text(
+      canvas,
+      '${location.sign}  ${location.nameJa}',
+      Offset((450 - cam.x) * scale, (24 - cam.y) * scale),
+      18,
+      Colors.white,
+      bold: true,
+    );
 
+    // Warm ceiling-light pools on the floor.
+    for (final lx in [220.0, 450.0, 680.0]) {
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset((lx - cam.x) * scale, (330 - cam.y) * scale),
+          width: 300 * scale,
+          height: 150 * scale,
+        ),
+        Paint()..color = const Color(0xFFFFE3A3).withValues(alpha: 0.16),
+      );
+    }
     for (final obstacle in scene.obstacles) {
       final r = _r(obstacle);
       final isCounter = obstacle.width >= 300 && obstacle.top < 220;
+      // Contact shadow under shelves/counters grounds them in the room.
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(r.center.dx + 14 * scale, r.bottom + 8 * scale),
+          width: r.width * 1.04,
+          height: 18 * scale,
+        ),
+        Paint()..color = Colors.black.withValues(alpha: 0.20),
+      );
       canvas.drawRRect(
         RRect.fromRectAndRadius(r, const Radius.circular(8)),
         Paint()
-          ..color =
-              isCounter ? const Color(0xFF6B4F35) : const Color(0xFF2E7D6B),
+          ..color = isCounter
+              ? const Color(0xFF6B4F35)
+              : const Color(0xFF2E7D6B),
       );
       // Goods on shelves / counter items
       final goods = [
         const Color(0xFFF2C14E),
         const Color(0xFFE4572E),
         const Color(0xFF4EA5D9),
-        const Color(0xFF7FB069)
+        const Color(0xFF7FB069),
       ];
       final count = (obstacle.width / 46).floor();
       for (var i = 0; i < count; i++) {
         canvas.drawRRect(
           RRect.fromRectAndRadius(
-            Rect.fromLTWH(r.left + 8 + i * 46 * scale, r.top + 7, 30 * scale,
-                r.height - 14),
+            Rect.fromLTWH(
+              r.left + 8 + i * 46 * scale,
+              r.top + 7,
+              30 * scale,
+              r.height - 14,
+            ),
             const Radius.circular(4),
           ),
           Paint()..color = goods[i % goods.length],
@@ -2115,14 +2835,20 @@ class _WorldPainter extends CustomPainter {
     final exit = _r(const WorldRect(408, 548, 84, 52));
     canvas.drawRect(exit, Paint()..color = const Color(0xFFFFF3D6));
     canvas.drawRect(
-        exit,
-        Paint()
-          ..color = const Color(0xFF37424D)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2);
-    _text(canvas, _isDazaifu ? '出口 Ra đường cây' : '出口 Ra phố',
-        exit.center + const Offset(0, -8), 11, const Color(0xFF37424D),
-        bold: true);
+      exit,
+      Paint()
+        ..color = const Color(0xFF37424D)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+    _text(
+      canvas,
+      _isDazaifu ? '出口 Ra đường cây' : '出口 Ra phố',
+      exit.center + const Offset(0, -8),
+      11,
+      const Color(0xFF37424D),
+      bold: true,
+    );
   }
 
   void _labelPill(Canvas canvas, String text, Offset center) {
@@ -2146,13 +2872,20 @@ class _WorldPainter extends CustomPainter {
       const Radius.circular(10),
     );
     canvas.drawRRect(
-        rect, Paint()..color = Colors.white.withValues(alpha: 0.88));
+      rect,
+      Paint()..color = Colors.white.withValues(alpha: 0.88),
+    );
     painter.paint(canvas, Offset(center.dx - painter.width / 2, center.dy + 1));
   }
 
   void _text(
-      Canvas canvas, String text, Offset center, double fontSize, Color color,
-      {bool bold = false}) {
+    Canvas canvas,
+    String text,
+    Offset center,
+    double fontSize,
+    Color color, {
+    bool bold = false,
+  }) {
     final painter = TextPainter(
       text: TextSpan(
         text: text,
@@ -2174,5 +2907,7 @@ class _WorldPainter extends CustomPainter {
       old.cam.y != cam.y ||
       old.petalPhase != petalPhase ||
       old.completed != completed ||
-      old.photoBackground != photoBackground;
+      old.photoBackground != photoBackground ||
+      old.player?.x != player?.x ||
+      old.player?.y != player?.y;
 }

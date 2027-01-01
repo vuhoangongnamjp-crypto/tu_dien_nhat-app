@@ -427,11 +427,11 @@ void main() {
         'acceptance: version, player label, audio bar and chips visible',
         (tester) async {
       await pumpGame(tester);
-      expect(find.text('2.5D v2027.01.01.3'), findsOneWidget);
+      expect(find.text('2.5D v2027.01.01.4'), findsOneWidget);
       expect(find.byKey(const Key('person-label-Bạn')), findsOneWidget);
       await tester.tap(find.byKey(const Key('city-dazaifu')));
       await tester.pumpAndSettle();
-      expect(find.text('2.5D v2027.01.01.3'), findsOneWidget);
+      expect(find.text('2.5D v2027.01.01.4'), findsOneWidget);
       await tester.ensureVisible(find.textContaining('Mei · Miko'));
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Mei · Miko'));

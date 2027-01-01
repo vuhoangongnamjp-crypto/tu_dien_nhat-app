@@ -32,6 +32,8 @@ services:
         sync: false
       - key: MINAMI_3D_PROVIDER_API_KEY
         sync: false
+      - key: MINAMI_3D_RENDER_CODES
+        sync: false
       - key: MINAMI_3D_WEBHOOK_URL
         sync: false
       - key: MINAMI_3D_WEBHOOK_SECRET

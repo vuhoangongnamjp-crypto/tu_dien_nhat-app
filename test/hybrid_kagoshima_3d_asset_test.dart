@@ -1,0 +1,48 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('Kagoshima-Chuo pilot is a self-contained glTF 2.0 scene', () async {
+    final decoded = jsonDecode(
+      await rootBundle.loadString('assets/models/kagoshima_chuo_hybrid.gltf'),
+    ) as Map<String, dynamic>;
+
+    expect((decoded['asset'] as Map<String, dynamic>)['version'], '2.0');
+    expect(decoded['scenes'], isNotEmpty);
+    expect(decoded['nodes'], hasLength(2));
+    expect(decoded['meshes'], hasLength(2));
+    expect(decoded['materials'], hasLength(2));
+
+    final buffers = (decoded['buffers'] as List).cast<Map<String, dynamic>>();
+    expect(buffers, hasLength(1));
+    final byteLength = buffers.single['byteLength'] as int;
+    expect(byteLength, greaterThan(100000));
+    expect(
+      buffers.single['uri'],
+      startsWith('data:application/octet-stream;base64,'),
+    );
+
+    final images = (decoded['images'] as List).cast<Map<String, dynamic>>();
+    expect(images, hasLength(1));
+    expect(images.single['uri'], startsWith('data:image/jpeg;base64,'));
+
+    final views =
+        (decoded['bufferViews'] as List).cast<Map<String, dynamic>>();
+    for (final view in views) {
+      final start = (view['byteOffset'] as int?) ?? 0;
+      expect(start + (view['byteLength'] as int), lessThanOrEqualTo(byteLength));
+      expect(start % 4, 0, reason: 'glTF buffer views must be 4-byte aligned');
+    }
+
+    final accessors =
+        (decoded['accessors'] as List).cast<Map<String, dynamic>>();
+    for (final accessor in accessors) {
+      expect(accessor['bufferView'] as int, inInclusiveRange(0, views.length - 1));
+      expect(accessor['count'] as int, greaterThan(0));
+    }
+  });
+}

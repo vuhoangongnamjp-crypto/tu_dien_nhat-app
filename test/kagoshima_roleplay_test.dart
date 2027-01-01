@@ -182,6 +182,14 @@ void main() {
       expect(dazaifuChip.dy, kagoshimaChip.dy);
       expect(dazaifuChip.dx, greaterThan(kagoshimaChip.dx));
       expect(find.textContaining('NHIỆM VỤ TRÊN PHỐ'), findsOneWidget);
+      // Third-person HUD: minimap top-left, joystick bottom-left.
+      expect(find.byKey(const Key('game-minimap')), findsOneWidget);
+      expect(find.byKey(const Key('kagoshima-joystick')), findsOneWidget);
+      final minimap = tester.getTopLeft(find.byKey(const Key('game-minimap')));
+      final joystick =
+          tester.getTopLeft(find.byKey(const Key('kagoshima-joystick')));
+      expect(minimap.dy, lessThan(joystick.dy));
+      expect(minimap.dx, lessThan(60));
       expect(tester.takeException(), isNull);
     });
 
@@ -262,6 +270,27 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('NHIỆM VỤ Ở DAZAIFU'), findsOneWidget);
       expect(find.textContaining('Thầy Mori'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('landscape layout', () {
+    testWidgets('wide scene renders in landscape', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.view.physicalSize = const Size(900, 500);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: MinamiKagoshimaRoleplayScreen(
+              micEnabled: false, facebookWebview: false),
+        ),
+      );
+      await tester.pump();
+      expect(find.byKey(const Key('game-minimap')), findsOneWidget);
+      final scene =
+          tester.getSize(find.byKey(const Key('kagoshima-game-viewport')));
+      expect(scene.width, greaterThan(scene.height));
       expect(tester.takeException(), isNull);
     });
   });
@@ -369,6 +398,35 @@ void main() {
       expect(e.player.sceneId, 'dz-tenmangu');
       e.teleport('dz-tenmangu', const Vec(450, 300));
       expect(e.nearbyNpc(), isNotNull);
+    });
+
+    test('third-person camera anchors player lower-centre', () {
+      final cam = thirdPersonCameraOffset(
+        player: const Vec(840, 500),
+        sceneWidth: 1680,
+        sceneHeight: 760,
+        viewWidth: 600,
+        viewHeight: 450,
+      );
+      // Player sits at 68% down the view, not centred.
+      expect((500 - cam.y) / 450, closeTo(0.68, 0.01));
+      expect((840 - cam.x) / 600, closeTo(0.5, 0.01));
+    });
+
+    test('depth scale grows toward camera; minimap projection clamps', () {
+      expect(depthScale(700, 760), greaterThan(depthScale(100, 760)));
+      expect(depthScale(0, 760), closeTo(0.72, 0.01));
+      final m = minimapPoint(const Vec(9999, -5), 1680, 760, 100, 80);
+      expect(m.x, 100);
+      expect(m.y, 0);
+    });
+
+    test('nearby door detected for action hint', () {
+      final e = engine();
+      e.teleport('street', streetDoorSpawn('combini'));
+      expect(e.nearbyDoor(), isNotNull);
+      e.teleport('street', const Vec(840, 720));
+      expect(e.nearbyDoor(), isNull);
     });
 
     test('camera clamps to scene bounds', () {

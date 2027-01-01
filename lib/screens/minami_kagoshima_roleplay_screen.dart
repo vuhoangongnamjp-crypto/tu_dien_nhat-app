@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/scheduler.dart' show Ticker;
@@ -523,19 +524,27 @@ class _MinamiKagoshimaRoleplayScreenState
         ClipRRect(
           borderRadius: BorderRadius.circular(20),
           child: AspectRatio(
-            aspectRatio: 0.85,
+            // Fullscreen-ish: tall in portrait, wide in landscape.
+            aspectRatio:
+                MediaQuery.orientationOf(context) == Orientation.landscape
+                    ? 1.9
+                    : 0.85,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final viewW = constraints.maxWidth;
                 final viewH = constraints.maxHeight;
-                // World units visible: zoom so character is readable.
-                const scale = 0.62;
-                final cam = cameraOffset(
+                // Zoomed-in third-person view behind the character.
+                const scale = 0.92;
+                final cam = thirdPersonCameraOffset(
                   player: _world.player.position,
                   sceneWidth: scene.width,
                   sceneHeight: scene.height,
                   viewWidth: viewW / scale,
                   viewHeight: viewH / scale,
+                );
+                final parallax = Offset(
+                  -(cam.x / scene.width) * 36,
+                  -(cam.y / scene.height) * 14,
                 );
                 Offset toScreen(Vec v) =>
                     Offset((v.x - cam.x) * scale, (v.y - cam.y) * scale);
@@ -564,13 +573,19 @@ class _MinamiKagoshimaRoleplayScreenState
                         // Real photo background, fully visible.
                         if (!scene.isInterior || scene.id == 'dz-tenmangu')
                           Positioned.fill(
-                            child: _PhotoImage(
-                              asset: scene.id == 'dz-tenmangu'
-                                  ? _locationPhotos['dz-tenmangu']!
-                                  : (_cityId == 'dazaifu'
-                                      ? _locationPhotos['dz-gate']!
-                                      : _locationPhotos['station']!),
-                              height: viewH,
+                            child: Transform.translate(
+                              offset: parallax,
+                              child: Transform.scale(
+                                scale: 1.12,
+                                child: _PhotoImage(
+                                  asset: scene.id == 'dz-tenmangu'
+                                      ? _locationPhotos['dz-tenmangu']!
+                                      : (_cityId == 'dazaifu'
+                                          ? _locationPhotos['dz-gate']!
+                                          : _locationPhotos['station']!),
+                                  height: viewH,
+                                ),
+                              ),
                             ),
                           ),
                         Positioned.fill(
@@ -596,8 +611,10 @@ class _MinamiKagoshimaRoleplayScreenState
                         // NPCs
                         for (final n in scene.npcs)
                           Positioned(
-                            left: toScreen(n.position).dx - 22,
-                            top: toScreen(n.position).dy - 52,
+                            left: toScreen(n.position).dx -
+                                34 * depthScale(n.position.y, scene.height),
+                            top: toScreen(n.position).dy -
+                                104 * depthScale(n.position.y, scene.height),
                             child: _personFigure(
                               face: _allCharacters
                                   .firstWhere(
@@ -611,23 +628,40 @@ class _MinamiKagoshimaRoleplayScreenState
                               walkPhase: 0,
                               moving: false,
                               facing: -1,
+                              sizeScale: depthScale(n.position.y, scene.height),
                             ),
                           ),
                         // Player
+                        // Large back-view player, camera behind/above.
                         Positioned(
-                          left: toScreen(_world.player.position).dx - 22,
-                          top: toScreen(_world.player.position).dy - 52,
+                          left: toScreen(_world.player.position).dx -
+                              46 *
+                                  depthScale(
+                                      _world.player.position.y, scene.height),
+                          top: toScreen(_world.player.position).dy -
+                              140 *
+                                  depthScale(
+                                      _world.player.position.y, scene.height),
                           child: _personFigure(
-                            face: '🙂',
+                            face: '',
                             label: 'Bạn',
-                            shirt: const Color(0xFF963D43),
+                            shirt: const Color(0xFFE8E2D8),
                             walkPhase: _world.player.walkPhase,
                             moving: _world.player.moving,
                             facing: _world.player.facing,
+                            backView: true,
+                            sizeScale: depthScale(
+                                    _world.player.position.y, scene.height) *
+                                1.35,
                           ),
                         ),
                         Positioned(
                           left: 10,
+                          top: 10,
+                          child: _minimap(scene),
+                        ),
+                        Positioned(
+                          right: 10,
                           top: 10,
                           child: Chip(
                             avatar: Icon(
@@ -644,24 +678,73 @@ class _MinamiKagoshimaRoleplayScreenState
                           bottom: 14,
                           child: _joystick(),
                         ),
-                        if (npc != null && _active == null)
+                        if (_active == null)
                           Positioned(
-                            right: 12,
+                            right: 14,
                             bottom: 14,
-                            child: FilledButton.icon(
-                              key: const Key('talk-to-npc'),
-                              onPressed: () => _startQuest(
-                                _allCharacters.firstWhere(
-                                  (c) => c.locationId == npc.characterId,
-                                ),
-                              ),
-                              style: FilledButton.styleFrom(
-                                minimumSize: const Size(0, 52),
-                              ),
-                              icon: const Icon(Icons.chat_bubble_rounded),
-                              label: Text(
-                                'Nói chuyện với ${_allCharacters.firstWhere((c) => c.locationId == npc.characterId).name}',
-                              ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (_world.nearbyDoor() != null && npc == null)
+                                  Container(
+                                    margin: const EdgeInsets.only(bottom: 8),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 6),
+                                    decoration: BoxDecoration(
+                                      color:
+                                          Colors.black.withValues(alpha: 0.55),
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Text(
+                                      _world.nearbyDoor()!.labelVi,
+                                      style: const TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w700),
+                                    ),
+                                  ),
+                                if (npc != null)
+                                  Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SizedBox(
+                                        width: 68,
+                                        height: 68,
+                                        child: FilledButton(
+                                          key: const Key('talk-to-npc'),
+                                          onPressed: () => _startQuest(
+                                            _allCharacters.firstWhere(
+                                              (c) =>
+                                                  c.locationId ==
+                                                  npc.characterId,
+                                            ),
+                                          ),
+                                          style: FilledButton.styleFrom(
+                                            shape: const CircleBorder(),
+                                            padding: EdgeInsets.zero,
+                                          ),
+                                          child: const Icon(
+                                              Icons.chat_bubble_rounded,
+                                              size: 30),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        'Nói chuyện\n${_allCharacters.firstWhere((c) => c.locationId == npc.characterId).name}',
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w800,
+                                          shadows: [
+                                            Shadow(
+                                                color: Colors.black87,
+                                                blurRadius: 4)
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                              ],
                             ),
                           ),
                       ],
@@ -693,11 +776,34 @@ class _MinamiKagoshimaRoleplayScreenState
     );
   }
 
+  /// Minimap top-left like the reference: locations + player dot.
+  Widget _minimap(WorldScene scene) {
+    return Container(
+      key: const Key('game-minimap'),
+      width: 108,
+      height: 80,
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.42),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white70, width: 1.5),
+      ),
+      child: CustomPaint(
+        painter: _MinimapPainter(
+          scene: scene,
+          player: _world.player.position,
+          buildings: scene.isInterior
+              ? const {}
+              : (_cityId == 'dazaifu' ? dazaifuBuildings : streetBuildings),
+        ),
+      ),
+    );
+  }
+
   Widget _joystick() {
     return GestureDetector(
       key: const Key('kagoshima-joystick'),
       onPanUpdate: (d) {
-        const radius = 44.0;
+        const radius = 52.0;
         var v = Vec(d.localPosition.dx - radius, d.localPosition.dy - radius);
         if (v.length > radius) v = v.normalized.scale(radius);
         _ensureTicker();
@@ -706,19 +812,19 @@ class _MinamiKagoshimaRoleplayScreenState
       onPanEnd: (_) => setState(() => _joyInput = const Vec(0, 0)),
       onPanCancel: () => setState(() => _joyInput = const Vec(0, 0)),
       child: Container(
-        width: 88,
-        height: 88,
+        width: 104,
+        height: 104,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.black.withValues(alpha: 0.28),
+          color: Colors.black.withValues(alpha: 0.22),
           border: Border.all(color: Colors.white70, width: 2),
         ),
         child: Center(
           child: Transform.translate(
-            offset: Offset(_joyInput.x * 24, _joyInput.y * 24),
+            offset: Offset(_joyInput.x * 30, _joyInput.y * 30),
             child: Container(
-              width: 38,
-              height: 38,
+              width: 46,
+              height: 46,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.white,
@@ -739,27 +845,31 @@ class _MinamiKagoshimaRoleplayScreenState
     required double walkPhase,
     required bool moving,
     required int facing,
+    bool backView = false,
+    double sizeScale = 1,
   }) {
     return SizedBox(
-      width: 44,
-      height: 72,
+      width: 68 * sizeScale,
+      height: 104 * sizeScale,
       child: CustomPaint(
         painter: _PersonPainter(
           shirt: shirt,
           walkPhase: walkPhase,
           moving: moving,
           facing: facing,
+          backView: backView,
         ),
         child: Column(
           children: [
-            Text(face, style: const TextStyle(fontSize: 20)),
+            if (face.isNotEmpty)
+              Text(face, style: TextStyle(fontSize: 22 * sizeScale)),
             const Spacer(),
             Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                fontSize: 9,
+                fontSize: 10,
                 fontWeight: FontWeight.w800,
                 color: Colors.white,
                 shadows: [Shadow(color: Colors.black87, blurRadius: 4)],
@@ -1201,62 +1311,194 @@ class _PhotoImage extends StatelessWidget {
   }
 }
 
-/// Person figure: head space (emoji), torso, swinging arms and legs.
+/// Detailed person: back view for the player (hair, shirt back, jeans,
+/// shoes, shadow), front emoji head for NPCs. Legs/arms swing with sin.
 class _PersonPainter extends CustomPainter {
   const _PersonPainter({
     required this.shirt,
     required this.walkPhase,
     required this.moving,
     required this.facing,
+    this.backView = false,
   });
   final Color shirt;
   final double walkPhase;
   final bool moving;
   final int facing;
+  final bool backView;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final swing = moving ? (walkPhase % 6.28318) : 0.0;
-    final legSwing = moving
-        ? 9 * (swing < 3.14159 ? 1 : -1) * ((swing % 3.14159) / 3.14159)
-        : 0.0;
-    final bob = moving ? -2.0 : 0.0;
+    final u = size.width / 68; // unit scale
+    final swing = moving ? math.sin(walkPhase) : 0.0;
+    final bob = moving ? -2.4 * u * (0.5 + 0.5 * math.cos(walkPhase * 2)) : 0.0;
     final cx = size.width / 2;
-    // Shadow
+    final groundY = size.height - 12 * u;
+    // Soft shadow
     canvas.drawOval(
       Rect.fromCenter(
-          center: Offset(cx, size.height - 8), width: 30, height: 8),
-      Paint()..color = Colors.black.withValues(alpha: 0.28),
+          center: Offset(cx, groundY + 6 * u), width: 44 * u, height: 11 * u),
+      Paint()..color = Colors.black.withValues(alpha: 0.32),
     );
-    final legPaint = Paint()
-      ..color = const Color(0xFF2F3E55)
-      ..strokeWidth = 6
-      ..strokeCap = StrokeCap.round;
-    final hipY = 44 + bob;
-    canvas.drawLine(
-        Offset(cx - 4, hipY), Offset(cx - 6 + legSwing, 62), legPaint);
-    canvas.drawLine(
-        Offset(cx + 4, hipY), Offset(cx + 6 - legSwing, 62), legPaint);
-    // Torso
-    final torso = RRect.fromRectAndRadius(
-      Rect.fromLTWH(cx - 11, 24 + bob, 22, 24),
-      const Radius.circular(8),
+    final hipY = size.height * 0.58 + bob;
+    final shoulderY = size.height * 0.34 + bob;
+    // Legs (jeans) with shoes, opposite swing + lift
+    for (final side in [-1, 1]) {
+      final phase = side * swing;
+      final footX = cx + side * 8 * u + phase * 13 * u;
+      final footY = groundY - (moving ? math.max(0, phase) * 7 * u : 0);
+      final kneeX = cx + side * 7 * u + phase * 6 * u;
+      final kneeY = (hipY + footY) / 2;
+      final leg = Paint()
+        ..color = const Color(0xFF33506E)
+        ..strokeWidth = 10 * u
+        ..strokeCap = StrokeCap.round;
+      canvas.drawLine(
+          Offset(cx + side * 6 * u, hipY), Offset(kneeX, kneeY), leg);
+      canvas.drawLine(Offset(kneeX, kneeY), Offset(footX, footY - 3 * u), leg);
+      // Shoe
+      canvas.drawOval(
+        Rect.fromCenter(
+            center: Offset(footX + 2 * u, footY), width: 16 * u, height: 7 * u),
+        Paint()..color = const Color(0xFF6B4A2F),
+      );
+    }
+    // Torso: shirt back with shading and fold lines
+    final torsoRect =
+        Rect.fromLTWH(cx - 17 * u, shoulderY, 34 * u, hipY - shoulderY + 6 * u);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(torsoRect, Radius.circular(10 * u)),
+      Paint()..color = shirt,
     );
-    canvas.drawRRect(torso, Paint()..color = shirt);
-    // Arms swing opposite legs
-    final armPaint = Paint()
-      ..color = shirt
-      ..strokeWidth = 5
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(Offset(cx - 11, 30 + bob),
-        Offset(cx - 16 - legSwing * 0.7, 46 + bob), armPaint);
-    canvas.drawLine(Offset(cx + 11, 30 + bob),
-        Offset(cx + 16 + legSwing * 0.7, 46 + bob), armPaint);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+          Rect.fromLTWH(cx + 4 * u, shoulderY, 13 * u, torsoRect.height),
+          Radius.circular(10 * u)),
+      Paint()..color = Colors.black.withValues(alpha: 0.10),
+    );
+    if (backView) {
+      final fold = Paint()
+        ..color = Colors.black.withValues(alpha: 0.14)
+        ..strokeWidth = 1.6 * u;
+      canvas.drawLine(Offset(cx - 8 * u, shoulderY + 8 * u),
+          Offset(cx - 6 * u, hipY), fold);
+      canvas.drawLine(Offset(cx + 8 * u, shoulderY + 8 * u),
+          Offset(cx + 6 * u, hipY), fold);
+    }
+    // Arms: sleeves + skin forearms/hands, swing opposite legs
+    for (final side in [-1, 1]) {
+      final phase = -side * swing;
+      final handX = cx + side * 24 * u + phase * 9 * u;
+      final handY = hipY + 4 * u - (moving ? math.max(0, phase) * 4 * u : 0);
+      final elbowX = cx + side * 21 * u + phase * 4 * u;
+      final elbowY = (shoulderY + handY) / 2 + 4 * u;
+      canvas.drawLine(
+        Offset(cx + side * 16 * u, shoulderY + 6 * u),
+        Offset(elbowX, elbowY),
+        Paint()
+          ..color = shirt
+          ..strokeWidth = 9 * u
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawLine(
+        Offset(elbowX, elbowY),
+        Offset(handX, handY),
+        Paint()
+          ..color = const Color(0xFFF0C8A0)
+          ..strokeWidth = 7 * u
+          ..strokeCap = StrokeCap.round,
+      );
+      canvas.drawCircle(Offset(handX, handY), 4.5 * u,
+          Paint()..color = const Color(0xFFF0C8A0));
+    }
+    // Head: back of hair for player; NPC emoji sits on top instead.
+    if (backView) {
+      final headC = Offset(cx, shoulderY - 13 * u);
+      // Neck + ears
+      canvas.drawRect(
+          Rect.fromCenter(
+              center: Offset(cx, shoulderY - 2 * u),
+              width: 10 * u,
+              height: 10 * u),
+          Paint()..color = const Color(0xFFF0C8A0));
+      canvas.drawCircle(Offset(cx - 13 * u, headC.dy + 2 * u), 4 * u,
+          Paint()..color = const Color(0xFFF0C8A0));
+      canvas.drawCircle(Offset(cx + 13 * u, headC.dy + 2 * u), 4 * u,
+          Paint()..color = const Color(0xFFF0C8A0));
+      // Hair mass with highlight strands
+      canvas.drawOval(
+        Rect.fromCenter(center: headC, width: 30 * u, height: 34 * u),
+        Paint()..color = const Color(0xFF2B211C),
+      );
+      final strand = Paint()
+        ..color = const Color(0xFF57453A)
+        ..strokeWidth = 2 * u
+        ..strokeCap = StrokeCap.round;
+      for (var i = -2; i <= 2; i++) {
+        canvas.drawLine(
+          Offset(cx + i * 5 * u, headC.dy - 13 * u),
+          Offset(cx + i * 6 * u, headC.dy + 12 * u),
+          strand,
+        );
+      }
+    }
   }
 
   @override
   bool shouldRepaint(covariant _PersonPainter old) =>
-      old.walkPhase != walkPhase || old.moving != moving || old.shirt != shirt;
+      old.walkPhase != walkPhase ||
+      old.moving != moving ||
+      old.shirt != shirt ||
+      old.backView != backView;
+}
+
+class _MinimapPainter extends CustomPainter {
+  const _MinimapPainter({
+    required this.scene,
+    required this.player,
+    required this.buildings,
+  });
+  final WorldScene scene;
+  final Vec player;
+  final Map<String, WorldRect> buildings;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final road = Paint()
+      ..color = Colors.white.withValues(alpha: 0.35)
+      ..strokeWidth = 7
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(Offset(8, size.height * 0.72),
+        Offset(size.width - 8, size.height * 0.72), road);
+    Offset pt(Vec v) {
+      final m = minimapPoint(
+          v, scene.width, scene.height, size.width - 16, size.height - 16);
+      return Offset(m.x + 8, m.y + 8);
+    }
+
+    for (final b in buildings.values) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            Rect.fromCenter(center: pt(b.center), width: 13, height: 10),
+            const Radius.circular(2)),
+        Paint()..color = Colors.white.withValues(alpha: 0.75),
+      );
+    }
+    for (final n in scene.npcs) {
+      canvas.drawCircle(
+          pt(n.position), 3.5, Paint()..color = const Color(0xFF7BE3A8));
+    }
+    // Player dot with white ring + facing tick
+    final p = pt(player);
+    canvas.drawCircle(p, 7, Paint()..color = Colors.white);
+    canvas.drawCircle(p, 5, Paint()..color = const Color(0xFF2196F3));
+  }
+
+  @override
+  bool shouldRepaint(covariant _MinimapPainter old) =>
+      old.player.x != player.x ||
+      old.player.y != player.y ||
+      old.scene.id != scene.id;
 }
 
 /// Street + interior scene painter in world coordinates.
@@ -1329,6 +1571,7 @@ class _WorldPainter extends CustomPainter {
           Paint()..color = const Color(0xFF7A8B99).withValues(alpha: 0.55));
     }
 
+    _paintPerspectiveRoad(canvas, size);
     if (_isDazaifu) _paintSakuraRoad(canvas, size);
     for (final location in locations) {
       final rect = buildings[location.id]!;
@@ -1375,6 +1618,41 @@ class _WorldPainter extends CustomPainter {
             : location.nameVi,
         Offset(r.center.dx, r.bottom + 10),
       );
+    }
+  }
+
+  /// Perspective road trapezoid converging to a horizon vanishing point,
+  /// dashes scroll with camera so walking feels forward like the reference.
+  void _paintPerspectiveRoad(Canvas canvas, Size size) {
+    final horizonY = size.height * 0.42;
+    final cx = size.width / 2;
+    final road = Path()
+      ..moveTo(cx - size.width * 0.06, horizonY)
+      ..lineTo(cx + size.width * 0.06, horizonY)
+      ..lineTo(size.width * 0.92, size.height)
+      ..lineTo(size.width * 0.08, size.height)
+      ..close();
+    canvas.drawPath(
+        road, Paint()..color = const Color(0xFF4A4F55).withValues(alpha: 0.34));
+    // Edge lines
+    final edge = Paint()
+      ..color = Colors.white.withValues(alpha: 0.55)
+      ..strokeWidth = 3;
+    canvas.drawLine(Offset(cx - size.width * 0.06, horizonY),
+        Offset(size.width * 0.08, size.height), edge);
+    canvas.drawLine(Offset(cx + size.width * 0.06, horizonY),
+        Offset(size.width * 0.92, size.height), edge);
+    // Centre dashes, larger near camera, scrolling with player depth.
+    final dashPaint = Paint()..color = Colors.white.withValues(alpha: 0.75);
+    final scroll = (cam.y % 90) / 90;
+    for (var i = 0; i < 6; i++) {
+      final t = ((i + scroll) / 6).clamp(0.0, 1.0);
+      final y = horizonY + (size.height - horizonY) * t * t;
+      final w = 2 + 10 * t;
+      final h = 3 + 22 * t;
+      canvas.drawRect(
+          Rect.fromCenter(center: Offset(cx, y), width: w, height: h),
+          dashPaint);
     }
   }
 

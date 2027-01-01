@@ -11,8 +11,10 @@ void main() {
       expect(kagoshimaLocations, hasLength(8));
       expect(kagoshimaCharacters, hasLength(8));
       final ids = kagoshimaLocations.map((l) => l.id).toSet();
-      expect(ids,
-          containsAll(['postoffice', 'supermarket', 'vending', 'combini']));
+      expect(
+        ids,
+        containsAll(['postoffice', 'supermarket', 'vending', 'combini']),
+      );
       final locationIds = kagoshimaLocations.map((l) => l.id).toSet();
       for (final character in kagoshimaCharacters) {
         expect(locationIds, contains(character.locationId));
@@ -58,8 +60,10 @@ void main() {
         expect(c.steps.length, c.locationId == 'dz-tenmangu' ? 4 : 3);
         expect(c.maxPoints, c.steps.length * 10);
         for (final step in c.steps) {
-          expect(step.choices.map((x) => x.points).toSet(),
-              containsAll(<int>[10, 5, 0]));
+          expect(
+            step.choices.map((x) => x.points).toSet(),
+            containsAll(<int>[10, 5, 0]),
+          );
         }
       }
       // Tenmangu is mentioned in the sempai quest.
@@ -75,8 +79,10 @@ void main() {
         expect(allJa, contains(word));
       }
       final match = matchSpokenInContext(
-          ['合格のお守りを一つください'], miko.steps[1].choices,
-          locationId: 'dz-tenmangu');
+        ['合格のお守りを一つください'],
+        miko.steps[1].choices,
+        locationId: 'dz-tenmangu',
+      );
       expect(match.index, 0);
       expect(match.inContext, isTrue);
     });
@@ -104,10 +110,7 @@ void main() {
       // One sound misheard
       expect(matchSpokenReply('すみません、おにぎりはどこですた', choices), 0);
       // Alternatives: first wrong, second matches
-      expect(
-        matchSpokenAlternatives(['今日はいい天気', 'おにぎりどこ'], choices),
-        1,
-      );
+      expect(matchSpokenAlternatives(['今日はいい天気', 'おにぎりどこ'], choices), 1);
     });
 
     test('negative phrase variants are understood', () {
@@ -124,8 +127,11 @@ void main() {
 
     test('unrelated transcript is unclear, not wrong', () {
       final dzChoices = dazaifuCharacters[2].steps.first.choices;
-      final match = matchSpokenInContext(['今日はいい天気ですね', 'ラーメンが食べたい'], dzChoices,
-          locationId: 'dz-classroom');
+      final match = matchSpokenInContext(
+        ['今日はいい天気ですね', 'ラーメンが食べたい'],
+        dzChoices,
+        locationId: 'dz-classroom',
+      );
       expect(match.index, -1);
       expect(match.isClear, isFalse);
       expect(match.confidence, lessThan(0.5));
@@ -134,8 +140,10 @@ void main() {
     test('context vocabulary prefers in-context alternative', () {
       final dzChoices = dazaifuCharacters[3].steps.first.choices;
       final match = matchSpokenInContext(
-          ['お金がほしいです', 'すみません、奨学金の申し込みについて聞きたいんですが'], dzChoices,
-          locationId: 'dz-office');
+        ['お金がほしいです', 'すみません、奨学金の申し込みについて聞きたいんですが'],
+        dzChoices,
+        locationId: 'dz-office',
+      );
       expect(match.index, 0);
       expect(match.inContext, isTrue);
       expect(match.confidence, greaterThan(0.8));
@@ -143,8 +151,11 @@ void main() {
 
     test('partial polite key phrase counts as progress', () {
       final dzChoices = dazaifuCharacters[4].steps.last.choices;
-      final match =
-          matchSpokenInContext(['お願いします'], dzChoices, locationId: 'dz-library');
+      final match = matchSpokenInContext(
+        ['お願いします'],
+        dzChoices,
+        locationId: 'dz-library',
+      );
       expect(match.isClear, isTrue);
       expect(match.partial, isTrue);
       expect(dzChoices[match.index].points, greaterThan(0));
@@ -163,15 +174,20 @@ void main() {
       SharedPreferences.setMockInitialValues({});
     });
 
-    Future<void> pumpGame(WidgetTester tester,
-        {bool micEnabled = false, bool? facebookWebview}) async {
+    Future<void> pumpGame(
+      WidgetTester tester, {
+      bool micEnabled = false,
+      bool? facebookWebview,
+    }) async {
       tester.view.physicalSize = const Size(390, 2000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
           home: MinamiKagoshimaRoleplayScreen(
-              micEnabled: micEnabled, facebookWebview: facebookWebview),
+            micEnabled: micEnabled,
+            facebookWebview: facebookWebview,
+          ),
         ),
       );
       await tester.pumpAndSettle();
@@ -182,10 +198,12 @@ void main() {
       expect(find.text('Phố Nhật nhập vai MINAMI'), findsWidgets);
       expect(find.textContaining('Kagoshima 鹿児島'), findsOneWidget);
       // City selector is one compact horizontal row, not a vertical stack.
-      final kagoshimaChip =
-          tester.getTopLeft(find.byKey(const Key('city-kagoshima')));
-      final dazaifuChip =
-          tester.getTopLeft(find.byKey(const Key('city-dazaifu')));
+      final kagoshimaChip = tester.getTopLeft(
+        find.byKey(const Key('city-kagoshima')),
+      );
+      final dazaifuChip = tester.getTopLeft(
+        find.byKey(const Key('city-dazaifu')),
+      );
       expect(dazaifuChip.dy, kagoshimaChip.dy);
       expect(dazaifuChip.dx, greaterThan(kagoshimaChip.dx));
       expect(find.textContaining('NHIỆM VỤ TRÊN PHỐ'), findsOneWidget);
@@ -193,18 +211,21 @@ void main() {
       expect(find.byKey(const Key('game-minimap')), findsOneWidget);
       expect(find.byKey(const Key('kagoshima-joystick')), findsOneWidget);
       final minimap = tester.getTopLeft(find.byKey(const Key('game-minimap')));
-      final joystick =
-          tester.getTopLeft(find.byKey(const Key('kagoshima-joystick')));
+      final joystick = tester.getTopLeft(
+        find.byKey(const Key('kagoshima-joystick')),
+      );
       expect(minimap.dy, lessThan(joystick.dy));
       expect(minimap.dx, lessThan(60));
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('tap quest, choose polite reply, score and feedback',
-        (tester) async {
+    testWidgets('tap quest, choose polite reply, score and feedback', (
+      tester,
+    ) async {
       await pumpGame(tester);
-      await tester
-          .ensureVisible(find.textContaining('Yuki · Nhân viên combini'));
+      await tester.ensureVisible(
+        find.textContaining('Yuki · Nhân viên combini'),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Yuki · Nhân viên combini'));
       await tester.pumpAndSettle();
@@ -221,11 +242,13 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('mic unavailable shows Vietnamese guidance, choices remain',
-        (tester) async {
+    testWidgets('mic unavailable shows Vietnamese guidance, choices remain', (
+      tester,
+    ) async {
       await pumpGame(tester, micEnabled: false);
-      await tester
-          .ensureVisible(find.textContaining('Tanaka · Chủ quán ramen'));
+      await tester.ensureVisible(
+        find.textContaining('Tanaka · Chủ quán ramen'),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Tanaka · Chủ quán ramen'));
       await tester.pumpAndSettle();
@@ -240,8 +263,9 @@ void main() {
 
     testWidgets('hint shows suggested answer for beginners', (tester) async {
       await pumpGame(tester);
-      await tester
-          .ensureVisible(find.textContaining('Yuki · Nhân viên combini'));
+      await tester.ensureVisible(
+        find.textContaining('Yuki · Nhân viên combini'),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Yuki · Nhân viên combini'));
       await tester.pumpAndSettle();
@@ -250,24 +274,30 @@ void main() {
       await tester.tap(find.text('Gợi ý câu trả lời'));
       await tester.pumpAndSettle();
       expect(
-          find.textContaining('Gợi ý: bạn có thể nói câu này'), findsOneWidget);
+        find.textContaining('Gợi ý: bạn có thể nói câu này'),
+        findsOneWidget,
+      );
       expect(find.textContaining('giảm nhẹ điểm'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Facebook webview shows mic banner and copy link button',
-        (tester) async {
+    testWidgets('Facebook webview shows mic banner and copy link button', (
+      tester,
+    ) async {
       await pumpGame(tester, facebookWebview: true);
       expect(find.byKey(const Key('facebook-mic-banner')), findsOneWidget);
-      expect(find.textContaining('Mic không dùng được trong Facebook'),
-          findsOneWidget);
+      expect(
+        find.textContaining('Mic không dùng được trong Facebook'),
+        findsOneWidget,
+      );
       expect(find.textContaining('Mở bằng Safari/Chrome'), findsOneWidget);
       expect(find.byKey(const Key('copy-game-link')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('switch to Dazaifu shows school quests and photo credit',
-        (tester) async {
+    testWidgets('switch to Dazaifu shows school quests and photo credit', (
+      tester,
+    ) async {
       await pumpGame(tester);
       await tester.tap(find.byKey(const Key('city-dazaifu')));
       await tester.pumpAndSettle();
@@ -290,24 +320,29 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: MinamiKagoshimaRoleplayScreen(
-              micEnabled: false, facebookWebview: false),
+            micEnabled: false,
+            facebookWebview: false,
+          ),
         ),
       );
       await tester.pump();
       expect(find.byKey(const Key('game-minimap')), findsOneWidget);
-      final scene =
-          tester.getSize(find.byKey(const Key('kagoshima-game-viewport')));
+      final scene = tester.getSize(
+        find.byKey(const Key('kagoshima-game-viewport')),
+      );
       expect(scene.width, greaterThan(scene.height));
       expect(tester.takeException(), isNull);
     });
   });
 
   group('walkable world', () {
-    WorldEngine engine() => WorldEngine(scenes: {
-          'street': buildStreetScene(),
-          for (final l in kagoshimaLocations)
-            l.id: buildInteriorScene(l.id, l.nameVi),
-        });
+    WorldEngine engine() => WorldEngine(
+      scenes: {
+        'street': buildStreetScene(),
+        for (final l in kagoshimaLocations)
+          l.id: buildInteriorScene(l.id, l.nameVi),
+      },
+    );
 
     test('player walks smoothly and facing flips', () {
       final e = engine();
@@ -370,14 +405,19 @@ void main() {
     });
 
     test('Dazaifu sakura road: walk in classroom door and back out', () {
-      final e = WorldEngine(scenes: {
-        'street': buildStreetScene(),
-        'dazaifu-street': buildDazaifuStreetScene(),
-        for (final l in dazaifuLocations)
-          l.id: buildInteriorScene(l.id, l.nameVi,
+      final e = WorldEngine(
+        scenes: {
+          'street': buildStreetScene(),
+          'dazaifu-street': buildDazaifuStreetScene(),
+          for (final l in dazaifuLocations)
+            l.id: buildInteriorScene(
+              l.id,
+              l.nameVi,
               returnSceneId: 'dazaifu-street',
-              returnSpawn: dazaifuDoorSpawn(l.id)),
-      });
+              returnSpawn: dazaifuDoorSpawn(l.id),
+            ),
+        },
+      );
       e.teleport('dazaifu-street', dazaifuDoorSpawn('dz-classroom'));
       Door? door;
       for (var i = 0; i < 60 && door == null; i++) {
@@ -392,9 +432,12 @@ void main() {
       }
       expect(e.player.sceneId, 'dazaifu-street');
       for (final l in dazaifuLocations) {
-        final scene = buildInteriorScene(l.id, l.nameVi,
-            returnSceneId: 'dazaifu-street',
-            returnSpawn: dazaifuDoorSpawn(l.id));
+        final scene = buildInteriorScene(
+          l.id,
+          l.nameVi,
+          returnSceneId: 'dazaifu-street',
+          returnSpawn: dazaifuDoorSpawn(l.id),
+        );
         expect(scene.npcs, hasLength(1));
         expect(scene.doors.single.toSceneId, 'dazaifu-street');
       }
@@ -450,6 +493,46 @@ void main() {
       }
     });
 
+    test('ambient train, bus and birds keep the town alive', () {
+      final a = ambientActorsAt(2, 2620);
+      expect(a.where((x) => x.kind == AmbientKind.train), hasLength(1));
+      expect(a.where((x) => x.kind == AmbientKind.bus), hasLength(1));
+      expect(a.where((x) => x.kind == AmbientKind.bird), hasLength(3));
+      final b = ambientActorsAt(7, 2620);
+      for (final kind in [AmbientKind.train, AmbientKind.bus]) {
+        expect(
+          b.firstWhere((x) => x.kind == kind).position.x,
+          isNot(closeTo(a.firstWhere((x) => x.kind == kind).position.x, 0.01)),
+        );
+      }
+    });
+
+    test('NPC gestures: wave near player, bow talking, stroll/idle free', () {
+      final wave = npcAnimationAt(1, playerNear: true);
+      expect(wave.gesture, NpcGesture.wave);
+      expect(wave.armRaise, greaterThan(0.4));
+      final bow = npcAnimationAt(0.4, talking: true);
+      expect(bow.gesture, NpcGesture.bow);
+      expect(bow.bowDepth, greaterThan(0.2));
+      final stroll = npcAnimationAt(2);
+      expect(stroll.gesture, NpcGesture.stroll);
+      expect(stroll.offsetX.abs(), greaterThan(1));
+      final idle = npcAnimationAt(9);
+      expect(idle.gesture, NpcGesture.idle);
+      expect(idle.headTurn.abs(), lessThanOrEqualTo(0.8));
+    });
+
+    test('head turn and sun shadow follow direction and depth', () {
+      expect(headTurnToward(const Vec(100, 100), const Vec(400, 100)), 1);
+      expect(headTurnToward(const Vec(400, 100), const Vec(100, 100)), -1);
+      expect(headTurnToward(const Vec(100, 100), const Vec(103, 100)), 0);
+      final near = sunShadow(700, 760);
+      final far = sunShadow(100, 760);
+      expect(near.length, greaterThan(far.length));
+      expect(near.offsetX, greaterThan(0));
+      expect(near.alpha, inInclusiveRange(0.1, 0.5));
+    });
+
     test('movement eases in and out instead of snapping', () {
       final e = engine();
       e.teleport('street', const Vec(1000, 620));
@@ -468,17 +551,23 @@ void main() {
     });
 
     test('new locations teach real vocab in context', () {
-      final post =
-          kagoshimaCharacters.firstWhere((c) => c.locationId == 'postoffice');
+      final post = kagoshimaCharacters.firstWhere(
+        (c) => c.locationId == 'postoffice',
+      );
       final match = matchSpokenInContext(
-          ['この荷物をベトナムへ送りたいです'], post.steps.first.choices,
-          locationId: 'postoffice');
+        ['この荷物をベトナムへ送りたいです'],
+        post.steps.first.choices,
+        locationId: 'postoffice',
+      );
       expect(match.index, 0);
       expect(match.inContext, isTrue);
-      final market =
-          kagoshimaCharacters.firstWhere((c) => c.locationId == 'supermarket');
-      expect(market.steps.expand((s) => s.choices.map((c) => c.ja)).join(),
-          contains('賞味期限'));
+      final market = kagoshimaCharacters.firstWhere(
+        (c) => c.locationId == 'supermarket',
+      );
+      expect(
+        market.steps.expand((s) => s.choices.map((c) => c.ja)).join(),
+        contains('賞味期限'),
+      );
     });
 
     test('camera clamps to scene bounds', () {

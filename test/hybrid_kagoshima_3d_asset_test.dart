@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tu_dien_nhat/features/kagoshima_roleplay/hybrid_kagoshima_3d_preview.dart';
+import 'package:tu_dien_nhat/features/kagoshima_roleplay/roleplay_world.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -74,5 +75,31 @@ void main() {
       HybridKagoshima3DPreview.webAssetUrl,
       'assets/assets/models/kagoshima_chuo_hybrid.gltf',
     );
+  });
+
+  test('Dazaifu hybrid is self-contained glTF from Nam photos', () async {
+    final decoded = jsonDecode(
+      await rootBundle.loadString(HybridDazaifu3DPreview.assetPath),
+    ) as Map<String, dynamic>;
+    expect((decoded['asset'] as Map)['version'], '2.0');
+    expect((decoded['images'] as List).length, greaterThanOrEqualTo(10));
+    expect((decoded['extras'] as Map)['notGaussianSplatting'], isTrue);
+    expect(HybridDazaifu3DPreview.webAssetUrl,
+        'assets/assets/models/dazaifu_hybrid.gltf');
+    expect(HybridDazaifu3DPreview.cameraTargetFor(const Offset(1025, 380)),
+        '0.00m 16m 10.00m');
+    expect(HybridDazaifu3DPreview.cameraTargetFor(const Offset(0, 760)),
+        '-150.00m 16m 30.00m');
+  });
+
+  test('joystick shaping: deadzone, analog ease, full speed', () {
+    expect(shapeJoystickInput(const Vec(0.05, 0.05)).length, 0);
+    final half = shapeJoystickInput(const Vec(0.56, 0));
+    expect(half.x, greaterThan(0.3));
+    expect(half.x, lessThan(0.56)); // eased: gentle walk
+    expect(shapeJoystickInput(const Vec(1, 0)).x, closeTo(1, 1e-9));
+    final diag = shapeJoystickInput(const Vec(2, 2));
+    expect(diag.length, closeTo(1, 1e-9));
+    expect(diag.x, closeTo(diag.y, 1e-9)); // direction preserved
   });
 }

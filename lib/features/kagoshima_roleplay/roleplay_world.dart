@@ -24,6 +24,19 @@ class Vec {
   double distanceTo(Vec o) => (this - o).length;
 }
 
+/// Shapes raw joystick deflection (-1..1) for thumb control: a 12%
+/// deadzone kills drift/tremor, the remaining travel is rescaled and
+/// eased (magnitude^1.35) so small pushes walk slowly and full push
+/// still reaches full speed. Direction is preserved exactly.
+Vec shapeJoystickInput(Vec raw) {
+  final len = raw.length;
+  if (len < 0.12) return const Vec(0, 0);
+  final clamped = len.clamp(0.0, 1.0);
+  final rescaled = (clamped - 0.12) / 0.88;
+  final eased = math.pow(rescaled, 1.35).toDouble();
+  return raw.normalized.scale(eased);
+}
+
 class WorldRect {
   const WorldRect(this.left, this.top, this.width, this.height);
   final double left;

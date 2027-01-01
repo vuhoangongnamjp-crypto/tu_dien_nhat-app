@@ -748,7 +748,7 @@ class _MinamiKagoshimaRoleplayScreenState
                   right: 0,
                   bottom: 0,
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxHeight: 430),
+                    constraints: const BoxConstraints(maxHeight: 560),
                     child: SingleChildScrollView(child: _dialoguePanel()),
                   ),
                 ),
@@ -842,7 +842,17 @@ class _MinamiKagoshimaRoleplayScreenState
                             viewH: viewH,
                           )
                         else if (!scene.isInterior)
-                          Positioned.fill(
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            top: 0,
+                            // Dazaifu is side-scrolling: keep the real photo
+                            // as a faded far layer only. The painted
+                            // sidewalk below is opaque, so no triangle road
+                            // or photo vehicles can show through it.
+                            height: _cityId == 'dazaifu'
+                                ? viewH * 0.58
+                                : viewH,
                             child: Transform.translate(
                               offset: parallax,
                               child: Transform.scale(
@@ -972,7 +982,8 @@ class _MinamiKagoshimaRoleplayScreenState
                                     depthScale(
                                       _world.player.position.y,
                                       scene.height,
-                                    ),
+                                    ) *
+                                    1.35,
                             top: toScreen(_world.player.position).dy -
                                 140 *
                                     depthScale(
@@ -1025,7 +1036,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           left: 10,
                           top: 86,
                           child: Text(
-                            '2.5D v2027.01.01',
+                            '2.5D v2027.01.01.2',
                             key: Key('game-version'),
                             style: TextStyle(
                               fontSize: 10,
@@ -1395,8 +1406,9 @@ class _MinamiKagoshimaRoleplayScreenState
     double bouncePhase = 0,
   }) {
     return SizedBox(
-      width: 68 * sizeScale,
-      height: 104 * sizeScale,
+      key: Key('person-figure-$label'),
+      width: 92 * sizeScale,
+      height: 116 * sizeScale,
       child: CustomPaint(
         painter: _PersonPainter(
           shirt: shirt,
@@ -1446,17 +1458,31 @@ class _MinamiKagoshimaRoleplayScreenState
             if (face.isNotEmpty)
               Text(face, style: TextStyle(fontSize: 22 * sizeScale)),
             const Spacer(),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
-                shadows: [Shadow(color: Colors.black87, blurRadius: 4)],
+            Center(
+              child: Container(
+                key: Key('person-label-$label'),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 8 * sizeScale,
+                  vertical: 2 * sizeScale,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.58),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: Colors.white70),
+                ),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: TextStyle(
+                    fontSize: 11 * sizeScale,
+                    fontWeight: FontWeight.w900,
+                    color: Colors.white,
+                  ),
+                ),
               ),
             ),
+            SizedBox(height: 2 * sizeScale),
           ],
         ),
       ),
@@ -1479,49 +1505,84 @@ class _MinamiKagoshimaRoleplayScreenState
         color: const Color(0xFF263238),
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          IconButton(
-            icon:
-                const Icon(Icons.replay_rounded, color: Colors.white, size: 20),
-            tooltip: 'Nghe lại',
-            onPressed:
-                _lastSpokenJa == null ? null : () => _playLine(_lastSpokenJa!),
-          ),
-          IconButton(
-            icon: Icon(
-              _muted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
-              color: Colors.white,
-              size: 20,
-            ),
-            tooltip: _muted ? 'Bật tiếng' : 'Tắt tiếng',
-            onPressed: () {
-              setState(() => _muted = !_muted);
-              if (_muted) _stopAllAudio();
-              _saveAudioPrefs();
-            },
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 4,
+            runSpacing: 2,
+            children: [
+              InkWell(
+                key: const Key('audio-replay'),
+                onTap: _lastSpokenJa == null
+                    ? null
+                    : () => _playLine(_lastSpokenJa!),
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.replay_rounded, color: Colors.white, size: 18),
+                      SizedBox(width: 4),
+                      Text('Nghe lại',
+                          style: TextStyle(color: Colors.white, fontSize: 12)),
+                    ],
+                  ),
+                ),
+              ),
+              InkWell(
+                key: const Key('audio-mute'),
+                onTap: () {
+                  setState(() => _muted = !_muted);
+                  if (_muted) _stopAllAudio();
+                  _saveAudioPrefs();
+                },
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        _muted
+                            ? Icons.volume_off_rounded
+                            : Icons.volume_up_rounded,
+                        color: Colors.white,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        _muted ? 'Bật tiếng' : 'Tắt tiếng',
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Container(
+                width: 9,
+                height: 9,
+                decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                'TTS · $label',
+                style: const TextStyle(color: Colors.white, fontSize: 12),
+              ),
+            ],
           ),
           SizedBox(
-            width: 96,
+            height: 30,
             child: Slider(
               value: _volume,
-              onChanged: (v) {
-                setState(() => _volume = v.clamp(0.0, 1.0));
-                if (_volume <= 0) _stopAllAudio();
-              },
+            onChanged: (v) {
+              setState(() => _volume = v.clamp(0.0, 1.0));
+              if (_volume <= 0) _stopAllAudio();
+            },
               onChangeEnd: (_) => _saveAudioPrefs(),
             ),
-          ),
-          const Spacer(),
-          Container(
-            width: 9,
-            height: 9,
-            decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: const TextStyle(color: Colors.white, fontSize: 12),
           ),
         ],
       ),
@@ -1683,7 +1744,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           : last.points > 0
                               ? _NpcMood.pleased
                               : _NpcMood.gentle,
-                  size: 52,
+                  size: 64,
                   nodKey: '$_stepIndex-${last?.points}',
                 ),
                 const SizedBox(width: 10),
@@ -1716,41 +1777,10 @@ class _MinamiKagoshimaRoleplayScreenState
               ],
             ),
             _audioBar(),
-            if (character.locationId == 'dz-tenmangu') ...[
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  for (final key in [
-                    'dz-tenmangu',
-                    'dz-tenmangu-lantern',
-                    'dz-umegae',
-                  ])
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(right: 6),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: _PhotoImage(
-                            asset: _locationPhotos[key]!,
-                            height: 76,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const Padding(
-                padding: EdgeInsets.only(top: 4),
-                child: Text(
-                  'Đền Dazaifu Tenmangu & bánh umegae mochi · Ảnh: Nam',
-                  style: TextStyle(fontSize: 11, color: Color(0xFF99928C)),
-                ),
-              ),
-            ],
             const SizedBox(height: 12),
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: const Color(0xFFF6F1EC),
                 borderRadius: BorderRadius.circular(14),
@@ -1785,6 +1815,54 @@ class _MinamiKagoshimaRoleplayScreenState
                 ],
               ),
             ),
+            const SizedBox(height: 10),
+            const Text(
+              'Chip gợi ý · chạm chọn câu trả lời (không chấm điểm):',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            for (final choice in step.choices)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: OutlinedButton(
+                  onPressed: last == null ? () => _choose(choice) : null,
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    alignment: Alignment.centerLeft,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                    side: BorderSide(
+                      // Companion style: warm check, no red/green scoring.
+                      color: last == choice
+                          ? const Color(0xFFB56B35)
+                          : const Color(0xFFD8D2CC),
+                      width: last == choice ? 2 : 1,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${last == choice ? '✓ ' : ''}'
+                        '${choice.points >= 10 ? 'Lịch sự' : choice.points > 0 ? 'Ngắn gọn' : 'Hỏi lại'} · ${choice.ja}',
+                        style: const TextStyle(
+                          fontSize: 15.5,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        '${choice.reading} · ${choice.vi}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF686868),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             const SizedBox(height: 12),
             if (!_hintShown && last == null)
               Align(
@@ -1962,54 +2040,6 @@ class _MinamiKagoshimaRoleplayScreenState
                   ],
                 ),
             ],
-            const SizedBox(height: 10),
-            const Text(
-              'Hoặc chạm chọn câu trả lời:',
-              style: TextStyle(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            for (final choice in step.choices)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: OutlinedButton(
-                  onPressed: last == null ? () => _choose(choice) : null,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(52),
-                    alignment: Alignment.centerLeft,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 10,
-                    ),
-                    side: BorderSide(
-                      // Companion style: warm check, no red/green scoring.
-                      color: last == choice
-                          ? const Color(0xFFB56B35)
-                          : const Color(0xFFD8D2CC),
-                      width: last == choice ? 2 : 1,
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${last == choice ? '✓ ' : ''}'
-                        '${choice.points >= 10 ? 'Lịch sự' : choice.points > 0 ? 'Ngắn gọn' : 'Hỏi lại'} · ${choice.ja}',
-                        style: const TextStyle(
-                          fontSize: 15.5,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        '${choice.reading} · ${choice.vi}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFF686868),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
             if (last != null) ...[
               Container(
                 width: double.infinity,
@@ -2267,7 +2297,7 @@ class _PersonPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final u = size.width / 68; // unit scale
+    final u = size.width / 92; // unit scale; label pill has side room
     final swing = moving ? math.sin(walkPhase) : 0.0;
     // Idle: 3-frame pixel-art style bounce (quantized, not smooth).
     final idleFrame = ((idleBob + 1) * 1.5).floor().clamp(0, 2);
@@ -2649,9 +2679,14 @@ class _WorldPainter extends CustomPainter {
       );
     }
 
-    if (_isDazaifu && !liteEffects) _paintDazaifuLayers(canvas, size);
-    if (!liteEffects) _paintDepthLayers(canvas, size);
-    _paintPerspectiveRoad(canvas, size);
+    if (_isDazaifu) {
+      // Acceptance fix: Dazaifu is strictly side-scrolling. Never paint
+      // Kagoshima's perspective triangle road here, even in lite mode.
+      _paintDazaifuLayers(canvas, size);
+    } else {
+      if (!liteEffects) _paintDepthLayers(canvas, size);
+      _paintPerspectiveRoad(canvas, size);
+    }
     if (_isDazaifu && !liteEffects) _paintSakuraRoad(canvas, size);
     _paintStreetProps(canvas, size);
     for (final location in locations) {
@@ -2833,6 +2868,112 @@ class _WorldPainter extends CustomPainter {
         Offset(r.center.dx, r.bottom + 10),
       );
     }
+    if (_isDazaifu) _paintDazaifuLandmarks(canvas, size);
+  }
+
+  /// Foreground acceptance landmarks on the Dazaifu walking axis:
+  /// a large red torii with two stone lanterns and a red-bridge stop.
+  /// Painted after buildings so they cannot hide behind facades/labels.
+  void _paintDazaifuLandmarks(Canvas canvas, Size size) {
+    final tenmangu = buildings['dz-tenmangu'];
+    if (tenmangu == null) return;
+    final r = _r(tenmangu);
+    // Route signposts along the walking axis, visible before the shrine.
+    for (final (wx, label) in [
+      (360.0, '鳥居 →'),
+      (980.0, '太鼓橋 →'),
+      (1520.0, '本殿 →'),
+    ]) {
+      final post = Offset((wx - cam.x) * scale, (500 - cam.y) * scale);
+      canvas.drawLine(
+        post,
+        post + Offset(0, 62 * scale),
+        Paint()
+          ..color = const Color(0xFF5D4037)
+          ..strokeWidth = 5 * scale,
+      );
+      final sign = Rect.fromCenter(
+        center: post + Offset(34 * scale, 8 * scale),
+        width: 104 * scale,
+        height: 30 * scale,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(sign, Radius.circular(6 * scale)),
+        Paint()..color = const Color(0xFFB03A2E),
+      );
+      _text(canvas, label, Offset(sign.center.dx, sign.top + 6 * scale),
+          14 * scale, Colors.white,
+          bold: true);
+    }
+    // Red bridge stop across the sidewalk in front of the shrine.
+    final bridge = Rect.fromLTWH(
+      r.left - 210 * scale,
+      r.bottom + 92 * scale,
+      300 * scale,
+      62 * scale,
+    );
+    canvas.drawOval(
+      Rect.fromLTWH(bridge.left, bridge.bottom - 18 * scale, bridge.width, 34 * scale),
+      Paint()..color = const Color(0xFF7FC7D9).withValues(alpha: 0.9),
+    );
+    final deck = Path()
+      ..moveTo(bridge.left, bridge.bottom - 24 * scale)
+      ..quadraticBezierTo(
+        bridge.center.dx,
+        bridge.top - 34 * scale,
+        bridge.right,
+        bridge.bottom - 24 * scale,
+      )
+      ..lineTo(bridge.right, bridge.bottom - 8 * scale)
+      ..quadraticBezierTo(
+        bridge.center.dx,
+        bridge.top - 14 * scale,
+        bridge.left,
+        bridge.bottom - 8 * scale,
+      )
+      ..close();
+    canvas.drawPath(deck, Paint()..color = const Color(0xFFB03A2E));
+    final rail = Paint()
+      ..color = const Color(0xFF7A1F16)
+      ..strokeWidth = 5 * scale
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    final railPath = Path()
+      ..moveTo(bridge.left, bridge.bottom - 48 * scale)
+      ..quadraticBezierTo(
+        bridge.center.dx,
+        bridge.top - 58 * scale,
+        bridge.right,
+        bridge.bottom - 48 * scale,
+      );
+    canvas.drawPath(railPath, rail);
+    for (var i = 0; i <= 6; i++) {
+      final x = bridge.left + bridge.width * i / 6;
+      final lift = math.sin(i / 6 * math.pi) * 34 * scale;
+      canvas.drawLine(
+        Offset(x, bridge.bottom - 48 * scale - lift),
+        Offset(x, bridge.bottom - 20 * scale - lift * 0.55),
+        rail,
+      );
+    }
+    _labelPill(
+      canvas,
+      '太鼓橋 · Điểm dừng cầu đỏ',
+      Offset(bridge.center.dx, bridge.top - 72 * scale),
+    );
+    // Large torii centred on the shrine entrance, lanterns outside pillars.
+    final gate = Rect.fromLTWH(
+      r.center.dx - 150 * scale,
+      r.bottom - 190 * scale,
+      300 * scale,
+      190 * scale,
+    );
+    _paintToriiAndLanterns(canvas, gate, prominent: true);
+    _labelPill(
+      canvas,
+      '鳥居 · Cổng Torii + 石灯籠',
+      Offset(gate.center.dx, gate.top - 24 * scale),
+    );
   }
 
   /// Dazaifu side-scrolling layers: far sky/mountains/sakura haze
@@ -2876,10 +3017,24 @@ class _WorldPainter extends CustomPainter {
         haze,
       );
     }
-    // Mid ground: sidewalk parallel to the buildings + stone joints.
-    final walk = _r(WorldRect(0, 400, scene.width, 150));
+    // Mid/near ground: opaque horizontal sidewalk parallel to buildings.
+    // It covers the whole lower scene, replacing any road/photo vehicles.
+    final walk = _r(WorldRect(0, 330, scene.width, scene.height - 330));
+    canvas.drawRect(walk, Paint()..color = const Color(0xFFE7DCC4));
     canvas.drawRect(
-        walk, Paint()..color = const Color(0xFFE4DCCB).withValues(alpha: 0.85));
+      _r(WorldRect(0, 330, scene.width, 54)),
+      Paint()..color = const Color(0xFFD8C9A8),
+    );
+    final horizontalJoint = Paint()
+      ..color = const Color(0xFFB9AC97).withValues(alpha: 0.55)
+      ..strokeWidth = 1.4;
+    for (var y = 384.0; y < scene.height; y += 62) {
+      canvas.drawLine(
+        Offset(walk.left, (y - cam.y) * scale),
+        Offset(walk.right, (y - cam.y) * scale),
+        horizontalJoint,
+      );
+    }
     final joint = Paint()
       ..color = const Color(0xFFB9AC97).withValues(alpha: 0.6)
       ..strokeWidth = 1.2;
@@ -2919,34 +3074,36 @@ class _WorldPainter extends CustomPainter {
   }
 
   /// Red torii gate + stone lanterns (石灯籠) before Tenmangu.
-  void _paintToriiAndLanterns(Canvas canvas, Rect r) {
+  void _paintToriiAndLanterns(Canvas canvas, Rect r, {bool prominent = false}) {
     final red = Paint()..color = const Color(0xFFC0392B);
     final cx = r.center.dx;
-    final topY = r.bottom - 118 * scale;
+    final topY = prominent ? r.top : r.bottom - 118 * scale;
+    final gateW = prominent ? r.width : 148 * scale;
+    final pillarH = prominent ? r.height - 12 * scale : 108 * scale;
     // Double lintel, slightly curved ends.
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(cx - 74 * scale, topY, 148 * scale, 13 * scale),
+        Rect.fromLTWH(cx - gateW / 2, topY, gateW, (prominent ? 18 : 13) * scale),
         Radius.circular(6 * scale),
       ),
       red,
     );
     canvas.drawRect(
-      Rect.fromLTWH(cx - 58 * scale, topY + 24 * scale, 116 * scale, 9 * scale),
+      Rect.fromLTWH(cx - gateW * 0.39, topY + 30 * scale, gateW * 0.78, 11 * scale),
       red,
     );
     for (final side in [-1.0, 1.0]) {
       canvas.drawRect(
         Rect.fromLTWH(
-          cx + side * 52 * scale - 7 * scale,
-          topY + 10 * scale,
-          14 * scale,
-          108 * scale,
+          cx + side * gateW * 0.34 - 9 * scale,
+          topY + 12 * scale,
+          18 * scale,
+          pillarH,
         ),
         red,
       );
       // Stone lantern with warm window.
-      final lx = cx + side * 96 * scale;
+      final lx = cx + side * (prominent ? gateW * 0.58 : 96 * scale);
       final stone = Paint()..color = const Color(0xFF9AA0A3);
       canvas.drawRect(
         Rect.fromLTWH(
@@ -3030,7 +3187,8 @@ class _WorldPainter extends CustomPainter {
         );
       canvas.drawPath(sag, wire);
     }
-    // Crosswalks on the road.
+    // Crosswalks on the Kagoshima road only.
+    if (_isDazaifu) return;
     final zebra = Paint()..color = Colors.white.withValues(alpha: 0.5);
     for (var wx = 420.0; wx < scene.width; wx += 680) {
       for (var i = 0; i < 5; i++) {
@@ -3250,9 +3408,9 @@ class _WorldPainter extends CustomPainter {
         case AmbientKind.pedestrian:
           _paintPedestrian(canvas, pos, actor);
         case AmbientKind.car:
-          _paintCar(canvas, pos, actor);
+          if (!_isDazaifu) _paintCar(canvas, pos, actor);
         case AmbientKind.bicycle:
-          _paintBicycle(
+          if (!_isDazaifu) _paintBicycle(
             canvas,
             pos,
             actor.facing,
@@ -3261,7 +3419,7 @@ class _WorldPainter extends CustomPainter {
           );
           // Bicycle bell rings as it passes: expanding sound arcs.
           final bell = (t * 1.4) % 1;
-          if (bell < 0.5) {
+          if (!_isDazaifu && bell < 0.5) {
             final bellPaint = Paint()
               ..color = Colors.white.withValues(alpha: 0.65 - bell)
               ..style = PaintingStyle.stroke
@@ -3288,7 +3446,7 @@ class _WorldPainter extends CustomPainter {
         case AmbientKind.train:
           if (!_isDazaifu) _paintTrain(canvas, pos, actor);
         case AmbientKind.bus:
-          _paintBus(canvas, pos, actor);
+          if (!_isDazaifu) _paintBus(canvas, pos, actor);
         case AmbientKind.bird:
           _paintBird(canvas, pos, actor);
       }

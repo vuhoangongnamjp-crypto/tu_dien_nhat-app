@@ -39,6 +39,7 @@ class MinamiKagoshimaRoleplayScreen extends StatefulWidget {
     this.micEnabled = true,
     this.facebookWebview,
     @visibleForTesting this.testAuthenticated = false,
+    @visibleForTesting this.testUnauthenticated = false,
   });
 
   /// False forces the microphone-unavailable guidance (used in tests).
@@ -51,6 +52,10 @@ class MinamiKagoshimaRoleplayScreen extends StatefulWidget {
   /// Production entry points must leave this false; the member gate remains the default.
   @visibleForTesting
   final bool testAuthenticated;
+
+  /// Renders the locked member gate in widget tests without starting Supabase timers.
+  @visibleForTesting
+  final bool testUnauthenticated;
 
   @override
   State<MinamiKagoshimaRoleplayScreen> createState() =>
@@ -409,9 +414,9 @@ class _MinamiKagoshimaRoleplayScreenState
     super.initState();
     minamiHideSectionNavigation.value = true;
     _loadProgress();
-    if (widget.testAuthenticated) {
+    if (widget.testAuthenticated || widget.testUnauthenticated) {
       _authReady = true;
-      _gameUserName = 'Thành viên kiểm thử';
+      if (widget.testAuthenticated) _gameUserName = 'Thành viên kiểm thử';
     } else {
       _initializeGameAccess();
     }

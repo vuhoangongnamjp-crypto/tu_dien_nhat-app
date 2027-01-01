@@ -15,8 +15,11 @@ import 'package:flutter/services.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, User;
 
 import '../features/kagoshima_roleplay/game_sfx.dart';
+import '../social/japanese_social_hub.dart' show SocialAuthDialog;
+import '../social/supabase_social_service.dart';
 import '../features/kagoshima_roleplay/hybrid_kagoshima_3d_preview.dart';
 import '../features/kagoshima_roleplay/kagoshima_roleplay_data.dart';
 import '../features/kagoshima_roleplay/roleplay_world.dart';
@@ -53,6 +56,139 @@ class _MinamiKagoshimaRoleplayScreenState
   static const _doneKey = 'kagoshima_roleplay_done';
 
   final stt.SpeechToText _speech = stt.SpeechToText();
+  StreamSubscription<AuthState>? _gameAuthSubscription;
+  bool _authReady = false;
+  User? _gameUser;
+  String? _gameUserName;
+
+  Future<void> _initializeGameAccess() async {
+    final auth = SupabaseSocialService.instance;
+    try {
+      await SupabaseSocialService.initialize();
+      if (!mounted) return;
+      _gameAuthSubscription = auth.authStateChanges?.listen((state) {
+        _setGameUser(state.session?.user);
+      });
+      await _setGameUser(auth.currentUser);
+    } catch (_) {
+      if (mounted) setState(() => _authReady = true);
+    }
+  }
+
+  Future<void> _setGameUser(User? user) async {
+    String? displayName;
+    if (user != null) {
+      final metadata = user.userMetadata ?? const <String, dynamic>{};
+      for (final key in ['full_name', 'name', 'display_name', 'preferred_username']) {
+        final value = metadata[key]?.toString().trim();
+        if (value != null && value.isNotEmpty) {
+          displayName = value;
+          break;
+        }
+      }
+      if (displayName == null) {
+        try {
+          final profile = await SupabaseSocialService.instance.client!
+              .from('profiles')
+              .select('display_name')
+              .eq('id', user.id)
+              .maybeSingle();
+          final value = profile?['display_name']?.toString().trim();
+          if (value != null && value.isNotEmpty) displayName = value;
+        } catch (_) {
+          // OAuth-only accounts may not have a profiles row yet.
+        }
+      }
+      displayName ??= user.email?.split('@').first;
+      displayName ??= 'Thành viên MINAMI';
+    }
+    if (!mounted) return;
+    setState(() {
+      _gameUser = user;
+      _gameUserName = displayName;
+      _authReady = true;
+      if (user == null) {
+        _joyInput = const Vec(0, 0);
+        _keys.clear();
+        _stopAllAudio();
+        _stopMicSession();
+      }
+    });
+  }
+
+  Future<void> _openGameLogin({bool signUp = false}) async {
+    await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => SocialAuthDialog(startWithSignUp: signUp),
+    );
+    await _setGameUser(SupabaseSocialService.instance.currentUser);
+  }
+
+  Widget _memberGate() {
+    final auth = SupabaseSocialService.instance;
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 440),
+          child: Card(
+            elevation: 2,
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.lock_person_rounded, size: 58, color: Color(0xFF963D43)),
+                  const SizedBox(height: 14),
+                  const Text('MINAMI RPG dành cho thành viên',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 10),
+                  Text(
+                    !_authReady
+                        ? 'Đang kiểm tra tài khoản MINAMI…'
+                        : 'Bạn cần đăng nhập hoặc đăng ký thành viên để vào game. Nhân vật trong game sẽ hiển thị tên tài khoản của bạn.',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(height: 1.5),
+                  ),
+                  if (_authReady && auth.initializationError != null) ...[
+                    const SizedBox(height: 10),
+                    Text('Không kết nối được dịch vụ tài khoản: ${auth.initializationError}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.red)),
+                  ],
+                  const SizedBox(height: 18),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: !_authReady ? null : () => _openGameLogin(),
+                      icon: const Icon(Icons.login_rounded),
+                      label: const Text('Đăng nhập để vào game'),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: !_authReady ? null : () => _openGameLogin(signUp: true),
+                      icon: const Icon(Icons.person_add_alt_1_rounded),
+                      label: const Text('Tạo tài khoản thành viên'),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    child: const Text('Quay lại'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   RoleplayCharacter? _active;
   int _stepIndex = 0;
@@ -266,6 +402,7 @@ class _MinamiKagoshimaRoleplayScreenState
     super.initState();
     minamiHideSectionNavigation.value = true;
     _loadProgress();
+    _initializeGameAccess();
     _ticker = Ticker(_onTick);
     _ambientFramesLeft = 900;
     _ensureTicker();
@@ -276,6 +413,7 @@ class _MinamiKagoshimaRoleplayScreenState
     minamiHideSectionNavigation.value = false;
     _hintTimer?.cancel();
     _micRestartTimer?.cancel();
+    _gameAuthSubscription?.cancel();
     _ticker?.dispose();
     // FocusNode is left to GC: disposing while the Focus widget is still
     // finalizing throws in this Flutter version.
@@ -700,6 +838,18 @@ class _MinamiKagoshimaRoleplayScreenState
       appBar: AppBar(
         title: const MinamiAppBarTitle('Phố Nhật nhập vai MINAMI'),
         actions: [
+          if (_gameUser != null)
+            Padding(
+              padding: const EdgeInsets.only(right: 6),
+              child: Chip(
+                avatar: const Icon(Icons.account_circle_rounded, size: 18),
+                label: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 110),
+                  child: Text(_gameUserName ?? 'Thành viên',
+                    overflow: TextOverflow.ellipsis),
+                ),
+              ),
+            ),
           Chip(
             avatar: const Icon(Icons.stars_rounded, size: 18),
             label: Text('$_totalPoints điểm'),
@@ -707,7 +857,7 @@ class _MinamiKagoshimaRoleplayScreenState
           const SizedBox(width: 10),
         ],
       ),
-      body: ListView(
+      body: (!_authReady || _gameUser == null) ? _memberGate() : ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
           // Compact horizontal city selector (never stacks vertically).

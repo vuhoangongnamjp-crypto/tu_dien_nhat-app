@@ -822,7 +822,13 @@ class _MinamiKagoshimaRoleplayScreenState
                     key: const Key('kagoshima-game-viewport'),
                     onTapDown: (d) {
                       // Let the embedded 3D viewer own taps and orbit gestures.
-                      if (_hybrid3dPreview) return;
+                      if (_hybrid3dPreview) {
+                        // Keep keyboard movement available after tapping the
+                        // 3D viewport; drag gestures remain owned by ModelViewer.
+                        _gameFocus.requestFocus();
+                        _ensureTicker();
+                        return;
+                      }
                       // iOS/Facebook WebView: unlock audio on first tap,
                       // never autoplay.
                       if (!_audioUnlocked) {

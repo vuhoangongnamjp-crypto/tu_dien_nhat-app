@@ -293,7 +293,7 @@ void main() {
       await tester.tap(find.text('Bật mic nói tiếng Nhật (giữ để nói)'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Safari/Chrome'), findsOneWidget);
-      expect(find.textContaining('Hoặc chạm chọn câu trả lời'), findsOneWidget);
+      expect(find.textContaining('Chip gợi ý'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -405,6 +405,31 @@ void main() {
       );
       expect(find.textContaining('Mở bằng Safari/Chrome'), findsOneWidget);
       expect(find.byKey(const Key('copy-game-link')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('acceptance: version, player label, audio bar and chips visible',
+        (tester) async {
+      await pumpGame(tester);
+      expect(find.text('2.5D v2027.01.01.2'), findsOneWidget);
+      expect(find.byKey(const Key('person-label-Bạn')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('city-dazaifu')));
+      await tester.pumpAndSettle();
+      expect(find.text('2.5D v2027.01.01.2'), findsOneWidget);
+      await tester.ensureVisible(find.textContaining('Mei · Miko'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Mei · Miko'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('game-audio-bar')), findsOneWidget);
+      expect(find.text('Nghe lại'), findsOneWidget);
+      expect(find.text('Tắt tiếng'), findsOneWidget);
+      expect(find.textContaining('TTS ·'), findsOneWidget);
+      expect(find.byKey(const Key('npc-avatar')), findsOneWidget);
+      final chips = find.textContaining('Chip gợi ý');
+      final mic = find.text('Bật mic nói tiếng Nhật (giữ để nói)');
+      expect(chips, findsOneWidget);
+      expect(mic, findsOneWidget);
+      expect(tester.getTopLeft(chips).dy, lessThan(tester.getTopLeft(mic).dy));
       expect(tester.takeException(), isNull);
     });
 

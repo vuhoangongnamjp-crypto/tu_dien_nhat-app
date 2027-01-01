@@ -231,11 +231,27 @@ void main() {
           home: MinamiKagoshimaRoleplayScreen(
             micEnabled: micEnabled,
             facebookWebview: facebookWebview,
+            testAuthenticated: true,
           ),
         ),
       );
       await tester.pumpAndSettle();
     }
+
+    testWidgets('requires a member session before entering the game', (tester) async {
+      tester.view.physicalSize = const Size(390, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const MaterialApp(home: MinamiKagoshimaRoleplayScreen()),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('MINAMI RPG dành cho thành viên'), findsOneWidget);
+      expect(find.text('Đăng nhập để vào game'), findsOneWidget);
+      expect(find.text('Tạo tài khoản thành viên'), findsOneWidget);
+      expect(find.byKey(const Key('game-minimap')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets('renders street, cities and quests at 390px', (tester) async {
       await pumpGame(tester);

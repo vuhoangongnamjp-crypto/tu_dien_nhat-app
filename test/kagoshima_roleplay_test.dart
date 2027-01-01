@@ -24,6 +24,16 @@ void main() {
       }
     });
 
+    test('Dazaifu tone shifts across campus, torii, bridge and hall', () {
+      expect(dazaifuSceneTone('dazaifu-street', 200), 'campus');
+      expect(dazaifuSceneTone('dz-classroom', 450), 'campus');
+      expect(dazaifuSceneTone('dazaifu-street', 1800), 'torii');
+      expect(dazaifuSceneTone('dz-tenmangu', 150), 'torii');
+      expect(dazaifuSceneTone('dz-tenmangu', 600), 'bridge');
+      expect(dazaifuSceneTone('dz-tenmangu', 1700), 'hall');
+      expect(dazaifuSceneTone('street', 500), 'none');
+    });
+
     test('every step has one polite, one casual and one wrong reply', () {
       for (final character in kagoshimaCharacters) {
         for (final step in character.steps) {
@@ -267,7 +277,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('いらっしゃいませ'), findsOneWidget);
 
-      await tester.ensureVisible(find.textContaining('すみません、おにぎりはどこですか？'));
+      // Slim audio bar shifted the chip under the app bar; align it
+      // lower in the viewport so it stays fully tappable.
+      await Scrollable.ensureVisible(
+        tester.element(find.textContaining('すみません、おにぎりはどこですか？')),
+        alignment: 0.35,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('すみません、おにぎりはどこですか？'));
       await tester.pumpAndSettle();
@@ -408,14 +423,15 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('acceptance: version, player label, audio bar and chips visible',
+    testWidgets(
+        'acceptance: version, player label, audio bar and chips visible',
         (tester) async {
       await pumpGame(tester);
-      expect(find.text('2.5D v2027.01.01.2'), findsOneWidget);
+      expect(find.text('2.5D v2027.01.01.3'), findsOneWidget);
       expect(find.byKey(const Key('person-label-Bạn')), findsOneWidget);
       await tester.tap(find.byKey(const Key('city-dazaifu')));
       await tester.pumpAndSettle();
-      expect(find.text('2.5D v2027.01.01.2'), findsOneWidget);
+      expect(find.text('2.5D v2027.01.01.3'), findsOneWidget);
       await tester.ensureVisible(find.textContaining('Mei · Miko'));
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Mei · Miko'));

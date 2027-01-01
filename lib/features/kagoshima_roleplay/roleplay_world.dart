@@ -564,6 +564,23 @@ double headTurnToward(Vec from, Vec to) {
   );
 }
 
+/// Lighting/color tone zone for the 4 Dazaifu route scenes, from the
+/// player's position: campus (fresh sakura morning), torii (warm
+/// vermilion dawn), bridge (cool pond teal), hall (golden solemn).
+/// Returns 'campus' | 'torii' | 'bridge' | 'hall' | 'none'.
+String dazaifuSceneTone(String sceneId, double playerX) {
+  if (sceneId == 'dz-tenmangu') {
+    if (playerX < 430) return 'torii';
+    if (playerX < 1280) return 'bridge';
+    return 'hall';
+  }
+  if (sceneId == 'dazaifu-street') {
+    return playerX < 1500 ? 'campus' : 'torii';
+  }
+  if (sceneId.startsWith('dz-')) return 'campus';
+  return 'none';
+}
+
 class PlayerState {
   PlayerState({required this.sceneId, required this.position});
 

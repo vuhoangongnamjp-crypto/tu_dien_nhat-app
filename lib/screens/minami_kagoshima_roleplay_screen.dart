@@ -850,9 +850,7 @@ class _MinamiKagoshimaRoleplayScreenState
                             // as a faded far layer only. The painted
                             // sidewalk below is opaque, so no triangle road
                             // or photo vehicles can show through it.
-                            height: _cityId == 'dazaifu'
-                                ? viewH * 0.58
-                                : viewH,
+                            height: _cityId == 'dazaifu' ? viewH * 0.58 : viewH,
                             child: Transform.translate(
                               offset: parallax,
                               child: Transform.scale(
@@ -1036,7 +1034,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           left: 10,
                           top: 86,
                           child: Text(
-                            '2.5D v2027.01.01.2',
+                            '2.5D v2027.01.01.3',
                             key: Key('game-version'),
                             style: TextStyle(
                               fontSize: 10,
@@ -1500,91 +1498,101 @@ class _MinamiKagoshimaRoleplayScreenState
     return Container(
       key: const Key('game-audio-bar'),
       margin: const EdgeInsets.only(top: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: const Color(0xFF263238),
+        color: const Color(0xFF263238).withValues(alpha: 0.92),
         borderRadius: BorderRadius.circular(999),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Wrap(
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 4,
-            runSpacing: 2,
-            children: [
-              InkWell(
-                key: const Key('audio-replay'),
-                onTap: _lastSpokenJa == null
-                    ? null
-                    : () => _playLine(_lastSpokenJa!),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.replay_rounded, color: Colors.white, size: 18),
-                      SizedBox(width: 4),
-                      Text('Nghe lại',
-                          style: TextStyle(color: Colors.white, fontSize: 12)),
-                    ],
-                  ),
+      // One slim row; FittedBox scales it down on narrow phones
+      // instead of overflowing the dialogue panel.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Row(
+          children: [
+            InkWell(
+              key: const Key('audio-replay'),
+              onTap: _lastSpokenJa == null
+                  ? null
+                  : () => _playLine(_lastSpokenJa!),
+              child: const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.replay_rounded, color: Colors.white, size: 16),
+                    SizedBox(width: 3),
+                    Text('Nghe lại',
+                        style: TextStyle(color: Colors.white, fontSize: 11)),
+                  ],
                 ),
               ),
-              InkWell(
-                key: const Key('audio-mute'),
-                onTap: () {
-                  setState(() => _muted = !_muted);
-                  if (_muted) _stopAllAudio();
-                  _saveAudioPrefs();
-                },
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        _muted
-                            ? Icons.volume_off_rounded
-                            : Icons.volume_up_rounded,
-                        color: Colors.white,
-                        size: 18,
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        _muted ? 'Bật tiếng' : 'Tắt tiếng',
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 12),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Container(
-                width: 9,
-                height: 9,
-                decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
-              ),
-              const SizedBox(width: 6),
-              Text(
-                'TTS · $label',
-                style: const TextStyle(color: Colors.white, fontSize: 12),
-              ),
-            ],
-          ),
-          SizedBox(
-            height: 30,
-            child: Slider(
-              value: _volume,
-            onChanged: (v) {
-              setState(() => _volume = v.clamp(0.0, 1.0));
-              if (_volume <= 0) _stopAllAudio();
-            },
-              onChangeEnd: (_) => _saveAudioPrefs(),
             ),
-          ),
-        ],
+            InkWell(
+              key: const Key('audio-mute'),
+              onTap: () {
+                setState(() => _muted = !_muted);
+                if (_muted) _stopAllAudio();
+                _saveAudioPrefs();
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      _muted
+                          ? Icons.volume_off_rounded
+                          : Icons.volume_up_rounded,
+                      color: Colors.white,
+                      size: 16,
+                    ),
+                    const SizedBox(width: 3),
+                    Text(
+                      _muted ? 'Bật tiếng' : 'Tắt tiếng',
+                      style: const TextStyle(color: Colors.white, fontSize: 11),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            // Fixed slim slider (68px per spec) so the one-row bar fits
+            // a 390px phone dialogue without overflowing.
+            SizedBox(
+              width: 68,
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  trackHeight: 2.5,
+                  thumbShape:
+                      const RoundSliderThumbShape(enabledThumbRadius: 6),
+                  overlayShape:
+                      const RoundSliderOverlayShape(overlayRadius: 11),
+                ),
+                child: SizedBox(
+                  height: 26,
+                  child: Slider(
+                    value: _volume,
+                    onChanged: (v) {
+                      setState(() => _volume = v.clamp(0.0, 1.0));
+                      if (_volume <= 0) _stopAllAudio();
+                    },
+                    onChangeEnd: (_) => _saveAudioPrefs(),
+                  ),
+                ),
+              ),
+            ),
+            Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+            ),
+            const SizedBox(width: 5),
+            Text(
+              'TTS · $label',
+              style: const TextStyle(color: Colors.white, fontSize: 11),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -2324,6 +2332,18 @@ class _PersonPainter extends CustomPainter {
       ),
       Paint()..color = Colors.black.withValues(alpha: shadowAlpha * 0.55),
     );
+    // Dark contact core right under the shoes: grounds the chibi so it
+    // never looks like it floats above the sidewalk.
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(cx + shadowOffsetX * 0.18 * u, groundY + 4 * u),
+        width: 26 * u,
+        height: 7 * u,
+      ),
+      Paint()
+        ..color = Colors.black
+            .withValues(alpha: (shadowAlpha + 0.22).clamp(0.0, 0.55)),
+    );
     // Chibi 1:2 proportions: big head, short body.
     final hipY = size.height * 0.62 + bob * 0.4;
     final shoulderY = size.height * 0.40 + bob;
@@ -2595,7 +2615,7 @@ class _WorldPainter extends CustomPainter {
     } else {
       _paintStreet(canvas, size);
     }
-    if (!liteEffects) _paintLighting(canvas, size);
+    _paintLighting(canvas, size);
   }
 
   /// Sunlight, depth fog and vignette: warm light from the upper right,
@@ -2603,7 +2623,44 @@ class _WorldPainter extends CustomPainter {
   /// player) pops — spatial depth without hurting mobile performance.
   void _paintLighting(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    // Warm sunlight wash.
+    // Tone shifts gently across the 4 Dazaifu scenes so each stop on
+    // the route feels different: campus fresh sakura morning, torii
+    // warm vermilion dawn, bridge cool pond teal, hall golden solemn.
+    final tone = dazaifuSceneTone(scene.id, player?.x ?? 0);
+    final (wash, shade, fog) = switch (tone) {
+      'campus' => (
+          const Color(0xFFFFD9E4),
+          const Color(0xFF3E6B4F),
+          const Color(0xFFFDF3F6),
+        ),
+      'torii' => (
+          const Color(0xFFFFC79A),
+          const Color(0xFF7A3B2E),
+          const Color(0xFFFFEFE2),
+        ),
+      'bridge' => (
+          const Color(0xFFBFE8E2),
+          const Color(0xFF2E5A63),
+          const Color(0xFFEFFAF7),
+        ),
+      'hall' => (
+          const Color(0xFFFFE3A3),
+          const Color(0xFF6B4A2E),
+          const Color(0xFFFFF6E0),
+        ),
+      _ => (
+          const Color(0xFFFFE3A3),
+          const Color(0xFF35506B),
+          Colors.white,
+        ),
+    };
+    if (liteEffects) {
+      // Weak phones: one cheap tint rect keeps the scene tone, no
+      // gradients/fog/vignette.
+      canvas.drawRect(rect, Paint()..color = wash.withValues(alpha: 0.07));
+      return;
+    }
+    // Sunlight wash in the scene tone.
     canvas.drawRect(
       rect,
       Paint()
@@ -2611,9 +2668,9 @@ class _WorldPainter extends CustomPainter {
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
           colors: [
-            const Color(0xFFFFE3A3).withValues(alpha: 0.20),
+            wash.withValues(alpha: 0.22),
             Colors.transparent,
-            const Color(0xFF35506B).withValues(alpha: 0.10),
+            shade.withValues(alpha: 0.12),
           ],
           stops: const [0, 0.55, 1],
         ).createShader(rect),
@@ -2628,8 +2685,8 @@ class _WorldPainter extends CustomPainter {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Colors.white.withValues(alpha: 0.34),
-              Colors.white.withValues(alpha: 0),
+              fog.withValues(alpha: 0.34),
+              fog.withValues(alpha: 0),
             ],
           ).createShader(fogRect),
       );
@@ -2885,6 +2942,14 @@ class _WorldPainter extends CustomPainter {
       (1520.0, '本殿 →'),
     ]) {
       final post = Offset((wx - cam.x) * scale, (500 - cam.y) * scale);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: post + Offset(20 * scale, 64 * scale),
+          width: 58 * scale,
+          height: 10 * scale,
+        ),
+        Paint()..color = Colors.black.withValues(alpha: 0.22),
+      );
       canvas.drawLine(
         post,
         post + Offset(0, 62 * scale),
@@ -2913,8 +2978,19 @@ class _WorldPainter extends CustomPainter {
       62 * scale,
     );
     canvas.drawOval(
-      Rect.fromLTWH(bridge.left, bridge.bottom - 18 * scale, bridge.width, 34 * scale),
+      Rect.fromLTWH(
+          bridge.left, bridge.bottom - 18 * scale, bridge.width, 34 * scale),
       Paint()..color = const Color(0xFF7FC7D9).withValues(alpha: 0.9),
+    );
+    // Deck shadow reflected on the pond under the bridge.
+    canvas.drawOval(
+      Rect.fromCenter(
+        center:
+            Offset(bridge.center.dx + 14 * scale, bridge.bottom - 2 * scale),
+        width: bridge.width * 0.82,
+        height: 16 * scale,
+      ),
+      Paint()..color = const Color(0xFF274B57).withValues(alpha: 0.3),
     );
     final deck = Path()
       ..moveTo(bridge.left, bridge.bottom - 24 * scale)
@@ -3017,6 +3093,34 @@ class _WorldPainter extends CustomPainter {
         haze,
       );
     }
+    // Far tree line behind the buildings (slow parallax 0.5): pine and
+    // sakura silhouettes so the horizon is not a flat band.
+    if (!liteEffects) {
+      for (var i = 0; i < 16; i++) {
+        final x = (i * 170.0 + (i % 3) * 34 - cam.x * 0.5) * scale;
+        final baseY = (352 - cam.y * 0.5) * scale;
+        final pine = i % 3 == 0;
+        canvas.drawRect(
+          Rect.fromLTWH(
+              x - 3 * scale, baseY - 34 * scale, 6 * scale, 34 * scale),
+          Paint()..color = const Color(0xFF5A4632).withValues(alpha: 0.55),
+        );
+        canvas.drawCircle(
+          Offset(x, baseY - 62 * scale),
+          (pine ? 30 : 38) * scale,
+          Paint()
+            ..color = (pine ? const Color(0xFF4E7256) : const Color(0xFFF2B8C6))
+                .withValues(alpha: 0.5),
+        );
+        canvas.drawCircle(
+          Offset(x + 24 * scale, baseY - 44 * scale),
+          24 * scale,
+          Paint()
+            ..color = (pine ? const Color(0xFF5E8567) : const Color(0xFFF8CDD8))
+                .withValues(alpha: 0.45),
+        );
+      }
+    }
     // Mid/near ground: opaque horizontal sidewalk parallel to buildings.
     // It covers the whole lower scene, replacing any road/photo vehicles.
     final walk = _r(WorldRect(0, 330, scene.width, scene.height - 330));
@@ -3052,6 +3156,58 @@ class _WorldPainter extends CustomPainter {
         ..color = const Color(0xFF8A7B63)
         ..strokeWidth = 4 * scale,
     );
+    // Trees lining both sides of the sidewalk: a far row along the top
+    // edge (behind the walkers) and a near row along the bottom edge
+    // (foreground, faster parallax), each casting a soft ground shadow
+    // across the pavement so the street reads as a shaded avenue.
+    final trunk = Paint()..color = const Color(0xFF6B4F35);
+    final canopyFar = Paint()..color = const Color(0xFFF4C3D2);
+    final canopyNear = Paint()..color = const Color(0xFFF0AFC4);
+    final treeShadow = Paint()
+      ..color = const Color(0xFF4A3B28).withValues(alpha: 0.16);
+    final step = liteEffects ? 340.0 : 230.0;
+    for (var wx = 120.0; wx < scene.width; wx += step) {
+      // Far row.
+      final fx = (wx - cam.x) * scale;
+      final fy = (404 - cam.y) * scale;
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(fx + 34 * scale, fy + 8 * scale),
+          width: 118 * scale,
+          height: 20 * scale,
+        ),
+        treeShadow,
+      );
+      canvas.drawRect(
+        Rect.fromLTWH(fx - 4 * scale, fy - 56 * scale, 8 * scale, 56 * scale),
+        trunk,
+      );
+      canvas.drawCircle(Offset(fx, fy - 84 * scale), 40 * scale, canopyFar);
+      canvas.drawCircle(
+          Offset(fx + 30 * scale, fy - 62 * scale), 27 * scale, canopyFar);
+      canvas.drawCircle(
+          Offset(fx - 30 * scale, fy - 64 * scale), 25 * scale, canopyFar);
+      // Near row, offset half a step, bigger and lower.
+      final nx = (wx + step / 2 - cam.x * 1.06) * scale;
+      final ny = (716 - cam.y) * scale;
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(nx + 44 * scale, ny + 6 * scale),
+          width: 150 * scale,
+          height: 24 * scale,
+        ),
+        treeShadow,
+      );
+      canvas.drawRect(
+        Rect.fromLTWH(nx - 6 * scale, ny - 74 * scale, 12 * scale, 74 * scale),
+        trunk,
+      );
+      canvas.drawCircle(Offset(nx, ny - 112 * scale), 54 * scale, canopyNear);
+      canvas.drawCircle(
+          Offset(nx + 42 * scale, ny - 82 * scale), 36 * scale, canopyNear);
+      canvas.drawCircle(
+          Offset(nx - 42 * scale, ny - 86 * scale), 33 * scale, canopyNear);
+    }
     // Near: sakura branches foreground (fast parallax, top corners).
     final branch = Paint()
       ..color = const Color(0xFF6B4F35).withValues(alpha: 0.8)
@@ -3083,16 +3239,28 @@ class _WorldPainter extends CustomPainter {
     // Double lintel, slightly curved ends.
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(cx - gateW / 2, topY, gateW, (prominent ? 18 : 13) * scale),
+        Rect.fromLTWH(
+            cx - gateW / 2, topY, gateW, (prominent ? 18 : 13) * scale),
         Radius.circular(6 * scale),
       ),
       red,
     );
     canvas.drawRect(
-      Rect.fromLTWH(cx - gateW * 0.39, topY + 30 * scale, gateW * 0.78, 11 * scale),
+      Rect.fromLTWH(
+          cx - gateW * 0.39, topY + 30 * scale, gateW * 0.78, 11 * scale),
       red,
     );
     for (final side in [-1.0, 1.0]) {
+      // Ground shadow under each pillar, stretched away from the sun.
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(
+              cx + side * gateW * 0.34 + 16 * scale, r.bottom + 5 * scale),
+          width: 74 * scale,
+          height: 13 * scale,
+        ),
+        Paint()..color = Colors.black.withValues(alpha: 0.24),
+      );
       canvas.drawRect(
         Rect.fromLTWH(
           cx + side * gateW * 0.34 - 9 * scale,
@@ -3102,8 +3270,25 @@ class _WorldPainter extends CustomPainter {
         ),
         red,
       );
-      // Stone lantern with warm window.
+      // Stone lantern with warm window, grounded by its own shadow and
+      // a soft pool of lamplight on the pavement.
       final lx = cx + side * (prominent ? gateW * 0.58 : 96 * scale);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(lx + 12 * scale, r.bottom + 4 * scale),
+          width: 56 * scale,
+          height: 11 * scale,
+        ),
+        Paint()..color = Colors.black.withValues(alpha: 0.26),
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(lx, r.bottom + 2 * scale),
+          width: 64 * scale,
+          height: 14 * scale,
+        ),
+        Paint()..color = const Color(0xFFFFD98A).withValues(alpha: 0.28),
+      );
       final stone = Paint()..color = const Color(0xFF9AA0A3);
       canvas.drawRect(
         Rect.fromLTWH(
@@ -3130,7 +3315,23 @@ class _WorldPainter extends CustomPainter {
         ..close();
       canvas.drawPath(cap, Paint()..color = const Color(0xFF7C8489));
     }
-    _text(canvas, '太宰府天満宮', Offset(cx, topY - 22 * scale), 13 * scale,
+    // Wooden plaque hung under the top lintel, sign integrated into
+    // the gate instead of floating text above it.
+    final plaque = Rect.fromCenter(
+      center: Offset(cx, topY + 40 * scale),
+      width: 118 * scale,
+      height: 24 * scale,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(plaque, Radius.circular(4 * scale)),
+      Paint()..color = const Color(0xFF4A3421),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+          plaque.deflate(2.5 * scale), Radius.circular(3 * scale)),
+      Paint()..color = const Color(0xFFF7ECD2),
+    );
+    _text(canvas, '太宰府天満宮', Offset(cx, plaque.top + 5 * scale), 13 * scale,
         const Color(0xFF7A1F16),
         bold: true);
   }
@@ -3410,13 +3611,14 @@ class _WorldPainter extends CustomPainter {
         case AmbientKind.car:
           if (!_isDazaifu) _paintCar(canvas, pos, actor);
         case AmbientKind.bicycle:
-          if (!_isDazaifu) _paintBicycle(
-            canvas,
-            pos,
-            actor.facing,
-            actor.phase,
-            riderColor: Color(actor.colorValue),
-          );
+          if (!_isDazaifu)
+            _paintBicycle(
+              canvas,
+              pos,
+              actor.facing,
+              actor.phase,
+              riderColor: Color(actor.colorValue),
+            );
           // Bicycle bell rings as it passes: expanding sound arcs.
           final bell = (t * 1.4) % 1;
           if (!_isDazaifu && bell < 0.5) {
@@ -3833,6 +4035,97 @@ class _WorldPainter extends CustomPainter {
         Offset((770 - cam.x) * scale, (y - cam.y) * scale),
         rail,
       );
+    }
+    // Pine/sakura trees and stone lanterns lining both sides of the
+    // sandō, with ground shadows, so the approach has depth instead
+    // of photos floating over a flat path band.
+    final trunk = Paint()..color = const Color(0xFF5A4632);
+    final groundShadow = Paint()..color = Colors.black.withValues(alpha: 0.2);
+    final treeStep = liteEffects ? 420.0 : 280.0;
+    var treeIndex = 0;
+    for (var wx = 150.0; wx < tenmanguSceneWidth; wx += treeStep) {
+      treeIndex++;
+      for (final (rowY, sizeMul, parallax) in [
+        (446.0, 0.78, 0.94),
+        (612.0, 1.12, 1.05),
+      ]) {
+        final x = (wx - cam.x * parallax) * scale;
+        final y = (rowY - cam.y) * scale;
+        final pine = (treeIndex + (rowY > 500 ? 1 : 0)) % 3 == 0;
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(x + 30 * scale * sizeMul, y + 5 * scale),
+            width: 104 * scale * sizeMul,
+            height: 17 * scale * sizeMul,
+          ),
+          groundShadow,
+        );
+        canvas.drawRect(
+          Rect.fromLTWH(x - 4 * scale * sizeMul, y - 52 * scale * sizeMul,
+              8 * scale * sizeMul, 52 * scale * sizeMul),
+          trunk,
+        );
+        final canopy = Paint()
+          ..color = pine
+              ? const Color(0xFF4E7256).withValues(alpha: 0.92)
+              : const Color(0xFFF2B8C6).withValues(alpha: 0.92);
+        canvas.drawCircle(
+            Offset(x, y - 82 * scale * sizeMul), 38 * scale * sizeMul, canopy);
+        canvas.drawCircle(
+            Offset(x + 28 * scale * sizeMul, y - 60 * scale * sizeMul),
+            25 * scale * sizeMul,
+            canopy);
+        canvas.drawCircle(
+            Offset(x - 28 * scale * sizeMul, y - 62 * scale * sizeMul),
+            23 * scale * sizeMul,
+            canopy);
+      }
+      // Stone lantern pair between trees, warm window + ground shadow.
+      for (final rowY in [452.0, 606.0]) {
+        final lx = (wx + treeStep / 2 - cam.x) * scale;
+        final ly = (rowY - cam.y) * scale;
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(lx + 10 * scale, ly + 3 * scale),
+            width: 46 * scale,
+            height: 9 * scale,
+          ),
+          groundShadow,
+        );
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(lx, ly + 2 * scale),
+            width: 54 * scale,
+            height: 12 * scale,
+          ),
+          Paint()..color = const Color(0xFFFFD98A).withValues(alpha: 0.3),
+        );
+        final stone = Paint()..color = const Color(0xFF9AA0A3);
+        canvas.drawRect(
+          Rect.fromLTWH(
+              lx - 5 * scale, ly - 36 * scale, 10 * scale, 36 * scale),
+          stone,
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(
+                lx - 12 * scale, ly - 56 * scale, 24 * scale, 21 * scale),
+            Radius.circular(4 * scale),
+          ),
+          stone,
+        );
+        canvas.drawCircle(
+          Offset(lx, ly - 45 * scale),
+          5.5 * scale,
+          Paint()..color = const Color(0xFFFFD98A),
+        );
+        final cap = Path()
+          ..moveTo(lx - 16 * scale, ly - 56 * scale)
+          ..lineTo(lx, ly - 70 * scale)
+          ..lineTo(lx + 16 * scale, ly - 56 * scale)
+          ..close();
+        canvas.drawPath(cap, Paint()..color = const Color(0xFF7C8489));
+      }
     }
     for (final zone in tenmanguZones) {
       _labelPill(

@@ -35,6 +35,7 @@ flutter:
     - assets/n1_minami_original.json
     - assets/n2_minami_original.json
     - assets/images/
+    - assets/models/
     - assets/life/
     - assets/dictionary.json
     # Bundled CJK subset font (base64 text; decoded and registered with

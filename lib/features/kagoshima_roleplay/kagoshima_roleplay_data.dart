@@ -90,9 +90,10 @@ class RoleplayCharacter {
   final String doneVi;
 
   int get maxPoints => steps.fold(
-      0,
-      (sum, s) =>
-          sum + s.choices.map((c) => c.points).reduce((a, b) => a > b ? a : b));
+    0,
+    (sum, s) =>
+        sum + s.choices.map((c) => c.points).reduce((a, b) => a > b ? a : b),
+  );
 }
 
 /// A playable city in the roleplay world. Future cities plug in by adding
@@ -523,8 +524,7 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
       ),
       DialogueStep(
         npcJa: '市電は一回170円です。ICカードはお持ちですか？',
-        npcReading:
-            'shiden wa ikkai hyaku nanajuu en desu. IC kaado wa omochi desu ka?',
+        npcReading: 'shiden wa ikkai hyaku nanajuu en desu. IC kaado wa omochi desu ka?',
         npcVi: 'Tàu điện 170 yên một lượt ạ. Bạn có thẻ IC không?',
         choices: [
           ReplyChoice(
@@ -572,8 +572,7 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: '鹿児島に引っ越してきたので、住所の登録をお願いしたいです。',
-            reading:
-                'kagoshima ni hikkoshite kita node, juusho no touroku o onegai shitai desu.',
+            reading: 'kagoshima ni hikkoshite kita node, juusho no touroku o onegai shitai desu.',
             vi: 'Tôi vừa chuyển đến Kagoshima nên muốn đăng ký địa chỉ ạ.',
             points: 10,
             feedbackVi: 'Nêu lý do + お願いしたいです, rất lịch sự và rõ ràng.',
@@ -630,10 +629,8 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
       ),
       DialogueStep(
         npcJa: '登録が完了しました。国民健康保険の手続きも必要です。',
-        npcReading:
-            'touroku ga kanryou shimashita. kokumin kenkou hoken no tetsuzuki mo hitsuyou desu.',
-        npcVi:
-            'Đăng ký đã hoàn tất. Bạn cũng cần làm thủ tục bảo hiểm y tế quốc dân ạ.',
+        npcReading: 'touroku ga kanryou shimashita. kokumin kenkou hoken no tetsuzuki mo hitsuyou desu.',
+        npcVi: 'Đăng ký đã hoàn tất. Bạn cũng cần làm thủ tục bảo hiểm y tế quốc dân ạ.',
         choices: [
           ReplyChoice(
             ja: 'ありがとうございます。保険の窓口はどちらですか？',
@@ -702,8 +699,7 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'himitsu desu.',
             vi: 'Bí mật ạ.',
             points: 0,
-            feedbackVi:
-                'Bà cụ hỏi thăm thân thiện mà trả lời bí mật thì hơi lạnh lùng.',
+            feedbackVi: 'Bà cụ hỏi thăm thân thiện mà trả lời bí mật thì hơi lạnh lùng.',
             keywords: ['秘密'],
           ),
         ],
@@ -715,8 +711,7 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: 'とても綺麗で、人が優しいです。桜島も見ました。',
-            reading:
-                'totemo kirei de, hito ga yasashii desu. sakurajima mo mimashita.',
+            reading: 'totemo kirei de, hito ga yasashii desu. sakurajima mo mimashita.',
             vi: 'Rất đẹp và mọi người hiền ạ. Cháu đã xem Sakurajima rồi.',
             points: 10,
             feedbackVi: 'Khen thành phố của bà, bà sẽ rất vui.',
@@ -851,8 +846,7 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: '分かりました。書き方が分からないところを教えてください。',
-            reading:
-                'wakarimashita. kakikata ga wakaranai tokoro o oshiete kudasai.',
+            reading: 'wakarimashita. kakikata ga wakaranai tokoro o oshiete kudasai.',
             vi: 'Tôi hiểu rồi. Chỗ nào tôi không biết cách viết, chỉ giúp tôi ạ.',
             points: 10,
             feedbackVi: '分かりました + 教えてください, nhờ hướng dẫn rất lịch sự.',
@@ -877,8 +871,7 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         ],
       ),
     ],
-    doneVi:
-        'Bạn đã gửi được gói hàng về Việt Nam và học từ vựng bưu điện: 荷物・航空便・伝票・住所。',
+    doneVi: 'Bạn đã gửi được gói hàng về Việt Nam và học từ vựng bưu điện: 荷物・航空便・伝票・住所。',
   ),
   RoleplayCharacter(
     id: 'supermarket-staff',
@@ -946,8 +939,7 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'furui?',
             vi: 'Cũ à?',
             points: 0,
-            feedbackVi:
-                'Hỏi 古い？ thẳng thừng dễ làm nhân viên khó xử. Hãy hỏi hạn sử dụng.',
+            feedbackVi: 'Hỏi 古い？ thẳng thừng dễ làm nhân viên khó xử. Hãy hỏi hạn sử dụng.',
             keywords: ['古い'],
           ),
         ],
@@ -978,8 +970,7 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
             reading: 'fukuro, choudai.',
             vi: 'Cho túi đi.',
             points: 0,
-            feedbackVi:
-                'ちょうだい là cách nói thân mật với người thân, không hợp ở quầy thu ngân.',
+            feedbackVi: 'ちょうだい là cách nói thân mật với người thân, không hợp ở quầy thu ngân.',
             keywords: ['袋ちょうだい'],
           ),
         ],
@@ -1070,8 +1061,7 @@ const List<RoleplayCharacter> kagoshimaCharacters = [
         choices: [
           ReplyChoice(
             ja: 'はい、近くのマンションに住んでいます。よろしくお願いします。',
-            reading:
-                'hai, chikaku no manshon ni sunde imasu. yoroshiku onegai shimasu.',
+            reading: 'hai, chikaku no manshon ni sunde imasu. yoroshiku onegai shimasu.',
             vi: 'Vâng, tôi sống ở chung cư gần đây. Mong được anh giúp đỡ ạ.',
             points: 10,
             feedbackVi: '住んでいます + よろしくお願いします, chào hàng xóm chuẩn mực.',
@@ -1206,8 +1196,7 @@ const List<RoleplayCharacter> dazaifuCharacters = [
       ),
       DialogueStep(
         npcJa: '太宰府天満宮はもう行きましたか？学校から歩いて行けますよ。',
-        npcReading:
-            'dazaifu tenmanguu wa mou ikimashita ka? gakkou kara aruite ikemasu yo.',
+        npcReading: 'dazaifu tenmanguu wa mou ikimashita ka? gakkou kara aruite ikemasu yo.',
         npcVi: 'Em đi Dazaifu Tenmangu chưa? Từ trường đi bộ tới được đấy.',
         choices: [
           ReplyChoice(
@@ -1503,8 +1492,7 @@ const List<RoleplayCharacter> dazaifuCharacters = [
         choices: [
           ReplyChoice(
             ja: 'すみません、奨学金の申し込みについて聞きたいんですが。',
-            reading:
-                'sumimasen, shougakukin no moushikomi ni tsuite kikitai n desu ga.',
+            reading: 'sumimasen, shougakukin no moushikomi ni tsuite kikitai n desu ga.',
             vi: 'Em xin lỗi, em muốn hỏi về việc đăng ký học bổng ạ.',
             points: 10,
             feedbackVi: '〜について聞きたいんですが là mẫu hỏi việc chuẩn mực.',
@@ -1530,8 +1518,7 @@ const List<RoleplayCharacter> dazaifuCharacters = [
       ),
       DialogueStep(
         npcJa: '申し込み用紙はこちらです。締め切りは来週の金曜日です。',
-        npcReading:
-            'moushikomi youshi wa kochira desu. shimekiri wa raishuu no kinyoubi desu.',
+        npcReading: 'moushikomi youshi wa kochira desu. shimekiri wa raishuu no kinyoubi desu.',
         npcVi: 'Đơn đăng ký đây ạ. Hạn nộp là thứ Sáu tuần sau.',
         choices: [
           ReplyChoice(
@@ -1707,22 +1694,19 @@ const List<RoleplayCharacter> dazaifuCharacters = [
     face: '⛩️',
     questVi: 'Vào đền Tenmangu cầu thi đỗ, mua omamori và bánh umegae mochi',
     level: 'N5–N4',
-    doneVi:
-        'Bạn đã cầu nguyện ở Dazaifu Tenmangu, mua omamori và umegae mochi. Chúc bạn thi đỗ!',
+    doneVi: 'Bạn đã cầu nguyện ở Dazaifu Tenmangu, mua omamori và umegae mochi. Chúc bạn thi đỗ!',
     steps: [
       DialogueStep(
         npcJa: 'ようこそ太宰府天満宮へ。今日はお参りですか？',
         npcReading: 'youkoso dazaifu tenmanguu e. kyou wa omairi desu ka?',
-        npcVi:
-            'Chào mừng bạn đến Dazaifu Tenmangu. Hôm nay bạn đến cầu nguyện phải không?',
+        npcVi: 'Chào mừng bạn đến Dazaifu Tenmangu. Hôm nay bạn đến cầu nguyện phải không?',
         choices: [
           ReplyChoice(
             ja: 'はい、試験に合格できるようにお参りしたいです。',
             reading: 'hai, shiken ni goukaku dekiru you ni omairi shitai desu.',
             vi: 'Vâng, em muốn cầu nguyện để thi đỗ ạ.',
             points: 10,
-            feedbackVi:
-                '〜できるように + お参りしたいです, nói rõ nguyện vọng rất hay. Tenmangu là đền thờ thần học vấn!',
+            feedbackVi: '〜できるように + お参りしたいです, nói rõ nguyện vọng rất hay. Tenmangu là đền thờ thần học vấn!',
             keywords: ['合格できるように', 'お参りしたいです'],
           ),
           ReplyChoice(
@@ -1780,8 +1764,7 @@ const List<RoleplayCharacter> dazaifuCharacters = [
       DialogueStep(
         npcJa: '参道の梅ヶ枝餅も有名ですよ。食べましたか？',
         npcReading: 'sandou no umegae mochi mo yuumei desu yo. tabemashita ka?',
-        npcVi:
-            'Bánh umegae mochi trên đường vào đền cũng nổi tiếng lắm. Bạn ăn chưa?',
+        npcVi: 'Bánh umegae mochi trên đường vào đền cũng nổi tiếng lắm. Bạn ăn chưa?',
         choices: [
           ReplyChoice(
             ja: 'まだです。梅ヶ枝餅を二つ買いたいです。',
@@ -1878,6 +1861,28 @@ String normalizeJapaneseSpeech(String input) {
     '円': 'えん',
     '駅': 'えき',
     '店': 'みせ',
+    // Common recognizer mishearings of polite phrases.
+    'すいません': 'すみません',
+    'すみまん': 'すみません',
+    'ありがとございます': 'ありがとうございます',
+    'ありがとうございまん': 'ありがとうございます',
+    'おねがいしまん': 'おねがいします',
+    'お願いしまん': 'おねがいします',
+    'よろしくおねがいしまん': 'よろしくおねがいします',
+    'いりまん': 'いりません',
+    'いりませんん': 'いりません',
+    'けっこうです': 'けっこうです',
+    'だいじょうぶです': 'だいじょうぶです',
+    'わかりまん': 'わかりません',
+    'おしえてください': 'おしえてください',
+    // Fillers / hesitation sounds recognizers insert around real speech.
+    'えっと': '',
+    'えーっと': '',
+    'あのー': '',
+    'あのう': '',
+    'うーん': '',
+    'えー': '',
+    'あー': '',
     'ー': '',
     '〜': '',
     '~': '',
@@ -1904,7 +1909,17 @@ String normalizeJapaneseSpeech(String input) {
       buf.writeCharCode(rune);
     }
   }
-  return buf.toString().replaceAll(RegExp(r'[\s、。！？!?・…「」『』（）()\-]'), '');
+  var normalized = buf.toString().replaceAll(
+    RegExp(r'[\s、。！？!?・…「」『』（）()\-]'),
+    '',
+  );
+  // Katakana fillers only become hiragana above, so strip them again here.
+  for (final filler in ['えつと']) {
+    if (normalized.startsWith(filler)) {
+      normalized = normalized.substring(filler.length);
+    }
+  }
+  return normalized;
 }
 
 int _editDistance(String a, String b) {
@@ -1930,9 +1945,11 @@ bool _fuzzyContains(String haystack, String needle) {
   if (haystack.contains(needle)) return true;
   if (needle.length < 4) return false;
   final allowed = needle.length >= 8 ? 2 : 1;
-  for (var len = needle.length - allowed;
-      len <= needle.length + allowed;
-      len++) {
+  for (
+    var len = needle.length - allowed;
+    len <= needle.length + allowed;
+    len++
+  ) {
     if (len <= 0) continue;
     for (var i = 0; i + len <= haystack.length; i++) {
       if (_editDistance(haystack.substring(i, i + len), needle) <= allowed) {
@@ -1946,10 +1963,10 @@ bool _fuzzyContains(String haystack, String needle) {
 double _bigramOverlap(String a, String b) {
   if (a.length < 2 || b.length < 2) return 0;
   final gramsA = {
-    for (var i = 0; i + 2 <= a.length; i++) a.substring(i, i + 2)
+    for (var i = 0; i + 2 <= a.length; i++) a.substring(i, i + 2),
   };
   final gramsB = {
-    for (var i = 0; i + 2 <= b.length; i++) b.substring(i, i + 2)
+    for (var i = 0; i + 2 <= b.length; i++) b.substring(i, i + 2),
   };
   final hit = gramsA.intersection(gramsB).length;
   return hit / gramsB.length;
@@ -1957,36 +1974,44 @@ double _bigramOverlap(String a, String b) {
 
 /// Returns the choice index whose keywords best match recognized speech,
 /// tolerant of mishearings, or -1 when nothing matches confidently.
+/// Raw match score of one choice against normalized speech; higher is
+/// better, roughly proportional to how much of the expected sentence and
+/// its keywords were heard.
+double scoreSpokenChoice(String spoken, ReplyChoice choice) {
+  var score = 0.0;
+  for (final keyword in choice.keywords) {
+    final key = normalizeJapaneseSpeech(keyword);
+    if (key.isEmpty) continue;
+    if (spoken.contains(key)) {
+      score += key.length * 2;
+    } else if (_fuzzyContains(spoken, key)) {
+      score += key.length * 1.4;
+    }
+  }
+  final full = normalizeJapaneseSpeech(choice.ja);
+  if (full.isNotEmpty && spoken.contains(full)) score += full.length * 2;
+  score += _bigramOverlap(spoken, full) * 6;
+  // Polite markers heard clearly should favour the polite sentence even
+  // when the casual core phrase is contained inside it.
+  for (final marker in [
+    'すみません',
+    'ですか',
+    'ください',
+    'ございます',
+    'お願い'.replaceAll('お願い', 'おねがい'),
+  ]) {
+    if (spoken.contains(marker) && full.contains(marker)) score += 8;
+  }
+  return score;
+}
+
 int matchSpokenReply(String recognized, List<ReplyChoice> choices) {
   final spoken = normalizeJapaneseSpeech(recognized);
   if (spoken.isEmpty) return -1;
   var bestIndex = -1;
   var bestScore = 0.0;
   for (var i = 0; i < choices.length; i++) {
-    var score = 0.0;
-    for (final keyword in choices[i].keywords) {
-      final key = normalizeJapaneseSpeech(keyword);
-      if (key.isEmpty) continue;
-      if (spoken.contains(key)) {
-        score += key.length * 2;
-      } else if (_fuzzyContains(spoken, key)) {
-        score += key.length * 1.4;
-      }
-    }
-    final full = normalizeJapaneseSpeech(choices[i].ja);
-    if (full.isNotEmpty && spoken.contains(full)) score += full.length * 2;
-    score += _bigramOverlap(spoken, full) * 6;
-    // Polite markers heard clearly should favour the polite sentence even
-    // when the casual core phrase is contained inside it.
-    for (final marker in [
-      'すみません',
-      'ですか',
-      'ください',
-      'ございます',
-      'お願い'.replaceAll('お願い', 'おねがい')
-    ]) {
-      if (spoken.contains(marker) && full.contains(marker)) score += 8;
-    }
+    final score = scoreSpokenChoice(spoken, choices[i]);
     if (score > bestScore) {
       bestScore = score;
       bestIndex = i;
@@ -1997,7 +2022,9 @@ int matchSpokenReply(String recognized, List<ReplyChoice> choices) {
 
 /// Pick the recognizer alternative that best matches an expected answer.
 int matchSpokenAlternatives(
-    List<String> alternatives, List<ReplyChoice> choices) {
+  List<String> alternatives,
+  List<ReplyChoice> choices,
+) {
   for (final alt in alternatives) {
     final index = matchSpokenReply(alt, choices);
     if (index >= 0) return index;
@@ -2010,31 +2037,306 @@ int matchSpokenAlternatives(
 /// unrelated words are treated as "not heard clearly", never as a harsh
 /// wrong answer.
 const Map<String, List<String>> roleplayContextVocabulary = {
-  'combini': ['おにぎり', '袋', '温め', 'カード', '円', 'ください'],
-  'ramen': ['ラーメン', '一人', 'カウンター', '美味しい', '注文'],
-  'station': ['桜島', 'フェリー', '市電', '駅', '切符', '現金'],
-  'shiyakusho': ['住所', '登録', '在留カード', '保険', '窓口', '引っ越し'],
-  'tenmonkan': ['ベトナム', '桜島', 'お土産', 'かるかん', '綺麗'],
-  'dz-gate': ['ベトナム', '天満宮', '週末', '新入生', 'よろしく'],
-  'dz-stairs': ['桜', 'クラス', '授業', '食堂', '日本語'],
-  'dz-classroom': ['教室', '授業', '休みたい', '熱', '病院', '先生'],
-  'dz-office': ['奨学金', '申し込み', '書類', '在留カード', '締め切り', '学生課'],
-  'dz-library': ['図書館', '教科書', '借りたい', '学生証', '食堂', 'カレー'],
-  'dz-tenmangu': ['天満宮', 'お参り', '合格', 'お守り', '梅ヶ枝餅', '試験', '太宰府駅'],
-  'postoffice': ['郵便局', '荷物', 'ベトナム', '航空便', '船便', '伝票', '住所'],
-  'supermarket': ['野菜', '鶏肉', '賞味期限', 'レジ袋', '売り場', 'スーパー'],
-  'vending': ['自動販売機', 'お茶', '小銭', '百円玉', '住んでいます', 'マンション'],
+  'combini': [
+    'おにぎり',
+    'おにぎりはどこ',
+    '袋',
+    'ふくろ',
+    '温め',
+    'あたため',
+    'カード',
+    '円',
+    'えん',
+    'ください',
+    'いりません',
+    'けっこうです',
+    'レジ',
+    'お会計',
+    'おかいけい',
+    '現金',
+    'げんきん',
+    'ポイントカード',
+    '弁当',
+    'べんとう',
+    '飲み物',
+    'のみもの',
+    '温かい',
+    'あたたかい',
+  ],
+  'ramen': [
+    'ラーメン',
+    '一人',
+    'ひとり',
+    'カウンター',
+    '美味しい',
+    'おいしい',
+    '注文',
+    'ちゅうもん',
+    'おすすめ',
+    '替え玉',
+    'かえだま',
+    '餃子',
+    'ぎょうざ',
+    'ありがとうございます',
+    'ごちそうさま',
+    '辛い',
+    'からい',
+    '席',
+    'せき',
+  ],
+  'station': [
+    '桜島',
+    'さくらじま',
+    'フェリー',
+    '市電',
+    'しでん',
+    '駅',
+    'えき',
+    '切符',
+    'きっぷ',
+    '現金',
+    'げんきん',
+    '何時',
+    'なんじ',
+    '乗り場',
+    'のりば',
+    '鹿児島中央駅',
+    'かごしまちゅうおうえき',
+    '改札',
+    'かいさつ',
+    'ホーム',
+    '時刻表',
+    'じこくひょう',
+  ],
+  'shiyakusho': [
+    '住所',
+    'じゅうしょ',
+    '登録',
+    'とうろく',
+    '在留カード',
+    'ざいりゅうカード',
+    '保険',
+    'ほけん',
+    '窓口',
+    'まどぐち',
+    '引っ越し',
+    'ひっこし',
+    '転入届',
+    'てんにゅうとどけ',
+    '国民健康保険',
+    'こくみんけんこうほけん',
+    '書類',
+    'しょるい',
+    '番号札',
+    'ばんごうふだ',
+  ],
+  'tenmonkan': [
+    'ベトナム',
+    '桜島',
+    'さくらじま',
+    'お土産',
+    'おみやげ',
+    'かるかん',
+    '綺麗',
+    'きれい',
+    '天文館',
+    'てんもんかん',
+    '写真',
+    'しゃしん',
+    '道',
+    'みち',
+    'ありがとうございます',
+    'すみません',
+  ],
+  'dz-gate': [
+    'ベトナム',
+    '天満宮',
+    'てんまんぐう',
+    '週末',
+    'しゅうまつ',
+    '新入生',
+    'しんにゅうせい',
+    'よろしく',
+    '日本経済大学',
+    'にほんけいざいだいがく',
+    '桜',
+    'さくら',
+    '先輩',
+    'せんぱい',
+    'はじめまして',
+  ],
+  'dz-stairs': [
+    '桜',
+    'さくら',
+    'クラス',
+    '授業',
+    'じゅぎょう',
+    '食堂',
+    'しょくどう',
+    '日本語',
+    'にほんご',
+    '何時',
+    'なんじ',
+    '教室',
+    'きょうしつ',
+    '一緒に',
+    'いっしょに',
+    '昼ご飯',
+    'ひるごはん',
+  ],
+  'dz-classroom': [
+    '教室',
+    'きょうしつ',
+    '授業',
+    'じゅぎょう',
+    '休みたい',
+    'やすみたい',
+    '熱',
+    'ねつ',
+    '病院',
+    'びょういん',
+    '先生',
+    'せんせい',
+    'すみません',
+    '遅れ',
+    'おくれ',
+    '宿題',
+    'しゅくだい',
+    '質問',
+    'しつもん',
+  ],
+  'dz-office': [
+    '奨学金',
+    'しょうがくきん',
+    '申し込み',
+    'もうしこみ',
+    '書類',
+    'しょるい',
+    '在留カード',
+    'ざいりゅうカード',
+    '締め切り',
+    'しめきり',
+    '学生課',
+    'がくせいか',
+    'いつまで',
+    '必要',
+    'ひつよう',
+    'お願いします',
+  ],
+  'dz-library': [
+    '図書館',
+    'としょかん',
+    '教科書',
+    'きょうかしょ',
+    '借りたい',
+    'かりたい',
+    '学生証',
+    'がくせいしょう',
+    '食堂',
+    'しょくどう',
+    'カレー',
+    '返却',
+    'へんきゃく',
+    'いつまで',
+    'お願いします',
+  ],
+  'dz-tenmangu': [
+    '天満宮',
+    'てんまんぐう',
+    'お参り',
+    'おまいり',
+    '合格',
+    'ごうかく',
+    'お守り',
+    'おまもり',
+    '梅ヶ枝餅',
+    'うめがえもち',
+    '試験',
+    'しけん',
+    '太宰府駅',
+    'だざいふえき',
+    '二つ',
+    'ふたつ',
+    '一つ',
+    'ひとつ',
+    'お願いします',
+    'ありがとうございます',
+  ],
+  'postoffice': [
+    '郵便局',
+    'ゆうびんきょく',
+    '荷物',
+    'にもつ',
+    'ベトナム',
+    '航空便',
+    'こうくうびん',
+    '船便',
+    'ふなびん',
+    '伝票',
+    'でんぴょう',
+    '住所',
+    'じゅうしょ',
+    'いくら',
+    '何日',
+    'なんにち',
+    '送りたい',
+    'おくりたい',
+  ],
+  'supermarket': [
+    '野菜',
+    'やさい',
+    '鶏肉',
+    'とりにく',
+    '賞味期限',
+    'しょうみきげん',
+    'レジ袋',
+    'レジぶくろ',
+    '売り場',
+    'うりば',
+    'スーパー',
+    'エコバッグ',
+    'いりません',
+    'けっこうです',
+    'どこですか',
+    '肉',
+    'にく',
+  ],
+  'vending': [
+    '自動販売機',
+    'じどうはんばいき',
+    'お茶',
+    'おちゃ',
+    '小銭',
+    'こぜに',
+    '百円玉',
+    'ひゃくえんだま',
+    '五十円玉',
+    'ごじゅうえんだま',
+    '住んでいます',
+    'すんでいます',
+    'マンション',
+    'おすすめ',
+    '近所',
+    'きんじょ',
+    'よろしくお願いします',
+  ],
 };
 
 /// Polite key phrases accepted as progress even when the rest of the
 /// sentence was misheard.
 const List<String> politeKeyPhrases = [
+  'よろしくお願いします',
+  'ありがとうございます',
   'お願いします',
   'すみません',
-  'ありがとうございます',
-  'よろしくお願いします',
   'ください',
   'わかりました',
+  '大丈夫です',
+  '結構です',
+  'いりません',
+  'ありがとう',
+  'よろしく',
+  'お願い',
 ];
 
 class SpeechMatchResult {
@@ -2075,53 +2377,93 @@ SpeechMatchResult matchSpokenInContext(
 }) {
   final vocab = roleplayContextVocabulary[locationId] ?? const <String>[];
   var best = const SpeechMatchResult(
-      index: -1, confidence: 0, partial: false, heard: '', inContext: false);
-  for (final alt in alternatives) {
+    index: -1,
+    confidence: 0,
+    partial: false,
+    heard: '',
+    inContext: false,
+  );
+  var bestScore = -1.0;
+  for (var altIndex = 0; altIndex < alternatives.length; altIndex++) {
+    final alt = alternatives[altIndex];
     final spoken = normalizeJapaneseSpeech(alt);
     if (spoken.isEmpty) continue;
-    final inContext =
-        vocab.any((w) => spoken.contains(normalizeJapaneseSpeech(w)));
-    final index = matchSpokenReply(alt, choices);
-    if (index >= 0) {
-      final full = normalizeJapaneseSpeech(choices[index].ja);
-      final isPartial = spoken.length < full.length * 0.6 &&
-          politeKeyPhrases
-              .any((ph) => spoken.contains(normalizeJapaneseSpeech(ph)));
-      final conf = isPartial ? 0.55 : (inContext ? 0.95 : 0.8);
-      if (conf > best.confidence) {
+    // Scene vocabulary heard (exact or one sound off) boosts trust.
+    var contextHits = 0;
+    for (final w in vocab) {
+      final key = normalizeJapaneseSpeech(w);
+      if (key.length >= 2 && _fuzzyContains(spoken, key)) contextHits++;
+    }
+    final inContext = contextHits > 0;
+    // Earlier alternatives are the recognizer's favourites; later ones
+    // need a clearly better answer/context fit to win.
+    final orderPenalty = altIndex * 1.5;
+
+    var choiceIndex = -1;
+    var choiceScore = 0.0;
+    for (var i = 0; i < choices.length; i++) {
+      final score = scoreSpokenChoice(spoken, choices[i]);
+      if (score > choiceScore) {
+        choiceScore = score;
+        choiceIndex = i;
+      }
+    }
+    if (choiceIndex >= 0 && choiceScore >= 3) {
+      final full = normalizeJapaneseSpeech(choices[choiceIndex].ja);
+      final heardPolite = politeKeyPhrases.any(
+        (ph) => _fuzzyContains(spoken, normalizeJapaneseSpeech(ph)),
+      );
+      final isPartial = spoken.length < full.length * 0.6 && heardPolite;
+      final total = choiceScore + contextHits * 4 - orderPenalty;
+      if (total > bestScore) {
+        bestScore = total;
+        final conf = isPartial
+            ? 0.6
+            : (0.75 +
+                      (contextHits > 0 ? 0.15 : 0) +
+                      (choiceScore > 20 ? 0.08 : 0))
+                  .clamp(0.0, 0.98);
         best = SpeechMatchResult(
-            index: index,
-            confidence: conf,
-            partial: isPartial,
-            heard: alt,
-            inContext: inContext);
+          index: choiceIndex,
+          confidence: conf,
+          partial: isPartial,
+          heard: alt,
+          inContext: inContext,
+        );
       }
       continue;
     }
-    // Partial progress: a polite key phrase from an expected answer.
+    // Partial progress: a polite key phrase (possibly one sound off) from
+    // an expected answer, ideally with scene vocabulary around it.
     for (final phrase in politeKeyPhrases) {
       final key = normalizeJapaneseSpeech(phrase);
-      if (!spoken.contains(key)) continue;
+      if (!_fuzzyContains(spoken, key)) continue;
       for (var i = 0; i < choices.length; i++) {
-        if (normalizeJapaneseSpeech(choices[i].ja).contains(key) &&
-            choices[i].points > 0 &&
-            best.confidence < 0.55) {
+        if (!normalizeJapaneseSpeech(choices[i].ja).contains(key) ||
+            choices[i].points <= 0) {
+          continue;
+        }
+        final total = 6 + contextHits * 4 - orderPenalty;
+        if (total > bestScore) {
+          bestScore = total;
           best = SpeechMatchResult(
-              index: i,
-              confidence: 0.55,
-              partial: true,
-              heard: alt,
-              inContext: inContext);
+            index: i,
+            confidence: inContext ? 0.62 : 0.55,
+            partial: true,
+            heard: alt,
+            inContext: inContext,
+          );
         }
       }
     }
     if (best.heard.isEmpty) {
       best = SpeechMatchResult(
-          index: -1,
-          confidence: inContext ? 0.3 : 0.05,
-          partial: false,
-          heard: alt,
-          inContext: inContext);
+        index: -1,
+        confidence: inContext ? 0.3 : 0.05,
+        partial: false,
+        heard: alt,
+        inContext: inContext,
+      );
     }
   }
   return best;

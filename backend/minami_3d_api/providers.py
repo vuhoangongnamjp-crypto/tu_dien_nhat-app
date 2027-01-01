@@ -16,6 +16,15 @@ from dataclasses import dataclass
 from typing import Dict, Optional
 
 import httpx
+import logging
+
+logger = logging.getLogger(__name__)
+
+
+class ProviderUpstreamError(RuntimeError):
+    def __init__(self, status_code, code=None, message=""):
+        self.status_code=status_code; self.code=code; self.upstream_message=(message or "")[:300]
+        super().__init__(f"Tripo HTTP {status_code} code={code}: {self.upstream_message}")
 
 
 @dataclass(frozen=True)
@@ -87,7 +96,7 @@ class TripoHumanAdapter(Human3DProviderAdapter):
         base_url: Optional[str] = None,
         model_version: Optional[str] = None,
     ) -> None:
-        self.api_key = api_key if api_key is not None else os.getenv("MINAMI_3D_PROVIDER_API_KEY", "")
+        self.api_key = (api_key if api_key is not None else os.getenv("MINAMI_3D_PROVIDER_API_KEY", "")).strip()
         self.base_url = (
             base_url
             or os.getenv("MINAMI_3D_PROVIDER_BASE_URL", "https://openapi.tripo3d.ai/v3")
@@ -115,19 +124,40 @@ class TripoHumanAdapter(Human3DProviderAdapter):
     def _headers(self) -> Dict[str, str]:
         return {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
 
+    def _alternate_base_url(self):
+        if "openapi.tripo3d.ai" in self.base_url:
+            return self.base_url.replace("openapi.tripo3d.ai", "openapi.tripo3d.com")
+        if "openapi.tripo3d.com" in self.base_url:
+            return self.base_url.replace("openapi.tripo3d.com", "openapi.tripo3d.ai")
+        return None
+
+    async def _request_json(self, method, path, **kwargs):
+        bases=[self.base_url]
+        alt=self._alternate_base_url()
+        if alt: bases.append(alt)
+        last=None
+        async with httpx.AsyncClient(timeout=60.0) as client:
+            for i,base in enumerate(bases):
+                resp=await client.request(method, f"{base}{path}", headers=self._headers(), **kwargs)
+                try: data=resp.json()
+                except Exception: data={}
+                if resp.is_success:
+                    if i: logger.warning("Tripo alternate host succeeded: %s", base)
+                    return data
+                code=data.get("code"); msg=data.get("message") or data.get("msg") or resp.text[:300]
+                logger.warning("Tripo upstream error host=%s status=%s code=%s message=%s", base, resp.status_code, code, str(msg)[:300])
+                last=ProviderUpstreamError(resp.status_code, code, str(msg))
+                # API keys can be tied to tripo3d.ai vs .com site; retry auth errors on alternate.
+                if resp.status_code not in (401,403) or i==len(bases)-1:
+                    raise last
+        raise last
+
     async def submit(self, job_input: GenerationJobInput) -> NormalizedJobStatus:
         if not self.api_key:
             raise RuntimeError("Chưa cấu hình khóa AI 3D trên máy chủ.")
-        async with httpx.AsyncClient(timeout=60.0) as client:
-            resp = await client.post(
-                f"{self.base_url}/generation/image-to-model",
-                headers=self._headers(),
-                json=self.build_task_payload(job_input),
-            )
-            resp.raise_for_status()
-            data = resp.json()
+        data = await self._request_json("POST", "/generation/image-to-model", json=self.build_task_payload(job_input))
         if data.get("code") != 0:
-            raise RuntimeError("AI 3D từ chối tạo mô hình từ ảnh này. Hãy thử ảnh rõ nét hơn.")
+            raise ProviderUpstreamError(200, data.get("code"), str(data.get("message") or data.get("msg") or "rejected"))
         task_id = (data.get("data") or {}).get("task_id")
         if not task_id:
             raise RuntimeError("AI 3D không trả về mã tác vụ. Hãy thử lại sau.")
@@ -141,10 +171,7 @@ class TripoHumanAdapter(Human3DProviderAdapter):
     async def poll(self, job_id: str) -> NormalizedJobStatus:
         if not self.api_key:
             raise RuntimeError("Chưa cấu hình khóa AI 3D trên máy chủ.")
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            resp = await client.get(f"{self.base_url}/tasks/{job_id}", headers=self._headers())
-            resp.raise_for_status()
-            body = resp.json()
+        body = await self._request_json("GET", f"/tasks/{job_id}")
         if body.get("code") != 0:
             return NormalizedJobStatus(
                 job_id=job_id,
@@ -209,7 +236,7 @@ class CustomHumanGpuAdapter(Human3DProviderAdapter):
         api_key: Optional[str] = None,
         base_url: Optional[str] = None,
     ) -> None:
-        self.api_key = api_key if api_key is not None else os.getenv("MINAMI_3D_PROVIDER_API_KEY", "")
+        self.api_key = (api_key if api_key is not None else os.getenv("MINAMI_3D_PROVIDER_API_KEY", "")).strip()
         self.base_url = (base_url or os.getenv("MINAMI_3D_PROVIDER_BASE_URL", "")).rstrip("/")
 
     def build_payload(self, job_input: GenerationJobInput) -> Dict[str, object]:

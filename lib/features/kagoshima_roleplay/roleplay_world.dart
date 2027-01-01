@@ -633,15 +633,20 @@ class WorldEngine {
     }
     if (dir.length > 1) dir = dir.normalized;
 
-    // Ease velocity toward the input direction (stable movement before
-    // outfits/animation polish): quick to respond, no instant snaps.
+    // Responsive acceleration with gentler braking gives the avatar
+    // a more grounded start/stop feel while preserving analog stick input.
+    final hasInput = dir.length >= 0.08;
     final target = dir.scale(PlayerState.speed);
-    final blend = (dtSeconds * 9).clamp(0.0, 1.0);
+    final rate = hasInput ? 14.0 : 18.0;
+    final blend = (dtSeconds * rate).clamp(0.0, 1.0);
     player.velocity = Vec(
       player.velocity.x + (target.x - player.velocity.x) * blend,
       player.velocity.y + (target.y - player.velocity.y) * blend,
     );
-    player.moving = player.velocity.length > 14;
+    if (!hasInput && player.velocity.length < 3) {
+      player.velocity = const Vec(0, 0);
+    }
+    player.moving = player.velocity.length > 7;
     if (!player.moving) {
       player.velocity = const Vec(0, 0);
       return null;

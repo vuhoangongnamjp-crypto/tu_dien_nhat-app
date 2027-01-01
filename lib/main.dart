@@ -4,6 +4,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show OAuthProvider;
 import 'package:ruby_text/ruby_text.dart';
 import 'bilingual_dictionary_widget.dart';
 import 'screens/bjt_screen.dart';
@@ -22,6 +23,7 @@ import 'social/japanese_social_hub.dart';
 import 'social/minami_profile_page.dart';
 import 'social/supabase_social_service.dart';
 import 'social/minami_browser_info.dart';
+import 'social/minami_facebook_login_button.dart';
 import 'user_account_auth.dart';
 import 'screens/minami_home_shell.dart';
 import 'screens/minami_bjt_lessons_screen.dart';
@@ -384,6 +386,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   bool _isKanjiGridMode = false;
   UserAccountProfile? _currentUser;
   bool _googleLoginLoading = false;
+  bool _facebookLoginLoading = false;
   bool _handledSocialQuery = false;
 
   final List<String> _levels = [
@@ -486,29 +489,56 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   }
 
 
-  Future<void> _continueWithGoogle() async {
-    if (_googleLoginLoading) return;
-    if (isMinamiSocialInAppBrowser) {
+  Future<void> _continueWithOAuth(OAuthProvider provider) async {
+    final isFacebook = provider == OAuthProvider.facebook;
+    if (_googleLoginLoading || _facebookLoginLoading) return;
+    if (!isFacebook && isMinamiSocialInAppBrowser) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(minamiInAppGoogleLoginGuidance),
-          duration: Duration(seconds: 8),
+        SnackBar(
+          content: const Text(minamiInAppGoogleLoginGuidance),
+          duration: const Duration(seconds: 10),
+          action: SnackBarAction(
+            label: 'Đăng nhập Facebook',
+            onPressed: () => _continueWithOAuth(OAuthProvider.facebook),
+          ),
         ),
       );
       return;
     }
-    setState(() => _googleLoginLoading = true);
+    setState(() {
+      if (isFacebook) {
+        _facebookLoginLoading = true;
+      } else {
+        _googleLoginLoading = true;
+      }
+    });
     try {
-      await SupabaseSocialService.instance.signInWithGoogle();
+      await SupabaseSocialService.initialize();
+      if (isFacebook) {
+        await SupabaseSocialService.instance.signInWithFacebook();
+      } else {
+        await SupabaseSocialService.instance.signInWithGoogle();
+      }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Không thể kết nối Google: $e')),
+        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
       );
     } finally {
-      if (mounted) setState(() => _googleLoginLoading = false);
+      if (mounted) {
+        setState(() {
+          _googleLoginLoading = false;
+          _facebookLoginLoading = false;
+        });
+      }
     }
   }
+
+  Future<void> _continueWithGoogle() =>
+      _continueWithOAuth(OAuthProvider.google);
+
+  Future<void> _continueWithFacebook() =>
+      _continueWithOAuth(OAuthProvider.facebook);
 
   @override
   void dispose() {
@@ -1395,8 +1425,16 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         foregroundColor: Colors.white,
         actions: [
           if (_currentUser == null)
+            IconButton(
+              tooltip: 'Đăng nhập Facebook',
+              onPressed: (_googleLoginLoading || _facebookLoginLoading)
+                  ? null
+                  : _continueWithFacebook,
+              icon: const Icon(Icons.facebook),
+            ),
+          if (_currentUser == null)
             TextButton.icon(
-              onPressed: _googleLoginLoading ? null : _continueWithGoogle,
+              onPressed: (_googleLoginLoading || _facebookLoginLoading) ? null : _continueWithGoogle,
               style: TextButton.styleFrom(
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -1712,7 +1750,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                           ),
                                           SizedBox(height: 4),
                                           Text(
-                                            'Đăng nhập hoặc tạo tài khoản miễn phí bằng Google để lưu tiến độ, kết nối bạn học và tìm người học tiếng Nhật quanh bạn.',
+                                            'Đăng nhập hoặc tạo tài khoản miễn phí bằng Facebook/Google để lưu tiến độ, kết nối bạn học và tìm người học tiếng Nhật quanh bạn.',
                                             style: TextStyle(
                                               fontSize: 13,
                                               height: 1.4,
@@ -1737,14 +1775,21 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                         borderRadius: BorderRadius.circular(14),
                                       ),
                                     ),
-                                    onPressed: _googleLoginLoading ? null : _continueWithGoogle,
+                                    onPressed: (_googleLoginLoading || _facebookLoginLoading) ? null : _continueWithGoogle,
                                     icon: const Icon(Icons.g_mobiledata, size: 30),
                                     label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Đăng nhập / đăng ký bằng Google'),
                                   ),
                                 ),
+                                const SizedBox(height: 10),
+                                MinamiFacebookLoginButton(
+                                  loading: _facebookLoginLoading,
+                                  onPressed: (_googleLoginLoading || _facebookLoginLoading)
+                                      ? null
+                                      : _continueWithFacebook,
+                                ),
                                 const SizedBox(height: 6),
                                 const Text(
-                                  'Chỉ một lần nhấn với tài khoản Google. Từ điển vẫn sử dụng miễn phí kể cả khi chưa đăng nhập.',
+                                  'Đang mở từ Facebook thì bấm nút xanh để đăng nhập ngay. Từ điển vẫn miễn phí kể cả khi chưa đăng nhập.',
                                   style: TextStyle(fontSize: 12, color: Color(0xFF80696A)),
                                 ),
                               ],

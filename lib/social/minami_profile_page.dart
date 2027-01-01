@@ -6,6 +6,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:url_launcher/url_launcher.dart';
 import 'supabase_social_service.dart';
+import 'minami_facebook_login_button.dart';
 import '../widgets/minami_logo_mark.dart';
 
 /// Extracts the profile id from a shareable deep link such as
@@ -41,6 +42,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
   List<Map<String, dynamic>> friends = [];
   int _tab = 0;
   bool busy = true;
+  bool _facebookLoginLoading = false;
   String? error;
   StreamSubscription<AuthState>? _authSubscription;
   int _loadGeneration = 0;
@@ -85,7 +87,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
       if (mounted) {
         setState(() {
           busy = false;
-          error = 'Đang chờ khôi phục phiên đăng nhập. Vui lòng đợi giây lát.';
+          error = 'Đăng nhập để xem và chỉnh sửa trang cá nhân của bạn.';
         });
       }
       return;
@@ -187,6 +189,24 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
     return '${two(time.day)}/${two(time.month)}/${time.year} ${two(time.hour)}:${two(time.minute)}';
   }
 
+  Future<void> _continueWithFacebook() async {
+    if (_facebookLoginLoading) return;
+    setState(() {
+      _facebookLoginLoading = true;
+      error = null;
+    });
+    try {
+      await SupabaseSocialService.initialize();
+      await service.signInWithFacebook();
+    } catch (e) {
+      if (mounted) {
+        setState(() => error = e.toString().replaceFirst('Exception: ', ''));
+      }
+    } finally {
+      if (mounted) setState(() => _facebookLoginLoading = false);
+    }
+  }
+
   Future<void> _shareProfile() async {
     final uid = widget.userId ?? service.currentUser?.id;
     if (uid == null) return;
@@ -215,9 +235,13 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
     if (targetId == null) return;
     if (service.currentUser == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Đăng nhập MINAMI bằng Google để kết bạn và nhắn tin nhé. Bạn vẫn xem được trang cá nhân này mà không cần đăng nhập.'),
-          duration: Duration(seconds: 6),
+        SnackBar(
+          content: const Text('Đăng nhập Facebook để kết bạn và nhắn tin nhé. Bạn vẫn xem được trang cá nhân này mà không cần đăng nhập.'),
+          duration: const Duration(seconds: 10),
+          action: SnackBarAction(
+            label: 'Đăng nhập Facebook',
+            onPressed: _continueWithFacebook,
+          ),
         ),
       );
       return;
@@ -441,10 +465,10 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
         if (busy) const LinearProgressIndicator(),
         Stack(children: [
           SizedBox(height: 224, width: double.infinity, child: Align(alignment: Alignment.topCenter, child: SizedBox(height: 180, width: double.infinity, child: photo(profile['cover_url']?.toString())))),
-          if (_isOwnProfile) Positioned(right: 12, top: 128, child: FilledButton.tonalIcon(onPressed: busy ? null : () => changePhoto('cover_url'), icon: const Icon(Icons.camera_alt), label: const Text('Ảnh bìa'))),
+          if (_isOwnProfile && user != null) Positioned(right: 12, top: 128, child: FilledButton.tonalIcon(onPressed: busy ? null : () => changePhoto('cover_url'), icon: const Icon(Icons.camera_alt), label: const Text('Ảnh bìa'))),
           Positioned(left: 20, top: 136, child: Stack(children: [
             Container(width: 96, height: 96, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 4)), child: ClipOval(child: photo(profile['avatar_url']?.toString(), avatar: true))),
-            if (_isOwnProfile) Positioned(right: 0, bottom: 0, child: IconButton.filled(onPressed: busy ? null : () => changePhoto('avatar_url'), icon: const Icon(Icons.camera_alt, size: 18))),
+            if (_isOwnProfile && user != null) Positioned(right: 0, bottom: 0, child: IconButton.filled(onPressed: busy ? null : () => changePhoto('avatar_url'), icon: const Icon(Icons.camera_alt, size: 18))),
           ])),
         ]),
         Padding(padding: const EdgeInsets.fromLTRB(20, 6, 20, 24), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -459,15 +483,29 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
             _stat('${myPosts.length}', 'Bài viết'),
             _stat('${profile['jlpt_level'] ?? 'N5'}', 'Đang học JLPT'),
           ]),
+          if (user == null) ...[
+            const SizedBox(height: 14),
+            MinamiFacebookLoginButton(
+              loading: _facebookLoginLoading,
+              onPressed: _continueWithFacebook,
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Đăng nhập Facebook để kết bạn, chat và tìm bạn học gần mình.',
+              style: TextStyle(color: Color(0xFF686868), height: 1.4),
+            ),
+          ],
           const SizedBox(height: 14),
           Row(children: [
             Expanded(child: FilledButton.icon(
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
               onPressed: busy
                   ? null
-                  : (_isOwnProfile ? editBio : _addFriend),
-              icon: Icon(_isOwnProfile ? Icons.edit : Icons.person_add_alt_1_rounded, size: 18),
-              label: Text(_isOwnProfile ? 'Chỉnh sửa trang cá nhân' : 'Kết bạn'),
+                  : (_isOwnProfile
+                      ? (user == null ? _continueWithFacebook : editBio)
+                      : _addFriend),
+              icon: Icon(_isOwnProfile ? (user == null ? Icons.facebook : Icons.edit) : Icons.person_add_alt_1_rounded, size: 18),
+              label: Text(_isOwnProfile ? (user == null ? 'Đăng nhập' : 'Chỉnh sửa trang cá nhân') : 'Kết bạn', maxLines: 1, softWrap: false),
             )),
             const SizedBox(width: 10),
             Expanded(child: OutlinedButton.icon(
@@ -486,7 +524,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
           ]),
           const SizedBox(height: 16),
           // Composer, Facebook-style (own profile only).
-          if (_isOwnProfile) Card(
+          if (_isOwnProfile && user != null) Card(
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
@@ -531,7 +569,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
           const SizedBox(height: 14),
           ..._tabContent(name),
           const SizedBox(height: 20),
-          if (_isOwnProfile) OutlinedButton.icon(
+          if (_isOwnProfile && user != null) OutlinedButton.icon(
             onPressed: busy
                 ? null
                 : () async {

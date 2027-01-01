@@ -19,4 +19,4 @@ final bool isMinamiSocialInAppBrowser = () {
 const String minamiInAppGoogleLoginGuidance =
     'Google không cho đăng nhập trong trình duyệt nhúng của Facebook/Instagram. '
     'Bạn vẫn dùng được tra từ, học bài, thi thử bằng lái và hướng dẫn đời sống ngay tại đây. '
-    'Để đăng nhập, hãy dùng Email/Facebook, hoặc nhấn dấu ⋯ rồi chọn “Mở trong Safari/Chrome”.';
+    'Để đăng nhập ngay tại đây, hãy bấm nút “Đăng nhập Facebook” màu xanh. Muốn dùng Google/Email, nhấn dấu ⋯ rồi chọn “Mở trong Safari/Chrome”.';

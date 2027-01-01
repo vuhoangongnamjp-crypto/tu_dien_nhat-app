@@ -10,6 +10,7 @@ import '../user_account_auth.dart';
 import 'supabase_social_service.dart';
 import 'minami_profile_page.dart';
 import 'minami_browser_info.dart';
+import 'minami_facebook_login_button.dart';
 import '../widgets/minami_logo_mark.dart';
 
 // ============================================================
@@ -90,7 +91,7 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
     // a flow that is known to fail; explain how to continue in a real browser.
     if (provider == OAuthProvider.google && isMinamiSocialInAppBrowser) {
       setState(() {
-        _error = 'Google không hỗ trợ đăng nhập trong trình duyệt nhúng của Facebook/Instagram. Hãy nhấn dấu ⋯ và chọn Mở trong Safari hoặc Chrome, sau đó mở lại liên kết MINAMI.';
+        _error = 'Google không hỗ trợ đăng nhập trong trình duyệt nhúng của Facebook/Instagram. Hãy bấm nút “Đăng nhập Facebook” màu xanh ngay bên dưới để vào ngay, hoặc nhấn dấu ⋯ và chọn Mở trong Safari/Chrome để dùng Google.';
       });
       return;
     }
@@ -143,7 +144,7 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
                     ),
                     SizedBox(height: 6),
                     Text(
-                      'Google chặn đăng nhập trong một số trình duyệt tích hợp. Hãy nhấn dấu ⋯ ở góc màn hình, chọn “Mở trong Safari” hoặc “Mở bằng trình duyệt” (Chrome), rồi mở lại liên kết MINAMI để đăng nhập.',
+                      'Google chặn đăng nhập trong trình duyệt tích hợp này. Bấm nút “Đăng nhập Facebook” màu xanh bên dưới để đăng nhập ngay tại đây; muốn dùng Google, nhấn dấu ⋯ rồi chọn “Mở trong Safari/Chrome”.',
                     ),
                   ],
                 ),
@@ -236,21 +237,21 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
                 ),
               ),
               const Divider(),
+              MinamiFacebookLoginButton(
+                loading: _loading,
+                onPressed: _loading ? null : () => _oauth(OAuthProvider.facebook),
+              ),
+              const SizedBox(height: 8),
               OutlinedButton.icon(
                 onPressed: _loading ? null : () => _oauth(OAuthProvider.google),
                 icon: const Icon(Icons.g_mobiledata),
                 label: Text(
                   isMinamiSocialInAppBrowser
-                      ? 'Đăng nhập Google (mở Safari/Chrome trước)'
-                      : 'Đăng nhập bằng Google',
+                      ? 'Google (mở Safari/Chrome)'
+                      : 'Đăng nhập Google',
+                  maxLines: 1,
+                  softWrap: false,
                 ),
-              ),
-              const SizedBox(height: 6),
-              OutlinedButton.icon(
-                onPressed:
-                    _loading ? null : () => _oauth(OAuthProvider.facebook),
-                icon: const Icon(Icons.facebook),
-                label: const Text('Đăng nhập bằng Facebook'),
               ),
               const SizedBox(height: 8),
             ],

@@ -206,18 +206,78 @@ class SupabaseSocialService {
         path: '/',
       );
 
+  static String _providerLabel(OAuthProvider provider) =>
+      provider == OAuthProvider.facebook ? 'Facebook' : 'Google';
+
+  /// Converts provider/configuration failures into an actionable message.
+  /// In particular, a disabled Supabase provider must not look like a dead
+  /// button or leak a raw English AuthException to learners.
+  static String friendlyOAuthError(OAuthProvider provider, Object error) {
+    final label = _providerLabel(provider);
+    final raw = error.toString();
+    final lower = raw.toLowerCase();
+    if (lower.contains('unsupported provider') ||
+        lower.contains('provider is not enabled') ||
+        lower.contains('provider not enabled') ||
+        lower.contains('oauth provider') && lower.contains('not enabled')) {
+      return 'Đăng nhập $label chưa được bật trên hệ thống MINAMI. '
+          'Bạn vẫn học thử miễn phí không cần đăng nhập, hoặc mở Safari/Chrome để dùng Google/Email.';
+    }
+    if (lower.contains('redirect') &&
+        (lower.contains('not allowed') ||
+            lower.contains('invalid') ||
+            lower.contains('mismatch'))) {
+      return 'Địa chỉ quay lại sau đăng nhập $label chưa được cấu hình đúng. '
+          'Bạn vẫn học thử miễn phí; vui lòng thử Email hoặc mở MINAMI bằng Safari/Chrome.';
+    }
+    if (lower.contains('popup') || lower.contains('blocked')) {
+      return 'Trình duyệt đã chặn cửa sổ đăng nhập $label. '
+          'Hãy thử lại, hoặc nhấn dấu ⋯ rồi chọn “Mở trong Safari/Chrome”.';
+    }
+    return 'Chưa đăng nhập được bằng $label. Bạn vẫn học thử miễn phí không cần đăng nhập, '
+        'hoặc thử Email/Google trong Safari/Chrome. ($raw)';
+  }
+
+  /// Supabase may return OAuth failures in the query or fragment after a
+  /// full-page redirect. Surface them instead of silently landing on home.
+  static String? oauthCallbackErrorMessage(Uri uri) {
+    final params = <String, String>{...uri.queryParameters};
+    if (uri.fragment.contains('=')) {
+      try {
+        params.addAll(Uri.splitQueryString(uri.fragment));
+      } catch (_) {
+        // Ignore malformed fragments; there is no safe message to show.
+      }
+    }
+    final error = params['error'];
+    final description = params['error_description'] ?? params['error_code'];
+    if ((error == null || error.isEmpty) &&
+        (description == null || description.isEmpty)) {
+      return null;
+    }
+    final combined = '${error ?? ''} ${description ?? ''}'.toLowerCase();
+    final provider = combined.contains('facebook')
+        ? OAuthProvider.facebook
+        : OAuthProvider.google;
+    return friendlyOAuthError(provider, description ?? error ?? 'OAuth error');
+  }
+
   Future<void> signInWithOAuth(OAuthProvider provider) async {
     final redirectUri =
         kIsWeb ? webOAuthRedirectUri(Uri.base).toString() : null;
 
-    final launched = await _requireClient.auth.signInWithOAuth(
-      provider,
-      redirectTo: redirectUri,
-    );
-    if (!launched) {
-      throw Exception(
-        'Trình duyệt không mở được cửa sổ đăng nhập. Hãy mở MINAMI bằng Safari hoặc Chrome rồi thử lại.',
+    try {
+      final launched = await _requireClient.auth.signInWithOAuth(
+        provider,
+        redirectTo: redirectUri,
       );
+      if (!launched) {
+        throw Exception(
+          'Trình duyệt không mở được cửa sổ đăng nhập. Hãy mở MINAMI bằng Safari hoặc Chrome rồi thử lại.',
+        );
+      }
+    } catch (e) {
+      throw Exception(friendlyOAuthError(provider, e));
     }
   }
 

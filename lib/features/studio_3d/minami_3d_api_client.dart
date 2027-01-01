@@ -25,7 +25,10 @@ class Minami3DApiClient {
     http.Client? httpClient,
     DirectUploadFn? directUploader,
   })  : _configuredBaseUrl =
-            apiBaseUrl ?? const String.fromEnvironment('MINAMI_3D_API_BASE_URL'),
+            apiBaseUrl ?? const String.fromEnvironment(
+              'MINAMI_3D_API_BASE_URL',
+              defaultValue: 'https://minami-3d-api.onrender.com',
+            ),
         _http = httpClient ?? http.Client(),
         _directUploader = directUploader ?? uploadBytesWithPut;
 

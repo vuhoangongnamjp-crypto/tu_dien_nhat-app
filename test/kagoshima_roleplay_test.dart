@@ -243,7 +243,9 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        const MaterialApp(home: MinamiKagoshimaRoleplayScreen()),
+        const MaterialApp(
+          home: MinamiKagoshimaRoleplayScreen(testUnauthenticated: true),
+        ),
       );
       await tester.pumpAndSettle();
       expect(find.text('MINAMI RPG dành cho thành viên'), findsOneWidget);
@@ -444,7 +446,7 @@ void main() {
         (tester) async {
       await pumpGame(tester);
       expect(find.text('2.5D v2027.01.01.5'), findsOneWidget);
-      expect(find.byKey(const Key('person-label-Bạn')), findsOneWidget);
+      expect(find.byKey(const Key('person-label-Thành viên kiểm thử')), findsOneWidget);
       await tester.tap(find.byKey(const Key('city-dazaifu')));
       await tester.pumpAndSettle();
       expect(find.text('2.5D v2027.01.01.5'), findsOneWidget);
@@ -492,6 +494,7 @@ void main() {
           home: MinamiKagoshimaRoleplayScreen(
             micEnabled: false,
             facebookWebview: false,
+            testAuthenticated: true,
           ),
         ),
       );

@@ -152,7 +152,7 @@ class _MinamiKagoshimaRoleplayScreenState
                     textAlign: TextAlign.center,
                     style: const TextStyle(height: 1.5),
                   ),
-                  if (_authReady && auth.initializationError != null) ...[
+                  if (_authReady && SupabaseSocialService.initializationError != null) ...[
                     const SizedBox(height: 10),
                     Text('Không kết nối được dịch vụ tài khoản: ${auth.initializationError}',
                       textAlign: TextAlign.center,

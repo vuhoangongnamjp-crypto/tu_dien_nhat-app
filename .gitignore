@@ -58,3 +58,5 @@ app.*.map.json
 **/.env
 !.env.example
 !**/.env.example
+
+!tools/generate_kagoshima_chuo_gltf.py

@@ -16,11 +16,13 @@ import hashlib
 import hmac
 import json
 import os
+import time
+from collections import defaultdict, deque
 from typing import Dict, List, Literal, Optional
 
 import httpx
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -70,6 +72,7 @@ class GenerateRequest(BaseModel):
     notes: Optional[str] = Field(default=None, max_length=2000)
     contact_channel: Optional[str] = Field(default=None, max_length=40)
     contact_value: Optional[str] = Field(default=None, max_length=200)
+    approval_code: Optional[str] = Field(default=None, max_length=80)
 
 
 class NotifyOrderRequest(BaseModel):
@@ -134,6 +137,62 @@ def create_app(
     # In-memory job metadata map for attaching storage_key references during polling.
     # Replace with Redis/Postgres in multi-instance production deployments.
     job_metadata: Dict[str, Dict[str, Optional[str]]] = {}
+    # Anti-abuse: each render costs real AI credit (~60 yen/model), so a
+    # deposit/approval code issued by the admin after Facebook contact is
+    # required. Codes live only in Render env MINAMI_3D_RENDER_CODES
+    # (comma-separated), are single-use per process, and attempts are
+    # rate-limited per client IP. No codes configured = render locked.
+    used_code_hashes: set = set()
+    generate_attempts: Dict[str, deque] = defaultdict(deque)
+    RATE_LIMIT = int(os.getenv("MINAMI_3D_GENERATE_RATE_LIMIT", "5"))
+    RATE_WINDOW = int(os.getenv("MINAMI_3D_GENERATE_RATE_WINDOW_SECONDS", "3600"))
+
+    def _configured_code_hashes() -> set:
+        raw = os.getenv("MINAMI_3D_RENDER_CODES", "")
+        return {
+            hashlib.sha256(code.strip().encode()).hexdigest()
+            for code in raw.split(",")
+            if code.strip()
+        }
+
+    def _check_render_gate(request: Request, approval_code: Optional[str]) -> str:
+        client = request.client.host if request.client else "unknown"
+        forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        key = forwarded or client
+        now = time.monotonic()
+        bucket = generate_attempts[key]
+        while bucket and now - bucket[0] > RATE_WINDOW:
+            bucket.popleft()
+        if len(bucket) >= RATE_LIMIT:
+            raise HTTPException(
+                status_code=429,
+                detail="Bạn đã thử tạo mô hình quá nhiều lần. Vui lòng chờ một lúc hoặc liên hệ MINAMI qua Facebook.",
+            )
+        bucket.append(now)
+        configured = _configured_code_hashes()
+        if not configured:
+            raise HTTPException(
+                status_code=402,
+                detail="Render 3D cần đặt cọc trước vì mỗi lần tạo mô hình tốn phí AI. Vui lòng liên hệ MINAMI qua Facebook để đặt cọc và nhận mã xác nhận render.",
+            )
+        code = (approval_code or "").strip()
+        if not code:
+            raise HTTPException(
+                status_code=402,
+                detail="Chưa có mã xác nhận render. Mỗi lần tạo mô hình tốn phí AI nên cần đặt cọc trước; liên hệ MINAMI qua Facebook để nhận mã.",
+            )
+        digest = hashlib.sha256(code.encode()).hexdigest()
+        if not any(hmac.compare_digest(digest, item) for item in configured):
+            raise HTTPException(
+                status_code=403,
+                detail="Mã xác nhận render không đúng. Kiểm tra lại mã MINAMI đã gửi qua Facebook.",
+            )
+        if digest in used_code_hashes:
+            raise HTTPException(
+                status_code=403,
+                detail="Mã xác nhận này đã dùng cho một lần render rồi. Liên hệ MINAMI qua Facebook nếu cần render thêm.",
+            )
+        return digest
 
     def _storage() -> StorageBackend:
         return storage or StorageBackend()
@@ -153,6 +212,8 @@ def create_app(
             "provider_key_configured": bool(os.getenv("MINAMI_3D_PROVIDER_API_KEY", "").strip()),
             "provider_base_url": os.getenv("MINAMI_3D_PROVIDER_BASE_URL", "https://openapi.tripo3d.ai/v3"),
             "provider_model": os.getenv("TRIPO_MODEL_VERSION", "v3.5-20261108"),
+            "render_gate": "approval_code",
+            "render_codes_configured": bool(_configured_code_hashes()),
         }
 
     @app.post("/api/3d/uploads/sign")
@@ -188,7 +249,8 @@ def create_app(
         }
 
     @app.post("/api/3d/generate")
-    async def generate_3d(payload: GenerateRequest) -> Dict[str, object]:
+    async def generate_3d(payload: GenerateRequest, request: Request) -> Dict[str, object]:
+        code_digest = _check_render_gate(request, payload.approval_code)
         raw_primary = payload.primary_storage_key or payload.storage_key
         if not raw_primary:
             raise HTTPException(status_code=400, detail="Thiếu ảnh đã tải lên. Hãy chọn ảnh và thử lại.")
@@ -228,6 +290,7 @@ def create_app(
         except httpx.HTTPError as exc:
             raise HTTPException(status_code=502, detail=f"Máy chủ AI 3D tạm thời không phản hồi ({type(exc).__name__}). Hãy thử lại sau ít phút.") from exc
 
+        used_code_hashes.add(code_digest)
         job_metadata[job.job_id] = {
             "order_code": order_code,
             "primary_storage_key": primary_key,

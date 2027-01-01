@@ -177,6 +177,7 @@ class Minami3DGenerateRequest {
     this.secondaryAngle,
     this.notes,
     this.contactValue,
+    this.approvalCode,
   });
 
   final String orderCode;
@@ -188,10 +189,12 @@ class Minami3DGenerateRequest {
   final String? notes;
   final Minami3DContactChannel contactChannel;
   final String? contactValue;
+  final String? approvalCode;
 
   Map<String, dynamic> toJson() {
     final trimmedNotes = notes?.trim();
     final trimmedContact = contactValue?.trim();
+    final trimmedCode = approvalCode?.trim();
     return {
       'order_code': orderCode,
       'storage_key': primaryStorageKey,
@@ -208,6 +211,8 @@ class Minami3DGenerateRequest {
       'contact_channel': contactChannel.apiValue,
       if (trimmedContact != null && trimmedContact.isNotEmpty)
         'contact_value': trimmedContact,
+      if (trimmedCode != null && trimmedCode.isNotEmpty)
+        'approval_code': trimmedCode,
     };
   }
 }

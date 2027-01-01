@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -53,10 +54,12 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   static const _headingColor = Color(0xFF713238);
   static const _borderColor = Color(0xFFE7D9D6);
   static const _noteTextColor = Color(0xFF68494B);
+  static const _messengerUrl = 'https://m.me/nhatnguminami';
 
   late final Minami3DApiClient _api = widget.apiClient ?? Minami3DApiClient();
   final _notesController = TextEditingController();
   final _contactController = TextEditingController();
+  final _approvalCodeController = TextEditingController();
 
   _SelectedPhoto? _primaryPhoto;
   Minami3DHeight _height = Minami3DHeight.cm15;
@@ -79,6 +82,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   void dispose() {
     _notesController.dispose();
     _contactController.dispose();
+    _approvalCodeController.dispose();
     super.dispose();
   }
 
@@ -210,6 +214,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
           notes: _notesController.text,
           contactChannel: _contactChannel,
           contactValue: _contactController.text,
+          approvalCode: _approvalCodeController.text,
         ),
       );
 
@@ -298,6 +303,22 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
     } catch (e) {
       if (mounted) {
         setState(() => _error = 'Không mở được tệp .$extension: $e');
+      }
+    }
+  }
+
+  Future<void> _openMessenger() async {
+    final uri = Uri.parse(_messengerUrl);
+    try {
+      final opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      if (opened) return;
+      throw Exception('launch failed');
+    } catch (_) {
+      await Clipboard.setData(const ClipboardData(text: _messengerUrl));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Đã sao chép link Messenger: m.me/nhatnguminami')),
+        );
       }
     }
   }
@@ -419,17 +440,35 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
             const SizedBox(height: 8),
             ClipRRect(
               borderRadius: BorderRadius.circular(18),
-              child: SizedBox(
-                height: 340,
-                child: ModelViewer(
-                  key: ValueKey(_previewUrl),
-                  src: _previewUrl!,
-                  alt: 'Mô hình 3D được tạo từ ảnh của bạn',
-                  autoRotate: true,
-                  cameraControls: true,
-                  disableZoom: false,
-                  backgroundColor: const Color(0xFFF0ECE9),
-                ),
+              child: Stack(
+                children: [
+                  SizedBox(
+                    height: 340,
+                    child: ModelViewer(
+                      key: ValueKey(_previewUrl),
+                      src: _previewUrl!,
+                      alt: 'Mô hình 3D được tạo từ ảnh của bạn',
+                      autoRotate: true,
+                      cameraControls: true,
+                      disableZoom: false,
+                      backgroundColor: const Color(0xFFF0ECE9),
+                    ),
+                  ),
+                  const Positioned(
+                    right: 12,
+                    bottom: 10,
+                    child: IgnorePointer(
+                      child: Text(
+                        'MINAMI PREVIEW',
+                        style: TextStyle(
+                          color: Color(0x8A963D43),
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.2,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 8),
@@ -766,6 +805,46 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                 labelText: 'Link Facebook liên hệ',
                 hintText: 'Dán link trang cá nhân hoặc Messenger của bạn',
                 border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF5F2),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: _borderColor),
+              ),
+              child: const Text(
+                'Mỗi lần render tốn phí AI thật (khoảng 60 yên/mô hình) nên MINAMI chỉ render sau khi đặt cọc. Liên hệ MINAMI qua Facebook để đặt cọc và nhận mã xác nhận; mỗi mã dùng cho 1 lần render. Chưa có mã thì hệ thống sẽ không tạo mô hình.',
+                style: TextStyle(fontSize: 12, height: 1.45, color: _headingColor),
+              ),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const ValueKey('minami-3d-messenger-btn'),
+                onPressed: _openMessenger,
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF0084FF),
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(48),
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                ),
+                icon: const Icon(Icons.chat_bubble_rounded),
+                label: const Text('Nhắn Messenger cho MINAMI để đặt cọc'),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              key: const ValueKey('minami-3d-approval-code'),
+              controller: _approvalCodeController,
+              enabled: !_busy,
+              decoration: const InputDecoration(
+                labelText: 'Mã xác nhận render (sau đặt cọc)',
+                hintText: 'Nhập mã MINAMI gửi qua Facebook',
+                border: OutlineInputBorder(),
               ),
             ),
           ],

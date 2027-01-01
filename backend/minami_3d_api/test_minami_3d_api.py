@@ -81,6 +81,7 @@ def test_cors_origins():
 def test_api_flow_with_mocks():
     from fastapi.testclient import TestClient
 
+    os.environ["MINAMI_3D_RENDER_CODES"] = "TEST-CODE-1"
     client = TestClient(create_app(storage=FakeStorage(), provider=MockHumanAdapter()))
     assert client.get("/health").status_code == 200
 
@@ -109,11 +110,30 @@ def test_api_flow_with_mocks():
     )
     assert too_big.status_code == 413
 
-    created = client.post(
+    no_code = client.post(
         "/api/3d/generate",
         json={"order_code": "MINAMI-3D-1234", "primary_storage_key": key},
     )
+    assert no_code.status_code == 402, no_code.text
+
+    created = client.post(
+        "/api/3d/generate",
+        json={
+            "order_code": "MINAMI-3D-1234",
+            "primary_storage_key": key,
+            "approval_code": "TEST-CODE-1",
+        },
+    )
     assert created.status_code == 200, created.text
+    reused = client.post(
+        "/api/3d/generate",
+        json={
+            "order_code": "MINAMI-3D-1234",
+            "primary_storage_key": key,
+            "approval_code": "TEST-CODE-1",
+        },
+    )
+    assert reused.status_code == 403, reused.text
     job_id = created.json()["job_id"]
 
     status = client.get(f"/api/3d/jobs/{job_id}")

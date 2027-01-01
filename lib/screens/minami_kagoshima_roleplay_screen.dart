@@ -12,7 +12,8 @@ import 'package:flutter/services.dart'
         ClipboardData,
         LogicalKeyboardKey,
         KeyDownEvent,
-        KeyUpEvent;
+        KeyUpEvent,
+        HapticFeedback;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -353,6 +354,7 @@ class _MinamiKagoshimaRoleplayScreenState
   Ticker? _ticker;
   Duration _lastTick = Duration.zero;
   Vec _joyInput = const Vec(0, 0);
+  Offset? _joyOrigin; // floating joystick base (local px)
   final Set<LogicalKeyboardKey> _keys = {};
   final FocusNode _gameFocus = FocusNode();
   String? _sceneToast;
@@ -1011,30 +1013,55 @@ class _MinamiKagoshimaRoleplayScreenState
                     },
                     child: Stack(
                       children: [
-                        if (_hybrid3dPreview && _cityId == 'kagoshima' && !scene.isInterior)
+                        if (_hybrid3dPreview && !scene.isInterior)
                           Positioned.fill(
-                            child: HybridKagoshima3DPreview(
-                              playerPosition: Offset(
-                                _world.player.position.x,
-                                _world.player.position.y,
-                              ),
-                              playerOverlay: _firstPerson
-                                  ? null
-                                  : _personFigure(
-                                      face: '',
-                                      label: _gameUserName ?? 'Bạn',
-                                      shirt: const Color(0xFFE8E2D8),
-                                      walkPhase: _world.player.walkPhase,
-                                      moving: _world.player.moving,
-                                      facing: _world.player.facing,
-                                      backView: true,
-                                      sizeScale: 1.25,
-                                      headTurn: _world.player.facing * 0.35,
-                                      shadowOffsetX: 18,
-                                      shadowLength: 52,
-                                      shadowAlpha: 0.34,
+                            child: _cityId == 'dazaifu'
+                                ? HybridDazaifu3DPreview(
+                                    playerPosition: Offset(
+                                      _world.player.position.x,
+                                      _world.player.position.y,
                                     ),
-                            ),
+                                    playerOverlay: _firstPerson
+                                        ? null
+                                        : _personFigure(
+                                            face: '',
+                                            label: _gameUserName ?? 'Bạn',
+                                            shirt: const Color(0xFFE8E2D8),
+                                            walkPhase: _world.player.walkPhase,
+                                            moving: _world.player.moving,
+                                            facing: _world.player.facing,
+                                            backView: true,
+                                            sizeScale: 1.25,
+                                            headTurn:
+                                                _world.player.facing * 0.35,
+                                            shadowOffsetX: 18,
+                                            shadowLength: 52,
+                                            shadowAlpha: 0.34,
+                                          ),
+                                  )
+                                : HybridKagoshima3DPreview(
+                                    playerPosition: Offset(
+                                      _world.player.position.x,
+                                      _world.player.position.y,
+                                    ),
+                                    playerOverlay: _firstPerson
+                                        ? null
+                                        : _personFigure(
+                                            face: '',
+                                            label: _gameUserName ?? 'Bạn',
+                                            shirt: const Color(0xFFE8E2D8),
+                                            walkPhase: _world.player.walkPhase,
+                                            moving: _world.player.moving,
+                                            facing: _world.player.facing,
+                                            backView: true,
+                                            sizeScale: 1.25,
+                                            headTurn:
+                                                _world.player.facing * 0.35,
+                                            shadowOffsetX: 18,
+                                            shadowLength: 52,
+                                            shadowAlpha: 0.34,
+                                          ),
+                                  ),
                           ),
                         // Real photo background, fully visible.
                         if (!_hybrid3dPreview && scene.id == 'dz-tenmangu')
@@ -1244,7 +1271,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           left: 10,
                           top: 86,
                           child: Text(
-                            '2.5D v2027.01.01.5',
+                            '2.5D v2027.01.02.1 · Dazaifu 3D',
                             key: Key('game-version'),
                             style: TextStyle(
                               fontSize: 10,
@@ -1271,8 +1298,7 @@ class _MinamiKagoshimaRoleplayScreenState
                                 ),
                                 label: Text(scene.nameVi),
                               ),
-                              if (_cityId == 'kagoshima' &&
-                                  !scene.isInterior &&
+                              if (!scene.isInterior &&
                                   _active == null) ...[
                                 const SizedBox(width: 6),
                                 Tooltip(
@@ -1292,7 +1318,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           ),
                         ),
                         if (_active == null)
-                          Positioned(left: 14, bottom: 14, child: _joystick()),
+                          Positioned(left: 6, bottom: 6, child: _joystick()),
                         if (!_hybrid3dPreview)
                           Positioned(
                           right: 10,
@@ -1579,38 +1605,85 @@ class _MinamiKagoshimaRoleplayScreenState
   }
 
   Widget _joystick() {
+    // Floating thumb joystick: base appears where the thumb lands in a
+    // generous 148px zone, deadzone + analog curve shape the input, and
+    // releasing recentres instantly. Easier on phones / Facebook webview
+    // than hunting for a fixed stick.
+    const zone = 148.0;
+    const radius = 52.0;
+    void update(Offset local) {
+      final origin = _joyOrigin ?? const Offset(zone / 2, zone / 2);
+      var v = Vec(local.dx - origin.dx, local.dy - origin.dy);
+      if (v.length > radius) v = v.normalized.scale(radius);
+      _ensureTicker();
+      setState(() => _joyInput = shapeJoystickInput(
+            Vec(v.x / radius, v.y / radius),
+          ));
+    }
+
+    void end() => setState(() {
+          _joyInput = const Vec(0, 0);
+          _joyOrigin = null;
+        });
+    final origin = _joyOrigin ?? const Offset(zone / 2, zone / 2);
+    final active = _joyOrigin != null;
     return GestureDetector(
       key: const Key('kagoshima-joystick'),
-      onPanUpdate: (d) {
-        const radius = 52.0;
-        var v = Vec(d.localPosition.dx - radius, d.localPosition.dy - radius);
-        if (v.length > radius) v = v.normalized.scale(radius);
-        _ensureTicker();
-        setState(() => _joyInput = Vec(v.x / radius, v.y / radius));
+      behavior: HitTestBehavior.opaque,
+      onPanDown: (d) {
+        HapticFeedback.selectionClick();
+        setState(() => _joyOrigin = Offset(
+              d.localPosition.dx.clamp(56, zone - 56),
+              d.localPosition.dy.clamp(56, zone - 56),
+            ));
+        update(d.localPosition);
       },
-      onPanEnd: (_) => setState(() => _joyInput = const Vec(0, 0)),
-      onPanCancel: () => setState(() => _joyInput = const Vec(0, 0)),
-      child: Container(
-        width: 104,
-        height: 104,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: Colors.black.withValues(alpha: 0.22),
-          border: Border.all(color: Colors.white70, width: 2),
-        ),
-        child: Center(
-          child: Transform.translate(
-            offset: Offset(_joyInput.x * 30, _joyInput.y * 30),
-            child: Container(
-              width: 46,
-              height: 46,
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white,
+      onPanUpdate: (d) => update(d.localPosition),
+      onPanEnd: (_) => end(),
+      onPanCancel: end,
+      child: SizedBox(
+        width: zone,
+        height: zone,
+        child: Stack(
+          children: [
+            Positioned(
+              left: origin.dx - 56,
+              top: origin.dy - 56,
+              child: Container(
+                width: 112,
+                height: 112,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.black.withValues(alpha: active ? 0.30 : 0.20),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: active ? 0.95 : 0.65),
+                    width: 2,
+                  ),
+                ),
+                child: Center(
+                  child: Transform.translate(
+                    offset: Offset(_joyInput.x * 34, _joyInput.y * 34),
+                    child: Container(
+                      width: 50,
+                      height: 50,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white,
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.35),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(Icons.open_with_rounded, size: 22),
+                    ),
+                  ),
+                ),
               ),
-              child: const Icon(Icons.open_with_rounded, size: 20),
             ),
-          ),
+          ],
         ),
       ),
     );

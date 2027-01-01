@@ -43,16 +43,84 @@ class HybridKagoshima3DPreview extends StatelessWidget {
   }
 
   @override
+  Widget build(BuildContext context) => _Hybrid3DPreview(
+        modelKey: const Key('kagoshima-hybrid-3d-model'),
+        src: modelSrc,
+        alt: 'Kagoshima-Chuo Station and AMU Plaza 3D pilot scene',
+        banner:
+            'KAGOSHIMA-CHUO · HYBRID 3D\nJoystick / WASD để đi · kéo để xoay camera\nNhân vật dùng chung điều khiển với bản 2.5D',
+        cameraTarget: cameraTargetFor(playerPosition),
+        playerOverlay: playerOverlay,
+      );
+}
+
+/// Walkable photographic 3D preview for Dazaifu: 日本経済大学 cherry
+/// road -> torii -> Taikobashi bridge/pond -> Tenmangu hall, built from
+/// Nam's real photos/video frames by the same hybrid method as
+/// Kagoshima-Chuo (tools/generate_dazaifu_gltf.py).
+class HybridDazaifu3DPreview extends StatelessWidget {
+  const HybridDazaifu3DPreview({
+    super.key,
+    required this.playerPosition,
+    required this.playerOverlay,
+  });
+
+  /// Player position in the Dazaifu street world (2050 x 760).
+  final Offset playerPosition;
+  final Widget? playerOverlay;
+
+  static const assetPath = 'assets/models/dazaifu_hybrid.gltf';
+  static const webAssetUrl = 'assets/$assetPath';
+  static String get modelSrc => kIsWeb ? webAssetUrl : assetPath;
+
+  /// West (university) to east (Tenmangu hall) camera travel.
+  static String cameraTargetFor(Offset position) {
+    final xProgress = (position.dx / 2050).clamp(0.0, 1.0);
+    final yProgress = (position.dy / 760).clamp(0.0, 1.0);
+    final x = (xProgress - 0.5) * 300;
+    final z = 10 + (yProgress - 0.5) * 40;
+    return '${x.toStringAsFixed(2)}m 16m ${z.toStringAsFixed(2)}m';
+  }
+
+  @override
+  Widget build(BuildContext context) => _Hybrid3DPreview(
+        modelKey: const Key('dazaifu-hybrid-3d-model'),
+        src: modelSrc,
+        alt: 'Dazaifu university and Tenmangu shrine 3D hybrid scene',
+        banner:
+            'DAZAIFU · HYBRID 3D\nTrường 日本経済大学 → 鳥居 → 太鼓橋 → 本殿\nJoystick / WASD để đi · ảnh thật của Nam',
+        cameraTarget: cameraTargetFor(playerPosition),
+        playerOverlay: playerOverlay,
+      );
+}
+
+class _Hybrid3DPreview extends StatelessWidget {
+  const _Hybrid3DPreview({
+    required this.modelKey,
+    required this.src,
+    required this.alt,
+    required this.banner,
+    required this.cameraTarget,
+    required this.playerOverlay,
+  });
+  final Key modelKey;
+  final String src;
+  final String alt;
+  final String banner;
+  final String cameraTarget;
+  final Widget? playerOverlay;
+
+  @override
   Widget build(BuildContext context) {
     return Stack(
       fit: StackFit.expand,
       children: [
         ModelViewer(
-          key: const Key('kagoshima-hybrid-3d-model'),
-          src: modelSrc,
+          key: modelKey,
+          src: src,
           backgroundColor: const Color(0xFFDCECF5),
           loading: Loading.eager,
-          alt: 'Kagoshima-Chuo Station and AMU Plaza 3D pilot scene',
+          alt: alt,
           ar: false,
           // Disable idle auto-rotation: the shared player camera now follows
           // joystick / keyboard / tap-to-move input.
@@ -61,7 +129,7 @@ class HybridKagoshima3DPreview extends StatelessWidget {
           cameraControls: true,
           disableZoom: false,
           cameraOrbit: '17deg 70deg 315m',
-          cameraTarget: cameraTargetFor(playerPosition),
+          cameraTarget: cameraTarget,
           minCameraOrbit: '-48deg 48deg 170m',
           maxCameraOrbit: '48deg 82deg 430m',
           fieldOfView: '32deg',
@@ -90,11 +158,11 @@ class HybridKagoshima3DPreview extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.white24),
             ),
-            child: const Padding(
+            child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 11, vertical: 8),
               child: Text(
-                'KAGOSHIMA-CHUO · HYBRID 3D\nJoystick / WASD để đi · kéo để xoay camera\nNhân vật dùng chung điều khiển với bản 2.5D',
-                style: TextStyle(
+                banner,
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 11,
                   height: 1.35,

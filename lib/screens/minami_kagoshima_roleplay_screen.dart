@@ -16,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
+import '../features/kagoshima_roleplay/game_sfx.dart';
 import '../features/kagoshima_roleplay/kagoshima_roleplay_data.dart';
 import '../features/kagoshima_roleplay/roleplay_world.dart';
 import '../tts_reader.dart';
@@ -56,6 +57,7 @@ class _MinamiKagoshimaRoleplayScreenState
   int _stepIndex = 0;
   int _questPoints = 0;
   ReplyChoice? _lastChoice;
+  final List<ReplyChoice> _triedSentences = [];
   bool _questFinished = false;
 
   int _totalPoints = 0;
@@ -91,6 +93,63 @@ class _MinamiKagoshimaRoleplayScreenState
   /// in, like standing there yourself (nice inside Tenmangu/combini).
   bool _firstPerson = false;
 
+  /// Lite mode for weak phones: skips parallax layers, petals,
+  /// lighting wash and ambient crowds. 2.5D side-scrolling stays.
+  bool _liteEffects = false;
+
+  /// Audio race guard (DazaifuAudioPlayer equivalent): every playLine /
+  /// stopAll bumps the token; stale async audio never overlaps.
+  int _audioPlayToken = 0;
+  bool _audioUnlocked = false;
+  bool _muted = false;
+  double _volume = 0.8;
+  String _audioState = 'idle'; // idle | sfx | audio | tts
+  String? _lastSpokenJa;
+
+  void _setAudioState(String state) {
+    if (mounted && _audioState != state) {
+      setState(() => _audioState = state);
+    } else {
+      _audioState = state;
+    }
+  }
+
+  Future<void> _saveAudioPrefs() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('game_audio_muted', _muted);
+      await prefs.setDouble('game_audio_volume', _volume);
+    } catch (_) {}
+  }
+
+  void _stopAllAudio() {
+    _audioPlayToken++;
+    TtsReader.stop(); // mute/stop cancels speechSynthesis too
+    _setAudioState('idle');
+  }
+
+  /// Play a line: try audio_base+audioKey.mp3 in future, fall back to
+  /// Japanese TTS now; soft sfx after 120ms at low volume.
+  Future<void> _playLine(String ja, {String? audioKey}) async {
+    final token = ++_audioPlayToken;
+    await TtsReader.stop();
+    if (token != _audioPlayToken) return;
+    if (_muted || _volume <= 0) return;
+    _lastSpokenJa = ja;
+    // No MP3 files yet (dazaifuAudioPath(audioKey)) -> TTS fallback.
+    _setAudioState('tts');
+    TtsReader.speakJapanese(ja);
+    Future.delayed(const Duration(milliseconds: 120), () {
+      if (token == _audioPlayToken && !_muted) {
+        _setAudioState('sfx');
+        playGameSfx(GameSfx.softChime, volume: 0.45 * _volume);
+        Future.delayed(const Duration(milliseconds: 500), () {
+          if (token == _audioPlayToken) _setAudioState('idle');
+        });
+      }
+    });
+  }
+
   /// Ambient street-life clock; repaints only the world painter.
   final ValueNotifier<double> _ambient = ValueNotifier(0);
   int _ambientFramesLeft = 0;
@@ -118,6 +177,7 @@ class _MinamiKagoshimaRoleplayScreenState
   );
 
   void _switchCity(String cityId) {
+    _stopAllAudio();
     if (_cityId == cityId) return;
     setState(() {
       _cityId = cityId;
@@ -147,17 +207,13 @@ class _MinamiKagoshimaRoleplayScreenState
   Vec get _input {
     var x = _joyInput.x, y = _joyInput.y;
     if (_keys.contains(LogicalKeyboardKey.arrowLeft) ||
-        _keys.contains(LogicalKeyboardKey.keyA))
-      x -= 1;
+        _keys.contains(LogicalKeyboardKey.keyA)) x -= 1;
     if (_keys.contains(LogicalKeyboardKey.arrowRight) ||
-        _keys.contains(LogicalKeyboardKey.keyD))
-      x += 1;
+        _keys.contains(LogicalKeyboardKey.keyD)) x += 1;
     if (_keys.contains(LogicalKeyboardKey.arrowUp) ||
-        _keys.contains(LogicalKeyboardKey.keyW))
-      y -= 1;
+        _keys.contains(LogicalKeyboardKey.keyW)) y -= 1;
     if (_keys.contains(LogicalKeyboardKey.arrowDown) ||
-        _keys.contains(LogicalKeyboardKey.keyS))
-      y += 1;
+        _keys.contains(LogicalKeyboardKey.keyS)) y += 1;
     return Vec(x, y);
   }
 
@@ -178,11 +234,13 @@ class _MinamiKagoshimaRoleplayScreenState
     final door = _world.update(dt, _input);
     if (door != null) _ambientFramesLeft = 900;
     if (door != null) {
+      // Combini-style ting-tong whenever a door is crossed.
+      playGameSfx(GameSfx.doorChime);
       _sceneToast = _world.scene.isInterior
           ? 'Bạn đã vào ${_world.scene.nameVi}. Đi lại gần nhân vật để nói chuyện.'
           : (_world.scene.id == 'dazaifu-street'
-                ? 'Bạn đã ra đường hàng cây anh đào Dazaifu.'
-                : 'Bạn đã ra phố Kagoshima.');
+              ? 'Bạn đã ra đường hàng cây anh đào Dazaifu.'
+              : 'Bạn đã ra phố Kagoshima.');
     }
     if (door != null ||
         before.distanceTo(_world.player.position) > 0.01 ||
@@ -228,6 +286,8 @@ class _MinamiKagoshimaRoleplayScreenState
       setState(() {
         _totalPoints = prefs.getInt(_pointsKey) ?? 0;
         _completed = (prefs.getStringList(_doneKey) ?? []).toSet();
+        _muted = prefs.getBool('game_audio_muted') ?? false;
+        _volume = (prefs.getDouble('game_audio_volume') ?? 0.8).clamp(0.0, 1.0);
       });
     } catch (_) {
       // Progress is a nice-to-have; the game works without it.
@@ -244,11 +304,16 @@ class _MinamiKagoshimaRoleplayScreenState
 
   void _startQuest(RoleplayCharacter character) {
     _stopMicSession();
-    _world.teleport(character.locationId, const Vec(450, 300));
+    // Keep the player's spot when already inside (no position reset);
+    // only place them when coming from the quest list / street.
+    if (_world.player.sceneId != character.locationId) {
+      _world.teleport(character.locationId, const Vec(450, 300));
+    }
     setState(() {
       _active = character;
       _stepIndex = 0;
       _questPoints = 0;
+      _triedSentences.clear();
       _lastChoice = null;
       _questFinished = false;
       _recognized = '';
@@ -256,6 +321,7 @@ class _MinamiKagoshimaRoleplayScreenState
       _hintShown = false;
       _hintUsedThisStep = false;
     });
+    _lastSpokenJa = character.steps.first.npcJa;
     _armHintTimer();
   }
 
@@ -290,6 +356,7 @@ class _MinamiKagoshimaRoleplayScreenState
   }
 
   void _choose(ReplyChoice choice) {
+    _stopAllAudio();
     final character = _active;
     if (character == null || _lastChoice != null) return;
     _stopMicSession();
@@ -300,12 +367,21 @@ class _MinamiKagoshimaRoleplayScreenState
         : choice.points;
     setState(() {
       _lastChoice = choice;
+      _triedSentences.add(choice);
       _questPoints += earned;
       if (choice.points == 0) _hintShown = true;
     });
+    // Register beep at the combini counter, ting for points, gentle
+    // buzz when wrong — tiny synthesized SFX, no audio assets.
+    if (character.locationId == 'combini' && _stepIndex >= 1) {
+      playGameSfx(GameSfx.barcodeBeep);
+    }
+    // Companion feedback: one soft chime, never a penalty buzz.
+    playGameSfx(GameSfx.softChime);
   }
 
   void _nextStep() {
+    _stopAllAudio();
     final character = _active;
     if (character == null) return;
     _stopMicSession();
@@ -354,7 +430,8 @@ class _MinamiKagoshimaRoleplayScreenState
       _stopMicSession();
       if (mounted) {
         setState(
-          () => _micMessage = 'Đã dừng mic. Chạm mic để nói lại, giữ mic để nói rồi thả, hoặc chạm chọn câu trả lời.',
+          () => _micMessage =
+              'Đã dừng mic. Chạm mic để nói lại, giữ mic để nói rồi thả, hoặc chạm chọn câu trả lời.',
         );
       }
       return;
@@ -367,7 +444,8 @@ class _MinamiKagoshimaRoleplayScreenState
     if (character == null || _questFinished || _lastChoice != null) return;
     if (!widget.micEnabled) {
       setState(
-        () => _micMessage = 'Mic chưa dùng được ở đây. Nếu bạn mở từ Facebook, hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
+        () => _micMessage =
+            'Mic chưa dùng được ở đây. Nếu bạn mở từ Facebook, hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
       );
       return;
     }
@@ -377,37 +455,36 @@ class _MinamiKagoshimaRoleplayScreenState
     _pushToTalk = pushToTalk;
     bool available = false;
     try {
-      available = await _speech
-          .initialize(
-            onStatus: (status) {
-              if (!mounted) return;
-              if (status == 'done' || status == 'notListening') {
-                setState(() => _listening = false);
-                // Browser ended the session by itself: keep the turn alive.
-                _scheduleMicRestart();
-              }
-            },
-            onError: (error) {
-              if (!mounted) return;
-              setState(() => _listening = false);
-              final msg = error.errorMsg.toLowerCase();
-              final transient = !error.permanent ||
-                  msg.contains('no-speech') ||
-                  msg.contains('no speech') ||
-                  msg.contains('network') ||
-                  msg.contains('aborted') ||
-                  msg.contains('audio-capture');
-              if (transient && _wantListening) {
-                _scheduleMicRestart();
-              } else {
-                _wantListening = false;
-                setState(
-                  () => _micMessage = 'Không nghe được mic. Hãy mở bằng Safari/Chrome và cho phép dùng micro, hoặc chạm chọn câu trả lời.',
-                );
-              }
-            },
-          )
-          .timeout(const Duration(seconds: 10), onTimeout: () => false);
+      available = await _speech.initialize(
+        onStatus: (status) {
+          if (!mounted) return;
+          if (status == 'done' || status == 'notListening') {
+            setState(() => _listening = false);
+            // Browser ended the session by itself: keep the turn alive.
+            _scheduleMicRestart();
+          }
+        },
+        onError: (error) {
+          if (!mounted) return;
+          setState(() => _listening = false);
+          final msg = error.errorMsg.toLowerCase();
+          final transient = !error.permanent ||
+              msg.contains('no-speech') ||
+              msg.contains('no speech') ||
+              msg.contains('network') ||
+              msg.contains('aborted') ||
+              msg.contains('audio-capture');
+          if (transient && _wantListening) {
+            _scheduleMicRestart();
+          } else {
+            _wantListening = false;
+            setState(
+              () => _micMessage =
+                  'Không nghe được mic. Hãy mở bằng Safari/Chrome và cho phép dùng micro, hoặc chạm chọn câu trả lời.',
+            );
+          }
+        },
+      ).timeout(const Duration(seconds: 10), onTimeout: () => false);
     } catch (_) {
       available = false;
     }
@@ -416,7 +493,8 @@ class _MinamiKagoshimaRoleplayScreenState
     if (!available) {
       _wantListening = false;
       setState(
-        () => _micMessage = 'Trình duyệt này chưa cấp mic (Facebook trong điện thoại thường chặn mic). Hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
+        () => _micMessage =
+            'Trình duyệt này chưa cấp mic (Facebook trong điện thoại thường chặn mic). Hãy mở bằng Safari/Chrome để nói, hoặc chạm chọn câu trả lời bên dưới.',
       );
       return;
     }
@@ -489,7 +567,7 @@ class _MinamiKagoshimaRoleplayScreenState
               setState(
                 () => _micMessage =
                     'Nghe được cụm lịch sự “${match.heard}” — tốt lắm, tính là tiến bộ! '
-                    'Lần sau nói cả câu mẫu “${step.choices[match.index].ja}” nhé.',
+                        'Lần sau nói cả câu mẫu “${step.choices[match.index].ja}” nhé.',
               );
             }
             _choose(step.choices[match.index]);
@@ -505,9 +583,9 @@ class _MinamiKagoshimaRoleplayScreenState
             setState(
               () => _micMessage =
                   'Máy nghe chưa rõ${alts.isEmpty ? '' : ': “$alts”'} — câu này nghe không liên quan tới ngữ cảnh, '
-                  'có thể mic nghe nhầm, không tính là trả lời sai đâu. '
-                  '${keepListening ? 'Mình vẫn đang nghe, bạn nói lại chậm hơn, gần mic nhé. ' : ''}'
-                  'Xem gợi ý câu mẫu “${_suggestedChoice.ja}” bên trên hoặc chạm chọn câu trả lời.',
+                      'có thể mic nghe nhầm, không tính là trả lời sai đâu. '
+                      '${keepListening ? 'Mình vẫn đang nghe, bạn nói lại chậm hơn, gần mic nhé. ' : ''}'
+                      'Xem gợi ý câu mẫu “${_suggestedChoice.ja}” bên trên hoặc chạm chọn câu trả lời.',
             );
             if (keepListening) {
               _scheduleMicRestart();
@@ -530,7 +608,8 @@ class _MinamiKagoshimaRoleplayScreenState
         _wantListening = false;
         setState(() {
           _listening = false;
-          _micMessage = 'Không mở được mic. Hãy thử Safari/Chrome hoặc chạm chọn câu trả lời.';
+          _micMessage =
+              'Không mở được mic. Hãy thử Safari/Chrome hoặc chạm chọn câu trả lời.';
         });
       }
     }
@@ -563,7 +642,8 @@ class _MinamiKagoshimaRoleplayScreenState
   Future<void> _copyGameLink() async {
     await Clipboard.setData(
       const ClipboardData(
-        text: 'https://tudien.nhatnguminami.online?utm_source=facebook&utm_medium=share&utm_campaign=game-nhap-vai',
+        text:
+            'https://tudien.nhatnguminami.online?utm_source=facebook&utm_medium=share&utm_campaign=game-nhap-vai',
       ),
     );
     if (!mounted) return;
@@ -649,9 +729,8 @@ class _MinamiKagoshimaRoleplayScreenState
                         style: const TextStyle(fontSize: 13),
                       ),
                       selected: _cityId == city.id,
-                      onSelected: city.unlocked
-                          ? (_) => _switchCity(city.id)
-                          : null,
+                      onSelected:
+                          city.unlocked ? (_) => _switchCity(city.id) : null,
                     ),
                   ),
               ],
@@ -699,8 +778,8 @@ class _MinamiKagoshimaRoleplayScreenState
             // Fullscreen-ish: tall in portrait, wide in landscape.
             aspectRatio:
                 MediaQuery.orientationOf(context) == Orientation.landscape
-                ? 1.9
-                : 0.85,
+                    ? 1.9
+                    : 0.85,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final viewW = constraints.maxWidth;
@@ -715,10 +794,12 @@ class _MinamiKagoshimaRoleplayScreenState
                   viewWidth: viewW / scale,
                   viewHeight: viewH / scale,
                 );
-                final parallax = Offset(
-                  -(cam.x / scene.width) * 36,
-                  -(cam.y / scene.height) * 14,
-                );
+                final parallax = _liteEffects
+                    ? Offset.zero
+                    : Offset(
+                        -(cam.x / scene.width) * 36,
+                        -(cam.y / scene.height) * 14,
+                      );
                 Offset toScreen(Vec v) =>
                     Offset((v.x - cam.x) * scale, (v.y - cam.y) * scale);
                 return Focus(
@@ -734,6 +815,12 @@ class _MinamiKagoshimaRoleplayScreenState
                   child: GestureDetector(
                     key: const Key('kagoshima-game-viewport'),
                     onTapDown: (d) {
+                      // iOS/Facebook WebView: unlock audio on first tap,
+                      // never autoplay.
+                      if (!_audioUnlocked) {
+                        _audioUnlocked = true;
+                        playGameSfx(GameSfx.softChime);
+                      }
                       _gameFocus.requestFocus();
                       _ensureTicker();
                       _world.moveTarget = Vec(
@@ -760,11 +847,21 @@ class _MinamiKagoshimaRoleplayScreenState
                               offset: parallax,
                               child: Transform.scale(
                                 scale: 1.12,
-                                child: _PhotoImage(
-                                  asset: _cityId == 'dazaifu'
-                                      ? _locationPhotos['dz-gate']!
-                                      : _locationPhotos['station']!,
-                                  height: viewH,
+                                // Softened backdrop: desaturated + faded
+                                // so signs/buildings don't clash with it.
+                                child: ColorFiltered(
+                                  colorFilter: const ColorFilter.matrix([
+                                    0.62, 0.28, 0.10, 0, 18, //
+                                    0.22, 0.68, 0.10, 0, 18, //
+                                    0.22, 0.28, 0.50, 0, 24, //
+                                    0, 0, 0, 0.82, 0,
+                                  ]),
+                                  child: _PhotoImage(
+                                    asset: _cityId == 'dazaifu'
+                                        ? _locationPhotos['dz-gate']!
+                                        : _locationPhotos['station']!,
+                                    height: viewH,
+                                  ),
                                 ),
                               ),
                             ),
@@ -781,14 +878,17 @@ class _MinamiKagoshimaRoleplayScreenState
                                   : streetBuildings,
                               petalPhase: _world.player.walkPhase,
                               ambient: _ambient,
-                              photoBackground:
-                                  !scene.isInterior ||
+                              photoBackground: !scene.isInterior ||
                                   scene.id == 'dz-tenmangu',
                               completed: {
                                 for (final c in _characters)
                                   if (_completed.contains(c.id)) c.locationId,
                               },
                               player: _world.player.position,
+                              questHighlight:
+                                  _active?.locationId == 'combini' &&
+                                      !_questFinished,
+                              liteEffects: _liteEffects,
                             ),
                           ),
                         ),
@@ -797,8 +897,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           ValueListenableBuilder<double>(
                             valueListenable: _ambient,
                             builder: (context, t, _) {
-                              final near =
-                                  n.position.distanceTo(
+                              final near = n.position.distanceTo(
                                     _world.player.position,
                                   ) <=
                                   170;
@@ -849,6 +948,17 @@ class _MinamiKagoshimaRoleplayScreenState
                                   shadowOffsetX: sh.offsetX,
                                   shadowLength: sh.length,
                                   shadowAlpha: sh.alpha,
+                                  // Bouncing ! while a quest waits here.
+                                  questMark: _active == null &&
+                                      !_completed.contains(
+                                        _allCharacters
+                                            .firstWhere(
+                                              (c) =>
+                                                  c.locationId == n.characterId,
+                                            )
+                                            .id,
+                                      ),
+                                  bouncePhase: t,
                                 ),
                               );
                             },
@@ -857,15 +967,13 @@ class _MinamiKagoshimaRoleplayScreenState
                         // Large back-view player, camera behind/above.
                         if (!_firstPerson)
                           Positioned(
-                            left:
-                                toScreen(_world.player.position).dx -
+                            left: toScreen(_world.player.position).dx -
                                 46 *
                                     depthScale(
                                       _world.player.position.y,
                                       scene.height,
                                     ),
-                            top:
-                                toScreen(_world.player.position).dy -
+                            top: toScreen(_world.player.position).dy -
                                 140 *
                                     depthScale(
                                       _world.player.position.y,
@@ -897,11 +1005,11 @@ class _MinamiKagoshimaRoleplayScreenState
                                       : headTurnToward(p, nearNpc.position),
                                   bowDepth:
                                       _active != null && _lastChoice != null
-                                      ? 0.45
-                                      : (_world.nearbyDoor() != null &&
-                                                !_world.player.moving
-                                            ? 0.18
-                                            : 0),
+                                          ? 0.45
+                                          : (_world.nearbyDoor() != null &&
+                                                  !_world.player.moving
+                                              ? 0.18
+                                              : 0),
                                   idleBob: _world.player.moving
                                       ? 0
                                       : math.sin(_ambient.value * 1.9) * 0.8,
@@ -913,6 +1021,22 @@ class _MinamiKagoshimaRoleplayScreenState
                             ),
                           ),
                         Positioned(left: 10, top: 10, child: _minimap(scene)),
+                        const Positioned(
+                          left: 10,
+                          top: 86,
+                          child: Text(
+                            '2.5D v2027.01.01',
+                            key: Key('game-version'),
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                              shadows: [
+                                Shadow(color: Colors.black87, blurRadius: 4),
+                              ],
+                            ),
+                          ),
+                        ),
                         Positioned(
                           right: 10,
                           top: 10,
@@ -926,7 +1050,8 @@ class _MinamiKagoshimaRoleplayScreenState
                             label: Text(scene.nameVi),
                           ),
                         ),
-                        Positioned(left: 14, bottom: 14, child: _joystick()),
+                        if (_active == null)
+                          Positioned(left: 14, bottom: 14, child: _joystick()),
                         Positioned(
                           right: 10,
                           top: 56,
@@ -936,8 +1061,8 @@ class _MinamiKagoshimaRoleplayScreenState
                                 key: const Key('camera-zoom-in'),
                                 icon: Icons.add_rounded,
                                 onTap: () => setState(
-                                  () => _cameraZoom = (_cameraZoom + 0.14)
-                                      .clamp(0.62, 1.34),
+                                  () => _cameraZoom =
+                                      (_cameraZoom + 0.14).clamp(0.62, 1.34),
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -945,8 +1070,18 @@ class _MinamiKagoshimaRoleplayScreenState
                                 key: const Key('camera-zoom-out'),
                                 icon: Icons.remove_rounded,
                                 onTap: () => setState(
-                                  () => _cameraZoom = (_cameraZoom - 0.14)
-                                      .clamp(0.62, 1.34),
+                                  () => _cameraZoom =
+                                      (_cameraZoom - 0.14).clamp(0.62, 1.34),
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              _cameraButton(
+                                key: const Key('toggle-lite-effects'),
+                                icon: _liteEffects
+                                    ? Icons.eco_rounded
+                                    : Icons.auto_awesome_rounded,
+                                onTap: () => setState(
+                                  () => _liteEffects = !_liteEffects,
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -1082,19 +1217,33 @@ class _MinamiKagoshimaRoleplayScreenState
       const Positioned.fill(child: ColoredBox(color: Color(0xFFBFD9E8))),
       for (final zone in tenmanguZones)
         Positioned(
-          left: (zone.centerX - cam.x * 0.82) * scale - zoneWidth * scale / 2,
+          left: (zone.centerX - cam.x * (_liteEffects ? 1 : 0.82)) * scale -
+              zoneWidth * scale / 2,
           top: -viewH * 0.04,
           width: zoneWidth * scale,
           height: viewH * 1.04,
-          child: _PhotoImage(
-            asset: _locationPhotos['dz-tenmangu-${zone.id}']!,
-            height: viewH,
-            width: zoneWidth * scale,
+          // Feathered edges hide seams between zone photos.
+          child: ShaderMask(
+            shaderCallback: (rect) => const LinearGradient(
+              colors: [
+                Colors.transparent,
+                Colors.black,
+                Colors.black,
+                Colors.transparent,
+              ],
+              stops: [0, 0.16, 0.84, 1],
+            ).createShader(rect),
+            blendMode: BlendMode.dstIn,
+            child: _PhotoImage(
+              asset: _locationPhotos['dz-tenmangu-${zone.id}']!,
+              height: viewH,
+              width: zoneWidth * scale,
+            ),
           ),
         ),
       // Koi foreground detail near the pond, faster parallax.
       Positioned(
-        left: (940 - cam.x * 1.12) * scale - 95 * scale,
+        left: (940 - cam.x * (_liteEffects ? 1 : 1.12)) * scale - 95 * scale,
         bottom: viewH * 0.05,
         width: 190 * scale,
         height: 110 * scale,
@@ -1242,6 +1391,8 @@ class _MinamiKagoshimaRoleplayScreenState
     double shadowOffsetX = 12,
     double shadowLength = 46,
     double shadowAlpha = 0.3,
+    bool questMark = false,
+    double bouncePhase = 0,
   }) {
     return SizedBox(
       width: 68 * sizeScale,
@@ -1263,6 +1414,35 @@ class _MinamiKagoshimaRoleplayScreenState
         ),
         child: Column(
           children: [
+            if (questMark)
+              // Bouncing quest marker above the NPC's head.
+              Transform.translate(
+                offset: Offset(
+                  0,
+                  -4 * sizeScale * (0.5 + 0.5 * math.sin(bouncePhase * 6)),
+                ),
+                child: Container(
+                  key: const Key('npc-quest-mark'),
+                  width: 20 * sizeScale,
+                  height: 20 * sizeScale,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFFFC107),
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(color: Colors.black38, blurRadius: 4),
+                    ],
+                  ),
+                  child: Text(
+                    '!',
+                    style: TextStyle(
+                      fontSize: 14 * sizeScale,
+                      fontWeight: FontWeight.w900,
+                      color: Color(0xFF5D4037),
+                    ),
+                  ),
+                ),
+              ),
             if (face.isNotEmpty)
               Text(face, style: TextStyle(fontSize: 22 * sizeScale)),
             const Spacer(),
@@ -1279,6 +1459,71 @@ class _MinamiKagoshimaRoleplayScreenState
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// Compact dark audio bar: replay, mute, volume, status dot.
+  Widget _audioBar() {
+    final (dot, label) = switch (_audioState) {
+      'tts' => (const Color(0xFF7BE3A8), 'Đang đọc'),
+      'sfx' => (const Color(0xFFFFC107), 'Hiệu ứng'),
+      'audio' => (const Color(0xFF4EA5D9), 'Âm thanh'),
+      _ => (const Color(0xFF9AA0A3), 'Sẵn sàng'),
+    };
+    return Container(
+      key: const Key('game-audio-bar'),
+      margin: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+      decoration: BoxDecoration(
+        color: const Color(0xFF263238),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        children: [
+          IconButton(
+            icon:
+                const Icon(Icons.replay_rounded, color: Colors.white, size: 20),
+            tooltip: 'Nghe lại',
+            onPressed:
+                _lastSpokenJa == null ? null : () => _playLine(_lastSpokenJa!),
+          ),
+          IconButton(
+            icon: Icon(
+              _muted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+              color: Colors.white,
+              size: 20,
+            ),
+            tooltip: _muted ? 'Bật tiếng' : 'Tắt tiếng',
+            onPressed: () {
+              setState(() => _muted = !_muted);
+              if (_muted) _stopAllAudio();
+              _saveAudioPrefs();
+            },
+          ),
+          SizedBox(
+            width: 96,
+            child: Slider(
+              value: _volume,
+              onChanged: (v) {
+                setState(() => _volume = v.clamp(0.0, 1.0));
+                if (_volume <= 0) _stopAllAudio();
+              },
+              onChangeEnd: (_) => _saveAudioPrefs(),
+            ),
+          ),
+          const Spacer(),
+          Container(
+            width: 9,
+            height: 9,
+            decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: const TextStyle(color: Colors.white, fontSize: 12),
+          ),
+        ],
       ),
     );
   }
@@ -1327,21 +1572,33 @@ class _MinamiKagoshimaRoleplayScreenState
     );
   }
 
+  /// NPC companion reply (smile + nod, soft chime): exact torii line
+  /// for the polite Tenmangu answer, gentle analogues elsewhere.
+  String _companionReply(RoleplayCharacter character, ReplyChoice choice) {
+    if (character.locationId == 'dz-tenmangu' && choice.points >= 10) {
+      return 'ええ、ここから境内に入りますよ。\nVâng, từ đây vào khuôn viên đền.';
+    }
+    if (choice.points >= 10) return 'ええ、その通りですよ。\nVâng, đúng rồi đó.';
+    if (choice.points > 0) return 'うん、いいですね。\nỪ, hay đó.';
+    return '大丈夫ですよ。一緒に言ってみましょう。\nKhông sao đâu, mình nói cùng nhau nhé.';
+  }
+
   Widget _dialoguePanel() {
     final character = _active!;
     if (_questFinished) {
-      final stars = questStars(_questPoints, character.maxPoints);
       return Card(
-        elevation: 0,
+        // RPG / visual-novel dialogue box: deep rounding, warm frame.
+        elevation: 8,
+        shadowColor: Colors.black38,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: Color(0xFFE8E5E2)),
+          borderRadius: BorderRadius.circular(24),
+          side: const BorderSide(color: Color(0xFF8A6D4F), width: 2),
         ),
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: Column(
             children: [
-              Text(character.face, style: const TextStyle(fontSize: 44)),
+              _NpcAvatar(face: character.face, mood: _NpcMood.happy, size: 64),
               const SizedBox(height: 8),
               Text(
                 character.doneVi,
@@ -1352,14 +1609,22 @@ class _MinamiKagoshimaRoleplayScreenState
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
-                '${'⭐' * stars}${'☆' * (3 - stars)}  '
-                '$_questPoints/${character.maxPoints} điểm',
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
+              const Text(
+                '🌸 Những câu bạn đã thử — nghe lại bất cứ lúc nào:',
+                style: TextStyle(fontWeight: FontWeight.w800),
               ),
+              for (final tried in _triedSentences)
+                ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(tried.ja),
+                  subtitle: Text('${tried.reading} · ${tried.vi}'),
+                  trailing: IconButton(
+                    icon: const Icon(Icons.volume_up_rounded),
+                    tooltip: 'Nghe lại',
+                    onPressed: () => TtsReader.speakJapanese(tried.ja),
+                  ),
+                ),
               const SizedBox(height: 14),
               Row(
                 children: [
@@ -1375,7 +1640,10 @@ class _MinamiKagoshimaRoleplayScreenState
                   const SizedBox(width: 10),
                   Expanded(
                     child: FilledButton(
-                      onPressed: () => setState(() => _active = null),
+                      onPressed: () {
+                        _stopAllAudio();
+                        setState(() => _active = null);
+                      },
                       style: FilledButton.styleFrom(
                         minimumSize: const Size.fromHeight(48),
                       ),
@@ -1393,10 +1661,11 @@ class _MinamiKagoshimaRoleplayScreenState
     final step = character.steps[_stepIndex];
     final last = _lastChoice;
     return Card(
-      elevation: 0,
+      elevation: 8,
+      shadowColor: Colors.black38,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: const BorderSide(color: Color(0xFFE8E5E2)),
+        borderRadius: BorderRadius.circular(24),
+        side: const BorderSide(color: Color(0xFF8A6D4F), width: 2),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -1405,7 +1674,18 @@ class _MinamiKagoshimaRoleplayScreenState
           children: [
             Row(
               children: [
-                Text(character.face, style: const TextStyle(fontSize: 34)),
+                _NpcAvatar(
+                  face: character.face,
+                  mood: last == null
+                      ? _NpcMood.neutral
+                      : last.points >= 10
+                          ? _NpcMood.happy
+                          : last.points > 0
+                              ? _NpcMood.pleased
+                              : _NpcMood.gentle,
+                  size: 52,
+                  nodKey: '$_stepIndex-${last?.points}',
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
@@ -1416,9 +1696,7 @@ class _MinamiKagoshimaRoleplayScreenState
                         style: const TextStyle(fontWeight: FontWeight.w800),
                       ),
                       Text(
-                        'Nhiệm vụ: ${character.questVi} · '
-                        'Lượt ${_stepIndex + 1}/${character.steps.length} · '
-                        '$_questPoints điểm',
+                        'Cùng luyện nhé · Lượt ${_stepIndex + 1}/${character.steps.length}',
                         style: const TextStyle(
                           fontSize: 12,
                           color: Color(0xFF686868),
@@ -1429,11 +1707,15 @@ class _MinamiKagoshimaRoleplayScreenState
                 ),
                 IconButton(
                   tooltip: 'Đóng hội thoại',
-                  onPressed: () => setState(() => _active = null),
+                  onPressed: () {
+                    _stopAllAudio();
+                    setState(() => _active = null);
+                  },
                   icon: const Icon(Icons.close_rounded),
                 ),
               ],
             ),
+            _audioBar(),
             if (character.locationId == 'dz-tenmangu') ...[
               const SizedBox(height: 12),
               Row(
@@ -1543,8 +1825,17 @@ class _MinamiKagoshimaRoleplayScreenState
                     ),
                     const SizedBox(height: 4),
                     const Text(
-                      'Đọc theo bằng mic hoặc chạm chọn câu đó bên dưới. Dùng gợi ý chỉ giảm nhẹ điểm thôi.',
+                      'Đọc theo bằng mic hoặc chạm chọn câu đó bên dưới. Cứ thử thoải mái, không trừ điểm đâu.',
                       style: TextStyle(fontSize: 12.5, height: 1.4),
+                    ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: OutlinedButton.icon(
+                        onPressed: () =>
+                            TtsReader.speakJapanese(_suggestedChoice.ja),
+                        icon: const Icon(Icons.volume_up_rounded, size: 18),
+                        label: const Text('Nghe câu gợi ý'),
+                      ),
                     ),
                   ],
                 ),
@@ -1555,9 +1846,8 @@ class _MinamiKagoshimaRoleplayScreenState
               width: double.infinity,
               child: GestureDetector(
                 // Hold to talk: press and hold, speak, release to finish.
-                onLongPressStart: last == null
-                    ? (_) => _startMic(pushToTalk: true)
-                    : null,
+                onLongPressStart:
+                    last == null ? (_) => _startMic(pushToTalk: true) : null,
                 onLongPressEnd: last == null
                     ? (_) {
                         if (_pushToTalk) _stopMicSession();
@@ -1568,9 +1858,8 @@ class _MinamiKagoshimaRoleplayScreenState
                   onPressed: last == null ? _toggleMic : null,
                   style: FilledButton.styleFrom(
                     minimumSize: const Size.fromHeight(52),
-                    backgroundColor: _listening
-                        ? const Color(0xFFB3261E)
-                        : null,
+                    backgroundColor:
+                        _listening ? const Color(0xFFB3261E) : null,
                   ),
                   icon: Icon(
                     _listening ? Icons.stop_rounded : Icons.mic_rounded,
@@ -1578,8 +1867,8 @@ class _MinamiKagoshimaRoleplayScreenState
                   label: Text(
                     _listening
                         ? (_pushToTalk
-                              ? 'Đang nghe… thả mic khi nói xong'
-                              : 'Đang nghe liên tục… chạm để dừng')
+                            ? 'Đang nghe… thả mic khi nói xong'
+                            : 'Đang nghe liên tục… chạm để dừng')
                         : 'Bật mic nói tiếng Nhật (giữ để nói)',
                     style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
@@ -1604,6 +1893,76 @@ class _MinamiKagoshimaRoleplayScreenState
               ),
             ],
             const SizedBox(height: 12),
+            // Quick vocab chips for this step; tap one for the hint.
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 6),
+                  child: Text(
+                    'Từ vựng nhanh:',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF686868),
+                    ),
+                  ),
+                ),
+                for (final word
+                    in step.choices.expand((c) => c.keywords).toSet().take(4))
+                  ActionChip(
+                    label: Text(word, style: const TextStyle(fontSize: 12)),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () {
+                      _showHint();
+                      showDialog<void>(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: Text(word),
+                          content: SelectableText(
+                            'Ví dụ: ${_suggestedChoice.ja}\n'
+                            '${_suggestedChoice.reading} · ${_suggestedChoice.vi}\n\n'
+                            'Tra từ điển: https://tudien.nhatnguminami.online/dictionary-ja?q=$word',
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context),
+                              child: const Text('Đóng'),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            if (micSamplesForLocation(character.locationId).isNotEmpty) ...[
+              const SizedBox(height: 10),
+              const Text(
+                '🎤 Câu mẫu luyện mic (đọc theo, bấm loa để nghe):',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+              ),
+              for (final sample
+                  in micSamplesForLocation(character.locationId).take(2))
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${sample.ja}\n${sample.romaji} · ${sample.vi}',
+                        style: const TextStyle(fontSize: 12, height: 1.35),
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.volume_up_rounded, size: 20),
+                      tooltip: 'Nghe câu mẫu',
+                      onPressed: () => TtsReader.speakJapanese(sample.ja),
+                    ),
+                  ],
+                ),
+            ],
+            const SizedBox(height: 10),
             const Text(
               'Hoặc chạm chọn câu trả lời:',
               style: TextStyle(fontWeight: FontWeight.w700),
@@ -1622,12 +1981,9 @@ class _MinamiKagoshimaRoleplayScreenState
                       vertical: 10,
                     ),
                     side: BorderSide(
+                      // Companion style: warm check, no red/green scoring.
                       color: last == choice
-                          ? (choice.points >= 10
-                                ? const Color(0xFF1E7A5A)
-                                : choice.points > 0
-                                ? const Color(0xFFB56B35)
-                                : const Color(0xFFB3261E))
+                          ? const Color(0xFFB56B35)
                           : const Color(0xFFD8D2CC),
                       width: last == choice ? 2 : 1,
                     ),
@@ -1636,7 +1992,8 @@ class _MinamiKagoshimaRoleplayScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        choice.ja,
+                        '${last == choice ? '✓ ' : ''}'
+                        '${choice.points >= 10 ? 'Lịch sự' : choice.points > 0 ? 'Ngắn gọn' : 'Hỏi lại'} · ${choice.ja}',
                         style: const TextStyle(
                           fontSize: 15.5,
                           fontWeight: FontWeight.w700,
@@ -1658,20 +2015,12 @@ class _MinamiKagoshimaRoleplayScreenState
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: last.points >= 10
-                      ? const Color(0xFFE6F4EA)
-                      : last.points > 0
-                      ? const Color(0xFFFFF4E0)
-                      : const Color(0xFFFCE8E6),
+                  color: const Color(0xFFFFF6EC),
                   borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFFF0D9B5)),
                 ),
                 child: Text(
-                  '${last.points >= 10
-                      ? '🎉'
-                      : last.points > 0
-                      ? '🙂'
-                      : '💡'} '
-                  '${_hintUsedThisStep && last.points > 0 ? 'Đã dùng gợi ý, điểm giảm nhẹ. ' : ''}${last.feedbackVi}',
+                  '✓ ${_companionReply(character, last)}\n${last.feedbackVi}',
                   style: const TextStyle(height: 1.4),
                 ),
               ),
@@ -1722,6 +2071,129 @@ const Map<String, String> _locationPhotos = {
   'dz-umegae': 'assets/images/dazaifu_umegae.jpg.b64',
 };
 
+enum _NpcMood { neutral, pleased, happy, gentle }
+
+/// NPC avatar whose expression reacts to the player's answer: smile +
+/// nod when right, gentle encouragement when wrong. Drawn face (no
+/// emoji-only static head) with the character emoji as a small badge.
+class _NpcAvatar extends StatelessWidget {
+  const _NpcAvatar({
+    required this.face,
+    required this.mood,
+    required this.size,
+    this.nodKey = '',
+  });
+  final String face;
+  final _NpcMood mood;
+  final double size;
+  final String nodKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final nodding = mood == _NpcMood.happy || mood == _NpcMood.pleased;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey('npc-avatar-$nodKey-$mood'),
+      tween: Tween(begin: 0, end: nodding ? 1 : 0),
+      duration: const Duration(milliseconds: 700),
+      builder: (context, t, child) => Transform.translate(
+        // Two small nods after a good answer.
+        offset: Offset(0, nodding ? math.sin(t * math.pi * 2).abs() * 3 : 0),
+        child: child,
+      ),
+      child: SizedBox(
+        key: const Key('npc-avatar'),
+        width: size,
+        height: size,
+        child: Stack(
+          children: [
+            CustomPaint(size: Size(size, size), painter: _NpcFacePainter(mood)),
+            // No emoji badge: the drawn face is the expression.
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NpcFacePainter extends CustomPainter {
+  const _NpcFacePainter(this.mood);
+  final _NpcMood mood;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = Offset(size.width / 2, size.height / 2);
+    final r = size.width / 2 - 2;
+    // Soft contact shadow + face + hair cap.
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(c.dx + 2, size.height - 3),
+        width: size.width * 0.8,
+        height: 7,
+      ),
+      Paint()..color = Colors.black.withValues(alpha: 0.18),
+    );
+    canvas.drawCircle(c, r, Paint()..color = const Color(0xFFFFE3C2));
+    canvas.drawArc(
+      Rect.fromCircle(center: c, radius: r),
+      math.pi * 1.02,
+      math.pi * 0.96,
+      true,
+      Paint()..color = const Color(0xFF4A3428),
+    );
+    final eye = Paint()
+      ..color = const Color(0xFF333333)
+      ..strokeWidth = 2.2
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    for (final side in [-1.0, 1.0]) {
+      final e = Offset(c.dx + side * r * 0.36, c.dy - r * 0.05);
+      if (mood == _NpcMood.happy) {
+        // Happy closed-arc eyes ^ ^
+        canvas.drawArc(
+          Rect.fromCenter(center: e, width: r * 0.34, height: r * 0.3),
+          math.pi * 1.08,
+          math.pi * 0.84,
+          false,
+          eye,
+        );
+      } else {
+        canvas.drawCircle(
+          e,
+          r * 0.07,
+          Paint()..color = const Color(0xFF333333),
+        );
+      }
+      // Blush when pleased/happy.
+      if (mood == _NpcMood.happy || mood == _NpcMood.pleased) {
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(c.dx + side * r * 0.58, c.dy + r * 0.28),
+            width: r * 0.34,
+            height: r * 0.18,
+          ),
+          Paint()..color = const Color(0xFFF4A9A9).withValues(alpha: 0.75),
+        );
+      }
+    }
+    // Mouth: smile / small smile / gentle flat.
+    final mouth = Rect.fromCenter(
+      center: Offset(c.dx, c.dy + r * 0.22),
+      width: r * (mood == _NpcMood.happy ? 0.72 : 0.5),
+      height: r * 0.5,
+    );
+    canvas.drawArc(
+      mouth,
+      mood == _NpcMood.gentle ? math.pi * 1.15 : math.pi * 0.12,
+      mood == _NpcMood.gentle ? math.pi * 0.7 : math.pi * 0.76,
+      false,
+      eye,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _NpcFacePainter old) => old.mood != mood;
+}
+
 class _PhotoImage extends StatelessWidget {
   const _PhotoImage({required this.asset, required this.height, this.width});
 
@@ -1732,9 +2204,9 @@ class _PhotoImage extends StatelessWidget {
   static final Map<String, Future<Uint8List>> _cache = {};
 
   Future<Uint8List> _load() => _cache.putIfAbsent(asset, () async {
-    final encoded = await rootBundle.loadString(asset);
-    return base64Decode(encoded.trim());
-  });
+        final encoded = await rootBundle.loadString(asset);
+        return base64Decode(encoded.trim());
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -1797,10 +2269,11 @@ class _PersonPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final u = size.width / 68; // unit scale
     final swing = moving ? math.sin(walkPhase) : 0.0;
-    final bob =
-        (moving
+    // Idle: 3-frame pixel-art style bounce (quantized, not smooth).
+    final idleFrame = ((idleBob + 1) * 1.5).floor().clamp(0, 2);
+    final bob = (moving
             ? -2.4 * u * (0.5 + 0.5 * math.cos(walkPhase * 2))
-            : idleBob * u) +
+            : -idleFrame * 1.6 * u) +
         bowDepth * 7 * u;
     final cx = size.width / 2;
     final groundY = size.height - 12 * u;
@@ -1821,8 +2294,9 @@ class _PersonPainter extends CustomPainter {
       ),
       Paint()..color = Colors.black.withValues(alpha: shadowAlpha * 0.55),
     );
-    final hipY = size.height * 0.58 + bob * 0.4;
-    final shoulderY = size.height * 0.34 + bob;
+    // Chibi 1:2 proportions: big head, short body.
+    final hipY = size.height * 0.62 + bob * 0.4;
+    final shoulderY = size.height * 0.40 + bob;
     // Legs (jeans) with shoes, opposite swing + lift
     for (final side in [-1, 1]) {
       final phase = side * swing;
@@ -1923,7 +2397,7 @@ class _PersonPainter extends CustomPainter {
     if (backView) {
       final headC = Offset(
         cx + headTurn * 6 * u,
-        shoulderY - 13 * u + bowDepth * 4 * u,
+        shoulderY - 17 * u + bowDepth * 4 * u,
       );
       // Neck + ears
       canvas.drawRect(
@@ -1946,7 +2420,7 @@ class _PersonPainter extends CustomPainter {
       );
       // Hair mass with highlight strands
       canvas.drawOval(
-        Rect.fromCenter(center: headC, width: 30 * u, height: 34 * u),
+        Rect.fromCenter(center: headC, width: 40 * u, height: 42 * u),
         Paint()..color = const Color(0xFF2B211C),
       );
       final strand = Paint()
@@ -2050,6 +2524,8 @@ class _WorldPainter extends CustomPainter {
     this.photoBackground = false,
     this.ambient,
     this.player,
+    this.questHighlight = false,
+    this.liteEffects = false,
   }) : super(repaint: ambient);
   final WorldScene scene;
   final Vec cam;
@@ -2066,15 +2542,21 @@ class _WorldPainter extends CustomPainter {
   /// Real photo sits behind; paint only buildings/labels, no opaque bands.
   final bool photoBackground;
 
+  /// Glow the quest target shelf (onigiri) while its quest is active.
+  final bool questHighlight;
+
+  /// Weak-device mode: fewer layers/ambient actors, no lighting wash.
+  final bool liteEffects;
+
   bool get _isDazaifu =>
       scene.id.startsWith('dz-') || scene.id == 'dazaifu-street';
 
   Rect _r(WorldRect r) => Rect.fromLTWH(
-    (r.left - cam.x) * scale,
-    (r.top - cam.y) * scale,
-    r.width * scale,
-    r.height * scale,
-  );
+        (r.left - cam.x) * scale,
+        (r.top - cam.y) * scale,
+        r.width * scale,
+        r.height * scale,
+      );
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -2083,7 +2565,7 @@ class _WorldPainter extends CustomPainter {
     } else {
       _paintStreet(canvas, size);
     }
-    _paintLighting(canvas, size);
+    if (!liteEffects) _paintLighting(canvas, size);
   }
 
   /// Sunlight, depth fog and vignette: warm light from the upper right,
@@ -2167,9 +2649,10 @@ class _WorldPainter extends CustomPainter {
       );
     }
 
-    _paintDepthLayers(canvas, size);
+    if (_isDazaifu && !liteEffects) _paintDazaifuLayers(canvas, size);
+    if (!liteEffects) _paintDepthLayers(canvas, size);
     _paintPerspectiveRoad(canvas, size);
-    if (_isDazaifu) _paintSakuraRoad(canvas, size);
+    if (_isDazaifu && !liteEffects) _paintSakuraRoad(canvas, size);
     _paintStreetProps(canvas, size);
     for (final location in locations) {
       final rect = buildings[location.id]!;
@@ -2191,11 +2674,38 @@ class _WorldPainter extends CustomPainter {
           ..color = Color(location.colorValue)
               .withValues(alpha: photoBackground ? 0.72 : 1),
       );
-      // Roof
+      // Roof (tiled rows on Dazaifu facades)
       canvas.drawRect(
         Rect.fromLTWH(r.left - 4, r.top - 10, r.width + 8, 16),
         Paint()..color = const Color(0xFF37424D),
       );
+      if (_isDazaifu) {
+        final tileLine = Paint()
+          ..color = Colors.white.withValues(alpha: 0.28)
+          ..strokeWidth = 1.4;
+        for (var tx = r.left; tx < r.right; tx += 18 * scale) {
+          canvas.drawLine(
+            Offset(tx, r.top - 10),
+            Offset(tx + 8 * scale, r.top + 6),
+            tileLine,
+          );
+        }
+        // Entrance stairs.
+        for (var step = 0; step < 3; step++) {
+          canvas.drawRect(
+            Rect.fromLTWH(
+              r.center.dx - (34 + step * 8) * scale,
+              r.bottom + step * 7 * scale,
+              (68 + step * 16) * scale,
+              6 * scale,
+            ),
+            Paint()..color = const Color(0xFFB9AC97),
+          );
+        }
+        if (location.id == 'dz-tenmangu') {
+          _paintToriiAndLanterns(canvas, r);
+        }
+      }
       // Windows
       final win = Paint()
         ..color = Colors.white.withValues(alpha: photoBackground ? 0.45 : 0.85);
@@ -2291,10 +2801,26 @@ class _WorldPainter extends CustomPainter {
           bold: true,
         );
       }
+      if (location.id == 'combini') {
+        // Red daruma logo dot beside the MINAMI マート sign.
+        canvas.drawCircle(
+          Offset(r.center.dx - 62 * scale, r.top + 19 * scale),
+          9 * scale,
+          Paint()..color = const Color(0xFFD64545),
+        );
+        canvas.drawCircle(
+          Offset(r.center.dx - 62 * scale, r.top + 17 * scale),
+          3.4 * scale,
+          Paint()..color = Colors.white,
+        );
+      }
       _text(
         canvas,
         location.sign,
-        Offset(r.center.dx, r.top + 12),
+        Offset(
+          r.center.dx + (location.id == 'combini' ? 10 * scale : 0),
+          r.top + 12,
+        ),
         15,
         Colors.white,
         bold: true,
@@ -2307,6 +2833,149 @@ class _WorldPainter extends CustomPainter {
         Offset(r.center.dx, r.bottom + 10),
       );
     }
+  }
+
+  /// Dazaifu side-scrolling layers: far sky/mountains/sakura haze
+  /// (slow parallax, desaturated), a sidewalk band running parallel
+  /// to the building row, and near poles/wires/sakura foreground.
+  /// Low-poly stylized canvas approximation — light on mobile.
+  void _paintDazaifuLayers(Canvas canvas, Size size) {
+    // Far: pale sky wash + mountain silhouettes + sakura haze.
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            const Color(0xFFDCEBF2).withValues(alpha: 0.55),
+            Colors.transparent,
+          ],
+        ).createShader(Offset.zero & size),
+    );
+    final mountain = Paint()
+      ..color = const Color(0xFF8FA3AD).withValues(alpha: 0.4);
+    for (var i = 0; i < 6; i++) {
+      final wx = i * 420.0;
+      final x = (wx - cam.x * 0.22) * scale;
+      final baseY = (360 - cam.y * 0.22) * scale;
+      final peak = Path()
+        ..moveTo(x - 190 * scale, baseY)
+        ..lineTo(x, baseY - (120 + (i % 3) * 36) * scale)
+        ..lineTo(x + 210 * scale, baseY)
+        ..close();
+      canvas.drawPath(peak, mountain);
+    }
+    final haze = Paint()
+      ..color = const Color(0xFFF6CBD8).withValues(alpha: 0.35);
+    for (var i = 0; i < 12; i++) {
+      final x = (i * 200.0 - cam.x * 0.4) * scale;
+      canvas.drawCircle(
+        Offset(x, (330 - cam.y * 0.4) * scale),
+        44 * scale,
+        haze,
+      );
+    }
+    // Mid ground: sidewalk parallel to the buildings + stone joints.
+    final walk = _r(WorldRect(0, 400, scene.width, 150));
+    canvas.drawRect(
+        walk, Paint()..color = const Color(0xFFE4DCCB).withValues(alpha: 0.85));
+    final joint = Paint()
+      ..color = const Color(0xFFB9AC97).withValues(alpha: 0.6)
+      ..strokeWidth = 1.2;
+    for (var x = 0.0; x <= scene.width; x += 90) {
+      canvas.drawLine(
+        Offset((x - cam.x) * scale, walk.top),
+        Offset((x - cam.x) * scale, walk.bottom),
+        joint,
+      );
+    }
+    canvas.drawLine(
+      Offset(walk.left, walk.bottom),
+      Offset(walk.right, walk.bottom),
+      Paint()
+        ..color = const Color(0xFF8A7B63)
+        ..strokeWidth = 4 * scale,
+    );
+    // Near: sakura branches foreground (fast parallax, top corners).
+    final branch = Paint()
+      ..color = const Color(0xFF6B4F35).withValues(alpha: 0.8)
+      ..strokeWidth = 5 * scale
+      ..strokeCap = StrokeCap.round;
+    final blossom = Paint()
+      ..color = const Color(0xFFF8BBD0).withValues(alpha: 0.85);
+    for (var i = 0; i < 7; i++) {
+      final x = (i * 360.0 - cam.x * 1.18) * scale;
+      canvas.drawLine(
+          Offset(x, -10), Offset(x + 70 * scale, 54 * scale), branch);
+      for (var j = 0; j < 4; j++) {
+        canvas.drawCircle(
+          Offset(x + (18 + j * 18) * scale, (14 + (j % 2) * 22) * scale),
+          (13 - j) * scale,
+          blossom,
+        );
+      }
+    }
+  }
+
+  /// Red torii gate + stone lanterns (石灯籠) before Tenmangu.
+  void _paintToriiAndLanterns(Canvas canvas, Rect r) {
+    final red = Paint()..color = const Color(0xFFC0392B);
+    final cx = r.center.dx;
+    final topY = r.bottom - 118 * scale;
+    // Double lintel, slightly curved ends.
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(cx - 74 * scale, topY, 148 * scale, 13 * scale),
+        Radius.circular(6 * scale),
+      ),
+      red,
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(cx - 58 * scale, topY + 24 * scale, 116 * scale, 9 * scale),
+      red,
+    );
+    for (final side in [-1.0, 1.0]) {
+      canvas.drawRect(
+        Rect.fromLTWH(
+          cx + side * 52 * scale - 7 * scale,
+          topY + 10 * scale,
+          14 * scale,
+          108 * scale,
+        ),
+        red,
+      );
+      // Stone lantern with warm window.
+      final lx = cx + side * 96 * scale;
+      final stone = Paint()..color = const Color(0xFF9AA0A3);
+      canvas.drawRect(
+        Rect.fromLTWH(
+            lx - 6 * scale, r.bottom - 44 * scale, 12 * scale, 44 * scale),
+        stone,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(
+              lx - 14 * scale, r.bottom - 66 * scale, 28 * scale, 24 * scale),
+          Radius.circular(4 * scale),
+        ),
+        stone,
+      );
+      canvas.drawCircle(
+        Offset(lx, r.bottom - 54 * scale),
+        6 * scale,
+        Paint()..color = const Color(0xFFFFD98A),
+      );
+      final cap = Path()
+        ..moveTo(lx - 18 * scale, r.bottom - 66 * scale)
+        ..lineTo(lx, r.bottom - 82 * scale)
+        ..lineTo(lx + 18 * scale, r.bottom - 66 * scale)
+        ..close();
+      canvas.drawPath(cap, Paint()..color = const Color(0xFF7C8489));
+    }
+    _text(canvas, '太宰府天満宮', Offset(cx, topY - 22 * scale), 13 * scale,
+        const Color(0xFF7A1F16),
+        bold: true);
   }
 
   /// Far skyline + mid houses at parallax factors, so the street has
@@ -2570,7 +3239,8 @@ class _WorldPainter extends CustomPainter {
     }
     // Animated ambient life.
     final t = ambient?.value ?? 0;
-    for (final actor in ambientActorsAt(t, scene.width)) {
+    final actors = ambientActorsAt(t, scene.width);
+    for (final actor in liteEffects ? actors.take(3) : actors) {
       final pos = Offset(
         (actor.position.x - cam.x) * scale,
         (actor.position.y - cam.y) * scale,
@@ -3047,8 +3717,8 @@ class _WorldPainter extends CustomPainter {
     }
     // Floor tiles
     final tile = Paint()
-      ..color = const Color(0xFFE2D5BE)
-          .withValues(alpha: photoBackground ? 0.35 : 1)
+      ..color =
+          const Color(0xFFE2D5BE).withValues(alpha: photoBackground ? 0.35 : 1)
       ..strokeWidth = 1;
     for (var x = 0.0; x <= scene.width; x += 75) {
       canvas.drawLine(
@@ -3074,12 +3744,19 @@ class _WorldPainter extends CustomPainter {
     final location = locations.firstWhere((l) => l.id == scene.id);
     _text(
       canvas,
-      '${location.sign}  ${location.nameJa}',
+      // Combini sign already brands the shop; don't repeat コンビニ.
+      scene.id == 'combini'
+          ? 'MINAMI マート'
+          : '${location.sign}  ${location.nameJa}',
       Offset((450 - cam.x) * scale, (24 - cam.y) * scale),
       18,
       Colors.white,
       bold: true,
     );
+    if (scene.id == 'combini') {
+      _paintCombiniInterior(canvas, size);
+      return;
+    }
 
     // Warm ceiling-light pools on the floor.
     for (final lx in [220.0, 450.0, 680.0]) {
@@ -3107,9 +3784,8 @@ class _WorldPainter extends CustomPainter {
       canvas.drawRRect(
         RRect.fromRectAndRadius(r, const Radius.circular(8)),
         Paint()
-          ..color = isCounter
-              ? const Color(0xFF6B4F35)
-              : const Color(0xFF2E7D6B),
+          ..color =
+              isCounter ? const Color(0xFF6B4F35) : const Color(0xFF2E7D6B),
       );
       // Goods on shelves / counter items
       final goods = [
@@ -3146,7 +3822,7 @@ class _WorldPainter extends CustomPainter {
     };
     for (var i = 0; i < signs.length && i < scene.obstacles.length; i++) {
       final r = _r(scene.obstacles[i]);
-      _labelPill(canvas, signs[i], Offset(r.center.dx, r.top - 16));
+      _hangingSign(canvas, signs[i], Offset(r.center.dx, r.top - 30 * scale));
     }
     // Exit door
     final exit = _r(const WorldRect(408, 548, 84, 52));
@@ -3161,6 +3837,352 @@ class _WorldPainter extends CustomPainter {
     _text(
       canvas,
       _isDazaifu ? '出口 Ra đường cây' : '出口 Ra phố',
+      exit.center + const Offset(0, -8),
+      11,
+      const Color(0xFF37424D),
+      bold: true,
+    );
+  }
+
+  /// Small hanging aisle sign on two strings, above the shelf instead
+  /// of printed flat on it.
+  void _hangingSign(Canvas canvas, String text, Offset center) {
+    final string = Paint()
+      ..color = const Color(0xFF8A6D4F)
+      ..strokeWidth = 1.4;
+    for (final dx in [-16.0, 16.0]) {
+      canvas.drawLine(
+        center + Offset(dx * scale, -26 * scale),
+        center + Offset(dx * scale, -8),
+        string,
+      );
+    }
+    _labelPill(canvas, text, center + const Offset(0, -8));
+  }
+
+  /// Detailed hand-drawn combini interior (pixel-art style sprites
+  /// drawn on canvas — no external asset packs, no license risk):
+  /// checker floor, tiered shelves with onigiri/bento/drinks, hanging
+  /// aisle signs, register with scanner, glowing freezer, entrance
+  /// mat, contact shadows under everything, quest glow on onigiri.
+  void _paintCombiniInterior(Canvas canvas, Size size) {
+    final t = ambient?.value ?? 0;
+    // Checker tile floor.
+    for (var gx = 0; gx < 12; gx++) {
+      for (var gy = 0; gy < 8; gy++) {
+        if ((gx + gy).isEven) continue;
+        canvas.drawRect(
+          _r(WorldRect(gx * 75, 70 + gy * 66, 75, 66)),
+          Paint()..color = const Color(0xFFE8DCC4),
+        );
+      }
+    }
+    // Daruma logo on the back wall.
+    final logoC = Offset((120 - cam.x) * scale, (35 - cam.y) * scale);
+    canvas.drawCircle(
+      logoC,
+      17 * scale,
+      Paint()..color = const Color(0xFFD64545),
+    );
+    canvas.drawCircle(
+      logoC + Offset(0, -4 * scale),
+      6 * scale,
+      Paint()..color = Colors.white,
+    );
+    _text(
+      canvas,
+      'MINAMI',
+      logoC + Offset(0, 20 * scale),
+      9 * scale,
+      Colors.white,
+      bold: true,
+    );
+
+    void shadow(Rect r) => canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(r.center.dx + 12 * scale, r.bottom + 7 * scale),
+            width: r.width * 1.05,
+            height: 16 * scale,
+          ),
+          Paint()..color = Colors.black.withValues(alpha: 0.22),
+        );
+
+    // Three shelf rows: onigiri / drinks / bento.
+    const shelfKinds = ['onigiri', 'drinks', 'bento'];
+    const shelfSigns = ['おにぎり', '飲み物', 'お弁当'];
+    for (var row = 0; row < 3; row++) {
+      final r = _r(scene.obstacles[row]);
+      shadow(r);
+      // Quest highlight: pulsing glow around the onigiri shelf.
+      if (questHighlight && row == 0) {
+        final pulse = 0.45 + 0.3 * math.sin(t * 4);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            r.inflate(10 * scale),
+            Radius.circular(14 * scale),
+          ),
+          Paint()
+            ..color = const Color(0xFFFFC107).withValues(alpha: pulse)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 4 * scale,
+        );
+        _hangingSign(
+          canvas,
+          'おにぎりはこちら ↓',
+          Offset(r.center.dx, r.top - 58 * scale),
+        );
+      }
+      // Shelf frame + tiers.
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(r, Radius.circular(7 * scale)),
+        Paint()..color = const Color(0xFF37424D),
+      );
+      for (var tier = 0; tier < 2; tier++) {
+        final tierY = r.top + (6 + tier * 20) * scale;
+        canvas.drawRect(
+          Rect.fromLTWH(
+            r.left + 5 * scale,
+            tierY + 15 * scale,
+            r.width - 10 * scale,
+            3 * scale,
+          ),
+          Paint()..color = const Color(0xFFC9D2D9),
+        );
+        for (var i = 0; i < 8; i++) {
+          final x = r.left + (12 + i * 36) * scale;
+          switch (shelfKinds[row]) {
+            case 'onigiri':
+              // White triangle, green nori band, price tag.
+              final tri = Path()
+                ..moveTo(x + 11 * scale, tierY)
+                ..lineTo(x + 22 * scale, tierY + 15 * scale)
+                ..lineTo(x, tierY + 15 * scale)
+                ..close();
+              canvas.drawPath(tri, Paint()..color = Colors.white);
+              canvas.drawRect(
+                Rect.fromLTWH(
+                  x + 7 * scale,
+                  tierY + 8 * scale,
+                  8 * scale,
+                  7 * scale,
+                ),
+                Paint()..color = const Color(0xFF2E7D32),
+              );
+            case 'drinks':
+              canvas.drawRRect(
+                RRect.fromRectAndRadius(
+                  Rect.fromLTWH(x + 4 * scale, tierY, 13 * scale, 15 * scale),
+                  Radius.circular(3 * scale),
+                ),
+                Paint()
+                  ..color = const [
+                    Color(0xFF4EA5D9),
+                    Color(0xFFF2C14E),
+                    Color(0xFF7FB069),
+                    Color(0xFFE4572E),
+                  ][(i + tier) % 4],
+              );
+              canvas.drawRect(
+                Rect.fromLTWH(
+                  x + 7 * scale,
+                  tierY - 3 * scale,
+                  7 * scale,
+                  4 * scale,
+                ),
+                Paint()..color = Colors.white,
+              );
+            default: // bento boxes with lids
+              canvas.drawRRect(
+                RRect.fromRectAndRadius(
+                  Rect.fromLTWH(x, tierY + 2 * scale, 24 * scale, 13 * scale),
+                  Radius.circular(3 * scale),
+                ),
+                Paint()
+                  ..color = const [
+                    Color(0xFFF6E3C5),
+                    Color(0xFFF9D5C3),
+                    Color(0xFFDCEBC8),
+                  ][(i + tier) % 3],
+              );
+              canvas.drawRect(
+                Rect.fromLTWH(x, tierY + 2 * scale, 24 * scale, 4 * scale),
+                Paint()..color = const Color(0xFFB03A2E),
+              );
+          }
+          // Price tag.
+          canvas.drawRect(
+            Rect.fromLTWH(
+              x + 2 * scale,
+              tierY + 16 * scale,
+              18 * scale,
+              4 * scale,
+            ),
+            Paint()..color = const Color(0xFFFFF3A6),
+          );
+        }
+      }
+      _hangingSign(
+        canvas,
+        shelfSigns[row],
+        Offset(r.center.dx, r.top - 24 * scale),
+      );
+    }
+
+    // Counter with register, scanner and レジ hanging sign.
+    final counter = _r(scene.obstacles[3]);
+    shadow(counter);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(counter, Radius.circular(8 * scale)),
+      Paint()..color = const Color(0xFF6B4F35),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(counter.left, counter.top, counter.width, 10 * scale),
+      Paint()..color = const Color(0xFF8A6D4F),
+    );
+    // Register machine in front of Yuki (NPC stands behind counter).
+    final reg = Rect.fromLTWH(
+      counter.center.dx - 30 * scale,
+      counter.top - 34 * scale,
+      60 * scale,
+      36 * scale,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(reg, Radius.circular(5 * scale)),
+      Paint()..color = const Color(0xFF2B3138),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(
+        reg.left + 6 * scale,
+        reg.top + 5 * scale,
+        reg.width - 12 * scale,
+        16 * scale,
+      ),
+      Paint()..color = const Color(0xFFBFE9FF),
+    );
+    _text(
+      canvas,
+      '¥150',
+      Offset(reg.center.dx, reg.top + 6 * scale),
+      11 * scale,
+      const Color(0xFF1F5FA8),
+      bold: true,
+    );
+    for (var i = 0; i < 4; i++) {
+      canvas.drawRect(
+        Rect.fromLTWH(
+          reg.left + (7 + i * 13) * scale,
+          reg.bottom - 11 * scale,
+          9 * scale,
+          7 * scale,
+        ),
+        Paint()..color = const Color(0xFFC9D2D9),
+      );
+    }
+    // Barcode scanner with red beam.
+    final scan = Offset(counter.right - 44 * scale, counter.top - 8 * scale);
+    canvas.drawLine(
+      scan,
+      scan + Offset(0, -26 * scale),
+      Paint()
+        ..color = const Color(0xFF37424D)
+        ..strokeWidth = 5 * scale
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawCircle(
+      scan + Offset(0, -30 * scale),
+      6 * scale,
+      Paint()..color = const Color(0xFFD64545),
+    );
+    canvas.drawLine(
+      scan + Offset(0, -30 * scale),
+      scan + Offset(-34 * scale, 2 * scale),
+      Paint()
+        ..color = const Color(0xFFFF5252).withValues(alpha: 0.55)
+        ..strokeWidth = 2 * scale,
+    );
+    _hangingSign(
+      canvas,
+      'レジ',
+      Offset(counter.center.dx, counter.top - 62 * scale),
+    );
+
+    // Freezer with pale-blue glow and drink rows.
+    final freezer = _r(scene.obstacles[4]);
+    shadow(freezer);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(freezer.center.dx, freezer.bottom + 12 * scale),
+        width: freezer.width * 1.5,
+        height: 30 * scale,
+      ),
+      Paint()..color = const Color(0xFF9AD6FF).withValues(alpha: 0.35),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(freezer, Radius.circular(7 * scale)),
+      Paint()..color = const Color(0xFFDFF3FF),
+    );
+    canvas.drawRect(
+      freezer,
+      Paint()
+        ..color = const Color(0xFF7FB6D9)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3 * scale,
+    );
+    canvas.drawLine(
+      Offset(freezer.center.dx, freezer.top),
+      Offset(freezer.center.dx, freezer.bottom),
+      Paint()
+        ..color = const Color(0xFF7FB6D9)
+        ..strokeWidth = 3 * scale,
+    );
+    for (var i = 0; i < 6; i++) {
+      canvas.drawRect(
+        Rect.fromLTWH(
+          freezer.left + (10 + i * 18) * scale,
+          freezer.top + 10 * scale,
+          11 * scale,
+          20 * scale,
+        ),
+        Paint()
+          ..color = const [
+            Color(0xFF4EA5D9),
+            Color(0xFFF2C14E),
+            Color(0xFF7FB069),
+          ][i % 3],
+      );
+    }
+    _hangingSign(
+      canvas,
+      '冷たい飲み物',
+      Offset(freezer.center.dx, freezer.top - 24 * scale),
+    );
+
+    // Entrance mat + exit door.
+    final mat = _r(const WorldRect(368, 512, 164, 40));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(mat, Radius.circular(8 * scale)),
+      Paint()..color = const Color(0xFF476A78),
+    );
+    _text(
+      canvas,
+      'いらっしゃいませ',
+      Offset(mat.center.dx, mat.top + 10 * scale),
+      12 * scale,
+      Colors.white,
+      bold: true,
+    );
+    final exit = _r(const WorldRect(408, 548, 84, 52));
+    canvas.drawRect(exit, Paint()..color = const Color(0xFFFFF3D6));
+    canvas.drawRect(
+      exit,
+      Paint()
+        ..color = const Color(0xFF37424D)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+    _text(
+      canvas,
+      '出口 Ra phố',
       exit.center + const Offset(0, -8),
       11,
       const Color(0xFF37424D),
@@ -3226,5 +4248,7 @@ class _WorldPainter extends CustomPainter {
       old.completed != completed ||
       old.photoBackground != photoBackground ||
       old.player?.x != player?.x ||
-      old.player?.y != player?.y;
+      old.player?.y != player?.y ||
+      old.questHighlight != questHighlight ||
+      old.liteEffects != liteEffects;
 }

@@ -154,7 +154,7 @@ class _MinamiKagoshimaRoleplayScreenState
                   ),
                   if (_authReady && SupabaseSocialService.initializationError != null) ...[
                     const SizedBox(height: 10),
-                    Text('Không kết nối được dịch vụ tài khoản: ${auth.initializationError}',
+                    Text('Không kết nối được dịch vụ tài khoản: ${SupabaseSocialService.initializationError}',
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.red)),
                   ],

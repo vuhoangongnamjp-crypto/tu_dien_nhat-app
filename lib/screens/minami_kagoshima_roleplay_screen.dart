@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/services.dart'
     show
@@ -37,6 +38,7 @@ class MinamiKagoshimaRoleplayScreen extends StatefulWidget {
     super.key,
     this.micEnabled = true,
     this.facebookWebview,
+    @visibleForTesting this.testAuthenticated = false,
   });
 
   /// False forces the microphone-unavailable guidance (used in tests).
@@ -44,6 +46,11 @@ class MinamiKagoshimaRoleplayScreen extends StatefulWidget {
 
   /// Override Facebook in-app detection (used in tests).
   final bool? facebookWebview;
+
+  /// Allows existing widget tests to exercise gameplay without a live OAuth session.
+  /// Production entry points must leave this false; the member gate remains the default.
+  @visibleForTesting
+  final bool testAuthenticated;
 
   @override
   State<MinamiKagoshimaRoleplayScreen> createState() =>
@@ -402,7 +409,12 @@ class _MinamiKagoshimaRoleplayScreenState
     super.initState();
     minamiHideSectionNavigation.value = true;
     _loadProgress();
-    _initializeGameAccess();
+    if (widget.testAuthenticated) {
+      _authReady = true;
+      _gameUserName = 'Thành viên kiểm thử';
+    } else {
+      _initializeGameAccess();
+    }
     _ticker = Ticker(_onTick);
     _ambientFramesLeft = 900;
     _ensureTicker();
@@ -857,7 +869,7 @@ class _MinamiKagoshimaRoleplayScreenState
           const SizedBox(width: 10),
         ],
       ),
-      body: (!_authReady || _gameUser == null) ? _memberGate() : ListView(
+      body: (!widget.testAuthenticated && (!_authReady || _gameUser == null)) ? _memberGate() : ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
           // Compact horizontal city selector (never stacks vertically).

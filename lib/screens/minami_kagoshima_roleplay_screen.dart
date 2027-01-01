@@ -821,6 +821,8 @@ class _MinamiKagoshimaRoleplayScreenState
                   child: GestureDetector(
                     key: const Key('kagoshima-game-viewport'),
                     onTapDown: (d) {
+                      // Let the embedded 3D viewer own taps and orbit gestures.
+                      if (_hybrid3dPreview) return;
                       // iOS/Facebook WebView: unlock audio on first tap,
                       // never autoplay.
                       if (!_audioUnlocked) {
@@ -1079,13 +1081,16 @@ class _MinamiKagoshimaRoleplayScreenState
                                   !scene.isInterior &&
                                   _active == null) ...[
                                 const SizedBox(width: 6),
-                                _cameraButton(
-                                  key: const Key('toggle-hybrid-3d-preview'),
-                                  icon: _hybrid3dPreview
-                                      ? Icons.view_in_ar_rounded
-                                      : Icons.threed_rotation_rounded,
-                                  onTap: () => setState(
-                                    () => _hybrid3dPreview = !_hybrid3dPreview,
+                                Tooltip(
+                                  message: _hybrid3dPreview
+                                      ? 'Quay về chế độ 2.5D'
+                                      : 'Xem thử đồ họa 3D',
+                                  child: _cameraButton(
+                                    key: const Key('toggle-hybrid-3d-preview'),
+                                    icon: Icons.view_in_ar_rounded,
+                                    onTap: () => setState(
+                                      () => _hybrid3dPreview = !_hybrid3dPreview,
+                                    ),
                                   ),
                                 ),
                               ],

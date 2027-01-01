@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tu_dien_nhat/features/kagoshima_roleplay/hybrid_kagoshima_3d_preview.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -44,5 +45,16 @@ void main() {
       expect(accessor['bufferView'] as int, inInclusiveRange(0, views.length - 1));
       expect(accessor['count'] as int, greaterThan(0));
     }
+  });
+
+  test('web model URL matches Flutter Web bundled asset output', () {
+    expect(
+      HybridKagoshima3DPreview.assetPath,
+      'assets/models/kagoshima_chuo_hybrid.gltf',
+    );
+    expect(
+      HybridKagoshima3DPreview.webAssetUrl,
+      'assets/assets/models/kagoshima_chuo_hybrid.gltf',
+    );
   });
 }

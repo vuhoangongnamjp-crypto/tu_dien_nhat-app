@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 
@@ -7,14 +8,29 @@ import 'package:model_viewer_plus/model_viewer_plus.dart';
 class HybridKagoshima3DPreview extends StatelessWidget {
   const HybridKagoshima3DPreview({super.key});
 
+  /// Flutter asset key used by the mobile asset bundle.
+  static const assetPath = 'assets/models/kagoshima_chuo_hybrid.gltf';
+
+  /// URL emitted by Flutter Web for [assetPath].
+  ///
+  /// model_viewer_plus passes `src` verbatim to the browser. Flutter Web
+  /// publishes bundled assets below an `assets/` directory, so the browser
+  /// URL intentionally contains `assets/assets/...`; using only the asset
+  /// key requests `/assets/models/...` and returns 404 (a white viewer).
+  static const webAssetUrl = 'assets/$assetPath';
+
+  static String get modelSrc => kIsWeb ? webAssetUrl : assetPath;
+
   @override
   Widget build(BuildContext context) {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const ModelViewer(
-          key: Key('kagoshima-hybrid-3d-model'),
-          src: 'assets/models/kagoshima_chuo_hybrid.gltf',
+        ModelViewer(
+          key: const Key('kagoshima-hybrid-3d-model'),
+          src: modelSrc,
+          backgroundColor: const Color(0xFFDCECF5),
+          loading: Loading.eager,
           alt: 'Kagoshima-Chuo Station and AMU Plaza 3D pilot scene',
           ar: false,
           autoRotate: false,

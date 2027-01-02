@@ -16,21 +16,36 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png"><link rel="icon" type="image/png" href="favicon.png"><link rel="manifest" href="manifest.json">
   <title>Học tiếng Nhật cho người Việt tại Nhật | Từ điển JLPT, BJT, HSK – MINAMI</title>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Nhật Ngữ MINAMI","url":"https://tudien.nhatnguminami.online/","logo":"https://tudien.nhatnguminami.online/icons/Icon-512.png","sameAs":["https://www.facebook.com/nhatnguminami/","https://www.instagram.com/vuhoangongnam/","https://www.tiktok.com/@vuhoangongnam"]},{"@type":"WebSite","name":"Nhật Ngữ MINAMI","url":"https://tudien.nhatnguminami.online/","inLanguage":"vi","description":"Học tiếng Nhật và tiếng Trung cho người Việt sống tại Nhật.","potentialAction":{"@type":"SearchAction","target":"https://tudien.nhatnguminami.online/dictionary-ja?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"WebApplication","name":"MINAMI","url":"https://tudien.nhatnguminami.online/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"vi","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}]}</script>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9649582740635812" crossorigin="anonymous"></script>
-  <!-- Google Analytics 4 (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7R2QVZNHZY"></script>
   <script>
+    // Analytics/ads must never compete with first paint on a phone or in
+    // the Facebook webview: load them when the browser is idle.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-7R2QVZNHZY', {send_page_view:true});
+    (function(){
+      function load(){
+        ['https://www.googletagmanager.com/gtag/js?id=G-7R2QVZNHZY',
+         'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9649582740635812']
+        .forEach(function(src){var s=document.createElement('script');s.async=true;s.src=src;s.crossOrigin='anonymous';document.head.appendChild(s);});
+      }
+      if('requestIdleCallback' in window) requestIdleCallback(load,{timeout:4000});
+      else window.addEventListener('load',function(){setTimeout(load,1200);});
+    })();
   </script>
   <style>
-    #minami-inapp-banner{display:none;position:relative;z-index:99999;padding:12px 44px 12px 14px;background:#fff4df;color:#513b19;font:14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;border-bottom:1px solid #ead6ad} #minami-inapp-banner strong{display:block;margin-bottom:4px} #minami-inapp-banner button{min-height:40px}
+    #minami-inapp-banner{display:none;position:relative;z-index:99999;padding:10px 52px 10px 14px;background:#fff4df;color:#513b19;font:14px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;border-bottom:1px solid #ead6ad} #minami-inapp-banner strong{display:block;margin-bottom:4px} #minami-inapp-banner button{min-height:44px}
     #minami-inapp-banner button{font:inherit;border:0;border-radius:7px;padding:6px 9px;margin:5px 5px 0 0;background:#963d43;color:white}
     #minami-inapp-banner .dismiss{position:absolute;right:8px;top:8px;background:transparent;color:#513b19;font-size:20px;padding:2px 8px}
+
+    html,body{margin:0;padding:0;background:#faf8f6}
+    #minami-loading{position:fixed;inset:0;z-index:99998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#faf8f6;color:#642e38;font:600 16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;text-align:center;padding:24px}
+    #minami-loading img{width:84px;height:84px;border-radius:20px}
+    #minami-loading .spin{width:34px;height:34px;border-radius:50%;border:4px solid #ead6ad;border-top-color:#963d43;animation:minami-spin .8s linear infinite}
+    @keyframes minami-spin{to{transform:rotate(360deg)}}
+    #minami-loading button{display:none;min-height:48px;border:0;border-radius:12px;padding:12px 20px;background:#963d43;color:#fff;font:inherit}
   </style></head><body>
-  <aside id="minami-inapp-banner" role="status" aria-live="polite"><strong>Bạn đang mở MINAMI trong Facebook/Instagram.</strong>Để đăng nhập Google ổn định, hãy mở liên kết này bằng Safari (iPhone/iPad) hoặc Chrome (Android).
+  <aside id="minami-inapp-banner" role="status" aria-live="polite"><strong>MINAMI dùng ngay trong Facebook.</strong>Tra từ, học, Cuộc sống và đăng nhập Google bấm ngay tại đây. Chỉ khi Google bị chặn mới cần mở Safari/Chrome; micro game cũng cần Safari/Chrome.
     <div><button type="button" id="minami-open-browser">Mở bằng trình duyệt</button><button type="button" id="minami-copy-clean">Sao chép link sạch</button></div>
     <button type="button" class="dismiss" id="minami-dismiss-banner" aria-label="Đóng thông báo">×</button></aside>
   <script>
@@ -42,8 +57,8 @@
       // Facebook/organic campaign attribution survives for analytics.
       try{var u=new URL(location.href),changed=false;Array.from(u.searchParams.keys()).forEach(function(k){if(Boolean(exact[String(k||'').toLowerCase()])){u.searchParams.delete(k);changed=true;}});if(changed&&history.replaceState)history.replaceState({},document.title,u.pathname+u.search+u.hash);}catch(_){}
     })();
-    (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|FB4A|FB_IAB|Instagram|Messenger)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;b.style.display='block';
-    document.getElementById('minami-dismiss-banner').addEventListener('click',function(){b.style.display='none';});
+    (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|FB4A|FB_IAB|Instagram|Messenger)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;try{if(sessionStorage.getItem('minami-banner-dismissed'))return;}catch(_){}b.style.display='block';
+    document.getElementById('minami-dismiss-banner').addEventListener('click',function(){b.style.display='none';try{sessionStorage.setItem('minami-banner-dismissed','1');}catch(_){}});
     function clean(){return window.__minamiCleanUrl?window.__minamiCleanUrl(location.href):location.href;}
     document.getElementById('minami-copy-clean').addEventListener('click',async function(){var v=clean();try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(v);else{var f=document.createElement('textarea');f.value=v;f.style.position='fixed';f.style.opacity='0';document.body.appendChild(f);f.select();document.execCommand('copy');f.remove();}this.textContent='Đã sao chép link';}catch(_){window.prompt('Sao chép link sạch:',v);}});
     document.getElementById('minami-open-browser').addEventListener('click',function(){
@@ -87,4 +102,49 @@
         </ul>
       </nav>
     </main>
-  </noscript><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script type="module" src="minami_game3d.js?v=20270102-5"></script><script type="module" src="assets/packages/model_viewer_plus/assets/model-viewer.min.js" defer></script><script src="flutter_bootstrap.js" async></script></body></html>
+  </noscript><div id="minami-loading" role="status"><img src="icons/Icon-192.png" alt="Nhật Ngữ MINAMI"><div>Đang mở MINAMI…</div><div class="spin" aria-hidden="true"></div><button type="button" id="minami-reload">Tải lại trang</button></div>
+<script>
+  (function(){
+    var done=false;
+    function hide(){if(done)return;done=true;var el=document.getElementById('minami-loading');if(el)el.remove();}
+    window.addEventListener('flutter-first-frame',hide);
+    // Never leave a blank/blue screen: if Flutter has not painted in
+    // 18s (slow FB webview, stale cache), offer a one-tap reload.
+    setTimeout(function(){
+      if(done)return;
+      var b=document.getElementById('minami-reload');
+      if(b){b.style.display='block';b.addEventListener('click',function(){location.reload();});}
+      var t=document.querySelector('#minami-loading div');if(t)t.textContent='Mạng đang chậm, MINAMI vẫn đang tải…';
+    },18000);
+    // Game runtimes are heavy: load Three.js only when the game mounts,
+    // model-viewer when idle. Dictionary/home stay light on phones.
+    var real=null,pending=null,loading=false;
+    window.MinamiGame3D={
+      state:{u:.5,v:.6,fps:0,moving:false,ready:false,error:''},
+      mount:function(city,url,u,v){
+        if(real)return real.mount(city,url,u,v);
+        pending=[city,url,u,v];
+        if(loading)return;loading=true;
+        import('/minami_game3d.js?v=20270102-5').then(function(){
+          // The module replaces window.MinamiGame3D with the real runtime.
+          real=window.MinamiGame3D;
+          if(pending){var a=pending;pending=null;real.mount(a[0],a[1],a[2],a[3]);}
+        }).catch(function(){window.MinamiGame3D.state.error='load-failed';});
+      },
+      setInput:function(x,y){if(real)real.setInput(x,y);},
+      setTarget:function(u,v){if(real)real.setTarget(u,v);},
+      dispose:function(){pending=null;if(real)real.dispose();}
+    };
+    function loadModelViewer(){
+      if(document.querySelector('script[data-minami-mv]'))return;
+      var s=document.createElement('script');s.type='module';s.dataset.minamiMv='1';
+      s.src='/assets/packages/model_viewer_plus/assets/model-viewer.min.js';
+      document.body.appendChild(s);
+    }
+    window.addEventListener('flutter-first-frame',function(){
+      if('requestIdleCallback' in window)requestIdleCallback(loadModelViewer,{timeout:6000});
+      else setTimeout(loadModelViewer,2500);
+    });
+  })();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script src="flutter_bootstrap.js" async></script></body></html>

@@ -149,6 +149,7 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
         )
         .subscribe((status, error) async {
       if (status != RealtimeSubscribeStatus.subscribed) {
+        _channelSubscribed = false;
         _channelError = error ?? status;
         if (!ready.isCompleted) ready.complete();
         return;

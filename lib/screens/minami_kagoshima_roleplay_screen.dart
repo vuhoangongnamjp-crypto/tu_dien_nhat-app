@@ -394,7 +394,8 @@ class _MinamiKagoshimaRoleplayScreenState
         _keys.contains(LogicalKeyboardKey.keyW)) y -= 1;
     if (_keys.contains(LogicalKeyboardKey.arrowDown) ||
         _keys.contains(LogicalKeyboardKey.keyS)) y += 1;
-    return Vec(x, y);
+    final v = Vec(x, y);
+    return v.length > 1 ? v.normalized : v;
   }
 
   void _ensureTicker() {
@@ -420,7 +421,10 @@ class _MinamiKagoshimaRoleplayScreenState
       game3dSetInput(_input.x, _input.y);
       final st = game3dState();
       if (st != null) {
-        if (st.error.isNotEmpty && mounted) {
+        // Only a real failure (model load / no host / lost WebGL
+        // context) falls back; a slow FPS dip must not bounce the
+        // player back to 2D mid-walk.
+        if (st.error.isNotEmpty && st.error != 'slow' && mounted) {
           setState(() => _threeFailed = true);
         }
         _world.player.position = Vec(
@@ -1373,7 +1377,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           left: 10,
                           top: 86,
                           child: Text(
-                            '2.5D v2027.01.02.5 · Hết lỗi xanh, đi lại 3D',
+                            '2.5D v2027.01.02.6 · Joystick đi thẳng, giữ 3D, giống thật',
                             key: Key('game-version'),
                             style: TextStyle(
                               fontSize: 10,
@@ -1411,7 +1415,16 @@ class _MinamiKagoshimaRoleplayScreenState
                                     icon: Icons.view_in_ar_rounded,
                                     onTap: () {
                                       setState(() {
-                                        _hybrid3dPreview = !_hybrid3dPreview;
+                                        if (_hybrid3dPreview &&
+                                            _threeFailed) {
+                                          // Retry 3D in place.
+                                          game3dDispose();
+                                          _threeFailed = false;
+                                          _ambientFramesLeft = 0;
+                                        } else {
+                                          _hybrid3dPreview =
+                                              !_hybrid3dPreview;
+                                        }
                                         if (_hybrid3dPreview) {
                                           // No ambient NPC repaint loop in 3D.
                                           _ambientFramesLeft = 0;

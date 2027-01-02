@@ -155,6 +155,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   }
 
   Future<void> _continueWithOAuth(OAuthProvider provider) async {
+    final locale = Localizations.localeOf(context);
     final isFacebook = provider == OAuthProvider.facebook;
     if (_googleLoginLoading || _facebookLoginLoading) return;
     if (isFacebook && !minamiFacebookLoginEnabled) {
@@ -759,7 +760,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
       const SizedBox(height: 6),
       Text(minamiUiCopy(locale, 'Tra cứu, nghe phát âm và học qua ngữ cảnh.')),
       const SizedBox(height: 18),
-      _featureCard(icon: Icons.menu_book_rounded, title: minamiUiCopy(locale, 'Từ điển Nhật – Việt'), subtitle: 'Kanji, từ vựng, ngữ pháp và JLPT', color: const Color(0xFF963D43), onTap: _openDictionary),
+      _featureCard(icon: Icons.menu_book_rounded, title: minamiUiCopy(locale, 'Từ điển Nhật – Việt'), subtitle: minamiUiCopy(locale, 'Kanji, từ vựng, ngữ pháp và JLPT'), color: const Color(0xFF963D43), onTap: _openDictionary),
       _featureCard(icon: Icons.language_rounded, title: minamiUiCopy(locale, 'Từ điển Trung – Việt'), subtitle: minamiUiCopy(locale, 'Chữ Hán, Pinyin và nghĩa tiếng Việt'), color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
       _featureCard(icon: Icons.record_voice_over_rounded, title: minamiUiCopy(locale, 'Phiên dịch hai chiều'), subtitle: minamiUiCopy(locale, 'Việt ⇄ Nhật và Việt ⇄ Trung'), color: const Color(0xFF76506C), onTap: () => _open(const MinamiVoiceTranslateScreen())),
     ],

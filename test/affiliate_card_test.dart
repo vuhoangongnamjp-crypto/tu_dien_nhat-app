@@ -22,6 +22,10 @@ void main() {
           'https://px.a8.net/svt/ejp?a8mat=3ZMBUR+8TXHTE+4MTU+5YJRM');
       expect(affiliateSoftBankAir.pixelUrl,
           'https://www12.a8.net/0.gif?a8mat=3ZMBUR+8TXHTE+4MTU+5YJRM');
+      expect(affiliateSoftBankAir.title, 'SoftBank Air (wifi con chó)');
+      expect(affiliateSoftBankAir.description, contains('wifi con chó'));
+      expect(affiliateSoftBankAir.description, contains('cắm điện là dùng ngay'));
+      expect(affiliateSoftBankAir.ctaLabel, 'Xem wifi con chó');
       expect(affiliatePoimitsu.url,
           'https://px.a8.net/svt/ejp?a8mat=4BGO4E+7OUL2Q+5Y1K+5YJRM');
       expect(affiliatePoimitsu.pixelUrl,

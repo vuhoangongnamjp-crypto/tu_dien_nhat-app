@@ -445,11 +445,11 @@ void main() {
         'acceptance: version, player label, audio bar and chips visible',
         (tester) async {
       await pumpGame(tester);
-      expect(find.text('2.5D v2027.01.02.5 · Hết lỗi xanh, đi lại 3D'), findsOneWidget);
+      expect(find.text('2.5D v2027.01.02.6 · Tải nhanh, hết trắng xoá'), findsOneWidget);
       expect(find.byKey(const Key('person-label-Thành viên kiểm thử')), findsOneWidget);
       await tester.tap(find.byKey(const Key('city-dazaifu')));
       await tester.pumpAndSettle();
-      expect(find.text('2.5D v2027.01.02.5 · Hết lỗi xanh, đi lại 3D'), findsOneWidget);
+      expect(find.text('2.5D v2027.01.02.6 · Tải nhanh, hết trắng xoá'), findsOneWidget);
       await tester.ensureVisible(find.textContaining('Mei · Miko'));
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Mei · Miko'));

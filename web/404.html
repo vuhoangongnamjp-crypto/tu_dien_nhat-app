@@ -103,7 +103,7 @@
         if(real)return real.mount(city,url,u,v);
         pending=[city,url,u,v];
         if(loading)return;loading=true;
-        import('/minami_game3d.js').then(function(){
+        import('/minami_game3d.js?v=20270102-6').then(function(){
           // The module replaces window.MinamiGame3D with the real runtime.
           real=window.MinamiGame3D;
           if(pending){var a=pending;pending=null;real.mount(a[0],a[1],a[2],a[3]);}
@@ -119,9 +119,11 @@
       s.src='/assets/packages/model_viewer_plus/assets/model-viewer.min.js';
       document.body.appendChild(s);
     }
+    try{if(/[?&]tab=1(&|$)/.test(location.search)){var l=document.createElement('link');l.rel='preconnect';l.href='https://cdn.jsdelivr.net';l.crossOrigin='anonymous';document.head.appendChild(l);}}catch(_){}
     window.addEventListener('flutter-first-frame',function(){
       if('requestIdleCallback' in window)requestIdleCallback(loadModelViewer,{timeout:6000});
       else setTimeout(loadModelViewer,2500);
+      try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/minami_sw.js?v=20270102-6').catch(function(){});}catch(_){}
     });
   })();
 </script>

@@ -249,6 +249,11 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
       'video': false,
     });
     _localAudioStream = stream;
+    if (!kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.android ||
+            defaultTargetPlatform == TargetPlatform.iOS)) {
+      await Helper.setSpeakerphoneOn(true);
+    }
     _voiceEnabled = true;
     _voiceMuted = false;
     for (final track in stream.getAudioTracks()) {
@@ -297,6 +302,13 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
       try {
         await peer.close();
         await peer.dispose();
+      } catch (_) {}
+    }
+    if (!kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.android ||
+            defaultTargetPlatform == TargetPlatform.iOS)) {
+      try {
+        await Helper.setSpeakerphoneOn(false);
       } catch (_) {}
     }
     final channel = _channel;

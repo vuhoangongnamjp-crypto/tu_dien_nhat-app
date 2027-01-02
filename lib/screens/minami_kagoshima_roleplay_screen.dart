@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/services.dart'
     show
@@ -17,9 +18,10 @@ import 'package:flutter/services.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, User;
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, User, FileOptions;
 
 import '../features/kagoshima_roleplay/game_sfx.dart';
+import '../features/kagoshima_roleplay/minami_rpg_multiplayer.dart';
 import '../social/japanese_social_hub.dart' show SocialAuthDialog;
 import '../social/supabase_social_service.dart';
 import '../features/kagoshima_roleplay/hybrid_kagoshima_3d_preview.dart';
@@ -41,6 +43,7 @@ class MinamiKagoshimaRoleplayScreen extends StatefulWidget {
     this.facebookWebview,
     @visibleForTesting this.testAuthenticated = false,
     @visibleForTesting this.testUnauthenticated = false,
+    @visibleForTesting this.testCharacterSetup = false,
   });
 
   /// False forces the microphone-unavailable guidance (used in tests).
@@ -58,6 +61,9 @@ class MinamiKagoshimaRoleplayScreen extends StatefulWidget {
   @visibleForTesting
   final bool testUnauthenticated;
 
+  @visibleForTesting
+  final bool testCharacterSetup;
+
   @override
   State<MinamiKagoshimaRoleplayScreen> createState() =>
       _MinamiKagoshimaRoleplayScreenState();
@@ -73,6 +79,14 @@ class _MinamiKagoshimaRoleplayScreenState
   bool _authReady = false;
   User? _gameUser;
   String? _gameUserName;
+  String? _gameCharacterGender;
+  String? _gameAvatarUrl;
+  Uint8List? _selectedAvatarBytes;
+  String? _selectedAvatarName;
+  bool _savingCharacterSetup = false;
+  MinamiRpgMultiplayerService? _rpgMultiplayer;
+  Duration _lastRpgBroadcast = Duration.zero;
+  String? _lastShownRpgGreeting;
 
   Future<void> _initializeGameAccess() async {
     final auth = SupabaseSocialService.instance;
@@ -91,6 +105,8 @@ class _MinamiKagoshimaRoleplayScreenState
   Future<void> _setGameUser(User? user) async {
     String? displayName;
     if (user != null) {
+      _gameCharacterGender = null;
+      _gameAvatarUrl = null;
       final metadata = user.userMetadata ?? const <String, dynamic>{};
       for (final key in ['full_name', 'name', 'display_name', 'preferred_username']) {
         final value = metadata[key]?.toString().trim();
@@ -99,24 +115,30 @@ class _MinamiKagoshimaRoleplayScreenState
           break;
         }
       }
-      if (displayName == null) {
-        try {
-          final profile = await SupabaseSocialService.instance.client!
-              .from('profiles')
-              .select('display_name')
-              .eq('id', user.id)
-              .maybeSingle();
-          final value = profile?['display_name']?.toString().trim();
-          if (value != null && value.isNotEmpty) displayName = value;
-        } catch (_) {
-          // OAuth-only accounts may not have a profiles row yet.
+      try {
+        final profile = await SupabaseSocialService.instance.client!
+            .from('profiles')
+            .select('display_name, game_character_gender, avatar_url')
+            .eq('id', user.id)
+            .maybeSingle();
+        final value = profile?['display_name']?.toString().trim();
+        if (displayName == null && value != null && value.isNotEmpty) {
+          displayName = value;
         }
+        _gameCharacterGender = profile?['game_character_gender']?.toString();
+        _gameAvatarUrl = profile?['avatar_url']?.toString();
+      } catch (_) {
+        // OAuth-only accounts may not have a profiles row yet.
       }
       displayName ??= user.email?.split('@').first;
       displayName ??= 'Thành viên MINAMI';
     }
     if (!mounted) return;
     if (user == null) {
+      _gameCharacterGender = null;
+      _gameAvatarUrl = null;
+      _selectedAvatarBytes = null;
+      _selectedAvatarName = null;
       _joyInput = const Vec(0, 0);
       _keys.clear();
       _stopAllAudio();
@@ -127,13 +149,299 @@ class _MinamiKagoshimaRoleplayScreenState
       _gameUserName = displayName;
       _authReady = true;
     });
+    if (user == null) {
+      final service = _rpgMultiplayer;
+      _rpgMultiplayer = null;
+      if (service != null) {
+        service.removeListener(_onRpgPlayersChanged);
+        service.dispose();
+      }
+    } else if (_gameCharacterGender != null) {
+      unawaited(_connectRpgMultiplayer());
+    }
   }
 
-  Future<void> _openGameLogin({bool signUp = false}) async {
+  Future<void> _connectRpgMultiplayer() async {
+    final user = _gameUser;
+    final gender = _gameCharacterGender;
+    if (user == null || gender == null) return;
+    final client = SupabaseSocialService.instance.client;
+    if (client == null) return;
+    final service = _rpgMultiplayer ??= MinamiRpgMultiplayerService(
+      client: client,
+      user: user,
+    );
+    service.removeListener(_onRpgPlayersChanged);
+    service.addListener(_onRpgPlayersChanged);
+    await service.joinScene(
+      sceneId: _world.scene.id,
+      displayName: _gameUserName ?? 'Thành viên MINAMI',
+      gender: gender,
+      avatarUrl: _gameAvatarUrl,
+      x: _world.player.position.x,
+      y: _world.player.position.y,
+    );
+    await service.sendPosition(
+      x: _world.player.position.x,
+      y: _world.player.position.y,
+    );
+  }
+
+  void _onRpgPlayersChanged() {
+    if (!mounted) return;
+    setState(() {});
+    final greeting = _rpgMultiplayer?.latestGreeting;
+    if (greeting != null && greeting != _lastShownRpgGreeting) {
+      _lastShownRpgGreeting = greeting;
+      _showGameMessage('$greeting gửi lời chào đến bạn!');
+    }
+  }
+
+  Future<void> _pickGameAvatar() async {
+    try {
+      final file = await FilePicker.pickFile(type: FileType.image);
+      if (file == null) return;
+      final fileSize = file.lengthSync() ?? await file.length();
+      if (fileSize != null && fileSize > 5 * 1024 * 1024) {
+        _showGameMessage('Ảnh đại diện tối đa 5 MB nhé.');
+        return;
+      }
+      final bytes = await file.readAsBytes();
+      if (bytes.isEmpty) {
+        _showGameMessage('Không đọc được ảnh. Bạn có thể thử ảnh JPG hoặc PNG khác.');
+        return;
+      }
+      if (bytes.length > 5 * 1024 * 1024) {
+        _showGameMessage('Ảnh đại diện tối đa 5 MB nhé.');
+        return;
+      }
+      setState(() {
+        _selectedAvatarBytes = bytes;
+        _selectedAvatarName = file.name;
+      });
+    } catch (_) {
+      _showGameMessage('Chưa thể chọn ảnh trên thiết bị này. Bạn vẫn có thể dùng nhân vật mẫu.');
+    }
+  }
+
+  void _showGameMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  Future<void> _saveCharacterSetup() async {
+    final user = _gameUser;
+    final gender = _gameCharacterGender;
+    if (user == null || gender == null || _savingCharacterSetup) return;
+    setState(() => _savingCharacterSetup = true);
+    try {
+      var avatarUrl = _gameAvatarUrl;
+      final bytes = _selectedAvatarBytes;
+      if (bytes != null) {
+        final name = (_selectedAvatarName ?? 'avatar.jpg').toLowerCase();
+        final extension = name.endsWith('.png')
+            ? 'png'
+            : (name.endsWith('.webp')
+                ? 'webp'
+                : (name.endsWith('.heic') ? 'heic' : 'jpg'));
+        final mime = extension == 'png'
+            ? 'image/png'
+            : (extension == 'webp'
+                ? 'image/webp'
+                : (extension == 'heic' ? 'image/heic' : 'image/jpeg'));
+        final path =
+            '${user.id}/game-avatar-${DateTime.now().millisecondsSinceEpoch}.$extension';
+        final storage = SupabaseSocialService.instance.client!.storage
+            .from('community-media');
+        await storage.uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(contentType: mime, upsert: false),
+        );
+        avatarUrl = storage.getPublicUrl(path);
+      }
+      await SupabaseSocialService.instance.client!.from('profiles').upsert({
+        'id': user.id,
+        'display_name': _gameUserName,
+        'game_character_gender': gender,
+        'avatar_url': avatarUrl,
+      }, onConflict: 'id');
+      if (!mounted) return;
+      setState(() {
+        _gameAvatarUrl = avatarUrl;
+        _selectedAvatarBytes = null;
+        _selectedAvatarName = null;
+      });
+      await _connectRpgMultiplayer();
+      _showGameMessage(
+        avatarUrl == null
+            ? 'Đã lưu nhân vật mẫu. Bạn có thể thêm ảnh đại diện bất cứ lúc nào.'
+            : 'Đã lưu nhân vật và ảnh đại diện MINAMI RPG.',
+      );
+    } catch (error) {
+      _showGameMessage('Chưa lưu được nhân vật: $error');
+    } finally {
+      if (mounted) setState(() => _savingCharacterSetup = false);
+    }
+  }
+
+  Widget _characterSetup() {
+    final hasPhoto = _selectedAvatarBytes != null || _gameAvatarUrl != null;
+    ImageProvider? avatarImage;
+    if (_selectedAvatarBytes != null) {
+      avatarImage = MemoryImage(_selectedAvatarBytes!);
+    } else if (_gameAvatarUrl != null && _gameAvatarUrl!.isNotEmpty) {
+      avatarImage = NetworkImage(_gameAvatarUrl!);
+    }
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(22),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.person_pin_circle_rounded,
+                      size: 48, color: Color(0xFF963D43)),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Tạo nhân vật MINAMI RPG',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Chào ${_gameUserName ?? 'bạn'}! Chọn nhân vật nam hoặc nữ trước khi vào thế giới 3D.',
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _characterChoice(
+                          gender: 'male',
+                          title: 'Nam',
+                          icon: Icons.man_rounded,
+                          description: 'Nhân vật nam',
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _characterChoice(
+                          gender: 'female',
+                          title: 'Nữ',
+                          icon: Icons.woman_rounded,
+                          description: 'Nhân vật nữ',
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                  CircleAvatar(
+                    radius: 42,
+                    backgroundColor: const Color(0xFFE9E3DB),
+                    backgroundImage: avatarImage,
+                    child: avatarImage == null
+                        ? const Icon(Icons.add_a_photo_outlined,
+                            size: 30, color: Color(0xFF765F52))
+                        : null,
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Ảnh đại diện (không bắt buộc)',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Bạn có thể tải ảnh để cá nhân hoá hồ sơ; ảnh sẽ hiển thị với người chơi khác. Không tải ảnh vẫn chơi bình thường bằng nhân vật mẫu đã chọn.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, height: 1.4),
+                  ),
+                  TextButton.icon(
+                    onPressed: _savingCharacterSetup ? null : _pickGameAvatar,
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: Text(hasPhoto ? 'Đổi ảnh đại diện' : 'Chọn ảnh từ thiết bị'),
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: _gameCharacterGender == null ||
+                              _savingCharacterSetup
+                          ? null
+                          : _saveCharacterSetup,
+                      icon: _savingCharacterSetup
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.play_arrow_rounded),
+                      label: Text(
+                        _savingCharacterSetup
+                            ? 'Đang lưu…'
+                            : 'Vào thế giới 3D',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _characterChoice({
+    required String gender,
+    required String title,
+    required IconData icon,
+    required String description,
+  }) {
+    final selected = _gameCharacterGender == gender;
+    return InkWell(
+      key: Key('rpg-character-$gender'),
+      borderRadius: BorderRadius.circular(16),
+      onTap: _savingCharacterSetup
+          ? null
+          : () => setState(() => _gameCharacterGender = gender),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+        decoration: BoxDecoration(
+          color: selected
+              ? const Color(0xFFF7E8E6)
+              : const Color(0xFFF5F3EF),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: selected
+                ? const Color(0xFF963D43)
+                : const Color(0xFFD8D2CA),
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, size: 42, color: const Color(0xFF765F52)),
+            const SizedBox(height: 6),
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+            Text(description, style: const TextStyle(fontSize: 11)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openGameLogin() async {
     await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => SocialAuthDialog(startWithSignUp: signUp),
+      builder: (_) => const SocialAuthDialog(googleOnly: true),
     );
     await _setGameUser(SupabaseSocialService.instance.currentUser);
   }
@@ -175,19 +483,17 @@ class _MinamiKagoshimaRoleplayScreenState
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton.icon(
-                      onPressed: !_authReady ? null : () => _openGameLogin(),
-                      icon: const Icon(Icons.login_rounded),
-                      label: const Text('Đăng nhập để vào game'),
+                      onPressed: !_authReady ? null : _openGameLogin,
+                      icon: const Icon(Icons.g_mobiledata, size: 28),
+                      label: const Text('Đăng nhập / đăng ký bằng Google'),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton.icon(
-                      onPressed: !_authReady ? null : () => _openGameLogin(signUp: true),
-                      icon: const Icon(Icons.person_add_alt_1_rounded),
-                      label: const Text('Tạo tài khoản thành viên'),
-                    ),
+                  const Text(
+                    'Lần đầu dùng Google sẽ tự tạo tài khoản thành viên MINAMI. '
+                    'Bạn không cần đăng ký email và mật khẩu riêng.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, height: 1.4),
                   ),
                   const SizedBox(height: 8),
                   TextButton(
@@ -349,6 +655,7 @@ class _MinamiKagoshimaRoleplayScreenState
           ? dazaifuDoorSpawn('dz-gate')
           : streetDoorSpawn('tenmonkan'),
     );
+    unawaited(_connectRpgMultiplayer());
   }
 
   Ticker? _ticker;
@@ -387,7 +694,19 @@ class _MinamiKagoshimaRoleplayScreenState
     if (_ambientFramesLeft > 0) _ambientFramesLeft--;
     final before = _world.player.position;
     final door = _world.update(dt, _input);
-    if (door != null) _ambientFramesLeft = 900;
+    if (_rpgMultiplayer != null &&
+        _world.player.moving &&
+        elapsed - _lastRpgBroadcast >= const Duration(milliseconds: 140)) {
+      _lastRpgBroadcast = elapsed;
+      unawaited(_rpgMultiplayer!.sendPosition(
+        x: _world.player.position.x,
+        y: _world.player.position.y,
+      ));
+    }
+    if (door != null) {
+      _ambientFramesLeft = 900;
+      unawaited(_connectRpgMultiplayer());
+    }
     if (door != null) {
       // Combini-style ting-tong whenever a door is crossed.
       playGameSfx(GameSfx.doorChime);
@@ -416,9 +735,11 @@ class _MinamiKagoshimaRoleplayScreenState
     super.initState();
     minamiHideSectionNavigation.value = true;
     _loadProgress();
-    if (widget.testAuthenticated || widget.testUnauthenticated) {
+    if (widget.testAuthenticated || widget.testUnauthenticated || widget.testCharacterSetup) {
       _authReady = true;
-      if (widget.testAuthenticated) _gameUserName = 'Thành viên kiểm thử';
+      if (widget.testAuthenticated || widget.testCharacterSetup) {
+        _gameUserName = 'Thành viên kiểm thử';
+      }
     } else {
       _initializeGameAccess();
     }
@@ -433,6 +754,11 @@ class _MinamiKagoshimaRoleplayScreenState
     _hintTimer?.cancel();
     _micRestartTimer?.cancel();
     _gameAuthSubscription?.cancel();
+    final multiplayer = _rpgMultiplayer;
+    if (multiplayer != null) {
+      multiplayer.removeListener(_onRpgPlayersChanged);
+      multiplayer.dispose();
+    }
     _ticker?.dispose();
     // FocusNode is left to GC: disposing while the Focus widget is still
     // finalizing throws in this Flutter version.
@@ -485,6 +811,7 @@ class _MinamiKagoshimaRoleplayScreenState
       _hintUsedThisStep = false;
     });
     _lastSpokenJa = character.steps.first.npcJa;
+    unawaited(_connectRpgMultiplayer());
     _armHintTimer();
   }
 
@@ -876,7 +1203,7 @@ class _MinamiKagoshimaRoleplayScreenState
           const SizedBox(width: 10),
         ],
       ),
-      body: (!widget.testAuthenticated && (!_authReady || _gameUser == null)) ? _memberGate() : ListView(
+      body: widget.testCharacterSetup ? _characterSetup() : (!widget.testAuthenticated && (!_authReady || _gameUser == null)) ? _memberGate() : (!widget.testAuthenticated && _gameCharacterGender == null) ? _characterSetup() : ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
           // Compact horizontal city selector (never stacks vertically).
@@ -939,6 +1266,219 @@ class _MinamiKagoshimaRoleplayScreenState
         ],
       ),
     );
+  }
+
+  Widget _voiceControls() {
+    final voice = _rpgMultiplayer;
+    if (voice == null || !voice.voiceEnabled) {
+      return Tooltip(
+        message: 'Khi bật, micro truyền giọng nói tới người chơi bật voice ở gần bạn.',
+        child: FilledButton.icon(
+        key: const Key('rpg-voice-join'),
+        onPressed: () async {
+          try {
+            await _connectRpgMultiplayer();
+            await _rpgMultiplayer?.enableVoice();
+          } catch (_) {
+            _showGameMessage(
+              'Chưa bật được micro. Hãy kiểm tra quyền micro và thử lại.',
+            );
+          }
+        },
+        icon: const Icon(Icons.mic_rounded, size: 18),
+        label: const Text('Bật voice'),
+        style: FilledButton.styleFrom(
+          backgroundColor: const Color(0xFF963D43),
+          foregroundColor: Colors.white,
+          visualDensity: VisualDensity.compact,
+        ),
+      ),
+      );
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: Colors.white54),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Voice ${voice.voicePeerCount}',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            IconButton(
+              key: const Key('rpg-voice-mute'),
+              tooltip: voice.voiceMuted ? 'Bật micro' : 'Tắt micro',
+              visualDensity: VisualDensity.compact,
+              color: Colors.white,
+              icon: Icon(
+                voice.voiceMuted ? Icons.mic_off_rounded : Icons.mic_rounded,
+                size: 19,
+              ),
+              onPressed: () => voice.muteVoice(!voice.voiceMuted),
+            ),
+            IconButton(
+              key: const Key('rpg-voice-leave'),
+              tooltip: 'Rời voice',
+              visualDensity: VisualDensity.compact,
+              color: Colors.white,
+              icon: const Icon(Icons.call_end_rounded, size: 19),
+              onPressed: voice.leaveVoice,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _nearbyPlayersPanel() {
+    final players = _rpgMultiplayer?.players ?? const <RpgRemotePlayer>[];
+    if (players.isEmpty) return const SizedBox.shrink();
+    final visiblePlayers = players.take(4);
+    return Container(
+      width: 148,
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.68),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.white24),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Cùng khu vực · ${players.length}',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 4),
+          for (final player in visiblePlayers)
+            InkWell(
+              onTap: () {
+                unawaited(_rpgMultiplayer?.sendGreeting(
+                  toUserId: player.userId,
+                ));
+                _showGameMessage('Bạn đã gửi lời chào đến ${player.displayName}.');
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 12,
+                      backgroundImage: player.avatarUrl != null &&
+                              player.avatarUrl!.isNotEmpty
+                          ? NetworkImage(player.avatarUrl!)
+                          : null,
+                      child: player.avatarUrl == null ||
+                              player.avatarUrl!.isEmpty
+                          ? const Icon(Icons.person, size: 14)
+                          : null,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        player.displayName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                        ),
+                      ),
+                    ),
+                    if (player.voiceEnabled)
+                      const Icon(
+                        Icons.mic,
+                        color: Colors.lightGreenAccent,
+                        size: 13,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _remotePlayerMarker(RpgRemotePlayer player) {
+    final avatarUrl = player.avatarUrl;
+    return GestureDetector(
+      key: Key('remote-player-${player.userId}'),
+      onTap: () {
+        _showGameMessage('Bạn đã gửi lời chào đến ${player.displayName}.');
+        unawaited(_rpgMultiplayer?.sendGreeting(toUserId: player.userId));
+      },
+      child: SizedBox(
+        width: 84,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 20,
+              backgroundColor: const Color(0xFFE9E3DB),
+              backgroundImage: avatarUrl != null && avatarUrl.isNotEmpty
+                  ? NetworkImage(avatarUrl)
+                  : null,
+              child: avatarUrl == null || avatarUrl.isEmpty
+                  ? Icon(
+                      player.gender == 'female' ? Icons.woman_rounded : Icons.man_rounded,
+                      color: const Color(0xFF765F52),
+                    )
+                  : null,
+            ),
+            const SizedBox(height: 2),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.68),
+                borderRadius: BorderRadius.circular(99),
+              ),
+              child: Text(
+                player.displayName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 9,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Reuse one lightweight NPC painter and vary only its shirt palette.
+  /// This keeps NPC variety cheap and avoids a separate model per character.
+  Color _npcShirtColor(String characterId) {
+    const palette = <Color>[
+      Color(0xFF1E7A5A),
+      Color(0xFF315C83),
+      Color(0xFFB56A45),
+      Color(0xFF78629B),
+      Color(0xFFB28A36),
+      Color(0xFF547A83),
+    ];
+    final index = _allCharacters.indexWhere(
+      (character) => character.locationId == characterId,
+    );
+    return palette[index < 0 ? 0 : index % palette.length];
   }
 
   Widget _streetScene() {
@@ -1026,7 +1566,10 @@ class _MinamiKagoshimaRoleplayScreenState
                                         : _personFigure(
                                             face: '',
                                             label: _gameUserName ?? 'Bạn',
-                                            shirt: const Color(0xFFE8E2D8),
+                                            gender: _gameCharacterGender,
+                                            shirt: _gameCharacterGender == 'female'
+                                                ? const Color(0xFFC9D7C2)
+                                                : const Color(0xFFE8E2D8),
                                             walkPhase: _world.player.walkPhase,
                                             moving: _world.player.moving,
                                             facing: _world.player.facing,
@@ -1049,7 +1592,10 @@ class _MinamiKagoshimaRoleplayScreenState
                                         : _personFigure(
                                             face: '',
                                             label: _gameUserName ?? 'Bạn',
-                                            shirt: const Color(0xFFE8E2D8),
+                                            gender: _gameCharacterGender,
+                                            shirt: _gameCharacterGender == 'female'
+                                                ? const Color(0xFFC9D7C2)
+                                                : const Color(0xFFE8E2D8),
                                             walkPhase: _world.player.walkPhase,
                                             moving: _world.player.moving,
                                             facing: _world.player.facing,
@@ -1174,7 +1720,7 @@ class _MinamiKagoshimaRoleplayScreenState
                                         (c) => c.locationId == n.characterId,
                                       )
                                       .name,
-                                  shirt: const Color(0xFF1E7A5A),
+                                  shirt: _npcShirtColor(n.characterId),
                                   walkPhase: anim.walkPhase,
                                   moving: anim.gesture == NpcGesture.stroll,
                                   facing: anim.headTurn >= 0 ? 1 : -1,
@@ -1235,7 +1781,10 @@ class _MinamiKagoshimaRoleplayScreenState
                                 return _personFigure(
                                   face: '',
                                   label: _gameUserName ?? 'Bạn',
-                                  shirt: const Color(0xFFE8E2D8),
+                                  gender: _gameCharacterGender,
+                                  shirt: _gameCharacterGender == 'female'
+                                      ? const Color(0xFFC9D7C2)
+                                      : const Color(0xFFE8E2D8),
                                   walkPhase: _world.player.walkPhase,
                                   moving: _world.player.moving,
                                   facing: _world.player.facing,
@@ -1263,6 +1812,21 @@ class _MinamiKagoshimaRoleplayScreenState
                                 );
                               },
                             ),
+                          ),
+                        if (!_hybrid3dPreview && !_firstPerson)
+                          for (final remote in _rpgMultiplayer?.players ??
+                              const <RpgRemotePlayer>[])
+                            if (remote.sceneId == scene.id)
+                              Positioned(
+                                left: toScreen(Vec(remote.x, remote.y)).dx - 42,
+                                top: toScreen(Vec(remote.x, remote.y)).dy - 72,
+                                child: _remotePlayerMarker(remote),
+                              ),
+                        if (_hybrid3dPreview)
+                          Positioned(
+                            left: 10,
+                            top: 10,
+                            child: _nearbyPlayersPanel(),
                           ),
                         if (!_hybrid3dPreview)
                           Positioned(left: 10, top: 10, child: _minimap(scene)),
@@ -1317,6 +1881,12 @@ class _MinamiKagoshimaRoleplayScreenState
                             ],
                           ),
                         ),
+                        if (_active == null)
+                          Positioned(
+                            right: 10,
+                            bottom: 10,
+                            child: _voiceControls(),
+                          ),
                         if (_active == null)
                           Positioned(left: 6, bottom: 6, child: _joystick()),
                         if (!_hybrid3dPreview)
@@ -1697,6 +2267,7 @@ class _MinamiKagoshimaRoleplayScreenState
     required double walkPhase,
     required bool moving,
     required int facing,
+    String? gender,
     bool backView = false,
     double sizeScale = 1,
     double headTurn = 0,
@@ -1716,6 +2287,7 @@ class _MinamiKagoshimaRoleplayScreenState
       child: CustomPaint(
         painter: _PersonPainter(
           shirt: shirt,
+          femaleStyle: gender == 'female',
           walkPhase: walkPhase,
           moving: moving,
           facing: facing,
@@ -2587,8 +3159,10 @@ class _PersonPainter extends CustomPainter {
     this.shadowOffsetX = 12,
     this.shadowLength = 46,
     this.shadowAlpha = 0.3,
+    this.femaleStyle = false,
   });
   final Color shirt;
+  final bool femaleStyle;
   final double walkPhase;
   final bool moving;
   final int facing;
@@ -2774,6 +3348,22 @@ class _PersonPainter extends CustomPainter {
         4 * u,
         Paint()..color = const Color(0xFFF0C8A0),
       );
+      // A slightly longer silhouette distinguishes the female preset
+      // without adding heavier geometry or changing movement physics.
+      if (femaleStyle) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTRB(
+              headC.dx - 16 * u,
+              headC.dy + 2 * u,
+              headC.dx + 16 * u,
+              headC.dy + 29 * u,
+            ),
+            Radius.circular(9 * u),
+          ),
+          Paint()..color = const Color(0xFF2B211C),
+        );
+      }
       // Hair mass with highlight strands
       canvas.drawOval(
         Rect.fromCenter(center: headC, width: 40 * u, height: 42 * u),
@@ -2798,6 +3388,7 @@ class _PersonPainter extends CustomPainter {
       old.walkPhase != walkPhase ||
       old.moving != moving ||
       old.shirt != shirt ||
+      old.femaleStyle != femaleStyle ||
       old.backView != backView ||
       old.headTurn != headTurn ||
       old.bowDepth != bowDepth ||

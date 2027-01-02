@@ -19,8 +19,15 @@ import '../widgets/minami_logo_mark.dart';
 
 class SocialAuthDialog extends StatefulWidget {
   final bool startWithSignUp;
+  /// When true, show only the real Supabase Google OAuth flow (used by RPG).
+  /// Other MINAMI account entry points retain their existing login methods.
+  final bool googleOnly;
 
-  const SocialAuthDialog({super.key, this.startWithSignUp = false});
+  const SocialAuthDialog({
+    super.key,
+    this.startWithSignUp = false,
+    this.googleOnly = false,
+  });
 
   @override
   State<SocialAuthDialog> createState() => _SocialAuthDialogState();
@@ -111,9 +118,79 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
     }
   }
 
+  Widget _buildGoogleOnlyDialog(User? user) {
+    return AlertDialog(
+      title: const Text('Đăng nhập MINAMI RPG'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Dùng tài khoản Google để đăng nhập hoặc tạo tài khoản thành viên mới. '
+            'Bạn không cần tạo mật khẩu email riêng.',
+          ),
+          if (isMinamiSocialInAppBrowser) ...[
+            const SizedBox(height: 12),
+            const Text(
+              'Bạn đang mở MINAMI trong trình duyệt nhúng Facebook/Instagram. '
+              'Google không hỗ trợ đăng nhập ở đây. Hãy nhấn dấu ⋯ và chọn '
+              '“Mở trong Safari” hoặc “Mở trong Chrome”, rồi đăng nhập lại.',
+              style: TextStyle(color: Colors.deepOrange),
+            ),
+          ],
+          if (user != null) ...[
+            const SizedBox(height: 12),
+            Text('Đã đăng nhập: ${user.email ?? user.id}'),
+          ],
+          if (_error != null) ...[
+            const SizedBox(height: 12),
+            Text(
+              _error!,
+              style: const TextStyle(color: Colors.red, fontSize: 12),
+            ),
+          ],
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: _loading || user != null || isMinamiSocialInAppBrowser
+                ? null
+                : () => _oauth(OAuthProvider.google),
+            icon: const Icon(Icons.g_mobiledata, size: 26),
+            label: Text(
+              _loading
+                  ? 'Đang kết nối Google…'
+                  : (isMinamiSocialInAppBrowser
+                      ? 'Mở bằng Safari/Chrome để đăng nhập'
+                      : 'Tiếp tục với Google'),
+            ),
+          ),
+          if (user != null) ...[
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: _loading
+                  ? null
+                  : () async {
+                      await SupabaseSocialService.instance.signOut();
+                      if (mounted) setState(() {});
+                    },
+              icon: const Icon(Icons.logout),
+              label: const Text('Đăng xuất tài khoản này'),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(false),
+          child: const Text('Đóng'),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final user = SupabaseSocialService.instance.currentUser;
+    if (widget.googleOnly) return _buildGoogleOnlyDialog(user);
 
     return AlertDialog(
       title: Text(

@@ -24,8 +24,10 @@ class HybridKagoshima3DPreview extends StatelessWidget {
   /// Flutter asset key used by the mobile asset bundle.
   static const assetPath = 'assets/models/kagoshima_chuo_hybrid.gltf';
 
-  /// URL emitted by Flutter Web for [assetPath].
-  static const webAssetUrl = 'assets/$assetPath';
+  /// Absolute URL emitted by Flutter Web for [assetPath]. Absolute (not
+  /// route-relative) plus a cache-busting query so a stale/negative CDN
+  /// cache or a deep-link route can never leave the viewer blank white.
+  static const webAssetUrl = '/assets/$assetPath?v=20270102-2';
 
   static String get modelSrc => kIsWeb ? webAssetUrl : assetPath;
 
@@ -45,6 +47,7 @@ class HybridKagoshima3DPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _Hybrid3DPreview(
         modelKey: const Key('kagoshima-hybrid-3d-model'),
+        viewerId: 'minami-kagoshima-3d',
         src: modelSrc,
         alt: 'Kagoshima-Chuo Station and AMU Plaza 3D pilot scene',
         banner:
@@ -70,7 +73,7 @@ class HybridDazaifu3DPreview extends StatelessWidget {
   final Widget? playerOverlay;
 
   static const assetPath = 'assets/models/dazaifu_hybrid.gltf';
-  static const webAssetUrl = 'assets/$assetPath';
+  static const webAssetUrl = '/assets/$assetPath?v=20270102-2';
   static String get modelSrc => kIsWeb ? webAssetUrl : assetPath;
 
   /// West (university) to east (Tenmangu hall) camera travel.
@@ -85,6 +88,7 @@ class HybridDazaifu3DPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _Hybrid3DPreview(
         modelKey: const Key('dazaifu-hybrid-3d-model'),
+        viewerId: 'minami-dazaifu-3d',
         src: modelSrc,
         alt: 'Dazaifu university and Tenmangu shrine 3D hybrid scene',
         banner:
@@ -97,6 +101,7 @@ class HybridDazaifu3DPreview extends StatelessWidget {
 class _Hybrid3DPreview extends StatelessWidget {
   const _Hybrid3DPreview({
     required this.modelKey,
+    required this.viewerId,
     required this.src,
     required this.alt,
     required this.banner,
@@ -104,6 +109,7 @@ class _Hybrid3DPreview extends StatelessWidget {
     required this.playerOverlay,
   });
   final Key modelKey;
+  final String viewerId;
   final String src;
   final String alt;
   final String banner;
@@ -118,7 +124,7 @@ class _Hybrid3DPreview extends StatelessWidget {
         ModelViewer(
           key: modelKey,
           src: src,
-          backgroundColor: const Color(0xFFDCECF5),
+          backgroundColor: const Color(0xFFA9CFE8),
           loading: Loading.eager,
           alt: alt,
           ar: false,
@@ -135,10 +141,33 @@ class _Hybrid3DPreview extends StatelessWidget {
           fieldOfView: '32deg',
           minFieldOfView: '24deg',
           maxFieldOfView: '42deg',
-          environmentImage: 'neutral',
           exposure: 1.12,
           shadowIntensity: 0.85,
           shadowSoftness: 0.8,
+          id: viewerId,
+          // Never a blank white screen while the ~1 MB model downloads
+          // (or if WebGL/the network fails): a poster with a loading
+          // message stays up until the scene actually reveals.
+          innerModelViewerHtml:
+              '<div slot="poster" class="minami-3d-poster">'
+              '<div class="minami-3d-poster-title">MINAMI 3D</div>'
+              '<div class="minami-3d-poster-text">Đang tải cảnh 3D… Nếu lâu quá, tắt/bật lại nút 3D nhé.</div>'
+              '</div>'
+              '<div slot="progress-bar" class="minami-3d-progress">'
+              '<div class="minami-3d-progress-bar"></div></div>',
+          relatedCss: '#$viewerId{touch-action:none}'
+              '.minami-3d-poster{position:absolute;inset:0;'
+              'display:flex;flex-direction:column;align-items:center;'
+              'justify-content:center;gap:8px;'
+              'background:linear-gradient(180deg,#a9cfe8,#e8f3e4);'
+              'color:#7a2e35;font-family:sans-serif;text-align:center}'
+              '.minami-3d-poster-title{font-size:28px;font-weight:800}'
+              '.minami-3d-poster-text{font-size:15px;font-weight:600}'
+              '.minami-3d-progress{position:absolute;left:0;right:0;'
+              'bottom:0;height:6px;background:rgba(255,255,255,.45)}'
+              '.minami-3d-progress-bar{height:100%;width:40%;'
+              'background:#c22e24;animation:minami3dslide 1.2s infinite alternate}'
+              '@keyframes minami3dslide{from{margin-left:0}to{margin-left:60%}}',
         ),
         if (playerOverlay != null)
           Positioned(

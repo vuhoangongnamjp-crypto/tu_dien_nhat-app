@@ -1271,7 +1271,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           left: 10,
                           top: 86,
                           child: Text(
-                            '2.5D v2027.01.02.1 · Dazaifu 3D',
+                            '2.5D v2027.01.02.2 · Dazaifu 3D',
                             key: Key('game-version'),
                             style: TextStyle(
                               fontSize: 10,

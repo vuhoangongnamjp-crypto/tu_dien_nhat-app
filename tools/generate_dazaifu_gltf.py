@@ -19,22 +19,22 @@ OUT = ROOT / "assets/models/dazaifu_hybrid.gltf"
 
 def textures():
     t = {}
-    def photo(name, asset, size, q=70):
+    def photo(name, asset, size, q=58):
         im = load_b64(asset)
         t[name] = jpeg(im.resize(size), q)
-    photo("road", "dazaifu_road", (768, 432))
-    photo("university", "dazaifu_university", (640, 400))
-    photo("gate", "dazaifu_gate", (640, 400))
-    photo("stairs", "dazaifu_stairs", (640, 400))
-    photo("torii_photo", "dazaifu_tenmangu_torii", (640, 400))
-    photo("bridge_photo", "dazaifu_tenmangu_bridge", (640, 400))
-    photo("hall_photo", "dazaifu_tenmangu_hall", (768, 432))
-    photo("pond_photo", "dazaifu_tenmangu_pond", (640, 400))
-    photo("temizuya_photo", "dazaifu_tenmangu_temizuya", (640, 400))
-    photo("umegae_photo", "dazaifu_umegae", (640, 400))
-    t["uni_sign"] = jpeg(sign_texture("日本経済大学", "NIHON KEIZAI UNIVERSITY", (245,247,248), (31,55,78), (768,144), (200,40,50)), 82)
-    t["tenmangu_sign"] = jpeg(sign_texture("太宰府天満宮", "DAZAIFU TENMANGU", (250,246,238), (120,40,30), (768,144), (190,40,35)), 82)
-    t["bridge_sign"] = jpeg(sign_texture("太鼓橋", "Taikobashi", (250,246,238), (140,35,30), (384,128)), 82)
+    photo("road", "dazaifu_road", (512, 288))
+    photo("university", "dazaifu_university", (512, 320))
+    photo("gate", "dazaifu_gate", (512, 320))
+    photo("stairs", "dazaifu_stairs", (512, 320))
+    photo("torii_photo", "dazaifu_tenmangu_torii", (512, 320))
+    photo("bridge_photo", "dazaifu_tenmangu_bridge", (512, 320))
+    photo("hall_photo", "dazaifu_tenmangu_hall", (512, 288))
+    photo("pond_photo", "dazaifu_tenmangu_pond", (512, 320))
+    photo("temizuya_photo", "dazaifu_tenmangu_temizuya", (512, 320))
+    photo("umegae_photo", "dazaifu_umegae", (512, 320))
+    t["uni_sign"] = jpeg(sign_texture("日本経済大学", "NIHON KEIZAI UNIVERSITY", (245,247,248), (31,55,78), (512,96), (200,40,50)), 82)
+    t["tenmangu_sign"] = jpeg(sign_texture("太宰府天満宮", "DAZAIFU TENMANGU", (250,246,238), (120,40,30), (512,96), (190,40,35)), 82)
+    t["bridge_sign"] = jpeg(sign_texture("太鼓橋", "Taikobashi", (250,246,238), (140,35,30), (320,107)), 82)
     return t
 
 def cherry(s, x, z, scale=1.0, pink=True):

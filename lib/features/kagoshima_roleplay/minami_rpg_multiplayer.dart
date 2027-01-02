@@ -58,6 +58,8 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
   String? _gender;
   String? _avatarUrl;
   final Map<String, RpgRemotePlayer> _players = {};
+  String? _latestGreeting;
+  String? get latestGreeting => _latestGreeting;
 
   List<RpgRemotePlayer> get players => List.unmodifiable(_players.values);
   String? get sceneId => _sceneId;
@@ -91,6 +93,18 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
 
     channel
         .onPresenceSync((_) => _readPresence())
+        .onBroadcast(
+          event: 'player_greet',
+          callback: (payload) {
+            final raw = payload['payload'];
+            final data = raw is Map
+                ? Map<String, dynamic>.from(raw)
+                : Map<String, dynamic>.from(payload);
+            if (data['to_user_id']?.toString() != user.id) return;
+            _latestGreeting = data['from_name']?.toString() ?? 'Một người chơi';
+            notifyListeners();
+          },
+        )
         .onBroadcast(
           event: 'player_move',
           callback: (payload) {
@@ -142,6 +156,23 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
       ..clear()
       ..addAll(next);
     notifyListeners();
+  }
+
+  Future<void> sendGreeting({
+    required String toUserId,
+  }) async {
+    final channel = _channel;
+    if (channel == null) return;
+    try {
+      await channel.sendBroadcastMessage(
+        event: 'player_greet',
+        payload: {
+          'to_user_id': toUserId,
+          'from_user_id': user.id,
+          'from_name': _displayName,
+        },
+      );
+    } catch (_) {}
   }
 
   Future<void> sendPosition({

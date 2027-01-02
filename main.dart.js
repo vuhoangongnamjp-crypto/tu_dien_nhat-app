@@ -119599,7 +119599,7 @@ r=s.ok
 q=r.w
 p=t.p
 q=A.b([B.a7d,B.aC,A.bp(A.x("\u0110\u1ecdc Song Ng\u1eef Nh\u1eadt - Vi\u1ec7t (Kanji & T\u1eeb v\u1ef1ng)",h,h,h,h,q==null?h:q.AN(B.Q),h,h),1)],p)
-if(b.a)q.push(A.nO(B.a5B,B.aCU,A.ul(),h))
+if(b.a)q.push(A.nO(B.a5B,B.aCT,A.ul(),h))
 q=A.b8(q,B.q,h,B.i,B.k,0)
 o=g.r.length===0?h:A.bR(h,h,h,B.jr,h,h,new A.aIe(g),h,h,h,"X\xf3a t\xecm ki\u1ebfm",h)
 o=A.h9(B.aY,!1,g.f,A.ng(h,new A.eB(4,A.ag(14),B.vf),h,B.a1G,h,h,h,h,!0,new A.eB(4,A.ag(14),B.vf),h,h,h,h,h,B.h,!0,h,h,h,h,new A.eB(4,A.ag(14),B.Se),h,h,h,h,h,h,h,h,B.awY,"T\xecm Kanji, Hiragana, Romaji ho\u1eb7c ngh\u0129a ti\u1ebfng Vi\u1ec7t...",h,h,h,h,h,h,h,h,h,h,!0,!0,!1,h,B.jq,h,h,h,h,h,h,o,h,h,h,h,h,h),h,h,h,h,1,h,!1,new A.aIf(g),h,B.ki)
@@ -119613,7 +119613,7 @@ l=A.b([],p)
 for(k=0;k<6;++k){j=B.A1[k]
 l.push(A.hY(h,h,h,A.x(j==="ALL"?"T\u1ea5t c\u1ea3 c\u1ea5p":j,h,h,h,h,h,h,h),h,new A.aIg(g,j),g.d===j,h,h))}m=A.dS(B.aE,l,B.aR,6,6)
 l=g.e
-i=A.aB(A.b([q,B.a2,o,B.z,r,B.a1,m,B.ao,A.dS(B.aE,A.b([A.hY(h,h,h,B.aCD,h,new A.aIh(g),l==="all",h,h),A.hY(h,h,h,B.aDS,h,new A.aIi(g),l==="kanji",h,h),A.hY(h,h,h,B.aDB,h,new A.aIj(g),l==="vocab",h,h)],p),B.aR,6,6),B.a2],p),B.ct,B.i,B.k)
+i=A.aB(A.b([q,B.a2,o,B.z,r,B.a1,m,B.ao,A.dS(B.aE,A.b([A.hY(h,h,h,B.aCC,h,new A.aIh(g),l==="all",h,h),A.hY(h,h,h,B.aDR,h,new A.aIi(g),l==="kanji",h,h),A.hY(h,h,h,B.aDA,h,new A.aIj(g),l==="vocab",h,h)],p),B.aR,6,6),B.a2],p),B.ct,B.i,B.k)
 g.a.toString
 g=A.aB(A.b([i,A.bp(g.ano(s,n,b),1)],p),B.ct,B.i,B.k)
 return g},
@@ -119775,7 +119775,7 @@ q=A.cq(B.YZ,1)
 p=o.x
 p=A.b([A.dg(B.a6d,n,A.x(p==null?"T\xe0i kho\u1ea3n":"T\xe0i kho\u1ea3n: "+p.a,n,n,n,n,n,n,n),o.gaA1(),n)],m)
 if(o.x!=null)p.push(A.nO(B.a6V,B.kt,o.gaxy(),n))
-B.b.I(l,A.b([s,A.aV(n,A.dS(B.aE,p,B.kA,8,8),B.n,n,n,new A.aE(B.We,n,q,r,n,n,B.u),n,n,n,B.qj,B.bc,n,n,1/0),o.YN("V\xe0o khu v\u1ef1c thi th\u1eed",B.adF,a,"THI TH\u1eec \u2022 \u4eee\u514d / \u672c\u514d / \u539f\u4ed8",B.yM,new A.aKB(a),"Ch\u1ecdn h\u1ea1ng b\u1eb1ng, luy\u1ec7n c\xe2u h\u1ecfi ti\u1ebfng Vi\u1ec7t k\xe8m thu\u1eadt ng\u1eef Nh\u1eadt, xem k\u1ebft qu\u1ea3 v\xe0 l\u01b0u ti\u1ebfn \u0111\u1ed9 \xf4n t\u1eadp.","Thi th\u1eed b\u1eb1ng l\xe1i xe t\u1ea1i Nh\u1eadt"),B.a2,o.YN("T\xecm tr\u01b0\u1eddng ph\xf9 h\u1ee3p",B.afD,a,"GPS \u2022 \u901a\u5b66 / \u5408\u5bbf\u514d\u8a31",B.mx,new A.aKC(a),"B\u1eadt v\u1ecb tr\xed \u0111\u1ec3 g\u1ee3i \xfd tr\u01b0\u1eddng ph\xf9 h\u1ee3p ho\u1eb7c t\u1ef1 ch\u1ecdn t\u1ec9nh/th\xe0nh. Xem l\u1ef1a ch\u1ecdn h\u1ecdc \u0111i v\u1ec1 v\xe0 h\u1ecdc n\u1ed9i tr\xfa.","T\xecm tr\u01b0\u1eddng l\xe1i xe g\u1ea7n b\u1ea1n"),B.ax,A.aV(n,B.ZQ,B.n,n,n,new A.aE(n,n,n,A.ag(18),n,B.a8C,B.u),n,n,n,n,B.a1I,n,n,1/0),B.ak,A.ri(new A.aKD(o)),B.c5,B.a8n,B.alg,B.a1,B.aDF,B.ax,B.aAJ,B.ak,B.aFz,B.ax,B.aC6,B.z,B.Rc,B.Rb,B.R6,B.ao,B.aCu,B.ax,B.aFq,B.z,B.Ra,B.Rd,B.ao,B.aEM,B.ax,B.aED,B.z,B.R8,B.R9,B.ao,B.aDu,B.ax,B.aEe,B.z,B.R5],m))
+B.b.I(l,A.b([s,A.aV(n,A.dS(B.aE,p,B.kA,8,8),B.n,n,n,new A.aE(B.We,n,q,r,n,n,B.u),n,n,n,B.qj,B.bc,n,n,1/0),o.YN("V\xe0o khu v\u1ef1c thi th\u1eed",B.adF,a,"THI TH\u1eec \u2022 \u4eee\u514d / \u672c\u514d / \u539f\u4ed8",B.yM,new A.aKB(a),"Ch\u1ecdn h\u1ea1ng b\u1eb1ng, luy\u1ec7n c\xe2u h\u1ecfi ti\u1ebfng Vi\u1ec7t k\xe8m thu\u1eadt ng\u1eef Nh\u1eadt, xem k\u1ebft qu\u1ea3 v\xe0 l\u01b0u ti\u1ebfn \u0111\u1ed9 \xf4n t\u1eadp.","Thi th\u1eed b\u1eb1ng l\xe1i xe t\u1ea1i Nh\u1eadt"),B.a2,o.YN("T\xecm tr\u01b0\u1eddng ph\xf9 h\u1ee3p",B.afD,a,"GPS \u2022 \u901a\u5b66 / \u5408\u5bbf\u514d\u8a31",B.mx,new A.aKC(a),"B\u1eadt v\u1ecb tr\xed \u0111\u1ec3 g\u1ee3i \xfd tr\u01b0\u1eddng ph\xf9 h\u1ee3p ho\u1eb7c t\u1ef1 ch\u1ecdn t\u1ec9nh/th\xe0nh. Xem l\u1ef1a ch\u1ecdn h\u1ecdc \u0111i v\u1ec1 v\xe0 h\u1ecdc n\u1ed9i tr\xfa.","T\xecm tr\u01b0\u1eddng l\xe1i xe g\u1ea7n b\u1ea1n"),B.ax,A.aV(n,B.ZQ,B.n,n,n,new A.aE(n,n,n,A.ag(18),n,B.a8C,B.u),n,n,n,n,B.a1I,n,n,1/0),B.ak,A.ri(new A.aKD(o)),B.c5,B.a8n,B.alg,B.a1,B.aDE,B.ax,B.aAJ,B.ak,B.aFz,B.ax,B.aC5,B.z,B.Rc,B.Rb,B.R6,B.ao,B.aCt,B.ax,B.aFq,B.z,B.Ra,B.Rd,B.ao,B.aEL,B.ax,B.aEC,B.z,B.R8,B.R9,B.ao,B.aDt,B.ax,B.aEd,B.z,B.R5],m))
 return A.aB(l,B.y,B.i,B.k)}}
 A.aKs.prototype={
 $3(a,b,c){var s=null
@@ -119918,7 +119918,7 @@ case 1:return A.p(q,r)}})
 return A.q($async$K3,r)},
 K(a){var s,r,q,p,o,n,m,l,k=this,j=null,i=t.N,h=A.z(i,t.hE)
 for(s=k.gVv(0),r=s.length,q=0;q<s.length;s.length===r||(0,A.I)(s),++q){p=s[q]
-J.dH(h.bB(0,p.a,new A.aGP()),p)}s=A.ex(j,j,j,j,j,B.aCE)
+J.dH(h.bB(0,p.a,new A.aGP()),p)}s=A.ex(j,j,j,j,j,B.aCD)
 r=A.aV(j,B.a__,B.n,j,j,new A.aE(j,j,j,A.ag(22),j,B.a8B,B.u),j,j,j,j,B.cY,j,j,j)
 o=k.e
 n=o?j:k.gaTk()
@@ -119932,16 +119932,16 @@ i=A.b([r,B.ak,n,B.a1,A.bfE(B.a7H,m,o,new A.aGR(k),i),B.ang],l)
 r=k.f
 if(r!=null){o=A.ag(12)
 i.push(new A.aa(B.m7,A.aV(j,A.x(r,j,j,j,j,B.Nh,j,j),B.n,j,j,new A.aE(B.lD,j,j,o,j,j,B.u),j,j,j,j,B.bc,j,j,j),j))}i.push(B.ak)
-i.push(A.b8(A.b([A.bp(A.x(""+k.gVv(0).length+" tr\u01b0\u1eddng trong danh s\xe1ch c\u1ee7a nh\xe0 cung c\u1ea5p",j,j,j,j,B.bs,j,j),1),A.nO(B.a5V,B.aEc,k.gaQD(),j)],l),B.q,j,B.i,B.k,0))
+i.push(A.b8(A.b([A.bp(A.x(""+k.gVv(0).length+" tr\u01b0\u1eddng trong danh s\xe1ch c\u1ee7a nh\xe0 cung c\u1ea5p",j,j,j,j,B.bs,j,j),1),A.nO(B.a5V,B.aEb,k.gaQD(),j)],l),B.q,j,B.i,B.k,0))
 r=h.$ti.i("dV<1,2>")
 B.b.I(i,A.iI(new A.dV(h,r),new A.aGS(k),r.i("y.E"),t.l7))
 i.push(B.z)
 r=A.ag(14)
-i.push(A.aV(j,B.aAW,B.n,j,j,new A.aE(B.fh,j,A.cq(B.iL,1),r,j,j,B.u),j,j,j,j,B.aB,j,j,j))
+i.push(A.aV(j,B.aAV,B.n,j,j,new A.aE(B.fh,j,A.cq(B.iL,1),r,j,j,B.u),j,j,j,j,B.aB,j,j,j))
 i.push(B.a2)
-i.push(A.cS(B.mE,j,B.aEB,k.gaQC(),A.cF(B.t,j,j,j,j,B.hz,j,j,j)))
+i.push(A.cS(B.mE,j,B.aEA,k.gaQC(),A.cF(B.t,j,j,j,j,B.hz,j,j,j)))
 i.push(B.z)
-i.push(B.aBE)
+i.push(B.aBD)
 return A.es(s,B.aM,A.dN(i,j,B.aG,j,B.N,!1),j)}}
 A.aH_.prototype={
 $1(a){var s=this.a.d
@@ -120020,7 +120020,7 @@ return A.q($async$vn,r)},
 nr(a,b,c,d){var s=null,r=A.ag(14),q=t.p
 return A.ce(new A.aa(B.aB,A.b8(A.b([A.yW(B.lD,s,A.x(a,s,s,s,s,B.axT,s,s),17),B.dQ,A.bp(A.aB(A.b([A.x(b,s,s,s,s,B.azH,s,s),B.eX,A.x(c,s,s,s,s,B.uh,s,s)],q),B.y,B.i,B.k),1),A.bA(d,B.cP,s,22)],q),B.y,s,B.i,B.k,0),s),s,B.h,0,s,B.dD,s,new A.bt(r,B.C),s)},
 K(a){var s=this,r=null,q=A.ex(r,r,r,r,r,B.aFH),p=A.aV(r,B.a_0,B.n,r,r,new A.aE(r,r,r,A.ag(20),r,B.zw,B.u),r,r,r,r,B.cY,r,r,r),o=s.nr("1","Gi\u1ea5y t\u1edd x\xe1c minh danh t\xednh","Ng\u01b0\u1eddi n\u01b0\u1edbc ngo\xe0i th\u01b0\u1eddng d\xf9ng \u5728\u7559\u30ab\u30fc\u30c9 (th\u1ebb c\u01b0 tr\xfa) ho\u1eb7c \u7279\u5225\u6c38\u4f4f\u8005\u8a3c\u660e\u66f8. Gi\u1ea5y t\u1edd c\u1ea7n c\xf2n h\u1ea1n, c\xf3 \u1ea3nh v\xe0 \u0111\u1ecba ch\u1ec9; th\xf4ng tin \u0111\u0103ng k\xfd ph\u1ea3i kh\u1edbp. N\u1ebfu th\u1ebb ghi t\xean c\u1ea3 Kanji v\xe0 ch\u1eef Latin, h\u01b0\u1edbng d\u1eabn ch\xednh th\u1ee9c y\xeau c\u1ea7u nh\u1eadp t\xean b\u1eb1ng ch\u1eef Latin.",B.a41),n=s.nr("2","T\xe0i kho\u1ea3n Rakuten","Chu\u1ea9n b\u1ecb Rakuten ID v\xe0 m\u1eadt kh\u1ea9u. Ki\u1ec3m tra h\u1ecd t\xean, ng\xe0y sinh, \u0111\u1ecba ch\u1ec9 trong t\xe0i kho\u1ea3n c\xf3 tr\xf9ng v\u1edbi gi\u1ea5y t\u1edd v\xe0 \u0111\u1ecba ch\u1ec9 hi\u1ec7n t\u1ea1i hay kh\xf4ng.",B.yu),m=s.nr("3","Ph\u01b0\u01a1ng th\u1ee9c thanh to\xe1n","Chu\u1ea9n b\u1ecb th\u1ebb t\xedn d\u1ee5ng ho\u1eb7c th\xf4ng tin t\xe0i kho\u1ea3n ng\xe2n h\xe0ng \u0111\u01b0\u1ee3c nh\xe0 cung c\u1ea5p ch\u1ea5p nh\u1eadn \u0111\u1ec3 thanh to\xe1n c\u01b0\u1edbc h\xe0ng th\xe1ng.",B.a46),l=s.nr("4","Ki\u1ec3m tra \u0111i\u1ec7n tho\u1ea1i","Ki\u1ec3m tra m\xe1y c\xf3 h\u1ed7 tr\u1ee3 Rakuten Mobile v\xe0 eSIM hay kh\xf4ng. N\u1ebfu ch\u01b0a ch\u1eafc, ch\u1ecdn SIM v\u1eadt l\xfd (SIM\u30ab\u30fc\u30c9) v\xe0 ki\u1ec3m tra kh\u1ea3 n\u0103ng t\u01b0\u01a1ng th\xedch tr\u01b0\u1edbc khi \u0111\u1eb7t.",B.yL),k=s.nr("1","Ch\u1ecdn lo\u1ea1i SIM","eSIM: SIM t\xedch h\u1ee3p trong m\xe1y, kh\xf4ng ch\u1edd giao th\u1ebb; c\u1ea7n m\xe1y t\u01b0\u01a1ng th\xedch. SIM\u30ab\u30fc\u30c9: th\u1ebb SIM v\u1eadt l\xfd \u0111\u01b0\u1ee3c g\u1eedi t\u1edbi \u0111\u1ecba ch\u1ec9 \u0111\u0103ng k\xfd.",B.a4j),j=s.nr("2","Ch\u1ecdn lo\u1ea1i h\u1ee3p \u0111\u1ed3ng","\u65b0\u898f\u5951\u7d04 = \u0111\u0103ng k\xfd s\u1ed1 \u0111i\u1ec7n tho\u1ea1i m\u1edbi. \u4ed6\u793e\u304b\u3089\u4e57\u308a\u63db\u3048 (MNP) = chuy\u1ec3n m\u1ea1ng v\xe0 gi\u1eef s\u1ed1 c\u0169; l\xe0m theo h\u01b0\u1edbng d\u1eabn chuy\u1ec3n m\u1ea1ng c\u1ee7a nh\xe0 m\u1ea1ng hi\u1ec7n t\u1ea1i.",B.rm),i=s.nr("3","Nh\u1eadp th\xf4ng tin c\xe1 nh\xe2n","\u6c0f\u540d = h\u1ecd t\xean; \u751f\u5e74\u6708\u65e5 = ng\xe0y sinh; \u4f4f\u6240 = \u0111\u1ecba ch\u1ec9; \u9023\u7d61\u5148 = th\xf4ng tin li\xean l\u1ea1c. Nh\u1eadp theo gi\u1ea5y t\u1edd, ch\xfa \xfd m\xe3 b\u01b0u \u0111i\u1ec7n, s\u1ed1 nh\xe0 v\xe0 c\xe1ch vi\u1ebft t\xean.",B.a5b),h=s.nr("4","X\xe1c minh danh t\xednh","L\xe0m theo ph\u01b0\u01a1ng th\u1ee9c x\xe1c minh hi\u1ec3n th\u1ecb. V\u1edbi eKYC b\u1eb1ng th\u1ebb c\u01b0 tr\xfa c\xf3 th\u1ec3 c\u1ea7n \u0111i\u1ec7n tho\u1ea1i \u0111\u1ecdc chip IC v\xe0 \u1ee9ng d\u1ee5ng Rakuten Link. N\u1ebfu \u0111\u1ecba ch\u1ec9 trong chip IC kh\xe1c \u0111\u1ecba ch\u1ec9 tr\xean th\u1ebb, x\xe1c minh b\u1eb1ng \u0111i\u1ec7n tho\u1ea1i c\xf3 th\u1ec3 kh\xf4ng d\xf9ng \u0111\u01b0\u1ee3c; h\xe3y h\u1ecfi c\u1eeda h\xe0ng Rakuten.",B.a4l),g=s.nr("5","Ki\u1ec3m tra v\xe0 g\u1eedi \u0111\u01a1n","Ki\u1ec3m tra g\xf3i c\u01b0\u1edbc, ph\xed, s\u1ed1 \u0111i\u1ec7n tho\u1ea1i, \u0111\u1ecba ch\u1ec9 nh\u1eadn SIM v\xe0 thanh to\xe1n. Ch\u1ec9 b\u1ea5m \u7533\u3057\u8fbc\u3080 (\u0111\u0103ng k\xfd) khi th\xf4ng tin ch\xednh x\xe1c. Theo d\xf5i \u0111\u01a1n trong my \u697d\u5929\u30e2\u30d0\u30a4\u30eb.",B.a4r),f=A.ag(14)
-return A.es(q,B.lp,A.dN(A.b([p,B.c4,B.aEU,B.id,o,n,m,l,B.z,B.aFk,B.id,k,j,i,h,g,B.z,A.aV(r,B.aD8,B.n,r,r,new A.aE(B.fh,r,A.cq(B.iL,1),f,r,r,B.u),r,r,r,r,B.aB,r,r,r),B.ak,B.aF2,A.er(!1,B.Z,r,r,!0,r,r,!0,r,B.rq,r,r,r,r,new A.awt(s),!1,r,r,r,r,r,B.aDi,r,B.aAQ,r,r,r),A.er(!1,B.Z,r,r,!0,r,r,!0,r,B.rq,r,r,r,r,new A.awu(s),!1,r,r,r,r,r,B.aDm,r,B.aBW,r,r,r),A.er(!1,B.Z,r,r,!0,r,r,!0,r,B.rq,r,r,r,r,new A.awv(s),!1,r,r,r,r,r,B.aEh,r,B.aC9,r,r,r),B.ak,B.aCT,A.er(!1,B.Z,r,r,!0,r,r,!0,r,B.a6M,r,r,r,r,new A.aww(a),!1,r,r,r,r,r,B.aDW,r,B.PZ,r,r,r),A.er(!1,B.Z,r,r,!0,r,r,!0,r,B.a5I,r,r,r,r,new A.awx(a),!1,r,r,r,r,r,B.aAA,r,B.aD4,r,r,r),B.z,A.cS(B.mE,r,B.aBA,new A.awy(s,a),A.cF(B.cP,r,r,r,r,B.hz,r,r,r)),B.z,B.aBF],t.p),r,B.aG,r,B.N,!1),r)}}
+return A.es(q,B.lp,A.dN(A.b([p,B.c4,B.aEU,B.id,o,n,m,l,B.z,B.aFk,B.id,k,j,i,h,g,B.z,A.aV(r,B.aD7,B.n,r,r,new A.aE(B.fh,r,A.cq(B.iL,1),f,r,r,B.u),r,r,r,r,B.aB,r,r,r),B.ak,B.aF2,A.er(!1,B.Z,r,r,!0,r,r,!0,r,B.rq,r,r,r,r,new A.awt(s),!1,r,r,r,r,r,B.aDh,r,B.aAP,r,r,r),A.er(!1,B.Z,r,r,!0,r,r,!0,r,B.rq,r,r,r,r,new A.awu(s),!1,r,r,r,r,r,B.aDl,r,B.aBV,r,r,r),A.er(!1,B.Z,r,r,!0,r,r,!0,r,B.rq,r,r,r,r,new A.awv(s),!1,r,r,r,r,r,B.aEg,r,B.aC8,r,r,r),B.ak,B.aCS,A.er(!1,B.Z,r,r,!0,r,r,!0,r,B.a6M,r,r,r,r,new A.aww(a),!1,r,r,r,r,r,B.aDV,r,B.PZ,r,r,r),A.er(!1,B.Z,r,r,!0,r,r,!0,r,B.a5I,r,r,r,r,new A.awx(a),!1,r,r,r,r,r,B.aAA,r,B.aD3,r,r,r),B.z,A.cS(B.mE,r,B.aBz,new A.awy(s,a),A.cF(B.cP,r,r,r,r,B.hz,r,r,r)),B.z,B.aBE],t.p),r,B.aG,r,B.N,!1),r)}}
 A.awt.prototype={
 $0(){return this.a.vn("https://network.mobile.rakuten.co.jp/guide/procedure/online-application/")},
 $S:0}
@@ -120059,7 +120059,7 @@ return A.q($async$j8,r)},
 lp(a,b){var s=null
 return A.ce(new A.aa(B.aB,A.aB(A.b([A.x(a,s,s,s,s,B.bs,s,s),B.eX,A.x(b,s,s,s,s,B.uh,s,s)],t.p),B.y,B.i,B.k),s),s,B.h,0,s,B.dD,s,s,s)},
 K(a){var s=this,r=null
-return A.es(A.ex(r,r,r,r,r,B.PZ),B.lp,A.dN(A.b([A.aV(r,B.ZW,B.n,r,r,new A.aE(r,r,r,A.ag(18),r,B.zw,B.u),r,r,r,r,B.hB,r,r,r),B.ak,B.aEQ,s.lp("1. Chu\u1ea9n b\u1ecb \u5728\u7559\u30ab\u30fc\u30c9","\u0110\u1ee3i c\xf3 th\u1ebb c\u01b0 tr\xfa v\xe0 ki\u1ec3m tra th\u1eddi h\u1ea1n, \u0111\u1ecba ch\u1ec9. T\xean, ng\xe0y sinh v\xe0 \u0111\u1ecba ch\u1ec9 tr\xean h\u1ed3 s\u01a1 ph\u1ea3i kh\u1edbp v\u1edbi gi\u1ea5y t\u1edd \u0111\u01b0\u1ee3c nh\xe0 m\u1ea1ng ch\u1ea5p nh\u1eadn."),s.lp("2. C\xf3 \u0111\u1ecba ch\u1ec9 nh\u1eadn SIM","N\u1ebfu ch\u1ecdn SIM v\u1eadt l\xfd, c\u1ea7n \u0111\u1ecba ch\u1ec9 nh\u1eadn th\u01b0/b\u01b0u ph\u1ea9m c\xf3 th\u1ec3 nh\u1eadn \u0111\u01b0\u1ee3c. V\u1edbi eSIM, ki\u1ec3m tra \u0111i\u1ec7n tho\u1ea1i c\xf3 h\u1ed7 tr\u1ee3 eSIM v\xe0 kh\xf4ng b\u1ecb kh\xf3a m\u1ea1ng."),s.lp("3. Chu\u1ea9n b\u1ecb Rakuten ID v\xe0 thanh to\xe1n","Ki\u1ec3m tra th\xf4ng tin t\xe0i kho\u1ea3n, th\u1ebb t\xedn d\u1ee5ng ho\u1eb7c ph\u01b0\u01a1ng th\u1ee9c thanh to\xe1n \u0111\u01b0\u1ee3c nh\xe0 cung c\u1ea5p ch\u1ea5p nh\u1eadn."),s.lp("4. Ch\u1ecdn s\u1ed1 m\u1edbi hay chuy\u1ec3n s\u1ed1","\u65b0\u898f\u5951\u7d04 l\xe0 \u0111\u0103ng k\xfd s\u1ed1 m\u1edbi. MNP l\xe0 chuy\u1ec3n m\u1ea1ng v\xe0 gi\u1eef s\u1ed1 c\u0169; ng\u01b0\u1eddi m\u1edbi ch\u01b0a c\xf3 s\u1ed1 Nh\u1eadt th\u01b0\u1eddng ch\u1ecdn \u0111\u0103ng k\xfd s\u1ed1 m\u1edbi."),s.lp("5. X\xe1c minh v\xe0 k\xedch ho\u1ea1t","L\xe0m theo h\u01b0\u1edbng d\u1eabn x\xe1c minh danh t\xednh hi\u1ec7n t\u1ea1i c\u1ee7a nh\xe0 m\u1ea1ng. Ch\u1ec9 g\u1eedi h\u1ed3 s\u01a1 qua trang ch\xednh th\u1ee9c; kh\xf4ng g\u1eedi \u1ea3nh th\u1ebb c\u01b0 tr\xfa cho MINAMI."),A.aV(r,B.aCS,B.n,r,r,new A.aE(B.fh,r,r,A.ag(12),r,r,B.u),r,r,r,r,B.jd,r,r,r),B.ak,A.cS(B.mE,r,B.PY,new A.awq(s,a),A.cF(B.cP,r,r,r,r,B.hz,r,r,r)),B.ke,B.Q_],t.p),r,B.aG,r,B.N,!1),r)}}
+return A.es(A.ex(r,r,r,r,r,B.PZ),B.lp,A.dN(A.b([A.aV(r,B.ZW,B.n,r,r,new A.aE(r,r,r,A.ag(18),r,B.zw,B.u),r,r,r,r,B.hB,r,r,r),B.ak,B.aEQ,s.lp("1. Chu\u1ea9n b\u1ecb \u5728\u7559\u30ab\u30fc\u30c9","\u0110\u1ee3i c\xf3 th\u1ebb c\u01b0 tr\xfa v\xe0 ki\u1ec3m tra th\u1eddi h\u1ea1n, \u0111\u1ecba ch\u1ec9. T\xean, ng\xe0y sinh v\xe0 \u0111\u1ecba ch\u1ec9 tr\xean h\u1ed3 s\u01a1 ph\u1ea3i kh\u1edbp v\u1edbi gi\u1ea5y t\u1edd \u0111\u01b0\u1ee3c nh\xe0 m\u1ea1ng ch\u1ea5p nh\u1eadn."),s.lp("2. C\xf3 \u0111\u1ecba ch\u1ec9 nh\u1eadn SIM","N\u1ebfu ch\u1ecdn SIM v\u1eadt l\xfd, c\u1ea7n \u0111\u1ecba ch\u1ec9 nh\u1eadn th\u01b0/b\u01b0u ph\u1ea9m c\xf3 th\u1ec3 nh\u1eadn \u0111\u01b0\u1ee3c. V\u1edbi eSIM, ki\u1ec3m tra \u0111i\u1ec7n tho\u1ea1i c\xf3 h\u1ed7 tr\u1ee3 eSIM v\xe0 kh\xf4ng b\u1ecb kh\xf3a m\u1ea1ng."),s.lp("3. Chu\u1ea9n b\u1ecb Rakuten ID v\xe0 thanh to\xe1n","Ki\u1ec3m tra th\xf4ng tin t\xe0i kho\u1ea3n, th\u1ebb t\xedn d\u1ee5ng ho\u1eb7c ph\u01b0\u01a1ng th\u1ee9c thanh to\xe1n \u0111\u01b0\u1ee3c nh\xe0 cung c\u1ea5p ch\u1ea5p nh\u1eadn."),s.lp("4. Ch\u1ecdn s\u1ed1 m\u1edbi hay chuy\u1ec3n s\u1ed1","\u65b0\u898f\u5951\u7d04 l\xe0 \u0111\u0103ng k\xfd s\u1ed1 m\u1edbi. MNP l\xe0 chuy\u1ec3n m\u1ea1ng v\xe0 gi\u1eef s\u1ed1 c\u0169; ng\u01b0\u1eddi m\u1edbi ch\u01b0a c\xf3 s\u1ed1 Nh\u1eadt th\u01b0\u1eddng ch\u1ecdn \u0111\u0103ng k\xfd s\u1ed1 m\u1edbi."),s.lp("5. X\xe1c minh v\xe0 k\xedch ho\u1ea1t","L\xe0m theo h\u01b0\u1edbng d\u1eabn x\xe1c minh danh t\xednh hi\u1ec7n t\u1ea1i c\u1ee7a nh\xe0 m\u1ea1ng. Ch\u1ec9 g\u1eedi h\u1ed3 s\u01a1 qua trang ch\xednh th\u1ee9c; kh\xf4ng g\u1eedi \u1ea3nh th\u1ebb c\u01b0 tr\xfa cho MINAMI."),A.aV(r,B.aCR,B.n,r,r,new A.aE(B.fh,r,r,A.ag(12),r,r,B.u),r,r,r,r,B.jd,r,r,r),B.ak,A.cS(B.mE,r,B.PY,new A.awq(s,a),A.cF(B.cP,r,r,r,r,B.hz,r,r,r)),B.ke,B.Q_],t.p),r,B.aG,r,B.N,!1),r)}}
 A.awq.prototype={
 $0(){return this.a.j8(0,this.b)},
 $S:0}
@@ -120075,7 +120075,7 @@ return A.q($async$j8,r)},
 lp(a,b){var s=null
 return A.ce(new A.aa(B.aB,A.aB(A.b([A.x(a,s,s,s,s,B.bs,s,s),B.eX,A.x(b,s,s,s,s,B.uh,s,s)],t.p),B.y,B.i,B.k),s),s,B.h,0,s,B.dD,s,s,s)},
 K(a){var s=this,r=null
-return A.es(A.ex(r,r,r,r,r,B.aFx),B.lp,A.dN(A.b([A.aV(r,B.ZY,B.n,r,r,new A.aE(r,r,r,A.ag(18),r,B.a8F,B.u),r,r,r,r,B.hB,r,r,r),B.ak,B.aEG,s.lp("1. Ki\u1ec3m tra h\u1ee3p \u0111\u1ed3ng hi\u1ec7n t\u1ea1i","Xem th\u1eddi h\u1ea1n, ph\xed c\xf2n n\u1ee3, thi\u1ebft b\u1ecb tr\u1ea3 g\xf3p v\xe0 \u0111i\u1ec1u ki\u1ec7n h\u1ee7y d\u1ecbch v\u1ee5. Kh\xf4ng h\u1ee7y s\u1ed1 c\u0169 tr\u01b0\u1edbc khi ho\xe0n t\u1ea5t chuy\u1ec3n m\u1ea1ng."),s.lp("2. Ch\u1ecdn c\xe1ch l\xe0m MNP","M\u1ed9t s\u1ed1 nh\xe0 m\u1ea1ng h\u1ed7 tr\u1ee3 MNP\u30ef\u30f3\u30b9\u30c8\u30c3\u30d7 \u0111\u1ec3 l\xe0m th\u1ee7 t\u1ee5c tr\u1ef1c ti\u1ebfp trong qu\xe1 tr\xecnh \u0111\u0103ng k\xfd \u1edf nh\xe0 m\u1ea1ng m\u1edbi. N\u1ebfu kh\xf4ng h\u1ed7 tr\u1ee3, h\xe3y xin MNP\u4e88\u7d04\u756a\u53f7 theo h\u01b0\u1edbng d\u1eabn c\u1ee7a nh\xe0 m\u1ea1ng hi\u1ec7n t\u1ea1i."),s.lp("3. Ki\u1ec3m tra th\u1eddi h\u1ea1n m\xe3 MNP","N\u1ebfu \u0111\u01b0\u1ee3c c\u1ea5p MNP\u4e88\u7d04\u756a\u53f7, h\xe3y ki\u1ec3m tra h\u1ea1n s\u1eed d\u1ee5ng v\xe0 \u0111\u0103ng k\xfd tr\u01b0\u1edbc khi h\u1ebft h\u1ea1n. Th\u1eddi h\u1ea1n c\xf2n l\u1ea1i t\u1ed1i thi\u1ec3u c\xf3 th\u1ec3 kh\xe1c nhau theo nh\xe0 m\u1ea1ng m\u1edbi."),s.lp("4. Nh\u1eadp th\xf4ng tin ch\xednh x\xe1c","H\u1ecd t\xean, ng\xe0y sinh v\xe0 th\xf4ng tin thu\xea bao ph\u1ea3i kh\u1edbp v\u1edbi h\u1ee3p \u0111\u1ed3ng hi\u1ec7n t\u1ea1i. N\u1ebfu t\xean vi\u1ebft kh\xe1c ho\u1eb7c h\u1ed3 s\u01a1 kh\xf4ng kh\u1edbp, y\xeau c\u1ea7u chuy\u1ec3n m\u1ea1ng c\xf3 th\u1ec3 b\u1ecb t\u1eeb ch\u1ed1i."),s.lp("5. Ch\u1edd chuy\u1ec3n m\u1ea1ng ho\xe0n t\u1ea5t","Th\u1ef1c hi\u1ec7n k\xedch ho\u1ea1t SIM/eSIM theo ch\u1ec9 d\u1eabn. D\u1ecbch v\u1ee5 c\u0169 th\u01b0\u1eddng \u0111\u01b0\u1ee3c x\u1eed l\xfd theo quy tr\xecnh chuy\u1ec3n m\u1ea1ng; ki\u1ec3m tra tr\u1ea1ng th\xe1i tr\u01b0\u1edbc khi b\u1ecf SIM c\u0169."),A.aV(r,B.aBj,B.n,r,r,new A.aE(B.fh,r,r,A.ag(12),r,r,B.u),r,r,r,r,B.jd,r,r,r),B.ak,A.cS(B.mE,r,B.PY,new A.awp(s,a),A.cF(B.j4,r,r,r,r,B.hz,r,r,r)),B.ke,B.Q_],t.p),r,B.aG,r,B.N,!1),r)}}
+return A.es(A.ex(r,r,r,r,r,B.aFx),B.lp,A.dN(A.b([A.aV(r,B.ZY,B.n,r,r,new A.aE(r,r,r,A.ag(18),r,B.a8F,B.u),r,r,r,r,B.hB,r,r,r),B.ak,B.aEF,s.lp("1. Ki\u1ec3m tra h\u1ee3p \u0111\u1ed3ng hi\u1ec7n t\u1ea1i","Xem th\u1eddi h\u1ea1n, ph\xed c\xf2n n\u1ee3, thi\u1ebft b\u1ecb tr\u1ea3 g\xf3p v\xe0 \u0111i\u1ec1u ki\u1ec7n h\u1ee7y d\u1ecbch v\u1ee5. Kh\xf4ng h\u1ee7y s\u1ed1 c\u0169 tr\u01b0\u1edbc khi ho\xe0n t\u1ea5t chuy\u1ec3n m\u1ea1ng."),s.lp("2. Ch\u1ecdn c\xe1ch l\xe0m MNP","M\u1ed9t s\u1ed1 nh\xe0 m\u1ea1ng h\u1ed7 tr\u1ee3 MNP\u30ef\u30f3\u30b9\u30c8\u30c3\u30d7 \u0111\u1ec3 l\xe0m th\u1ee7 t\u1ee5c tr\u1ef1c ti\u1ebfp trong qu\xe1 tr\xecnh \u0111\u0103ng k\xfd \u1edf nh\xe0 m\u1ea1ng m\u1edbi. N\u1ebfu kh\xf4ng h\u1ed7 tr\u1ee3, h\xe3y xin MNP\u4e88\u7d04\u756a\u53f7 theo h\u01b0\u1edbng d\u1eabn c\u1ee7a nh\xe0 m\u1ea1ng hi\u1ec7n t\u1ea1i."),s.lp("3. Ki\u1ec3m tra th\u1eddi h\u1ea1n m\xe3 MNP","N\u1ebfu \u0111\u01b0\u1ee3c c\u1ea5p MNP\u4e88\u7d04\u756a\u53f7, h\xe3y ki\u1ec3m tra h\u1ea1n s\u1eed d\u1ee5ng v\xe0 \u0111\u0103ng k\xfd tr\u01b0\u1edbc khi h\u1ebft h\u1ea1n. Th\u1eddi h\u1ea1n c\xf2n l\u1ea1i t\u1ed1i thi\u1ec3u c\xf3 th\u1ec3 kh\xe1c nhau theo nh\xe0 m\u1ea1ng m\u1edbi."),s.lp("4. Nh\u1eadp th\xf4ng tin ch\xednh x\xe1c","H\u1ecd t\xean, ng\xe0y sinh v\xe0 th\xf4ng tin thu\xea bao ph\u1ea3i kh\u1edbp v\u1edbi h\u1ee3p \u0111\u1ed3ng hi\u1ec7n t\u1ea1i. N\u1ebfu t\xean vi\u1ebft kh\xe1c ho\u1eb7c h\u1ed3 s\u01a1 kh\xf4ng kh\u1edbp, y\xeau c\u1ea7u chuy\u1ec3n m\u1ea1ng c\xf3 th\u1ec3 b\u1ecb t\u1eeb ch\u1ed1i."),s.lp("5. Ch\u1edd chuy\u1ec3n m\u1ea1ng ho\xe0n t\u1ea5t","Th\u1ef1c hi\u1ec7n k\xedch ho\u1ea1t SIM/eSIM theo ch\u1ec9 d\u1eabn. D\u1ecbch v\u1ee5 c\u0169 th\u01b0\u1eddng \u0111\u01b0\u1ee3c x\u1eed l\xfd theo quy tr\xecnh chuy\u1ec3n m\u1ea1ng; ki\u1ec3m tra tr\u1ea1ng th\xe1i tr\u01b0\u1edbc khi b\u1ecf SIM c\u0169."),A.aV(r,B.aBi,B.n,r,r,new A.aE(B.fh,r,r,A.ag(12),r,r,B.u),r,r,r,r,B.jd,r,r,r),B.ak,A.cS(B.mE,r,B.PY,new A.awp(s,a),A.cF(B.j4,r,r,r,r,B.hz,r,r,r)),B.ke,B.Q_],t.p),r,B.aG,r,B.N,!1),r)}}
 A.awp.prototype={
 $0(){return this.a.j8(0,this.b)},
 $S:0}
@@ -120430,7 +120430,7 @@ if(b.b==null)return B.p2
 s=A.ag(24)
 r=A.b([new A.c8(0,B.am,B.t.O(0.2),B.n7,18)],t.F)
 q=t.p
-q=A.b([A.aV(p,A.fn(B.bo,A.b([A.eM(p,A.bA(B.mv,B.h.O(0.09),p,112),p,p,p,-10,4,p),A.aB(A.b([A.aV(p,B.aF_,B.n,p,p,new A.aE(B.h.O(0.13),p,p,A.ag(30),p,p,B.u),p,p,p,p,B.qm,p,p,p),B.avb,B.aCV,B.id,B.aBc,B.avc,A.dS(B.aE,A.b([A.bcv(B.eb,"B\xe0i h\u1ecdc d\u1ec5 hi\u1ec3u"),A.bcv(B.yM,"Thi th\u1eed"),A.bcv(B.ec,"T\xecm tr\u01b0\u1eddng g\u1ea7n b\u1ea1n")],q),B.aR,7,7)],q),B.y,B.i,B.k)],q),B.A,B.bF,p),B.n,p,p,new A.aE(p,p,p,s,r,B.a8J,B.u),p,p,p,p,B.xH,p,p,p),B.ak,A.b6o("B\u1eadt v\u1ecb tr\xed \u0111\u1ec3 t\xecm tr\u01b0\u1eddng l\xe1i xe ph\xf9 h\u1ee3p","Cho ph\xe9p MINAMI x\xe1c \u0111\u1ecbnh khu v\u1ef1c hi\u1ec7n t\u1ea1i \u0111\u1ec3 g\u1ee3i \xfd tr\u01b0\u1eddng \u901a\u5b66 v\xe0 kh\xf3a n\u1ed9i tr\xfa \u5408\u5bbf\u514d\u8a31 g\u1ea7n b\u1ea1n.","V\u1ecb tr\xed ch\u1ec9 d\xf9ng khi b\u1ea1n ch\u1ee7 \u0111\u1ed9ng b\u1ea5m n\xfat; kh\xf4ng l\u01b0u t\u1ecda \u0111\u1ed9. B\u1ea1n v\u1eabn c\xf3 th\u1ec3 ch\u1ecdn t\u1ec9nh/th\xe0nh th\u1ee7 c\xf4ng.",B.yI,new A.aNR(a)),B.c5,new A.aa(B.cI,A.x("CH\u1eccN LO\u1ea0I B\u1eb0NG",p,p,p,p,B.km,p,p),p)],q)
+q=A.b([A.aV(p,A.fn(B.bo,A.b([A.eM(p,A.bA(B.mv,B.h.O(0.09),p,112),p,p,p,-10,4,p),A.aB(A.b([A.aV(p,B.aF_,B.n,p,p,new A.aE(B.h.O(0.13),p,p,A.ag(30),p,p,B.u),p,p,p,p,B.qm,p,p,p),B.avb,B.aCU,B.id,B.aBb,B.avc,A.dS(B.aE,A.b([A.bcv(B.eb,"B\xe0i h\u1ecdc d\u1ec5 hi\u1ec3u"),A.bcv(B.yM,"Thi th\u1eed"),A.bcv(B.ec,"T\xecm tr\u01b0\u1eddng g\u1ea7n b\u1ea1n")],q),B.aR,7,7)],q),B.y,B.i,B.k)],q),B.A,B.bF,p),B.n,p,p,new A.aE(p,p,p,s,r,B.a8J,B.u),p,p,p,p,B.xH,p,p,p),B.ak,A.b6o("B\u1eadt v\u1ecb tr\xed \u0111\u1ec3 t\xecm tr\u01b0\u1eddng l\xe1i xe ph\xf9 h\u1ee3p","Cho ph\xe9p MINAMI x\xe1c \u0111\u1ecbnh khu v\u1ef1c hi\u1ec7n t\u1ea1i \u0111\u1ec3 g\u1ee3i \xfd tr\u01b0\u1eddng \u901a\u5b66 v\xe0 kh\xf3a n\u1ed9i tr\xfa \u5408\u5bbf\u514d\u8a31 g\u1ea7n b\u1ea1n.","V\u1ecb tr\xed ch\u1ec9 d\xf9ng khi b\u1ea1n ch\u1ee7 \u0111\u1ed9ng b\u1ea5m n\xfat; kh\xf4ng l\u01b0u t\u1ecda \u0111\u1ed9. B\u1ea1n v\u1eabn c\xf3 th\u1ec3 ch\u1ecdn t\u1ec9nh/th\xe0nh th\u1ee7 c\xf4ng.",B.yI,new A.aNR(a)),B.c5,new A.aa(B.cI,A.x("CH\u1eccN LO\u1ea0I B\u1eb0NG",p,p,p,p,B.km,p,p),p)],q)
 r=B.n_.gho(B.n_)
 s=this.a
 B.b.I(q,r.dC(r,new A.aNS(s,b),t.l7))
@@ -120597,7 +120597,7 @@ l=A.ag(19)
 k=A.cq(B.l7,1)
 l=A.bp(A.dN(A.b([A.aV(i,A.aB(A.b([A.x(A.c3(p.c,"_"," ").toUpperCase(),i,i,i,i,B.ayC,i,i),B.a2,A.x(p.r,i,i,i,i,B.ayP,i,i),B.id,A.x(p.f,i,i,i,i,B.ayk,i,i)],m),B.y,B.i,B.k),B.n,i,i,new A.aE(B.h,i,k,l,i,i,B.u),i,i,i,i,B.hB,i,i,i),B.c4,A.bky("\u0110\xdaNG","\u6b63\u3057\u3044",n===!0,new A.aNA(q,p)),A.bky("SAI","\u8aa4\u308a",n===!1,new A.aNB(q,p))],m),i,B.hB,i,B.N,!1),1)
 k=A.b([A.XY(B.aFF,i,q.f===0?i:new A.aNC(q),i),B.fW],m)
-if(q.f<r.gC(s)-1)k.push(A.lO(B.aBf,i,new A.aND(q),A.cF(B.t,i,i,i,i,i,i,i,i)))
+if(q.f<r.gC(s)-1)k.push(A.lO(B.aBe,i,new A.aND(q),A.cF(B.t,i,i,i,i,i,i,i,i)))
 else{r=A.cF(B.t,i,i,i,i,i,i,i,i)
 j=q.r
 s=j?i:new A.aNE(q,s)
@@ -120637,10 +120637,10 @@ A.aNE.prototype={
 $0(){return this.a.yc(0,this.b)},
 $S:0}
 A.zt.prototype={
-K(a){var s,r=null,q=A.ex(r,B.aM,r,r,r,B.aEu),p=A.ag(20),o=A.cq(B.l7,1),n=this.e,m=n.e,l=m?B.a53:B.eb
+K(a){var s,r=null,q=A.ex(r,B.aM,r,r,r,B.aEt),p=A.ag(20),o=A.cq(B.l7,1),n=this.e,m=n.e,l=m?B.a53:B.eb
 l=A.bA(l,m?B.dr:B.t,r,46)
 s=t.p
-s=A.b([A.aV(r,A.aB(A.b([l,B.z,A.x(m?"B\u1ea1n \u0111\xe3 \u0111\u1ea1t b\xe0i luy\u1ec7n t\u1eadp!":"C\u1ea7n \xf4n t\u1eadp th\xeam nh\xe9!",r,r,r,r,B.axd,r,r),A.x(""+n.b+"/"+n.c+" c\xe2u \u0111\xfang",r,r,r,r,B.awR,r,r),A.x(B.f.an(n.d,0)+"%",r,r,r,r,B.aza,r,r),B.aEl],s),B.q,B.i,B.k),B.n,r,r,new A.aE(B.h,r,o,p,r,r,B.u),r,r,r,r,B.xH,r,r,r),B.c4,new A.aa(B.cI,A.x("GI\u1ea2I TH\xcdCH T\u1eeaNG C\xc2U",r,r,r,r,B.km,r,r),r)],s)
+s=A.b([A.aV(r,A.aB(A.b([l,B.z,A.x(m?"B\u1ea1n \u0111\xe3 \u0111\u1ea1t b\xe0i luy\u1ec7n t\u1eadp!":"C\u1ea7n \xf4n t\u1eadp th\xeam nh\xe9!",r,r,r,r,B.axd,r,r),A.x(""+n.b+"/"+n.c+" c\xe2u \u0111\xfang",r,r,r,r,B.awR,r,r),A.x(B.f.an(n.d,0)+"%",r,r,r,r,B.aza,r,r),B.aEk],s),B.q,B.i,B.k),B.n,r,r,new A.aE(B.h,r,o,p,r,r,B.u),r,r,r,r,B.xH,r,r,r),B.c4,new A.aa(B.cI,A.x("GI\u1ea2I TH\xcdCH T\u1eeaNG C\xc2U",r,r,r,r,B.km,r,r),r)],s)
 B.b.I(s,J.d9(this.c,new A.ajr(this),t.l7))
 s.push(A.lO(B.aFt,r,new A.ajs(a),A.cF(B.t,r,r,r,r,r,r,r,r)))
 return A.es(q,B.aM,A.dN(s,r,B.aG,r,B.N,!1),r)}}
@@ -120680,7 +120680,7 @@ s=1
 break
 case 1:return A.p(q,r)}})
 return A.q($async$f4,r)},
-K(a){var s=null,r=A.ex(s,B.aM,s,s,s,B.aE8),q=this.d
+K(a){var s=null,r=A.ex(s,B.aM,s,s,s,B.aE7),q=this.d
 q===$&&A.a()
 return A.es(r,B.aM,A.vA(new A.aO1(this),q,t.kH),s)}}
 A.aO1.prototype={
@@ -120698,7 +120698,7 @@ if(p.length===0)s.push(B.aAH)
 B.b.I(s,new A.Z(p,new A.aO_(this.a),A.a0(p).i("Z<1,f>")))
 s.push(B.c5)
 s.push(new A.aa(B.cI,A.x("L\u1ecaCH S\u1eec THI TH\u1eec",o,o,o,o,B.km,o,o),o))
-if(q.length===0)s.push(B.aC4)
+if(q.length===0)s.push(B.aC3)
 B.b.I(s,new A.Z(q,new A.aO0(),A.a0(q).i("Z<1,f>")))
 return A.dN(s,o,B.aG,o,B.N,!1)},
 $S:758}
@@ -120707,7 +120707,7 @@ $1(a){return a.b==="active"},
 $S:165}
 A.aO_.prototype={
 $1(a){var s=null,r=A.x("M\xe3 c\xe2u: "+a.a,s,s,s,s,s,s,s)
-return A.ce(A.er(!1,s,s,s,!0,s,s,!0,s,s,s,s,s,s,s,!1,s,s,s,s,s,A.x("Sai "+a.c+" l\u1ea7n",s,s,s,s,s,s,s),s,r,s,A.fV(B.aCg,new A.aNY(this.a,a),s),s),s,s,0,s,s,s,s,s)},
+return A.ce(A.er(!1,s,s,s,!0,s,s,!0,s,s,s,s,s,s,s,!1,s,s,s,s,s,A.x("Sai "+a.c+" l\u1ea7n",s,s,s,s,s,s,s),s,r,s,A.fV(B.aCf,new A.aNY(this.a,a),s),s),s,s,0,s,s,s,s,s)},
 $S:759}
 A.aNY.prototype={
 $0(){var s=0,r=A.r(t.H),q=this,p
@@ -121086,7 +121086,7 @@ if((s.a.a&30)===0)s.hm(new A.ll("\u0110\xe3 hu\u1ef7 upload tr\u1ef1c ti\u1ebfp.
 $S:10}
 A.An.prototype={
 K(a){var s=null,r=t.p
-return A.h2(!1,B.X,!0,s,A.i7(!0,A.cQ(A.pz(A.aB(A.b([B.a73,B.a2,B.aDt,B.z,A.x("\u0110\xe3 x\u1ea3y ra s\u1ef1 c\u1ed1 t\u1ea1m th\u1eddi khi hi\u1ec3n th\u1ecb m\xe0n h\xecnh n\xe0y. B\u1ea1n c\xf3 th\u1ec3 quay l\u1ea1i ho\u1eb7c v\u1ec1 trang ch\u1ee7 \u0111\u1ec3 ti\u1ebfp t\u1ee5c h\u1ecdc.",s,s,s,s,B.Oj,B.ae,s),B.c4,A.dS(B.kz,A.b([A.dg(B.eI,s,B.ul,new A.atD(a),s),A.cS(B.a7h,s,B.aC2,new A.atE(a),A.cF(B.t,s,s,B.h,s,s,s,s,s))],r),B.aR,8,10)],r),B.q,B.i,B.aj),s,B.ap,B.bM,s,B.N),s,s),B.Z,!0),B.n,B.aM,0,s,s,s,s,s,B.ci)}}
+return A.h2(!1,B.X,!0,s,A.i7(!0,A.cQ(A.pz(A.aB(A.b([B.a73,B.a2,B.aDs,B.z,A.x("\u0110\xe3 x\u1ea3y ra s\u1ef1 c\u1ed1 t\u1ea1m th\u1eddi khi hi\u1ec3n th\u1ecb m\xe0n h\xecnh n\xe0y. B\u1ea1n c\xf3 th\u1ec3 quay l\u1ea1i ho\u1eb7c v\u1ec1 trang ch\u1ee7 \u0111\u1ec3 ti\u1ebfp t\u1ee5c h\u1ecdc.",s,s,s,s,B.Oj,B.ae,s),B.c4,A.dS(B.kz,A.b([A.dg(B.eI,s,B.ul,new A.atD(a),s),A.cS(B.a7h,s,B.aC1,new A.atE(a),A.cF(B.t,s,s,B.h,s,s,s,s,s))],r),B.aR,8,10)],r),B.q,B.i,B.aj),s,B.ap,B.bM,s,B.N),s,s),B.Z,!0),B.n,B.aM,0,s,s,s,s,s,B.ci)}}
 A.atD.prototype={
 $0(){var s=$.af_().gY()
 if(s==null)s=A.XE(this.a)
@@ -121482,7 +121482,7 @@ if(h!=null)i=A.cQ(new A.aa(B.aG,A.x(h,l,l,l,l,B.axE,B.ae,l),l),l,l)
 else{h=A.ag(16)
 s=m.e
 r=A.bR(l,l,l,B.jr,l,l,s.gRH(s),l,l,l,"X\xf3a",l)
-h=A.b([A.ce(new A.aa(B.aB,A.aB(A.b([B.aEz,B.z,A.h9(B.aY,!1,s,A.ng(l,new A.eB(4,A.ag(12),B.C),l,B.bc,l,l,l,l,!0,l,l,l,l,l,l,B.aM,!0,l,l,l,l,l,l,l,l,l,l,l,l,l,l,"Nh\u1eadp t\u1eeb ti\u1ebfng Nh\u1eadt, H\xe1n t\u1ef1, Pinyin ho\u1eb7c ngh\u0129a ti\u1ebfng Vi\u1ec7t\u2026",l,l,l,l,l,l,l,l,l,l,!0,!0,!1,l,B.jq,l,l,l,l,l,l,r,l,l,l,l,l,l),l,l,l,l,1,l,!1,l,new A.aMS(m,a),B.ki),B.a1,A.dS(B.aE,A.b([A.cS(B.z4,l,B.aCX,new A.aMT(m,a),A.cF(B.t,l,l,B.h,l,l,l,l,l)),A.cS(B.z_,l,B.aEP,new A.aMU(m,a),A.cF(B.bb,l,l,B.h,l,l,l,l,l)),A.cS(B.a5K,l,B.aD3,new A.aMD(a),A.cF(B.pC,l,l,B.h,l,l,l,l,l))],i),B.aR,8,8)],i),B.y,B.i,B.k),l),l,B.h,0,l,l,l,new A.bt(h,B.oX),l),B.a1],i)
+h=A.b([A.ce(new A.aa(B.aB,A.aB(A.b([B.aEy,B.z,A.h9(B.aY,!1,s,A.ng(l,new A.eB(4,A.ag(12),B.C),l,B.bc,l,l,l,l,!0,l,l,l,l,l,l,B.aM,!0,l,l,l,l,l,l,l,l,l,l,l,l,l,l,"Nh\u1eadp t\u1eeb ti\u1ebfng Nh\u1eadt, H\xe1n t\u1ef1, Pinyin ho\u1eb7c ngh\u0129a ti\u1ebfng Vi\u1ec7t\u2026",l,l,l,l,l,l,l,l,l,l,!0,!0,!1,l,B.jq,l,l,l,l,l,l,r,l,l,l,l,l,l),l,l,l,l,1,l,!1,l,new A.aMS(m,a),B.ki),B.a1,A.dS(B.aE,A.b([A.cS(B.z4,l,B.aCW,new A.aMT(m,a),A.cF(B.t,l,l,B.h,l,l,l,l,l)),A.cS(B.z_,l,B.aEP,new A.aMU(m,a),A.cF(B.bb,l,l,B.h,l,l,l,l,l)),A.cS(B.a5K,l,B.aD2,new A.aMD(a),A.cF(B.pC,l,l,B.h,l,l,l,l,l))],i),B.aR,8,8)],i),B.y,B.i,B.k),l),l,B.h,0,l,l,l,new A.bt(h,B.oX),l),B.a1],i)
 if(m.at==null){s=A.ag(16)
 r=A.b8(A.b([B.a6e,B.bO,A.bp(A.aB(B.aa4,B.y,B.i,B.k),1)],i),B.y,l,B.i,B.k,0)
 q=A.cF(B.t,l,l,B.h,l,B.a1O,new A.bt(A.ag(14),B.C),l,B.ob)
@@ -121629,7 +121629,7 @@ return new A.qx(m,s,r,q,p,n,o?l:null)},
 $S:783}
 A.aM_.prototype={
 $1(a){var s=null
-return A.es(A.ex(s,B.dp,B.h,s,s,B.aEd),s,A.aV(s,new A.Fa(this.a,this.b,this.c,!1,s),B.n,B.YW,s,s,s,s,s,s,B.bc,s,s,s),s)},
+return A.es(A.ex(s,B.dp,B.h,s,s,B.aEc),s,A.aV(s,new A.Fa(this.a,this.b,this.c,!1,s),B.n,B.YW,s,s,s,s,s,s,B.bc,s,s,s),s)},
 $S:784}
 A.aM0.prototype={
 $1(a){return A.co()},
@@ -122045,7 +122045,7 @@ break
 case 6:case 1:return A.p(q,r)
 case 2:return A.o(o.at(-1),r)}})
 return A.q($async$FV,r)},
-K(a){var s=this,r=null,q=A.ex(A.b([A.bR(r,r,r,A.bA(s.f?B.jm:B.yw,r,r,r),r,r,new A.aIS(s),r,r,r,"B\u1eadt/t\u1eaft b\u1ea3n d\u1ecbch ti\u1ebfng Vi\u1ec7t",r)],t.p),B.t,B.h,r,r,B.aBe),p=s.d
+K(a){var s=this,r=null,q=A.ex(A.b([A.bR(r,r,r,A.bA(s.f?B.jm:B.yw,r,r,r),r,r,new A.aIS(s),r,r,r,"B\u1eadt/t\u1eaft b\u1ea3n d\u1ecbch ti\u1ebfng Vi\u1ec7t",r)],t.p),B.t,B.h,r,r,B.aBd),p=s.d
 p===$&&A.a()
 return A.es(q,B.aM,A.vA(new A.aIT(s),p,t.tr),r)}}
 A.aIA.prototype={
@@ -122104,12 +122104,12 @@ f=A.b([A.bp(A.cS(B.a6n,d,B.aF7,q.w||q.r.a!==i.length?d:new A.aIO(q),f),1)],g)
 if(q.w)B.b.I(f,A.b([B.aC,A.bR(d,d,d,B.hL,d,d,new A.aIP(q),d,d,d,"L\xe0m l\u1ea1i",d)],g))
 h.push(A.b8(f,B.q,d,B.i,B.k,0))}h.push(B.c4)
 i=A.ag(14)
-f=A.b([B.aD7,B.ao,A.x(o.e,d,d,d,d,B.ue,d,d)],g)
+f=A.b([B.aD6,B.ao,A.x(o.e,d,d,d,d,B.ue,d,d)],g)
 e=o.r
 if(e.length!==0)B.b.I(f,A.b([B.ax,A.x(e,d,d,d,d,B.axA,d,d)],g))
 e=o.as
 if(e.length!==0)B.b.I(f,A.b([B.ax,A.x(e,d,d,d,d,B.azT,d,d)],g))
-if(o.f.length!==0)B.b.I(f,A.b([B.z,A.dg(B.a6R,d,B.aCH,new A.aIQ(q,o),d)],g))
+if(o.f.length!==0)B.b.I(f,A.b([B.z,A.dg(B.a6R,d,B.aCG,new A.aIQ(q,o),d)],g))
 h.push(A.ce(new A.aa(B.aB,A.aB(f,B.y,B.i,B.k),d),d,B.Xw,0,d,d,d,new A.bt(i,B.S5),d))
 return A.aB(A.b([new A.aA(d,50,s,d),B.eD,A.bp(A.dN(h,d,B.aG,d,B.N,!1),1)],g),B.q,B.i,B.k)},
 $S:798}
@@ -122223,7 +122223,7 @@ s.L$=0
 A.co()
 this.au()},
 K(a){var s=this,r=null,q=t.p
-return A.es(A.ex(A.b([A.bR(r,r,r,B.z3,r,r,A.ul(),r,r,r,"D\u1eebng \u0111\u1ecdc",r)],q),B.bb,B.h,r,r,B.aF0),B.Yb,A.i7(!0,A.dN(A.b([A.ce(new A.aa(B.aG,A.aB(A.b([B.asw,B.z,A.x("D\xe1n v\u0103n b\u1ea3n ti\u1ebfng Trung v\xe0 b\u1ea3n d\u1ecbch t\u01b0\u01a1ng \u1ee9ng. MINAMI s\u1ebd d\xf9ng gi\u1ecdng ph\u1ed5 th\xf4ng Trung Qu\u1ed1c (zh-CN), sau \u0111\xf3 chuy\u1ec3n sang ti\u1ebfng Vi\u1ec7t (vi-VN).",r,r,r,r,A.ci(r,r,B.Xk,r,r,r,r,r,r,r,r,r,r,r,r,r,1.45,!0,r,r,r,r,r,r,r,r),r,r)],q),B.y,B.i,B.k),r),r,B.h,0,r,r,r,r,r),B.ak,s.YZ(s.d,"Nh\u1eadp ho\u1eb7c d\xe1n n\u1ed9i dung ti\u1ebfng Trung...",B.mB,"V\u0103n b\u1ea3n g\u1ed1c \u2013 gi\u1ecdng \u0111\u1ecdc zh-CN","Ti\u1ebfng Trung (\u666e\u901a\u8bdd)"),B.a2,s.YZ(s.e,"Nh\u1eadp ho\u1eb7c d\xe1n b\u1ea3n d\u1ecbch ti\u1ebfng Vi\u1ec7t...",B.a50,"B\u1ea3n d\u1ecbch \u2013 gi\u1ecdng \u0111\u1ecdc vi-VN","Ti\u1ebfng Vi\u1ec7t"),B.c4,new A.fp($.jK(),new A.aK3(s),r,r,t.l9),B.a2,new A.dj(B.dX,r,r,A.nO(B.zc,B.aD9,new A.aK4(s),r),r)],q),r,B.aG,r,B.N,!1),B.Z,!0),r)},
+return A.es(A.ex(A.b([A.bR(r,r,r,B.z3,r,r,A.ul(),r,r,r,"D\u1eebng \u0111\u1ecdc",r)],q),B.bb,B.h,r,r,B.aF0),B.Yb,A.i7(!0,A.dN(A.b([A.ce(new A.aa(B.aG,A.aB(A.b([B.asw,B.z,A.x("D\xe1n v\u0103n b\u1ea3n ti\u1ebfng Trung v\xe0 b\u1ea3n d\u1ecbch t\u01b0\u01a1ng \u1ee9ng. MINAMI s\u1ebd d\xf9ng gi\u1ecdng ph\u1ed5 th\xf4ng Trung Qu\u1ed1c (zh-CN), sau \u0111\xf3 chuy\u1ec3n sang ti\u1ebfng Vi\u1ec7t (vi-VN).",r,r,r,r,A.ci(r,r,B.Xk,r,r,r,r,r,r,r,r,r,r,r,r,r,1.45,!0,r,r,r,r,r,r,r,r),r,r)],q),B.y,B.i,B.k),r),r,B.h,0,r,r,r,r,r),B.ak,s.YZ(s.d,"Nh\u1eadp ho\u1eb7c d\xe1n n\u1ed9i dung ti\u1ebfng Trung...",B.mB,"V\u0103n b\u1ea3n g\u1ed1c \u2013 gi\u1ecdng \u0111\u1ecdc zh-CN","Ti\u1ebfng Trung (\u666e\u901a\u8bdd)"),B.a2,s.YZ(s.e,"Nh\u1eadp ho\u1eb7c d\xe1n b\u1ea3n d\u1ecbch ti\u1ebfng Vi\u1ec7t...",B.a50,"B\u1ea3n d\u1ecbch \u2013 gi\u1ecdng \u0111\u1ecdc vi-VN","Ti\u1ebfng Vi\u1ec7t"),B.c4,new A.fp($.jK(),new A.aK3(s),r,r,t.l9),B.a2,new A.dj(B.dX,r,r,A.nO(B.zc,B.aD8,new A.aK4(s),r),r)],q),r,B.aG,r,B.N,!1),B.Z,!0),r)},
 YZ(a,b,c,d,e){var s=null,r=t.p
 return A.ce(new A.aa(B.aB,A.aB(A.b([A.b8(A.b([A.bA(c,B.bb,s,s),B.aC,A.bp(A.aB(A.b([A.x(e,s,s,s,s,B.aZ,s,s),A.x(d,s,s,s,s,A.ci(s,s,B.Yy,s,s,s,s,s,s,s,s,12,s,s,s,s,s,!0,s,s,s,s,s,s,s,s),s,s)],r),B.y,B.i,B.k),1)],r),B.q,s,B.i,B.k,0),B.a1,A.h9(B.aY,!1,a,A.ng(s,new A.eB(4,A.ag(12),B.oV),s,s,s,s,s,s,!0,s,s,s,s,s,s,B.lp,!0,s,s,s,s,s,s,s,s,s,s,s,s,s,s,b,s,s,s,s,s,s,s,s,s,s,!0,!0,!1,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s),s,s,s,s,12,5,!1,new A.aJZ(this),s,B.u8)],r),B.y,B.i,B.k),s),s,B.h,0,s,s,s,s,s)}}
 A.aK3.prototype={
@@ -122233,10 +122233,10 @@ s=n?A.ul():new A.aK0(this.a)
 r=A.bA(n?B.bE:B.mz,p,p,p)
 o=A.cS(r,p,A.x(n?"D\u1eebng \u0111\u1ecdc song ng\u1eef":"\u0110\u1ecdc song ng\u1eef Trung \u2192 Vi\u1ec7t",p,p,p,p,p,p,p),s,o)
 s=m?A.ul():new A.aK1(this.a)
-s=A.dg(A.bA(m?B.bE:B.ed,p,p,p),p,B.aDf,s,p)
+s=A.dg(A.bA(m?B.bE:B.ed,p,p,p),p,B.aDe,s,p)
 r=l?A.ul():new A.aK2(this.a)
 q=t.p
-return A.aB(A.b([o,B.z,A.dS(B.kz,A.b([s,A.dg(A.bA(l?B.bE:B.ed,p,p,p),p,B.aEm,r,p)],q),B.aR,8,8)],q),B.ct,B.i,B.k)},
+return A.aB(A.b([o,B.z,A.dS(B.kz,A.b([s,A.dg(A.bA(l?B.bE:B.ed,p,p,p),p,B.aEl,r,p)],q),B.aR,8,8)],q),B.ct,B.i,B.k)},
 $S:288}
 A.aK0.prototype={
 $0(){var s=null,r=this.a,q=B.d.ap(r.d.a.a)
@@ -122303,7 +122303,7 @@ s=t.p
 n=A.ex(A.b([A.bR(o,o,o,A.bA(p.w?B.jm:B.yw,o,o,o),o,o,new A.aNk(p),o,o,o,"B\u1eadt/t\u1eaft b\u1ea3n d\u1ecbch ti\u1ebfng Vi\u1ec7t",o),A.bR(o,o,o,B.a5h,o,o,new A.aNl(p),o,o,o,"\u0110\u1ed3ng b\u1ed9 d\u1eef li\u1ec7u t\u1eeb GitHub",o)],s),o,o,o,o,n)
 r=t.fD
 r=A.T(new A.Z(A.b(["N1","N2","N3"],t.s),new A.aNm(p),r),r.i("aj.E"))
-r=A.aB(A.b([B.Ro,B.z,A.dS(B.aE,r,B.aR,6,8),B.aBX],s),B.y,B.i,B.k)
+r=A.aB(A.b([B.Ro,B.z,A.dS(B.aE,r,B.aR,6,8),B.aBW],s),B.y,B.i,B.k)
 q=p.e
 q===$&&A.a()
 return A.es(n,o,A.aB(A.b([new A.aa(B.a1o,r,o),A.bp(A.vA(new A.aNn(p),q,t.rm),1)],s),B.q,B.i,B.k),o)}}
@@ -122364,7 +122364,7 @@ A.aNn.prototype={
 $2(a,b){var s,r,q,p,o,n,m,l,k,j,i,h=null
 if(b.a===B.j7)return B.he
 s=b.c
-if(s!=null)return A.cQ(new A.aa(B.aG,A.aB(A.b([A.x("L\u1ed7i t\u1ea3i d\u1eef li\u1ec7u: "+A.l(s),h,h,h,h,h,h,h),B.a2,new A.Gq(!1,new A.aNd(this.a),h,h,h,h,h,h,!1,h,h,!0,h,B.aD0,h)],t.p),B.q,B.i,B.aj),h),h,h)
+if(s!=null)return A.cQ(new A.aa(B.aG,A.aB(A.b([A.x("L\u1ed7i t\u1ea3i d\u1eef li\u1ec7u: "+A.l(s),h,h,h,h,h,h,h),B.a2,new A.Gq(!1,new A.aNd(this.a),h,h,h,h,h,h,!1,h,h,!0,h,B.aD_,h)],t.p),B.q,B.i,B.aj),h),h,h)
 r=b.b
 if(r==null)r=A.b([],t.Jk)
 s=J.a9(r)
@@ -122385,7 +122385,7 @@ if(l.length!==0){k=A.b([B.ax],n)
 if(!q.a1x(o))k.push(A.ce(B.anj,h,h,h,h,h,h,h,h))
 else{j=A.b([],n)
 if(q.y)j.push(A.ce(new A.aa(B.aB,A.aB(A.b([A.x("K\u1ebft qu\u1ea3: "+q.a4o(o)+"/"+l.length+" c\xe2u \u0111\xfang",h,h,h,h,A.O(a).ok.w,h,h),B.ax,A.x("T\u1ef7 l\u1ec7 \u0111\xfang: "+B.f.aR(q.a4o(o)*100/l.length)+"%",h,h,h,h,h,h,h)],n),B.y,B.i,B.k),h),h,h,h,h,h,h,h,h))
-i=A.b([A.bp(A.Gr(B.a5N,B.aEp,q.y||q.x.a!==l.length?h:new A.aNh(q,o)),1)],n)
+i=A.b([A.bp(A.Gr(B.a5N,B.aEo,q.y||q.x.a!==l.length?h:new A.aNh(q,o)),1)],n)
 if(q.y)B.b.I(i,A.b([B.aC,A.bR(h,h,h,B.hL,h,h,q.gaCy(),h,h,h,"L\xe0m l\u1ea1i b\xe0i",h)],n))
 j.push(A.b8(i,B.q,h,B.i,B.k,0))
 B.b.I(k,j)}B.b.I(m,k)}return A.aB(A.b([new A.aA(h,52,s,h),B.eD,A.bp(A.dN(m,h,B.aG,h,B.N,!1),1)],n),B.q,B.i,B.k)},
@@ -122761,7 +122761,7 @@ case 6:case 1:return A.p(q,r)
 case 2:return A.o(o.at(-1),r)}})
 return A.q($async$Gg,r)},
 K(a3){var s,r,q,p,o,n,m,l=this,k=null,j="M\u1ed9t \u1ea3nh duy nh\u1ea5t (b\u1eaft bu\u1ed9c)",i=l.CW!=null&&l.cx!=null,h=A.ex(k,B.t,B.h,k,k,B.alq),g=A.aV(k,B.a_3,B.n,k,k,new A.aE(k,k,k,A.ag(22),k,B.zv,B.u),k,k,k,k,B.cY,k,k,k),f=A.ag(18),e=A.cq(B.fj,1),d=l.aBK("K\xedch th\u01b0\u1edbc","1 ng\u01b0\u1eddi","2 ng\u01b0\u1eddi/\u1ea3nh c\u01b0\u1edbi",!0),c=l.Pv("12cm","\xa56.980","\xa59.980"),b=l.Pv("15cm","\xa58.980","\xa513.980"),a=l.Pv("20cm","\xa512.980","\xa519.980"),a0=A.ag(12),a1=A.cq(B.fj,1),a2=t.p
-f=A.aV(k,A.aB(A.b([B.asz,B.ao,B.aFd,B.z,d,B.eD,c,b,a,B.eD,A.aV(k,A.aB(A.b([B.aC_,l.aBL("12cm \u01b0u \u0111\xe3i","\xa54.980","\xa57.980",!0)],a2),B.y,B.i,B.k),B.n,k,k,new A.aE(B.pK,k,a1,a0,k,k,B.u),k,k,k,B.m7,B.bc,k,k,k),B.a1,B.aBK,B.a2,new A.aA(1/0,k,A.cS(B.yZ,B.aHm,B.aE0,l.ga2R(),A.cF(B.w6,k,k,B.h,B.en,k,k,k,k)),k)],a2),B.y,B.i,B.k),B.n,k,k,new A.aE(B.h,k,e,f,k,k,B.u),k,k,B.aHV,k,B.aG,k,k,k)
+f=A.aV(k,A.aB(A.b([B.asz,B.ao,B.aFd,B.z,d,B.eD,c,b,a,B.eD,A.aV(k,A.aB(A.b([B.aBZ,l.aBL("12cm \u01b0u \u0111\xe3i","\xa54.980","\xa57.980",!0)],a2),B.y,B.i,B.k),B.n,k,k,new A.aE(B.pK,k,a1,a0,k,k,B.u),k,k,k,B.m7,B.bc,k,k,k),B.a1,B.aBJ,B.a2,new A.aA(1/0,k,A.cS(B.yZ,B.aHm,B.aE_,l.ga2R(),A.cF(B.w6,k,k,B.h,B.en,k,k,k,k)),k)],a2),B.y,B.i,B.k),B.n,k,k,new A.aE(B.h,k,e,f,k,k,B.u),k,k,B.aHV,k,B.aG,k,k,k)
 e=A.x("1. T\u1ea3i m\u1ed9t \u1ea3nh m\u1eabu duy nh\u1ea5t",k,k,k,k,B.kn,k,k)
 a0=l.w
 d=a0==null
@@ -122788,11 +122788,11 @@ a0=a0.d
 if(a0!=null)a0="\u0110\xe3 upload tr\u1ef1c ti\u1ebfp (100%) \u2022 "+a0
 else a0="\u0110ang t\u1ea3i tr\u1ef1c ti\u1ebfp: "+B.f.aR((s==null?0:s)*100)+"%"
 B.b.I(d,A.b([B.a1,r,B.ax,A.x(a0,1,B.aI,k,k,B.axo,k,k)],a2))}d.push(B.ao)
-d.push(A.dS(B.aE,A.b([A.nO(B.a6f,B.aCd,l.z?k:c,k)],a2),B.aR,0,8))
+d.push(A.dS(B.aE,A.b([A.nO(B.a6f,B.aCc,l.z?k:c,k)],a2),B.aR,0,8))
 d=A.aB(d,B.ct,B.i,B.k)}c=A.eX(!1,b,!0,A.aV(k,d,B.n,k,B.St,new A.aE(B.h,k,a1,a,k,k,B.u),k,k,k,k,B.aB,k,k,k),k,!0,k,k,k,k,B.aHB,k,k,k,k,c,k,k,k,k,k,k,k)
 a=A.ag(16)
 a1=A.cq(B.fj,1)
-a=A.aV(k,A.aB(A.b([B.asv,B.z,l.zx(B.jl,"M\u1ed9t \u1ea3nh r\xf5 n\xe9t, th\u1ea5y r\xf5 khu\xf4n m\u1eb7t v\xe0 to\xe0n b\u1ed9 trang ph\u1ee5c; \u1ea3nh c\u01b0\u1edbi hai ng\u01b0\u1eddi v\u1eabn d\xf9ng \u0111\u01b0\u1ee3c."),B.eX,l.zx(B.jl,"\xc1nh s\xe1ng \u0111\u1ec1u, n\u1ec1n \u0111\u01a1n gi\u1ea3n (t\u01b0\u1eddng tr\u01a1n c\xe0ng t\u1ed1t)."),B.eX,l.zx(B.jl,"Kh\xf4ng \u0111eo k\xednh r\xe2m; t\xf3c v\xe0 v\xe1y/\xe1o kh\xf4ng che m\u1ea5t khu\xf4n m\u1eb7t."),B.z,A.aV(k,B.aEx,B.n,k,k,new A.aE(B.pK,k,k,A.ag(10),k,k,B.u),k,k,k,k,B.e9,k,k,k),B.ao,l.zx(B.a3J,"\u1ea2nh \u0111\u01b0\u1ee3c t\u1ea3i tr\u1ef1c ti\u1ebfp qua link k\xfd b\u1ea3o m\u1eadt (kh\xf4ng g\u1eedi base64 qua server). Ch\u1ec9 t\u1ea3i \u1ea3nh c\u1ee7a b\u1ea1n ho\u1eb7c ng\u01b0\u1eddi \u0111\xe3 \u0111\u1ed3ng \xfd.")],a2),B.y,B.i,B.k),B.n,k,k,new A.aE(B.h,k,a1,a,k,k,B.u),k,k,k,k,B.aB,k,k,k)
+a=A.aV(k,A.aB(A.b([B.asv,B.z,l.zx(B.jl,"M\u1ed9t \u1ea3nh r\xf5 n\xe9t, th\u1ea5y r\xf5 khu\xf4n m\u1eb7t v\xe0 to\xe0n b\u1ed9 trang ph\u1ee5c; \u1ea3nh c\u01b0\u1edbi hai ng\u01b0\u1eddi v\u1eabn d\xf9ng \u0111\u01b0\u1ee3c."),B.eX,l.zx(B.jl,"\xc1nh s\xe1ng \u0111\u1ec1u, n\u1ec1n \u0111\u01a1n gi\u1ea3n (t\u01b0\u1eddng tr\u01a1n c\xe0ng t\u1ed1t)."),B.eX,l.zx(B.jl,"Kh\xf4ng \u0111eo k\xednh r\xe2m; t\xf3c v\xe0 v\xe1y/\xe1o kh\xf4ng che m\u1ea5t khu\xf4n m\u1eb7t."),B.z,A.aV(k,B.aEw,B.n,k,k,new A.aE(B.pK,k,k,A.ag(10),k,k,B.u),k,k,k,k,B.e9,k,k,k),B.ao,l.zx(B.a3J,"\u1ea2nh \u0111\u01b0\u1ee3c t\u1ea3i tr\u1ef1c ti\u1ebfp qua link k\xfd b\u1ea3o m\u1eadt (kh\xf4ng g\u1eedi base64 qua server). Ch\u1ec9 t\u1ea3i \u1ea3nh c\u1ee7a b\u1ea1n ho\u1eb7c ng\u01b0\u1eddi \u0111\xe3 \u0111\u1ed3ng \xfd.")],a2),B.y,B.i,B.k),B.n,k,k,new A.aE(B.h,k,a1,a,k,k,B.u),k,k,k,k,B.aB,k,k,k)
 a1=A.x("2. Th\xf4ng s\u1ed1 figure & li\xean h\u1ec7",k,k,k,k,B.kn,k,k)
 d=l.anv()
 if(!l.z){b=l.w
@@ -122811,10 +122811,10 @@ B.b.I(g,A.b([B.a1,A.aV(k,A.x(f,k,k,k,k,B.ayp,k,k),B.n,k,k,new A.aE(B.YE,k,d,e,k,
 e=A.ag(18)
 d=l.CW
 d.toString
-d=A.lG(e,A.fn(B.bo,A.b([new A.aA(k,340,A.bhg("M\xf4 h\xecnh 3D \u0111\u01b0\u1ee3c t\u1ea1o t\u1eeb \u1ea3nh c\u1ee7a b\u1ea1n",k,!0,B.XW,!0,k,k,!1,k,k,k,k,k,k,new A.bg(d,t._b),k,k,k,k,k,k,k,d),k),B.aop],a2),B.A,B.bF,k),B.aK)
+d=A.lG(e,A.fn(B.bo,A.b([new A.aA(k,340,A.bhg("M\xf4 h\xecnh 3D \u0111\u01b0\u1ee3c t\u1ea1o t\u1eeb \u1ea3nh c\u1ee7a b\u1ea1n",k,!0,B.XW,!0,k,k,!1,k,k,k,k,k,k,new A.bg(d,t._b),k,k,k,k,k,k,k,d),k),B.aoq],a2),B.A,B.bF,k),B.aK)
 e=A.x("4. T\u1ea3i file g\u1ed1c cho ch\u1ee7 shop",k,k,k,k,B.kn,k,k)
-c=A.b([A.dg(B.z9,k,B.aAZ,new A.aUb(l),k)],a2)
-if(l.cy!=null)c.push(A.dg(B.z9,k,B.aDl,new A.aUc(l),k))
+c=A.b([A.dg(B.z9,k,B.aAY,new A.aUb(l),k)],a2)
+if(l.cy!=null)c.push(A.dg(B.z9,k,B.aDk,new A.aUc(l),k))
 c=A.dS(B.aE,c,B.aR,10,10)
 b=l.zx(B.a42,"Ch\u1ee7 shop t\u1ea3i .glb/.obj \u0111\u1ec3 s\u1eeda nh\u1eb9, v\xe1 l\u1ed7, ch\u1ec9nh m\u1eb7t/t\xf3c, g\u1eafn \u0111\u1ebf v\xe0 xu\u1ea5t STL tr\u01b0\u1edbc khi in t\u01b0\u1ee3ng 1 m\xe0u cao c\u1ea5p.")
 a=A.ag(16)
@@ -122852,13 +122852,13 @@ q=m.z
 q=A.h9(B.aY,!1,m.f,A.ng(l,B.dO,l,l,l,l,l,l,!0,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,"D\xe1n link trang c\xe1 nh\xe2n ho\u1eb7c Messenger c\u1ee7a b\u1ea1n",l,l,l,l,l,l,l,l,"Link Facebook li\xean h\u1ec7",l,!0,!0,!1,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l),!q,B.aHY,l,l,1,l,!1,l,l,l)
 p=A.ag(12)
 o=t.p
-p=A.b([B.aDj,B.z,i,B.ak,B.aCY,B.z,s,B.ak,r,B.ak,q,B.ak,A.aV(l,B.aEr,B.n,l,l,new A.aE(B.pK,l,A.cq(B.fj,1),p,l,l,B.u),l,l,l,l,B.bc,l,l,l),B.a2,new A.aA(1/0,l,A.cS(B.yZ,B.aHz,B.aDo,m.ga2R(),A.cF(B.w6,l,l,B.h,B.en,B.ql,l,l,l)),l),B.a2],o)
+p=A.b([B.aDi,B.z,i,B.ak,B.aCX,B.z,s,B.ak,r,B.ak,q,B.ak,A.aV(l,B.aEq,B.n,l,l,new A.aE(B.pK,l,A.cq(B.fj,1),p,l,l,B.u),l,l,l,l,B.bc,l,l,l),B.a2,new A.aA(1/0,l,A.cS(B.yZ,B.aHz,B.aDn,m.ga2R(),A.cF(B.w6,l,l,B.h,B.en,B.ql,l,l,l)),l),B.a2],o)
 if(m.dx){i=A.ag(12)
 s=A.cq(B.lf,1)
 r=m.dy
 q=r?l:m.gapv()
 n=r?B.LK:B.a5p
-q=A.b([B.aCB,B.ax,B.aCb,B.a1,new A.aA(1/0,l,A.cS(n,B.aHE,A.x(r?"\u0110ang t\u1ea1o m\xe3\u2026":"T\u1ea1o m\xe3 render cho kh\xe1ch",l,l,l,l,l,l,l),q,l),l)],o)
+q=A.b([B.aCA,B.ax,B.aCa,B.a1,new A.aA(1/0,l,A.cS(n,B.aHE,A.x(r?"\u0110ang t\u1ea1o m\xe3\u2026":"T\u1ea1o m\xe3 render cho kh\xe1ch",l,l,l,l,l,l,l),q,l),l)],o)
 r=m.fr
 if(r!=null)B.b.I(q,A.b([B.a1,A.nC(r,B.aHs,B.axB),B.z,A.dg(B.a61,B.aHf,B.aAD,m.gapc(),l)],o))
 B.b.I(p,A.b([B.a2,A.aV(l,A.aB(q,B.y,B.i,B.k),B.n,l,l,new A.aE(B.lD,l,s,i,l,l,B.u),l,l,B.aHj,l,B.bc,l,l,l)],o))}p.push(A.h9(B.aY,!1,m.r,B.a7R,!m.z,B.aHT,l,l,1,l,!1,l,l,l))
@@ -123128,7 +123128,7 @@ g=o.e.l(0,h)?B.a4s:B.mu
 g=A.bA(g,o.e.l(0,h)?B.wk:B.fi,e,e)
 f=A.x(k.b,e,e,e,e,B.ks,e,e)
 p.push(new A.aa(B.cI,new A.w_(A.er(!1,B.a1x,e,e,!0,e,e,!0,e,new A.ou(g,i,e,e,e,e),e,e,e,e,new A.aUj(o,k),!1,e,e,e,e,e,A.x("20 t\u1eeb v\u1ef1ng \xb7 3 c\u1ea5u tr\xfac \xb7 nghe/\u0111\u1ecdc/t\xecnh hu\u1ed1ng",e,e,e,e,B.axM,e,e),e,f,e,B.za,e),B.ci,!1,0,B.h,e,e,e,new A.bt(new A.cX(j,j,j,j),B.iC),!0,B.aK,B.X,e,e),e))}p.push(B.a1)
-B.b.I(r,p)}r.push(B.aEf)
+B.b.I(r,p)}r.push(B.aEe)
 return A.dN(r,e,B.a1E,e,B.N,!1)},
 $S:809}
 A.aUi.prototype={
@@ -123139,7 +123139,7 @@ $0(){return this.a.ay9(this.b)},
 $S:0}
 A.a2y.prototype={
 K(a){var s=null,r=this.d,q=r===0?0:this.c/r,p=A.ag(16),o=A.cq(B.hm,1),n=t.p
-return A.aV(s,A.aB(A.b([A.b8(A.b([B.a2q,A.x(""+this.c+"/"+r+" b\xe0i",s,s,s,s,B.axn,s,s)],n),B.q,s,B.i,B.k,0),B.id,A.lG(A.ag(8),A.WJ(B.XD,B.fi,7,q),B.aK),B.z,B.aBv],n),B.y,B.i,B.k),B.n,s,s,new A.aE(B.h,s,o,p,s,s,B.u),s,s,s,s,B.qo,s,s,s)}}
+return A.aV(s,A.aB(A.b([A.b8(A.b([B.a2q,A.x(""+this.c+"/"+r+" b\xe0i",s,s,s,s,B.axn,s,s)],n),B.q,s,B.i,B.k,0),B.id,A.lG(A.ag(8),A.WJ(B.XD,B.fi,7,q),B.aK),B.z,B.aBu],n),B.y,B.i,B.k),B.n,s,s,new A.aE(B.h,s,o,p,s,s,B.u),s,s,s,s,B.qo,s,s,s)}}
 A.Cy.prototype={
 K(a){var s=null,r=A.ag(13),q=A.cq(B.hm,1),p=t.p
 return A.aV(s,A.b8(A.b([A.bA(this.c,B.fi,s,s),B.bO,A.bp(A.aB(A.b([A.x(this.d,s,s,s,s,B.o4,s,s),A.x(this.e,s,s,s,s,B.kr,s,s)],p),B.y,B.i,B.k),1)],p),B.q,s,B.i,B.k,0),B.n,s,s,new A.aE(B.h,s,q,r,s,s,B.u),s,s,s,B.xt,B.a1s,s,s,s)}}
@@ -123253,7 +123253,7 @@ o=A.cq(B.hm,1)
 n=A.b([],q)
 for(m=e.x,l=m.length,k=0;k<m.length;m.length===l||(0,A.I)(m),++k){j=m[k]
 i=new A.aI(7,7)
-n.push(new A.aa(B.dD,A.b8(A.b([A.aV(f,A.x(j.a,f,f,f,f,B.azn,B.ae,f),B.n,f,f,new A.aE(B.pu,f,f,new A.cX(i,i,i,i),f,f,B.u),f,f,f,f,B.xw,f,f,54),B.aC,new A.e3(1,B.b5,A.x(j.b,f,f,f,f,B.uk,f,f),f),A.bR(f,f,f,B.rs,f,f,new A.aIv(g,j),f,f,f,f,B.bI)],q),B.y,f,B.i,B.k,0),f))}n.push(new A.dj(B.dX,f,f,A.nO(B.a5X,B.aCO,new A.aIw(g,e),f),f))
+n.push(new A.aa(B.dD,A.b8(A.b([A.aV(f,A.x(j.a,f,f,f,f,B.azn,B.ae,f),B.n,f,f,new A.aE(B.pu,f,f,new A.cX(i,i,i,i),f,f,B.u),f,f,f,f,B.xw,f,f,54),B.aC,new A.e3(1,B.b5,A.x(j.b,f,f,f,f,B.uk,f,f),f),A.bR(f,f,f,B.rs,f,f,new A.aIv(g,j),f,f,f,f,B.bI)],q),B.y,f,B.i,B.k,0),f))}n.push(new A.dj(B.dX,f,f,A.nO(B.a5X,B.aCN,new A.aIw(g,e),f),f))
 p.push(A.aV(f,A.aB(n,B.y,B.i,B.k),B.n,f,f,new A.aE(B.h,f,o,r,f,f,B.u),f,f,f,f,B.aB,f,f,f))
 p.push(B.ak)
 p.push(new A.aa(B.cI,A.x("\u0110\u1eccC HI\u1ec2U \xb7 V\u0102N B\u1ea2N C\xd4NG VI\u1ec6C",f,f,f,f,B.kp,f,f),f))
@@ -123667,7 +123667,7 @@ p=A.cq(B.wW,1)
 s.push(new A.aa(B.xD,A.aV(n,A.x(r,n,n,n,n,B.ayU,n,n),B.n,n,n,new A.aE(B.pp,n,p,q,n,n,B.u),n,n,n,n,B.dj,n,n,1/0),n))}s.push(B.eD)
 if(J.eS(o.ax)){if(o.r||o.w)l=B.ZX
 else{r=o.as
-l=r!=null?A.aB(A.b([B.zb,B.a1,A.x(r,n,n,n,n,B.ui,B.ae,n),B.a2,A.cS(B.hL,n,B.ih,o.ga4c(),A.cF(B.t,n,n,B.h,n,n,n,n,n))],l),B.q,B.i,B.aj):B.aEv}l=A.cQ(new A.aa(B.bM,l,n),n,n)}else l=A.Ab(n,new A.aUo(o),J.aZ(o.ax),B.bc,n,B.N,new A.aUp(),!1)
+l=r!=null?A.aB(A.b([B.zb,B.a1,A.x(r,n,n,n,n,B.ui,B.ae,n),B.a2,A.cS(B.hL,n,B.ih,o.ga4c(),A.cF(B.t,n,n,B.h,n,n,n,n,n))],l),B.q,B.i,B.aj):B.aEu}l=A.cQ(new A.aa(B.bM,l,n),n,n)}else l=A.Ab(n,new A.aUo(o),J.aZ(o.ax),B.bc,n,B.N,new A.aUp(),!1)
 s.push(A.bp(l,1))
 s.push(B.ane)
 return A.es(m,B.aM,A.i7(!0,A.aB(s,B.q,B.i,B.k),B.Z,!0),n)}}
@@ -123797,12 +123797,12 @@ o.push(B.ao)
 q=r.r
 o.push(A.x(q.length===0?"Ch\u01b0a c\xf3 b\u1ea3n d\u1ecbch ti\u1ebfng Vi\u1ec7t t\u1ef1 \u0111\u1ed9ng. B\u1ea1n c\xf3 th\u1ec3 tham kh\u1ea3o ngh\u0129a g\u1ed1c ti\u1ebfng Anh b\xean d\u01b0\u1edbi ho\u1eb7c th\u1eed l\u1ea1i sau.":q,s,s,s,s,B.Ow,s,s))
 q=this.b
-if(q.length!==0)B.b.I(o,A.b([B.a2,B.aBd,B.ax,A.x(q,s,s,s,s,B.Oj,s,s)],p))
+if(q.length!==0)B.b.I(o,A.b([B.a2,B.aBc,B.ax,A.x(q,s,s,s,s,B.Oj,s,s)],p))
 o.push(B.c5)
-q=A.dg(B.z6,s,B.aB_,new A.aUC(r),s)
+q=A.dg(B.z6,s,B.aAZ,new A.aUC(r),s)
 o.push(A.dS(B.aE,A.b([q,A.dg(B.z1,s,B.Q5,r.r.length===0?s:new A.aUD(r),s)],p),B.aR,8,8))
 o.push(B.a2)
-o.push(B.aDE)
+o.push(B.aDD)
 return new A.aa(B.a1T,A.i7(!0,A.pz(A.aB(o,B.y,B.i,B.aj),s,B.ap,s,s,B.N),B.Z,!0),s)},
 $S:820}
 A.aUC.prototype={
@@ -123853,7 +123853,7 @@ m=n.r
 if(!(m.length!==0))m=l.length!==0?"EN: "+l:"Ch\u01b0a c\xf3 ngh\u0129a ti\u1ebfng Vi\u1ec7t"
 r.push(A.x(m,3,B.aI,p,p,p,p,p))
 r.push(A.x(n.r.length!==0?"D\u1ecbch t\u1ef1 \u0111\u1ed9ng":"Ngh\u0129a g\u1ed1c ti\u1ebfng Anh (CC-CEDICT)",p,p,p,p,B.Ou,p,p))
-r.push(new A.dj(B.ce,p,p,A.nO(B.a64,B.aCI,B.d.ap(n.r).length===0?p:new A.aUl(o,n),p),p))
+r.push(new A.dj(B.ce,p,p,A.nO(B.a64,B.aCH,B.d.ap(n.r).length===0?p:new A.aUl(o,n),p),p))
 return A.ce(A.er(!1,p,p,p,!0,p,p,!0,p,p,p,p,p,p,new A.aUm(o,n),!1,p,p,p,p,p,A.aB(r,B.y,B.i,B.k),p,s,p,B.z7,p),p,B.h,0,p,B.Z,p,p,p)},
 $S:160}
 A.aUm.prototype={
@@ -123996,11 +123996,11 @@ f=A.ex(i,B.bb,B.h,i,i,B.alp)
 s=t.p
 r=A.b([],s)
 for(q=1;q<=9;++q)r.push(A.hY(i,i,i,A.x("HSK "+B.j.k(q),i,i,i,i,i,i,i),i,new A.aV2(j,q),j.w===q,i,i))
-r=A.b([B.aE5,B.ao,B.aAx,B.ak,A.dS(B.aE,r,B.aR,8,8),B.ak],s)
+r=A.b([B.aE4,B.ao,B.aAx,B.ak,A.dS(B.aE,r,B.aR,8,8),B.ak],s)
 if(j.w>=7)B.b.I(r,A.b([B.z,B.aFj],s))
 if(!j.f)r.push(A.x("\u0110ang t\u1ea3i n\u1ed9i dung HSK "+B.j.k(j.w)+"\u2026",i,i,i,i,i,i,i))
 if(j.f&&h.length!==0){p=A.WJ(i,i,8,e)
-B.b.I(r,A.b([p,B.z,A.x(j.e?"HSK "+B.j.k(j.w)+": \u0111\xe3 ho\xe0n th\xe0nh "+B.j.k(g)+"/"+B.j.k(h.length)+" b\xe0i":"\u0110ang t\u1ea3i ti\u1ebfn \u0111\u1ed9 h\u1ecdc\u2026",i,i,i,i,i,i,i)],s))}if(j.f&&h.length===0)r.push(B.aBy)
+B.b.I(r,A.b([p,B.z,A.x(j.e?"HSK "+B.j.k(j.w)+": \u0111\xe3 ho\xe0n th\xe0nh "+B.j.k(g)+"/"+B.j.k(h.length)+" b\xe0i":"\u0110ang t\u1ea3i ti\u1ebfn \u0111\u1ed9 h\u1ecdc\u2026",i,i,i,i,i,i,i)],s))}if(j.f&&h.length===0)r.push(B.aBx)
 s=A.b([A.ce(new A.aa(B.hB,A.aB(r,B.y,B.i,B.k),i),i,B.h,0,i,i,i,i,i),B.a2],s)
 if(j.w===1||j.f)for(r=h.length,o=0;o<h.length;h.length===r||(0,A.I)(h),++o){n=h[o]
 p=n.a
@@ -124096,7 +124096,7 @@ return A.j(n.Ui(),$async$FL)
 case 5:case 4:case 1:return A.p(q,r)}})
 return A.q($async$FL,r)},
 K(a){var s,r,q,p,o,n,m=this,l=null,k=m.a.c,j=A.ex(l,l,l,l,l,new A.iK(k.c,l,l)),i=t.p,h=A.b([A.x(k.b,l,l,l,l,B.Mj,l,l),B.z,A.x(k.d,l,l,l,l,B.ud,l,l)],i),g=k.e
-if(g.length!==0){s=A.b([B.c4,B.aCi,B.z],i)
+if(g.length!==0){s=A.b([B.c4,B.aCh,B.z],i)
 for(r=g.length,q=0;q<g.length;g.length===r||(0,A.I)(g),++q)s.push(new A.ey(B.wM,l,l,0,l,l,l,new A.aa(B.aB,A.x(g[q],l,l,l,l,B.ud,l,l),l),l))
 B.b.I(h,s)}h.push(B.c4)
 h.push(B.aAK)
@@ -124104,14 +124104,14 @@ h.push(B.z)
 for(g=k.f,s=g.length,q=0;q<g.length;g.length===s||(0,A.I)(g),++q){p=g[q]
 r=A.x(p.a,l,l,l,l,B.axN,l,l)
 h.push(new A.ey(l,l,l,0,l,l,l,A.er(!1,l,l,l,!0,l,l,!0,l,l,l,l,l,l,l,!1,l,l,l,l,l,A.x(p.b+" \xb7 "+p.c,l,l,l,l,l,l,l),l,r,l,A.bR(l,l,l,B.rp,l,l,new A.aJS(p,k),l,l,l,"Nghe ph\xe1t \xe2m ti\u1ebfng Trung",l),l),l))}g=k.r
-if(g.length!==0)B.b.I(h,A.b([B.z,B.aBx],i))
+if(g.length!==0)B.b.I(h,A.b([B.z,B.aBw],i))
 for(s=g.length,q=0;q<g.length;g.length===s||(0,A.I)(g),++q){o=g[q]
 h.push(new A.ey(l,l,l,0,l,l,l,new A.aa(B.aB,A.aB(A.b([A.x(o.a,l,l,l,l,B.ayt,l,l),A.x(o.b,l,l,l,l,B.azI,l,l),B.ax,A.x(o.c,l,l,l,l,l,l,l),new A.dj(B.dX,l,l,A.bR(l,l,l,B.rp,l,l,new A.aJT(o,k),l,l,l,"Nghe c\xe2u ti\u1ebfng Trung",l),l)],i),B.y,B.i,B.k),l),l))}h.push(B.a2)
-h.push(B.aEj)
+h.push(B.aEi)
 h.push(B.ao)
-h.push(B.aCL)
+h.push(B.aCK)
 h.push(B.a2)
-h.push(B.aCk)
+h.push(B.aCj)
 h.push(B.z)
 if(!m.w)h.push(m.ana(k.w[m.d]))
 if(m.w){g=m.r
@@ -124119,7 +124119,7 @@ s=k.w
 r=s.length
 n=A.x("K\u1ebft qu\u1ea3: "+g+"/"+r,l,l,l,l,B.Pd,l,l)
 i=A.b([n,B.ao,A.x(g===r?"Xu\u1ea5t s\u1eafc! B\xe0i h\u1ecdc \u0111\xe3 \u0111\u01b0\u1ee3c \u0111\xe1nh d\u1ea5u ho\xe0n th\xe0nh.":"H\xe3y \xf4n l\u1ea1i t\u1eeb v\u1ef1ng v\xe0 th\u1eed l\u1ea1i b\xe0i t\u1eadp \u0111\u1ec3 ho\xe0n th\xe0nh b\xe0i h\u1ecdc.",l,l,l,l,l,l,l)],i)
-if(m.r!==s.length)i.push(A.fV(B.aCr,new A.aJU(m),l))
+if(m.r!==s.length)i.push(A.fV(B.aCq,new A.aJU(m),l))
 h.push(A.ce(new A.aa(B.aG,A.aB(i,B.q,B.i,B.k),l),l,B.wM,l,l,l,l,l,l))}if(m.a.d)h.push(B.ank)
 return A.es(j,l,A.dN(h,l,B.aG,l,B.N,!1),l)},
 ana(a){var s,r,q,p,o,n=this,m=null,l=A.b([A.x("C\xe2u "+(n.d+1)+"/"+n.a.c.w.length,m,m,m,m,B.Mj,m,m),B.z,A.x(a.a,m,m,m,m,B.o1,m,m),B.z],t.p)
@@ -124627,7 +124627,7 @@ an9(){var s,r,q,p=this,o=null
 if(p.ay==="Ph\u1ed5 th\xf4ng"){if(p.f||p.w)return B.Vq
 s=p.x
 if(s!=null){r=t.p
-return A.cQ(new A.aa(B.bM,A.aB(A.b([B.zb,B.a1,A.x(s,o,o,o,o,B.az1,B.ae,o),B.a2,A.dS(B.kz,A.b([A.cS(B.hL,o,B.ih,p.gOT(),A.cF(B.t,o,o,B.h,o,o,o,o,o)),A.XY(B.aCA,o,new A.aVj(p),o)],r),B.aR,8,8)],r),B.q,B.i,B.aj),o),o,o)}s=p.at
+return A.cQ(new A.aa(B.bM,A.aB(A.b([B.zb,B.a1,A.x(s,o,o,o,o,B.az1,B.ae,o),B.a2,A.dS(B.kz,A.b([A.cS(B.hL,o,B.ih,p.gOT(),A.cF(B.t,o,o,B.h,o,o,o,o,o)),A.XY(B.aCz,o,new A.aVj(p),o)],r),B.aR,8,8)],r),B.q,B.i,B.aj),o),o,o)}s=p.at
 s===$&&A.a()
 if(B.d.ap(s.a.a).length===0)return B.Vt}s=p.at
 s===$&&A.a()
@@ -124648,7 +124648,7 @@ return q}catch(p){s=A.a2(p)
 r=A.aN(p)
 A.fs().$1("MINAMI dictionary build error: "+A.l(s)+"\n"+A.l(r))
 q=t.p
-return A.es(A.ex(o,B.t,B.h,A.XD(a)?A.bR(o,o,o,B.eI,o,o,new A.aW5(a),o,o,o,"Quay l\u1ea1i",o):o,o,B.alo),B.aM,A.i7(!0,A.aB(A.b([this.YV(),B.eD,A.bp(A.cQ(new A.aa(B.cY,A.aB(A.b([B.aC3,B.a2,A.lO(B.ih,o,new A.aW6(this),o),A.fV(B.ul,new A.aW7(a),o)],q),B.q,B.i,B.aj),o),o,o),1)],q),B.q,B.i,B.k),B.Z,!0),o)}},
+return A.es(A.ex(o,B.t,B.h,A.XD(a)?A.bR(o,o,o,B.eI,o,o,new A.aW5(a),o,o,o,"Quay l\u1ea1i",o):o,o,B.alo),B.aM,A.i7(!0,A.aB(A.b([this.YV(),B.eD,A.bp(A.cQ(new A.aa(B.cY,A.aB(A.b([B.aC2,B.a2,A.lO(B.ih,o,new A.aW6(this),o),A.fV(B.ul,new A.aW7(a),o)],q),B.q,B.i,B.aj),o),o,o),1)],q),B.q,B.i,B.k),B.Z,!0),o)}},
 aya(a){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f="count",e=h.gPW(),d=A.b([],t.SN),c=h.cy
 if(c.length!==0){s=t.S
 r=A.f0(c,0,A.j_(8,f,s),A.a0(c).c).eu(0)
@@ -124678,8 +124678,8 @@ if(h.ay==="Ph\u1ed5 th\xf4ng"){k=A.b([],s)
 if(h.f)B.b.I(k,A.b([B.avf,B.aC,B.a2h],s))
 else{j=h.x
 if(j!=null)B.b.I(k,A.b([B.a7a,B.eW,A.bp(A.x(j,g,g,g,g,B.OA,g,g),1),A.fV(B.ih,h.gOT(),g)],s))
-else if(!h.r)B.b.I(k,A.b([B.a2m,A.fV(B.aDK,h.gOT(),g)],s))
-else B.b.I(k,A.b([B.a2k,A.fV(B.aB0,h.gaAc(),g)],s))}p.push(new A.aa(B.xG,A.b8(k,B.q,g,B.i,B.k,0),g))}if(h.ay!=="Ph\u1ed5 th\xf4ng"){m=A.T(new A.Z(B.a9U,new A.aVf(h),m),l)
+else if(!h.r)B.b.I(k,A.b([B.a2m,A.fV(B.aDJ,h.gOT(),g)],s))
+else B.b.I(k,A.b([B.a2k,A.fV(B.aB_,h.gaAc(),g)],s))}p.push(new A.aa(B.xG,A.b8(k,B.q,g,B.i,B.k,0),g))}if(h.ay!=="Ph\u1ed5 th\xf4ng"){m=A.T(new A.Z(B.a9U,new A.aVf(h),m),l)
 p.push(new A.aA(g,42,A.dN(m,g,B.di,g,B.as,!1),g))}m=h.CW
 if(m==="Y\xeau th\xedch")m="T\u1eea \u0110\xc3 L\u01afU ("+h.cx.a+")"
 else if(m==="L\u1ecbch s\u1eed")m="TRA C\u1ee8U G\u1ea6N \u0110\xc2Y"
@@ -124880,9 +124880,9 @@ p.push(B.ak)
 p.push(A.x(o.dS(n,"meaning"),r,r,r,r,B.Ow,r,r))
 if(o.dS(n,"romaji").length!==0)B.b.I(p,A.b([B.z,A.x("Th\xf4ng tin / \xe2m H\xe1n Vi\u1ec7t: "+o.dS(n,"romaji"),r,r,r,r,B.ayR,r,r)],i))
 m=s.f
-if(m.length!==0)B.b.I(p,A.b([B.xh,B.aBl,B.z,A.nC(m,r,B.Pk)],i))
+if(m.length!==0)B.b.I(p,A.b([B.xh,B.aBk,B.z,A.nC(m,r,B.Pk)],i))
 p.push(B.xh)
-p.push(A.dS(B.aE,A.b([A.dg(B.z6,r,B.aE6,new A.aVL(s.e),r),A.dg(B.z1,r,B.Q5,new A.aVM(o,n),r)],i),B.aR,8,8))
+p.push(A.dS(B.aE,A.b([A.dg(B.z6,r,B.aE5,new A.aVL(s.e),r),A.dg(B.z1,r,B.Q5,new A.aVM(o,n),r)],i),B.aR,8,8))
 return A.dN(p,b,B.a1R,r,B.N,!1)},
 $S:835}
 A.aVK.prototype={
@@ -125100,11 +125100,11 @@ s.toString
 A.bl(s,!1).cC(A.cc(new A.aWJ(b),null,t.z))},
 fD(a,b,c,d,e){var s=null,r=A.ag(18),q=a.O(0.1),p=A.ag(14),o=t.p
 return A.ce(A.eX(!1,s,!0,new A.aa(B.aG,A.b8(A.b([A.aV(s,A.bA(b,a,s,26),B.n,s,s,new A.aE(q,s,s,p,s,s,B.u),s,48,s,s,s,s,s,48),B.LH,A.bp(A.aB(A.b([A.x(e,s,s,s,s,B.kq,s,s),B.ax,A.x(d,s,s,s,s,B.axu,s,s)],o),B.y,B.i,B.k),1),B.a6L],o),B.q,s,B.i,B.k,0),s),s,!0,s,s,s,s,s,s,s,s,s,c,s,s,s,s,s,s,s),B.aK,s,0,s,s,s,new A.bt(r,B.iC),s)},
-aoG(){var s,r,q=this,p=null,o=A.ag(20),n=t.p,m=A.b([A.b8(A.b([B.alz,B.dQ,B.a2y],n),B.q,p,B.i,B.k,0),B.ak,new A.aA(1/0,p,A.cS(B.a5v,B.aHi,B.aC8,new A.aW9(q),A.cF(B.bb,p,p,B.h,B.kc,p,new A.bt(A.ag(14),B.C),p,p)),p),B.a1,A.b8(A.b([A.bp(A.dg(B.a6N,B.aHt,B.aFI,new A.aWa(q),A.h4(p,p,p,p,p,p,p,p,p,B.t,p,B.kc,B.ea,p,new A.bt(A.ag(14),B.C),B.S8,p,p,p,p)),1),B.bO,A.bp(A.dg(B.a6a,B.aHC,B.aCe,new A.aWb(q),A.h4(p,p,p,p,p,p,p,p,p,B.bb,p,B.kc,B.ea,p,new A.bt(A.ag(14),B.C),B.Sd,p,p,p,p)),1)],n),B.q,p,B.i,B.k,0)],n)
+aoG(){var s,r,q=this,p=null,o=A.ag(20),n=t.p,m=A.b([A.b8(A.b([B.alz,B.dQ,B.a2y],n),B.q,p,B.i,B.k,0),B.ak,new A.aA(1/0,p,A.cS(B.a5v,B.aHi,B.aC7,new A.aW9(q),A.cF(B.bb,p,p,B.h,B.kc,p,new A.bt(A.ag(14),B.C),p,p)),p),B.a1,A.b8(A.b([A.bp(A.dg(B.a6N,B.aHt,B.aFI,new A.aWa(q),A.h4(p,p,p,p,p,p,p,p,p,B.t,p,B.kc,B.ea,p,new A.bt(A.ag(14),B.C),B.S8,p,p,p,p)),1),B.bO,A.bp(A.dg(B.a6a,B.aHC,B.aCd,new A.aWb(q),A.h4(p,p,p,p,p,p,p,p,p,B.bb,p,B.kc,B.ea,p,new A.bt(A.ag(14),B.C),B.Sd,p,p,p,p)),1)],n),B.q,p,B.i,B.k,0)],n)
 if($.cJ().gct()==null){s=q.e||q.f||!q.r?p:q.gP7()
 r=A.cF(B.t,p,p,B.h,B.ic,B.di,new A.bt(A.ag(14),B.C),p,p)
 B.b.I(m,A.b([B.a2,new A.aA(1/0,p,A.cS(B.mC,B.aHd,A.x(q.e?"\u0110ang n\u1ed1i Google...":u.W,1,p,p,!1,B.o9,p,p),s,r),p)],n))}m.push(B.z)
-m.push(B.aBO)
+m.push(B.aBN)
 return A.ce(new A.aa(B.aG,A.aB(m,B.y,B.i,B.k),p),B.aK,B.ZO,0,B.aHD,p,p,new A.bt(o,B.Sf),p)},
 aws(){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e=g.c
 e.toString
@@ -125114,7 +125114,7 @@ r=e?18:22
 q=e?24:27
 e=A.ag(24)
 p=t.p
-o=A.b([A.b8(A.b([B.aly,B.bO,B.a2s],p),B.q,f,B.i,B.k,0),new A.aA(f,14,f,f),A.x("H\u1ecdc ti\u1ebfng Nh\u1eadt & ti\u1ebfng Trung cho ng\u01b0\u1eddi Vi\u1ec7t s\u1ed1ng t\u1ea1i Nh\u1eadt",f,f,f,f,A.ci(f,f,B.h,f,f,f,f,f,f,f,f,q,f,f,B.a9,f,1.2,!0,f,f,f,f,f,f,f,f),f,f),new A.aA(f,10,f,f),A.x("JLPT N5\u2013N1, BJT \u0111i l\xe0m, HSK 1\u20139, thi th\u1eed b\u1eb1ng l\xe1i v\xe0 h\u01b0\u1edbng d\u1eabn cu\u1ed9c s\u1ed1ng t\u1ea1i Nh\u1eadt \u2014 mi\u1ec5n ph\xed, h\u1ecdc th\u1eed ngay kh\xf4ng c\u1ea7n \u0111\u0103ng nh\u1eadp.",f,f,f,f,A.ci(f,f,B.h,f,f,f,f,f,f,f,f,13.5,f,f,f,f,1.45,!0,f,f,f,f,f,f,f,f),f,f),new A.aA(f,18,f,f),new A.aA(1/0,f,A.cS(B.a6o,f,B.aCC,new A.aWl(g),A.cF(B.h,f,f,B.wx,f,B.a1N,B.nm,f,f)),f)],p)
+o=A.b([A.b8(A.b([B.aly,B.bO,B.a2s],p),B.q,f,B.i,B.k,0),new A.aA(f,14,f,f),A.x("H\u1ecdc ti\u1ebfng Nh\u1eadt & ti\u1ebfng Trung cho ng\u01b0\u1eddi Vi\u1ec7t s\u1ed1ng t\u1ea1i Nh\u1eadt",f,f,f,f,A.ci(f,f,B.h,f,f,f,f,f,f,f,f,q,f,f,B.a9,f,1.2,!0,f,f,f,f,f,f,f,f),f,f),new A.aA(f,10,f,f),A.x("JLPT N5\u2013N1, BJT \u0111i l\xe0m, HSK 1\u20139, thi th\u1eed b\u1eb1ng l\xe1i v\xe0 h\u01b0\u1edbng d\u1eabn cu\u1ed9c s\u1ed1ng t\u1ea1i Nh\u1eadt \u2014 mi\u1ec5n ph\xed, h\u1ecdc th\u1eed ngay kh\xf4ng c\u1ea7n \u0111\u0103ng nh\u1eadp.",f,f,f,f,A.ci(f,f,B.h,f,f,f,f,f,f,f,f,13.5,f,f,f,f,1.45,!0,f,f,f,f,f,f,f,f),f,f),new A.aA(f,18,f,f),new A.aA(1/0,f,A.cS(B.a6o,f,B.aCB,new A.aWl(g),A.cF(B.h,f,f,B.wx,f,B.a1N,B.nm,f,f)),f)],p)
 n=$.cJ()
 if(n.gct()==null){m=g.e||g.f||!g.r?f:g.gP7()
 l=A.cF(B.h,f,f,B.wx,B.ic,B.di,B.nm,f,f)
@@ -125122,9 +125122,9 @@ if(g.e)k="\u0110ang n\u1ed1i Google..."
 else k=g.r?u.W:"\u0110ang chu\u1ea9n b\u1ecb \u0111\u0103ng nh\u1eadp..."
 B.b.I(o,A.b([new A.aA(f,10,f,f),new A.aA(1/0,f,A.cS(B.mC,B.aHP,A.x(k,1,f,f,!1,B.o9,f,f),m,l),f)],p))}o.push(new A.aA(f,10,f,f))
 m=g.gPm()
-l=A.bp(A.dg(B.a66,f,B.aDJ,m,A.h4(f,f,f,f,f,f,f,f,f,B.h,f,f,B.e9,f,B.nm,B.S6,f,f,f,f)),1)
+l=A.bp(A.dg(B.a66,f,B.aDI,m,A.h4(f,f,f,f,f,f,f,f,f,B.h,f,f,B.e9,f,B.nm,B.S6,f,f,f,f)),1)
 k=n.gct()!=null?f:new A.aWm(g)
-o.push(A.b8(A.b([l,new A.aA(10,f,f,f),A.bp(A.dg(B.yX,B.aHO,B.aDP,k,A.h4(f,f,f,f,B.pv,f,f,f,f,B.h,f,f,B.e9,f,B.nm,B.S7,f,f,f,f)),1)],p),B.q,f,B.i,B.k,0))
+o.push(A.b8(A.b([l,new A.aA(10,f,f,f),A.bp(A.dg(B.yX,B.aHO,B.aDO,k,A.h4(f,f,f,f,B.pv,f,f,f,f,B.h,f,f,B.e9,f,B.nm,B.S7,f,f,f,f)),1)],p),B.q,f,B.i,B.k,0))
 if(n.gct()==null){n=g.f
 B.b.I(o,A.b([new A.aA(f,10,f,f),A.Xo(n,!0,g.e||n||!g.r?f:g.ga2q())],p))}o.push(new A.aA(f,10,f,f))
 g.a.toString
@@ -125141,17 +125141,17 @@ j=g.fD(B.pt,B.jo,new A.aWs(g),"H\u1ed7 tr\u1ee3 h\u1ed9i tho\u1ea1i Vi\u1ec7t \u
 i=g.fD(B.t,B.ec,new A.aWt(g),"T\u1eeb v\u1ef1ng, Kanji, ng\u1eef ph\xe1p N5\u2013N1 v\xe0 \u0111\u1ecdc hi\u1ec3u theo c\u1ea5p \u0111\u1ed9","Ti\u1ebfng Nh\u1eadt JLPT & \u0111\u1ecdc hi\u1ec3u")
 h=t.Dv
 h=A.T(new A.Z(A.b(["N1","N2","N3"],t.s),new A.aWu(g),h),h.i("aj.E"))
-return A.dN(A.b([e,B.c4,o,B.tU,B.aAY,B.a1,m,n,l,k,j,B.c5,B.aEX,B.a1,i,B.a1,B.aCs,B.z,A.dS(B.aE,h,B.aR,8,8),B.ak,B.aAM,B.z,A.dS(B.aE,A.rn(9,new A.aWv(g),!0,t.l7),B.aR,8,8),g.fD(B.bb,B.eb,new A.aWw(g),"T\u1eeb v\u1ef1ng, m\u1eabu c\xe2u v\xe0 b\xe0i luy\u1ec7n theo c\u1ea5p \u0111\u1ed9","L\u1ed9 tr\xecnh ti\u1ebfng Trung HSK 1\u20139"),g.fD(B.wh,B.jp,new A.aWx(g),"Kh\xe1m ph\xe1 kh\xf4ng gian thi\u1ebft k\u1ebf v\xe0 m\xf4 h\xecnh 3D","MINAMI 3D Studio"),g.fD(B.lE,B.rn,new A.aWo(g),"SIM, Internet, nh\xe0 \u1edf, b\u1eb1ng l\xe1i v\xe0 th\u1ee7 t\u1ee5c","Cu\u1ed9c s\u1ed1ng Nh\u1eadt B\u1ea3n"),g.fD(B.w7,B.mv,new A.aWp(g),"\u4eee\u514d\u30fb\u672c\u514d\u30fb\u539f\u4ed8, thi th\u1eed, \xf4n c\xe2u sai v\xe0 t\xecm tr\u01b0\u1eddng l\xe1i xe","Thi b\u1eb1ng l\xe1i xe Nh\u1eadt B\u1ea3n")],p),f,new A.ab(s,12,s,28),f,B.N,!1)},
+return A.dN(A.b([e,B.c4,o,B.tU,B.aAX,B.a1,m,n,l,k,j,B.c5,B.aEX,B.a1,i,B.a1,B.aCr,B.z,A.dS(B.aE,h,B.aR,8,8),B.ak,B.aAL,B.z,A.dS(B.aE,A.rn(9,new A.aWv(g),!0,t.l7),B.aR,8,8),g.fD(B.bb,B.eb,new A.aWw(g),"T\u1eeb v\u1ef1ng, m\u1eabu c\xe2u v\xe0 b\xe0i luy\u1ec7n theo c\u1ea5p \u0111\u1ed9","L\u1ed9 tr\xecnh ti\u1ebfng Trung HSK 1\u20139"),g.fD(B.wh,B.jp,new A.aWx(g),"Kh\xe1m ph\xe1 kh\xf4ng gian thi\u1ebft k\u1ebf v\xe0 m\xf4 h\xecnh 3D","MINAMI 3D Studio"),g.fD(B.lE,B.rn,new A.aWo(g),"SIM, Internet, nh\xe0 \u1edf, b\u1eb1ng l\xe1i v\xe0 th\u1ee7 t\u1ee5c","Cu\u1ed9c s\u1ed1ng Nh\u1eadt B\u1ea3n"),g.fD(B.w7,B.mv,new A.aWp(g),"\u4eee\u514d\u30fb\u672c\u514d\u30fb\u539f\u4ed8, thi th\u1eed, \xf4n c\xe2u sai v\xe0 t\xecm tr\u01b0\u1eddng l\xe1i xe","Thi b\u1eb1ng l\xe1i xe Nh\u1eadt B\u1ea3n")],p),f,new A.ab(s,12,s,28),f,B.N,!1)},
 axf(){var s=this,r=s.fD(B.t,B.a4E,s.gPm(),"T\u1eeb v\u1ef1ng, Kanji, ng\u1eef ph\xe1p v\xe0 \u0111\u1ecdc hi\u1ec3u theo c\u1ea5p \u0111\u1ed9","JLPT N5\u2013N1"),q=t.Dv
 q=A.T(new A.Z(A.b(["N1","N2","N3"],t.s),new A.aWA(s),q),q.i("aj.E"))
-return A.dN(A.b([B.aB5,B.ao,B.aBt,B.c5,r,B.z,A.dS(B.aE,q,B.aR,8,8),s.fD(B.fi,B.mu,new A.aWB(s),"12 b\xe0i h\u1ecdc th\u1ef1c t\u1ebf: k\xednh ng\u1eef, email, h\u1ecdp, kh\xe1ch h\xe0ng v\xe0 \u0111\xe0m ph\xe1n","BJT \u2013 ti\u1ebfng Nh\u1eadt th\u01b0\u01a1ng m\u1ea1i"),s.fD(B.pi,B.yP,new A.aWC(s),"Game h\u1ed9i tho\u1ea1i: combini, ramen, ga t\xe0u, shiyakusho \u2014 b\u1eadt mic n\xf3i ti\u1ebfng Nh\u1eadt","Ph\u1ed1 Kagoshima nh\u1eadp vai"),s.fD(B.lE,B.a4q,new A.aWD(s),"Luy\u1ec7n t\xecnh hu\u1ed1ng th\u1ef1c t\u1ebf t\u1ea1i Nh\u1eadt","Giao ti\u1ebfp ti\u1ebfng Nh\u1eadt"),s.fD(B.bb,B.ec,new A.aWE(s),"L\u1ed9 tr\xecnh ti\u1ebfng Trung theo c\u1ea5p \u0111\u1ed9","HSK 1\u20136"),B.z,A.dS(B.aE,A.rn(6,new A.aWF(s),!0,t.l7),B.aR,8,8),s.fD(B.bb,B.mz,new A.aWG(s),"Tra c\u1ee9u v\xe0 nghe ph\xe1t \xe2m","T\u1eeb \u0111i\u1ec3n Trung \u2013 Vi\u1ec7t"),B.ak,B.R7],t.p),null,B.ma,null,B.N,!1)},
+return A.dN(A.b([B.aB4,B.ao,B.aBs,B.c5,r,B.z,A.dS(B.aE,q,B.aR,8,8),s.fD(B.fi,B.mu,new A.aWB(s),"12 b\xe0i h\u1ecdc th\u1ef1c t\u1ebf: k\xednh ng\u1eef, email, h\u1ecdp, kh\xe1ch h\xe0ng v\xe0 \u0111\xe0m ph\xe1n","BJT \u2013 ti\u1ebfng Nh\u1eadt th\u01b0\u01a1ng m\u1ea1i"),s.fD(B.pi,B.yP,new A.aWC(s),"Game h\u1ed9i tho\u1ea1i: combini, ramen, ga t\xe0u, shiyakusho \u2014 b\u1eadt mic n\xf3i ti\u1ebfng Nh\u1eadt","Ph\u1ed1 Kagoshima nh\u1eadp vai"),s.fD(B.lE,B.a4q,new A.aWD(s),"Luy\u1ec7n t\xecnh hu\u1ed1ng th\u1ef1c t\u1ebf t\u1ea1i Nh\u1eadt","Giao ti\u1ebfp ti\u1ebfng Nh\u1eadt"),s.fD(B.bb,B.ec,new A.aWE(s),"L\u1ed9 tr\xecnh ti\u1ebfng Trung theo c\u1ea5p \u0111\u1ed9","HSK 1\u20136"),B.z,A.dS(B.aE,A.rn(6,new A.aWF(s),!0,t.l7),B.aR,8,8),s.fD(B.bb,B.mz,new A.aWG(s),"Tra c\u1ee9u v\xe0 nghe ph\xe1t \xe2m","T\u1eeb \u0111i\u1ec3n Trung \u2013 Vi\u1ec7t"),B.ak,B.R7],t.p),null,B.ma,null,B.N,!1)},
 apV(){var s=this
-return A.dN(A.b([B.aDX,B.ao,B.aDq,B.c5,s.fD(B.t,B.eb,s.gPm(),"Kanji, t\u1eeb v\u1ef1ng, ng\u1eef ph\xe1p v\xe0 JLPT","T\u1eeb \u0111i\u1ec3n Nh\u1eadt \u2013 Vi\u1ec7t"),s.fD(B.bb,B.ri,new A.aWf(s),"Ch\u1eef H\xe1n, Pinyin v\xe0 ngh\u0129a ti\u1ebfng Vi\u1ec7t","T\u1eeb \u0111i\u1ec3n Trung \u2013 Vi\u1ec7t"),s.fD(B.pt,B.mz,new A.aWg(s),"Vi\u1ec7t \u21c4 Nh\u1eadt v\xe0 Vi\u1ec7t \u21c4 Trung","Phi\xean d\u1ecbch hai chi\u1ec1u")],t.p),null,B.ma,null,B.N,!1)},
-aBp(){var s,r,q,p=this,o=null,n=t.p,m=A.b([B.aBT,B.ao,B.aAO,B.c5],n)
+return A.dN(A.b([B.aDW,B.ao,B.aDp,B.c5,s.fD(B.t,B.eb,s.gPm(),"Kanji, t\u1eeb v\u1ef1ng, ng\u1eef ph\xe1p v\xe0 JLPT","T\u1eeb \u0111i\u1ec3n Nh\u1eadt \u2013 Vi\u1ec7t"),s.fD(B.bb,B.ri,new A.aWf(s),"Ch\u1eef H\xe1n, Pinyin v\xe0 ngh\u0129a ti\u1ebfng Vi\u1ec7t","T\u1eeb \u0111i\u1ec3n Trung \u2013 Vi\u1ec7t"),s.fD(B.pt,B.mz,new A.aWg(s),"Vi\u1ec7t \u21c4 Nh\u1eadt v\xe0 Vi\u1ec7t \u21c4 Trung","Phi\xean d\u1ecbch hai chi\u1ec1u")],t.p),null,B.ma,null,B.N,!1)},
+aBp(){var s,r,q,p=this,o=null,n=t.p,m=A.b([B.aBS,B.ao,B.aAN,B.c5],n)
 if($.cJ().gct()==null){s=p.e||p.f||!p.r?o:p.gP7()
 r=A.cF(o,o,o,o,B.ic,B.di,new A.bt(A.ag(14),B.C),o,o)
 s=A.cS(B.mC,B.aHw,A.x(p.e?"\u0110ang n\u1ed1i Google...":u.W,1,o,o,!1,B.bs,o,o),s,r)
-r=A.dg(B.yX,B.aHn,B.aCM,new A.aWK(p),A.h4(o,o,o,o,o,o,o,o,o,o,o,B.auZ,o,o,new A.bt(A.ag(14),B.C),o,o,o,o,o))
+r=A.dg(B.yX,B.aHn,B.aCL,new A.aWK(p),A.h4(o,o,o,o,o,o,o,o,o,o,o,B.auZ,o,o,new A.bt(A.ag(14),B.C),o,o,o,o,o))
 q=p.f
 B.b.I(m,A.b([new A.aA(1/0,o,s,o),B.a1,new A.aA(1/0,o,r,o),B.a1,A.Xo(q,!1,p.e||q||!p.r?o:p.ga2q()),B.c5],n))}m.push(p.fD(B.t,B.yx,new A.aWL(p),"Th\xf4ng tin t\xe0i kho\u1ea3n v\xe0 c\xe1 nh\xe2n","H\u1ed3 s\u01a1 h\u1ecdc vi\xean"))
 m.push(p.fD(B.bb,B.mw,new A.aWM(p),"K\u1ebft n\u1ed1i v\xe0 trao \u0111\u1ed5i c\xf9ng ng\u01b0\u1eddi h\u1ecdc","C\u1ed9ng \u0111\u1ed3ng MINAMI"))
@@ -125423,12 +125423,12 @@ return A.q($async$vp,r)},
 axX(){var s,r,q=this,p=null
 $.cJ()
 s=t.p
-r=A.b([B.a6C,B.ak,B.aDv,B.a1,A.x(!q.f?"\u0110ang ki\u1ec3m tra t\xe0i kho\u1ea3n MINAMI\u2026":"B\u1ea1n c\u1ea7n \u0111\u0103ng nh\u1eadp ho\u1eb7c \u0111\u0103ng k\xfd th\xe0nh vi\xean \u0111\u1ec3 v\xe0o game. Nh\xe2n v\u1eadt trong game s\u1ebd hi\u1ec3n th\u1ecb t\xean t\xe0i kho\u1ea3n c\u1ee7a b\u1ea1n.",p,p,p,p,B.ud,B.ae,p)],s)
+r=A.b([B.a6C,B.ak,B.aDu,B.a1,A.x(!q.f?"\u0110ang ki\u1ec3m tra t\xe0i kho\u1ea3n MINAMI\u2026":"B\u1ea1n c\u1ea7n \u0111\u0103ng nh\u1eadp ho\u1eb7c \u0111\u0103ng k\xfd th\xe0nh vi\xean \u0111\u1ec3 v\xe0o game. Nh\xe2n v\u1eadt trong game s\u1ebd hi\u1ec3n th\u1ecb t\xean t\xe0i kho\u1ea3n c\u1ee7a b\u1ea1n.",p,p,p,p,B.ud,B.ae,p)],s)
 if(q.f&&$.BP!=null)B.b.I(r,A.b([B.a1,A.x("Kh\xf4ng k\u1ebft n\u1ed1i \u0111\u01b0\u1ee3c d\u1ecbch v\u1ee5 t\xe0i kho\u1ea3n: "+A.l($.BP),p,p,p,p,B.ui,B.ae,p)],s))
 r.push(B.c5)
-r.push(new A.aA(1/0,p,A.cS(B.a5R,p,B.aDx,!q.f?p:new A.aXE(q),p),p))
+r.push(new A.aA(1/0,p,A.cS(B.a5R,p,B.aDw,!q.f?p:new A.aXE(q),p),p))
 r.push(B.z)
-r.push(new A.aA(1/0,p,A.dg(B.a6c,p,B.aDa,!q.f?p:new A.aXF(q),p),p))
+r.push(new A.aA(1/0,p,A.dg(B.a6c,p,B.aD9,!q.f?p:new A.aXF(q),p),p))
 r.push(B.z)
 r.push(A.fV(B.ul,new A.aXG(q),p))
 return A.cQ(A.pz(new A.ez(B.So,A.ce(new A.aa(B.bM,A.aB(r,B.q,B.i,B.aj),p),p,p,2,p,p,p,p,p),p),p,B.ap,B.bM,p,B.N),p,p)},
@@ -125759,13 +125759,13 @@ j.a.toString
 r=A.bme()
 if(r){r=A.ag(14)
 o=A.cq(B.Yq,1)
-B.b.I(s,A.b([A.aV(i,A.b8(A.b([B.a5m,B.bO,B.a2z,B.aC,A.cS(B.a5o,B.aHJ,B.aB7,j.gapa(),i)],h),B.q,i,B.i,B.k,0),B.n,i,i,new A.aE(B.lx,i,o,r,i,i,B.u),i,i,B.aHW,i,B.xA,i,i,1/0),B.z],h))}h=A.b([j.aF9()],h)
+B.b.I(s,A.b([A.aV(i,A.b8(A.b([B.a5m,B.bO,B.a2z,B.aC,A.cS(B.a5o,B.aHJ,B.aB6,j.gapa(),i)],h),B.q,i,B.i,B.k,0),B.n,i,i,new A.aE(B.lx,i,o,r,i,i,B.u),i,i,B.aHW,i,B.xA,i,i,1/0),B.z],h))}h=A.b([j.aF9()],h)
 if(j.x!=null)h.push(A.eM(0,new A.ez(B.Sn,A.pz(j.apU(),i,B.ap,i,i,B.N),i),i,i,0,0,i,i))
 s.push(A.fn(B.bo,h,B.A,B.bF,i))
 s.push(B.a1)
 if(j.x==null)s.push(j.aBU())
 s.push(B.z)
-s.push(B.aCZ)
+s.push(B.aCY)
 h=A.dN(s,i,B.a1q,i,B.N,!1)}return A.es(g,i,h,i)},
 aF9(){var s,r=this,q=null,p=r.gnH(),o=p.a.h(0,p.b.a)
 o.toString
@@ -125776,7 +125776,7 @@ if(p!=null)o.push(new A.aa(B.m8,A.x(p,q,q,q,q,B.MF,q,q),q))
 p=r.k2==="dazaifu"?"\u0110i tr\xean \u0111\u01b0\u1eddng h\xe0ng c\xe2y anh \u0111\xe0o \xb7 v\xe0o tr\u01b0\u1eddng, cu\u1ed1i \u0111\u01b0\u1eddng l\xe0 \u0111\u1ec1n Tenmangu \xb7 \u1ea2nh Dazaifu: Nam":"\u0110i t\u1edbi c\u1eeda \u0111\u1ec3 v\xe0o trong \xb7 \u0111i xu\u1ed1ng c\u1eeda d\u01b0\u1edbi \u0111\u1ec3 ra ph\u1ed1 \xb7 \u1ea2nh Kagoshima: Nam"
 o.push(new A.aa(B.xv,A.x(p,q,q,q,q,A.ci(q,q,A.bo(4288254604),q,q,q,q,q,q,q,q,11,q,q,q,q,q,!0,q,q,q,q,q,q,q,q),q,q),q))
 return A.aB(o,B.y,B.i,B.k)},
-aFp(a,b,c,d){var s,r,q,p,o,n,m,l,k,j=null,i=A.b([B.aoo],t.p)
+aFp(a,b,c,d){var s,r,q,p,o,n,m,l,k,j=null,i=A.b([B.aop],t.p)
 for(s=460*b,r=s/2,q=-c*0.04,p=c*1.04,o=a.a,n=0;n<6;++n){m=B.zF[n].a
 l=m[0]
 k=this.ok?1:0.82
@@ -125787,7 +125787,7 @@ r=190*b
 q=110*b
 i.push(A.eM(c*0.05,A.lG(A.ag(14),new A.Dv(u.d,q,r,j),B.aK),q,j,(940-o*s)*b-95*b,j,j,r))
 i.push(A.eM(0,B.a_F,c*0.3,j,0,0,j,j))
-i.push(B.aoq)
+i.push(B.aor)
 return i},
 yB(a,b,c){var s=null,r=B.l.O(0.42)
 return A.h2(!1,B.X,!0,s,A.eX(!1,s,!0,new A.aA(38,38,A.bA(a,B.h,s,20),s),B.ey,!0,s,s,s,s,b,s,s,s,s,c,s,s,s,s,s,s,s),B.n,r,0,s,s,B.VS,s,s,B.ci)},
@@ -125854,11 +125854,11 @@ apU(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a=this,a0=null,a1=a.x
 a1.toString
 if(a.at){s=A.ag(24)
 r=t.p
-q=A.b([new A.Ob(B.oA,64,"",a0),B.z,A.x(a1.x,a0,a0,a0,a0,B.O7,B.ae,a0),B.z,B.aEq],r)
+q=A.b([new A.Ob(B.oA,64,"",a0),B.z,A.x(a1.x,a0,a0,a0,a0,B.O7,B.ae,a0),B.z,B.aEp],r)
 for(p=a.as,o=p.length,n=0;n<p.length;p.length===o||(0,A.I)(p),++n){m=p[n]
 l=A.x(m.a,a0,a0,a0,a0,a0,a0,a0)
 q.push(A.er(!1,B.Z,!0,a0,!0,a0,a0,!0,a0,a0,a0,a0,a0,a0,a0,!1,a0,a0,a0,a0,a0,A.x(m.b+" \xb7 "+m.c,a0,a0,a0,a0,a0,a0,a0),a0,l,a0,A.bR(a0,a0,a0,B.rp,a0,a0,new A.aX9(m),a0,a0,a0,"Nghe l\u1ea1i",a0),a0))}q.push(B.ak)
-q.push(A.b8(A.b([A.bp(A.XY(B.aB6,a0,new A.aXa(a,a1),A.h4(a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,B.en,a0,a0,a0,a0,a0,a0,a0,a0)),1),B.bO,A.bp(A.lO(B.aAN,a0,new A.aXb(a),A.cF(a0,a0,a0,a0,B.en,a0,a0,a0,a0)),1)],r),B.q,a0,B.i,B.k,0))
+q.push(A.b8(A.b([A.bp(A.XY(B.aB5,a0,new A.aXa(a,a1),A.h4(a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,a0,B.en,a0,a0,a0,a0,a0,a0,a0,a0)),1),B.bO,A.bp(A.lO(B.aAM,a0,new A.aXb(a),A.cF(a0,a0,a0,a0,B.en,a0,a0,a0,a0)),1)],r),B.q,a0,B.i,B.k,0))
 return A.ce(new A.aa(B.hB,A.aB(q,B.q,B.i,B.k),a0),a0,a0,8,a0,a0,B.hn,new A.bt(s,B.vd),a0)}s=a1.w
 r=a.y
 k=s[r]
@@ -125874,7 +125874,7 @@ i=t.p
 r=A.b8(A.b([new A.Ob(o,64,""+r+"-"+A.l(l),a0),B.bO,A.bp(A.aB(A.b([A.x(a1.c+" \xb7 "+a1.d,a0,a0,a0,a0,B.bs,a0,a0),A.x("C\xf9ng luy\u1ec7n nh\xe9 \xb7 L\u01b0\u1ee3t "+(r+1)+"/"+s,a0,a0,a0,a0,B.o8,a0,a0)],i),B.y,B.i,B.k),1),A.bR(a0,a0,a0,B.a5U,a0,a0,new A.aXc(a),a0,a0,a0,"\u0110\xf3ng h\u1ed9i tho\u1ea1i",a0)],i),B.q,a0,B.i,B.k,0)
 l=a.amP()
 o=A.ag(14)
-o=A.b([r,l,B.a2,A.aV(a0,A.aB(A.b([A.x(k.a,a0,a0,a0,a0,B.ayj,a0,a0),B.ax,A.x(k.b,a0,a0,a0,a0,B.axP,a0,a0),B.ax,A.x(k.c,a0,a0,a0,a0,B.o0,a0,a0),B.z,A.dg(B.rs,a0,B.aE7,a.gaES(),a0)],i),B.y,B.i,B.k),B.n,a0,a0,new A.aE(B.WP,a0,a0,o,a0,a0,B.u),a0,a0,a0,a0,B.e9,a0,a0,1/0),B.a1,B.aFB,B.z],i)
+o=A.b([r,l,B.a2,A.aV(a0,A.aB(A.b([A.x(k.a,a0,a0,a0,a0,B.ayj,a0,a0),B.ax,A.x(k.b,a0,a0,a0,a0,B.axP,a0,a0),B.ax,A.x(k.c,a0,a0,a0,a0,B.o0,a0,a0),B.z,A.dg(B.rs,a0,B.aE6,a.gaES(),a0)],i),B.y,B.i,B.k),B.n,a0,a0,new A.aE(B.WP,a0,a0,o,a0,a0,B.u),a0,a0,a0,a0,B.e9,a0,a0,1/0),B.a1,B.aFB,B.z],i)
 for(r=k.d,n=0;n<3;++n){h=r[n]
 l=p?new A.aXd(a,h):a0
 g=j===h
@@ -125885,10 +125885,10 @@ e=h.d
 if(e>=10)e="L\u1ecbch s\u1ef1"
 else e=e>0?"Ng\u1eafn g\u1ecdn":"H\u1ecfi l\u1ea1i"
 o.push(new A.aa(B.fq,A.XY(A.aB(A.b([A.x(g+e+" \xb7 "+h.a,a0,a0,a0,a0,B.azY,a0,a0),A.x(h.b+" \xb7 "+h.c,a0,a0,a0,a0,B.o8,a0,a0)],i),B.y,B.i,B.k),a0,l,f),a0))}o.push(B.a2)
-if(!a.ch&&p)o.push(new A.dj(B.ce,a0,a0,A.dg(B.a5Z,a0,B.aBb,a.gaEo(),a0),a0))
+if(!a.ch&&p)o.push(new A.dj(B.ce,a0,a0,A.dg(B.a5Z,a0,B.aBa,a.gaEo(),a0),a0))
 if(a.ch){l=A.ag(12)
 g=A.cq(B.wF,1)
-B.b.I(o,A.b([A.aV(a0,A.aB(A.b([B.aCG,B.ax,A.x(a.gpA().a,a0,a0,a0,a0,B.ob,a0,a0),A.x(a.gpA().b+" \xb7 "+a.gpA().c,a0,a0,a0,a0,B.Nj,a0,a0),B.ax,B.aEI,new A.dj(B.ce,a0,a0,A.dg(B.rs,a0,B.aBs,new A.aXe(a),a0),a0)],i),B.y,B.i,B.k),B.n,a0,a0,new A.aE(B.vW,a0,g,l,a0,a0,B.u),a0,a0,a0,a0,B.bc,a0,a0,1/0),B.a2],i))}l=p?new A.aXf(a):a0
+B.b.I(o,A.b([A.aV(a0,A.aB(A.b([B.aCF,B.ax,A.x(a.gpA().a,a0,a0,a0,a0,B.ob,a0,a0),A.x(a.gpA().b+" \xb7 "+a.gpA().c,a0,a0,a0,a0,B.Nj,a0,a0),B.ax,B.aEH,new A.dj(B.ce,a0,a0,A.dg(B.rs,a0,B.aBr,new A.aXe(a),a0),a0)],i),B.y,B.i,B.k),B.n,a0,a0,new A.aE(B.vW,a0,g,l,a0,a0,B.u),a0,a0,a0,a0,B.bc,a0,a0,1/0),B.a2],i))}l=p?new A.aXf(a):a0
 g=p?new A.aXg(a):a0
 f=p?a.gayh():a0
 e=A.cF(a.cy?B.iV:a0,a0,a0,a0,B.LG,a0,a0,a0,a0)
@@ -125908,7 +125908,7 @@ for(g=A.a0(r).i("fy<1,i>"),g=A.dn(new A.fy(r,new A.aXh(),g),g.i("y.E")),g=A.a0J(
 l.push(A.ur(a0,A.x(r,a0,a0,a0,a0,B.d4,a0,a0),new A.aXi(a,r),B.bI))}o.push(A.dS(B.aE,l,B.aR,6,6))
 o.push(B.a1)
 r=a1.b
-if(A.bml(r).length!==0){l=A.b([B.a1,B.aD6],i)
+if(A.bml(r).length!==0){l=A.b([B.a1,B.aD5],i)
 for(r=A.bml(r),r=A.f0(r,0,A.j_(2,"count",t.S),A.a0(r).c),g=r.$ti,r=new A.bS(r,r.gC(0),g.i("bS<aj.E>")),g=g.i("aj.E");r.u();){b=r.d
 if(b==null)b=g.a(b)
 l.push(A.b8(A.b([new A.e3(1,B.b5,A.x(b.a+"\n"+b.b+" \xb7 "+b.c,a0,a0,a0,a0,B.ay1,a0,a0),a0),A.bR(a0,a0,a0,B.a5S,a0,a0,new A.aXj(b),a0,a0,a0,"Nghe c\xe2u m\u1eabu",a0)],i),B.q,a0,B.i,B.k,0))}B.b.I(o,l)}if(!p){r=A.ag(12)
@@ -126219,7 +126219,7 @@ i=r.w
 if(i)h=B.akV
 else h=a4.k2==="dazaifu"?B.eO:B.fI
 k.push(A.eM(a1,A.aV(a1,A.fv(a1,a1,a1,new A.a6Z(r,s,h,a1),B.a0),B.n,a1,a1,new A.aE(q,a1,j,p,a1,a1,B.u),a1,80,B.aHN,a1,a1,a1,a1,108),a1,a1,10,a1,10,a1))
-k.push(B.aor)
+k.push(B.aoo)
 s=A.b([A.qA(A.bA(i?B.yR:B.yG,a1,a1,16),A.x(r.b,a1,a1,a1,a1,a1,a1,a1),a1)],l)
 if(!i&&a4.x==null){q=a4.p1?"Quay v\u1ec1 ch\u1ebf \u0111\u1ed9 2.5D":"Xem th\u1eed \u0111\u1ed3 h\u1ecda 3D"
 B.b.I(s,A.b([B.eW,A.bbJ(a4.yB(B.jp,B.aHv,new A.aYb(a4)),q)],l))}k.push(A.eM(a1,A.b8(s,B.q,a1,B.i,B.aj,0),a1,a1,a1,10,10,a1))
@@ -128431,7 +128431,7 @@ l=A.b([],r)
 if(a0.ax)l.push(A.bR(a1,a1,a1,B.z3,a1,a1,a0.gaF8(),a1,a1,a1,"D\u1eebng \u0111\u1ecdc",a1))
 k=a0.fx
 if(k.length!==0)l.push(A.bR(a1,a1,a1,B.zc,a1,a1,a0.gaos(),a1,a1,a1,"X\xf3a l\u1ecbch s\u1eed",a1))
-a4=A.ex(l,s,B.h,a4,a1,B.aDL)
+a4=A.ex(l,s,B.h,a4,a1,B.aDK)
 l=m?10:14
 if(n)j=6
 else j=m?8:12
@@ -128443,7 +128443,7 @@ g=A.b([A.b8(A.b([A.bp(new A.Og(g===B.bA,B.t,"\ud83c\uddfb\ud83c\uddf3 Vi\u1ec7t 
 f=!n
 if(f){e=a0.ay
 d=A.bA(B.yz,e?B.h:s,a1,16)
-e=A.baa(d,B.h,B.aCf,A.ci(a1,a1,e?B.h:B.a8,a1,a1,a1,a1,a1,a1,a1,a1,12,a1,a1,B.cu,a1,a1,!0,a1,a1,a1,a1,a1,a1,a1,a1),new A.aZS(a0),e,s)
+e=A.baa(d,B.h,B.aCe,A.ci(a1,a1,e?B.h:B.a8,a1,a1,a1,a1,a1,a1,a1,a1,12,a1,a1,B.cu,a1,a1,!0,a1,a1,a1,a1,a1,a1,a1,a1),new A.aZS(a0),e,s)
 d=a0.ch
 c=A.bA(B.ed,d?B.h:s,a1,16)
 d=A.baa(c,B.h,B.aAF,A.ci(a1,a1,d?B.h:B.a8,a1,a1,a1,a1,a1,a1,a1,a1,12,a1,a1,B.cu,a1,a1,!0,a1,a1,a1,a1,a1,a1,a1,a1),new A.aZT(a0),d,s)
@@ -128453,7 +128453,7 @@ a=a0.r
 if(b==="vi-VN")b="Vi\u1ec7t \u2192 "+(a===B.bA?a2:a3)
 else b=(a===B.bA?a2:a3)+" \u2192 Vi\u1ec7t"
 b=A.b([e,d,A.ur(c,A.x(b,a1,a1,a1,a1,B.d4,a1,a1),a0.gaFf(),a1)],r)
-if(a0.dy!=null&&a0.CW)b.push(A.ur(B.a5j,B.aE4,new A.aZU(a0),a1))
+if(a0.dy!=null&&a0.CW)b.push(A.ur(B.a5j,B.aE3,new A.aZU(a0),a1))
 B.b.I(g,A.b([B.z,A.dS(B.aE,b,B.kA,6,8)],r))}e=a0.dy
 if(e!=null&&!a0.CW&&f){f=A.ag(10)
 d=A.cq(B.wW,1)
@@ -128475,14 +128475,14 @@ k=k.length
 if(k===0){k=A.bA(B.ro,s.O(0.45),a1,52)
 j=a0.r===B.bA?"Vi\u1ec7t \u21c4 Nh\u1eadt":"Vi\u1ec7t \u21c4 Trung"
 j=A.x("H\u1ed9i tho\u1ea1i 2 chi\u1ec1u "+j,a1,a1,a1,a1,A.ci(a1,a1,s,a1,a1,a1,a1,a1,a1,a1,a1,18,a1,a1,B.Q,a1,a1,!0,a1,a1,a1,a1,a1,a1,a1,a1),B.ae,a1)
-k=A.cQ(A.pz(A.aB(A.b([k,B.a2,j,B.z,B.aEn,B.ak,A.dS(B.kz,a0.r===B.bA?A.b([a0.vt("Xin ch\xe0o, r\u1ea5t vui \u0111\u01b0\u1ee3c g\u1eb7p b\u1ea1n."),a0.vt("\u3059\u307f\u307e\u305b\u3093\u3001\u99c5\u306f\u3069\u3053\u3067\u3059\u304b\uff1f"),a0.vt("C\xe1i n\xe0y gi\xe1 bao nhi\xeau?")],r):A.b([a0.vt("Xin ch\xe0o, b\u1ea1n kh\u1ecfe kh\xf4ng?"),a0.vt("\u4f60\u597d\uff0c\u8bf7\u95ee\u6d17\u624b\u95f4\u5728\u54ea\u91cc\uff1f"),a0.vt("T\xednh ti\u1ec1n gi\xfap t\xf4i nh\xe9.")],r),B.aR,8,8)],r),B.q,B.i,B.aj),a1,B.ap,B.bM,a1,B.N),a1,a1)}else k=A.Ab(a0.f,new A.aZX(a0,s),k,B.aB,a1,B.N,new A.aZY(),!1)
+k=A.cQ(A.pz(A.aB(A.b([k,B.a2,j,B.z,B.aEm,B.ak,A.dS(B.kz,a0.r===B.bA?A.b([a0.vt("Xin ch\xe0o, r\u1ea5t vui \u0111\u01b0\u1ee3c g\u1eb7p b\u1ea1n."),a0.vt("\u3059\u307f\u307e\u305b\u3093\u3001\u99c5\u306f\u3069\u3053\u3067\u3059\u304b\uff1f"),a0.vt("C\xe1i n\xe0y gi\xe1 bao nhi\xeau?")],r):A.b([a0.vt("Xin ch\xe0o, b\u1ea1n kh\u1ecfe kh\xf4ng?"),a0.vt("\u4f60\u597d\uff0c\u8bf7\u95ee\u6d17\u624b\u95f4\u5728\u54ea\u91cc\uff1f"),a0.vt("T\xednh ti\u1ec1n gi\xfap t\xf4i nh\xe9.")],r),B.aR,8,8)],r),B.q,B.i,B.aj),a1,B.ap,B.bM,a1,B.N),a1,a1)}else k=A.Ab(a0.f,new A.aZX(a0,s),k,B.aB,a1,B.N,new A.aZY(),!1)
 k=A.bp(k,1)
 j=a0.e
 i=a0.Q?"Ho\u1eb7c g\xf5 c\xe2u c\u1ea7n d\u1ecbch t\u1ea1i \u0111\xe2y\u2026":"Nh\u1eadp v\u0103n b\u1ea3n c\u1ea7n d\u1ecbch (fallback khi kh\xf4ng c\xf3 micro)\u2026"
 h=j.a.a.length===0?a1:A.bR(a1,a1,a1,B.yY,a1,a1,new A.aZZ(a0),a1,a1,a1,"X\xf3a",a1)
 h=A.bp(A.h9(B.aY,!1,j,A.ng(a1,new A.eB(4,A.ag(14),B.C),a1,B.qn,a1,a1,a1,a1,!0,a1,a1,a1,a1,a1,a1,B.aM,!0,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,i,a1,a1,a1,a1,a1,a1,a1,a1,a1,a1,!0,!0,!1,a1,a1,a1,a1,a1,a1,a1,a1,h,a1,a1,a1,a1,a1,a1),a1,B.aHH,a1,a1,3,1,!1,new A.aZN(a0),new A.aZO(a0),B.Md),1)
 j=a0.at?a1:new A.aZP(a0)
-j=A.b8(A.b([h,B.aC,A.cS(B.a5O,B.aHI,B.aDT,j,A.cF(s,a1,a1,B.h,a1,B.aB,new A.bt(A.ag(14),B.C),a1,a1))],r),B.hs,a1,B.i,B.k,0)
+j=A.b8(A.b([h,B.aC,A.cS(B.a5O,B.aHI,B.aDS,j,A.cF(s,a1,a1,B.h,a1,B.aB,new A.bt(A.ag(14),B.C),a1,a1))],r),B.hs,a1,B.i,B.k,0)
 i=n?6:10
 h=q?"\u0110ang nghe Vi\u1ec7t\u2026":"N\xf3i ti\u1ebfng Vi\u1ec7t"
 g=a0.r===B.bA
@@ -129348,7 +129348,7 @@ o=A.T(new A.Z(o,new A.aRZ(p),s),s.i("aj.E"))
 return new A.aa(B.m7,A.aB(o,B.q,B.i,B.k),null)},
 K(a){return A.bbv(new A.aSN(this),$.cJ().gAw(),t.FB)},
 ane(){var s,r,q,p,o,n,m,l,k,j,i=this,h=null,g=J.iq(i.CW,new A.aRm(i)),f=A.T(g,g.$ti.i("y.E"))
-g=A.aV(h,B.aDZ,B.n,h,h,new A.aE(B.Fg.O(0.14),h,h,A.ag(8),h,h,B.u),h,h,h,B.fq,B.e9,h,h,h)
+g=A.aV(h,B.aDY,B.n,h,h,new A.aE(B.Fg.O(0.14),h,h,A.ag(8),h,h,B.u),h,h,h,B.fq,B.e9,h,h,h)
 s=A.ag(18)
 r=A.h9(B.aY,!1,i.y,A.ng(h,new A.eB(4,A.ag(12),B.h7),h,B.aB,h,h,h,h,!0,new A.eB(4,A.ag(12),B.h7),h,h,h,h,h,B.lb,!0,h,h,h,h,new A.eB(4,A.ag(12),B.ve),h,h,h,h,h,h,h,h,h,"Chia s\u1ebb ghi ch\xe9p, Kanji, c\xe2u h\u1ecfi h\u1ecdc ti\u1ebfng Nh\u1eadt...",h,h,h,h,h,h,h,h,h,h,!0,!0,!1,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h),h,h,h,h,4,h,!1,h,h,h)
 q=i.w
@@ -129356,13 +129356,13 @@ p=t.fo
 p=A.T(new A.Z(B.aaM,new A.aRn(),p),p.i("aj.E"))
 o=i.ok?h:new A.aRo(i)
 n=t.p
-o=A.b8(A.b([B.aEb,B.aC,new A.qP(p,q,h,h,o,h,h,8,h,h,h,h,24,!1,!1,48,h,h,!1,h,h,h,h,B.es,h,!0,h,h,!0,h,!1,h,t.Af)],n),B.q,h,B.i,B.k,0)
+o=A.b8(A.b([B.aEa,B.aC,new A.qP(p,q,h,h,o,h,h,8,h,h,h,h,24,!1,!1,48,h,h,!1,h,h,h,h,B.es,h,!0,h,h,!0,h,!1,h,t.Af)],n),B.q,h,B.i,B.k,0)
 q=A.ag(14)
 p=A.cq(B.vU,1)
 m=i.ok
 l=A.Gr(B.a7f,B.aAE,m?h:i.gaBs())
 k=A.Gr(B.a6O,B.aF4,m?h:i.gaBu())
-q=A.aV(h,A.aB(A.b([B.aEK,B.a2,A.dS(B.aE,A.b([l,k,A.Gr(B.a63,B.aCF,m?h:i.gaBq())],n),B.aR,10,10)],n),B.y,B.i,B.k),B.n,h,h,new A.aE(B.wy,h,p,q,h,h,B.u),h,h,h,B.hA,B.bc,h,h,1/0)
+q=A.aV(h,A.aB(A.b([B.aEJ,B.a2,A.dS(B.aE,A.b([l,k,A.Gr(B.a63,B.aCE,m?h:i.gaBq())],n),B.aR,10,10)],n),B.y,B.i,B.k),B.n,h,h,new A.aE(B.wy,h,p,q,h,h,B.u),h,h,h,B.hA,B.bc,h,h,1/0)
 p=i.anC()
 l=A.alc(A.b([A.h9(B.aY,!1,i.z,B.a7G,h,h,h,h,1,h,!1,h,h,h),B.z,A.h9(B.aY,!1,i.as,B.a7I,h,h,h,h,1,h,!1,h,h,h),B.z,A.h9(B.aY,!1,i.Q,B.a7M,h,h,h,h,1,h,!1,h,h,h)],n),h,h,!1,h,h,h,B.Z,B.aFf)
 m=i.ok
@@ -129510,8 +129510,8 @@ anu(){var s,r=this,q=null,p=$.cJ().gct()!=null,o=r.dx,n=o?q:r.garj(),m=o?B.tW:B.
 if(o)o="\u0110ang t\xecm h\u1ecdc vi\xean..."
 else o=p?"B\u1eadt \u0111\u1ecbnh v\u1ecb v\xe0 t\xecm quanh \u0111\xe2y":"\u0110\u0103ng nh\u1eadp \u0111\u1ec3 t\xecm quanh \u0111\xe2y"
 s=t.p
-n=A.b([B.a6l,B.a2,B.aD1,B.z,B.aCz,B.ak,new A.aA(1/0,q,A.cS(m,q,A.x(o,q,q,q,q,q,q,q),n,q),q),B.z,B.aCx],s)
-if(p)B.b.I(n,A.b([B.ao,new A.dj(B.ce,q,q,A.nO(B.a6Z,B.aDh,r.dx?q:new A.aRt(r),q),q)],s))
+n=A.b([B.a6l,B.a2,B.aD0,B.z,B.aCy,B.ak,new A.aA(1/0,q,A.cS(m,q,A.x(o,q,q,q,q,q,q,q),n,q),q),B.z,B.aCw],s)
+if(p)B.b.I(n,A.b([B.ao,new A.dj(B.ce,q,q,A.nO(B.a6Z,B.aDg,r.dx?q:new A.aRt(r),q),q)],s))
 o=A.b([A.ce(new A.aa(B.cY,A.aB(n,B.y,B.i,B.k),q),q,q,q,q,q,q,q,q)],s)
 if(J.ip(r.db)){n=A.b([B.a2,A.x("H\u1ecdc vi\xean \u1edf g\u1ea7n ("+B.j.k(J.aZ(r.db))+")",q,q,q,q,B.ob,q,q),B.z],s)
 B.b.I(n,J.d9(r.db,new A.aRu(),t.l7))
@@ -129529,7 +129529,7 @@ p=new A.aRS(h,e)
 if(a){f=A.a0(r).i("az<1>")
 r=A.T(new A.az(r,new A.aRL(p),f),f.i("y.E"))}o=new A.aRQ(h,new A.aRR(h))
 f=t.p
-n=A.b([A.hY(g,g,g,B.aBJ,g,new A.aRM(h),h.r==="ALL",g,g)],f)
+n=A.b([A.hY(g,g,g,B.aBI,g,new A.aRM(h),h.r==="ALL",g,g)],f)
 for(m=["N5","N4","N3","N2","N1"],l=m.length,k=0;k<l;++k){j=m[k]
 i=h.f
 n.push(A.hY(g,g,g,A.x((i==null?g:i.d)===j?j+" (C\u1ee7a b\u1ea1n)":j,g,g,g,g,g,g,g),g,new A.aRN(h,j),h.r===j,g,g))}n=A.b([new A.aa(B.dj,A.dS(B.aE,n,B.aR,4,6),g)],f)
@@ -129822,7 +129822,7 @@ f=j!=null
 if(f){s=j.z
 s="Xin ch\xe0o "+(s==null?"th\xe0nh vi\xean MINAMI":s)}else s="C\u1ed9ng \u0111\u1ed3ng h\u1ecdc ti\u1ebfng Nh\u1eadt d\xe0nh cho b\u1ea1n"
 r=t.p
-s=A.bp(A.aB(A.b([B.aBV,B.ax,d,B.eX,A.x(s,1,B.aI,k,k,A.ci(k,k,B.h.O(0.85),k,k,k,k,k,k,k,k,11,k,k,k,k,k,!0,k,k,k,k,k,k,k,k),k,k)],r),B.y,B.i,B.k),1)
+s=A.bp(A.aB(A.b([B.aBU,B.ax,d,B.eX,A.x(s,1,B.aI,k,k,A.ci(k,k,B.h.O(0.85),k,k,k,k,k,k,k,k,11,k,k,k,k,k,!0,k,k,k,k,k,k,k,k),k,k)],r),B.y,B.i,B.k),1)
 d=f?"T\xe0i kho\u1ea3n":"\u0110\u0103ng nh\u1eadp"
 q=A.r1(k,B.h.O(0.18),k,k,k,k,k,B.h,k,k,k,k,k,k,k,k,k)
 p=this.a
@@ -129923,7 +129923,7 @@ case 6:case 1:return A.p(q,r)}})
 return A.q($async$$0,r)},
 $S:2}
 A.aS1.prototype={
-$1(a){return A.EC(A.b([A.fV(B.um,new A.aS_(a),null),A.lO(B.aAU,null,new A.aS0(a),null)],t.p),B.aFi,B.aFE)},
+$1(a){return A.EC(A.b([A.fV(B.um,new A.aS_(a),null),A.lO(B.aAT,null,new A.aS0(a),null)],t.p),B.aFi,B.aFE)},
 $S:90}
 A.aS_.prototype={
 $0(){return A.bl(this.a,!1).hL(!1)},
@@ -129935,9 +129935,9 @@ A.aSu.prototype={
 $1(a){var s,r=this,q=null,p=A.b([],t.p),o=r.b,n=o.length!==0
 if(n){s=$.cJ().gct()
 s=o===(s==null?q:s.a)}else s=!1
-if(s)p.push(A.er(!1,q,q,q,!0,q,q,!0,q,B.a68,q,q,q,q,new A.aSr(r.a,a,r.c),!1,q,q,q,q,q,q,q,B.aD5,q,q,q))
+if(s)p.push(A.er(!1,q,q,q,!0,q,q,!0,q,B.a68,q,q,q,q,new A.aSr(r.a,a,r.c),!1,q,q,q,q,q,q,q,B.aD4,q,q,q))
 s=r.a
-p.push(A.er(!1,q,q,q,!0,q,q,!0,q,B.a5D,q,q,q,q,new A.aSs(s,a,r.c),!1,q,q,q,q,q,q,q,B.aAX,q,q,q))
+p.push(A.er(!1,q,q,q,!0,q,q,!0,q,B.a5D,q,q,q,q,new A.aSs(s,a,r.c),!1,q,q,q,q,q,q,q,B.aAW,q,q,q))
 if(n)p.push(A.er(!1,q,q,q,!0,q,q,!0,q,B.a5r,q,q,q,q,new A.aSt(s,a,o),!1,q,q,q,q,q,q,q,B.aFs,q,q,q))
 return A.i7(!0,A.aB(p,B.q,B.i,B.aj),B.Z,!0)},
 $S:877}
@@ -130115,7 +130115,7 @@ if((r==null?o:J.V(r))===k)break}l=s==null?o:J.a8(s,"display_name")
 q=J.V(l==null?"H\u1ecdc vi\xean":l)
 p=m.h(n,"id")
 n=this.c
-return A.ce(A.er(!1,o,o,o,!0,o,o,!0,o,B.VP,o,o,o,o,o,!1,o,o,o,o,o,B.aAV,o,A.x(q,o,o,o,o,o,o,o),o,A.dS(B.aE,A.b([A.bR(B.dr,o,o,B.a5H,o,o,new A.aRE(n,p),o,o,o,"Ch\u1ea5p nh\u1eadn",o),A.bR(B.dq,o,o,B.a5y,o,o,new A.aRF(n,p),o,o,o,"T\u1eeb ch\u1ed1i",o)],t.p),B.aR,0,2),o),o,o,o,o,o,o,o,o)},
+return A.ce(A.er(!1,o,o,o,!0,o,o,!0,o,B.VP,o,o,o,o,o,!1,o,o,o,o,o,B.aAU,o,A.x(q,o,o,o,o,o,o,o),o,A.dS(B.aE,A.b([A.bR(B.dr,o,o,B.a5H,o,o,new A.aRE(n,p),o,o,o,"Ch\u1ea5p nh\u1eadn",o),A.bR(B.dq,o,o,B.a5y,o,o,new A.aRF(n,p),o,o,o,"T\u1eeb ch\u1ed1i",o)],t.p),B.aR,0,2),o),o,o,o,o,o,o,o,o)},
 $S:141}
 A.aRE.prototype={
 $0(){return this.a.$2(new A.aRA(this.b),"\u0110\xe3 ch\u1ea5p nh\u1eadn l\u1eddi m\u1eddi k\u1ebft b\u1ea1n.")},
@@ -130145,7 +130145,7 @@ if(p){if(e)e=i
 else{e=J.a8(r,"requester_id")
 e=e==null?i:J.V(e)}m=e===j.d}else m=!1
 if(q==="accepted")l=B.VN
-else if(n)l=A.fV(B.aEt,new A.aRB(j.e,r),i)
+else if(n)l=A.fV(B.aEs,new A.aRB(j.e,r),i)
 else if(m)l=B.VO
 else l=q==="rejected"?B.VM:A.bR(i,i,i,B.z0,i,i,new A.aRC(j.e,f),i,i,i,"K\u1ebft b\u1ea1n",i)
 e=g.h(h,"avatar_url")
@@ -130221,7 +130221,7 @@ if(m==null||m.length===0)continue
 J.dH(r.bB(0,m,new A.aRd()),o)}p=r.$ti.i("bf<1>")
 l=A.T(new A.bf(r,p),p.i("y.E"))
 B.b.dI(l,new A.aRe(r))
-if(l.length===0)return A.cQ(new A.aa(B.bM,A.aB(A.b([A.bA(B.a4e,B.lA,j,56),B.a2,B.aEA,B.ao,A.x("Tin nh\u1eafn m\u1edbi s\u1ebd xu\u1ea5t hi\u1ec7n t\u1ea1i \u0111\xe2y.",j,j,j,j,A.ci(j,j,B.hp,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j),B.c4,A.dg(B.a6K,j,B.aBL,new A.aRf(this.a),j)],t.p),B.q,B.i,B.aj),j),j,j)
+if(l.length===0)return A.cQ(new A.aa(B.bM,A.aB(A.b([A.bA(B.a4e,B.lA,j,56),B.a2,B.aEz,B.ao,A.x("Tin nh\u1eafn m\u1edbi s\u1ebd xu\u1ea5t hi\u1ec7n t\u1ea1i \u0111\xe2y.",j,j,j,j,A.ci(j,j,B.hp,j,j,j,j,j,j,j,j,j,j,j,j,j,j,!0,j,j,j,j,j,j,j,j),j,j),B.c4,A.dg(B.a6K,j,B.aBK,new A.aRf(this.a),j)],t.p),B.q,B.i,B.aj),j),j,j)
 q=A.b([new A.aa(B.a1X,A.x("TIN NH\u1eaeN CH\u01afA \u0110\u1eccC ("+q.gC(s)+")",j,j,j,j,B.ks,j,j),j)],t.p)
 for(p=l.length,o=this.a,k=0;k<l.length;l.length===p||(0,A.I)(l),++k)q.push(new A.dK(new A.aRg(o,r,l[k]),j))
 return A.dN(q,j,B.bc,j,B.N,!1)},
@@ -130617,7 +130617,7 @@ var $async$E5=A.n(function(a,b){if(a===1){o.push(b)
 s=p}for(;;)switch(s){case 0:j=n.a.c
 if(j==null){s=1
 break}l=n.d
-if(l.gct()==null){n.c.V(t.q).f.bD(A.f_(A.bbr("\u0110\u0103ng nh\u1eadp Google",n.gNi()),null,null,null,null,B.A,null,B.aAS,null,B.eE,null,null,null,null,null,null,null,null,null,null))
+if(l.gct()==null){n.c.V(t.q).f.bD(A.f_(A.bbr("\u0110\u0103ng nh\u1eadp Google",n.gNi()),null,null,null,null,B.A,null,B.aAR,null,B.eE,null,null,null,null,null,null,null,null,null,null))
 s=1
 break}p=4
 s=7
@@ -130770,7 +130770,7 @@ if((s==null?q:J.V(s).length!==0)===!0)B.b.I(m,A.b([B.a1,A.x(J.V(l.h(b,"content")
 s=l.h(b,o)
 if((s==null?q:J.V(s).length!==0)===!0)B.b.I(m,A.b([B.a1,A.lG(A.ag(12),new A.aA(1/0,200,r.UB(J.V(l.h(b,o))),q),B.aK)],k))
 m.push(B.q7)
-m.push(A.b8(A.b([A.bp(A.nO(B.a7b,B.aCp,new A.aYA(r),q),1),A.bp(A.nO(B.a77,B.aBU,new A.aYB(r),q),1)],k),B.q,q,B.i,B.k,0))
+m.push(A.b8(A.b([A.bp(A.nO(B.a7b,B.aCo,new A.aYA(r),q),1),A.bp(A.nO(B.a77,B.aBT,new A.aYB(r),q),1)],k),B.q,q,B.i,B.k,0))
 return A.ce(new A.aa(B.aB,A.aB(m,B.y,B.i,B.k),q),q,q,0,q,B.e8,q,new A.bt(n,B.iC),q)},
 m(){var s=this.Q
 if(s!=null)s.a8(0)
@@ -130791,7 +130791,7 @@ q=A.b([],s)
 if(g.x)q.push(B.a8L)
 p=J.a8(g.e,"cover_url")
 p=A.b([new A.aA(1/0,224,new A.dj(B.eu,f,f,new A.aA(1/0,180,g.UB(p==null?f:J.V(p)),f),f),f)],s)
-if(g.gjb()&&d!=null)p.push(A.eM(f,A.ba7(B.a6Y,B.aCh,g.x?f:new A.aYL(g)),f,f,f,12,128,f))
+if(g.gjb()&&d!=null)p.push(A.eM(f,A.ba7(B.a6Y,B.aCg,g.x?f:new A.aYL(g)),f,f,f,12,128,f))
 o=A.cq(B.h,4)
 n=J.a8(g.e,e)
 o=A.b([A.aV(f,A.b9D(g.Cg(n==null?f:J.V(n),!0)),B.n,f,f,new A.aE(f,f,o,f,f,f,B.e0),f,96,f,f,f,f,f,96)],s)
@@ -130810,7 +130810,7 @@ n=J.a8(g.e,"jlpt_level")
 o.push(g.Qn(A.l(n==null?"N5":n),"\u0110ang h\u1ecdc JLPT"))
 p.push(A.b8(o,B.q,f,B.i,B.k,0))
 o=d==null
-if(o)B.b.I(p,A.b([B.ak,new A.aA(1/0,f,A.cS(B.a71,f,B.PW,g.gNi(),A.cF(f,f,f,f,B.ic,f,new A.bt(A.ag(14),B.C),f,f)),f),B.a1,A.Xo(!1,!1,g.gap1()),B.z,B.aBn],s))
+if(o)B.b.I(p,A.b([B.ak,new A.aA(1/0,f,A.cS(B.a71,f,B.PW,g.gNi(),A.cF(f,f,f,f,B.ic,f,new A.bt(A.ag(14),B.C),f,f)),f),B.a1,A.Xo(!1,!1,g.gap1()),B.z,B.aBm],s))
 p.push(B.ak)
 n=A.cF(f,f,f,f,B.en,f,f,f,f)
 if(g.x)m=f
@@ -130830,7 +130830,7 @@ if(g.gjb()&&!o){n=A.ag(16)
 m=A.ag(16)
 l=g.x?f:g.gaoL()
 k=J.a8(g.e,e)
-p.push(A.ce(A.eX(!1,m,!0,new A.aa(B.bc,A.b8(A.b([new A.aA(40,40,A.b9D(g.Cg(k==null?f:J.V(k),!0)),f),B.bO,A.bp(A.aV(f,B.aEJ,B.n,f,f,new A.aE(B.Wa,f,f,A.ag(999),f,f,B.u),f,f,f,f,B.qn,f,f,f),1)],s),B.q,f,B.i,B.k,0),f),f,!0,f,f,f,f,f,f,f,f,f,l,f,f,f,f,f,f,f),f,f,0,f,f,f,new A.bt(n,B.iC),f))}p.push(B.c4)
+p.push(A.ce(A.eX(!1,m,!0,new A.aa(B.bc,A.b8(A.b([new A.aA(40,40,A.b9D(g.Cg(k==null?f:J.V(k),!0)),f),B.bO,A.bp(A.aV(f,B.aEI,B.n,f,f,new A.aE(B.Wa,f,f,A.ag(999),f,f,B.u),f,f,f,f,B.qn,f,f,f),1)],s),B.q,f,B.i,B.k,0),f),f,!0,f,f,f,f,f,f,f,f,f,l,f,f,f,f,f,f,f),f,f,0,f,f,f,new A.bt(n,B.iC),f))}p.push(B.c4)
 n=A.b([],s)
 for(m=A.bgn(A.b(["B\xe0i vi\u1ebft","Gi\u1edbi thi\u1ec7u","B\u1ea1n b\xe8","\u1ea2nh"],t.s),0,t.N),l=J.aQ(m.a),k=m.b,m=new A.r6(l,k,A.u(m).i("r6<1>"));m.u();){j={}
 i=m.c
@@ -130845,7 +130845,7 @@ p.push(B.tU)
 if(g.gjb()&&!o)p.push(A.dg(B.z2,f,B.kt,g.x?f:new A.aYP(g,a),f))
 o=g.z
 if(o!=null){o=A.x(o,f,f,f,f,B.ui,f,f)
-B.b.I(p,A.b([o,A.fV(B.aBa,g.x?f:g.gaOT(g),f)],s))}q.push(new A.aa(B.a1S,A.aB(p,B.y,B.i,B.k),f))
+B.b.I(p,A.b([o,A.fV(B.aB9,g.x?f:g.gaOT(g),f)],s))}q.push(new A.aa(B.a1S,A.aB(p,B.y,B.i,B.k),f))
 return new A.LZ(A.es(c,f,A.dN(q,f,f,f,B.N,!1),f),new A.aYQ(g),f)}}
 A.aYZ.prototype={
 $1(a){var s,r=this.a
@@ -130898,7 +130898,7 @@ s.r=this.a.a},
 $S:0}
 A.aYu.prototype={
 $1(a){var s=null,r=this.a,q=A.h9(B.aY,!0,r,B.a7P,s,s,s,1000,5,s,!1,s,s,s)
-return A.EC(A.b([A.fV(B.um,new A.aYs(a),s),A.lO(B.aCP,s,new A.aYt(a,r),s)],t.p),q,B.aBD)},
+return A.EC(A.b([A.fV(B.um,new A.aYs(a),s),A.lO(B.aCO,s,new A.aYt(a,r),s)],t.p),q,B.aBC)},
 $S:90}
 A.aYs.prototype={
 $0(){A.bl(this.a,!1).hL(null)
@@ -130935,7 +130935,7 @@ s.z="Kh\xf4ng l\u01b0u \u0111\u01b0\u1ee3c \u1ea3nh: "+A.l(this.b)},
 $S:0}
 A.aYV.prototype={
 $1(a){var s=null,r=this.a,q=A.h9(B.aY,!1,r,B.a7Q,s,s,s,300,3,s,!1,s,s,s)
-return A.EC(A.b([A.fV(B.um,new A.aYT(a),s),A.fV(B.aFA,new A.aYU(a,r),s)],t.p),q,B.aCR)},
+return A.EC(A.b([A.fV(B.um,new A.aYT(a),s),A.fV(B.aFA,new A.aYU(a,r),s)],t.p),q,B.aCQ)},
 $S:90}
 A.aYT.prototype={
 $0(){A.bl(this.a,!1).hL(null)
@@ -131033,7 +131033,7 @@ case 2:return A.o(o.at(-1),r)}})
 return A.q($async$$0,r)},
 $S:2}
 A.aYI.prototype={
-$1(a){return A.EC(A.b([A.fV(B.aE9,new A.aYG(a),null),A.lO(B.kt,null,new A.aYH(a),null)],t.p),B.aDR,B.aCm)},
+$1(a){return A.EC(A.b([A.fV(B.aE8,new A.aYG(a),null),A.lO(B.kt,null,new A.aYH(a),null)],t.p),B.aDQ,B.aCl)},
 $S:90}
 A.aYG.prototype={
 $0(){return A.bl(this.a,!1).hL(!1)},
@@ -131485,7 +131485,7 @@ return new A.fp($.jK(),new A.aF9(this,s+"_ja",s+"_vi",s+"_bilingual",s+"_ex_ja",
 A.aF9.prototype={
 $3(a,b,c){var s,r=this,q=null,p=b.a,o=p&&b.b===r.b,n=p&&b.b===r.c,m=p&&b.b===r.d,l=p&&b.b===r.e,k=r.a,j=A.bA(m?B.bE:B.fu,q,q,18)
 j=A.ba7(j,A.x(m?"D\u1eebng song ng\u1eef":"\u0110\u1ecdc song ng\u1eef (JP + VI)",q,q,q,q,q,q,q),new A.aF5(k,r.d))
-s=A.dg(A.bA(o?B.bE:B.eH,q,q,18),q,B.aCt,new A.aF6(k,r.b),q)
+s=A.dg(A.bA(o?B.bE:B.eH,q,q,18),q,B.aCs,new A.aF6(k,r.b),q)
 j=A.b([j,s,A.dg(A.bA(n?B.bE:B.rf,q,q,18),q,B.aEZ,new A.aF7(k,r.c),q)],t.p)
 s=k.e
 if(s!=null&&B.d.ap(s).length!==0)j.push(A.dg(A.bA(l?B.bE:B.jm,q,q,18),q,B.aFr,new A.aF8(k,r.e),q))
@@ -131521,7 +131521,7 @@ case 2:if(!d&&b.e!=null)b.V(t.q).f.bD(B.avx)
 return A.p(null,r)}})
 return A.q($async$FR,r)},
 K(a){var s=this,r=null,q=A.ag(16),p=A.ag(20),o=s.e,n=t.p,m=s.c
-return A.ce(new A.aa(B.aG,A.aB(A.b([A.b8(A.b([B.rY,B.aC,new A.jd(1,B.dF,A.aV(r,B.Q2,B.n,r,r,new A.aE(B.fh,r,A.cq(B.iL,1),p,r,r,B.u),r,r,r,r,B.qr,r,r,r),r),B.aC,B.fW,A.bA(s.d,o,r,24)],n),B.q,r,B.i,B.k,0),B.a1,A.x(m.b,r,r,r,r,B.azU,r,r),B.ao,A.x(m.c,r,r,r,r,B.azz,r,r),B.a2,new A.aA(1/0,r,A.cS(B.yV,r,A.x(m.d,r,r,r,r,r,r,r),new A.afq(s,a),A.cF(o,r,r,r,B.en,B.hy,r,r,r)),r),B.z,B.aEC,A.baq(m.f,new A.afr(),B.SG,1,1)],n),B.y,B.i,B.k),r),r,B.h,0,r,B.e8,r,new A.bt(q,B.oW),r)}}
+return A.ce(new A.aa(B.aG,A.aB(A.b([A.b8(A.b([B.rY,B.aC,new A.jd(1,B.dF,A.aV(r,B.Q2,B.n,r,r,new A.aE(B.fh,r,A.cq(B.iL,1),p,r,r,B.u),r,r,r,r,B.qr,r,r,r),r),B.aC,B.fW,A.bA(s.d,o,r,24)],n),B.q,r,B.i,B.k,0),B.a1,A.x(m.b,r,r,r,r,B.azU,r,r),B.ao,A.x(m.c,r,r,r,r,B.azz,r,r),B.a2,new A.aA(1/0,r,A.cS(B.yV,r,A.x(m.d,r,r,r,r,r,r,r),new A.afq(s,a),A.cF(o,r,r,r,B.en,B.hy,r,r,r)),r),B.z,B.aEB,A.baq(m.f,new A.afr(),B.SG,1,1)],n),B.y,B.i,B.k),r),r,B.h,0,r,B.e8,r,new A.bt(q,B.oW),r)}}
 A.afq.prototype={
 $0(){return this.a.FR(0,this.b)},
 $S:0}
@@ -131530,14 +131530,14 @@ $3(a,b,c){return B.av4},
 $S:890}
 A.lX.prototype={}
 A.WH.prototype={
-K(a){var s,r,q,p,o,n,m,l,k,j,i=null,h=t.p,g=A.b([B.asx,B.ax,B.aBp,B.a2],h)
+K(a){var s,r,q,p,o,n,m,l,k,j,i=null,h=t.p,g=A.b([B.asx,B.ax,B.aBo,B.a2],h)
 for(s=0;s<8;++s){r=B.abt[s]
 q=new A.aI(16,16)
 p=A.bA(r.a,B.t,i,i)
 o=A.x(r.b,i,i,i,i,B.ay7,i,i)
 n=A.x(r.c,i,i,i,i,B.Nh,i,i)
 m=A.b([],h)
-for(l=r.d,k=l.length,j=0;j<k;++j)m.push(new A.aa(B.fq,A.b8(A.b([B.aEw,new A.e3(1,B.b5,A.x(l[j],i,i,i,i,B.uk,i,i),i)],h),B.y,i,B.i,B.k,0),i))
+for(l=r.d,k=l.length,j=0;j<k;++j)m.push(new A.aa(B.fq,A.b8(A.b([B.aEv,new A.e3(1,B.b5,A.x(l[j],i,i,i,i,B.uk,i,i),i)],h),B.y,i,B.i,B.k,0),i))
 g.push(new A.ey(B.h,i,i,0,new A.bt(new A.cX(q,q,q,q),B.oW),i,B.dD,A.alc(m,B.xF,B.y,!1,i,p,n,i,o),i))}return A.aB(g,B.y,B.i,B.k)}}
 A.Xe.prototype={
 zm(a,b,c){return this.azY(0,b,c)},
@@ -131551,7 +131551,7 @@ return A.q($async$zm,r)},
 px(a,b){var s=null
 return new A.aa(B.fq,A.b8(A.b([A.yW(B.t,s,A.x(a,s,s,s,s,B.ayv,s,s),13),B.bO,A.bp(A.x(b,s,s,s,s,B.uk,s,s),1)],t.p),B.y,s,B.i,B.k,0),s)},
 K(a){var s=this,r=null,q=A.ag(16),p=A.ag(20),o=t.p
-return A.ce(new A.aa(B.aG,A.aB(A.b([A.b8(A.b([B.rY,B.aC,new A.jd(1,B.dF,A.aV(r,B.Q2,B.n,r,r,new A.aE(B.fh,r,A.cq(B.iL,1),p,r,r,B.u),r,r,r,r,B.qr,r,r,r),r),B.aC,B.fW,B.a6u],o),B.q,r,B.i,B.k,0),B.a1,B.aE2,B.ao,B.aBH,B.a2,B.aEy,B.z,s.px("1","Chu\u1ea9n b\u1ecb th\u1ebb c\u01b0 tr\xfa (\u5728\u7559\u30ab\u30fc\u30c9) c\xf2n h\u1ea1n, \u0111\u1ecba ch\u1ec9 hi\u1ec7n t\u1ea1i \u0111\xe3 \u0111\u0103ng k\xfd t\u1ea1i shiyakusho v\xe0 s\u1ed1 \u0111i\u1ec7n tho\u1ea1i Nh\u1eadt ch\xednh ch\u1ee7."),s.px("2","\u0110\u0103ng k\xfd t\xe0i kho\u1ea3n Mercari b\u1eb1ng s\u1ed1 \u0111i\u1ec7n tho\u1ea1i c\u1ee7a b\u1ea1n; nh\u1eadp h\u1ecd t\xean, ng\xe0y sinh v\xe0 \u0111\u1ecba ch\u1ec9 kh\u1edbp \u0111\xfang gi\u1ea5y t\u1edd."),s.px("3","X\xe1c minh danh t\xednh (\u672c\u4eba\u78ba\u8a8d) theo h\u01b0\u1edbng d\u1eabn trong \u1ee9ng d\u1ee5ng: ch\u1ee5p gi\u1ea5y t\u1edd r\xf5 n\xe9t, \u0111\u1ee7 s\xe1ng, kh\xf4ng che g\xf3c; th\xf4ng tin nh\u1eadp ph\u1ea3i tr\xf9ng gi\u1ea5y t\u1edd."),s.px("4","N\u1ebfu x\xe1c minh ch\u01b0a qua, ki\u1ec3m tra l\u1ea1i: \u0111\u1ecba ch\u1ec9 tr\xean th\u1ebb c\u01b0 tr\xfa \u0111\xe3 c\u1eadp nh\u1eadt n\u01a1i \u1edf m\u1edbi ch\u01b0a, t\xean vi\u1ebft \u0111\xfang th\u1ee9 t\u1ef1 ch\u01b0a, \u1ea3nh c\xf3 b\u1ecb m\u1edd/l\xf3a kh\xf4ng."),s.px("5","Khi mua \u0111\u1ed3 c\u0169: xem k\u1ef9 \u1ea3nh, m\xf4 t\u1ea3 t\xecnh tr\u1ea1ng (\u50b7\u30fb\u6c5a\u308c), ph\xed v\u1eadn chuy\u1ec3n (\u9001\u6599\u8fbc\u307f = \u0111\xe3 g\u1ed3m ship) v\xe0 \u0111\xe1nh gi\xe1 ng\u01b0\u1eddi b\xe1n tr\u01b0\u1edbc khi b\u1ea5m mua."),B.ax,B.aBR,B.z,s.px("\u2022","Ch\u1ec9 giao d\u1ecbch v\xe0 thanh to\xe1n trong Mercari; kh\xf4ng chuy\u1ec3n kho\u1ea3n ngo\xe0i \u1ee9ng d\u1ee5ng theo l\u1eddi ng\u01b0\u1eddi b\xe1n l\u1ea1."),s.px("\u2022","\u0110\u1ed3 c\u0169 b\xe1n theo t\xecnh tr\u1ea1ng m\xf4 t\u1ea3; h\xe0ng \u0111\xfang m\xf4 t\u1ea3 th\u01b0\u1eddng kh\xf4ng \u0111\u1ed5i tr\u1ea3 \u0111\u01b0\u1ee3c, n\xean h\u1ecfi ng\u01b0\u1eddi b\xe1n tr\u01b0\u1edbc khi mua n\u1ebfu ch\u01b0a r\xf5."),s.px("\u2022","Kh\xf4ng mua v\xe9, t\xe0i kho\u1ea3n hay h\xe0ng c\u1ea5m theo quy \u0111\u1ecbnh c\u1ee7a Mercari v\xe0 ph\xe1p lu\u1eadt Nh\u1eadt B\u1ea3n."),B.z,new A.aA(1/0,r,A.cS(B.yV,r,B.aBQ,new A.atg(s,a),A.cF(B.t,r,r,r,B.en,B.hy,r,r,r)),r),B.z,new A.aA(1/0,r,A.dg(B.a5s,r,B.aF9,new A.ath(s,a),A.h4(r,r,r,r,r,r,r,r,r,r,r,B.en,B.hy,r,r,r,r,r,r,r)),r),B.z,B.aFG],o),B.y,B.i,B.k),r),r,B.h,0,r,B.e8,r,new A.bt(q,B.oW),r)}}
+return A.ce(new A.aa(B.aG,A.aB(A.b([A.b8(A.b([B.rY,B.aC,new A.jd(1,B.dF,A.aV(r,B.Q2,B.n,r,r,new A.aE(B.fh,r,A.cq(B.iL,1),p,r,r,B.u),r,r,r,r,B.qr,r,r,r),r),B.aC,B.fW,B.a6u],o),B.q,r,B.i,B.k,0),B.a1,B.aE1,B.ao,B.aBG,B.a2,B.aEx,B.z,s.px("1","Chu\u1ea9n b\u1ecb th\u1ebb c\u01b0 tr\xfa (\u5728\u7559\u30ab\u30fc\u30c9) c\xf2n h\u1ea1n, \u0111\u1ecba ch\u1ec9 hi\u1ec7n t\u1ea1i \u0111\xe3 \u0111\u0103ng k\xfd t\u1ea1i shiyakusho v\xe0 s\u1ed1 \u0111i\u1ec7n tho\u1ea1i Nh\u1eadt ch\xednh ch\u1ee7."),s.px("2","\u0110\u0103ng k\xfd t\xe0i kho\u1ea3n Mercari b\u1eb1ng s\u1ed1 \u0111i\u1ec7n tho\u1ea1i c\u1ee7a b\u1ea1n; nh\u1eadp h\u1ecd t\xean, ng\xe0y sinh v\xe0 \u0111\u1ecba ch\u1ec9 kh\u1edbp \u0111\xfang gi\u1ea5y t\u1edd."),s.px("3","X\xe1c minh danh t\xednh (\u672c\u4eba\u78ba\u8a8d) theo h\u01b0\u1edbng d\u1eabn trong \u1ee9ng d\u1ee5ng: ch\u1ee5p gi\u1ea5y t\u1edd r\xf5 n\xe9t, \u0111\u1ee7 s\xe1ng, kh\xf4ng che g\xf3c; th\xf4ng tin nh\u1eadp ph\u1ea3i tr\xf9ng gi\u1ea5y t\u1edd."),s.px("4","N\u1ebfu x\xe1c minh ch\u01b0a qua, ki\u1ec3m tra l\u1ea1i: \u0111\u1ecba ch\u1ec9 tr\xean th\u1ebb c\u01b0 tr\xfa \u0111\xe3 c\u1eadp nh\u1eadt n\u01a1i \u1edf m\u1edbi ch\u01b0a, t\xean vi\u1ebft \u0111\xfang th\u1ee9 t\u1ef1 ch\u01b0a, \u1ea3nh c\xf3 b\u1ecb m\u1edd/l\xf3a kh\xf4ng."),s.px("5","Khi mua \u0111\u1ed3 c\u0169: xem k\u1ef9 \u1ea3nh, m\xf4 t\u1ea3 t\xecnh tr\u1ea1ng (\u50b7\u30fb\u6c5a\u308c), ph\xed v\u1eadn chuy\u1ec3n (\u9001\u6599\u8fbc\u307f = \u0111\xe3 g\u1ed3m ship) v\xe0 \u0111\xe1nh gi\xe1 ng\u01b0\u1eddi b\xe1n tr\u01b0\u1edbc khi b\u1ea5m mua."),B.ax,B.aBQ,B.z,s.px("\u2022","Ch\u1ec9 giao d\u1ecbch v\xe0 thanh to\xe1n trong Mercari; kh\xf4ng chuy\u1ec3n kho\u1ea3n ngo\xe0i \u1ee9ng d\u1ee5ng theo l\u1eddi ng\u01b0\u1eddi b\xe1n l\u1ea1."),s.px("\u2022","\u0110\u1ed3 c\u0169 b\xe1n theo t\xecnh tr\u1ea1ng m\xf4 t\u1ea3; h\xe0ng \u0111\xfang m\xf4 t\u1ea3 th\u01b0\u1eddng kh\xf4ng \u0111\u1ed5i tr\u1ea3 \u0111\u01b0\u1ee3c, n\xean h\u1ecfi ng\u01b0\u1eddi b\xe1n tr\u01b0\u1edbc khi mua n\u1ebfu ch\u01b0a r\xf5."),s.px("\u2022","Kh\xf4ng mua v\xe9, t\xe0i kho\u1ea3n hay h\xe0ng c\u1ea5m theo quy \u0111\u1ecbnh c\u1ee7a Mercari v\xe0 ph\xe1p lu\u1eadt Nh\u1eadt B\u1ea3n."),B.z,new A.aA(1/0,r,A.cS(B.yV,r,B.aBP,new A.atg(s,a),A.cF(B.t,r,r,r,B.en,B.hy,r,r,r)),r),B.z,new A.aA(1/0,r,A.dg(B.a5s,r,B.aF9,new A.ath(s,a),A.h4(r,r,r,r,r,r,r,r,r,r,r,B.en,B.hy,r,r,r,r,r,r,r)),r),B.z,B.aFG],o),B.y,B.i,B.k),r),r,B.h,0,r,B.e8,r,new A.bt(q,B.oW),r)}}
 A.atg.prototype={
 $0(){return this.a.zm(0,this.b,"https://jp.mercari.com/?afid=1161196326")},
 $S:0}
@@ -136770,8 +136770,8 @@ B.aMo=new A.aH5(0,"material")
 B.l1=new A.qB(null,null,null,null,null,null,null,null)
 B.a2=new A.aA(null,12,null,null)
 B.ae=new A.pL(2,"center")
-B.aDA=new A.B("\u0110ang t\u1ea3i / t\xecm trong kho t\u1eeb \u0111i\u1ec3n ph\u1ed5 th\xf4ng\u2026",null,null,B.ae,null,null,null,null,null,null)
-B.aaV=s([B.l1,B.a2,B.aDA],t.p)
+B.aDz=new A.B("\u0110ang t\u1ea3i / t\xecm trong kho t\u1eeb \u0111i\u1ec3n ph\u1ed5 th\xf4ng\u2026",null,null,B.ae,null,null,null,null,null,null)
+B.aaV=s([B.l1,B.a2,B.aDz],t.p)
 B.a_1=new A.eU(B.N,B.i,B.aj,B.q,null,B.ay,null,0,B.aaV,null)
 B.anh=new A.aa(B.bM,B.a_1,null)
 B.Vq=new A.e8(B.P,null,null,B.anh,null)
@@ -136780,31 +136780,31 @@ B.any=new A.aa(B.cY,B.l1,null)
 B.Vs=new A.e8(B.P,null,null,B.any,null)
 B.ab=new A.k(0.5411764705882353,0,0,0,B.e)
 B.ko=new A.m(!0,B.ab,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEH=new A.B('Nh\u1eadp t\u1eeb kh\xf3a ti\u1ebfng Nh\u1eadt ho\u1eb7c ti\u1ebfng Vi\u1ec7t r\u1ed3i b\u1ea5m "Tra t\u1eeb \u0111i\u1ec3n".',null,B.ko,B.ae,null,null,null,null,null,null)
-B.ano=new A.aa(B.bM,B.aEH,null)
+B.aEG=new A.B('Nh\u1eadp t\u1eeb kh\xf3a ti\u1ebfng Nh\u1eadt ho\u1eb7c ti\u1ebfng Vi\u1ec7t r\u1ed3i b\u1ea5m "Tra t\u1eeb \u0111i\u1ec3n".',null,B.ko,B.ae,null,null,null,null,null,null)
+B.ano=new A.aa(B.bM,B.aEG,null)
 B.Vt=new A.e8(B.P,null,null,B.ano,null)
-B.aDz=new A.B("Ch\u01b0a c\xf3 tin nh\u1eafn. H\xe3y g\u1eedi l\u1eddi ch\xe0o nh\xe9!",null,null,null,null,null,null,null,null,null)
-B.Vu=new A.e8(B.P,null,null,B.aDz,null)
+B.aDy=new A.B("Ch\u01b0a c\xf3 tin nh\u1eafn. H\xe3y g\u1eedi l\u1eddi ch\xe0o nh\xe9!",null,null,null,null,null,null,null,null,null)
+B.Vu=new A.e8(B.P,null,null,B.aDy,null)
 B.he=new A.e8(B.P,null,null,B.l1,null)
 B.VT=new A.qB(null,null,null,B.t,null,null,null,null)
 B.p2=new A.e8(B.P,null,null,B.VT,null)
-B.aBZ=new A.B("Ch\u01b0a c\xf3 b\xe0i luy\u1ec7n t\u1eadp BJT.",null,null,null,null,null,null,null,null,null)
-B.Vw=new A.e8(B.P,null,null,B.aBZ,null)
-B.aC0=new A.B("Ch\u01b0a c\xf3 b\xe0i \u0111\u0103ng n\xe0o.",null,null,null,null,null,null,null,null,null)
-B.anv=new A.aa(B.cY,B.aC0,null)
+B.aBY=new A.B("Ch\u01b0a c\xf3 b\xe0i luy\u1ec7n t\u1eadp BJT.",null,null,null,null,null,null,null,null,null)
+B.Vw=new A.e8(B.P,null,null,B.aBY,null)
+B.aC_=new A.B("Ch\u01b0a c\xf3 b\xe0i \u0111\u0103ng n\xe0o.",null,null,null,null,null,null,null,null,null)
+B.anv=new A.aa(B.cY,B.aC_,null)
 B.Vx=new A.e8(B.P,null,null,B.anv,null)
 B.aMp=new A.aH4(0,"material")
 B.VU=new A.Fr(null,null,null,null,"Loading Model Viewer...",null,null)
 B.Vz=new A.e8(B.P,null,null,B.VU,null)
 B.aF1=new A.B("Kh\xf4ng t\u1ea3i \u0111\u01b0\u1ee3c h\u1ed9p th\u01b0. Vui l\xf2ng th\u1eed l\u1ea1i.",null,null,null,null,null,null,null,null,null)
 B.VA=new A.e8(B.P,null,null,B.aF1,null)
-B.aC7=new A.B("Kh\xf4ng t\u1ea3i \u0111\u01b0\u1ee3c tin nh\u1eafn.",null,null,null,null,null,null,null,null,null)
-B.VD=new A.e8(B.P,null,null,B.aC7,null)
-B.aDV=new A.B("Ch\u01b0a c\xf3 b\xe0i \u0111\u1ecdc hi\u1ec3u n\xe0o.",null,null,null,null,null,null,null,null,null)
-B.VE=new A.e8(B.P,null,null,B.aDV,null)
+B.aC6=new A.B("Kh\xf4ng t\u1ea3i \u0111\u01b0\u1ee3c tin nh\u1eafn.",null,null,null,null,null,null,null,null,null)
+B.VD=new A.e8(B.P,null,null,B.aC6,null)
+B.aDU=new A.B("Ch\u01b0a c\xf3 b\xe0i \u0111\u1ecdc hi\u1ec3u n\xe0o.",null,null,null,null,null,null,null,null,null)
+B.VE=new A.e8(B.P,null,null,B.aDU,null)
 B.dU=new A.m(!0,B.ab,null,null,null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEo=new A.B("MINAMI \u2022 H\u1ecdc h\u1ecfi h\xf4m nay, s\xe1ng t\u1ea1o ng\xe0y mai",null,B.dU,B.ae,null,null,null,null,null,null)
-B.VF=new A.e8(B.P,null,null,B.aEo,null)
+B.aEn=new A.B("MINAMI \u2022 H\u1ecdc h\u1ecfi h\xf4m nay, s\xe1ng t\u1ea1o ng\xe0y mai",null,B.dU,B.ae,null,null,null,null,null,null)
+B.VF=new A.e8(B.P,null,null,B.aEn,null)
 B.kX=new A.hX(0,"close")
 B.kY=new A.hX(1,"error")
 B.p3=new A.hX(2,"join")
@@ -136827,14 +136827,14 @@ B.l_=new A.yT(2,2,"isFalse")
 B.iI=new A.yT(3,3,"mixed")
 B.VK=new A.uO(null)
 B.VL=new A.yV(null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDw=new A.B("\u0110\xe3 t\u1eeb ch\u1ed1i",null,null,null,null,null,null,null,null,null)
-B.VM=new A.uP(null,B.aDw,null,null)
+B.aDv=new A.B("\u0110\xe3 t\u1eeb ch\u1ed1i",null,null,null,null,null,null,null,null,null)
+B.VM=new A.uP(null,B.aDv,null,null)
 B.a3M=new A.a7(58502,"MaterialIcons",!1)
 B.a6j=new A.ai(B.a3M,18,null,null,null)
 B.aF6=new A.B("B\u1ea1n b\xe8",null,null,null,null,null,null,null,null,null)
 B.VN=new A.uP(B.a6j,B.aF6,null,null)
-B.aD_=new A.B("\u0110\xe3 g\u1eedi l\u1eddi m\u1eddi",null,null,null,null,null,null,null,null,null)
-B.VO=new A.uP(null,B.aD_,null,null)
+B.aCZ=new A.B("\u0110\xe3 g\u1eedi l\u1eddi m\u1eddi",null,null,null,null,null,null,null,null,null)
+B.VO=new A.uP(null,B.aCZ,null,null)
 B.a3O=new A.a7(58516,"MaterialIcons",!1)
 B.z0=new A.ai(B.a3O,null,null,null,null)
 B.VP=new A.ou(B.z0,null,null,null,null,null)
@@ -137139,70 +137139,70 @@ B.ZO=new A.k(1,0.9372549019607843,0.9647058823529412,0.9725490196078431,B.e)
 B.k=new A.X0(1,"max")
 B.y=new A.uY(0,"start")
 B.az3=new A.m(!0,B.lf,null,null,null,null,12,B.Q,null,0.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aC1=new A.B("\u66ae\u3089\u3057\u3092\u3082\u3063\u3068\u4fbf\u5229\u306b",null,B.az3,null,null,null,null,null,null,null)
+B.aC0=new A.B("\u66ae\u3089\u3057\u3092\u3082\u3063\u3068\u4fbf\u5229\u306b",null,B.az3,null,null,null,null,null,null,null)
 B.ao=new A.aA(null,6,null,null)
 B.a9=new A.jf(800)
 B.awT=new A.m(!0,B.h,null,null,null,null,22,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBC=new A.B("Cu\u1ed9c s\u1ed1ng Nh\u1eadt B\u1ea3n",null,B.awT,null,null,null,null,null,null,null)
+B.aBB=new A.B("Cu\u1ed9c s\u1ed1ng Nh\u1eadt B\u1ea3n",null,B.awT,null,null,null,null,null,null,null)
 B.Xa=new A.k(1,0.8784313725490196,0.9058823529411765,1,B.e)
 B.ayq=new A.m(!0,B.Xa,null,null,null,null,13,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBS=new A.B("Ch\u1ecdn ti\u1ec7n \xedch b\u1ea1n \u0111ang c\u1ea7n \u2014 h\u01b0\u1edbng d\u1eabn ng\u1eafn g\u1ecdn, d\u1ec5 xem tr\xean \u0111i\u1ec7n tho\u1ea1i.",null,B.ayq,null,null,null,null,null,null,null)
-B.adw=s([B.aC1,B.ao,B.aBC,B.ao,B.aBS],t.p)
+B.aBR=new A.B("Ch\u1ecdn ti\u1ec7n \xedch b\u1ea1n \u0111ang c\u1ea7n \u2014 h\u01b0\u1edbng d\u1eabn ng\u1eafn g\u1ecdn, d\u1ec5 xem tr\xean \u0111i\u1ec7n tho\u1ea1i.",null,B.ayq,null,null,null,null,null,null,null)
+B.adw=s([B.aC0,B.ao,B.aBB,B.ao,B.aBR],t.p)
 B.ZQ=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.adw,null)
 B.azd=new A.m(!0,B.af,null,null,null,null,11,B.a9,null,1.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCQ=new A.B("MINAMI BUSINESS JAPANESE",null,B.azd,null,null,null,null,null,null,null)
+B.aCP=new A.B("MINAMI BUSINESS JAPANESE",null,B.azd,null,null,null,null,null,null,null)
 B.a1=new A.aA(null,10,null,null)
 B.aym=new A.m(!0,B.h,null,null,null,null,25,B.a9,null,null,null,null,1.2,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEE=new A.B("Ti\u1ebfng Nh\u1eadt d\xf9ng \u0111\u01b0\u1ee3c\nngay t\u1ea1i n\u01a1i l\xe0m vi\u1ec7c.",null,B.aym,null,null,null,null,null,null,null)
+B.aED=new A.B("Ti\u1ebfng Nh\u1eadt d\xf9ng \u0111\u01b0\u1ee3c\nngay t\u1ea1i n\u01a1i l\xe0m vi\u1ec7c.",null,B.aym,null,null,null,null,null,null,null)
 B.OS=new A.m(!0,B.h,null,null,null,null,null,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCK=new A.B("H\u1ecdc t\u1eeb v\u1ef1ng \xb7 k\xednh ng\u1eef \xb7 h\u1ed9i tho\u1ea1i \xb7 x\u1eed l\xfd t\xecnh hu\u1ed1ng \xb7 luy\u1ec7n nghe v\xe0 \u0111\u1ecdc",null,B.OS,null,null,null,null,null,null,null)
-B.ag2=s([B.aCQ,B.a1,B.aEE,B.a1,B.aCK],t.p)
+B.aCJ=new A.B("H\u1ecdc t\u1eeb v\u1ef1ng \xb7 k\xednh ng\u1eef \xb7 h\u1ed9i tho\u1ea1i \xb7 x\u1eed l\xfd t\xecnh hu\u1ed1ng \xb7 luy\u1ec7n nghe v\xe0 \u0111\u1ecdc",null,B.OS,null,null,null,null,null,null,null)
+B.ag2=s([B.aCP,B.a1,B.aED,B.a1,B.aCJ],t.p)
 B.ZU=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.ag2,null)
 B.axa=new A.m(!0,B.lf,null,null,null,null,11,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCj=new A.B("NH\u1eacP C\u1ea2NH \u2022 SIM / eSIM",null,B.axa,null,null,null,null,null,null,null)
+B.aCi=new A.B("NH\u1eacP C\u1ea2NH \u2022 SIM / eSIM",null,B.axa,null,null,null,null,null,null,null)
 B.z=new A.aA(null,8,null,null)
 B.bp=new A.jf(900)
 B.Ns=new A.m(!0,B.h,null,null,null,null,22,B.bp,null,null,null,null,1.2,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aE_=new A.B("C\xf3 s\u1ed1 \u0111i\u1ec7n tho\u1ea1i Nh\u1eadt ngay t\u1eeb nh\u1eefng b\u01b0\u1edbc \u0111\u1ea7u",null,B.Ns,null,null,null,null,null,null,null)
+B.aDZ=new A.B("C\xf3 s\u1ed1 \u0111i\u1ec7n tho\u1ea1i Nh\u1eadt ngay t\u1eeb nh\u1eefng b\u01b0\u1edbc \u0111\u1ea7u",null,B.Ns,null,null,null,null,null,null,null)
 B.MV=new A.m(!0,B.h,null,null,null,null,13,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aC5=new A.B("H\u01b0\u1edbng d\u1eabn chu\u1ea9n b\u1ecb gi\u1ea5y t\u1edd v\xe0 ch\u1ecdn SIM \u0111\u1ec3 li\xean l\u1ea1c, nh\u1eadn m\xe3 x\xe1c minh v\xe0 s\u1eed d\u1ee5ng d\u1ecbch v\u1ee5 t\u1ea1i Nh\u1eadt.",null,B.MV,null,null,null,null,null,null,null)
-B.aeH=s([B.aCj,B.z,B.aE_,B.z,B.aC5],t.p)
+B.aC4=new A.B("H\u01b0\u1edbng d\u1eabn chu\u1ea9n b\u1ecb gi\u1ea5y t\u1edd v\xe0 ch\u1ecdn SIM \u0111\u1ec3 li\xean l\u1ea1c, nh\u1eadn m\xe3 x\xe1c minh v\xe0 s\u1eed d\u1ee5ng d\u1ecbch v\u1ee5 t\u1ea1i Nh\u1eadt.",null,B.MV,null,null,null,null,null,null,null)
+B.aeH=s([B.aCi,B.z,B.aDZ,B.z,B.aC4],t.p)
 B.ZW=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.aeH,null)
-B.aB4=new A.B("\u0110ang t\u1ea3i / tra c\u1ee9u d\u1eef li\u1ec7u CC-CEDICT\u2026",null,null,B.ae,null,null,null,null,null,null)
-B.aco=s([B.l1,B.a2,B.aB4],t.p)
+B.aB3=new A.B("\u0110ang t\u1ea3i / tra c\u1ee9u d\u1eef li\u1ec7u CC-CEDICT\u2026",null,null,B.ae,null,null,null,null,null,null)
+B.aco=s([B.l1,B.a2,B.aB3],t.p)
 B.ZX=new A.eU(B.N,B.i,B.aj,B.q,null,B.ay,null,0,B.aco,null)
 B.Zj=new A.k(1,0.6549019607843137,0.9529411764705882,0.8156862745098039,B.e)
 B.ay9=new A.m(!0,B.Zj,null,null,null,null,11,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCq=new A.B("MNP \u2022 MOBILE NUMBER PORTABILITY",null,B.ay9,null,null,null,null,null,null,null)
-B.aE3=new A.B("\u0110\u1ed5i nh\xe0 m\u1ea1ng, gi\u1eef nguy\xean s\u1ed1 \u0111i\u1ec7n tho\u1ea1i",null,B.Ns,null,null,null,null,null,null,null)
+B.aCp=new A.B("MNP \u2022 MOBILE NUMBER PORTABILITY",null,B.ay9,null,null,null,null,null,null,null)
+B.aE2=new A.B("\u0110\u1ed5i nh\xe0 m\u1ea1ng, gi\u1eef nguy\xean s\u1ed1 \u0111i\u1ec7n tho\u1ea1i",null,B.Ns,null,null,null,null,null,null,null)
 B.aFp=new A.B("MNP gi\xfap b\u1ea1n chuy\u1ec3n sang g\xf3i c\u01b0\u1edbc kh\xe1c m\xe0 kh\xf4ng ph\u1ea3i th\xf4ng b\xe1o s\u1ed1 m\u1edbi cho m\u1ecdi ng\u01b0\u1eddi.",null,B.MV,null,null,null,null,null,null,null)
-B.ada=s([B.aCq,B.z,B.aE3,B.z,B.aFp],t.p)
+B.ada=s([B.aCp,B.z,B.aE2,B.z,B.aFp],t.p)
 B.ZY=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.ada,null)
 B.ayI=new A.m(!0,B.af,null,null,null,null,null,B.a9,null,1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEL=new A.B("MINAMI \xd7 \u5408\u5bbf\u514d\u8a31",null,B.ayI,null,null,null,null,null,null,null)
+B.aEK=new A.B("MINAMI \xd7 \u5408\u5bbf\u514d\u8a31",null,B.ayI,null,null,null,null,null,null,null)
 B.PH=new A.m(!0,B.h,null,null,null,null,23,B.bp,null,null,null,null,1.2,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCy=new A.B("T\xecm tr\u01b0\u1eddng n\u1ed9i tr\xfa trong danh s\xe1ch \u0111\u1ed1i t\xe1c",null,B.PH,null,null,null,null,null,null,null)
+B.aCx=new A.B("T\xecm tr\u01b0\u1eddng n\u1ed9i tr\xfa trong danh s\xe1ch \u0111\u1ed1i t\xe1c",null,B.PH,null,null,null,null,null,null,null)
 B.o5=new A.m(!0,B.h,null,null,null,null,13,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEs=new A.B("Ch\u1ec9 hi\u1ec3n th\u1ecb c\xe1c tr\u01b0\u1eddng thu\u1ed9c danh s\xe1ch c\xf4ng khai c\u1ee7a \u5408\u5bbf\u514d\u8a31\u53d7\u4ed8\u30bb\u30f3\u30bf\u30fc. B\u1ea1n c\xf3 th\u1ec3 l\u1ecdc theo v\xf9ng ho\u1eb7c d\xf9ng GPS.",null,B.o5,null,null,null,null,null,null,null)
-B.abV=s([B.aEL,B.a2,B.aCy,B.z,B.aEs],t.p)
+B.aEr=new A.B("Ch\u1ec9 hi\u1ec3n th\u1ecb c\xe1c tr\u01b0\u1eddng thu\u1ed9c danh s\xe1ch c\xf4ng khai c\u1ee7a \u5408\u5bbf\u514d\u8a31\u53d7\u4ed8\u30bb\u30f3\u30bf\u30fc. B\u1ea1n c\xf3 th\u1ec3 l\u1ecdc theo v\xf9ng ho\u1eb7c d\xf9ng GPS.",null,B.o5,null,null,null,null,null,null,null)
+B.abV=s([B.aEK,B.a2,B.aCx,B.z,B.aEr],t.p)
 B.a__=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.abV,null)
 B.awW=new A.m(!0,B.lf,null,null,null,null,11,B.a9,null,0.8,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDd=new A.B("SIM / eSIM \u2022 H\u01af\u1edaNG D\u1eaaN TI\u1ebeNG VI\u1ec6T",null,B.awW,null,null,null,null,null,null,null)
+B.aDc=new A.B("SIM / eSIM \u2022 H\u01af\u1edaNG D\u1eaaN TI\u1ebeNG VI\u1ec6T",null,B.awW,null,null,null,null,null,null,null)
 B.aES=new A.B("T\u1ef1 \u0111\u0103ng k\xfd SIM t\u1ea1i Nh\u1eadt, d\u1ec5 hi\u1ec3u t\u1eebng b\u01b0\u1edbc",null,B.PH,null,null,null,null,null,null,null)
-B.aDG=new A.B("Chu\u1ea9n b\u1ecb gi\u1ea5y t\u1edd tr\u01b0\u1edbc \u0111\u1ec3 h\u1ea1n ch\u1ebf nh\u1eadp sai th\xf4ng tin v\xe0 b\u1ecb gi\xe1n \u0111o\u1ea1n khi x\xe1c minh.",null,B.o5,null,null,null,null,null,null,null)
-B.aba=s([B.aDd,B.a1,B.aES,B.z,B.aDG],t.p)
+B.aDF=new A.B("Chu\u1ea9n b\u1ecb gi\u1ea5y t\u1edd tr\u01b0\u1edbc \u0111\u1ec3 h\u1ea1n ch\u1ebf nh\u1eadp sai th\xf4ng tin v\xe0 b\u1ecb gi\xe1n \u0111o\u1ea1n khi x\xe1c minh.",null,B.o5,null,null,null,null,null,null,null)
+B.aba=s([B.aDc,B.a1,B.aES,B.z,B.aDF],t.p)
 B.a_0=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.aba,null)
 B.bs=new A.m(!0,null,null,null,null,null,null,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aFJ=new A.B("\u0110\u0103ng nh\u1eadp Google ngay t\u1ea1i \u0111\xe2y \u2014 kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n",null,B.bs,null,null,null,null,null,null,null)
-B.aDg=new A.B("B\u1ea1n \u0111ang m\u1edf MINAMI t\u1eeb Facebook: b\u1ea5m \u0110\u0103ng nh\u1eadp Google \u1edf d\u01b0\u1edbi l\xe0 v\xe0o ngay, kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n, kh\xf4ng c\u1ea7n qua tr\xecnh duy\u1ec7t ngo\xe0i. N\u1ebfu Google b\xe1o l\u1ed7i, d\xf9ng Email d\u1ef1 ph\xf2ng ngay t\u1ea1i ch\u1ed7. \u0110\u0103ng nh\u1eadp Facebook s\u1eafp m\u1edf.",null,null,null,null,null,null,null,null,null)
-B.aaz=s([B.aFJ,B.ao,B.aDg],t.p)
+B.aDf=new A.B("B\u1ea1n \u0111ang m\u1edf MINAMI t\u1eeb Facebook: b\u1ea5m \u0110\u0103ng nh\u1eadp Google \u1edf d\u01b0\u1edbi l\xe0 v\xe0o ngay, kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n, kh\xf4ng c\u1ea7n qua tr\xecnh duy\u1ec7t ngo\xe0i. N\u1ebfu Google b\xe1o l\u1ed7i, d\xf9ng Email d\u1ef1 ph\xf2ng ngay t\u1ea1i ch\u1ed7. \u0110\u0103ng nh\u1eadp Facebook s\u1eafp m\u1edf.",null,null,null,null,null,null,null,null,null)
+B.aaz=s([B.aFJ,B.ao,B.aDf],t.p)
 B.a_2=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.aaz,null)
 B.jp=new A.a7(983689,"MaterialIcons",!1)
 B.a5q=new A.ai(B.jp,40,B.h,null,null)
 B.ax3=new A.m(!0,B.h,null,null,null,null,22,B.Q,null,null,null,null,1.25,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aD2=new A.B("T\u1ea1o figure 3D gi\u1ed1ng ng\u01b0\u1eddi th\u1eadt",null,B.ax3,null,null,null,null,null,null,null)
-B.aCa=new A.B("Ch\u1ec9 c\u1ea7n m\u1ed9t \u1ea3nh c\xe1 nh\xe2n ho\u1eb7c \u1ea3nh c\u01b0\u1edbi. Xem tr\u01b0\u1edbc 3D xoay 360\xb0 \u0111\u1ec3 duy\u1ec7t d\xe1ng, sau \u0111\xf3 MINAMI in t\u01b0\u1ee3ng l\u01b0u ni\u1ec7m 1 m\xe0u cao c\u1ea5p: tr\u1eafng ng\u1ecdc, \u0111en nh\xe1m ho\u1eb7c v\xe0ng \u0111\u1ed3ng. MINAMI kh\xf4ng s\u01a1n tay/s\u01a1n m\xe0u chi ti\u1ebft n\xean m\xe0u t\u01b0\u1ee3ng l\xe0 1 m\xe0u \u0111\u1ed3ng nh\u1ea5t, kh\xf4ng gi\u1ed1ng m\xe0u th\u1eadt trong \u1ea3nh.",null,B.OS,null,null,null,null,null,null,null)
-B.aaj=s([B.a5q,B.a1,B.aD2,B.z,B.aCa],t.p)
+B.aD1=new A.B("T\u1ea1o figure 3D gi\u1ed1ng ng\u01b0\u1eddi th\u1eadt",null,B.ax3,null,null,null,null,null,null,null)
+B.aC9=new A.B("Ch\u1ec9 c\u1ea7n m\u1ed9t \u1ea3nh c\xe1 nh\xe2n ho\u1eb7c \u1ea3nh c\u01b0\u1edbi. Xem tr\u01b0\u1edbc 3D xoay 360\xb0 \u0111\u1ec3 duy\u1ec7t d\xe1ng, sau \u0111\xf3 MINAMI in t\u01b0\u1ee3ng l\u01b0u ni\u1ec7m 1 m\xe0u cao c\u1ea5p: tr\u1eafng ng\u1ecdc, \u0111en nh\xe1m ho\u1eb7c v\xe0ng \u0111\u1ed3ng. MINAMI kh\xf4ng s\u01a1n tay/s\u01a1n m\xe0u chi ti\u1ebft n\xean m\xe0u t\u01b0\u1ee3ng l\xe0 1 m\xe0u \u0111\u1ed3ng nh\u1ea5t, kh\xf4ng gi\u1ed1ng m\xe0u th\u1eadt trong \u1ea3nh.",null,B.OS,null,null,null,null,null,null,null)
+B.aaj=s([B.a5q,B.a1,B.aD1,B.z,B.aC9],t.p)
 B.a_3=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.aaj,null)
 B.pL=new A.zc(0,"none")
 B.j7=new A.zc(1,"waiting")
@@ -137618,53 +137618,53 @@ B.d4=new A.m(!0,null,null,null,null,null,12,null,null,null,null,null,null,null,n
 B.aEV=new A.B("\u0110ang t\u1ea3i kho t\u1eeb \u0111i\u1ec3n ph\u1ed5 th\xf4ng\u2026",null,B.d4,null,null,null,null,null,null,null)
 B.a2h=new A.e3(1,B.b5,B.aEV,null)
 B.o1=new A.m(!0,null,null,null,null,null,17,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEa=new A.B("B\xe0i vi\u1ebft c\u1ed9ng \u0111\u1ed3ng",null,B.o1,null,null,null,null,null,null,null)
-B.a2i=new A.e3(1,B.b5,B.aEa,null)
+B.aE9=new A.B("B\xe0i vi\u1ebft c\u1ed9ng \u0111\u1ed3ng",null,B.o1,null,null,null,null,null,null,null)
+B.a2i=new A.e3(1,B.b5,B.aE9,null)
 B.OA=new A.m(!0,null,null,null,null,null,11,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDM=new A.B("D\u1eef li\u1ec7u Bunchaway \xb7 CC BY-SA 4.0 \xb7 Nh\u1eadp t\u1eeb kh\xf3a \u0111\u1ec3 tra",null,B.OA,null,null,null,null,null,null,null)
-B.a2k=new A.e3(1,B.b5,B.aDM,null)
+B.aDL=new A.B("D\u1eef li\u1ec7u Bunchaway \xb7 CC BY-SA 4.0 \xb7 Nh\u1eadp t\u1eeb kh\xf3a \u0111\u1ec3 tra",null,B.OA,null,null,null,null,null,null,null)
+B.a2k=new A.e3(1,B.b5,B.aDL,null)
 B.aFv=new A.B("Kho t\u1eeb \u0111i\u1ec3n Nh\u1eadt\u2013Vi\u1ec7t ph\u1ed5 th\xf4ng",null,B.d4,null,null,null,null,null,null,null)
 B.a2m=new A.e3(1,B.b5,B.aFv,null)
-B.aCv=new A.B("Ti\u1ebfn \u0111\u1ed9 h\u1ecdc BJT",null,B.aZ,null,null,null,null,null,null,null)
-B.a2q=new A.e3(1,B.b5,B.aCv,null)
+B.aCu=new A.B("Ti\u1ebfn \u0111\u1ed9 h\u1ecdc BJT",null,B.aZ,null,null,null,null,null,null,null)
+B.a2q=new A.e3(1,B.b5,B.aCu,null)
 B.o3=new A.m(!0,B.h,null,null,null,null,16,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aAT=new A.B("H\u1eccC TI\u1ebeNG TRUNG \xb7 HSK 1\u20136",null,B.o3,null,null,null,null,null,null,null)
+B.aAS=new A.B("H\u1eccC TI\u1ebeNG TRUNG \xb7 HSK 1\u20136",null,B.o3,null,null,null,null,null,null,null)
 B.ax=new A.aA(null,4,null,null)
 B.od=new A.m(!0,B.h,null,null,null,null,12.5,null,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCJ=new A.B("L\u1ed9 tr\xecnh theo c\u1ea5p \u0111\u1ed9, t\u1eeb v\u1ef1ng, Pinyin, ng\u1eef ph\xe1p, h\u1ed9i tho\u1ea1i v\xe0 luy\u1ec7n t\u1eadp",null,B.od,null,null,null,null,null,null,null)
-B.afH=s([B.aAT,B.ax,B.aCJ],t.p)
+B.aCI=new A.B("L\u1ed9 tr\xecnh theo c\u1ea5p \u0111\u1ed9, t\u1eeb v\u1ef1ng, Pinyin, ng\u1eef ph\xe1p, h\u1ed9i tho\u1ea1i v\xe0 luy\u1ec7n t\u1eadp",null,B.od,null,null,null,null,null,null,null)
+B.afH=s([B.aAS,B.ax,B.aCI],t.p)
 B.ZV=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.afH,null)
 B.a2r=new A.e3(1,B.b5,B.ZV,null)
 B.ayW=new A.m(!0,B.af,null,null,null,null,12,B.Q,null,2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCw=new A.B("NH\u1eacT NG\u1eee MINAMI",null,B.ayW,null,null,null,null,null,null,null)
-B.a2s=new A.e3(1,B.b5,B.aCw,null)
-B.aDn=new A.B("MINAMI 3D STUDIO",null,B.o3,null,null,null,null,null,null,null)
-B.aBw=new A.B("Bi\u1ebfn \u1ea3nh k\u1ef7 ni\u1ec7m th\xe0nh m\xf4 h\xecnh 3D \u2022 S\u1eafp ra m\u1eaft",null,B.od,null,null,null,null,null,null,null)
-B.ac_=s([B.aDn,B.ax,B.aBw],t.p)
+B.aCv=new A.B("NH\u1eacT NG\u1eee MINAMI",null,B.ayW,null,null,null,null,null,null,null)
+B.a2s=new A.e3(1,B.b5,B.aCv,null)
+B.aDm=new A.B("MINAMI 3D STUDIO",null,B.o3,null,null,null,null,null,null,null)
+B.aBv=new A.B("Bi\u1ebfn \u1ea3nh k\u1ef7 ni\u1ec7m th\xe0nh m\xf4 h\xecnh 3D \u2022 S\u1eafp ra m\u1eaft",null,B.od,null,null,null,null,null,null,null)
+B.ac_=s([B.aDm,B.ax,B.aBv],t.p)
 B.a_4=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.ac_,null)
 B.a2t=new A.e3(1,B.b5,B.a_4,null)
 B.hl=new A.k(1,0.48627450980392156,0.17647058823529413,0.07058823529411765,B.e)
 B.azg=new A.m(!0,B.hl,null,null,null,null,16,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCn=new A.B("CU\u1ed8C S\u1ed0NG NH\u1eacT B\u1ea2N",null,B.azg,null,null,null,null,null,null,null)
+B.aCm=new A.B("CU\u1ed8C S\u1ed0NG NH\u1eacT B\u1ea2N",null,B.azg,null,null,null,null,null,null,null)
 B.aA1=new A.m(!0,B.hl,null,null,null,null,12.5,null,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBh=new A.B("SIM, nh\xe0 \u1edf, giao th\xf4ng, b\u1eb1ng l\xe1i v\xe0 kinh nghi\u1ec7m th\u1ef1c t\u1ebf",null,B.aA1,null,null,null,null,null,null,null)
-B.acd=s([B.aCn,B.ax,B.aBh],t.p)
+B.aBg=new A.B("SIM, nh\xe0 \u1edf, giao th\xf4ng, b\u1eb1ng l\xe1i v\xe0 kinh nghi\u1ec7m th\u1ef1c t\u1ebf",null,B.aA1,null,null,null,null,null,null,null)
+B.acd=s([B.aCm,B.ax,B.aBg],t.p)
 B.ZR=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.acd,null)
 B.a2u=new A.e3(1,B.b5,B.ZR,null)
 B.Yx=new A.k(1,0.09019607843137255,0.2901960784313726,0.38823529411764707,B.e)
 B.azp=new A.m(!0,B.Yx,null,null,null,null,18,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBq=new A.B("C\u1ed9ng \u0111\u1ed3ng MINAMI",null,B.azp,null,null,null,null,null,null,null)
+B.aBp=new A.B("C\u1ed9ng \u0111\u1ed3ng MINAMI",null,B.azp,null,null,null,null,null,null,null)
 B.tV=new A.aA(null,3,null,null)
 B.Yz=new A.k(1,0.2901960784313726,0.396078431372549,0.4470588235294118,B.e)
 B.az6=new A.m(!0,B.Yz,null,null,null,null,12.5,null,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aB2=new A.B("B\u1ea3ng tin \xb7 Th\xe0nh vi\xean \xb7 B\u1ea1n b\xe8 \u2014 t\xecm b\u1ea1n h\u1ecdc v\xe0 chat c\xf9ng ng\u01b0\u1eddi Vi\u1ec7t t\u1ea1i Nh\u1eadt",null,B.az6,null,null,null,null,null,null,null)
-B.acc=s([B.aBq,B.tV,B.aB2],t.p)
+B.aB1=new A.B("B\u1ea3ng tin \xb7 Th\xe0nh vi\xean \xb7 B\u1ea1n b\xe8 \u2014 t\xecm b\u1ea1n h\u1ecdc v\xe0 chat c\xf9ng ng\u01b0\u1eddi Vi\u1ec7t t\u1ea1i Nh\u1eadt",null,B.az6,null,null,null,null,null,null,null)
+B.acc=s([B.aBp,B.tV,B.aB1],t.p)
 B.ZZ=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.acc,null)
 B.a2y=new A.e3(1,B.b5,B.ZZ,null)
 B.cu=new A.jf(600)
 B.axD=new A.m(!0,null,null,null,null,null,null,B.cu,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBI=new A.B("Mic kh\xf4ng d\xf9ng \u0111\u01b0\u1ee3c trong Facebook. B\u1ea5m \u2026 \u1edf g\xf3c tr\xean, ch\u1ecdn \u201cM\u1edf b\u1eb1ng Safari/Chrome\u201d \u0111\u1ec3 n\xf3i ti\u1ebfng Nh\u1eadt. Trong Facebook b\u1ea1n v\u1eabn \u0111i l\u1ea1i v\xe0 ch\u1ea1m ch\u1ecdn c\xe2u tr\u1ea3 l\u1eddi \u0111\u01b0\u1ee3c.",null,B.axD,null,null,null,null,null,null,null)
-B.a2z=new A.e3(1,B.b5,B.aBI,null)
+B.aBH=new A.B("Mic kh\xf4ng d\xf9ng \u0111\u01b0\u1ee3c trong Facebook. B\u1ea5m \u2026 \u1edf g\xf3c tr\xean, ch\u1ecdn \u201cM\u1edf b\u1eb1ng Safari/Chrome\u201d \u0111\u1ec3 n\xf3i ti\u1ebfng Nh\u1eadt. Trong Facebook b\u1ea1n v\u1eabn \u0111i l\u1ea1i v\xe0 ch\u1ea1m ch\u1ecdn c\xe2u tr\u1ea3 l\u1eddi \u0111\u01b0\u1ee3c.",null,B.axD,null,null,null,null,null,null,null)
+B.a2z=new A.e3(1,B.b5,B.aBH,null)
 B.a2A=new A.zE(null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.me=new A.oJ(!1,!1,!1,!1)
 B.mf=new A.oJ(!1,!1,!1,!0)
@@ -137718,8 +137718,8 @@ B.o9=new A.m(!0,null,null,null,null,null,13.5,B.a9,null,null,null,null,null,null
 B.PW=new A.B(u.W,null,B.o9,null,null,!1,null,1,null,null)
 B.a2L=new A.zI(B.e_,B.P,B.PW,null)
 B.kq=new A.m(!0,null,null,null,null,null,15,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBu=new A.B("\u0110\u0103ng nh\u1eadp Facebook (s\u1eafp m\u1edf)",null,B.kq,null,null,!1,null,1,null,null)
-B.a2M=new A.zI(B.e_,B.P,B.aBu,null)
+B.aBt=new A.B("\u0110\u0103ng nh\u1eadp Facebook (s\u1eafp m\u1edf)",null,B.kq,null,null,!1,null,1,null,null)
+B.a2M=new A.zI(B.e_,B.P,B.aBt,null)
 B.a0=new A.J(0,0)
 B.a2N=new A.V2(B.a0,B.a0)
 B.dF=new A.V5(1,"loose")
@@ -138340,11 +138340,11 @@ B.aIw=new A.bm(110,380,220,55)
 B.aIZ=new A.bm(570,380,220,55)
 B.aa3=s([B.aIO,B.aIz,B.aJ9,B.aIw,B.aIZ],t.hh)
 B.azu=new A.m(!0,B.ez,null,null,null,null,16,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDH=new A.B("Ch\xe0o m\u1eebng b\u1ea1n \u0111\u1ebfn MINAMI!",null,B.azu,null,null,null,null,null,null,null)
+B.aDG=new A.B("Ch\xe0o m\u1eebng b\u1ea1n \u0111\u1ebfn MINAMI!",null,B.azu,null,null,null,null,null,null,null)
 B.iZ=new A.k(1,0.40784313725490196,0.28627450980392155,0.29411764705882354,B.e)
 B.Mr=new A.m(!0,B.iZ,null,null,null,null,13,null,null,null,null,null,1.4,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDD=new A.B("\u0110\u0103ng nh\u1eadp Google l\xe0 d\xf9ng \u0111\u01b0\u1ee3c ngay, kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n (Facebook s\u1eafp m\u1edf) \u0111\u1ec3 l\u01b0u ti\u1ebfn \u0111\u1ed9, k\u1ebft n\u1ed1i b\u1ea1n h\u1ecdc v\xe0 t\xecm ng\u01b0\u1eddi h\u1ecdc ti\u1ebfng Nh\u1eadt quanh b\u1ea1n.",null,B.Mr,null,null,null,null,null,null,null)
-B.aa4=s([B.aDH,B.ax,B.aDD],t.p)
+B.aDC=new A.B("\u0110\u0103ng nh\u1eadp Google l\xe0 d\xf9ng \u0111\u01b0\u1ee3c ngay, kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n (Facebook s\u1eafp m\u1edf) \u0111\u1ec3 l\u01b0u ti\u1ebfn \u0111\u1ed9, k\u1ebft n\u1ed1i b\u1ea1n h\u1ecdc v\xe0 t\xecm ng\u01b0\u1eddi h\u1ecdc ti\u1ebfng Nh\u1eadt quanh b\u1ea1n.",null,B.Mr,null,null,null,null,null,null,null)
+B.aa4=s([B.aDG,B.ax,B.aDC],t.p)
 B.afG=s(["\u30d9\u30c8\u30ca\u30e0\u304b\u3089\u6765\u307e\u3057\u305f","\u3088\u308d\u3057\u304f\u304a\u9858\u3044\u3057\u307e\u3059"],t.s)
 B.aqq=new A.at("\u306f\u3044\u3001\u30d9\u30c8\u30ca\u30e0\u304b\u3089\u6765\u307e\u3057\u305f\u3002\u3088\u308d\u3057\u304f\u304a\u9858\u3044\u3057\u307e\u3059\u3002","hai, betonamu kara kimashita. yoroshiku onegai shimasu.","V\xe2ng, em \u0111\u1ebfn t\u1eeb Vi\u1ec7t Nam \u1ea1. Mong ch\u1ecb gi\xfap \u0111\u1ee1.",10,"Gi\u1edbi thi\u1ec7u + \u3088\u308d\u3057\u304f\u304a\u9858\u3044\u3057\u307e\u3059 l\xe0 m\u1edf \u0111\u1ea7u chu\u1ea9n v\u1edbi sempai.",B.afG)
 B.A3=s(["\u30d9\u30c8\u30ca\u30e0"],t.s)
@@ -138911,11 +138911,11 @@ B.apG=new A.jD([0.34,2637,0.12,0.2])
 B.adb=s([B.apS,B.apQ,B.apG],t.oi)
 B.add=s(["upload_url","uploadUrl","signed_url","signedUrl","url"],t.s)
 B.oc=new A.m(!0,null,null,null,null,null,24,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aB3=new A.B("S\u1ed1ng t\u1ed1t h\u01a1n t\u1ea1i Nh\u1eadt",null,B.oc,null,null,null,null,null,null,null)
-B.aAP=new A.B("H\u01b0\u1edbng d\u1eabn th\u1ef1c t\u1ebf, d\u1ec5 hi\u1ec3u v\xe0 c\xf3 th\u1ec3 \xe1p d\u1ee5ng ngay.",null,null,null,null,null,null,null,null,null)
+B.aB2=new A.B("S\u1ed1ng t\u1ed1t h\u01a1n t\u1ea1i Nh\u1eadt",null,B.oc,null,null,null,null,null,null,null)
+B.aAO=new A.B("H\u01b0\u1edbng d\u1eabn th\u1ef1c t\u1ebf, d\u1ec5 hi\u1ec3u v\xe0 c\xf3 th\u1ec3 \xe1p d\u1ee5ng ngay.",null,null,null,null,null,null,null,null,null)
 B.ak=new A.aA(null,14,null,null)
 B.a_g=new A.zg(!0,null,null,null)
-B.adh=s([B.aB3,B.ao,B.aAP,B.ak,B.a_g],t.p)
+B.adh=s([B.aB2,B.ao,B.aAO,B.ak,B.a_g],t.p)
 B.adn=s([35,30,20,25,30,35,30,25,25],t.n)
 B.adv=s(["click","scroll"],t.s)
 B.asd=new A.h6("station","\u9e7f\u5150\u5cf6\u4e2d\u592e\u99c5","Ga Kagoshima-Chuo","\u99c5",4282209128)
@@ -140611,11 +140611,11 @@ B.aFn=new A.B("Kh\xf4ng th\u1ec3 hi\u1ec3n th\u1ecb \u1ea3nh.",null,null,null,nu
 B.and=new A.aa(B.bc,B.aFn,null)
 B.a1y=new A.ab(14,8,14,12)
 B.axv=new A.m(!0,B.ab,null,null,null,null,10,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDr=new A.B("D\u1eef li\u1ec7u CC-CEDICT / MDBG \xb7 CC BY-SA 4.0 (t\u1ea3i t\u1eeb nh\xe1nh data ri\xeang). Ngh\u0129a ti\u1ebfng Vi\u1ec7t hi\u1ec7n \u0111\u01b0\u1ee3c d\u1ecbch t\u1ef1 \u0111\u1ed9ng; c\u1ea7n bi\xean t\u1eadp \u0111\u1ec3 \u0111\u1ea1t \u0111\u1ed9 ch\xednh x\xe1c cao.",null,B.axv,B.ae,null,null,null,null,null,null)
-B.ane=new A.aa(B.a1y,B.aDr,null)
+B.aDq=new A.B("D\u1eef li\u1ec7u CC-CEDICT / MDBG \xb7 CC BY-SA 4.0 (t\u1ea3i t\u1eeb nh\xe1nh data ri\xeang). Ngh\u0129a ti\u1ebfng Vi\u1ec7t hi\u1ec7n \u0111\u01b0\u1ee3c d\u1ecbch t\u1ef1 \u0111\u1ed9ng; c\u1ea7n bi\xean t\u1eadp \u0111\u1ec3 \u0111\u1ea1t \u0111\u1ed9 ch\xednh x\xe1c cao.",null,B.axv,B.ae,null,null,null,null,null,null)
+B.ane=new A.aa(B.a1y,B.aDq,null)
 B.a1f=new A.ab(0,20,0,20)
-B.aBm=new A.B("Kh\xf4ng c\xf3 d\u1eef li\u1ec7u ph\xf9 h\u1ee3p b\u1ed9 l\u1ecdc.",null,null,null,null,null,null,null,null,null)
-B.Vv=new A.e8(B.P,null,null,B.aBm,null)
+B.aBl=new A.B("Kh\xf4ng c\xf3 d\u1eef li\u1ec7u ph\xf9 h\u1ee3p b\u1ed9 l\u1ecdc.",null,null,null,null,null,null,null,null,null)
+B.Vv=new A.e8(B.P,null,null,B.aBl,null)
 B.anf=new A.aa(B.a1f,B.Vv,null)
 B.WH=new A.k(1,0.2784313725490196,0.3333333333333333,0.4117647058823529,B.e)
 B.axJ=new A.m(!0,B.WH,null,null,null,null,12,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
@@ -140632,26 +140632,26 @@ B.asu=new A.hk(B.as,B.i,B.k,B.q,null,B.ay,null,0,B.adC,null)
 B.ani=new A.aa(B.a1B,B.asu,null)
 B.a5A=new A.ai(B.rc,null,B.rU,null,null)
 B.bO=new A.aA(10,null,null,null)
-B.aBY=new A.B("\u0110\xe1p \xe1n chu\u1ea9n c\u1ee7a b\xe0i n\xe0y \u0111ang \u0111\u01b0\u1ee3c ki\u1ec3m tra. B\u1ea1n v\u1eabn c\xf3 th\u1ec3 luy\u1ec7n \u0111\u1ecdc v\xe0 ch\u1ecdn \u0111\xe1p \xe1n, nh\u01b0ng ch\u1ee9c n\u0103ng ch\u1ea5m \u0111i\u1ec3m s\u1ebd m\u1edf khi d\u1eef li\u1ec7u \u0111\u01b0\u1ee3c x\xe1c minh.",null,null,null,null,null,null,null,null,null)
-B.a2g=new A.e3(1,B.b5,B.aBY,null)
+B.aBX=new A.B("\u0110\xe1p \xe1n chu\u1ea9n c\u1ee7a b\xe0i n\xe0y \u0111ang \u0111\u01b0\u1ee3c ki\u1ec3m tra. B\u1ea1n v\u1eabn c\xf3 th\u1ec3 luy\u1ec7n \u0111\u1ecdc v\xe0 ch\u1ecdn \u0111\xe1p \xe1n, nh\u01b0ng ch\u1ee9c n\u0103ng ch\u1ea5m \u0111i\u1ec3m s\u1ebd m\u1edf khi d\u1eef li\u1ec7u \u0111\u01b0\u1ee3c x\xe1c minh.",null,null,null,null,null,null,null,null,null)
+B.a2g=new A.e3(1,B.b5,B.aBX,null)
 B.aeJ=s([B.a5A,B.bO,B.a2g],t.p)
 B.asA=new A.hk(B.as,B.i,B.k,B.y,null,B.ay,null,0,B.aeJ,null)
 B.anj=new A.aa(B.aB,B.asA,null)
 B.xz=new A.ab(0,8,0,0)
 B.azl=new A.m(!0,B.dr,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aE1=new A.B("B\u1ea1n \u0111\xe3 ho\xe0n th\xe0nh b\xe0i n\xe0y tr\u01b0\u1edbc \u0111\xf3.",null,B.azl,null,null,null,null,null,null,null)
-B.ank=new A.aa(B.xz,B.aE1,null)
+B.aE0=new A.B("B\u1ea1n \u0111\xe3 ho\xe0n th\xe0nh b\xe0i n\xe0y tr\u01b0\u1edbc \u0111\xf3.",null,B.azl,null,null,null,null,null,null,null)
+B.ank=new A.aa(B.xz,B.aE0,null)
 B.a4V=new A.a7(983292,"MaterialIcons",!1)
 B.a5Q=new A.ai(B.a4V,16,B.h,null,null)
 B.LI=new A.aA(3,null,null,null)
 B.uj=new A.m(!0,B.h,null,null,null,null,11,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEg=new A.B("Nghe l\u1ea1i",null,B.uj,null,null,null,null,null,null,null)
-B.acn=s([B.a5Q,B.LI,B.aEg],t.p)
+B.aEf=new A.B("Nghe l\u1ea1i",null,B.uj,null,null,null,null,null,null,null)
+B.acn=s([B.a5Q,B.LI,B.aEf],t.p)
 B.asB=new A.hk(B.as,B.i,B.aj,B.q,null,B.ay,null,0,B.acn,null)
 B.anl=new A.aa(B.qp,B.asB,null)
 B.a1d=new A.ab(0,10,0,10)
-B.aB9=new A.B("\u2014 ho\u1eb7c d\xf9ng Email \u2014",null,B.dU,null,null,null,null,null,null,null)
-B.Vr=new A.e8(B.P,null,null,B.aB9,null)
+B.aB8=new A.B("\u2014 ho\u1eb7c d\xf9ng Email \u2014",null,B.dU,null,null,null,null,null,null,null)
+B.Vr=new A.e8(B.P,null,null,B.aB8,null)
 B.anm=new A.aa(B.a1d,B.Vr,null)
 B.a79=new A.ai(B.mu,38,B.h,null,null)
 B.dQ=new A.aA(12,null,null,null)
@@ -140664,23 +140664,23 @@ B.ag5=s([B.a79,B.dQ,B.a2n,B.mD],t.p)
 B.ast=new A.hk(B.as,B.i,B.k,B.q,null,B.ay,null,0,B.ag5,null)
 B.ann=new A.aa(B.aG,B.ast,null)
 B.Px=new A.m(!0,B.dq,null,null,null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEk=new A.B("Ch\u01b0a c\u1ea5u h\xecnh SUPABASE_URL / SUPABASE_ANON_KEY.",null,B.Px,null,null,null,null,null,null,null)
-B.anp=new A.aa(B.e8,B.aEk,null)
+B.aEj=new A.B("Ch\u01b0a c\u1ea5u h\xecnh SUPABASE_URL / SUPABASE_ANON_KEY.",null,B.Px,null,null,null,null,null,null,null)
+B.anp=new A.aa(B.e8,B.aEj,null)
 B.aA0=new A.m(!0,B.hi,null,null,null,null,12,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aFa=new A.B("T\u1eeb v\u1ef1ng nhanh:",null,B.aA0,null,null,null,null,null,null,null)
 B.anq=new A.aa(B.m8,B.aFa,null)
 B.o7=new A.m(!0,B.ab,null,null,null,null,11,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aB1=new A.B("Thi\u1ebft b\u1ecb c\xf3 th\u1ec3 thi\u1ebfu gi\u1ecdng Trung ho\u1eb7c Vi\u1ec7t. MINAMI v\u1eabn gi\u1eef nguy\xean H\xe1n t\u1ef1, Pinyin v\xe0 ngh\u0129a \u0111\u1ec3 b\u1ea1n tra c\u1ee9u.",null,B.o7,null,null,null,null,null,null,null)
-B.anr=new A.aa(B.xD,B.aB1,null)
+B.aB0=new A.B("Thi\u1ebft b\u1ecb c\xf3 th\u1ec3 thi\u1ebfu gi\u1ecdng Trung ho\u1eb7c Vi\u1ec7t. MINAMI v\u1eabn gi\u1eef nguy\xean H\xe1n t\u1ef1, Pinyin v\xe0 ngh\u0129a \u0111\u1ec3 b\u1ea1n tra c\u1ee9u.",null,B.o7,null,null,null,null,null,null,null)
+B.anr=new A.aa(B.xD,B.aB0,null)
 B.ay0=new A.m(!0,B.wk,null,null,null,null,12,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDO=new A.B("\u0110\xe3 l\u01b0u ti\u1ebfn \u0111\u1ed9 ho\xe0n th\xe0nh b\xe0i h\u1ecdc.",null,B.ay0,null,null,null,null,null,null,null)
-B.ans=new A.aa(B.xz,B.aDO,null)
+B.aDN=new A.B("\u0110\xe3 l\u01b0u ti\u1ebfn \u0111\u1ed9 ho\xe0n th\xe0nh b\xe0i h\u1ecdc.",null,B.ay0,null,null,null,null,null,null,null)
+B.ans=new A.aa(B.xz,B.aDN,null)
 B.ava=new A.aA(14,14,B.l0,null)
 B.ant=new A.aa(B.qk,B.ava,null)
 B.a6y=new A.ai(B.ro,38,B.h,null,null)
-B.aDb=new A.B("M\xc1Y PHI\xcaN D\u1ecaCH 2 CHI\u1ec0U",null,B.o3,null,null,null,null,null,null,null)
+B.aDa=new A.B("M\xc1Y PHI\xcaN D\u1ecaCH 2 CHI\u1ec0U",null,B.o3,null,null,null,null,null,null,null)
 B.aAy=new A.B("H\u1ed9i tho\u1ea1i Vi\u1ec7t \u21c4 Nh\u1eadt & Vi\u1ec7t \u21c4 Trung b\u1eb1ng gi\u1ecdng n\xf3i ho\u1eb7c v\u0103n b\u1ea3n",null,B.od,null,null,null,null,null,null,null)
-B.acx=s([B.aDb,B.ax,B.aAy],t.p)
+B.acx=s([B.aDa,B.ax,B.aAy],t.p)
 B.ZT=new A.eU(B.N,B.i,B.k,B.y,null,B.ay,null,0,B.acx,null)
 B.a2o=new A.e3(1,B.b5,B.ZT,null)
 B.ach=s([B.a6y,B.dQ,B.a2o,B.mD],t.p)
@@ -140725,32 +140725,32 @@ B.jT=new A.AI(0,"none")
 B.aoh=new A.AI(1,"scroll")
 B.aoi=new A.AI(3,"scale")
 B.aoj=new A.AI(4,"unknown")
-B.aBz=new A.B("B\xe0i h\u1ecdc ti\u1ebfng Trung",null,null,null,null,null,null,null,null,null)
-B.aok=new A.wC("chinese-lessons",B.aBz,null,t.wI)
+B.aBy=new A.B("B\xe0i h\u1ecdc ti\u1ebfng Trung",null,null,null,null,null,null,null,null,null)
+B.aok=new A.wC("chinese-lessons",B.aBy,null,t.wI)
 B.kt=new A.B("\u0110\u0103ng xu\u1ea5t",null,null,null,null,null,null,null,null,null)
 B.aol=new A.wC("logout",B.kt,null,t.wI)
 B.aom=new A.AN(null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aon=new A.AO("Something went wrong while getting current position")
-B.WG=new A.k(1,0.7490196078431373,0.8509803921568627,0.9098039215686274,B.e)
-B.ZP=new A.uU(B.WG,!0,null,null)
-B.aoo=new A.iM(0,0,0,0,null,null,B.ZP,null)
-B.X7=new A.k(0.5411764705882353,0.5882352941176471,0.23921568627450981,0.2627450980392157,B.e)
-B.ax4=new A.m(!0,B.X7,null,null,null,null,null,B.a9,null,1.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBB=new A.B("MINAMI PREVIEW",null,B.ax4,null,null,null,null,null,null,null)
-B.a7i=new A.fz(!0,B.aBB,null)
-B.aop=new A.iM(null,null,12,10,null,null,B.a7i,null)
-B.atX=new A.nE(B.ab,B.m,4)
-B.ab7=s([B.atX],t.kO)
-B.az0=new A.m(!0,B.h,null,null,null,null,11,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,B.ab7,null,null,null)
-B.aBP=new A.B("\u1ea2nh/video: Nam \xb7 g\xf3c \u0111\u1ec1n theo \u1ea3nh th\u1eadt",null,B.az0,null,null,null,null,null,null,null)
-B.VB=new A.e8(B.P,null,null,B.aBP,null)
-B.aoq=new A.iM(0,null,0,4,null,null,B.VB,null)
 B.atW=new A.nE(B.a8,B.m,4)
 B.zP=s([B.atW],t.kO)
 B.axk=new A.m(!0,B.h,null,null,null,null,10,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,B.zP,null,null,null)
 B.aHR=new A.bg("game-version",t.O)
-B.aAL=new A.B("2.5D v2027.01.02.4 \xb7 \u0110i l\u1ea1i 3D m\u01b0\u1ee3t",null,B.axk,null,null,null,null,null,null,B.aHR)
-B.aor=new A.iM(10,86,null,null,null,null,B.aAL,null)
+B.aEM=new A.B("2.5D v2027.01.02.5 \xb7 H\u1ebft l\u1ed7i xanh, \u0111i l\u1ea1i 3D",null,B.axk,null,null,null,null,null,null,B.aHR)
+B.aoo=new A.iM(10,86,null,null,null,null,B.aEM,null)
+B.WG=new A.k(1,0.7490196078431373,0.8509803921568627,0.9098039215686274,B.e)
+B.ZP=new A.uU(B.WG,!0,null,null)
+B.aop=new A.iM(0,0,0,0,null,null,B.ZP,null)
+B.X7=new A.k(0.5411764705882353,0.5882352941176471,0.23921568627450981,0.2627450980392157,B.e)
+B.ax4=new A.m(!0,B.X7,null,null,null,null,null,B.a9,null,1.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
+B.aBA=new A.B("MINAMI PREVIEW",null,B.ax4,null,null,null,null,null,null,null)
+B.a7i=new A.fz(!0,B.aBA,null)
+B.aoq=new A.iM(null,null,12,10,null,null,B.a7i,null)
+B.atX=new A.nE(B.ab,B.m,4)
+B.ab7=s([B.atX],t.kO)
+B.az0=new A.m(!0,B.h,null,null,null,null,11,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,B.ab7,null,null,null)
+B.aBO=new A.B("\u1ea2nh/video: Nam \xb7 g\xf3c \u0111\u1ec1n theo \u1ea3nh th\u1eadt",null,B.az0,null,null,null,null,null,null,null)
+B.VB=new A.e8(B.P,null,null,B.aBO,null)
+B.aor=new A.iM(0,null,0,4,null,null,B.VB,null)
 B.Jm=new A.AP(0,"all")
 B.aos=new A.AP(1,"insert")
 B.Jn=new A.AP(2,"update")
@@ -140890,15 +140890,15 @@ B.i8=new A.iO(null,null)
 B.a43=new A.a7(61214,"MaterialIcons",!1)
 B.a74=new A.ai(B.a43,18,B.t,null,null)
 B.azK=new A.m(!0,B.ez,null,null,null,null,13,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDC=new A.B("H\u01b0\u1edbng d\u1eabn ch\u1ee5p \u0111\u1ec3 gi\u1ed1ng ng\u01b0\u1eddi th\u1eadt nh\u1ea5t",null,B.azK,null,null,null,null,null,null,null)
-B.a2w=new A.e3(1,B.b5,B.aDC,null)
+B.aDB=new A.B("H\u01b0\u1edbng d\u1eabn ch\u1ee5p \u0111\u1ec3 gi\u1ed1ng ng\u01b0\u1eddi th\u1eadt nh\u1ea5t",null,B.azK,null,null,null,null,null,null,null)
+B.a2w=new A.e3(1,B.b5,B.aDB,null)
 B.a8Z=s([B.a74,B.aC,B.a2w],t.p)
 B.asv=new A.hk(B.as,B.i,B.k,B.q,null,B.ay,null,0,B.a8Z,null)
 B.yE=new A.a7(63450,"MaterialIcons",!1)
 B.a6b=new A.ai(B.yE,null,B.bb,null,null)
 B.ob=new A.m(!0,null,null,null,null,null,16,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDc=new A.B("Nghe l\u1ea7n l\u01b0\u1ee3t ti\u1ebfng Trung r\u1ed3i ti\u1ebfng Vi\u1ec7t",null,B.ob,null,null,null,null,null,null,null)
-B.a2x=new A.e3(1,B.b5,B.aDc,null)
+B.aDb=new A.B("Nghe l\u1ea7n l\u01b0\u1ee3t ti\u1ebfng Trung r\u1ed3i ti\u1ebfng Vi\u1ec7t",null,B.ob,null,null,null,null,null,null,null)
+B.a2x=new A.e3(1,B.b5,B.aDb,null)
 B.ad1=s([B.a6b,B.aC,B.a2x],t.p)
 B.asw=new A.hk(B.as,B.i,B.k,B.q,null,B.ay,null,0,B.ad1,null)
 B.f0=new A.m(!0,null,null,null,null,null,17,B.bp,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
@@ -140910,13 +140910,13 @@ B.a4L=new A.a7(63509,"MaterialIcons",!1)
 B.a5x=new A.ai(B.a4L,20,B.e5,null,null)
 B.tT=new A.aA(9,null,null,null)
 B.ayu=new A.m(!0,B.hl,null,null,null,null,12.5,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDI=new A.B("M\u1ed9t s\u1ed1 b\xe0i h\u01b0\u1edbng d\u1eabn c\xf3 ch\u1ee9a li\xean k\u1ebft ti\u1ebfp th\u1ecb li\xean k\u1ebft (affiliate). MINAMI c\xf3 th\u1ec3 nh\u1eadn hoa h\u1ed3ng n\u1ebfu b\u1ea1n \u0111\u0103ng k\xfd qua li\xean k\u1ebft, kh\xf4ng l\xe0m t\u0103ng chi ph\xed c\u1ee7a b\u1ea1n. H\xe3y t\u1ef1 ki\u1ec3m tra \u0111i\u1ec1u ki\u1ec7n v\xe0 gi\xe1 m\u1edbi nh\u1ea5t tr\xean trang nh\xe0 cung c\u1ea5p.",null,B.ayu,null,null,null,null,null,null,null)
-B.a2v=new A.e3(1,B.b5,B.aDI,null)
+B.aDH=new A.B("M\u1ed9t s\u1ed1 b\xe0i h\u01b0\u1edbng d\u1eabn c\xf3 ch\u1ee9a li\xean k\u1ebft ti\u1ebfp th\u1ecb li\xean k\u1ebft (affiliate). MINAMI c\xf3 th\u1ec3 nh\u1eadn hoa h\u1ed3ng n\u1ebfu b\u1ea1n \u0111\u0103ng k\xfd qua li\xean k\u1ebft, kh\xf4ng l\xe0m t\u0103ng chi ph\xed c\u1ee7a b\u1ea1n. H\xe3y t\u1ef1 ki\u1ec3m tra \u0111i\u1ec1u ki\u1ec7n v\xe0 gi\xe1 m\u1edbi nh\u1ea5t tr\xean trang nh\xe0 cung c\u1ea5p.",null,B.ayu,null,null,null,null,null,null,null)
+B.a2v=new A.e3(1,B.b5,B.aDH,null)
 B.a96=s([B.a5x,B.tT,B.a2v],t.p)
 B.asy=new A.hk(B.as,B.i,B.k,B.y,null,B.ay,null,0,B.a96,null)
 B.azV=new A.m(!0,B.ez,null,null,null,null,17,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDN=new A.B("B\u1ea3ng gi\xe1 t\u01b0\u1ee3ng MINAMI 3D",null,B.azV,null,null,null,null,null,null,null)
-B.a2p=new A.e3(1,B.b5,B.aDN,null)
+B.aDM=new A.B("B\u1ea3ng gi\xe1 t\u01b0\u1ee3ng MINAMI 3D",null,B.azV,null,null,null,null,null,null,null)
+B.a2p=new A.e3(1,B.b5,B.aDM,null)
 B.abn=s([B.Fr,B.bO,B.a2p],t.p)
 B.asz=new A.hk(B.as,B.i,B.k,B.q,null,B.ay,null,0,B.abn,null)
 B.Kq=new A.JR(1333)
@@ -141186,8 +141186,8 @@ B.nQ=new A.aA(5,null,null,null)
 B.eW=new A.aA(6,null,null,null)
 B.av5=new A.aA(7,null,null,null)
 B.LJ=new A.aA(1/0,1/0,null,null)
-B.aDy=new A.B("Kh\xf4ng t\u1ea3i \u0111\u01b0\u1ee3c video.",null,null,null,null,null,null,null,null,null)
-B.VC=new A.e8(B.P,null,null,B.aDy,null)
+B.aDx=new A.B("Kh\xf4ng t\u1ea3i \u0111\u01b0\u1ee3c video.",null,null,null,null,null,null,null,null,null)
+B.VC=new A.e8(B.P,null,null,B.aDx,null)
 B.av6=new A.aA(null,100,B.VC,null)
 B.p9=new A.qB(2,null,null,B.h,null,null,null,null)
 B.av7=new A.aA(18,18,B.p9,null)
@@ -141226,68 +141226,68 @@ B.avp=new A.m8(3,"hide")
 B.aMi=new A.m8(4,"remove")
 B.avq=new A.m8(5,"timeout")
 B.avr=new A.BA(null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBo=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c b\u1ea3n \u0111\u1ed3.",null,null,null,null,null,null,null,null,null)
-B.avs=new A.d7(B.aBo,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aCl=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c Mercari. B\u1ea1n th\u1eed l\u1ea1i sau nh\xe9.",null,null,null,null,null,null,null,null,null)
-B.avt=new A.d7(B.aCl,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aBn=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c b\u1ea3n \u0111\u1ed3.",null,null,null,null,null,null,null,null,null)
+B.avs=new A.d7(B.aBn,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aCk=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c Mercari. B\u1ea1n th\u1eed l\u1ea1i sau nh\xe9.",null,null,null,null,null,null,null,null,null)
+B.avt=new A.d7(B.aCk,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
 B.aEO=new A.B("Ch\u01b0a th\u1ec3 l\u01b0u ti\u1ebfn \u0111\u1ed9 tr\xean thi\u1ebft b\u1ecb n\xe0y.",null,null,null,null,null,null,null,null,null)
 B.avu=new A.d7(B.aEO,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
 B.aF5=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c ch\u1ec9 \u0111\u01b0\u1eddng.",null,null,null,null,null,null,null,null,null)
 B.avv=new A.d7(B.aF5,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aCW=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c t\xe0i li\u1ec7u n\xe0y.",null,null,null,null,null,null,null,null,null)
-B.avw=new A.d7(B.aCW,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aAR=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c li\xean k\u1ebft. B\u1ea1n th\u1eed l\u1ea1i sau nh\xe9.",null,null,null,null,null,null,null,null,null)
-B.avx=new A.d7(B.aAR,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aBk=new A.B("\u0110\xe3 sao ch\xe9p link Messenger: m.me/nhatnguminami",null,null,null,null,null,null,null,null,null)
-B.avy=new A.d7(B.aBk,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aBM=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c trang \u0111\u0103ng k\xfd SIM.",null,null,null,null,null,null,null,null,null)
-B.tY=new A.d7(B.aBM,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aBg=new A.B("\u0110\xe3 b\xe1o c\xe1o v\xe0 \u1ea9n b\xe0i vi\u1ebft.",null,null,null,null,null,null,null,null,null)
-B.avz=new A.d7(B.aBg,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aEF=new A.B("M\u1ee5c t\u1eeb n\xe0y ch\u01b0a c\xf3 ngh\u0129a ti\u1ebfng Vi\u1ec7t \u0111\u1ec3 \u0111\u1ecdc song ng\u1eef.",null,null,null,null,null,null,null,null,null)
-B.avA=new A.d7(B.aEF,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aB8=new A.B("Thi\u1ebft b\u1ecb hi\u1ec7n ch\u01b0a h\u1ed7 tr\u1ee3 ph\xe1t \xe2m ti\u1ebfng Nh\u1eadt.",null,null,null,null,null,null,null,null,null)
-B.avB=new A.d7(B.aB8,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aCc=new A.B("\u0110\xe3 ch\u1eb7n ng\u01b0\u1eddi d\xf9ng.",null,null,null,null,null,null,null,null,null)
-B.avC=new A.d7(B.aCc,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aCV=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c t\xe0i li\u1ec7u n\xe0y.",null,null,null,null,null,null,null,null,null)
+B.avw=new A.d7(B.aCV,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aAQ=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c li\xean k\u1ebft. B\u1ea1n th\u1eed l\u1ea1i sau nh\xe9.",null,null,null,null,null,null,null,null,null)
+B.avx=new A.d7(B.aAQ,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aBj=new A.B("\u0110\xe3 sao ch\xe9p link Messenger: m.me/nhatnguminami",null,null,null,null,null,null,null,null,null)
+B.avy=new A.d7(B.aBj,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aBL=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c trang \u0111\u0103ng k\xfd SIM.",null,null,null,null,null,null,null,null,null)
+B.tY=new A.d7(B.aBL,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aBf=new A.B("\u0110\xe3 b\xe1o c\xe1o v\xe0 \u1ea9n b\xe0i vi\u1ebft.",null,null,null,null,null,null,null,null,null)
+B.avz=new A.d7(B.aBf,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aEE=new A.B("M\u1ee5c t\u1eeb n\xe0y ch\u01b0a c\xf3 ngh\u0129a ti\u1ebfng Vi\u1ec7t \u0111\u1ec3 \u0111\u1ecdc song ng\u1eef.",null,null,null,null,null,null,null,null,null)
+B.avA=new A.d7(B.aEE,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aB7=new A.B("Thi\u1ebft b\u1ecb hi\u1ec7n ch\u01b0a h\u1ed7 tr\u1ee3 ph\xe1t \xe2m ti\u1ebfng Nh\u1eadt.",null,null,null,null,null,null,null,null,null)
+B.avB=new A.d7(B.aB7,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aCb=new A.B("\u0110\xe3 ch\u1eb7n ng\u01b0\u1eddi d\xf9ng.",null,null,null,null,null,null,null,null,null)
+B.avC=new A.d7(B.aCb,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
 B.aAC=new A.B("B\u1ea1n c\u1ea7n \u0111\u0103ng nh\u1eadp tr\u01b0\u1edbc khi \u0111\u0103ng b\xe0i.",null,null,null,null,null,null,null,null,null)
 B.avD=new A.d7(B.aAC,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aDs=new A.B("\u0110\u0103ng nh\u1eadp Facebook s\u1eafp m\u1edf. Hi\u1ec7n t\u1ea1i b\u1ea1n b\u1ea5m \u0110\u0103ng nh\u1eadp Google nh\xe9 \u2014 kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n.",null,null,null,null,null,null,null,null,null)
-B.nR=new A.d7(B.aDs,null,null,null,null,null,null,null,null,null,null,null,null,B.xr,!1,null,null,null,B.A,null)
-B.aCo=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c li\xean k\u1ebft ngu\u1ed3n.",null,null,null,null,null,null,null,null,null)
-B.avE=new A.d7(B.aCo,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aBG=new A.B("\u0110\xe3 sao ch\xe9p b\u1ea3n d\u1ecbch.",null,null,null,null,null,null,null,null,null)
-B.avF=new A.d7(B.aBG,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aDk=new A.B("\u0110\xe3 t\u1eaft chia s\u1ebb v\u1ecb tr\xed v\xe0 x\xf3a t\u1ecda \u0111\u1ed9 \u0111\xe3 l\u01b0u.",null,null,null,null,null,null,null,null,null)
-B.avG=new A.d7(B.aDk,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aBN=new A.B("B\u1ea1n h\xe3y tr\u1ea3 l\u1eddi t\u1ea5t c\u1ea3 c\xe2u h\u1ecfi tr\u01b0\u1edbc khi n\u1ed9p b\xe0i.",null,null,null,null,null,null,null,null,null)
-B.avH=new A.d7(B.aBN,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aDr=new A.B("\u0110\u0103ng nh\u1eadp Facebook s\u1eafp m\u1edf. Hi\u1ec7n t\u1ea1i b\u1ea1n b\u1ea5m \u0110\u0103ng nh\u1eadp Google nh\xe9 \u2014 kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n.",null,null,null,null,null,null,null,null,null)
+B.nR=new A.d7(B.aDr,null,null,null,null,null,null,null,null,null,null,null,null,B.xr,!1,null,null,null,B.A,null)
+B.aCn=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c li\xean k\u1ebft ngu\u1ed3n.",null,null,null,null,null,null,null,null,null)
+B.avE=new A.d7(B.aCn,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aBF=new A.B("\u0110\xe3 sao ch\xe9p b\u1ea3n d\u1ecbch.",null,null,null,null,null,null,null,null,null)
+B.avF=new A.d7(B.aBF,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aDj=new A.B("\u0110\xe3 t\u1eaft chia s\u1ebb v\u1ecb tr\xed v\xe0 x\xf3a t\u1ecda \u0111\u1ed9 \u0111\xe3 l\u01b0u.",null,null,null,null,null,null,null,null,null)
+B.avG=new A.d7(B.aDj,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aBM=new A.B("B\u1ea1n h\xe3y tr\u1ea3 l\u1eddi t\u1ea5t c\u1ea3 c\xe2u h\u1ecfi tr\u01b0\u1edbc khi n\u1ed9p b\xe0i.",null,null,null,null,null,null,null,null,null)
+B.avH=new A.d7(B.aBM,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
 B.aFh=new A.B("\u0110\xe3 sao ch\xe9p link trang c\xe1 nh\xe2n. D\xe1n v\xe0o Facebook \u0111\u1ec3 chia s\u1ebb nh\xe9!",null,null,null,null,null,null,null,null,null)
 B.avI=new A.d7(B.aFh,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aDe=new A.B("H\xe3y tr\u1ea3 l\u1eddi t\u1ea5t c\u1ea3 c\xe2u h\u1ecfi tr\u01b0\u1edbc khi n\u1ed9p.",null,null,null,null,null,null,null,null,null)
-B.avJ=new A.d7(B.aDe,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aBi=new A.B("\u0110\xe3 x\xf3a b\xe0i vi\u1ebft.",null,null,null,null,null,null,null,null,null)
-B.avK=new A.d7(B.aBi,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aDQ=new A.B("B\u1ea1n c\xf3 th\u1ec3 \u0111\u0103ng nh\u1eadp \u0111\u1ec3 truy c\u1eadp \u0111\u1ea7y \u0111\u1ee7 c\u1ed9ng \u0111\u1ed3ng MINAMI.",null,null,null,null,null,null,null,null,null)
-B.avL=new A.d7(B.aDQ,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aCN=new A.B("H\xe3y nh\u1eadp n\u1ed9i dung ho\u1eb7c \u0111\xednh k\xe8m file.",null,null,null,null,null,null,null,null,null)
-B.avM=new A.d7(B.aCN,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aEi=new A.B("\u0110\xe3 sao ch\xe9p m\xe3 render \u2014 d\xe1n g\u1eedi kh\xe1ch qua Messenger nh\xe9.",null,null,null,null,null,null,null,null,null)
-B.avN=new A.d7(B.aEi,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aDU=new A.B("Ch\u01b0a t\xecm th\u1ea5y h\u1ecdc vi\xean n\xe0o \u0111ang b\u1eadt T\xecm quanh \u0111\xe2y.",null,null,null,null,null,null,null,null,null)
-B.avO=new A.d7(B.aDU,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aDp=new A.B("\u0110\u0103ng b\xe0i th\xe0nh c\xf4ng!",null,null,null,null,null,null,null,null,null)
-B.avP=new A.d7(B.aDp,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aDd=new A.B("H\xe3y tr\u1ea3 l\u1eddi t\u1ea5t c\u1ea3 c\xe2u h\u1ecfi tr\u01b0\u1edbc khi n\u1ed9p.",null,null,null,null,null,null,null,null,null)
+B.avJ=new A.d7(B.aDd,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aBh=new A.B("\u0110\xe3 x\xf3a b\xe0i vi\u1ebft.",null,null,null,null,null,null,null,null,null)
+B.avK=new A.d7(B.aBh,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aDP=new A.B("B\u1ea1n c\xf3 th\u1ec3 \u0111\u0103ng nh\u1eadp \u0111\u1ec3 truy c\u1eadp \u0111\u1ea7y \u0111\u1ee7 c\u1ed9ng \u0111\u1ed3ng MINAMI.",null,null,null,null,null,null,null,null,null)
+B.avL=new A.d7(B.aDP,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aCM=new A.B("H\xe3y nh\u1eadp n\u1ed9i dung ho\u1eb7c \u0111\xednh k\xe8m file.",null,null,null,null,null,null,null,null,null)
+B.avM=new A.d7(B.aCM,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aEh=new A.B("\u0110\xe3 sao ch\xe9p m\xe3 render \u2014 d\xe1n g\u1eedi kh\xe1ch qua Messenger nh\xe9.",null,null,null,null,null,null,null,null,null)
+B.avN=new A.d7(B.aEh,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aDT=new A.B("Ch\u01b0a t\xecm th\u1ea5y h\u1ecdc vi\xean n\xe0o \u0111ang b\u1eadt T\xecm quanh \u0111\xe2y.",null,null,null,null,null,null,null,null,null)
+B.avO=new A.d7(B.aDT,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aDo=new A.B("\u0110\u0103ng b\xe0i th\xe0nh c\xf4ng!",null,null,null,null,null,null,null,null,null)
+B.avP=new A.d7(B.aDo,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
 B.aER=new A.B("\u0110\xe3 g\u1eedi l\u1eddi m\u1eddi k\u1ebft b\u1ea1n.",null,null,null,null,null,null,null,null,null)
 B.avQ=new A.d7(B.aER,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aDY=new A.B("B\xe0i luy\u1ec7n \u0111\u1ecdc hi\u1ec3u hi\u1ec7n c\xf3 cho N1, N2 v\xe0 N3.",null,null,null,null,null,null,null,null,null)
-B.avR=new A.d7(B.aDY,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aDX=new A.B("B\xe0i luy\u1ec7n \u0111\u1ecdc hi\u1ec3u hi\u1ec7n c\xf3 cho N1, N2 v\xe0 N3.",null,null,null,null,null,null,null,null,null)
+B.avR=new A.d7(B.aDX,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
 B.aAw=new A.B("\u0110\xe3 sao ch\xe9p link. D\xe1n v\xe0o Safari/Chrome \u0111\u1ec3 b\u1eadt mic n\xf3i ti\u1ebfng Nh\u1eadt nh\xe9!",null,null,null,null,null,null,null,null,null)
 B.avS=new A.d7(B.aAw,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
 B.aEW=new A.B("Kh\xf4ng m\u1edf \u0111\u01b0\u1ee3c trang A8.",null,null,null,null,null,null,null,null,null)
 B.avT=new A.d7(B.aEW,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
-B.aBr=new A.B("Kh\xf4ng th\u1ec3 m\u1edf li\xean k\u1ebft ngu\u1ed3n d\u1eef li\u1ec7u.",null,null,null,null,null,null,null,null,null)
-B.avU=new A.d7(B.aBr,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
+B.aBq=new A.B("Kh\xf4ng th\u1ec3 m\u1edf li\xean k\u1ebft ngu\u1ed3n d\u1eef li\u1ec7u.",null,null,null,null,null,null,null,null,null)
+B.avU=new A.d7(B.aBq,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
 B.aFb=new A.B("B\u1ea1n h\xe3y tr\u1ea3 l\u1eddi t\u1ea5t c\u1ea3 c\xe2u h\u1ecfi tr\u01b0\u1edbc nh\xe9.",null,null,null,null,null,null,null,null,null)
 B.avV=new A.d7(B.aFb,null,null,null,null,null,null,null,null,null,null,null,null,B.a6,!1,null,null,null,B.A,null)
 B.tZ=new A.KB(0,"permissive")
@@ -141856,209 +141856,209 @@ B.PL=new A.m(!0,B.pJ,null,null,null,null,12.5,null,null,null,null,null,1.45,null
 B.aAJ=new A.B("SIM, internet, nh\xe0 \u1edf v\xe0 thu gom \u0111\u1ed3 c\u0169 khi chuy\u1ec3n nh\xe0 \u2014 ch\u1ecdn d\u1ecbch v\u1ee5 ph\xf9 h\u1ee3p v\u1edbi n\u01a1i \u1edf v\xe0 nhu c\u1ea7u c\u1ee7a b\u1ea1n.",null,B.PL,null,null,null,null,null,null,null)
 B.kl=new A.m(!0,null,null,null,null,null,null,B.Q,null,1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.aAK=new A.B("T\u1eea V\u1ef0NG",null,B.kl,null,null,null,null,null,null,null)
-B.aAM=new A.B("TI\u1ebeNG TRUNG HSK THEO C\u1ea4P \u0110\u1ed8",null,B.o6,null,null,null,null,null,null,null)
-B.aAN=new A.B("\u0110i ti\u1ebfp tr\xean ph\u1ed1",null,null,null,null,null,null,null,null,null)
-B.aAO=new A.B("Qu\u1ea3n l\xfd t\xe0i kho\u1ea3n, k\u1ebft n\u1ed1i c\u1ed9ng \u0111\u1ed3ng v\xe0 theo d\xf5i h\xe0nh tr\xecnh h\u1ecdc.",null,null,null,null,null,null,null,null,null)
-B.aAQ=new A.B("H\u01b0\u1edbng d\u1eabn \u0111\u0103ng k\xfd online",null,null,null,null,null,null,null,null,null)
-B.aAS=new A.B("\u0110\u0103ng nh\u1eadp Google l\xe0 d\xf9ng \u0111\u01b0\u1ee3c ngay, kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n, \u0111\u1ec3 k\u1ebft b\u1ea1n v\xe0 nh\u1eafn tin nh\xe9 (Facebook s\u1eafp m\u1edf). B\u1ea1n v\u1eabn xem \u0111\u01b0\u1ee3c trang c\xe1 nh\xe2n n\xe0y m\xe0 kh\xf4ng c\u1ea7n \u0111\u0103ng nh\u1eadp.",null,null,null,null,null,null,null,null,null)
-B.aAU=new A.B("X\xf3a b\xe0i",null,null,null,null,null,null,null,null,null)
-B.aAV=new A.B("Mu\u1ed1n k\u1ebft b\u1ea1n v\u1edbi b\u1ea1n",null,null,null,null,null,null,null,null,null)
+B.aAL=new A.B("TI\u1ebeNG TRUNG HSK THEO C\u1ea4P \u0110\u1ed8",null,B.o6,null,null,null,null,null,null,null)
+B.aAM=new A.B("\u0110i ti\u1ebfp tr\xean ph\u1ed1",null,null,null,null,null,null,null,null,null)
+B.aAN=new A.B("Qu\u1ea3n l\xfd t\xe0i kho\u1ea3n, k\u1ebft n\u1ed1i c\u1ed9ng \u0111\u1ed3ng v\xe0 theo d\xf5i h\xe0nh tr\xecnh h\u1ecdc.",null,null,null,null,null,null,null,null,null)
+B.aAP=new A.B("H\u01b0\u1edbng d\u1eabn \u0111\u0103ng k\xfd online",null,null,null,null,null,null,null,null,null)
+B.aAR=new A.B("\u0110\u0103ng nh\u1eadp Google l\xe0 d\xf9ng \u0111\u01b0\u1ee3c ngay, kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n, \u0111\u1ec3 k\u1ebft b\u1ea1n v\xe0 nh\u1eafn tin nh\xe9 (Facebook s\u1eafp m\u1edf). B\u1ea1n v\u1eabn xem \u0111\u01b0\u1ee3c trang c\xe1 nh\xe2n n\xe0y m\xe0 kh\xf4ng c\u1ea7n \u0111\u0103ng nh\u1eadp.",null,null,null,null,null,null,null,null,null)
+B.aAT=new A.B("X\xf3a b\xe0i",null,null,null,null,null,null,null,null,null)
+B.aAU=new A.B("Mu\u1ed1n k\u1ebft b\u1ea1n v\u1edbi b\u1ea1n",null,null,null,null,null,null,null,null,null)
 B.oa=new A.m(!0,B.hl,null,null,null,null,12,null,null,null,null,null,1.5,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aAW=new A.B("GPS ch\u1ec9 l\u1ecdc v\xf9ng \u0111\u1ecba l\xfd g\u1ea7n \u0111\xfang, kh\xf4ng t\xednh kho\u1ea3ng c\xe1ch t\u1edbi t\u1eebng tr\u01b0\u1eddng. B\u1ea3n \u0111\u1ed3 l\xe0 c\xf4ng c\u1ee5 tham kh\u1ea3o; h\xe3y \u0111\u1ed1i chi\u1ebfu t\xean tr\u01b0\u1eddng trong danh s\xe1ch \u0111\u1ed1i t\xe1c. Gi\xe1, ng\xe0y nh\u1eadp h\u1ecdc, ch\u1ed7 tr\u1ed1ng v\xe0 \u0111i\u1ec1u ki\u1ec7n c\xf3 th\u1ec3 thay \u0111\u1ed5i.",null,B.oa,null,null,null,null,null,null,null)
-B.aAX=new A.B("B\xe1o c\xe1o b\xe0i vi\u1ebft",null,null,null,null,null,null,null,null,null)
+B.aAV=new A.B("GPS ch\u1ec9 l\u1ecdc v\xf9ng \u0111\u1ecba l\xfd g\u1ea7n \u0111\xfang, kh\xf4ng t\xednh kho\u1ea3ng c\xe1ch t\u1edbi t\u1eebng tr\u01b0\u1eddng. B\u1ea3n \u0111\u1ed3 l\xe0 c\xf4ng c\u1ee5 tham kh\u1ea3o; h\xe3y \u0111\u1ed1i chi\u1ebfu t\xean tr\u01b0\u1eddng trong danh s\xe1ch \u0111\u1ed1i t\xe1c. Gi\xe1, ng\xe0y nh\u1eadp h\u1ecdc, ch\u1ed7 tr\u1ed1ng v\xe0 \u0111i\u1ec1u ki\u1ec7n c\xf3 th\u1ec3 thay \u0111\u1ed5i.",null,B.oa,null,null,null,null,null,null,null)
+B.aAW=new A.B("B\xe1o c\xe1o b\xe0i vi\u1ebft",null,null,null,null,null,null,null,null,null)
 B.NP=new A.m(!0,B.df,null,null,null,null,12,B.a9,null,1.1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aAY=new A.B("B\u1eaeT \u0110\u1ea6U NHANH",null,B.NP,null,null,null,null,null,null,null)
-B.aAZ=new A.B("T\u1ea3i GLB g\u1ed1c",null,null,null,null,null,null,null,null,null)
-B.aB_=new A.B("Nghe ti\u1ebfng Trung",null,null,null,null,null,null,null,null,null)
-B.aB0=new A.B("Ngu\u1ed3n",null,null,null,null,null,null,null,null,null)
-B.aB5=new A.B("L\u1ed9 tr\xecnh h\u1ecdc t\u1eadp",null,B.oc,null,null,null,null,null,null,null)
-B.aB6=new A.B("Ch\u01a1i l\u1ea1i",null,null,null,null,null,null,null,null,null)
-B.aB7=new A.B("Sao ch\xe9p link",null,null,null,null,null,null,null,null,null)
-B.aBa=new A.B("T\u1ea3i l\u1ea1i",null,null,null,null,null,null,null,null,null)
-B.aBb=new A.B("G\u1ee3i \xfd c\xe2u tr\u1ea3 l\u1eddi",null,null,null,null,null,null,null,null,null)
-B.aBc=new A.B("H\u1ecdc lu\u1eadt b\u1eb1ng ti\u1ebfng Vi\u1ec7t \xb7 Hi\u1ec3u thu\u1eadt ng\u1eef ti\u1ebfng Nh\u1eadt \xb7 Luy\u1ec7n thi t\u1eebng b\u01b0\u1edbc.",null,B.o5,null,null,null,null,null,null,null)
+B.aAX=new A.B("B\u1eaeT \u0110\u1ea6U NHANH",null,B.NP,null,null,null,null,null,null,null)
+B.aAY=new A.B("T\u1ea3i GLB g\u1ed1c",null,null,null,null,null,null,null,null,null)
+B.aAZ=new A.B("Nghe ti\u1ebfng Trung",null,null,null,null,null,null,null,null,null)
+B.aB_=new A.B("Ngu\u1ed3n",null,null,null,null,null,null,null,null,null)
+B.aB4=new A.B("L\u1ed9 tr\xecnh h\u1ecdc t\u1eadp",null,B.oc,null,null,null,null,null,null,null)
+B.aB5=new A.B("Ch\u01a1i l\u1ea1i",null,null,null,null,null,null,null,null,null)
+B.aB6=new A.B("Sao ch\xe9p link",null,null,null,null,null,null,null,null,null)
+B.aB9=new A.B("T\u1ea3i l\u1ea1i",null,null,null,null,null,null,null,null,null)
+B.aBa=new A.B("G\u1ee3i \xfd c\xe2u tr\u1ea3 l\u1eddi",null,null,null,null,null,null,null,null,null)
+B.aBb=new A.B("H\u1ecdc lu\u1eadt b\u1eb1ng ti\u1ebfng Vi\u1ec7t \xb7 Hi\u1ec3u thu\u1eadt ng\u1eef ti\u1ebfng Nh\u1eadt \xb7 Luy\u1ec7n thi t\u1eebng b\u01b0\u1edbc.",null,B.o5,null,null,null,null,null,null,null)
 B.az5=new A.m(!0,B.ab,null,null,null,null,12,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBd=new A.B("Ngh\u0129a g\u1ed1c ti\u1ebfng Anh (CC-CEDICT)",null,B.az5,null,null,null,null,null,null,null)
-B.aBe=new A.B("Luy\u1ec7n thi BJT",null,B.aZ,null,null,null,null,null,null,null)
+B.aBc=new A.B("Ngh\u0129a g\u1ed1c ti\u1ebfng Anh (CC-CEDICT)",null,B.az5,null,null,null,null,null,null,null)
+B.aBd=new A.B("Luy\u1ec7n thi BJT",null,B.aZ,null,null,null,null,null,null,null)
 B.PX=new A.B("\u0110\xf3ng",null,null,null,null,null,null,null,null,null)
-B.aBf=new A.B("C\xe2u ti\u1ebfp",null,null,null,null,null,null,null,null,null)
+B.aBe=new A.B("C\xe2u ti\u1ebfp",null,null,null,null,null,null,null,null,null)
 B.PY=new A.B("Xem g\xf3i SIM v\xe0 \u0111\u0103ng k\xfd qua MINAMI",null,null,null,null,null,null,null,null,null)
-B.aBj=new A.B("L\u01b0u \xfd: MNP\u30ef\u30f3\u30b9\u30c8\u30c3\u30d7 kh\xf4ng \xe1p d\u1ee5ng \u0111\u1ed3ng nh\u1ea5t cho m\u1ecdi nh\xe0 m\u1ea1ng v\xe0 m\u1ecdi tr\u01b0\u1eddng h\u1ee3p. H\xe3y x\xe1c nh\u1eadn nh\xe0 m\u1ea1ng hi\u1ec7n t\u1ea1i v\xe0 nh\xe0 m\u1ea1ng m\u1edbi c\xf3 h\u1ed7 tr\u1ee3 hay kh\xf4ng; kh\xf4ng t\u1ef1 \xfd h\u1ee7y h\u1ee3p \u0111\u1ed3ng tr\u01b0\u1edbc khi chuy\u1ec3n s\u1ed1 th\xe0nh c\xf4ng.",null,B.oa,null,null,null,null,null,null,null)
-B.aBl=new A.B("V\xed d\u1ee5 / n\u1ed9i dung",null,B.MZ,null,null,null,null,null,null,null)
+B.aBi=new A.B("L\u01b0u \xfd: MNP\u30ef\u30f3\u30b9\u30c8\u30c3\u30d7 kh\xf4ng \xe1p d\u1ee5ng \u0111\u1ed3ng nh\u1ea5t cho m\u1ecdi nh\xe0 m\u1ea1ng v\xe0 m\u1ecdi tr\u01b0\u1eddng h\u1ee3p. H\xe3y x\xe1c nh\u1eadn nh\xe0 m\u1ea1ng hi\u1ec7n t\u1ea1i v\xe0 nh\xe0 m\u1ea1ng m\u1edbi c\xf3 h\u1ed7 tr\u1ee3 hay kh\xf4ng; kh\xf4ng t\u1ef1 \xfd h\u1ee7y h\u1ee3p \u0111\u1ed3ng tr\u01b0\u1edbc khi chuy\u1ec3n s\u1ed1 th\xe0nh c\xf4ng.",null,B.oa,null,null,null,null,null,null,null)
+B.aBk=new A.B("V\xed d\u1ee5 / n\u1ed9i dung",null,B.MZ,null,null,null,null,null,null,null)
 B.ayr=new A.m(!0,B.hi,null,null,null,null,null,null,null,null,null,null,1.4,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBn=new A.B("\u0110\u0103ng nh\u1eadp Google l\xe0 d\xf9ng \u0111\u01b0\u1ee3c ngay, kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n, \u0111\u1ec3 k\u1ebft b\u1ea1n, chat v\xe0 t\xecm b\u1ea1n h\u1ecdc g\u1ea7n m\xecnh. \u0110\u0103ng nh\u1eadp Facebook s\u1eafp m\u1edf.",null,B.ayr,null,null,null,null,null,null,null)
-B.aBp=new A.B("H\u01b0\u1edbng d\u1eabn ti\u1ebfng Vi\u1ec7t cho ng\u01b0\u1eddi Vi\u1ec7t s\u1ed1ng t\u1ea1i Nh\u1eadt \u2014 b\u1ea5m \u0111\u1ec3 \u0111\u1ecdc t\u1eebng ch\u1ee7 \u0111\u1ec1.",null,B.PL,null,null,null,null,null,null,null)
-B.aBs=new A.B("Nghe c\xe2u g\u1ee3i \xfd",null,null,null,null,null,null,null,null,null)
-B.aBt=new A.B("Ch\u1ecdn m\u1ee5c ti\xeau ph\xf9 h\u1ee3p. MINAMI s\u1ebd ti\u1ebfp t\u1ee5c m\u1edf r\u1ed9ng b\xe0i h\u1ecdc v\xe0 theo d\xf5i ti\u1ebfn b\u1ed9 theo k\u1ef9 n\u0103ng.",null,null,null,null,null,null,null,null,null)
-B.aBv=new A.B("BJT \u0111\xe1nh gi\xe1 n\u0103ng l\u1ef1c s\u1eed d\u1ee5ng ti\u1ebfng Nh\u1eadt trong b\u1ed1i c\u1ea3nh kinh doanh; kh\xf4ng ph\u1ea3i k\u1ef3 thi \u0111\u1ed7/tr\u01b0\u1ee3t.",null,B.kr,null,null,null,null,null,null,null)
-B.aBx=new A.B("M\u1eaaU C\xc2U",null,B.kl,null,null,null,null,null,null,null)
-B.aBy=new A.B("N\u1ed9i dung c\u1ea5p \u0111\u1ed9 n\xe0y \u0111ang \u0111\u01b0\u1ee3c bi\xean so\u1ea1n.",null,B.ko,null,null,null,null,null,null,null)
-B.aBA=new A.B("Xem g\xf3i v\xe0 \u0111\u0103ng k\xfd SIM qua li\xean k\u1ebft MINAMI",null,null,null,null,null,null,null,null,null)
-B.aBD=new A.B("T\u1ea1o b\xe0i vi\u1ebft",null,null,null,null,null,null,null,null,null)
+B.aBm=new A.B("\u0110\u0103ng nh\u1eadp Google l\xe0 d\xf9ng \u0111\u01b0\u1ee3c ngay, kh\xf4ng c\u1ea7n t\u1ea1o t\xe0i kho\u1ea3n, \u0111\u1ec3 k\u1ebft b\u1ea1n, chat v\xe0 t\xecm b\u1ea1n h\u1ecdc g\u1ea7n m\xecnh. \u0110\u0103ng nh\u1eadp Facebook s\u1eafp m\u1edf.",null,B.ayr,null,null,null,null,null,null,null)
+B.aBo=new A.B("H\u01b0\u1edbng d\u1eabn ti\u1ebfng Vi\u1ec7t cho ng\u01b0\u1eddi Vi\u1ec7t s\u1ed1ng t\u1ea1i Nh\u1eadt \u2014 b\u1ea5m \u0111\u1ec3 \u0111\u1ecdc t\u1eebng ch\u1ee7 \u0111\u1ec1.",null,B.PL,null,null,null,null,null,null,null)
+B.aBr=new A.B("Nghe c\xe2u g\u1ee3i \xfd",null,null,null,null,null,null,null,null,null)
+B.aBs=new A.B("Ch\u1ecdn m\u1ee5c ti\xeau ph\xf9 h\u1ee3p. MINAMI s\u1ebd ti\u1ebfp t\u1ee5c m\u1edf r\u1ed9ng b\xe0i h\u1ecdc v\xe0 theo d\xf5i ti\u1ebfn b\u1ed9 theo k\u1ef9 n\u0103ng.",null,null,null,null,null,null,null,null,null)
+B.aBu=new A.B("BJT \u0111\xe1nh gi\xe1 n\u0103ng l\u1ef1c s\u1eed d\u1ee5ng ti\u1ebfng Nh\u1eadt trong b\u1ed1i c\u1ea3nh kinh doanh; kh\xf4ng ph\u1ea3i k\u1ef3 thi \u0111\u1ed7/tr\u01b0\u1ee3t.",null,B.kr,null,null,null,null,null,null,null)
+B.aBw=new A.B("M\u1eaaU C\xc2U",null,B.kl,null,null,null,null,null,null,null)
+B.aBx=new A.B("N\u1ed9i dung c\u1ea5p \u0111\u1ed9 n\xe0y \u0111ang \u0111\u01b0\u1ee3c bi\xean so\u1ea1n.",null,B.ko,null,null,null,null,null,null,null)
+B.aBz=new A.B("Xem g\xf3i v\xe0 \u0111\u0103ng k\xfd SIM qua li\xean k\u1ebft MINAMI",null,null,null,null,null,null,null,null,null)
+B.aBC=new A.B("T\u1ea1o b\xe0i vi\u1ebft",null,null,null,null,null,null,null,null,null)
 B.axy=new A.m(!0,B.pJ,null,null,null,null,11.5,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBE=new A.B("N\xfat \u0111\u0103ng k\xfd lu\xf4n m\u1edf \u0111\xfang li\xean k\u1ebft A8 c\u1ee7a MINAMI \u0111\u1ec3 gi\u1eef m\xe3 theo d\xf5i. Kh\xf4ng \u0111\u0103ng k\xfd qua bi\u1ec3u m\u1eabu ngo\xe0i li\xean k\u1ebft n\xe0y.",null,B.axy,B.ae,null,null,null,null,null,null)
+B.aBD=new A.B("N\xfat \u0111\u0103ng k\xfd lu\xf4n m\u1edf \u0111\xfang li\xean k\u1ebft A8 c\u1ee7a MINAMI \u0111\u1ec3 gi\u1eef m\xe3 theo d\xf5i. Kh\xf4ng \u0111\u0103ng k\xfd qua bi\u1ec3u m\u1eabu ngo\xe0i li\xean k\u1ebft n\xe0y.",null,B.axy,B.ae,null,null,null,null,null,null)
 B.Zz=new A.k(1,0.39215686274509803,0.4549019607843137,0.5450980392156862,B.e)
 B.NM=new A.m(!0,B.Zz,null,null,null,null,11.5,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBF=new A.B("Li\xean k\u1ebft \u0111\u0103ng k\xfd \u0111\u01b0\u1ee3c chuy\u1ec3n qua A8 \u0111\u1ec3 ghi nh\u1eadn l\u01b0\u1ee3t gi\u1edbi thi\u1ec7u. Gi\xe1 v\xe0 \u0111i\u1ec1u ki\u1ec7n cu\u1ed1i c\xf9ng do Rakuten Mobile quy\u1ebft \u0111\u1ecbnh.",null,B.NM,B.ae,null,null,null,null,null,null)
+B.aBE=new A.B("Li\xean k\u1ebft \u0111\u0103ng k\xfd \u0111\u01b0\u1ee3c chuy\u1ec3n qua A8 \u0111\u1ec3 ghi nh\u1eadn l\u01b0\u1ee3t gi\u1edbi thi\u1ec7u. Gi\xe1 v\xe0 \u0111i\u1ec1u ki\u1ec7n cu\u1ed1i c\xf9ng do Rakuten Mobile quy\u1ebft \u0111\u1ecbnh.",null,B.NM,B.ae,null,null,null,null,null,null)
 B.aA_=new A.m(!0,B.j3,null,null,null,null,13,null,null,null,null,null,1.55,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBH=new A.B("Mercari l\xe0 ch\u1ee3 \u0111\u1ed3 c\u0169 l\u1edbn t\u1ea1i Nh\u1eadt \u2014 xe \u0111\u1ea1p, \u0111\u1ed3 \u0111i\u1ec7n, n\u1ed9i th\u1ea5t th\u01b0\u1eddng r\u1ebb h\u01a1n mua m\u1edbi nhi\u1ec1u. Nhi\u1ec1u b\u1ea1n v\u01b0\u1edbng \u1edf b\u01b0\u1edbc x\xe1c minh danh t\xednh; l\xe0m \u0111\xfang c\xe1c b\u01b0\u1edbc d\u01b0\u1edbi \u0111\xe2y s\u1ebd d\u1ec5 qua h\u01a1n.",null,B.aA_,null,null,null,null,null,null,null)
-B.aBJ=new A.B("T\u1ea5t c\u1ea3 level",null,null,null,null,null,null,null,null,null)
+B.aBG=new A.B("Mercari l\xe0 ch\u1ee3 \u0111\u1ed3 c\u0169 l\u1edbn t\u1ea1i Nh\u1eadt \u2014 xe \u0111\u1ea1p, \u0111\u1ed3 \u0111i\u1ec7n, n\u1ed9i th\u1ea5t th\u01b0\u1eddng r\u1ebb h\u01a1n mua m\u1edbi nhi\u1ec1u. Nhi\u1ec1u b\u1ea1n v\u01b0\u1edbng \u1edf b\u01b0\u1edbc x\xe1c minh danh t\xednh; l\xe0m \u0111\xfang c\xe1c b\u01b0\u1edbc d\u01b0\u1edbi \u0111\xe2y s\u1ebd d\u1ec5 qua h\u01a1n.",null,B.aA_,null,null,null,null,null,null,null)
+B.aBI=new A.B("T\u1ea5t c\u1ea3 level",null,null,null,null,null,null,null,null,null)
 B.awS=new A.m(!0,B.iZ,null,null,null,null,13,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBK=new A.B("\u0110\u1eb7t c\u1ecdc \xa52.000 \u0111\u1ec3 nh\u1eadn m\xe3 render, s\u1ed1 ti\u1ec1n c\u1ecdc \u0111\u01b0\u1ee3c tr\u1eeb v\xe0o t\u1ed5ng ti\u1ec1n. Gi\xe1 ch\u01b0a g\u1ed3m ph\xed v\u1eadn chuy\u1ec3n. M\u1ed7i l\u1ea7n render t\u1ed1n ph\xed AI n\xean MINAMI ch\u1ec9 render sau khi \u0111\u1eb7t c\u1ecdc.",null,B.awS,null,null,null,null,null,null,null)
-B.aBL=new A.B("T\xecm th\xe0nh vi\xean \u0111\u1ec3 nh\u1eafn tin",null,null,null,null,null,null,null,null,null)
+B.aBJ=new A.B("\u0110\u1eb7t c\u1ecdc \xa52.000 \u0111\u1ec3 nh\u1eadn m\xe3 render, s\u1ed1 ti\u1ec1n c\u1ecdc \u0111\u01b0\u1ee3c tr\u1eeb v\xe0o t\u1ed5ng ti\u1ec1n. Gi\xe1 ch\u01b0a g\u1ed3m ph\xed v\u1eadn chuy\u1ec3n. M\u1ed7i l\u1ea7n render t\u1ed1n ph\xed AI n\xean MINAMI ch\u1ec9 render sau khi \u0111\u1eb7t c\u1ecdc.",null,B.awS,null,null,null,null,null,null,null)
+B.aBK=new A.B("T\xecm th\xe0nh vi\xean \u0111\u1ec3 nh\u1eafn tin",null,null,null,null,null,null,null,null,null)
 B.ZK=new A.k(1,0.3568627450980392,0.45098039215686275,0.49019607843137253,B.e)
 B.azm=new A.m(!0,B.ZK,null,null,null,null,11.5,null,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBO=new A.B("T\xecm quanh \u0111\xe2y ch\u1ec9 l\u1ea5y v\u1ecb tr\xed khi b\u1ea1n b\u1ea5m n\xfat trong trang C\u1ed9ng \u0111\u1ed3ng. Ch\u01b0a \u0111\u0103ng nh\u1eadp, b\u1ea5m \u0110\u0103ng nh\u1eadp Google \u1edf tr\xean l\xe0 d\xf9ng Chat/T\xecm quanh \u0111\xe2y \u0111\u01b0\u1ee3c ngay.",null,B.azm,null,null,null,null,null,null,null)
-B.aBQ=new A.B("T\xecm \u0111\u1ed3 c\u0169 tr\xean Mercari",null,null,null,null,null,null,null,null,null)
+B.aBN=new A.B("T\xecm quanh \u0111\xe2y ch\u1ec9 l\u1ea5y v\u1ecb tr\xed khi b\u1ea1n b\u1ea5m n\xfat trong trang C\u1ed9ng \u0111\u1ed3ng. Ch\u01b0a \u0111\u0103ng nh\u1eadp, b\u1ea5m \u0110\u0103ng nh\u1eadp Google \u1edf tr\xean l\xe0 d\xf9ng Chat/T\xecm quanh \u0111\xe2y \u0111\u01b0\u1ee3c ngay.",null,B.azm,null,null,null,null,null,null,null)
+B.aBP=new A.B("T\xecm \u0111\u1ed3 c\u0169 tr\xean Mercari",null,null,null,null,null,null,null,null,null)
 B.Mm=new A.m(!0,null,null,null,null,null,14.5,B.bp,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBR=new A.B("L\u01b0u \xfd an to\xe0n",null,B.Mm,null,null,null,null,null,null,null)
-B.aBT=new A.B("Kh\xf4ng gian c\xe1 nh\xe2n",null,B.oc,null,null,null,null,null,null,null)
-B.aBU=new A.B("B\xecnh lu\u1eadn",null,null,null,null,null,null,null,null,null)
+B.aBQ=new A.B("L\u01b0u \xfd an to\xe0n",null,B.Mm,null,null,null,null,null,null,null)
+B.aBS=new A.B("Kh\xf4ng gian c\xe1 nh\xe2n",null,B.oc,null,null,null,null,null,null,null)
+B.aBT=new A.B("B\xecnh lu\u1eadn",null,null,null,null,null,null,null,null,null)
 B.ays=new A.m(!0,B.h,null,null,null,null,23,B.a9,null,2.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aBV=new A.B("MINAMI",null,B.ays,null,null,null,null,null,null,null)
-B.aBW=new A.B("Gi\u1ea5y t\u1edd x\xe1c minh d\xe0nh cho ng\u01b0\u1eddi n\u01b0\u1edbc ngo\xe0i",null,null,null,null,null,null,null,null,null)
-B.aBX=new A.B("Hi\u1ec7n c\xf3 kho b\xe0i \u0111\u1ecdc N1, N2 v\xe0 N3. C\xe1c c\u1ea5p N4\u2013N5 s\u1ebd \u0111\u01b0\u1ee3c hi\u1ec3n th\u1ecb khi d\u1eef li\u1ec7u \u0111\u01b0\u1ee3c b\u1ed5 sung.",null,B.o7,null,null,null,null,null,null,null)
-B.aC_=new A.B("\ud83c\udf89 \u01afu \u0111\xe3i 10 kh\xe1ch \u0111\u1ea7u ti\xean",null,B.N5,null,null,null,null,null,null,null)
+B.aBU=new A.B("MINAMI",null,B.ays,null,null,null,null,null,null,null)
+B.aBV=new A.B("Gi\u1ea5y t\u1edd x\xe1c minh d\xe0nh cho ng\u01b0\u1eddi n\u01b0\u1edbc ngo\xe0i",null,null,null,null,null,null,null,null,null)
+B.aBW=new A.B("Hi\u1ec7n c\xf3 kho b\xe0i \u0111\u1ecdc N1, N2 v\xe0 N3. C\xe1c c\u1ea5p N4\u2013N5 s\u1ebd \u0111\u01b0\u1ee3c hi\u1ec3n th\u1ecb khi d\u1eef li\u1ec7u \u0111\u01b0\u1ee3c b\u1ed5 sung.",null,B.o7,null,null,null,null,null,null,null)
+B.aBZ=new A.B("\ud83c\udf89 \u01afu \u0111\xe3i 10 kh\xe1ch \u0111\u1ea7u ti\xean",null,B.N5,null,null,null,null,null,null,null)
 B.PZ=new A.B("SIM cho ng\u01b0\u1eddi m\u1edbi sang Nh\u1eadt",null,null,null,null,null,null,null,null,null)
-B.aC2=new A.B("Trang ch\u1ee7",null,null,null,null,null,null,null,null,null)
-B.aC3=new A.B("Kh\xf4ng th\u1ec3 hi\u1ec3n th\u1ecb t\u1eeb \u0111i\u1ec3n. Vui l\xf2ng th\u1eed l\u1ea1i.",null,null,B.ae,null,null,null,null,null,null)
-B.aC4=new A.B("L\u1ecbch s\u1eed s\u1ebd xu\u1ea5t hi\u1ec7n sau b\xe0i luy\u1ec7n t\u1eadp \u0111\u1ea7u ti\xean.",null,null,null,null,null,null,null,null,null)
+B.aC1=new A.B("Trang ch\u1ee7",null,null,null,null,null,null,null,null,null)
+B.aC2=new A.B("Kh\xf4ng th\u1ec3 hi\u1ec3n th\u1ecb t\u1eeb \u0111i\u1ec3n. Vui l\xf2ng th\u1eed l\u1ea1i.",null,null,B.ae,null,null,null,null,null,null)
+B.aC3=new A.B("L\u1ecbch s\u1eed s\u1ebd xu\u1ea5t hi\u1ec7n sau b\xe0i luy\u1ec7n t\u1eadp \u0111\u1ea7u ti\xean.",null,null,null,null,null,null,null,null,null)
 B.o2=new A.m(!0,B.j3,null,null,null,null,12.5,null,null,null,null,null,1.55,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aC6=new A.B("Ng\u01b0\u1eddi m\u1edbi sang th\u01b0\u1eddng ch\u01b0a c\xf3 th\u1ebb t\xedn d\u1ee5ng Nh\u1eadt. H\xe3y so s\xe1nh: SIM tr\u1ea3 t\u1ea1i combini n\u1ebfu ch\u01b0a c\xf3 th\u1ebb, eSIM n\u1ebfu \u0111i\u1ec7n tho\u1ea1i h\u1ed7 tr\u1ee3 v\xe0 c\u1ea7n m\u1ea1ng ngay, ho\u1eb7c SIM nh\xe0 m\u1ea1ng l\u1edbn khi \u0111\xe3 c\xf3 gi\u1ea5y t\u1edd v\xe0 ph\u01b0\u01a1ng th\u1ee9c thanh to\xe1n. Lu\xf4n ki\u1ec3m tra th\u1ebb c\u01b0 tr\xfa, \u0111\u1ecba ch\u1ec9 nh\u1eadn SIM v\xe0 m\xe1y c\xf3 b\u1ecb kh\xf3a m\u1ea1ng hay kh\xf4ng.",null,B.o2,null,null,null,null,null,null,null)
+B.aC5=new A.B("Ng\u01b0\u1eddi m\u1edbi sang th\u01b0\u1eddng ch\u01b0a c\xf3 th\u1ebb t\xedn d\u1ee5ng Nh\u1eadt. H\xe3y so s\xe1nh: SIM tr\u1ea3 t\u1ea1i combini n\u1ebfu ch\u01b0a c\xf3 th\u1ebb, eSIM n\u1ebfu \u0111i\u1ec7n tho\u1ea1i h\u1ed7 tr\u1ee3 v\xe0 c\u1ea7n m\u1ea1ng ngay, ho\u1eb7c SIM nh\xe0 m\u1ea1ng l\u1edbn khi \u0111\xe3 c\xf3 gi\u1ea5y t\u1edd v\xe0 ph\u01b0\u01a1ng th\u1ee9c thanh to\xe1n. Lu\xf4n ki\u1ec3m tra th\u1ebb c\u01b0 tr\xfa, \u0111\u1ecba ch\u1ec9 nh\u1eadn SIM v\xe0 m\xe1y c\xf3 b\u1ecb kh\xf3a m\u1ea1ng hay kh\xf4ng.",null,B.o2,null,null,null,null,null,null,null)
 B.Q_=new A.B("Li\xean k\u1ebft \u0111\u0103ng k\xfd \u0111i qua A8 \u0111\u1ec3 ghi nh\u1eadn l\u01b0\u1ee3t gi\u1edbi thi\u1ec7u. MINAMI c\xf3 th\u1ec3 nh\u1eadn hoa h\u1ed3ng n\u1ebfu b\u1ea1n \u0111\u0103ng k\xfd th\xe0nh c\xf4ng; chi ph\xed c\u1ee7a b\u1ea1n kh\xf4ng t\u0103ng.",null,B.NM,B.ae,null,null,null,null,null,null)
-B.aC8=new A.B("V\xe0o C\u1ed9ng \u0111\u1ed3ng MINAMI",null,B.bs,null,null,null,null,null,null,null)
-B.aC9=new A.B("H\u01b0\u1edbng d\u1eabn eSIM",null,null,null,null,null,null,null,null,null)
+B.aC7=new A.B("V\xe0o C\u1ed9ng \u0111\u1ed3ng MINAMI",null,B.bs,null,null,null,null,null,null,null)
+B.aC8=new A.B("H\u01b0\u1edbng d\u1eabn eSIM",null,null,null,null,null,null,null,null,null)
 B.axi=new A.m(!0,null,null,null,null,null,12,null,null,null,null,null,1.4,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCb=new A.B("Kh\xe1ch \u0111\u1eb7t c\u1ecdc xong th\xec b\u1ea5m t\u1ea1o m\xe3, sao ch\xe9p g\u1eedi kh\xe1ch qua Messenger. M\u1ed7i m\xe3 ch\u1ec9 render \u0111\u01b0\u1ee3c 1 l\u1ea7n.",null,B.axi,null,null,null,null,null,null,null)
-B.aCd=new A.B("\u0110\u1ed5i \u1ea3nh",null,null,null,null,null,null,null,null,null)
-B.aCe=new A.B("Chat",null,B.bs,null,null,!1,null,1,null,null)
-B.aCf=new A.B("T\u1ef1 ch\u1ecdn chi\u1ec1u d\u1ecbch",null,null,null,null,null,null,null,null,null)
-B.aCg=new A.B("\u0110\xe3 \xf4n",null,null,null,null,null,null,null,null,null)
-B.aCh=new A.B("\u1ea2nh b\xeca",null,null,null,null,null,null,null,null,null)
-B.aCi=new A.B("NG\u1eee PH\xc1P TR\u1eccNG T\xc2M",null,B.kl,null,null,null,null,null,null,null)
-B.aCk=new A.B("LUY\u1ec6N T\u1eacP",null,B.kl,null,null,null,null,null,null,null)
-B.aCm=new A.B("\u0110\u0103ng xu\u1ea5t kh\u1ecfi MINAMI?",null,null,null,null,null,null,null,null,null)
-B.aCp=new A.B("Th\xedch",null,null,null,null,null,null,null,null,null)
-B.aCr=new A.B("L\xe0m l\u1ea1i b\xe0i t\u1eadp",null,null,null,null,null,null,null,null,null)
-B.aCs=new A.B("\u0110\u1eccC HI\u1ec2U JLPT THEO C\u1ea4P \u0110\u1ed8",null,B.o6,null,null,null,null,null,null,null)
-B.aCt=new A.B("\u0110\u1ecdc Nh\u1eadt (JP)",null,null,null,null,null,null,null,null,null)
+B.aCa=new A.B("Kh\xe1ch \u0111\u1eb7t c\u1ecdc xong th\xec b\u1ea5m t\u1ea1o m\xe3, sao ch\xe9p g\u1eedi kh\xe1ch qua Messenger. M\u1ed7i m\xe3 ch\u1ec9 render \u0111\u01b0\u1ee3c 1 l\u1ea7n.",null,B.axi,null,null,null,null,null,null,null)
+B.aCc=new A.B("\u0110\u1ed5i \u1ea3nh",null,null,null,null,null,null,null,null,null)
+B.aCd=new A.B("Chat",null,B.bs,null,null,!1,null,1,null,null)
+B.aCe=new A.B("T\u1ef1 ch\u1ecdn chi\u1ec1u d\u1ecbch",null,null,null,null,null,null,null,null,null)
+B.aCf=new A.B("\u0110\xe3 \xf4n",null,null,null,null,null,null,null,null,null)
+B.aCg=new A.B("\u1ea2nh b\xeca",null,null,null,null,null,null,null,null,null)
+B.aCh=new A.B("NG\u1eee PH\xc1P TR\u1eccNG T\xc2M",null,B.kl,null,null,null,null,null,null,null)
+B.aCj=new A.B("LUY\u1ec6N T\u1eacP",null,B.kl,null,null,null,null,null,null,null)
+B.aCl=new A.B("\u0110\u0103ng xu\u1ea5t kh\u1ecfi MINAMI?",null,null,null,null,null,null,null,null,null)
+B.aCo=new A.B("Th\xedch",null,null,null,null,null,null,null,null,null)
+B.aCq=new A.B("L\xe0m l\u1ea1i b\xe0i t\u1eadp",null,null,null,null,null,null,null,null,null)
+B.aCr=new A.B("\u0110\u1eccC HI\u1ec2U JLPT THEO C\u1ea4P \u0110\u1ed8",null,B.o6,null,null,null,null,null,null,null)
+B.aCs=new A.B("\u0110\u1ecdc Nh\u1eadt (JP)",null,null,null,null,null,null,null,null,null)
 B.o_=new A.m(!0,null,null,null,null,null,15.5,B.bp,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCu=new A.B("Internet nh\xe0 khi thu\xea nh\xe0 t\u1ea1i Nh\u1eadt",null,B.o_,null,null,null,null,null,null,null)
-B.aCx=new A.B("B\u1ea1n c\xf3 th\u1ec3 t\u1eaft chia s\u1ebb v\u1ecb tr\xed b\u1ea5t c\u1ee9 l\xfac n\xe0o. V\u1ecb tr\xed ch\u1ec9 ph\u1ee5c v\u1ee5 t\xednh kho\u1ea3ng c\xe1ch g\u1ea7n \u0111\xfang.",null,B.dU,null,null,null,null,null,null,null)
-B.aCz=new A.B("\u0110\u0103ng nh\u1eadp \u0111\u1ec3 t\xecm b\u1ea1n h\u1ecdc g\u1ea7n \u0111\xe2y. MINAMI ch\u1ec9 l\u1ea5y v\u1ecb tr\xed khi b\u1ea1n b\u1ea5m n\xfat b\xean d\u01b0\u1edbi; kh\xf4ng theo d\xf5i n\u1ec1n v\xe0 kh\xf4ng hi\u1ec3n th\u1ecb t\u1ecda \u0111\u1ed9 ho\u1eb7c \u0111\u1ecba ch\u1ec9 ch\xednh x\xe1c cho ng\u01b0\u1eddi kh\xe1c.",null,null,null,null,null,null,null,null,null)
-B.aCA=new A.B("D\xf9ng kho JLPT offline",null,null,null,null,null,null,null,null,null)
-B.aCB=new A.B("D\xe0nh ri\xeang cho Nam (admin)",null,B.o4,null,null,null,null,null,null,null)
-B.aCC=new A.B("H\u1ecdc th\u1eed mi\u1ec5n ph\xed \u2014 kh\xf4ng c\u1ea7n \u0111\u0103ng nh\u1eadp",null,B.bs,B.ae,null,null,null,null,null,null)
-B.aCD=new A.B("Kanji & T\u1eeb v\u1ef1ng",null,null,null,null,null,null,null,null,null)
-B.aCE=new A.B("Danh s\xe1ch tr\u01b0\u1eddng c\u1ee7a \u0111\u1ed1i t\xe1c",null,null,null,null,null,null,null,null,null)
-B.aCF=new A.B("Ch\u1ecdn t\xe0i li\u1ec7u",null,null,null,null,null,null,null,null,null)
-B.aCG=new A.B("\ud83d\udca1 G\u1ee3i \xfd: b\u1ea1n c\xf3 th\u1ec3 n\xf3i c\xe2u n\xe0y",null,B.bs,null,null,null,null,null,null,null)
-B.aCH=new A.B("M\u1edf trang ngu\u1ed3n ch\xednh th\u1ee9c",null,null,null,null,null,null,null,null,null)
-B.aCI=new A.B("\u0110\u1ecdc song ng\u1eef",null,null,null,null,null,null,null,null,null)
+B.aCt=new A.B("Internet nh\xe0 khi thu\xea nh\xe0 t\u1ea1i Nh\u1eadt",null,B.o_,null,null,null,null,null,null,null)
+B.aCw=new A.B("B\u1ea1n c\xf3 th\u1ec3 t\u1eaft chia s\u1ebb v\u1ecb tr\xed b\u1ea5t c\u1ee9 l\xfac n\xe0o. V\u1ecb tr\xed ch\u1ec9 ph\u1ee5c v\u1ee5 t\xednh kho\u1ea3ng c\xe1ch g\u1ea7n \u0111\xfang.",null,B.dU,null,null,null,null,null,null,null)
+B.aCy=new A.B("\u0110\u0103ng nh\u1eadp \u0111\u1ec3 t\xecm b\u1ea1n h\u1ecdc g\u1ea7n \u0111\xe2y. MINAMI ch\u1ec9 l\u1ea5y v\u1ecb tr\xed khi b\u1ea1n b\u1ea5m n\xfat b\xean d\u01b0\u1edbi; kh\xf4ng theo d\xf5i n\u1ec1n v\xe0 kh\xf4ng hi\u1ec3n th\u1ecb t\u1ecda \u0111\u1ed9 ho\u1eb7c \u0111\u1ecba ch\u1ec9 ch\xednh x\xe1c cho ng\u01b0\u1eddi kh\xe1c.",null,null,null,null,null,null,null,null,null)
+B.aCz=new A.B("D\xf9ng kho JLPT offline",null,null,null,null,null,null,null,null,null)
+B.aCA=new A.B("D\xe0nh ri\xeang cho Nam (admin)",null,B.o4,null,null,null,null,null,null,null)
+B.aCB=new A.B("H\u1ecdc th\u1eed mi\u1ec5n ph\xed \u2014 kh\xf4ng c\u1ea7n \u0111\u0103ng nh\u1eadp",null,B.bs,B.ae,null,null,null,null,null,null)
+B.aCC=new A.B("Kanji & T\u1eeb v\u1ef1ng",null,null,null,null,null,null,null,null,null)
+B.aCD=new A.B("Danh s\xe1ch tr\u01b0\u1eddng c\u1ee7a \u0111\u1ed1i t\xe1c",null,null,null,null,null,null,null,null,null)
+B.aCE=new A.B("Ch\u1ecdn t\xe0i li\u1ec7u",null,null,null,null,null,null,null,null,null)
+B.aCF=new A.B("\ud83d\udca1 G\u1ee3i \xfd: b\u1ea1n c\xf3 th\u1ec3 n\xf3i c\xe2u n\xe0y",null,B.bs,null,null,null,null,null,null,null)
+B.aCG=new A.B("M\u1edf trang ngu\u1ed3n ch\xednh th\u1ee9c",null,null,null,null,null,null,null,null,null)
+B.aCH=new A.B("\u0110\u1ecdc song ng\u1eef",null,null,null,null,null,null,null,null,null)
 B.Of=new A.m(!0,B.ab,null,null,null,null,null,null,null,null,null,null,1.4,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCL=new A.B("B\xe0i nghe v\xe0 \u0111o\u1ea1n \u0111\u1ecdc hi\u1ec3u s\u1ebd \u0111\u01b0\u1ee3c b\u1ed5 sung sau khi c\xf3 n\u1ed9i dung v\xe0 \u0111\xe1p \xe1n \u0111\u01b0\u1ee3c r\xe0 so\xe1t. Ph\xe1t \xe2m t\u1eebng t\u1eeb hi\u1ec7n c\xf3 th\u1ec3 nghe b\u1eb1ng n\xfat loa.",null,B.Of,null,null,null,null,null,null,null)
-B.aCM=new A.B("\u0110\u0103ng nh\u1eadp b\u1eb1ng Email",null,B.ug,null,null,null,null,null,null,null)
+B.aCK=new A.B("B\xe0i nghe v\xe0 \u0111o\u1ea1n \u0111\u1ecdc hi\u1ec3u s\u1ebd \u0111\u01b0\u1ee3c b\u1ed5 sung sau khi c\xf3 n\u1ed9i dung v\xe0 \u0111\xe1p \xe1n \u0111\u01b0\u1ee3c r\xe0 so\xe1t. Ph\xe1t \xe2m t\u1eebng t\u1eeb hi\u1ec7n c\xf3 th\u1ec3 nghe b\u1eb1ng n\xfat loa.",null,B.Of,null,null,null,null,null,null,null)
+B.aCL=new A.B("\u0110\u0103ng nh\u1eadp b\u1eb1ng Email",null,B.ug,null,null,null,null,null,null,null)
 B.ul=new A.B("Quay l\u1ea1i",null,null,null,null,null,null,null,null,null)
 B.Q0=new A.B("Phi\xean d\u1ecbch",null,null,null,null,null,null,null,null,null)
-B.aCO=new A.B("Nghe to\xe0n b\u1ed9 h\u1ed9i tho\u1ea1i",null,null,null,null,null,null,null,null,null)
-B.aCP=new A.B("\u0110\u0103ng",null,null,null,null,null,null,null,null,null)
-B.aCR=new A.B("Gi\u1edbi thi\u1ec7u b\u1ea3n th\xe2n",null,null,null,null,null,null,null,null,null)
-B.aCS=new A.B("L\u01b0u \xfd: m\u1ed9t s\u1ed1 d\u1ecbch v\u1ee5 c\xf3 th\u1ec3 y\xeau c\u1ea7u th\u1eddi gian c\u01b0 tr\xfa, \u0111\u1ecba ch\u1ec9 ho\u1eb7c ph\u01b0\u01a1ng th\u1ee9c thanh to\xe1n ph\xf9 h\u1ee3p. \u0110i\u1ec1u ki\u1ec7n x\xe1c minh thay \u0111\u1ed5i theo nh\xe0 m\u1ea1ng; h\xe3y ki\u1ec3m tra \u0111i\u1ec1u ki\u1ec7n m\u1edbi nh\u1ea5t tr\u01b0\u1edbc khi \u0111\u0103ng k\xfd.",null,B.oa,null,null,null,null,null,null,null)
-B.aCT=new A.B("4. H\u01b0\u1edbng d\u1eabn li\xean quan",null,B.f0,null,null,null,null,null,null,null)
-B.aCU=new A.B("D\u1eebng",null,null,null,null,null,null,null,null,null)
+B.aCN=new A.B("Nghe to\xe0n b\u1ed9 h\u1ed9i tho\u1ea1i",null,null,null,null,null,null,null,null,null)
+B.aCO=new A.B("\u0110\u0103ng",null,null,null,null,null,null,null,null,null)
+B.aCQ=new A.B("Gi\u1edbi thi\u1ec7u b\u1ea3n th\xe2n",null,null,null,null,null,null,null,null,null)
+B.aCR=new A.B("L\u01b0u \xfd: m\u1ed9t s\u1ed1 d\u1ecbch v\u1ee5 c\xf3 th\u1ec3 y\xeau c\u1ea7u th\u1eddi gian c\u01b0 tr\xfa, \u0111\u1ecba ch\u1ec9 ho\u1eb7c ph\u01b0\u01a1ng th\u1ee9c thanh to\xe1n ph\xf9 h\u1ee3p. \u0110i\u1ec1u ki\u1ec7n x\xe1c minh thay \u0111\u1ed5i theo nh\xe0 m\u1ea1ng; h\xe3y ki\u1ec3m tra \u0111i\u1ec1u ki\u1ec7n m\u1edbi nh\u1ea5t tr\u01b0\u1edbc khi \u0111\u0103ng k\xfd.",null,B.oa,null,null,null,null,null,null,null)
+B.aCS=new A.B("4. H\u01b0\u1edbng d\u1eabn li\xean quan",null,B.f0,null,null,null,null,null,null,null)
+B.aCT=new A.B("D\u1eebng",null,null,null,null,null,null,null,null,null)
 B.ayn=new A.m(!0,B.h,null,null,null,null,27,B.bp,null,null,null,null,1.15,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aCV=new A.B("Chinh ph\u1ee5c b\u1eb1ng l\xe1i\nt\u1ea1i Nh\u1eadt B\u1ea3n.",null,B.ayn,null,null,null,null,null,null,null)
-B.aCX=new A.B("Nh\u1eadt \u2013 Vi\u1ec7t",null,null,null,null,null,null,null,null,null)
-B.aCY=new A.B("Phong c\xe1ch d\u1ef1ng h\xecnh",null,B.uf,null,null,null,null,null,null,null)
-B.aCZ=new A.B("\ud83c\udfae Ch\u01a1i th\u1eed mi\u1ec5n ph\xed \xb7 \u0111\u0103ng nh\u1eadp \u0111\u1ec3 l\u01b0u \u0111i\u1ec3m, k\u1ebft b\u1ea1n v\xe0 t\xecm b\u1ea1n h\u1ecdc c\xf9ng luy\u1ec7n h\u1ed9i tho\u1ea1i.",null,B.MF,null,null,null,null,null,null,null)
-B.aD0=new A.B("Th\u1eed \u0111\u1ecdc d\u1eef li\u1ec7u offline",null,null,null,null,null,null,null,null,null)
+B.aCU=new A.B("Chinh ph\u1ee5c b\u1eb1ng l\xe1i\nt\u1ea1i Nh\u1eadt B\u1ea3n.",null,B.ayn,null,null,null,null,null,null,null)
+B.aCW=new A.B("Nh\u1eadt \u2013 Vi\u1ec7t",null,null,null,null,null,null,null,null,null)
+B.aCX=new A.B("Phong c\xe1ch d\u1ef1ng h\xecnh",null,B.uf,null,null,null,null,null,null,null)
+B.aCY=new A.B("\ud83c\udfae Ch\u01a1i th\u1eed mi\u1ec5n ph\xed \xb7 \u0111\u0103ng nh\u1eadp \u0111\u1ec3 l\u01b0u \u0111i\u1ec3m, k\u1ebft b\u1ea1n v\xe0 t\xecm b\u1ea1n h\u1ecdc c\xf9ng luy\u1ec7n h\u1ed9i tho\u1ea1i.",null,B.MF,null,null,null,null,null,null,null)
+B.aD_=new A.B("Th\u1eed \u0111\u1ecdc d\u1eef li\u1ec7u offline",null,null,null,null,null,null,null,null,null)
 B.axC=new A.m(!0,null,null,null,null,null,18,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aD1=new A.B("T\xecm h\u1ecdc vi\xean MINAMI quanh b\u1ea1n",null,B.axC,null,null,null,null,null,null,null)
-B.aD3=new A.B("Phi\xean d\u1ecbch 2 chi\u1ec1u",null,null,null,null,null,null,null,null,null)
-B.aD4=new A.B("Chuy\u1ec3n m\u1ea1ng gi\u1eef s\u1ed1 MNP",null,null,null,null,null,null,null,null,null)
-B.aD5=new A.B("X\xf3a b\xe0i vi\u1ebft c\u1ee7a t\xf4i",null,null,null,null,null,null,null,null,null)
+B.aD0=new A.B("T\xecm h\u1ecdc vi\xean MINAMI quanh b\u1ea1n",null,B.axC,null,null,null,null,null,null,null)
+B.aD2=new A.B("Phi\xean d\u1ecbch 2 chi\u1ec1u",null,null,null,null,null,null,null,null,null)
+B.aD3=new A.B("Chuy\u1ec3n m\u1ea1ng gi\u1eef s\u1ed1 MNP",null,null,null,null,null,null,null,null,null)
+B.aD4=new A.B("X\xf3a b\xe0i vi\u1ebft c\u1ee7a t\xf4i",null,null,null,null,null,null,null,null,null)
 B.awU=new A.m(!0,null,null,null,null,null,12,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aD6=new A.B("\ud83c\udfa4 C\xe2u m\u1eabu luy\u1ec7n mic (\u0111\u1ecdc theo, b\u1ea5m loa \u0111\u1ec3 nghe):",null,B.awU,null,null,null,null,null,null,null)
+B.aD5=new A.B("\ud83c\udfa4 C\xe2u m\u1eabu luy\u1ec7n mic (\u0111\u1ecdc theo, b\u1ea5m loa \u0111\u1ec3 nghe):",null,B.awU,null,null,null,null,null,null,null)
 B.ay8=new A.m(!0,null,null,null,null,null,13.5,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aD7=new A.B("Ngu\u1ed3n tr\xedch d\u1eabn & ghi ch\xfa b\u1ea3n quy\u1ec1n",null,B.ay8,null,null,null,null,null,null,null)
-B.aD8=new A.B("\u0110i\u1ec1u ki\u1ec7n gi\u1ea5y t\u1edd, c\xe1ch x\xe1c minh, gi\xe1 v\xe0 khuy\u1ebfn m\xe3i c\xf3 th\u1ec3 thay \u0111\u1ed5i. N\u1ebfu \u0111\u1ecba ch\u1ec9 tr\xean th\u1ebb c\u01b0 tr\xfa kh\xf4ng kh\u1edbp d\u1eef li\u1ec7u chip IC ho\u1eb7c h\u1ed3 s\u01a1 kh\xf4ng \u0111\u01b0\u1ee3c x\xe1c minh, h\xe3y ki\u1ec3m tra h\u01b0\u1edbng d\u1eabn ch\xednh th\u1ee9c ho\u1eb7c \u0111\u1ebfn c\u1eeda h\xe0ng. MINAMI kh\xf4ng thu th\u1eadp gi\u1ea5y t\u1edd hay th\xf4ng tin thanh to\xe1n c\u1ee7a b\u1ea1n.",null,B.oa,null,null,null,null,null,null,null)
-B.aD9=new A.B("X\xf3a n\u1ed9i dung",null,null,null,null,null,null,null,null,null)
-B.aDa=new A.B("T\u1ea1o t\xe0i kho\u1ea3n th\xe0nh vi\xean",null,null,null,null,null,null,null,null,null)
-B.aDf=new A.B("Ch\u1ec9 \u0111\u1ecdc ti\u1ebfng Trung",null,null,null,null,null,null,null,null,null)
-B.aDh=new A.B("T\u1eaft chia s\u1ebb v\u1ecb tr\xed",null,null,null,null,null,null,null,null,null)
-B.aDi=new A.B("C\xe1c b\u01b0\u1edbc \u0111\u0103ng k\xfd, x\xe1c minh v\xe0 nh\u1eadn SIM",null,null,null,null,null,null,null,null,null)
-B.aDj=new A.B("Chi\u1ec1u cao figure",null,B.uf,null,null,null,null,null,null,null)
-B.aDl=new A.B("T\u1ea3i OBJ g\u1ed1c",null,null,null,null,null,null,null,null,null)
-B.aDm=new A.B("\u5728\u7559\u30ab\u30fc\u30c9 / \u7279\u5225\u6c38\u4f4f\u8005\u8a3c\u660e\u66f8",null,null,null,null,null,null,null,null,null)
-B.aDo=new A.B("Nh\u1eafn Messenger cho MINAMI \u0111\u1ec3 \u0111\u1eb7t c\u1ecdc",null,null,null,null,null,null,null,null,null)
-B.aDq=new A.B("Tra c\u1ee9u, nghe ph\xe1t \xe2m v\xe0 h\u1ecdc qua ng\u1eef c\u1ea3nh.",null,null,null,null,null,null,null,null,null)
+B.aD6=new A.B("Ngu\u1ed3n tr\xedch d\u1eabn & ghi ch\xfa b\u1ea3n quy\u1ec1n",null,B.ay8,null,null,null,null,null,null,null)
+B.aD7=new A.B("\u0110i\u1ec1u ki\u1ec7n gi\u1ea5y t\u1edd, c\xe1ch x\xe1c minh, gi\xe1 v\xe0 khuy\u1ebfn m\xe3i c\xf3 th\u1ec3 thay \u0111\u1ed5i. N\u1ebfu \u0111\u1ecba ch\u1ec9 tr\xean th\u1ebb c\u01b0 tr\xfa kh\xf4ng kh\u1edbp d\u1eef li\u1ec7u chip IC ho\u1eb7c h\u1ed3 s\u01a1 kh\xf4ng \u0111\u01b0\u1ee3c x\xe1c minh, h\xe3y ki\u1ec3m tra h\u01b0\u1edbng d\u1eabn ch\xednh th\u1ee9c ho\u1eb7c \u0111\u1ebfn c\u1eeda h\xe0ng. MINAMI kh\xf4ng thu th\u1eadp gi\u1ea5y t\u1edd hay th\xf4ng tin thanh to\xe1n c\u1ee7a b\u1ea1n.",null,B.oa,null,null,null,null,null,null,null)
+B.aD8=new A.B("X\xf3a n\u1ed9i dung",null,null,null,null,null,null,null,null,null)
+B.aD9=new A.B("T\u1ea1o t\xe0i kho\u1ea3n th\xe0nh vi\xean",null,null,null,null,null,null,null,null,null)
+B.aDe=new A.B("Ch\u1ec9 \u0111\u1ecdc ti\u1ebfng Trung",null,null,null,null,null,null,null,null,null)
+B.aDg=new A.B("T\u1eaft chia s\u1ebb v\u1ecb tr\xed",null,null,null,null,null,null,null,null,null)
+B.aDh=new A.B("C\xe1c b\u01b0\u1edbc \u0111\u0103ng k\xfd, x\xe1c minh v\xe0 nh\u1eadn SIM",null,null,null,null,null,null,null,null,null)
+B.aDi=new A.B("Chi\u1ec1u cao figure",null,B.uf,null,null,null,null,null,null,null)
+B.aDk=new A.B("T\u1ea3i OBJ g\u1ed1c",null,null,null,null,null,null,null,null,null)
+B.aDl=new A.B("\u5728\u7559\u30ab\u30fc\u30c9 / \u7279\u5225\u6c38\u4f4f\u8005\u8a3c\u660e\u66f8",null,null,null,null,null,null,null,null,null)
+B.aDn=new A.B("Nh\u1eafn Messenger cho MINAMI \u0111\u1ec3 \u0111\u1eb7t c\u1ecdc",null,null,null,null,null,null,null,null,null)
+B.aDp=new A.B("Tra c\u1ee9u, nghe ph\xe1t \xe2m v\xe0 h\u1ecdc qua ng\u1eef c\u1ea3nh.",null,null,null,null,null,null,null,null,null)
 B.MJ=new A.m(!0,B.t,null,null,null,null,18,B.Q,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDt=new A.B("Kh\xf4ng th\u1ec3 hi\u1ec3n th\u1ecb m\xe0n h\xecnh",null,B.MJ,B.ae,null,null,null,null,null,null)
-B.aDu=new A.B("Thu gom \u0111\u1ed3 c\u0169 khi chuy\u1ec3n nh\xe0",null,B.o_,null,null,null,null,null,null,null)
+B.aDs=new A.B("Kh\xf4ng th\u1ec3 hi\u1ec3n th\u1ecb m\xe0n h\xecnh",null,B.MJ,B.ae,null,null,null,null,null,null)
+B.aDt=new A.B("Thu gom \u0111\u1ed3 c\u0169 khi chuy\u1ec3n nh\xe0",null,B.o_,null,null,null,null,null,null,null)
 B.azi=new A.m(!0,null,null,null,null,null,21,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aDv=new A.B("MINAMI RPG d\xe0nh cho th\xe0nh vi\xean",null,B.azi,B.ae,null,null,null,null,null,null)
-B.aDx=new A.B("\u0110\u0103ng nh\u1eadp \u0111\u1ec3 v\xe0o game",null,null,null,null,null,null,null,null,null)
-B.aDB=new A.B("T\u1eeb v\u1ef1ng",null,null,null,null,null,null,null,null,null)
-B.aDE=new A.B("Ngu\u1ed3n: CC-CEDICT / MDBG \xb7 CC BY-SA 4.0. Ngh\u0129a ti\u1ebfng Vi\u1ec7t \u0111\u01b0\u1ee3c d\u1ecbch t\u1ef1 \u0111\u1ed9ng, ch\u01b0a ph\u1ea3i b\u1ea3n bi\xean t\u1eadp.",null,B.o7,null,null,null,null,null,null,null)
-B.aDF=new A.B("D\u1ecbch v\u1ee5 h\u1ed7 tr\u1ee3 \u0111\u1eddi s\u1ed1ng t\u1ea1i Nh\u1eadt",null,B.f0,null,null,null,null,null,null,null)
-B.aDJ=new A.B("Tra t\u1eeb",null,B.aZ,null,null,!1,null,1,null,null)
-B.aDK=new A.B("T\u1ea3i d\u1eef li\u1ec7u",null,null,null,null,null,null,null,null,null)
-B.aDL=new A.B("M\xe1y phi\xean d\u1ecbch 2 chi\u1ec1u",null,B.aZ,null,null,null,null,null,null,null)
-B.aDP=new A.B("Email",null,B.ug,null,null,!1,null,1,null,null)
-B.aDR=new A.B("B\u1ea1n ch\u1ec9 b\u1ecb \u0111\u0103ng xu\u1ea5t khi x\xe1c nh\u1eadn thao t\xe1c n\xe0y. N\xfat quay l\u1ea1i s\u1ebd lu\xf4n gi\u1eef nguy\xean phi\xean \u0111\u0103ng nh\u1eadp.",null,null,null,null,null,null,null,null,null)
-B.aDS=new A.B("Kanji",null,null,null,null,null,null,null,null,null)
-B.aDT=new A.B("D\u1ecbch",null,null,null,null,null,null,null,null,null)
-B.aDW=new A.B("Chu\u1ea9n b\u1ecb th\u1ebb c\u01b0 tr\xfa, \u0111i\u1ec7n tho\u1ea1i v\xe0 ph\u01b0\u01a1ng th\u1ee9c thanh to\xe1n",null,null,null,null,null,null,null,null,null)
-B.aDX=new A.B("T\u1eeb \u0111i\u1ec3n MINAMI",null,B.oc,null,null,null,null,null,null,null)
+B.aDu=new A.B("MINAMI RPG d\xe0nh cho th\xe0nh vi\xean",null,B.azi,B.ae,null,null,null,null,null,null)
+B.aDw=new A.B("\u0110\u0103ng nh\u1eadp \u0111\u1ec3 v\xe0o game",null,null,null,null,null,null,null,null,null)
+B.aDA=new A.B("T\u1eeb v\u1ef1ng",null,null,null,null,null,null,null,null,null)
+B.aDD=new A.B("Ngu\u1ed3n: CC-CEDICT / MDBG \xb7 CC BY-SA 4.0. Ngh\u0129a ti\u1ebfng Vi\u1ec7t \u0111\u01b0\u1ee3c d\u1ecbch t\u1ef1 \u0111\u1ed9ng, ch\u01b0a ph\u1ea3i b\u1ea3n bi\xean t\u1eadp.",null,B.o7,null,null,null,null,null,null,null)
+B.aDE=new A.B("D\u1ecbch v\u1ee5 h\u1ed7 tr\u1ee3 \u0111\u1eddi s\u1ed1ng t\u1ea1i Nh\u1eadt",null,B.f0,null,null,null,null,null,null,null)
+B.aDI=new A.B("Tra t\u1eeb",null,B.aZ,null,null,!1,null,1,null,null)
+B.aDJ=new A.B("T\u1ea3i d\u1eef li\u1ec7u",null,null,null,null,null,null,null,null,null)
+B.aDK=new A.B("M\xe1y phi\xean d\u1ecbch 2 chi\u1ec1u",null,B.aZ,null,null,null,null,null,null,null)
+B.aDO=new A.B("Email",null,B.ug,null,null,!1,null,1,null,null)
+B.aDQ=new A.B("B\u1ea1n ch\u1ec9 b\u1ecb \u0111\u0103ng xu\u1ea5t khi x\xe1c nh\u1eadn thao t\xe1c n\xe0y. N\xfat quay l\u1ea1i s\u1ebd lu\xf4n gi\u1eef nguy\xean phi\xean \u0111\u0103ng nh\u1eadp.",null,null,null,null,null,null,null,null,null)
+B.aDR=new A.B("Kanji",null,null,null,null,null,null,null,null,null)
+B.aDS=new A.B("D\u1ecbch",null,null,null,null,null,null,null,null,null)
+B.aDV=new A.B("Chu\u1ea9n b\u1ecb th\u1ebb c\u01b0 tr\xfa, \u0111i\u1ec7n tho\u1ea1i v\xe0 ph\u01b0\u01a1ng th\u1ee9c thanh to\xe1n",null,null,null,null,null,null,null,null,null)
+B.aDW=new A.B("T\u1eeb \u0111i\u1ec3n MINAMI",null,B.oc,null,null,null,null,null,null,null)
 B.Q1=new A.B("Vi\u1ec7t (VI)",null,B.d4,null,null,null,null,null,null,null)
-B.aDZ=new A.B("Quy t\u1eafc c\u1ed9ng \u0111\u1ed3ng: T\xf4n tr\u1ecdng ng\u01b0\u1eddi h\u1ecdc, kh\xf4ng \u0111\u0103ng n\u1ed9i dung vi ph\u1ea1m b\u1ea3n quy\u1ec1n ho\u1eb7c th\xf4ng tin c\xe1 nh\xe2n nh\u1ea1y c\u1ea3m. D\xf9ng B\xe1o c\xe1o / Ch\u1eb7n khi c\u1ea7n.",null,B.d4,null,null,null,null,null,null,null)
-B.aE0=new A.B("Nh\u1eafn Messenger \u0111\u1eb7t c\u1ecdc \xa52.000",null,null,null,null,null,null,null,null,null)
+B.aDY=new A.B("Quy t\u1eafc c\u1ed9ng \u0111\u1ed3ng: T\xf4n tr\u1ecdng ng\u01b0\u1eddi h\u1ecdc, kh\xf4ng \u0111\u0103ng n\u1ed9i dung vi ph\u1ea1m b\u1ea3n quy\u1ec1n ho\u1eb7c th\xf4ng tin c\xe1 nh\xe2n nh\u1ea1y c\u1ea3m. D\xf9ng B\xe1o c\xe1o / Ch\u1eb7n khi c\u1ea7n.",null,B.d4,null,null,null,null,null,null,null)
+B.aE_=new A.B("Nh\u1eafn Messenger \u0111\u1eb7t c\u1ecdc \xa52.000",null,null,null,null,null,null,null,null,null)
 B.awX=new A.m(!0,null,null,null,null,null,16,B.bp,null,null,null,null,1.35,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aE2=new A.B("Mua \u0111\u1ed3 c\u0169 tr\xean Mercari: \u0111\u0103ng k\xfd v\xe0 x\xe1c minh danh t\xednh",null,B.awX,null,null,null,null,null,null,null)
-B.aE4=new A.B("H\u01b0\u1edbng d\u1eabn micro",null,B.d4,null,null,null,null,null,null,null)
-B.aE5=new A.B("L\u1ed9 tr\xecnh ti\u1ebfng Trung HSK 1\u20139",null,B.Pd,null,null,null,null,null,null,null)
-B.aE7=new A.B("Nghe gi\u1ecdng Nh\u1eadt",null,null,null,null,null,null,null,null,null)
-B.aE6=new A.B("Nghe ti\u1ebfng Nh\u1eadt",null,null,null,null,null,null,null,null,null)
-B.aE8=new A.B("Ti\u1ebfn \u0111\u1ed9 h\u1ecdc t\u1eadp",null,null,null,null,null,null,null,null,null)
-B.aE9=new A.B("\u1ede l\u1ea1i",null,null,null,null,null,null,null,null,null)
-B.aEb=new A.B("Tr\xecnh \u0111\u1ed9: ",null,null,null,null,null,null,null,null,null)
+B.aE1=new A.B("Mua \u0111\u1ed3 c\u0169 tr\xean Mercari: \u0111\u0103ng k\xfd v\xe0 x\xe1c minh danh t\xednh",null,B.awX,null,null,null,null,null,null,null)
+B.aE3=new A.B("H\u01b0\u1edbng d\u1eabn micro",null,B.d4,null,null,null,null,null,null,null)
+B.aE4=new A.B("L\u1ed9 tr\xecnh ti\u1ebfng Trung HSK 1\u20139",null,B.Pd,null,null,null,null,null,null,null)
+B.aE6=new A.B("Nghe gi\u1ecdng Nh\u1eadt",null,null,null,null,null,null,null,null,null)
+B.aE5=new A.B("Nghe ti\u1ebfng Nh\u1eadt",null,null,null,null,null,null,null,null,null)
+B.aE7=new A.B("Ti\u1ebfn \u0111\u1ed9 h\u1ecdc t\u1eadp",null,null,null,null,null,null,null,null,null)
+B.aE8=new A.B("\u1ede l\u1ea1i",null,null,null,null,null,null,null,null,null)
+B.aEa=new A.B("Tr\xecnh \u0111\u1ed9: ",null,null,null,null,null,null,null,null,null)
 B.ayE=new A.m(!0,B.e5,null,null,null,null,10.5,B.a9,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.Q2=new A.B("PR\u30fb\u5e83\u544a \xb7 Li\xean k\u1ebft qu\u1ea3ng c\xe1o",null,B.ayE,null,null,null,null,null,null,null)
-B.aEc=new A.B("Xem b\u1ea3n \u0111\u1ed3",null,null,null,null,null,null,null,null,null)
-B.aEd=new A.B("\u0110\u1ecdc Song Ng\u1eef Kanji & T\u1eeb v\u1ef1ng",null,null,null,null,null,null,null,null,null)
-B.aEe=new A.B("T\u1ee7 l\u1ea1nh, m\xe1y gi\u1eb7t, sofa c\u1ed3ng k\u1ec1nh kh\xf4ng b\u1ecf r\xe1c th\u01b0\u1eddng \u0111\u01b0\u1ee3c. H\xe3y y\xeau c\u1ea7u b\xe1o gi\xe1 thu gom, h\u1ecfi r\xf5 ph\xed theo m\xf3n, l\u1ecbch \u0111\u1ebfn l\u1ea5y v\xe0 c\xf3 c\u1ea7n th\xe1o/d\u1ecdn ra c\u1eeda hay kh\xf4ng \u0111\u1ec3 tr\xe1nh ph\xe1t sinh.",null,B.o2,null,null,null,null,null,null,null)
+B.aEb=new A.B("Xem b\u1ea3n \u0111\u1ed3",null,null,null,null,null,null,null,null,null)
+B.aEc=new A.B("\u0110\u1ecdc Song Ng\u1eef Kanji & T\u1eeb v\u1ef1ng",null,null,null,null,null,null,null,null,null)
+B.aEd=new A.B("T\u1ee7 l\u1ea1nh, m\xe1y gi\u1eb7t, sofa c\u1ed3ng k\u1ec1nh kh\xf4ng b\u1ecf r\xe1c th\u01b0\u1eddng \u0111\u01b0\u1ee3c. H\xe3y y\xeau c\u1ea7u b\xe1o gi\xe1 thu gom, h\u1ecfi r\xf5 ph\xed theo m\xf3n, l\u1ecbch \u0111\u1ebfn l\u1ea5y v\xe0 c\xf3 c\u1ea7n th\xe1o/d\u1ecdn ra c\u1eeda hay kh\xf4ng \u0111\u1ec3 tr\xe1nh ph\xe1t sinh.",null,B.o2,null,null,null,null,null,null,null)
 B.ax2=new A.m(!0,B.df,null,null,null,null,11,null,null,null,null,null,1.4,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEf=new A.B("L\u01b0u \xfd: B\xe0i h\u1ecdc MINAMI \u0111\u01b0\u1ee3c bi\xean so\u1ea1n m\u1edbi \u0111\u1ec3 r\xe8n n\u0103ng l\u1ef1c giao ti\u1ebfp c\xf4ng vi\u1ec7c v\xe0 l\xe0m quen d\u1ea1ng b\xe0i; kh\xf4ng sao ch\xe9p c\xe2u h\u1ecfi thi c\xf3 b\u1ea3n quy\u1ec1n.",null,B.ax2,null,null,null,null,null,null,null)
-B.aEh=new A.B("\u0110i\u1ec1u ki\u1ec7n thi\u1ebft b\u1ecb v\xe0 c\xe1ch k\xedch ho\u1ea1t",null,null,null,null,null,null,null,null,null)
-B.aEj=new A.B("NGHE & \u0110\u1eccC HI\u1ec2U",null,B.kl,null,null,null,null,null,null,null)
-B.aEl=new A.B("Ng\u01b0\u1ee1ng luy\u1ec7n t\u1eadp MINAMI: 90%",null,B.kr,null,null,null,null,null,null,null)
-B.aEm=new A.B("Ch\u1ec9 \u0111\u1ecdc ti\u1ebfng Vi\u1ec7t",null,null,null,null,null,null,null,null,null)
+B.aEe=new A.B("L\u01b0u \xfd: B\xe0i h\u1ecdc MINAMI \u0111\u01b0\u1ee3c bi\xean so\u1ea1n m\u1edbi \u0111\u1ec3 r\xe8n n\u0103ng l\u1ef1c giao ti\u1ebfp c\xf4ng vi\u1ec7c v\xe0 l\xe0m quen d\u1ea1ng b\xe0i; kh\xf4ng sao ch\xe9p c\xe2u h\u1ecfi thi c\xf3 b\u1ea3n quy\u1ec1n.",null,B.ax2,null,null,null,null,null,null,null)
+B.aEg=new A.B("\u0110i\u1ec1u ki\u1ec7n thi\u1ebft b\u1ecb v\xe0 c\xe1ch k\xedch ho\u1ea1t",null,null,null,null,null,null,null,null,null)
+B.aEi=new A.B("NGHE & \u0110\u1eccC HI\u1ec2U",null,B.kl,null,null,null,null,null,null,null)
+B.aEk=new A.B("Ng\u01b0\u1ee1ng luy\u1ec7n t\u1eadp MINAMI: 90%",null,B.kr,null,null,null,null,null,null,null)
+B.aEl=new A.B("Ch\u1ec9 \u0111\u1ecdc ti\u1ebfng Vi\u1ec7t",null,null,null,null,null,null,null,null,null)
 B.azL=new A.m(!0,B.ab,null,null,null,null,13.5,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEn=new A.B("Nh\u1ea5n n\xfat micro c\u1ee7a t\u1eebng ng\u01b0\u1eddi \u0111\u1ec3 n\xf3i qua l\u1ea1i, ho\u1eb7c g\xf5 v\u0103n b\u1ea3n \u1edf \xf4 b\xean d\u01b0\u1edbi \u0111\u1ec3 d\u1ecbch v\xe0 nghe ph\xe1t \xe2m.",null,B.azL,B.ae,null,null,null,null,null,null)
+B.aEm=new A.B("Nh\u1ea5n n\xfat micro c\u1ee7a t\u1eebng ng\u01b0\u1eddi \u0111\u1ec3 n\xf3i qua l\u1ea1i, ho\u1eb7c g\xf5 v\u0103n b\u1ea3n \u1edf \xf4 b\xean d\u01b0\u1edbi \u0111\u1ec3 d\u1ecbch v\xe0 nghe ph\xe1t \xe2m.",null,B.azL,B.ae,null,null,null,null,null,null)
 B.Q3=new A.B("Nh\u1eadt (JP)",null,B.d4,null,null,null,null,null,null,null)
-B.aEp=new A.B("N\u1ed9p b\xe0i v\xe0 ch\u1ea5m \u0111i\u1ec3m",null,null,null,null,null,null,null,null,null)
-B.aEq=new A.B("\ud83c\udf38 Nh\u1eefng c\xe2u b\u1ea1n \u0111\xe3 th\u1eed \u2014 nghe l\u1ea1i b\u1ea5t c\u1ee9 l\xfac n\xe0o:",null,B.bs,null,null,null,null,null,null,null)
+B.aEo=new A.B("N\u1ed9p b\xe0i v\xe0 ch\u1ea5m \u0111i\u1ec3m",null,null,null,null,null,null,null,null,null)
+B.aEp=new A.B("\ud83c\udf38 Nh\u1eefng c\xe2u b\u1ea1n \u0111\xe3 th\u1eed \u2014 nghe l\u1ea1i b\u1ea5t c\u1ee9 l\xfac n\xe0o:",null,B.bs,null,null,null,null,null,null,null)
 B.ayV=new A.m(!0,B.ez,null,null,null,null,12,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEr=new A.B("T\u01b0\u1ee3ng l\u01b0u ni\u1ec7m 1 m\xe0u cao c\u1ea5p (tr\u1eafng ng\u1ecdc/\u0111en nh\xe1m/v\xe0ng \u0111\u1ed3ng), kh\xf4ng s\u01a1n tay/s\u01a1n m\xe0u chi ti\u1ebft. \u0110\u1eb7t c\u1ecdc \xa52.000 (tr\u1eeb v\xe0o t\u1ed5ng ti\u1ec1n, ch\u01b0a g\u1ed3m ship) \u0111\u1ec3 nh\u1eadn m\xe3 render. M\u1ed7i l\u1ea7n render t\u1ed1n ph\xed AI n\xean MINAMI ch\u1ec9 render sau khi \u0111\u1eb7t c\u1ecdc; m\u1ed7i m\xe3 d\xf9ng cho 1 l\u1ea7n render.",null,B.ayV,null,null,null,null,null,null,null)
-B.aEt=new A.B("Ch\u1ea5p nh\u1eadn",null,null,null,null,null,null,null,null,null)
-B.aEu=new A.B("K\u1ebft qu\u1ea3 thi th\u1eed",null,null,null,null,null,null,null,null,null)
-B.aEv=new A.B("Tra c\u1ee9u ch\u1eef gi\u1ea3n th\u1ec3, ph\u1ed3n th\u1ec3, Pinyin (vd: ni hao) ho\u1eb7c ngh\u0129a ti\u1ebfng Vi\u1ec7t.",null,B.ko,B.ae,null,null,null,null,null,null)
-B.aEw=new A.B("\u2022  ",null,B.P7,null,null,null,null,null,null,null)
+B.aEq=new A.B("T\u01b0\u1ee3ng l\u01b0u ni\u1ec7m 1 m\xe0u cao c\u1ea5p (tr\u1eafng ng\u1ecdc/\u0111en nh\xe1m/v\xe0ng \u0111\u1ed3ng), kh\xf4ng s\u01a1n tay/s\u01a1n m\xe0u chi ti\u1ebft. \u0110\u1eb7t c\u1ecdc \xa52.000 (tr\u1eeb v\xe0o t\u1ed5ng ti\u1ec1n, ch\u01b0a g\u1ed3m ship) \u0111\u1ec3 nh\u1eadn m\xe3 render. M\u1ed7i l\u1ea7n render t\u1ed1n ph\xed AI n\xean MINAMI ch\u1ec9 render sau khi \u0111\u1eb7t c\u1ecdc; m\u1ed7i m\xe3 d\xf9ng cho 1 l\u1ea7n render.",null,B.ayV,null,null,null,null,null,null,null)
+B.aEs=new A.B("Ch\u1ea5p nh\u1eadn",null,null,null,null,null,null,null,null,null)
+B.aEt=new A.B("K\u1ebft qu\u1ea3 thi th\u1eed",null,null,null,null,null,null,null,null,null)
+B.aEu=new A.B("Tra c\u1ee9u ch\u1eef gi\u1ea3n th\u1ec3, ph\u1ed3n th\u1ec3, Pinyin (vd: ni hao) ho\u1eb7c ngh\u0129a ti\u1ebfng Vi\u1ec7t.",null,B.ko,B.ae,null,null,null,null,null,null)
+B.aEv=new A.B("\u2022  ",null,B.P7,null,null,null,null,null,null,null)
 B.axX=new A.m(!0,B.ez,null,null,null,null,12,B.aT,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEx=new A.B("L\u01b0u \xfd: B\u1ea3n preview 3D t\u1ef1 \u0111\u1ed9ng ch\u1ec9 d\xf9ng \u0111\u1ec3 duy\u1ec7t d\xe1ng t\u1ed5ng th\u1ec3, kh\xf4ng ph\u1ea3i m\xe0u t\u01b0\u1ee3ng th\u1eadt. T\u01b0\u1ee3ng ho\xe0n thi\u1ec7n l\xe0 1 m\xe0u cao c\u1ea5p (tr\u1eafng ng\u1ecdc/\u0111en nh\xe1m/v\xe0ng \u0111\u1ed3ng), kh\xf4ng s\u01a1n tay/s\u01a1n m\xe0u chi ti\u1ebft; MINAMI tinh ch\u1ec9nh m\u1eb7t/t\xf3c/\u0111\u1ebf tr\u01b0\u1edbc khi in.",null,B.axX,null,null,null,null,null,null,null)
-B.aEy=new A.B("C\xe1ch \u0111\u0103ng k\xfd v\xe0 x\xe1c minh",null,B.Mm,null,null,null,null,null,null,null)
-B.aEz=new A.B("Tra t\u1eeb \u0111i\u1ec3n MINAMI",null,B.MJ,null,null,null,null,null,null,null)
-B.aEA=new A.B("H\u1ed9p th\u01b0 c\u1ee7a b\u1ea1n \u0111ang tr\u1ed1ng",null,B.o1,null,null,null,null,null,null,null)
-B.aEB=new A.B("Xem kh\xf3a h\u1ecdc & \u0111\u0103ng k\xfd qua A8",null,null,null,null,null,null,null,null,null)
+B.aEw=new A.B("L\u01b0u \xfd: B\u1ea3n preview 3D t\u1ef1 \u0111\u1ed9ng ch\u1ec9 d\xf9ng \u0111\u1ec3 duy\u1ec7t d\xe1ng t\u1ed5ng th\u1ec3, kh\xf4ng ph\u1ea3i m\xe0u t\u01b0\u1ee3ng th\u1eadt. T\u01b0\u1ee3ng ho\xe0n thi\u1ec7n l\xe0 1 m\xe0u cao c\u1ea5p (tr\u1eafng ng\u1ecdc/\u0111en nh\xe1m/v\xe0ng \u0111\u1ed3ng), kh\xf4ng s\u01a1n tay/s\u01a1n m\xe0u chi ti\u1ebft; MINAMI tinh ch\u1ec9nh m\u1eb7t/t\xf3c/\u0111\u1ebf tr\u01b0\u1edbc khi in.",null,B.axX,null,null,null,null,null,null,null)
+B.aEx=new A.B("C\xe1ch \u0111\u0103ng k\xfd v\xe0 x\xe1c minh",null,B.Mm,null,null,null,null,null,null,null)
+B.aEy=new A.B("Tra t\u1eeb \u0111i\u1ec3n MINAMI",null,B.MJ,null,null,null,null,null,null,null)
+B.aEz=new A.B("H\u1ed9p th\u01b0 c\u1ee7a b\u1ea1n \u0111ang tr\u1ed1ng",null,B.o1,null,null,null,null,null,null,null)
+B.aEA=new A.B("Xem kh\xf3a h\u1ecdc & \u0111\u0103ng k\xfd qua A8",null,null,null,null,null,null,null,null,null)
 B.Nx=new A.m(!0,B.df,null,null,null,null,11,null,null,null,null,null,1.45,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEC=new A.B("MINAMI c\xf3 th\u1ec3 nh\u1eadn hoa h\u1ed3ng n\u1ebfu b\u1ea1n \u0111\u0103ng k\xfd qua li\xean k\u1ebft n\xe0y, kh\xf4ng l\xe0m t\u0103ng chi ph\xed c\u1ee7a b\u1ea1n. Gi\xe1 v\xe0 \u0111i\u1ec1u ki\u1ec7n do nh\xe0 cung c\u1ea5p quy\u1ebft \u0111\u1ecbnh.",null,B.Nx,null,null,null,null,null,null,null)
-B.aED=new A.B("Share house gi\xfap gi\u1ea3m ti\u1ec1n \u0111\u1ea7u v\xe0o (\u0111\u1eb7t c\u1ecdc, l\u1ec5 kim) v\xe0 c\xf3 s\u1eb5n \u0111\u1ed3 d\xf9ng chung, ph\xf9 h\u1ee3p giai \u0111o\u1ea1n m\u1edbi sang. H\xe3y xem k\u1ef9 v\u1ecb tr\xed \u0111i l\xe0m/\u0111i h\u1ecdc, ti\u1ec1n nh\xe0 g\u1ed3m \u0111i\u1ec7n n\u01b0\u1edbc wifi ch\u01b0a, quy \u0111\u1ecbnh kh\xe1ch th\u0103m v\xe0 th\u1eddi h\u1ea1n \u1edf t\u1ed1i thi\u1ec3u.",null,B.o2,null,null,null,null,null,null,null)
-B.aEG=new A.B("C\xe1c b\u01b0\u1edbc c\u1ea7n ki\u1ec3m tra",null,B.f0,null,null,null,null,null,null,null)
+B.aEB=new A.B("MINAMI c\xf3 th\u1ec3 nh\u1eadn hoa h\u1ed3ng n\u1ebfu b\u1ea1n \u0111\u0103ng k\xfd qua li\xean k\u1ebft n\xe0y, kh\xf4ng l\xe0m t\u0103ng chi ph\xed c\u1ee7a b\u1ea1n. Gi\xe1 v\xe0 \u0111i\u1ec1u ki\u1ec7n do nh\xe0 cung c\u1ea5p quy\u1ebft \u0111\u1ecbnh.",null,B.Nx,null,null,null,null,null,null,null)
+B.aEC=new A.B("Share house gi\xfap gi\u1ea3m ti\u1ec1n \u0111\u1ea7u v\xe0o (\u0111\u1eb7t c\u1ecdc, l\u1ec5 kim) v\xe0 c\xf3 s\u1eb5n \u0111\u1ed3 d\xf9ng chung, ph\xf9 h\u1ee3p giai \u0111o\u1ea1n m\u1edbi sang. H\xe3y xem k\u1ef9 v\u1ecb tr\xed \u0111i l\xe0m/\u0111i h\u1ecdc, ti\u1ec1n nh\xe0 g\u1ed3m \u0111i\u1ec7n n\u01b0\u1edbc wifi ch\u01b0a, quy \u0111\u1ecbnh kh\xe1ch th\u0103m v\xe0 th\u1eddi h\u1ea1n \u1edf t\u1ed1i thi\u1ec3u.",null,B.o2,null,null,null,null,null,null,null)
+B.aEF=new A.B("C\xe1c b\u01b0\u1edbc c\u1ea7n ki\u1ec3m tra",null,B.f0,null,null,null,null,null,null,null)
 B.aye=new A.m(!0,null,null,null,null,null,12.5,null,null,null,null,null,1.4,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.aEI=new A.B("\u0110\u1ecdc theo b\u1eb1ng mic ho\u1eb7c ch\u1ea1m ch\u1ecdn c\xe2u \u0111\xf3 b\xean d\u01b0\u1edbi. C\u1ee9 th\u1eed tho\u1ea3i m\xe1i, kh\xf4ng tr\u1eeb \u0111i\u1ec3m \u0111\xe2u.",null,B.aye,null,null,null,null,null,null,null)
-B.aEJ=new A.B("B\u1ea1n \u0111ang ngh\u0129 g\xec?",null,B.Nj,null,null,null,null,null,null,null)
-B.aEK=new A.B("\u0110\xcdNH K\xc8M \u1ea2NH, VIDEO HO\u1eb6C T\xc0I LI\u1ec6U",null,B.ks,null,null,null,null,null,null,null)
-B.aEM=new A.B("T\xecm nh\xe0 / share house cho ng\u01b0\u1eddi n\u01b0\u1edbc ngo\xe0i",null,B.o_,null,null,null,null,null,null,null)
+B.aEH=new A.B("\u0110\u1ecdc theo b\u1eb1ng mic ho\u1eb7c ch\u1ea1m ch\u1ecdn c\xe2u \u0111\xf3 b\xean d\u01b0\u1edbi. C\u1ee9 th\u1eed tho\u1ea3i m\xe1i, kh\xf4ng tr\u1eeb \u0111i\u1ec3m \u0111\xe2u.",null,B.aye,null,null,null,null,null,null,null)
+B.aEI=new A.B("B\u1ea1n \u0111ang ngh\u0129 g\xec?",null,B.Nj,null,null,null,null,null,null,null)
+B.aEJ=new A.B("\u0110\xcdNH K\xc8M \u1ea2NH, VIDEO HO\u1eb6C T\xc0I LI\u1ec6U",null,B.ks,null,null,null,null,null,null,null)
+B.aEL=new A.B("T\xecm nh\xe0 / share house cho ng\u01b0\u1eddi n\u01b0\u1edbc ngo\xe0i",null,B.o_,null,null,null,null,null,null,null)
 B.aEN=new A.B("Ch\u01b0a c\xf3 \u1ea3nh n\xe0o.",null,null,null,null,null,null,null,null,null)
 B.aEP=new A.B("Trung \u2013 Vi\u1ec7t",null,null,null,null,null,null,null,null,null)
 B.aEQ=new A.B("Checklist tr\u01b0\u1edbc khi \u0111\u0103ng k\xfd",null,B.f0,null,null,null,null,null,null,null)

@@ -1,3 +1,4 @@
+import 'dart:ui' show Locale;
 import 'package:flutter/cupertino.dart' show CupertinoLocalizations;
 import 'package:flutter/material.dart' show LocalizationsDelegate, MaterialLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart';

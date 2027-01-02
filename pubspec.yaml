@@ -11,6 +11,8 @@ dependencies:
   url_launcher: ^6.3.0
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   flutter_tts: ^4.2.5
   ruby_text: ^3.0.1
   cupertino_icons: ^1.0.8
@@ -31,6 +33,7 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 
 flutter:
+  generate: true
   uses-material-design: true
   assets:
     - assets/n1_minami_original.json

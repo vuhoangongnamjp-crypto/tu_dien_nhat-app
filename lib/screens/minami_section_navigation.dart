@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../l10n/app_localizations.dart';
 
 /// Shared selected section so the app shell and the persistent bar stay in sync.
 final ValueNotifier<int> minamiSelectedSection = ValueNotifier<int>(0);
@@ -79,33 +80,12 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
   static const _items = <({
     IconData icon,
     IconData selectedIcon,
-    String label,
   })>[
-    (
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home_rounded,
-      label: 'Trang chủ',
-    ),
-    (
-      icon: Icons.school_outlined,
-      selectedIcon: Icons.school_rounded,
-      label: 'Học tập',
-    ),
-    (
-      icon: Icons.search_outlined,
-      selectedIcon: Icons.search_rounded,
-      label: 'Từ điển',
-    ),
-    (
-      icon: Icons.explore_outlined,
-      selectedIcon: Icons.explore_rounded,
-      label: 'Cuộc sống',
-    ),
-    (
-      icon: Icons.person_outline_rounded,
-      selectedIcon: Icons.person_rounded,
-      label: 'Cá nhân',
-    ),
+    (icon: Icons.home_outlined, selectedIcon: Icons.home_rounded),
+    (icon: Icons.school_outlined, selectedIcon: Icons.school_rounded),
+    (icon: Icons.search_outlined, selectedIcon: Icons.search_rounded),
+    (icon: Icons.explore_outlined, selectedIcon: Icons.explore_rounded),
+    (icon: Icons.person_outline_rounded, selectedIcon: Icons.person_rounded),
   ];
 
   void _selectSection(int index) {
@@ -135,15 +115,19 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
             child: ValueListenableBuilder<int>(
               valueListenable: minamiSelectedSection,
               builder: (context, selectedIndex, _) {
+                final l10n = AppLocalizations.of(context)!;
+                final labels = [l10n.navHome, l10n.navLearning, l10n.navDictionary, l10n.navLife, l10n.navPersonal];
                 return Row(
-                  children: List.generate(_items.length, (index) {
+                  children: [
+                    ...List.generate(_items.length, (index) {
                     final item = _items[index];
+                    final label = labels[index];
                     final selected = selectedIndex == index;
                     return Expanded(
                       child: Semantics(
                         button: true,
                         selected: selected,
-                        label: item.label,
+                        label: label,
                         child: InkWell(
                           key: ValueKey('minami-nav-$index'),
                           borderRadius: BorderRadius.circular(10),
@@ -166,7 +150,7 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
                                 ),
                                 const SizedBox(height: 3),
                                 Text(
-                                  item.label,
+                                  label,
                                   maxLines: 1,
                                   softWrap: false,
                                   overflow: TextOverflow.ellipsis,
@@ -188,6 +172,7 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
                       ),
                     );
                   }),
+                  ],
                 );
               },
             ),

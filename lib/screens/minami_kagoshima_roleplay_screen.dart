@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/services.dart'
@@ -630,7 +630,7 @@ class _MinamiKagoshimaRoleplayScreenState
   bool _liteEffects = false;
 
   /// Start outdoor exploration in hybrid 3D; 2.5D remains a safe gameplay fallback.
-  bool _hybrid3dPreview = true;
+  bool _hybrid3dPreview = kIsWeb;
 
   /// Audio race guard (DazaifuAudioPlayer equivalent): every playLine /
   /// stopAll bumps the token; stale async audio never overlaps.
@@ -716,7 +716,7 @@ class _MinamiKagoshimaRoleplayScreenState
     if (_cityId == cityId) return;
     setState(() {
       _cityId = cityId;
-      _hybrid3dPreview = true;
+      _hybrid3dPreview = kIsWeb;
       _active = null;
       _questFinished = false;
       _sceneToast = cityId == 'dazaifu'

@@ -160,18 +160,33 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     final channel = _channel;
     if (channel == null) return;
     final next = <String, RpgRemotePlayer>{};
+    void addPresence(dynamic presence) {
+      final dynamic raw = presence is Map ? presence : presence.payload;
+      if (raw is! Map) return;
+      final payload = Map<String, dynamic>.from(raw);
+      final id = payload['user_id']?.toString() ?? '';
+      if (id.isEmpty || id == user.id) return;
+      next[id] = RpgRemotePlayer.fromPayload(payload);
+    }
+
     final dynamic state = channel.presenceState();
     if (state is Map) {
       for (final entry in state.entries) {
         final dynamic presences = entry.value;
-        if (presences is! Iterable) continue;
-        for (final dynamic presence in presences) {
-          final dynamic raw = presence is Map ? presence : presence.payload;
-          if (raw is! Map) continue;
-          final payload = Map<String, dynamic>.from(raw);
-          final id = payload['user_id']?.toString() ?? '';
-          if (id.isEmpty || id == user.id) continue;
-          next[id] = RpgRemotePlayer.fromPayload(payload);
+        if (presences is Iterable) {
+          for (final dynamic presence in presences) {
+            addPresence(presence);
+          }
+        }
+      }
+    } else if (state is Iterable) {
+      // Newer Supabase SDKs return List<SinglePresenceState>.
+      for (final dynamic clientState in state) {
+        final dynamic presences = clientState.presences;
+        if (presences is Iterable) {
+          for (final dynamic presence in presences) {
+            addPresence(presence);
+          }
         }
       }
     }

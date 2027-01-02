@@ -111,6 +111,8 @@ jobs:
       - name: Verify model viewer asset and SPA fallback output
         run: |
           test -f build/web/assets/packages/model_viewer_plus/assets/model-viewer.min.js || { echo "Missing model-viewer.min.js in root build"; exit 1; }
+          test -f build/web/assets/assets/models/kagoshima_chuo_hybrid.gltf || { echo "Missing Kagoshima-Chuo glTF in Flutter Web asset bundle"; exit 1; }
+          test -f build/web/assets/assets/models/dazaifu_hybrid.gltf || { echo "Missing Dazaifu glTF in Flutter Web asset bundle"; exit 1; }
           test -f build/web/404.html || { echo "Missing 404.html in root build"; exit 1; }
           grep -Fq '<base href="/">' build/web/index.html || { echo "Missing root base href in index.html"; exit 1; }
           grep -Fq '<base href="/">' build/web/404.html || { echo "Missing root base href in 404.html"; exit 1; }
@@ -130,6 +132,8 @@ jobs:
           fallback.write_text(html.replace("$FLUTTER_BASE_HREF", "/minami/"), encoding="utf-8")
           PY
           test -f "$PWD/build/web-subpath/assets/packages/model_viewer_plus/assets/model-viewer.min.js" || { echo "Missing model-viewer.min.js in subpath build"; exit 1; }
+          test -f "$PWD/build/web-subpath/assets/assets/models/kagoshima_chuo_hybrid.gltf" || { echo "Missing Kagoshima-Chuo glTF in subpath bundle"; exit 1; }
+          test -f "$PWD/build/web-subpath/assets/assets/models/dazaifu_hybrid.gltf" || { echo "Missing Dazaifu glTF in subpath bundle"; exit 1; }
           test -f "$PWD/build/web-subpath/404.html" || { echo "Missing 404.html in subpath build"; exit 1; }
           grep -Fq '<base href="/minami/">' "$PWD/build/web-subpath/index.html" || { echo "Missing subpath base href in index.html"; exit 1; }
           grep -Fq '<base href="/minami/">' "$PWD/build/web-subpath/404.html" || { echo "Missing subpath base href in 404.html"; exit 1; }

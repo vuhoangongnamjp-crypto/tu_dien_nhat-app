@@ -131,7 +131,7 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
           color: const Color(0xFFFAF8F6),
           elevation: 8,
           child: SizedBox(
-            height: 64,
+            height: 68,
             child: ValueListenableBuilder<int>(
               valueListenable: minamiSelectedSection,
               builder: (context, selectedIndex, _) {
@@ -171,7 +171,7 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
                                   softWrap: false,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 11,
                                     height: 1.1,
                                     fontWeight: selected
                                         ? FontWeight.w800

@@ -201,6 +201,10 @@ class _MinamiKagoshimaRoleplayScreenState
     try {
       final file = await FilePicker.pickFile(type: FileType.image);
       if (file == null) return;
+      if (file.size > 5 * 1024 * 1024) {
+        _showGameMessage('Ảnh đại diện tối đa 5 MB nhé.');
+        return;
+      }
       final bytes = await file.readAsBytes();
       if (bytes.isEmpty) {
         _showGameMessage('Không đọc được ảnh. Bạn có thể thử ảnh JPG hoặc PNG khác.');
@@ -238,10 +242,14 @@ class _MinamiKagoshimaRoleplayScreenState
         final name = (_selectedAvatarName ?? 'avatar.jpg').toLowerCase();
         final extension = name.endsWith('.png')
             ? 'png'
-            : (name.endsWith('.webp') ? 'webp' : 'jpg');
+            : (name.endsWith('.webp')
+                ? 'webp'
+                : (name.endsWith('.heic') ? 'heic' : 'jpg'));
         final mime = extension == 'png'
             ? 'image/png'
-            : (extension == 'webp' ? 'image/webp' : 'image/jpeg');
+            : (extension == 'webp'
+                ? 'image/webp'
+                : (extension == 'heic' ? 'image/heic' : 'image/jpeg'));
         final path =
             '${user.id}/game-avatar-${DateTime.now().millisecondsSinceEpoch}.$extension';
         final storage = SupabaseSocialService.instance.client!.storage

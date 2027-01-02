@@ -18,7 +18,7 @@ void main() {
         MaterialApp(
           navigatorKey: navigatorKey,
           locale: const Locale('vi'),
-          supportedLocales: AppLocalizations.supportedLocales,
+          supportedLocales: const [Locale('vi'), Locale('ja'), Locale('zh', 'CN')],
           localizationsDelegates: const [
             AppLocalizations.delegate,
             flutter_l10n.GlobalMaterialLocalizations.delegate,

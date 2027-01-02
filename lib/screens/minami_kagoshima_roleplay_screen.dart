@@ -199,15 +199,10 @@ class _MinamiKagoshimaRoleplayScreenState
 
   Future<void> _pickGameAvatar() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
-        type: FileType.image,
-        allowMultiple: false,
-        withData: true,
-      );
-      if (result == null || result.files.isEmpty) return;
-      final file = result.files.single;
-      final bytes = file.bytes;
-      if (bytes == null || bytes.isEmpty) {
+      final file = await FilePicker.pickFile(type: FileType.image);
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      if (bytes.isEmpty) {
         _showGameMessage('Không đọc được ảnh. Bạn có thể thử ảnh JPG hoặc PNG khác.');
         return;
       }

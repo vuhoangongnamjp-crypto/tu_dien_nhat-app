@@ -143,11 +143,10 @@ Future<void> main() async {
   // Chinese text does not flash as tofu squares on web. Never block the
   // app on it: after a short timeout, start anyway and let the font
   // apply when it finishes loading.
-  try {
-    await loadMinamiCjkFont().timeout(const Duration(milliseconds: 2500));
-  } catch (_) {
-    // System/downloaded fallback fonts remain available.
-  }
+  // Never block first paint on the 800KB CJK font: on a phone/Facebook
+  // webview that await left a white screen for up to 2.5s. Start it now,
+  // paint immediately with system fallback, font applies when ready.
+  unawaited(loadMinamiCjkFont().catchError((_) {}));
   // Supabase OAuth redirects back to a clean path URL. Flutter's default
   // hash URL strategy can prevent the web callback from being processed.
   // Keep the app on path URLs so Google login works after returning from

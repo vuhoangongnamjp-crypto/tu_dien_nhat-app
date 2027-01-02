@@ -1377,7 +1377,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           left: 10,
                           top: 86,
                           child: Text(
-                            '2.5D v2027.01.02.6 · Joystick đi thẳng, giữ 3D, giống thật',
+                            '2.5D v2027.01.02.7 · Tải nhanh, hết trắng, joystick thẳng',
                             key: Key('game-version'),
                             style: TextStyle(
                               fontSize: 10,

@@ -271,9 +271,29 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('MINAMI RPG dành cho thành viên'), findsOneWidget);
-      expect(find.text('Đăng nhập để vào game'), findsOneWidget);
-      expect(find.text('Tạo tài khoản thành viên'), findsOneWidget);
+      expect(find.text('Đăng nhập / đăng ký bằng Google'), findsOneWidget);
+      expect(find.textContaining('Lần đầu dùng Google'), findsOneWidget);
+      expect(find.text('Tạo tài khoản thành viên'), findsNothing);
       expect(find.byKey(const Key('game-minimap')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('game login opens Google-only Supabase OAuth dialog', (tester) async {
+      tester.view.physicalSize = const Size(390, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: MinamiKagoshimaRoleplayScreen(testUnauthenticated: true),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Đăng nhập / đăng ký bằng Google'));
+      await tester.pumpAndSettle();
+      expect(find.text('Đăng nhập MINAMI RPG'), findsOneWidget);
+      expect(find.text('Tiếp tục với Google'), findsOneWidget);
+      expect(find.text('Đăng nhập Email'), findsNothing);
+      expect(find.text('Đăng nhập Facebook'), findsNothing);
       expect(tester.takeException(), isNull);
     });
 

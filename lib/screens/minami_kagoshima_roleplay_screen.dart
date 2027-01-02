@@ -101,6 +101,8 @@ class _MinamiKagoshimaRoleplayScreenState
   Future<void> _setGameUser(User? user) async {
     String? displayName;
     if (user != null) {
+      _gameCharacterGender = null;
+      _gameAvatarUrl = null;
       final metadata = user.userMetadata ?? const <String, dynamic>{};
       for (final key in ['full_name', 'name', 'display_name', 'preferred_username']) {
         final value = metadata[key]?.toString().trim();
@@ -143,6 +145,16 @@ class _MinamiKagoshimaRoleplayScreenState
       _gameUserName = displayName;
       _authReady = true;
     });
+    if (user == null) {
+      final service = _rpgMultiplayer;
+      _rpgMultiplayer = null;
+      if (service != null) {
+        service.removeListener(_onRpgPlayersChanged);
+        service.dispose();
+      }
+    } else if (_gameCharacterGender != null) {
+      unawaited(_connectRpgMultiplayer());
+    }
   }
 
   Future<void> _connectRpgMultiplayer() async {
@@ -1247,6 +1259,74 @@ class _MinamiKagoshimaRoleplayScreenState
     );
   }
 
+  Widget _voiceControls() {
+    final voice = _rpgMultiplayer;
+    if (voice == null || !voice.voiceEnabled) {
+      return FilledButton.icon(
+        key: const Key('rpg-voice-join'),
+        onPressed: () async {
+          try {
+            await _connectRpgMultiplayer();
+            await _rpgMultiplayer?.enableVoice();
+          } catch (_) {
+            _showGameMessage(
+              'Chưa bật được micro. Hãy kiểm tra quyền micro và thử lại.',
+            );
+          }
+        },
+        icon: const Icon(Icons.mic_rounded, size: 18),
+        label: const Text('Bật voice'),
+        style: FilledButton.styleFrom(
+          backgroundColor: const Color(0xFF963D43),
+          foregroundColor: Colors.white,
+          visualDensity: VisualDensity.compact,
+        ),
+      );
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.72),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: Colors.white54),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Voice ${voice.voicePeerCount}',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            IconButton(
+              key: const Key('rpg-voice-mute'),
+              tooltip: voice.voiceMuted ? 'Bật micro' : 'Tắt micro',
+              visualDensity: VisualDensity.compact,
+              color: Colors.white,
+              icon: Icon(
+                voice.voiceMuted ? Icons.mic_off_rounded : Icons.mic_rounded,
+                size: 19,
+              ),
+              onPressed: () => voice.muteVoice(!voice.voiceMuted),
+            ),
+            IconButton(
+              key: const Key('rpg-voice-leave'),
+              tooltip: 'Rời voice',
+              visualDensity: VisualDensity.compact,
+              color: Colors.white,
+              icon: const Icon(Icons.call_end_rounded, size: 19),
+              onPressed: voice.leaveVoice,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _remotePlayerMarker(RpgRemotePlayer player) {
     final avatarUrl = player.avatarUrl;
     return GestureDetector(
@@ -1682,6 +1762,12 @@ class _MinamiKagoshimaRoleplayScreenState
                             ],
                           ),
                         ),
+                        if (_active == null)
+                          Positioned(
+                            right: 10,
+                            bottom: 10,
+                            child: _voiceControls(),
+                          ),
                         if (_active == null)
                           Positioned(left: 6, bottom: 6, child: _joystick()),
                         if (!_hybrid3dPreview)

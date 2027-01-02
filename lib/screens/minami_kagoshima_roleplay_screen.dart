@@ -1466,6 +1466,23 @@ class _MinamiKagoshimaRoleplayScreenState
     );
   }
 
+  /// Reuse one lightweight NPC painter and vary only its shirt palette.
+  /// This keeps NPC variety cheap and avoids a separate model per character.
+  Color _npcShirtColor(String characterId) {
+    const palette = <Color>[
+      Color(0xFF1E7A5A),
+      Color(0xFF315C83),
+      Color(0xFFB56A45),
+      Color(0xFF78629B),
+      Color(0xFFB28A36),
+      Color(0xFF547A83),
+    ];
+    final index = _allCharacters.indexWhere(
+      (character) => character.locationId == characterId,
+    );
+    return palette[index < 0 ? 0 : index % palette.length];
+  }
+
   Widget _streetScene() {
     final scene = _world.scene;
     final npc = _world.nearbyNpc();
@@ -1705,7 +1722,7 @@ class _MinamiKagoshimaRoleplayScreenState
                                         (c) => c.locationId == n.characterId,
                                       )
                                       .name,
-                                  shirt: const Color(0xFF1E7A5A),
+                                  shirt: _npcShirtColor(n.characterId),
                                   walkPhase: anim.walkPhase,
                                   moving: anim.gesture == NpcGesture.stroll,
                                   facing: anim.headTurn >= 0 ? 1 : -1,

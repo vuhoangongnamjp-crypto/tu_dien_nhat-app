@@ -21,6 +21,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, User, FileOptions;
 
 import '../features/kagoshima_roleplay/game_sfx.dart';
+import '../features/kagoshima_roleplay/minami_rpg_multiplayer.dart';
 import '../social/japanese_social_hub.dart' show SocialAuthDialog;
 import '../social/supabase_social_service.dart';
 import '../features/kagoshima_roleplay/hybrid_kagoshima_3d_preview.dart';
@@ -79,6 +80,9 @@ class _MinamiKagoshimaRoleplayScreenState
   Uint8List? _selectedAvatarBytes;
   String? _selectedAvatarName;
   bool _savingCharacterSetup = false;
+  MinamiRpgMultiplayerService? _rpgMultiplayer;
+  Duration _lastRpgBroadcast = Duration.zero;
+  String? _lastShownRpgGreeting;
 
   Future<void> _initializeGameAccess() async {
     final auth = SupabaseSocialService.instance;
@@ -139,6 +143,42 @@ class _MinamiKagoshimaRoleplayScreenState
       _gameUserName = displayName;
       _authReady = true;
     });
+  }
+
+  Future<void> _connectRpgMultiplayer() async {
+    final user = _gameUser;
+    final gender = _gameCharacterGender;
+    if (user == null || gender == null) return;
+    final client = SupabaseSocialService.instance.client;
+    if (client == null) return;
+    final service = _rpgMultiplayer ??= MinamiRpgMultiplayerService(
+      client: client,
+      user: user,
+    );
+    service.removeListener(_onRpgPlayersChanged);
+    service.addListener(_onRpgPlayersChanged);
+    await service.joinScene(
+      sceneId: _world.scene.id,
+      displayName: _gameUserName ?? 'Thành viên MINAMI',
+      gender: gender,
+      avatarUrl: _gameAvatarUrl,
+      x: _world.player.position.x,
+      y: _world.player.position.y,
+    );
+    await service.sendPosition(
+      x: _world.player.position.x,
+      y: _world.player.position.y,
+    );
+  }
+
+  void _onRpgPlayersChanged() {
+    if (!mounted) return;
+    setState(() {});
+    final greeting = _rpgMultiplayer?.latestGreeting;
+    if (greeting != null && greeting != _lastShownRpgGreeting) {
+      _lastShownRpgGreeting = greeting;
+      _showGameMessage('$greeting gửi lời chào đến bạn!');
+    }
   }
 
   Future<void> _pickGameAvatar() async {
@@ -214,6 +254,7 @@ class _MinamiKagoshimaRoleplayScreenState
         _selectedAvatarBytes = null;
         _selectedAvatarName = null;
       });
+      await _connectRpgMultiplayer();
       _showGameMessage(
         avatarUrl == null
             ? 'Đã lưu nhân vật mẫu. Bạn có thể thêm ảnh đại diện bất cứ lúc nào.'
@@ -596,6 +637,7 @@ class _MinamiKagoshimaRoleplayScreenState
           ? dazaifuDoorSpawn('dz-gate')
           : streetDoorSpawn('tenmonkan'),
     );
+    unawaited(_connectRpgMultiplayer());
   }
 
   Ticker? _ticker;
@@ -634,7 +676,19 @@ class _MinamiKagoshimaRoleplayScreenState
     if (_ambientFramesLeft > 0) _ambientFramesLeft--;
     final before = _world.player.position;
     final door = _world.update(dt, _input);
-    if (door != null) _ambientFramesLeft = 900;
+    if (_rpgMultiplayer != null &&
+        _world.player.moving &&
+        elapsed - _lastRpgBroadcast >= const Duration(milliseconds: 140)) {
+      _lastRpgBroadcast = elapsed;
+      unawaited(_rpgMultiplayer!.sendPosition(
+        x: _world.player.position.x,
+        y: _world.player.position.y,
+      ));
+    }
+    if (door != null) {
+      _ambientFramesLeft = 900;
+      unawaited(_connectRpgMultiplayer());
+    }
     if (door != null) {
       // Combini-style ting-tong whenever a door is crossed.
       playGameSfx(GameSfx.doorChime);
@@ -680,6 +734,11 @@ class _MinamiKagoshimaRoleplayScreenState
     _hintTimer?.cancel();
     _micRestartTimer?.cancel();
     _gameAuthSubscription?.cancel();
+    final multiplayer = _rpgMultiplayer;
+    if (multiplayer != null) {
+      multiplayer.removeListener(_onRpgPlayersChanged);
+      multiplayer.dispose();
+    }
     _ticker?.dispose();
     // FocusNode is left to GC: disposing while the Focus widget is still
     // finalizing throws in this Flutter version.
@@ -1188,6 +1247,56 @@ class _MinamiKagoshimaRoleplayScreenState
     );
   }
 
+  Widget _remotePlayerMarker(RpgRemotePlayer player) {
+    final avatarUrl = player.avatarUrl;
+    return GestureDetector(
+      key: Key('remote-player-${player.userId}'),
+      onTap: () {
+        _showGameMessage('Bạn đã gửi lời chào đến ${player.displayName}.');
+        unawaited(_rpgMultiplayer?.sendGreeting(toUserId: player.userId));
+      },
+      child: SizedBox(
+        width: 84,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 20,
+              backgroundColor: const Color(0xFFE9E3DB),
+              backgroundImage: avatarUrl != null && avatarUrl.isNotEmpty
+                  ? NetworkImage(avatarUrl)
+                  : null,
+              child: avatarUrl == null || avatarUrl.isEmpty
+                  ? Icon(
+                      player.gender == 'female' ? Icons.woman_rounded : Icons.man_rounded,
+                      color: const Color(0xFF765F52),
+                    )
+                  : null,
+            ),
+            const SizedBox(height: 2),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: 0.68),
+                borderRadius: BorderRadius.circular(99),
+              ),
+              child: Text(
+                player.displayName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 9,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _streetScene() {
     final scene = _world.scene;
     final npc = _world.nearbyNpc();
@@ -1511,6 +1620,15 @@ class _MinamiKagoshimaRoleplayScreenState
                               },
                             ),
                           ),
+                        if (!_hybrid3dPreview && !_firstPerson)
+                          for (final remote in _rpgMultiplayer?.players ??
+                              const <RpgRemotePlayer>[])
+                            if (remote.sceneId == scene.id)
+                              Positioned(
+                                left: toScreen(Vec(remote.x, remote.y)).dx - 42,
+                                top: toScreen(Vec(remote.x, remote.y)).dy - 72,
+                                child: _remotePlayerMarker(remote),
+                              ),
                         if (!_hybrid3dPreview)
                           Positioned(left: 10, top: 10, child: _minimap(scene)),
                         if (!_hybrid3dPreview)

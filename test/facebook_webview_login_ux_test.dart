@@ -61,7 +61,7 @@ void main() {
     // Chưa được Meta duyệt: bấm không gọi OAuth, chỉ hiện hướng dẫn Google/Email.
     expect(facebookTaps, 0);
     expect(find.textContaining('sắp mở'), findsWidgets);
-    expect(find.textContaining('Google hoặc Email'), findsOneWidget);
+    expect(find.textContaining('Đăng nhập Google'), findsWidgets);
   });
 
   test('in-app fallback guidance points to Email right here', () {

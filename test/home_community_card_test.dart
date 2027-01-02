@@ -27,7 +27,9 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 100));
 
-    // Hero: Google/Email là đăng nhập chính, Facebook chỉ "sắp mở".
+    // Hero: Google là nút đăng nhập chính nổi nhất, Email phụ, Facebook "sắp mở".
+    expect(find.byKey(const Key('home-google-login-button')), findsOneWidget);
+    expect(find.text('Đăng nhập Google — không cần tạo tài khoản'), findsWidgets);
     expect(find.text('Đăng nhập Facebook (sắp mở)'), findsOneWidget);
     expect(find.byKey(const Key('home-email-login-button')), findsOneWidget);
 
@@ -69,7 +71,7 @@ void main() {
     expect(find.text('Tin nhắn'), findsOneWidget);
     // Chưa đăng nhập trong test: phải thấy hướng dẫn đăng nhập rõ ràng.
     expect(find.text('Đăng nhập để chat với bạn học'), findsOneWidget);
-    expect(find.text('Đăng nhập để chat'), findsOneWidget);
+    expect(find.text('Đăng nhập Google — không cần tạo tài khoản'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -97,7 +99,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Facebook webview: Email is primary CTA on homepage at 320px',
+  testWidgets('Facebook webview: Google is primary CTA, Email secondary, at 320px',
       (tester) async {
     tester.view.physicalSize = const Size(320, 844);
     tester.view.devicePixelRatio = 1;
@@ -111,7 +113,9 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('Tạo tài khoản / Đăng nhập Email'), findsOneWidget);
+    expect(find.byKey(const Key('home-google-login-button')), findsOneWidget);
+    expect(find.text('Đăng nhập Google — không cần tạo tài khoản'), findsWidgets);
+    expect(find.text('Email'), findsOneWidget);
     expect(find.text('Đăng nhập Facebook (sắp mở)'), findsOneWidget);
     expect(find.textContaining('không cần qua trình duyệt ngoài'),
         findsOneWidget);
@@ -120,13 +124,16 @@ void main() {
     await tester.tap(find.byKey(const Key('home-email-login-button')));
     await tester.pumpAndSettle();
 
-    // Form đăng ký Email ngay trong webview, Google chỉ là lựa chọn phụ.
+    // Hộp thoại: Google nổi nhất ở trên, Email là lựa chọn phụ bên dưới.
+    expect(find.byKey(const Key('auth-google-button')), findsOneWidget);
+    expect(find.text('Đăng nhập Google — không cần tạo tài khoản'), findsWidgets);
+    expect(find.textContaining('hoặc dùng Email'), findsOneWidget);
     expect(find.byKey(const Key('auth-email-field')), findsOneWidget);
     expect(find.byKey(const Key('auth-password-field')), findsOneWidget);
-    expect(find.text('Tạo tài khoản bằng Email'), findsOneWidget);
-    expect(find.byKey(const Key('auth-google-button')),
-        findsOneWidget);
-    expect(find.text('Đăng nhập Google'), findsOneWidget);
+    expect(find.text('Đăng nhập bằng Email'), findsOneWidget);
+    final googleTop = tester.getTopLeft(find.byKey(const Key('auth-google-button'))).dy;
+    final emailTop = tester.getTopLeft(find.byKey(const Key('auth-email-field'))).dy;
+    expect(googleTop, lessThan(emailTop));
     expect(find.text('Đăng nhập Facebook (sắp mở)'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
@@ -150,6 +157,7 @@ void main() {
     );
     await tester.pump();
 
+    expect(find.text('Đăng nhập Google — không cần tạo tài khoản'), findsOneWidget);
     expect(find.text('Tạo tài khoản bằng Email'), findsOneWidget);
     final toggle = find.byKey(const Key('auth-toggle-signup-button'));
     await tester.ensureVisible(toggle);
@@ -157,6 +165,21 @@ void main() {
     await tester.tap(toggle);
     await tester.pump();
     expect(find.text('Đăng nhập bằng Email'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Cuộc sống tab (initialIndex 3) shows life page, not home',
+      (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      const MaterialApp(home: MinamiHomeShell(initialIndex: 3)),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Sống tốt hơn tại Nhật'), findsOneWidget);
+    expect(find.text('Học tiếng Nhật & tiếng Trung cho người Việt sống tại Nhật'),
+        findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

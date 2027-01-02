@@ -94,12 +94,15 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         final hasSession =
             authState.session != null || service.currentSession != null;
 
-        final completedOAuthCallback =
-            authState.event == AuthChangeEvent.initialSession &&
-            _isOAuthCallback &&
-            hasSession;
-        if ((authState.event == AuthChangeEvent.signedIn && hasSession) ||
-            completedOAuthCallback) {
+        // Only an actual OAuth callback may reset navigation to Trang chủ.
+        // Supabase replays signedIn/initialSession when a logged-in user
+        // switches bottom tabs (new shell subscribes again); treating that
+        // replay as a fresh login yanked Cuộc sống/Học tập/... back home.
+        final completedOAuthCallback = _isOAuthCallback &&
+            hasSession &&
+            (authState.event == AuthChangeEvent.initialSession ||
+                authState.event == AuthChangeEvent.signedIn);
+        if (completedOAuthCallback) {
           // Always finish authentication on the learning home. In a browser
           // OAuth round-trip, the restored session arrives as initialSession;
           // treating it like signedIn prevents stale profile/deep-link routes
@@ -400,9 +403,33 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                 ),
               ],
             ),
+            if (!SupabaseSocialService.instance.isLoggedIn) ...[
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  key: const Key('home-community-google-login-button'),
+                  onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete) ? null : _continueWithGoogle,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFF963D43),
+                    foregroundColor: Colors.white,
+                    minimumSize: const Size.fromHeight(56),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
+                  label: Text(
+                    _googleLoginLoading ? 'Đang nối Google...' : 'Đăng nhập Google — không cần tạo tài khoản',
+                    maxLines: 1,
+                    softWrap: false,
+                    style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+            ],
             const SizedBox(height: 8),
             const Text(
-              'Tìm quanh đây chỉ lấy vị trí khi bạn bấm nút trong trang Cộng đồng. Chưa đăng nhập, bấm Chat/Tìm quanh đây sẽ có hướng dẫn đăng nhập.',
+              'Tìm quanh đây chỉ lấy vị trí khi bạn bấm nút trong trang Cộng đồng. Chưa đăng nhập, bấm Đăng nhập Google ở trên là dùng Chat/Tìm quanh đây được ngay.',
               style: TextStyle(fontSize: 11.5, height: 1.35, color: Color(0xFF5B737D)),
             ),
           ],
@@ -476,6 +503,30 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                   ),
                 ),
               ),
+              if (!SupabaseSocialService.instance.isLoggedIn) ...[
+                SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    key: const Key('home-google-login-button'),
+                    onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete) ? null : _continueWithGoogle,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xFF762F39),
+                      minimumSize: const Size.fromHeight(56),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+                    ),
+                    icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
+                    label: Text(
+                      _googleLoginLoading ? 'Đang nối Google...' : (_socialInitializationComplete ? 'Đăng nhập Google — không cần tạo tài khoản' : 'Đang chuẩn bị đăng nhập...'),
+                      maxLines: 1,
+                      softWrap: false,
+                      style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ),
+              ],
               SizedBox(height: 10),
               Row(
                 children: [
@@ -485,87 +536,32 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.white,
                         side: const BorderSide(color: Colors.white70),
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
                       ),
-                      icon: const Icon(Icons.search_rounded, size: 20),
+                      icon: const Icon(Icons.search_rounded, size: 18),
                       label: const Text('Tra từ', maxLines: 1, softWrap: false, style: TextStyle(fontWeight: FontWeight.w700)),
                     ),
                   ),
                   SizedBox(width: 10),
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete) ? null : _continueWithGoogle,
+                      key: const Key('home-email-login-button'),
+                      onPressed: SupabaseSocialService.instance.isLoggedIn ? null : () => _openEmailLogin(),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.white,
                         disabledForegroundColor: Colors.white54,
-                        side: const BorderSide(color: Colors.white70),
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                        side: const BorderSide(color: Colors.white54),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
                       ),
-                      icon: const Icon(Icons.g_mobiledata_rounded, size: 22),
-                      label: Text(
-                        _googleLoginLoading
-                            ? 'Đang nối...'
-                            : (SupabaseSocialService.instance.isLoggedIn
-                                ? 'Tài khoản'
-                                : (_socialInitializationComplete
-                                    ? 'Google'
-                                    : 'Chuẩn bị...')),
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      icon: const Icon(Icons.email_rounded, size: 18),
+                      label: const Text('Email', maxLines: 1, softWrap: false, style: TextStyle(fontWeight: FontWeight.w600)),
                     ),
                   ),
                 ],
               ),
               if (!SupabaseSocialService.instance.isLoggedIn) ...[
-                SizedBox(height: 10),
-                SizedBox(
-                  width: double.infinity,
-                  child: _inAppBrowser
-                      ? FilledButton.icon(
-                          key: const Key('home-email-login-button'),
-                          onPressed: () =>
-                              _openEmailLogin(startWithSignUp: true),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            foregroundColor: const Color(0xFF762F39),
-                            minimumSize: const Size.fromHeight(54),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                          ),
-                          icon: const Icon(Icons.email_rounded, size: 22),
-                          label: const Text(
-                            'Tạo tài khoản / Đăng nhập Email',
-                            maxLines: 1,
-                            softWrap: false,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        )
-                      : OutlinedButton.icon(
-                          key: const Key('home-email-login-button'),
-                          onPressed: () => _openEmailLogin(),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: Colors.white,
-                            side: const BorderSide(color: Colors.white70),
-                            minimumSize: const Size.fromHeight(50),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                          ),
-                          icon: const Icon(Icons.email_rounded, size: 20),
-                          label: const Text(
-                            'Đăng nhập bằng Email',
-                            style: TextStyle(fontWeight: FontWeight.w800),
-                          ),
-                        ),
-                ),
                 SizedBox(height: 10),
                 MinamiFacebookLoginButton(
                   loading: _facebookLoginLoading,
@@ -578,8 +574,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               SizedBox(height: 10),
               Text(
                 _inAppBrowser
-                    ? 'Đang mở từ Facebook: bấm Google hoặc tạo tài khoản Email ngay tại đây, không cần qua trình duyệt ngoài. Đăng nhập Facebook sắp mở.'
-                    : 'Đăng nhập Google hoặc Email để kết bạn, chat và tìm bạn học gần mình. Đăng nhập Facebook sắp mở.',
+                    ? 'Đang mở từ Facebook: bấm Đăng nhập Google ngay tại đây, không cần tạo tài khoản, không cần qua trình duyệt ngoài. Đăng nhập Facebook sắp mở.'
+                    : 'Đăng nhập Google là dùng được ngay, không cần tạo tài khoản — kết bạn, chat và tìm bạn học gần mình. Đăng nhập Facebook sắp mở.',
                 style: TextStyle(color: Colors.white70, fontSize: 12.5, height: 1.4),
               ),
             ],
@@ -767,14 +763,17 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                 ? null
                 : _continueWithGoogle,
             style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
+              minimumSize: const Size.fromHeight(56),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
-            icon: const Icon(Icons.g_mobiledata_rounded, size: 26),
+            icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
             label: Text(
-              _googleLoginLoading ? 'Đang nối Google...' : 'Đăng nhập Google',
+              _googleLoginLoading ? 'Đang nối Google...' : 'Đăng nhập Google — không cần tạo tài khoản',
+              maxLines: 1,
+              softWrap: false,
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
           ),
@@ -786,15 +785,15 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
             key: const Key('personal-email-login-button'),
             onPressed: () => _openEmailLogin(),
             style: OutlinedButton.styleFrom(
-              minimumSize: const Size.fromHeight(50),
+              minimumSize: const Size.fromHeight(44),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
               ),
             ),
-            icon: const Icon(Icons.email_rounded, size: 20),
+            icon: const Icon(Icons.email_rounded, size: 18),
             label: const Text(
               'Đăng nhập bằng Email',
-              style: TextStyle(fontWeight: FontWeight.w800),
+              style: TextStyle(fontWeight: FontWeight.w600),
             ),
           ),
         ),

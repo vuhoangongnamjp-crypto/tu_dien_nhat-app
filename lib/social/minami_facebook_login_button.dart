@@ -53,11 +53,14 @@ class MinamiFacebookLoginButton extends StatelessWidget {
             ),
           ),
           icon: const Icon(Icons.facebook, size: 22),
-          label: const Text(
-            minamiFacebookLoginComingSoonLabel,
-            maxLines: 1,
-            softWrap: false,
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          label: const FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              minamiFacebookLoginComingSoonLabel,
+              maxLines: 1,
+              softWrap: false,
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+            ),
           ),
         ),
       );
@@ -90,11 +93,14 @@ class MinamiFacebookLoginButton extends StatelessWidget {
                 ),
               )
             : const Icon(Icons.facebook, size: 24),
-        label: Text(
-          loading ? 'Đang kết nối Facebook...' : 'Đăng nhập Facebook',
-          maxLines: 1,
-          softWrap: false,
-          style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800),
+        label: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            loading ? 'Đang kết nối Facebook...' : 'Đăng nhập Facebook',
+            maxLines: 1,
+            softWrap: false,
+            style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800),
+          ),
         ),
       ),
     );

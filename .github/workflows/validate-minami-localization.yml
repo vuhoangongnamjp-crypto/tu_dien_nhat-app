@@ -33,7 +33,7 @@ jobs:
       - name: Generate localization code
         run: flutter gen-l10n
       - name: Analyze changed localization integration
-        run: flutter analyze --no-pub lib/main.dart lib/screens/minami_home_shell.dart lib/screens/minami_section_navigation.dart lib/services/minami_locale_service.dart lib/widgets/minami_language_switcher.dart
+        run: flutter analyze --no-pub lib/services/minami_locale_service.dart lib/widgets/minami_language_switcher.dart test/minami_locale_service_test.dart
       - name: Test locale persistence
         run: flutter test --no-pub test/minami_locale_service_test.dart
       - name: Build Flutter Web

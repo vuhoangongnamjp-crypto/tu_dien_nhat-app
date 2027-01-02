@@ -255,6 +255,87 @@ class StorageBackend:
 
         raise RuntimeError(f"Unsupported MINAMI_3D_STORAGE_BACKEND: {self.backend}")
 
+    async def get_object_text(self, object_key: str) -> Optional[str]:
+        """Read a small private object (admin render-code hashes)."""
+        key = object_key.strip().lstrip("/")
+        if ".." in key:
+            raise ValueError("Invalid object_key")
+        if self.backend == "supabase":
+            missing = self.missing_env_vars()
+            if missing:
+                raise RuntimeError(f"Missing Supabase env vars: {', '.join(missing)}")
+            endpoint = (
+                f"{self.supabase_url}/storage/v1/object/"
+                f"{self.supabase_bucket}/{urllib.parse.quote(key, safe='/')}"
+            )
+            headers = {
+                "Authorization": f"Bearer {self.supabase_service_key}",
+                "apikey": self.supabase_service_key,
+            }
+            async with httpx.AsyncClient(timeout=20.0) as client:
+                resp = await client.get(endpoint, headers=headers)
+            if resp.status_code == 404:
+                return None
+            resp.raise_for_status()
+            return resp.text
+        if self.backend == "r2":
+            missing = self.missing_env_vars()
+            if missing:
+                raise RuntimeError(f"Missing R2 env vars: {', '.join(missing)}")
+            url = presign_r2_url(
+                method="GET", account_id=self.r2_account_id, bucket=self.r2_bucket,
+                object_key=key, access_key_id=self.r2_access_key_id,
+                secret_access_key=self.r2_secret_access_key, expires_in=300,
+            )
+            async with httpx.AsyncClient(timeout=20.0) as client:
+                resp = await client.get(url)
+            if resp.status_code == 404:
+                return None
+            resp.raise_for_status()
+            return resp.text
+        raise RuntimeError(f"Unsupported MINAMI_3D_STORAGE_BACKEND: {self.backend}")
+
+    async def put_object_text(self, object_key: str, text: str) -> None:
+        """Write a small private object (admin render-code hashes)."""
+        key = object_key.strip().lstrip("/")
+        if ".." in key:
+            raise ValueError("Invalid object_key")
+        if self.backend == "supabase":
+            missing = self.missing_env_vars()
+            if missing:
+                raise RuntimeError(f"Missing Supabase env vars: {', '.join(missing)}")
+            endpoint = (
+                f"{self.supabase_url}/storage/v1/object/"
+                f"{self.supabase_bucket}/{urllib.parse.quote(key, safe='/')}"
+            )
+            headers = {
+                "Authorization": f"Bearer {self.supabase_service_key}",
+                "apikey": self.supabase_service_key,
+                "Content-Type": "application/json",
+                "x-upsert": "true",
+            }
+            async with httpx.AsyncClient(timeout=20.0) as client:
+                resp = await client.post(endpoint, headers=headers, content=text.encode("utf-8"))
+            resp.raise_for_status()
+            return
+        if self.backend == "r2":
+            missing = self.missing_env_vars()
+            if missing:
+                raise RuntimeError(f"Missing R2 env vars: {', '.join(missing)}")
+            url = presign_r2_url(
+                method="PUT", account_id=self.r2_account_id, bucket=self.r2_bucket,
+                object_key=key, access_key_id=self.r2_access_key_id,
+                secret_access_key=self.r2_secret_access_key, expires_in=300,
+            )
+            async with httpx.AsyncClient(timeout=20.0) as client:
+                resp = await client.put(
+                    url, content=text.encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                )
+            resp.raise_for_status()
+            return
+        raise RuntimeError(f"Unsupported MINAMI_3D_STORAGE_BACKEND: {self.backend}")
+
     async def sign_download(
         self,
         storage_key: str,

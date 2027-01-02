@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../features/studio_3d/minami_3d_api_client.dart';
 import '../features/studio_3d/minami_3d_models.dart';
+import '../social/supabase_social_service.dart';
 import '../widgets/minami_logo_mark.dart';
 
 /// MINAMI 3D Studio screen for photorealistic custom human figures.
@@ -17,12 +18,15 @@ class Minami3DStudioScreen extends StatefulWidget {
   const Minami3DStudioScreen({
     super.key,
     this.apiClient,
+    this.adminAccessTokenOverride,
     this.onOpenDownload,
     this.pollInterval = const Duration(seconds: 5),
     this.maxPollAttempts = 120,
   });
 
   final Minami3DApiClient? apiClient;
+  /// Test override: access token used for the admin render-code check.
+  final String? adminAccessTokenOverride;
   final Future<void> Function(Uri uri)? onOpenDownload;
   final Duration pollInterval;
   final int maxPollAttempts;
@@ -77,6 +81,63 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   String? _glbUrl;
   String? _objUrl;
   double? _overallProgress;
+  bool _isRenderAdmin = false;
+  bool _creatingRenderCode = false;
+  String? _createdRenderCode;
+  String? _adminAccessToken;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkRenderAdmin();
+  }
+
+  Future<void> _checkRenderAdmin() async {
+    try {
+      var token = widget.adminAccessTokenOverride;
+      if (token == null) {
+        await SupabaseSocialService.initialize();
+        token = SupabaseSocialService.instance.currentSession?.accessToken;
+      }
+      if (token == null || token.isEmpty) return;
+      final isAdmin = await _api.isRenderCodeAdmin(token);
+      if (!mounted || !isAdmin) return;
+      setState(() {
+        _isRenderAdmin = true;
+        _adminAccessToken = token;
+      });
+    } catch (_) {
+      // Customers simply never see the admin card.
+    }
+  }
+
+  Future<void> _createRenderCode() async {
+    final token = _adminAccessToken;
+    if (token == null || _creatingRenderCode) return;
+    setState(() {
+      _creatingRenderCode = true;
+      _error = null;
+    });
+    try {
+      final code = await _api.createRenderCode(token);
+      if (!mounted) return;
+      setState(() => _createdRenderCode = code);
+    } catch (e) {
+      if (mounted) setState(() => _error = 'Chưa tạo được mã render: $e');
+    } finally {
+      if (mounted) setState(() => _creatingRenderCode = false);
+    }
+  }
+
+  Future<void> _copyRenderCode() async {
+    final code = _createdRenderCode;
+    if (code == null) return;
+    await Clipboard.setData(ClipboardData(text: code));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Đã sao chép mã render — dán gửi khách qua Messenger nhé.')),
+    );
+  }
 
   @override
   void dispose() {
@@ -380,6 +441,8 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 36),
         children: [
           _buildHero(),
+          const SizedBox(height: 14),
+          _buildPricingCard(),
           const SizedBox(height: 18),
           _sectionTitle('1. Tải một ảnh mẫu duy nhất'),
           const SizedBox(height: 8),
@@ -499,7 +562,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
             const SizedBox(height: 8),
             _note(
               Icons.build_outlined,
-              'Chủ shop tải .glb/.obj để sửa nhẹ, vá lỗ, chỉnh mặt/tóc, gắn đế và xuất STL trước khi in resin.',
+              'Chủ shop tải .glb/.obj để sửa nhẹ, vá lỗ, chỉnh mặt/tóc, gắn đế và xuất STL trước khi in tượng 1 màu cao cấp.',
             ),
             const SizedBox(height: 18),
             _buildOrderCard(),
@@ -543,8 +606,105 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
             ),
             SizedBox(height: 8),
             Text(
-              'Chỉ cần một ảnh cá nhân hoặc ảnh cưới. Xem trước 3D xoay 360° để duyệt dáng, sau đó MINAMI chỉnh sửa và hoàn thiện in resin.',
+              'Chỉ cần một ảnh cá nhân hoặc ảnh cưới. Xem trước 3D xoay 360° để duyệt dáng, sau đó MINAMI in tượng lưu niệm 1 màu cao cấp: trắng ngọc, đen nhám hoặc vàng đồng. MINAMI không sơn tay/sơn màu chi tiết nên màu tượng là 1 màu đồng nhất, không giống màu thật trong ảnh.',
               style: TextStyle(color: Colors.white, height: 1.45),
+            ),
+          ],
+        ),
+      );
+
+
+  Widget _priceRow(String label, String onePerson, String twoPeople, {bool header = false, bool promo = false}) {
+    final style = TextStyle(
+      fontSize: header ? 12 : 14,
+      fontWeight: header || promo ? FontWeight.w800 : FontWeight.w600,
+      color: promo ? _brand : _headingColor,
+    );
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: Row(
+        children: [
+          Expanded(flex: 3, child: Text(label, style: style)),
+          Expanded(flex: 2, child: Text(onePerson, textAlign: TextAlign.right, style: style)),
+          Expanded(flex: 2, child: Text(twoPeople, textAlign: TextAlign.right, style: style)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPricingCard() => Container(
+        key: const ValueKey('minami-3d-pricing-card'),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: _borderColor),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              children: [
+                MinamiLogoMark(size: 34),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Bảng giá tượng MINAMI 3D',
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: _headingColor),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'Tượng lưu niệm 1 màu cao cấp (trắng ngọc/đen nhám/vàng đồng), không sơn tay/sơn màu chi tiết.',
+              style: TextStyle(fontSize: 13, height: 1.4, color: _noteTextColor),
+            ),
+            const SizedBox(height: 8),
+            _priceRow('Kích thước', '1 người', '2 người/ảnh cưới', header: true),
+            const Divider(height: 1),
+            _priceRow('12cm', '¥6.980', '¥9.980'),
+            _priceRow('15cm', '¥8.980', '¥13.980'),
+            _priceRow('20cm', '¥12.980', '¥19.980'),
+            const Divider(height: 1),
+            Container(
+              margin: const EdgeInsets.only(top: 10),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFF5F2),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: _borderColor),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    '🎉 Ưu đãi 10 khách đầu tiên',
+                    style: TextStyle(fontWeight: FontWeight.w800, color: _brand),
+                  ),
+                  _priceRow('12cm ưu đãi', '¥4.980', '¥7.980', promo: true),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Đặt cọc ¥2.000 để nhận mã render, số tiền cọc được trừ vào tổng tiền. Giá chưa gồm phí vận chuyển. Mỗi lần render tốn phí AI nên MINAMI chỉ render sau khi đặt cọc.',
+              style: TextStyle(fontSize: 13, height: 1.45, color: _noteTextColor),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const ValueKey('minami-3d-pricing-messenger-btn'),
+                onPressed: _openMessenger,
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF0084FF),
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(48),
+                ),
+                icon: const Icon(Icons.chat_bubble_rounded),
+                label: const Text('Nhắn Messenger đặt cọc ¥2.000'),
+              ),
             ),
           ],
         ),
@@ -722,7 +882,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Text(
-                'Lưu ý: Bản preview 3D tự động dùng để duyệt dáng tổng thể; thợ sẽ tinh chỉnh lại mặt/tóc/đế trước khi in resin.',
+                'Lưu ý: Bản preview 3D tự động chỉ dùng để duyệt dáng tổng thể, không phải màu tượng thật. Tượng hoàn thiện là 1 màu cao cấp (trắng ngọc/đen nhám/vàng đồng), không sơn tay/sơn màu chi tiết; MINAMI tinh chỉnh mặt/tóc/đế trước khi in.',
                 style: TextStyle(fontSize: 12, height: 1.45, color: _headingColor, fontWeight: FontWeight.w500),
               ),
             ),
@@ -792,7 +952,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               maxLines: 3,
               decoration: const InputDecoration(
                 labelText: 'Ghi chú (tùy chọn)',
-                hintText: 'Ví dụ: đổi màu áo, kiểu đế tròn, dáng đứng hoặc chi tiết tóc phía sau…',
+                hintText: 'Ví dụ: chọn màu tượng trắng ngọc/đen nhám/vàng đồng, kiểu đế tròn, dáng đứng…',
                 border: OutlineInputBorder(),
               ),
             ),
@@ -816,7 +976,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                 border: Border.all(color: _borderColor),
               ),
               child: const Text(
-                'Mỗi lần render tốn phí AI nên MINAMI chỉ render sau khi đặt cọc. Liên hệ MINAMI qua Facebook/Messenger để đặt cọc và nhận mã xác nhận; mỗi mã dùng cho 1 lần render. Chưa có mã thì hệ thống sẽ không tạo mô hình.',
+                'Tượng lưu niệm 1 màu cao cấp (trắng ngọc/đen nhám/vàng đồng), không sơn tay/sơn màu chi tiết. Đặt cọc ¥2.000 (trừ vào tổng tiền, chưa gồm ship) để nhận mã render. Mỗi lần render tốn phí AI nên MINAMI chỉ render sau khi đặt cọc; mỗi mã dùng cho 1 lần render.',
                 style: TextStyle(fontSize: 12, height: 1.45, color: _headingColor),
               ),
             ),
@@ -837,6 +997,63 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               ),
             ),
             const SizedBox(height: 12),
+            if (_isRenderAdmin) ...[
+              const SizedBox(height: 12),
+              Container(
+                key: const ValueKey('minami-3d-admin-code-card'),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEFF6FF),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Dành riêng cho Nam (admin)',
+                      style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                    ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Khách đặt cọc xong thì bấm tạo mã, sao chép gửi khách qua Messenger. Mỗi mã chỉ render được 1 lần.',
+                      style: TextStyle(fontSize: 12, height: 1.4),
+                    ),
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      child: FilledButton.icon(
+                        key: const ValueKey('minami-3d-admin-create-code-btn'),
+                        onPressed: _creatingRenderCode ? null : _createRenderCode,
+                        icon: _creatingRenderCode
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                              )
+                            : const Icon(Icons.vpn_key_rounded),
+                        label: Text(_creatingRenderCode ? 'Đang tạo mã…' : 'Tạo mã render cho khách'),
+                      ),
+                    ),
+                    if (_createdRenderCode != null) ...[
+                      const SizedBox(height: 10),
+                      SelectableText(
+                        _createdRenderCode!,
+                        key: const ValueKey('minami-3d-admin-created-code'),
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, letterSpacing: 1),
+                      ),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        key: const ValueKey('minami-3d-admin-copy-code-btn'),
+                        onPressed: _copyRenderCode,
+                        icon: const Icon(Icons.copy_rounded),
+                        label: const Text('Sao chép mã gửi Messenger'),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
             TextField(
               key: const ValueKey('minami-3d-approval-code'),
               controller: _approvalCodeController,

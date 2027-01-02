@@ -231,7 +231,7 @@ class Minami3DOrderNotification {
     this.contactValue,
     this.glbUrl,
     this.objUrl,
-    this.message = 'Yêu cầu MINAMI 3D cần được chủ shop kiểm tra trước khi in resin.',
+    this.message = 'Yêu cầu MINAMI 3D cần được chủ shop kiểm tra trước khi in tượng 1 màu.',
   });
 
   final String orderCode;

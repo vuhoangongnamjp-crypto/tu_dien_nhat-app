@@ -28,6 +28,15 @@ from backend.minami_3d_api.storage import (
 class FakeStorage:
     backend = "supabase"
 
+    def __init__(self):
+        self.objects = {}
+
+    async def get_object_text(self, object_key):
+        return self.objects.get(object_key)
+
+    async def put_object_text(self, object_key, text):
+        self.objects[object_key] = text
+
     def missing_env_vars(self):
         return []
 
@@ -148,9 +157,70 @@ def test_api_flow_with_mocks():
     assert notify.status_code == 503  # no webhook/telegram configured in test env
 
 
+def test_admin_render_code_single_use_persistent():
+    from fastapi.testclient import TestClient
+
+    os.environ["MINAMI_3D_ADMIN_EMAILS"] = "nam@example.com"
+    os.environ.pop("MINAMI_3D_RENDER_CODES", None)
+    storage = FakeStorage()
+
+    async def verifier(token):
+        return {"nam-token": "nam@example.com", "guest-token": "guest@example.com"}.get(token)
+
+    client = TestClient(
+        create_app(storage=storage, provider=MockHumanAdapter(), admin_email_verifier=verifier)
+    )
+    assert client.get("/api/3d/admin/status").json()["is_admin"] is False
+    assert client.get(
+        "/api/3d/admin/status", headers={"Authorization": "Bearer guest-token"}
+    ).json()["is_admin"] is False
+    assert client.get(
+        "/api/3d/admin/status", headers={"Authorization": "Bearer nam-token"}
+    ).json()["is_admin"] is True
+    assert client.post("/api/3d/admin/render-codes").status_code == 401
+    assert client.post(
+        "/api/3d/admin/render-codes", headers={"Authorization": "Bearer guest-token"}
+    ).status_code == 403
+    made = client.post(
+        "/api/3d/admin/render-codes", headers={"Authorization": "Bearer nam-token"}
+    )
+    assert made.status_code == 200, made.text
+    code = made.json()["code"]
+    assert code.startswith("MINAMI-") and code not in str(storage.objects)
+
+    signed = client.post(
+        "/api/3d/uploads/sign",
+        json={
+            "order_code": "MINAMI-3D-1234",
+            "role": "primary",
+            "file_name": "wedding.jpg",
+            "content_type": "image/jpeg",
+            "file_size": 1024,
+        },
+    )
+    key = signed.json()["storage_key"]
+    created = client.post(
+        "/api/3d/generate",
+        json={"order_code": "MINAMI-3d-1234".upper(), "primary_storage_key": key, "approval_code": code},
+    )
+    assert created.status_code == 200, created.text
+
+    # Fresh app instance (restart) sharing the same private storage:
+    # the used code must stay used.
+    client2 = TestClient(
+        create_app(storage=storage, provider=MockHumanAdapter(), admin_email_verifier=verifier)
+    )
+    reused = client2.post(
+        "/api/3d/generate",
+        json={"order_code": "MINAMI-3D-1234", "primary_storage_key": key, "approval_code": code},
+    )
+    assert reused.status_code == 403, reused.text
+
+
 if __name__ == "__main__":
     test_tripo_v3_payload_single_photo()
     test_storage_validation()
     test_cors_origins()
     test_api_flow_with_mocks()
+    test_admin_render_code_single_use_persistent()
     print("backend tests passed")

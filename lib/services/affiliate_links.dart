@@ -62,13 +62,13 @@ const affiliateAuHikari = AffiliateProgram(
   pixelUrl: 'https://www15.a8.net/0.gif?a8mat=4554G3+276O8I+42Y0+5YJRM',
 );
 
-/// SoftBank Air — WiFi nhà không cần thi công đường dây.
+/// SoftBank Air — người Việt hay gọi là "wifi con chó".
 const affiliateSoftBankAir = AffiliateProgram(
   id: 'a8-softbank-air',
-  title: 'WiFi nhà SoftBank Air',
+  title: 'SoftBank Air (wifi con chó)',
   description:
-      'Chỉ cắm điện là dùng, không cần thi công đường dây — tiện khi mới chuyển nhà hoặc ở ngắn hạn. Tốc độ phụ thuộc sóng tại nơi ở.',
-  ctaLabel: 'Xem SoftBank Air',
+      'Người Việt hay gọi là wifi con chó — cắm điện là dùng ngay, không cần thi công đường dây, tiện khi mới chuyển nhà hoặc ở ngắn hạn. Tốc độ phụ thuộc sóng tại nơi ở.',
+  ctaLabel: 'Xem wifi con chó',
   url: 'https://px.a8.net/svt/ejp?a8mat=3ZMBUR+8TXHTE+4MTU+5YJRM',
   pixelUrl: 'https://www12.a8.net/0.gif?a8mat=3ZMBUR+8TXHTE+4MTU+5YJRM',
 );

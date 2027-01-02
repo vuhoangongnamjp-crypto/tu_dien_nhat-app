@@ -6,6 +6,31 @@
 /// Keeping this set in code makes those searches instant on mobile and in
 /// Facebook's in-app browser, before any network dictionary finishes loading.
 const List<Map<String, String>> commonJapaneseWords = <Map<String, String>>[
+  // Greetings / everyday expressions first: these are the very first words
+  // learners look up, so they must answer instantly offline (typing
+  // ありがとう previously surfaced unrelated reading passages because no
+  // offline entry existed and the bundled JLPT data starts at N3).
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'ありがとう', 'hiragana': 'ありがとう', 'romaji': 'arigatou', 'meaning': 'cảm ơn', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'ありがとうございます', 'hiragana': 'ありがとうございます', 'romaji': 'arigatougozaimasu', 'meaning': 'cảm ơn (lịch sự)', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'おはよう', 'hiragana': 'おはよう', 'romaji': 'ohayou', 'meaning': 'chào buổi sáng', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'おはようございます', 'hiragana': 'おはようございます', 'romaji': 'ohayougozaimasu', 'meaning': 'chào buổi sáng (lịch sự)', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'こんにちは', 'hiragana': 'こんにちは', 'romaji': 'konnichiwa', 'meaning': 'xin chào (ban ngày)', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'こんばんは', 'hiragana': 'こんばんは', 'romaji': 'konbanwa', 'meaning': 'chào buổi tối', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'すみません', 'hiragana': 'すみません', 'romaji': 'sumimasen', 'meaning': 'xin lỗi, cho tôi hỏi', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'ごめんなさい', 'hiragana': 'ごめんなさい', 'romaji': 'gomennasai', 'meaning': 'xin lỗi', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'お願いします', 'hiragana': 'おねがいします', 'romaji': 'onegaishimasu', 'meaning': 'làm ơn, nhờ bạn', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'はい', 'hiragana': 'はい', 'romaji': 'hai', 'meaning': 'vâng, dạ', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'いいえ', 'hiragana': 'いいえ', 'romaji': 'iie', 'meaning': 'không', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': '分かりました', 'hiragana': 'わかりました', 'romaji': 'wakarimashita', 'meaning': 'tôi hiểu rồi', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': '分かりません', 'hiragana': 'わかりません', 'romaji': 'wakarimasen', 'meaning': 'tôi không hiểu', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'お疲れ様です', 'hiragana': 'おつかれさまです', 'romaji': 'otsukaresamadesu', 'meaning': 'cảm ơn vì đã vất vả (chào nơi làm việc)', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'よろしくお願いします', 'hiragana': 'よろしくおねがいします', 'romaji': 'yoroshikuonegaishimasu', 'meaning': 'rất mong được giúp đỡ', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'いただきます', 'hiragana': 'いただきます', 'romaji': 'itadakimasu', 'meaning': 'xin mời dùng bữa (nói trước khi ăn)', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'ごちそうさま', 'hiragana': 'ごちそうさま', 'romaji': 'gochisousama', 'meaning': 'cảm ơn vì bữa ăn', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': '行ってきます', 'hiragana': 'いってきます', 'romaji': 'ittekimasu', 'meaning': 'tôi đi đây (nói khi rời nhà)', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'ただいま', 'hiragana': 'ただいま', 'romaji': 'tadaima', 'meaning': 'tôi về rồi đây', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'お帰りなさい', 'hiragana': 'おかえりなさい', 'romaji': 'okaerinasai', 'meaning': 'mừng bạn về nhà', 'example': ''},
+  {'level': 'N5', 'type': 'vocab', 'kanji': 'さようなら', 'hiragana': 'さようなら', 'romaji': 'sayounara', 'meaning': 'tạm biệt', 'example': ''},
   {
     'level': 'N5',
     'type': 'vocab',

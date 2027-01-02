@@ -59,6 +59,7 @@ class Minami3DApiClient {
   /// Requests a short-lived signed/presigned PUT URL for Supabase Storage or Cloudflare R2.
   Future<Minami3DSignedUpload> signUpload({
     required String orderCode,
+    required String approvalCode,
     required String role,
     required String fileName,
     required String contentType,
@@ -71,6 +72,7 @@ class Minami3DApiClient {
           headers: const {'Content-Type': 'application/json'},
           body: jsonEncode({
             'order_code': orderCode,
+            'approval_code': approvalCode.trim(),
             'role': role,
             'file_name': fileName,
             'content_type': contentType,
@@ -108,6 +110,7 @@ class Minami3DApiClient {
   /// Convenience helper: sign upload URL + direct PUT with progress -> returns storage_key.
   Future<String> directUploadImage({
     required String orderCode,
+    required String approvalCode,
     required String role,
     required String fileName,
     required Uint8List bytes,
@@ -118,6 +121,7 @@ class Minami3DApiClient {
     final contentType = mimeTypeFor3DImage(fileName);
     final signed = await signUpload(
       orderCode: orderCode,
+      approvalCode: approvalCode,
       role: role,
       fileName: fileName,
       contentType: contentType,
@@ -180,6 +184,25 @@ class Minami3DApiClient {
     return code;
   }
 
+  /// Admin-only: customer orders recorded by the backend, newest first.
+  Future<List<Map<String, dynamic>>> listAdminOrders(
+    String accessToken,
+  ) async {
+    final response = await _http.get(
+      endpoint('/api/3d/admin/orders'),
+      headers: {'Authorization': 'Bearer $accessToken'},
+    ).timeout(const Duration(seconds: 30));
+    _ensureOk(response, 'Chưa đọc được danh sách đơn');
+    final orders = _decodeObject(response)['orders'];
+    if (orders is! List) return const [];
+    return orders
+        .whereType<Map>()
+        .map((order) => order.map(
+              (key, value) => MapEntry(key.toString(), value),
+            ))
+        .toList(growable: false);
+  }
+
   /// Polls a single job status.
   Future<Minami3DJobResult> getJobStatus(String jobId) async {
     final response = await _http
@@ -189,7 +212,7 @@ class Minami3DApiClient {
     return Minami3DJobResult.fromJson(_decodeObject(response), fallbackJobId: jobId);
   }
 
-  /// Sends order code MINAMI-3D-XXXX + storage_key metadata to webhook / Telegram backend.
+  /// Sends order code MINAMI-3D-XXXXXXXX + storage_key metadata to webhook / Telegram backend.
   Future<void> notifyOrder(Minami3DOrderNotification notification) async {
     final response = await _http
         .post(

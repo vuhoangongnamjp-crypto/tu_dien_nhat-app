@@ -4,8 +4,10 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import '../services/minami_translation_service.dart';
+import '../services/minami_ui_copy.dart';
 import '../tts_reader.dart';
 import 'minami_voice_translate_screen.dart';
+import '../widgets/minami_language_switcher.dart';
 import '../widgets/minami_logo_mark.dart';
 
 class MinamiChineseDictionaryScreen extends StatefulWidget {
@@ -41,8 +43,11 @@ class _MinamiChineseDictionaryScreenState
   bool _loading = false, _searching = false, _translating = false;
   bool _voiceWarning = false;
   int _searchToken = 0;
+  // Vietnamese status template, localized at display time (with
+  // _statusValues for {placeholders}) so switching language updates it.
   String _status =
       'Kho CC-CEDICT có khoảng 125.000 mục từ. Dữ liệu tải khi tra cứu lần đầu.';
+  Map<String, Object?> _statusValues = const {};
   String? _error;
   String? _translationNotice;
   List<_ChineseEntry> _results = [];
@@ -108,6 +113,7 @@ class _MinamiChineseDictionaryScreenState
         _loading = true;
         _error = null;
         _status = 'Đang tải dữ liệu từ điển Trung – Việt lần đầu…';
+        _statusValues = const {};
       });
     }
     final client = widget.httpClient ?? http.Client();
@@ -117,11 +123,15 @@ class _MinamiChineseDictionaryScreenState
           .get(Uri.parse(_dataUrl))
           .timeout(const Duration(seconds: 60));
       if (response.statusCode != 200) {
-        throw Exception('Máy chủ dữ liệu trả về mã HTTP ${response.statusCode}.');
+        throw Exception(
+          minamiTrf('Máy chủ dữ liệu trả về mã HTTP {code}.', {
+            'code': response.statusCode,
+          }),
+        );
       }
       final decoded = utf8.decode(response.bodyBytes, allowMalformed: true);
       if (decoded.trim().isEmpty) {
-        throw const FormatException('Dữ liệu từ điển tải về trống.');
+        throw FormatException(minamiTr('Dữ liệu từ điển tải về trống.'));
       }
       _cachedJsonl = decoded;
       return decoded;
@@ -232,6 +242,7 @@ class _MinamiChineseDictionaryScreenState
         _error = null;
         _translationNotice = null;
         _status = 'Tra cứu chữ giản thể, phồn thể, Pinyin hoặc nghĩa tiếng Việt.';
+        _statusValues = const {};
       });
       return;
     }
@@ -241,6 +252,7 @@ class _MinamiChineseDictionaryScreenState
       _error = null;
       _translationNotice = null;
       _status = 'Đang tìm kiếm…';
+      _statusValues = const {};
     });
     _searchDebounce = Timer(const Duration(milliseconds: 60), () {
       _runSearch(unfocus: false);
@@ -257,6 +269,7 @@ class _MinamiChineseDictionaryScreenState
         _translationNotice = null;
         _status =
             'Vui lòng nhập chữ Hán, Pinyin hoặc nghĩa tiếng Việt trước khi tra.';
+        _statusValues = const {};
       });
       return;
     }
@@ -270,6 +283,7 @@ class _MinamiChineseDictionaryScreenState
       _error = null;
       _translationNotice = null;
       _status = 'Đang tìm kiếm…';
+      _statusValues = const {};
     });
     try {
       final raw = await _loadData();
@@ -304,7 +318,13 @@ class _MinamiChineseDictionaryScreenState
         _translationNotice = notice;
         _status = found.isEmpty
             ? 'Chưa tìm thấy. Thử chữ giản thể, phồn thể, Pinyin (vd: ni hao) hoặc nghĩa tiếng Việt khác.'
-            : 'Tìm thấy ${found.length}${found.length == 40 ? '+' : ''} kết quả.';
+            : 'Tìm thấy {count}{plus} kết quả.';
+        _statusValues = found.isEmpty
+            ? const {}
+            : {
+                'count': found.length,
+                'plus': found.length == 40 ? '+' : '',
+              };
       });
 
       if (found.isNotEmpty) {
@@ -349,9 +369,10 @@ class _MinamiChineseDictionaryScreenState
       setState(() {
         _error = MinamiTranslationService.describeNetworkError(
           error,
-          targetName: 'kho từ điển Trung – Việt',
+          targetName: minamiTr('kho từ điển Trung – Việt'),
         );
         _status = 'Bạn có thể thử lại.';
+        _statusValues = const {};
         _searching = false;
         _loading = false;
         _translating = false;
@@ -371,6 +392,7 @@ class _MinamiChineseDictionaryScreenState
       _searching = false;
       _translating = false;
       _status = 'Nhập từ khóa để tra cứu.';
+      _statusValues = const {};
     });
   }
 
@@ -392,8 +414,10 @@ class _MinamiChineseDictionaryScreenState
     if (chinese.isEmpty || entry.meaningVi.trim().isEmpty) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Mục từ này chưa có nghĩa tiếng Việt để đọc song ngữ.'),
+          SnackBar(
+            content: Text(
+              minamiTr('Mục từ này chưa có nghĩa tiếng Việt để đọc song ngữ.'),
+            ),
           ),
         );
       }
@@ -420,7 +444,10 @@ class _MinamiChineseDictionaryScreenState
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
-      builder: (context) => Padding(
+      builder: (context) {
+        // Rebuild the sheet when the UI language changes.
+        Localizations.localeOf(context);
+        return Padding(
         padding: const EdgeInsets.fromLTRB(22, 24, 22, 32),
         child: SafeArea(
           child: SingleChildScrollView(
@@ -441,31 +468,35 @@ class _MinamiChineseDictionaryScreenState
                 if (entry.traditional.isNotEmpty &&
                     entry.traditional != entry.simplified)
                   Text(
-                    'Phồn thể: ${entry.traditional}',
+                    minamiTrf('Phồn thể: {traditional}', {
+                      'traditional': entry.traditional,
+                    }),
                     style: const TextStyle(fontSize: 18),
                   ),
                 const SizedBox(height: 8),
                 Text(
-                  'Pinyin: ${entry.pinyin}',
+                  minamiTrf('Pinyin: {pinyin}', {'pinyin': entry.pinyin}),
                   style: const TextStyle(fontSize: 16, color: Colors.black54),
                 ),
                 const Divider(height: 26),
-                const Text(
-                  'Nghĩa tiếng Việt (dịch tự động)',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                Text(
+                  minamiTr('Nghĩa tiếng Việt (dịch tự động)'),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   entry.meaningVi.isEmpty
-                      ? 'Chưa có bản dịch tiếng Việt tự động. Bạn có thể tham khảo nghĩa gốc tiếng Anh bên dưới hoặc thử lại sau.'
+                      ? minamiTr(
+                          'Chưa có bản dịch tiếng Việt tự động. Bạn có thể tham khảo nghĩa gốc tiếng Anh bên dưới hoặc thử lại sau.',
+                        )
                       : entry.meaningVi,
                   style: const TextStyle(fontSize: 18, height: 1.5),
                 ),
                 if (fallbackGloss.isNotEmpty) ...[
                   const SizedBox(height: 12),
-                  const Text(
-                    'Nghĩa gốc tiếng Anh (CC-CEDICT)',
-                    style: TextStyle(
+                  Text(
+                    minamiTr('Nghĩa gốc tiếng Anh (CC-CEDICT)'),
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: Colors.black54,
@@ -490,7 +521,7 @@ class _MinamiChineseDictionaryScreenState
                         keyId: 'minami_chinese_detail',
                       ),
                       icon: const Icon(Icons.volume_up),
-                      label: const Text('Nghe tiếng Trung'),
+                      label: Text(minamiTr('Nghe tiếng Trung')),
                     ),
                     OutlinedButton.icon(
                       onPressed: entry.meaningVi.isEmpty
@@ -500,20 +531,23 @@ class _MinamiChineseDictionaryScreenState
                                 keyId: 'minami_chinese_vi_detail',
                               ),
                       icon: const Icon(Icons.record_voice_over),
-                      label: const Text('Nghe tiếng Việt'),
+                      label: Text(minamiTr('Nghe tiếng Việt')),
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Nguồn: CC-CEDICT / MDBG · CC BY-SA 4.0. Nghĩa tiếng Việt được dịch tự động, chưa phải bản biên tập.',
-                  style: TextStyle(fontSize: 11, color: Colors.black54),
+                Text(
+                  minamiTr(
+                    'Nguồn: CC-CEDICT / MDBG · CC BY-SA 4.0. Nghĩa tiếng Việt được dịch tự động, chưa phải bản biên tập.',
+                  ),
+                  style: const TextStyle(fontSize: 11, color: Colors.black54),
                 ),
               ],
             ),
           ),
         ),
-      ),
+        );
+      },
     ).whenComplete(TtsReader.stop);
   }
 
@@ -528,10 +562,10 @@ class _MinamiChineseDictionaryScreenState
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => _runSearch(),
             decoration: InputDecoration(
-              hintText: 'Nhập chữ Hán, Pinyin hoặc nghĩa tiếng Việt…',
+              hintText: minamiTr('Nhập chữ Hán, Pinyin hoặc nghĩa tiếng Việt…'),
               prefixIcon: const Icon(Icons.search, color: _brand),
               suffixIcon: IconButton(
-                tooltip: 'Xóa',
+                tooltip: minamiTr('Xóa'),
                 onPressed: _clearSearch,
                 icon: const Icon(Icons.close),
               ),
@@ -562,7 +596,9 @@ class _MinamiChineseDictionaryScreenState
                       )
                     : const Icon(Icons.search),
                 label: Text(
-                  _loading || _searching ? 'Đang tra cứu…' : 'Tra từ điển',
+                  minamiTr(
+                    _loading || _searching ? 'Đang tra cứu…' : 'Tra từ điển',
+                  ),
                 ),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size(0, 48),
@@ -573,7 +609,7 @@ class _MinamiChineseDictionaryScreenState
               final voiceButton = OutlinedButton.icon(
                 onPressed: _openVoiceInterpreter,
                 icon: const Icon(Icons.mic_rounded, size: 18),
-                label: const Text('Phiên dịch'),
+                label: Text(minamiTr('Phiên dịch')),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(0, 48),
                   foregroundColor: const Color(0xFF1E5A78),
@@ -609,12 +645,12 @@ class _MinamiChineseDictionaryScreenState
       appBar: AppBar(
         leading: Navigator.canPop(context)
             ? IconButton(
-                tooltip: 'Quay lại',
+                tooltip: minamiTr('Quay lại'),
                 icon: const Icon(Icons.arrow_back),
                 onPressed: () => Navigator.of(context).maybePop(),
               )
             : null,
-        title: const MinamiAppBarTitle('Từ điển Trung – Việt'),
+        title: MinamiAppBarTitle(minamiTr('Từ điển Trung – Việt')),
         backgroundColor: _brand,
         foregroundColor: Colors.white,
       ),
@@ -638,7 +674,7 @@ class _MinamiChineseDictionaryScreenState
                       FilledButton.icon(
                         onPressed: () => setState(() => _error = null),
                         icon: const Icon(Icons.refresh),
-                        label: const Text('Thử lại'),
+                        label: Text(minamiTr('Thử lại')),
                         style: FilledButton.styleFrom(
                           backgroundColor: _brand,
                           foregroundColor: Colors.white,
@@ -657,13 +693,17 @@ class _MinamiChineseDictionaryScreenState
 
   @override
   Widget build(BuildContext context) {
+    // Rebuild immediately when the UI language changes.
+    Localizations.localeOf(context);
     try {
       return _buildDictionary(context);
     } catch (error, stack) {
       debugPrint('MINAMI Chinese dictionary build error: $error\n$stack');
       return _buildFallbackScaffold(
         context,
-        'Không thể hiển thị từ điển Trung – Việt lúc này. Bạn vẫn có thể thử lại hoặc quay lại.',
+        minamiTr(
+          'Không thể hiển thị từ điển Trung – Việt lúc này. Bạn vẫn có thể thử lại hoặc quay lại.',
+        ),
       );
     }
   }
@@ -673,20 +713,21 @@ class _MinamiChineseDictionaryScreenState
         appBar: AppBar(
           leading: Navigator.canPop(context)
               ? IconButton(
-                  tooltip: 'Quay lại',
+                  tooltip: minamiTr('Quay lại'),
                   icon: const Icon(Icons.arrow_back),
                   onPressed: () => Navigator.of(context).maybePop(),
                 )
               : null,
-          title: const MinamiAppBarTitle('Từ điển Trung – Việt'),
+          title: MinamiAppBarTitle(minamiTr('Từ điển Trung – Việt')),
           backgroundColor: _brand,
           foregroundColor: Colors.white,
           actions: [
             IconButton(
-              tooltip: 'Máy phiên dịch Việt ⇄ Trung',
+              tooltip: minamiTr('Máy phiên dịch Việt ⇄ Trung'),
               icon: const Icon(Icons.interpreter_mode_rounded),
               onPressed: _openVoiceInterpreter,
             ),
+            const MinamiLanguageSwitcher(compact: true),
           ],
         ),
         body: SafeArea(
@@ -702,8 +743,8 @@ class _MinamiChineseDictionaryScreenState
                     Expanded(
                       child: Text(
                         _translating
-                            ? 'Đang dịch nghĩa sang tiếng Việt…'
-                            : _status,
+                            ? minamiTr('Đang dịch nghĩa sang tiếng Việt…')
+                            : minamiTrf(_status, _statusValues),
                         style: const TextStyle(
                             fontSize: 12, color: Colors.black54),
                       ),
@@ -712,11 +753,16 @@ class _MinamiChineseDictionaryScreenState
                 ),
               ),
               if (_voiceWarning)
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(14, 0, 14, 6),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 6),
                   child: Text(
-                    'Thiết bị có thể thiếu giọng Trung hoặc Việt. MINAMI vẫn giữ nguyên Hán tự, Pinyin và nghĩa để bạn tra cứu.',
-                    style: TextStyle(fontSize: 11, color: Colors.black54),
+                    minamiTr(
+                      'Thiết bị có thể thiếu giọng Trung hoặc Việt. MINAMI vẫn giữ nguyên Hán tự, Pinyin và nghĩa để bạn tra cứu.',
+                    ),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: Colors.black54,
+                    ),
                   ),
                 ),
               if (_translationNotice != null)
@@ -731,7 +777,7 @@ class _MinamiChineseDictionaryScreenState
                       border: Border.all(color: const Color(0xFFF5D0A9)),
                     ),
                     child: Text(
-                      _translationNotice!,
+                      minamiTr(_translationNotice!),
                       style: const TextStyle(
                         fontSize: 11.5,
                         color: Color(0xFF7C2D12),
@@ -746,13 +792,15 @@ class _MinamiChineseDictionaryScreenState
                         child: Padding(
                           padding: const EdgeInsets.all(24),
                           child: _loading || _searching
-                              ? const Column(
+                              ? Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    CircularProgressIndicator(),
-                                    SizedBox(height: 12),
+                                    const CircularProgressIndicator(),
+                                    const SizedBox(height: 12),
                                     Text(
-                                      'Đang tải / tra cứu dữ liệu CC-CEDICT…',
+                                      minamiTr(
+                                        'Đang tải / tra cứu dữ liệu CC-CEDICT…',
+                                      ),
                                       textAlign: TextAlign.center,
                                     ),
                                   ],
@@ -777,7 +825,7 @@ class _MinamiChineseDictionaryScreenState
                                         FilledButton.icon(
                                           onPressed: _runSearch,
                                           icon: const Icon(Icons.refresh),
-                                          label: const Text('Thử lại'),
+                                          label: Text(minamiTr('Thử lại')),
                                           style: FilledButton.styleFrom(
                                             backgroundColor: _brand,
                                             foregroundColor: Colors.white,
@@ -785,10 +833,14 @@ class _MinamiChineseDictionaryScreenState
                                         ),
                                       ],
                                     )
-                                  : const Text(
-                                      'Tra cứu chữ giản thể, phồn thể, Pinyin (vd: ni hao) hoặc nghĩa tiếng Việt.',
+                                  : Text(
+                                      minamiTr(
+                                        'Tra cứu chữ giản thể, phồn thể, Pinyin (vd: ni hao) hoặc nghĩa tiếng Việt.',
+                                      ),
                                       textAlign: TextAlign.center,
-                                      style: TextStyle(color: Colors.black54),
+                                      style: const TextStyle(
+                                        color: Colors.black54,
+                                      ),
                                     ),
                         ),
                       )
@@ -822,22 +874,36 @@ class _MinamiChineseDictionaryScreenState
                                 children: [
                                   if (entry.traditional.isNotEmpty &&
                                       entry.traditional != entry.simplified)
-                                    Text('Phồn thể: ${entry.traditional}'),
-                                  Text('Pinyin: ${entry.pinyin}'),
+                                    Text(
+                                      minamiTrf('Phồn thể: {traditional}', {
+                                        'traditional': entry.traditional,
+                                      }),
+                                    ),
+                                  Text(
+                                    minamiTrf('Pinyin: {pinyin}', {
+                                      'pinyin': entry.pinyin,
+                                    }),
+                                  ),
                                   const SizedBox(height: 3),
                                   Text(
                                     entry.meaningVi.isNotEmpty
                                         ? entry.meaningVi
                                         : (fallbackGloss.isNotEmpty
-                                            ? 'EN: $fallbackGloss'
-                                            : 'Chưa có nghĩa tiếng Việt'),
+                                            ? minamiTrf('EN: {gloss}', {
+                                                'gloss': fallbackGloss,
+                                              })
+                                            : minamiTr(
+                                                'Chưa có nghĩa tiếng Việt',
+                                              )),
                                     maxLines: 3,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                   Text(
-                                    entry.meaningVi.isNotEmpty
-                                        ? 'Dịch tự động'
-                                        : 'Nghĩa gốc tiếng Anh (CC-CEDICT)',
+                                    minamiTr(
+                                      entry.meaningVi.isNotEmpty
+                                          ? 'Dịch tự động'
+                                          : 'Nghĩa gốc tiếng Anh (CC-CEDICT)',
+                                    ),
                                     style: const TextStyle(
                                       fontSize: 10,
                                       color: Colors.black45,
@@ -853,7 +919,7 @@ class _MinamiChineseDictionaryScreenState
                                         Icons.record_voice_over_rounded,
                                         size: 17,
                                       ),
-                                      label: const Text('Đọc song ngữ'),
+                                      label: Text(minamiTr('Đọc song ngữ')),
                                     ),
                                   ),
                                 ],
@@ -864,11 +930,13 @@ class _MinamiChineseDictionaryScreenState
                         },
                       ),
               ),
-              const Padding(
-                padding: EdgeInsets.fromLTRB(14, 8, 14, 12),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
                 child: Text(
-                  'Dữ liệu CC-CEDICT / MDBG · CC BY-SA 4.0 (tải từ nhánh data riêng). Nghĩa tiếng Việt hiện được dịch tự động; cần biên tập để đạt độ chính xác cao.',
-                  style: TextStyle(fontSize: 10, color: Colors.black54),
+                  minamiTr(
+                    'Dữ liệu CC-CEDICT / MDBG · CC BY-SA 4.0 (tải từ nhánh data riêng). Nghĩa tiếng Việt hiện được dịch tự động; cần biên tập để đạt độ chính xác cao.',
+                  ),
+                  style: const TextStyle(fontSize: 10, color: Colors.black54),
                   textAlign: TextAlign.center,
                 ),
               ),

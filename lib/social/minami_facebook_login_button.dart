@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'minami_auth_config.dart';
+import '../services/minami_ui_copy.dart';
 
 /// Facebook OAuth entry point.
 ///
@@ -35,8 +36,8 @@ class MinamiFacebookLoginButton extends StatelessWidget {
           key: const Key('minami-facebook-login-button'),
           onPressed: () {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(minamiFacebookLoginComingSoonMessage),
+              SnackBar(
+                content: Text(minamiTr(minamiFacebookLoginComingSoonMessage)),
                 duration: Duration(seconds: 6),
               ),
             );
@@ -56,7 +57,7 @@ class MinamiFacebookLoginButton extends StatelessWidget {
           label: const FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              minamiFacebookLoginComingSoonLabel,
+              minamiTr(minamiFacebookLoginComingSoonLabel),
               maxLines: 1,
               softWrap: false,
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),

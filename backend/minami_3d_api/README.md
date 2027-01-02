@@ -5,7 +5,8 @@ FastAPI proxy separating secrets from the Flutter web/mobile client. Supports:
 - Direct browser/app upload via short-lived signed PUT URLs (`POST /api/3d/uploads/sign`) to **Cloudflare R2** or **Supabase Storage** (never sends base64 through this server).
 - Human/Portrait 3D generation dispatch (`POST /api/3d/generate`) using `storage_key`s with pluggable adapters (`tripo`, `custom_human_gpu`, or offline `mock`).
 - Normalized job polling (`GET /api/3d/jobs/{job_id}`) returning `.glb`/`.obj` URLs with high-resolution color textures.
-- Order notification (`POST /api/3d/orders/notify`) sending `MINAMI-3D-XXXX` + `storage_key` to Telegram and/or a signed webhook.
+- Order notification (`POST /api/3d/orders/notify`) recording each customer order (`MINAMI-3D-XXXXXXXX`, legacy 4-digit codes still accepted) in the private bucket for the admin, plus sending `storage_key` to Telegram and/or a signed webhook when configured.
+- Admin (shop owner `vuhoangongnamjp@gmail.com` always; extra emails via `MINAMI_3D_ADMIN_EMAILS`): issue single-use render codes (`POST /api/3d/admin/render-codes`), list customer orders (`GET /api/3d/admin/orders`) and update order status (`POST /api/3d/admin/orders/{order_code}/status`). Admin identity is verified server-side from the Supabase login token.
 
 ## Quick start
 

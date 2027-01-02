@@ -4,6 +4,8 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:material_ui/material_ui.dart';
 import 'l10n/app_localizations.dart';
 import 'services/minami_locale_service.dart';
+import 'services/minami_ui_copy.dart';
+import 'widgets/minami_language_switcher.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show OAuthProvider;
@@ -50,8 +52,9 @@ class MinamiErrorFallbackWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuild immediately on language switch
     final text = message ??
-        'Đã xảy ra sự cố tạm thời khi hiển thị màn hình này. Bạn có thể quay lại hoặc về trang chủ để tiếp tục học.';
+        minamiTr('Đã xảy ra sự cố tạm thời khi hiển thị màn hình này. Bạn có thể quay lại hoặc về trang chủ để tiếp tục học.');
     return Material(
       color: const Color(0xFFFAF8F6),
       child: SafeArea(
@@ -67,10 +70,10 @@ class MinamiErrorFallbackWidget extends StatelessWidget {
                   color: Color(0xFF963D43),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Không thể hiển thị màn hình',
+                Text(
+                  minamiTr('Không thể hiển thị màn hình'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF963D43),
@@ -97,7 +100,7 @@ class MinamiErrorFallbackWidget extends StatelessWidget {
                         }
                       },
                       icon: const Icon(Icons.arrow_back),
-                      label: const Text('Quay lại'),
+                      label: Text(minamiTr('Quay lại')),
                     ),
                     FilledButton.icon(
                       style: FilledButton.styleFrom(
@@ -110,7 +113,7 @@ class MinamiErrorFallbackWidget extends StatelessWidget {
                         nav?.pushNamedAndRemoveUntil('/', (route) => false);
                       },
                       icon: const Icon(Icons.home_rounded),
-                      label: const Text('Trang chủ'),
+                      label: Text(minamiTr('Trang chủ')),
                     ),
                   ],
                 ),
@@ -168,6 +171,110 @@ Future<void> main() async {
   });
 }
 
+/// Wrap a route so the browser tab / shared link carries its own title
+/// instead of the app-wide home title.
+Widget minamiTitledPage(
+  String title,
+  Widget child, {
+  Map<String, Object?> titleValues = const {},
+}) {
+  // Browser tab title follows the selected UI language and updates
+  // immediately when the user switches (Vietnamese source is the fallback).
+  return ValueListenableBuilder<Locale>(
+    valueListenable: MinamiLocaleService.locale,
+    builder: (context, locale, _) => Title(
+      title: titleValues.isEmpty
+          ? minamiUiCopy(locale, title)
+          : minamiTrf(title, titleValues),
+      color: const Color(0xFF963D43),
+      child: child,
+    ),
+  );
+}
+
+/// Friendly page for unknown URLs (additive: replaces the old behaviour of
+/// silently showing the home screen under a wrong URL, which confused
+/// learners and wasted crawler visits). Every existing feature stays
+/// reachable from here.
+class MinamiNotFoundScreen extends StatelessWidget {
+  const MinamiNotFoundScreen({super.key, this.path = ''});
+
+  final String path;
+
+  @override
+  Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuild immediately on language switch
+    return Scaffold(
+      backgroundColor: const Color(0xFFFAF8F6),
+      appBar: AppBar(
+        title: Text(minamiTr('Không tìm thấy trang')),
+        actions: const [MinamiLanguageSwitcher()],
+        backgroundColor: const Color(0xFF963D43),
+        foregroundColor: Colors.white,
+      ),
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.travel_explore_rounded,
+                  size: 52,
+                  color: Color(0xFF963D43),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  minamiTr('Trang này không tồn tại hoặc đã đổi địa chỉ.'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontSize: 17, fontWeight: FontWeight.w700),
+                ),
+                if (path.isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    path,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.black54),
+                  ),
+                ],
+                const SizedBox(height: 18),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF963D43),
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () => Navigator.of(context)
+                          .pushNamedAndRemoveUntil('/trang-chu', (route) => false),
+                      icon: const Icon(Icons.home_rounded),
+                      label: Text(minamiTr('Về trang chủ')),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context)
+                          .pushNamedAndRemoveUntil(
+                            '/dictionary-ja',
+                            (route) => false,
+                          ),
+                      icon: const Icon(Icons.search_rounded),
+                      label: Text(minamiTr('Tra từ điển')),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class JapaneseDictionaryApp extends StatelessWidget {
   final bool enableSocialAutoInit;
 
@@ -189,7 +296,7 @@ class JapaneseDictionaryApp extends StatelessWidget {
       ],
       navigatorKey: minamiNavigatorKey,
       debugShowCheckedModeBanner: false,
-      title: 'Từ Điển Tiếng Nhật N5 - N1',
+      title: minamiUiCopy(locale, 'Học tiếng Nhật cho người Việt tại Nhật | Từ điển JLPT, BJT, HSK – MINAMI'),
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF963D43)),
         useMaterial3: true,
@@ -267,139 +374,163 @@ class JapaneseDictionaryApp extends StatelessWidget {
         if (profileId != null) {
           return MaterialPageRoute(
             settings: settings,
-            builder: (_) => MinamiProfilePage(userId: profileId),
+            builder: (_) => minamiTitledPage(
+              'Hồ sơ học viên | Nhật Ngữ MINAMI',
+              MinamiProfilePage(userId: profileId),
+            ),
+          );
+        }
+
+        MaterialPageRoute route(
+          String title,
+          Widget child, {
+          Map<String, Object?> titleValues = const {},
+        }) {
+          return MaterialPageRoute(
+            settings: settings,
+            builder: (_) =>
+                minamiTitledPage(title, child, titleValues: titleValues),
           );
         }
 
         switch (path) {
+          case '/dictionary':
           case '/dictionary-ja':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => MinamiDictionaryScreen(
-                entries: const [],
-                initialQuery: q,
+            // /dictionary opens the lookup itself (with ?q= restored), so
+            // JLPT cards and shared links land on instant search results.
+            return route(
+              'Từ điển Nhật – Việt | Tra JLPT N5–N1 – MINAMI',
+              MinamiDictionaryScreen(entries: const [], initialQuery: q),
+            );
+          case '/dictionary-home':
+            // The previous dictionary home screen stays available.
+            return route(
+              'Từ điển MINAMI | Nhật Ngữ MINAMI',
+              DictionaryHomeScreen(
+                enableSocialAutoInit: enableSocialAutoInit,
               ),
             );
           case '/dictionary-zh':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => MinamiChineseDictionaryScreen(
-                initialQuery: q,
-              ),
+            return route(
+              'Từ điển Trung – Việt | HSK – MINAMI',
+              MinamiChineseDictionaryScreen(initialQuery: q),
             );
           case '/interpreter':
           case '/voice-translate':
             final pair = query['pair'] == 'zh'
                 ? VoiceInterpreterPair.viZh
                 : VoiceInterpreterPair.viJa;
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => MinamiVoiceTranslateScreen(initialPair: pair),
+            return route(
+              'Phiên dịch giọng nói Việt – Nhật/Trung | MINAMI',
+              MinamiVoiceTranslateScreen(initialPair: pair),
             );
           case '/chinese-lessons':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => Title(
-                title: 'Học tiếng Trung HSK 1–9 | Nhật Ngữ MINAMI',
-                color: Color(0xFF963D43),
-                child: const MinamiChineseLessonsScreen(),
-              ),
+            return route(
+              'Học tiếng Trung HSK 1–9 | Nhật Ngữ MINAMI',
+              const MinamiChineseLessonsScreen(),
             );
           case '/chinese-reader':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => const ChineseVietnameseReaderScreen(),
+            return route(
+              'Đọc tiếng Trung có phiên âm | MINAMI',
+              const ChineseVietnameseReaderScreen(),
             );
           case '/bjt':
           case '/bjt-lessons':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => const MinamiBjtLessonsScreen(),
+            return route(
+              'Học BJT – tiếng Nhật thương mại | MINAMI',
+              const MinamiBjtLessonsScreen(),
+            );
+          case '/luyen-thi-bjt':
+            // Practice/exam screen, distinct from the BJT lessons above.
+            return route(
+              'Luyện thi BJT | Nhật Ngữ MINAMI',
+              const BjtScreen(),
             );
           case '/driving-license':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => const DrivingLicenseHomeScreen(),
+            return route(
+              'Thi thử bằng lái xe Nhật Bản | MINAMI',
+              const DrivingLicenseHomeScreen(),
             );
           case '/japan-life':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => const MinamiHomeShell(initialIndex: 3),
+          case '/cuoc-song':
+            return route(
+              'Cuộc sống tại Nhật Bản | MINAMI',
+              const MinamiHomeShell(initialIndex: 3),
+            );
+          case '/hoc-tap':
+            return route(
+              'Học tập JLPT, BJT, HSK | Nhật Ngữ MINAMI',
+              const MinamiHomeShell(initialIndex: 1),
+            );
+          case '/tu-dien':
+            return route(
+              'Từ điển Nhật – Việt, Trung – Việt | MINAMI',
+              const MinamiHomeShell(initialIndex: 2),
+            );
+          case '/ca-nhan':
+            return route(
+              'Cá nhân | Nhật Ngữ MINAMI',
+              const MinamiHomeShell(initialIndex: 4),
             );
           case '/social':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => const JapaneseSocialHub(),
+            return route(
+              'Cộng đồng MINAMI | Tìm bạn học tại Nhật',
+              const JapaneseSocialHub(),
             );
           case '/profile':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => const MinamiProfilePage(),
-            );
-          case '/bjt':
-          case '/luyen-thi-bjt':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => const BjtScreen(),
+            return route(
+              'Hồ sơ học viên | Nhật Ngữ MINAMI',
+              const MinamiProfilePage(),
             );
           case '/dokkai':
             final level = (query['level'] ?? 'N3').toUpperCase();
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => DokkaiScreen(level: level),
+            return route(
+              'Đọc hiểu JLPT {level} | Nhật Ngữ MINAMI',
+              DokkaiScreen(level: level),
+              titleValues: {'level': level},
             );
           case '/3d-studio':
           case '/studio-3d':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => const Minami3DStudioScreen(),
+            return route(
+              'MINAMI 3D Studio | Nhật Ngữ MINAMI',
+              const Minami3DStudioScreen(),
             );
           case '/register':
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => DictionaryHomeScreen(
+            return route(
+              'Đăng ký | Nhật Ngữ MINAMI',
+              DictionaryHomeScreen(
                 enableSocialAutoInit: enableSocialAutoInit,
                 openAuthOnStart: true,
               ),
             );
-          case '/dictionary':
-            if (q.isNotEmpty) {
-              return MaterialPageRoute(
-                settings: settings,
-                builder: (_) => MinamiDictionaryScreen(
-                  entries: const [],
-                  initialQuery: q,
-                ),
-              );
-            }
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => DictionaryHomeScreen(
-                enableSocialAutoInit: enableSocialAutoInit,
-              ),
-            );
           case '/':
-          default:
+          case '/trang-chu':
             if (q.isNotEmpty) {
-              return MaterialPageRoute(
-                settings: settings,
-                builder: (_) => MinamiDictionaryScreen(
-                  entries: const [],
-                  initialQuery: q,
-                ),
+              return route(
+                'Từ điển Nhật – Việt | Tra JLPT N5–N1 – MINAMI',
+                MinamiDictionaryScreen(entries: const [], initialQuery: q),
               );
             }
+            // Legacy /?tab=<index> links keep opening the same section.
             final requestedTab = int.tryParse(query['tab'] ?? '') ?? 0;
             final initialTab = requestedTab.clamp(0, 4);
-            return MaterialPageRoute(
-              settings: settings,
-              builder: (_) => MinamiHomeShell(initialIndex: initialTab),
+            return route(
+              'Học tiếng Nhật cho người Việt tại Nhật | Từ điển JLPT, BJT, HSK – MINAMI',
+              MinamiHomeShell(initialIndex: initialTab),
+            );
+          default:
+            return route(
+              'Không tìm thấy trang | Nhật Ngữ MINAMI',
+              MinamiNotFoundScreen(path: path),
             );
         }
       },
       onUnknownRoute: (settings) => MaterialPageRoute(
         settings: settings,
-        builder: (_) => const MinamiHomeShell(),
+        builder: (_) => minamiTitledPage(
+          'Không tìm thấy trang | Nhật Ngữ MINAMI',
+          MinamiNotFoundScreen(path: settings.name ?? ''),
+        ),
       ),
       ),
     );
@@ -495,9 +626,9 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
 
       if (!SupabaseSocialService.instance.isLoggedIn) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'Bạn có thể đăng nhập để truy cập đầy đủ cộng đồng MINAMI.',
+              minamiTr('Bạn có thể đăng nhập để truy cập đầy đủ cộng đồng MINAMI.'),
             ),
           ),
         );
@@ -544,8 +675,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     if (_googleLoginLoading || _facebookLoginLoading) return;
     if (isFacebook && !minamiFacebookLoginEnabled) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(minamiFacebookLoginComingSoonMessage),
+        SnackBar(
+          content: Text(minamiTr(minamiFacebookLoginComingSoonMessage)),
           duration: Duration(seconds: 6),
         ),
       );
@@ -750,7 +881,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           MaterialPageRoute(
             builder: (_) => Scaffold(
               appBar: AppBar(
-                title: const Text('Đọc Song Ngữ Kanji & Từ vựng'),
+                title: Text(minamiTr('Đọc Song Ngữ Kanji & Từ vựng')),
                 backgroundColor: Colors.redAccent,
                 foregroundColor: Colors.white,
               ),
@@ -833,8 +964,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           playback.isSpeaking && playback.activeKey == key;
                       return IconButton.filledTonal(
                         tooltip: isActive
-                            ? 'Dừng đọc'
-                            : 'Đọc song ngữ (Nhật + Việt)',
+                            ? minamiTr('Dừng đọc')
+                            : minamiTr('Đọc song ngữ (Nhật + Việt)'),
                         icon: Icon(
                           isActive ? Icons.stop : Icons.record_voice_over,
                           color: Colors.redAccent,
@@ -873,7 +1004,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               const SizedBox(height: 16),
               if (hiraganaText.isNotEmpty) ...[
                 Text(
-                  "Âm đọc: $hiraganaText",
+                  minamiTrf('Âm đọc: {reading}', {'reading': hiraganaText}),
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
@@ -883,7 +1014,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                 const SizedBox(height: 8),
               ],
               Text(
-                "Hán Việt & Nghĩa: $meaningText",
+                minamiTrf('Hán Việt & Nghĩa: {meaning}', {'meaning': meaningText}),
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
@@ -899,8 +1030,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               ),
               if (exampleText.isNotEmpty) ...[
                 const Divider(height: 24),
-                const Text(
-                  "Từ ghép / Ví dụ:",
+                Text(
+                  minamiTr('Từ ghép / Ví dụ:'),
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -1141,7 +1272,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                     if (hiraganaText.isNotEmpty) ...[
                       const SizedBox(height: 6),
                       Text(
-                        "Âm đọc: $hiraganaText",
+                        minamiTrf('Âm đọc: {reading}', {'reading': hiraganaText}),
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -1152,7 +1283,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                     if (exampleText.isNotEmpty) ...[
                       const SizedBox(height: 6),
                       Text(
-                        "Ví dụ: $exampleText",
+                        minamiTrf('Ví dụ: {example}', {'example': exampleText}),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -1191,7 +1322,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                 size: 15,
                               ),
                               label: Text(
-                                isBi ? 'Dừng' : 'Song ngữ',
+                                isBi ? minamiTr('Dừng') : minamiTr('Song ngữ'),
                                 style: const TextStyle(fontSize: 12),
                               ),
                             ),
@@ -1207,8 +1338,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                 isJa ? Icons.stop : Icons.volume_up,
                                 size: 15,
                               ),
-                              label: const Text(
-                                'Nhật (JP)',
+                              label: Text(
+                                minamiTr('Nhật (JP)'),
                                 style: TextStyle(fontSize: 12),
                               ),
                             ),
@@ -1224,8 +1355,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                 isVi ? Icons.stop : Icons.subtitles,
                                 size: 15,
                               ),
-                              label: const Text(
-                                'Việt (VI)',
+                              label: Text(
+                                minamiTr('Việt (VI)'),
                                 style: TextStyle(fontSize: 12),
                               ),
                             ),
@@ -1298,7 +1429,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                     border: Border.all(color: badgeColor),
                   ),
                   child: Text(
-                    badge['label'],
+                    minamiTr('${badge['label']}'),
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -1346,7 +1477,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                         color: const Color(0xFF963D43),
                         size: 28,
                       ),
-                      tooltip: isJa ? 'Dừng đọc' : 'Nghe phát âm tiếng Nhật',
+                      tooltip: isJa ? minamiTr('Dừng đọc') : minamiTr('Nghe phát âm tiếng Nhật'),
                       onPressed: () => TtsReader.speakJapanese(
                         jaSpeech,
                         keyId: jaKey,
@@ -1372,7 +1503,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               )
             else ...[
               Text(
-                "Nghĩa: $meaningText",
+                minamiTrf('Nghĩa: {meaning}', {'meaning': meaningText}),
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
@@ -1408,7 +1539,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           size: 16,
                         ),
                         label: Text(
-                          isBi ? 'Dừng song ngữ' : 'Đọc song ngữ (JP + VI)',
+                          isBi ? minamiTr('Dừng song ngữ') : minamiTr('Đọc song ngữ (JP + VI)'),
                           style: const TextStyle(fontSize: 12),
                         ),
                       ),
@@ -1424,8 +1555,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           isJa ? Icons.stop : Icons.volume_up,
                           size: 16,
                         ),
-                        label: const Text(
-                          'Nhật (JP)',
+                        label: Text(
+                          minamiTr('Nhật (JP)'),
                           style: TextStyle(fontSize: 12),
                         ),
                       ),
@@ -1441,8 +1572,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           isVi ? Icons.stop : Icons.subtitles,
                           size: 16,
                         ),
-                        label: const Text(
-                          'Việt (VI)',
+                        label: Text(
+                          minamiTr('Việt (VI)'),
                           style: TextStyle(fontSize: 12),
                         ),
                       ),
@@ -1453,7 +1584,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               if (exampleText.isNotEmpty) ...[
                 const Divider(),
                 Text(
-                  "Ví dụ: $exampleText",
+                  minamiTrf('Ví dụ: {example}', {'example': exampleText}),
                   style: TextStyle(fontSize: 13, color: Colors.grey[700]),
                 ),
               ],
@@ -1466,20 +1597,22 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuild immediately on language switch
     final totalKanjiInLevel = _countByTypeInCurrentLevel('kanji');
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Tiếng Nhật JLPT ($_selectedLevel)",
+          minamiTrf('Tiếng Nhật JLPT ({level})', {'level': minamiTr(_selectedLevel)}),
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: const Color(0xFF963D43),
         foregroundColor: Colors.white,
         actions: [
+          const MinamiLanguageSwitcher(),
           if (_currentUser == null)
             IconButton(
-              tooltip: minamiFacebookLoginEnabled ? 'Đăng nhập Facebook' : minamiFacebookLoginComingSoonLabel,
+              tooltip: minamiFacebookLoginEnabled ? minamiTr('Đăng nhập Facebook') : minamiTr(minamiFacebookLoginComingSoonLabel),
               onPressed: (_googleLoginLoading || _facebookLoginLoading)
                   ? null
                   : _continueWithFacebook,
@@ -1494,12 +1627,12 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               ),
               icon: const Icon(Icons.g_mobiledata, size: 27),
               label: Text(
-                _googleLoginLoading ? 'Đang vào...' : 'Google',
+                _googleLoginLoading ? minamiTr('Đang vào...') : 'Google',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
           PopupMenuButton<String>(
-            tooltip: 'Tùy chọn MINAMI',
+            tooltip: minamiTr('Tùy chọn MINAMI'),
             icon: Icon(_currentUser == null ? Icons.account_circle_outlined : Icons.account_circle),
             onSelected: (value) async {
               final messenger = ScaffoldMessenger.of(context);
@@ -1521,7 +1654,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                 } catch (e) {
                   if (mounted) {
                     messenger.showSnackBar(
-                      SnackBar(content: Text('Đăng xuất chưa thành công: $e')),
+                      SnackBar(content: Text(minamiTrf('Đăng xuất chưa thành công: {error}', {'error': e}))),
                     );
                   }
                 }
@@ -1529,21 +1662,21 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
               }
             },
             itemBuilder: (context) => [
-              const PopupMenuItem<String>(
+              PopupMenuItem<String>(
                 value: 'chinese-lessons',
-                child: Text('Bài học tiếng Trung'),
+                child: Text(minamiTr('Bài học tiếng Trung')),
               ),
               PopupMenuItem<String>(
                 value: _currentUser == null ? 'auth' : 'profile',
-                child: Text(_currentUser == null ? 'Đăng nhập / Tạo tài khoản' : 'Trang cá nhân: ${_currentUser!.name}'),
+                child: Text(_currentUser == null ? minamiTr('Đăng nhập / Tạo tài khoản') : minamiTrf('Trang cá nhân: {name}', {'name': _currentUser!.name})),
               ),
               if (_currentUser != null)
-                const PopupMenuItem<String>(value: 'logout', child: Text('Đăng xuất')),
+                PopupMenuItem<String>(value: 'logout', child: Text(minamiTr('Đăng xuất'))),
             ],
           ),
           IconButton(
             icon: const Icon(Icons.view_in_ar_rounded),
-            tooltip: 'MINAMI 3D STUDIO – Sắp ra mắt',
+            tooltip: minamiTr('MINAMI 3D STUDIO – Sắp ra mắt'),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(
@@ -1554,7 +1687,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.forum),
-            tooltip: 'Mạng xã hội học tiếng Nhật',
+            tooltip: minamiTr('Mạng xã hội học tiếng Nhật'),
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const JapaneseSocialHub()),
@@ -1563,7 +1696,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.menu_book_rounded),
-            tooltip: 'Từ điển MINAMI tổng hợp',
+            tooltip: minamiTr('Từ điển MINAMI tổng hợp'),
             onPressed: () {
               TtsReader.stop();
               Navigator.of(context).push(
@@ -1575,7 +1708,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.language_rounded),
-            tooltip: 'Từ điển tiếng Trung – Việt',
+            tooltip: minamiTr('Từ điển tiếng Trung – Việt'),
             onPressed: () {
               TtsReader.stop();
               Navigator.of(context).push(
@@ -1587,7 +1720,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.interpreter_mode_rounded),
-            tooltip: 'Máy phiên dịch 2 chiều (Việt ⇄ Nhật / Trung)',
+            tooltip: minamiTr('Máy phiên dịch 2 chiều (Việt ⇄ Nhật / Trung)'),
             onPressed: () {
               TtsReader.stop();
               Navigator.of(context).push(
@@ -1599,15 +1732,15 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.translate),
-            tooltip: 'Đọc song ngữ Kanji & Từ vựng (N5 - N1)',
+            tooltip: minamiTr('Đọc song ngữ Kanji & Từ vựng (N5 - N1)'),
             onPressed: _openBilingualDictionaryScreen,
           ),
           if (_selectedType == 'kanji')
             IconButton(
               icon: Icon(_isKanjiGridMode ? Icons.view_list : Icons.grid_view),
               tooltip: _isKanjiGridMode
-                  ? 'Chuyển sang dạng Danh sách'
-                  : 'Chuyển sang dạng Lưới 400 chữ',
+                  ? minamiTr('Chuyển sang dạng Danh sách')
+                  : minamiTr('Chuyển sang dạng Lưới 400 chữ'),
               onPressed: () {
                 TtsReader.stop();
                 setState(() {
@@ -1652,8 +1785,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'Tra từ điển MINAMI',
+                              Text(
+                                minamiTr('Tra từ điển MINAMI'),
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -1678,13 +1811,13 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                 },
                                 decoration: InputDecoration(
                                   hintText:
-                                      'Nhập từ tiếng Nhật, Hán tự, Pinyin hoặc nghĩa tiếng Việt…',
+                                      minamiTr('Nhập từ tiếng Nhật, Hán tự, Pinyin hoặc nghĩa tiếng Việt…'),
                                   prefixIcon: const Icon(
                                     Icons.search,
                                     color: Color(0xFF963D43),
                                   ),
                                   suffixIcon: IconButton(
-                                    tooltip: 'Xóa',
+                                    tooltip: minamiTr('Xóa'),
                                     icon: const Icon(Icons.close),
                                     onPressed: _quickDictionaryController.clear,
                                   ),
@@ -1708,7 +1841,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                     foregroundColor: Colors.white,
                                   ),
                                   icon: const Icon(Icons.menu_book_rounded),
-                                  label: const Text('Nhật – Việt'),
+                                  label: Text(minamiTr('Nhật – Việt')),
                                   onPressed: () {
                                     TtsReader.stop();
                                     final query =
@@ -1729,7 +1862,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                     foregroundColor: Colors.white,
                                   ),
                                   icon: const Icon(Icons.language_rounded),
-                                  label: const Text('Trung – Việt'),
+                                  label: Text(minamiTr('Trung – Việt')),
                                   onPressed: () {
                                     TtsReader.stop();
                                     final query =
@@ -1750,7 +1883,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                     foregroundColor: Colors.white,
                                   ),
                                   icon: const Icon(Icons.mic_rounded),
-                                  label: const Text('Phiên dịch 2 chiều'),
+                                  label: Text(minamiTr('Phiên dịch 2 chiều')),
                                   onPressed: () {
                                     TtsReader.stop();
                                     Navigator.of(context).push(
@@ -1794,7 +1927,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: const [
                                           Text(
-                                            'Chào mừng bạn đến MINAMI!',
+                                            minamiTr('Chào mừng bạn đến MINAMI!'),
                                             style: TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.bold,
@@ -1803,7 +1936,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                           ),
                                           SizedBox(height: 4),
                                           Text(
-                                            'Đăng nhập Google là dùng được ngay, không cần tạo tài khoản (Facebook sắp mở) để lưu tiến độ, kết nối bạn học và tìm người học tiếng Nhật quanh bạn.',
+                                            minamiTr('Đăng nhập Google là dùng được ngay, không cần tạo tài khoản (Facebook sắp mở) để lưu tiến độ, kết nối bạn học và tìm người học tiếng Nhật quanh bạn.'),
                                             style: TextStyle(
                                               fontSize: 13,
                                               height: 1.4,
@@ -1830,7 +1963,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                     ),
                                     onPressed: (_googleLoginLoading || _facebookLoginLoading) ? null : _continueWithGoogle,
                                     icon: const Icon(Icons.g_mobiledata, size: 30),
-                                    label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Đăng nhập Google — không cần tạo tài khoản', maxLines: 1, softWrap: false),
+                                    label: Text(_googleLoginLoading ? minamiTr('Đang kết nối Google...') : minamiTr('Đăng nhập Google — không cần tạo tài khoản'), maxLines: 1, softWrap: false),
                                   ),
                                 ),
                                 const SizedBox(height: 10),
@@ -1841,8 +1974,8 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                       : _continueWithFacebook,
                                 ),
                                 const SizedBox(height: 6),
-                                const Text(
-                                  'Đăng nhập Facebook sắp mở. Hiện tại bấm Đăng nhập Google ngay tại đây, kể cả khi mở từ Facebook. Từ điển vẫn miễn phí kể cả khi chưa đăng nhập.',
+                                Text(
+                                  minamiTr('Đăng nhập Facebook sắp mở. Hiện tại bấm Đăng nhập Google ngay tại đây, kể cả khi mở từ Facebook. Từ điển vẫn miễn phí kể cả khi chưa đăng nhập.'),
                                   style: TextStyle(fontSize: 12, color: Color(0xFF80696A)),
                                 ),
                               ],
@@ -1891,7 +2024,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                                 children: [
                                                   Text('MINAMI 3D STUDIO', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                                                   SizedBox(height: 4),
-                                                  Text('Biến ảnh kỷ niệm thành mô hình 3D • Sắp ra mắt', style: TextStyle(color: Colors.white, fontSize: 12.5, height: 1.35)),
+                                                  Text(minamiTr('Biến ảnh kỷ niệm thành mô hình 3D • Sắp ra mắt'), style: TextStyle(color: Colors.white, fontSize: 12.5, height: 1.35)),
                                                 ],
                                               ),
                                             ),
@@ -1934,9 +2067,9 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                             child: Column(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
-                                                Text('CUỘC SỐNG NHẬT BẢN', style: TextStyle(color: Color(0xFF7C2D12), fontWeight: FontWeight.bold, fontSize: 16)),
+                                                Text(minamiTr('CUỘC SỐNG NHẬT BẢN'), style: TextStyle(color: Color(0xFF7C2D12), fontWeight: FontWeight.bold, fontSize: 16)),
                                                 SizedBox(height: 4),
-                                                Text('SIM, nhà ở, giao thông, bằng lái và kinh nghiệm thực tế', style: TextStyle(color: Color(0xFF7C2D12), fontSize: 12.5, height: 1.35)),
+                                                Text(minamiTr('SIM, nhà ở, giao thông, bằng lái và kinh nghiệm thực tế'), style: TextStyle(color: Color(0xFF7C2D12), fontSize: 12.5, height: 1.35)),
                                               ],
                                             ),
                                           ),
@@ -1979,9 +2112,9 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                               child: Column(
                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                 children: [
-                                                  Text('HỌC TIẾNG TRUNG · HSK 1–6', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                                                  Text(minamiTr('HỌC TIẾNG TRUNG · HSK 1–6'), style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                                                   SizedBox(height: 4),
-                                                  Text('Lộ trình theo cấp độ, từ vựng, Pinyin, ngữ pháp, hội thoại và luyện tập', style: TextStyle(color: Colors.white, fontSize: 12.5, height: 1.35)),
+                                                  Text(minamiTr('Lộ trình theo cấp độ, từ vựng, Pinyin, ngữ pháp, hội thoại và luyện tập'), style: TextStyle(color: Colors.white, fontSize: 12.5, height: 1.35)),
                                                 ],
                                               ),
                                             ),
@@ -2035,7 +2168,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                                     CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    'MÁY PHIÊN DỊCH 2 CHIỀU',
+                                                    minamiTr('MÁY PHIÊN DỊCH 2 CHIỀU'),
                                                     style: TextStyle(
                                                       color: Colors.white,
                                                       fontWeight:
@@ -2045,7 +2178,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                                   ),
                                                   SizedBox(height: 4),
                                                   Text(
-                                                    'Hội thoại Việt ⇄ Nhật & Việt ⇄ Trung bằng giọng nói hoặc văn bản',
+                                                    minamiTr('Hội thoại Việt ⇄ Nhật & Việt ⇄ Trung bằng giọng nói hoặc văn bản'),
                                                     style: TextStyle(
                                                       color: Colors.white,
                                                       fontSize: 12.5,
@@ -2108,7 +2241,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                                     CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                    'LUYỆN THI BJT',
+                                                    minamiTr('LUYỆN THI BJT'),
                                                     style: TextStyle(
                                                       color: Colors.white,
                                                       fontWeight:
@@ -2118,7 +2251,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                                   ),
                                                   SizedBox(height: 4),
                                                   Text(
-                                                    'Tiếng Nhật thương mại trích nguồn rõ & gắn nhãn mục chưa đối chiếu',
+                                                    minamiTr('Tiếng Nhật thương mại trích nguồn rõ & gắn nhãn mục chưa đối chiếu'),
                                                     style: TextStyle(
                                                       color: Colors.white,
                                                       fontSize: 12.5,
@@ -2163,7 +2296,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                         },
                         decoration: InputDecoration(
                           hintText:
-                              'Tìm Kanji, âm Hán Việt, số thứ tự (1-400)...',
+                              minamiTr('Tìm Kanji, âm Hán Việt, số thứ tự (1-400)...'),
                           filled: true,
                           fillColor: Colors.white,
                           prefixIcon: const Icon(
@@ -2209,7 +2342,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                             final level = _levels[index];
                             final isSelected = _selectedLevel == level;
                             return ChoiceChip(
-                              label: Text(level),
+                              label: Text(minamiTr(level)),
                               selected: isSelected,
                               selectedColor: const Color(0xFF963D43),
                               labelStyle: TextStyle(
@@ -2249,7 +2382,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                             final isSelected = _selectedType == value;
 
                             return FilterChip(
-                              label: Text("${cat['label']} ($count)"),
+                              label: Text('${minamiTr(cat['label']!)} ($count)'),
                               selected: isSelected,
                               selectedColor:
                                   const Color(0xFF963D43).withValues(alpha: 0.12),
@@ -2273,7 +2406,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                     );
                                   } else {
                                     ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(content: Text('Bài luyện đọc hiểu hiện có cho N1, N2 và N3.')),
+                                      SnackBar(content: Text(minamiTr('Bài luyện đọc hiểu hiện có cho N1, N2 và N3.'))),
                                     );
                                   }
                                   return;
@@ -2337,7 +2470,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                           hasScrollBody: false,
                           child: Center(
                             child: Text(
-                              "Chưa có dữ liệu cho mục này ở cấp $_selectedLevel",
+                              minamiTrf('Chưa có dữ liệu cho mục này ở cấp {level}', {'level': minamiTr(_selectedLevel)}),
                               style: const TextStyle(fontSize: 16),
                             ),
                           ),

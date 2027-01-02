@@ -50,6 +50,14 @@ class JapaneseSearchRanker {
         .replaceAll(_multiSpace, ' ');
   }
 
+  /// Convert katakana to hiragana so アリガトウ matches ありがとう exactly.
+  /// The prolonged-sound mark ー is preserved (it is shared by both scripts).
+  static String katakanaToHiragana(String input) {
+    return String.fromCharCodes(input.runes.map(
+      (r) => r >= 0x30A1 && r <= 0x30F6 ? r - 0x60 : r,
+    ));
+  }
+
   static String normalizeRomaji(String input) {
     var value = input.toLowerCase().trim();
     _macrons.forEach((k, v) => value = value.replaceAll(k, v));
@@ -75,8 +83,7 @@ class JapaneseSearchRanker {
       'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ゔ':'vu',
     };
     // Convert katakana to hiragana while preserving prolonged-sound marks.
-    kana = String.fromCharCodes(kana.runes.map((r) =>
-        r >= 0x30A1 && r <= 0x30F6 ? r - 0x60 : r));
+    kana = katakanaToHiragana(kana);
     final out = StringBuffer();
     for (var i = 0; i < kana.length;) {
       if (i + 1 < kana.length && pairs.containsKey(kana.substring(i, i + 2))) {
@@ -113,8 +120,11 @@ class JapaneseSearchRanker {
     final meaning = (entry['meaningVi'] ?? entry['meaning'] ?? '').trim();
     final example = (entry['example'] ?? '').trim();
     copy['kanjiNorm'] = (entry['kanji'] ?? '').trim().toLowerCase();
-    copy['kanaNorm'] = kana.toLowerCase();
-    copy['kanaPlainNorm'] = kana.toLowerCase().replaceAll(' ', '');
+    copy['kanjiKanaNorm'] =
+        katakanaToHiragana(copy['kanjiNorm']!).replaceAll(' ', '');
+    copy['kanaNorm'] = katakanaToHiragana(kana.toLowerCase());
+    copy['kanaPlainNorm'] =
+        katakanaToHiragana(kana.toLowerCase()).replaceAll(' ', '');
     copy['romajiNorm'] = romaji;
     copy['moraCount'] = kana.runes.length.toString();
     copy['tokenLen'] = romaji.length.toString();
@@ -134,7 +144,7 @@ class JapaneseSearchRanker {
     return PreparedJapaneseQuery(
       raw: rawQuery,
       query: query,
-      kana: query.replaceAll(' ', ''),
+      kana: katakanaToHiragana(query.replaceAll(' ', '')),
       romaji: normalizeRomaji(query),
       plain: normalizeVietnamese(query),
     );
@@ -150,7 +160,10 @@ class JapaneseSearchRanker {
     final query = prepared.query;
     if (query.isEmpty) return 0;
     final kanji = entry['kanjiNorm'] ?? (entry['kanji'] ?? '').trim().toLowerCase();
-    final kana = entry['kanaNorm'] ?? (entry['hiragana'] ?? '').trim().toLowerCase();
+    final kanjiKana = entry['kanjiKanaNorm'] ??
+        katakanaToHiragana(kanji).replaceAll(' ', '');
+    final kana = entry['kanaNorm'] ??
+        katakanaToHiragana((entry['hiragana'] ?? '').trim().toLowerCase());
     final kanaPlain = entry['kanaPlainNorm'] ?? kana.replaceAll(' ', '');
     final romaji = entry['romajiNorm'] ?? kanaToRomaji(kana);
     final meaning = entry['meaningLower'] ??
@@ -160,13 +173,34 @@ class JapaneseSearchRanker {
     final examplePlain = entry['examplePlain'] ??
         (example.isEmpty ? '' : normalizeVietnamese(example));
 
-    if (query == kanji || query == kana || prepared.kana == kanaPlain) return 1000;
+    if (query == kanji ||
+        query == kana ||
+        prepared.kana == kanaPlain ||
+        (prepared.kana.isNotEmpty && prepared.kana == kanjiKana)) {
+      return 1000;
+    }
     if (prepared.romaji.isNotEmpty && prepared.romaji == romaji) return 900;
-    if (kanji.startsWith(query) || kana.startsWith(query)) return 700;
+    if (kanji.startsWith(query) ||
+        kana.startsWith(query) ||
+        (prepared.kana.isNotEmpty &&
+            (kanaPlain.startsWith(prepared.kana) ||
+                kanjiKana.startsWith(prepared.kana)))) {
+      return 700;
+    }
     if (prepared.romaji.length >= 2 && romaji.startsWith(prepared.romaji)) return 650;
+    // An exact Vietnamese meaning ("cảm ơn") must outrank longer meanings
+    // that merely contain the query ("cảm ơn (lịch sự)").
+    if (meaning == query) return 580;
+    if (prepared.plain.isNotEmpty && meaningPlain == prepared.plain) return 540;
     if (meaning.contains(query)) return 520;
     if (prepared.plain.isNotEmpty && meaningPlain.contains(prepared.plain)) return 460;
-    if (kanji.contains(query) || kana.contains(query)) return 400;
+    if (kanji.contains(query) ||
+        kana.contains(query) ||
+        (prepared.kana.isNotEmpty &&
+            (kanaPlain.contains(prepared.kana) ||
+                kanjiKana.contains(prepared.kana)))) {
+      return 400;
+    }
     if (prepared.romaji.length >= 2 && romaji.contains(prepared.romaji)) return 350;
     if (example.contains(query)) return 180;
     if (prepared.plain.isNotEmpty && examplePlain.contains(prepared.plain)) return 120;
@@ -179,6 +213,39 @@ class JapaneseSearchRanker {
     return level;
   }
 
+  /// Vocabulary cards before grammar/reading cards at equal relevance, so a
+  /// reading passage that merely mentions the query never sits above the
+  /// word itself. Nothing is removed; this only orders equal scores.
+  static int typeTieBreak(Map<String, String> entry) {
+    switch ((entry['type'] ?? '').toLowerCase()) {
+      case 'vocab':
+        return 3;
+      case 'kanji':
+        return 2;
+      case 'grammar':
+        return 1;
+      default:
+        return 0;
+    }
+  }
+
+  /// Shared ordering for every search surface: relevance, then card type,
+  /// then easier JLPT level, then the shorter reading.
+  static int compareRanked(
+    Map<String, String> a,
+    int scoreA,
+    Map<String, String> b,
+    int scoreB,
+  ) {
+    final byScore = scoreB.compareTo(scoreA);
+    if (byScore != 0) return byScore;
+    final byType = typeTieBreak(b).compareTo(typeTieBreak(a));
+    if (byType != 0) return byType;
+    final byLevel = jlptTieBreak(b).compareTo(jlptTieBreak(a));
+    if (byLevel != 0) return byLevel;
+    return (a['hiragana'] ?? '').length.compareTo((b['hiragana'] ?? '').length);
+  }
+
   static List<Map<String, String>> rank(
     Iterable<Map<String, String>> entries,
     String query,
@@ -188,11 +255,9 @@ class JapaneseSearchRanker {
         .map((entry) => (entry: entry, score: scorePrepared(entry, prepared)))
         .where((item) => item.score > 0)
         .toList();
-    ranked.sort((a, b) {
-      final byScore = b.score.compareTo(a.score);
-      if (byScore != 0) return byScore;
-      return jlptTieBreak(b.entry).compareTo(jlptTieBreak(a.entry));
-    });
+    ranked.sort(
+      (a, b) => compareRanked(a.entry, a.score, b.entry, b.score),
+    );
     return ranked.map((item) => item.entry).toList();
   }
 }

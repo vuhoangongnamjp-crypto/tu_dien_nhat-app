@@ -71,7 +71,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Unknown route falls back cleanly to DictionaryHomeScreen',
+  testWidgets('Unknown route shows the friendly not-found page',
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const JapaneseDictionaryApp(enableSocialAutoInit: false),
@@ -80,7 +80,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
 
-    expect(find.byType(DictionaryHomeScreen), findsOneWidget);
+    expect(find.byType(MinamiNotFoundScreen), findsOneWidget);
+    expect(find.text('Không tìm thấy trang'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }

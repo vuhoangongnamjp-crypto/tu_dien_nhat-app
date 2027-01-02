@@ -297,10 +297,17 @@ String mimeTypeFor3DImage(String fileName) {
   }
 }
 
+/// Customer order code, e.g. MINAMI-3D-K7QX4M9P. Eight unambiguous
+/// characters (no 0/O/1/I/L) keep codes practically unique across
+/// customers; the backend still accepts legacy 4-digit codes.
 String generateMinami3DOrderCode([Random? random]) {
   final rng = random ?? Random.secure();
-  final digits = rng.nextInt(9000) + 1000;
-  return 'MINAMI-3D-$digits';
+  const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  final suffix = List.generate(
+    8,
+    (_) => alphabet[rng.nextInt(alphabet.length)],
+  ).join();
+  return 'MINAMI-3D-$suffix';
 }
 
 Uri validateSafeHttpUri(String value) {

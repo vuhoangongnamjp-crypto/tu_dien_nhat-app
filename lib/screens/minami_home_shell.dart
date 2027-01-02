@@ -160,8 +160,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     if (_googleLoginLoading || _facebookLoginLoading) return;
     if (isFacebook && !minamiFacebookLoginEnabled) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(minamiFacebookLoginComingSoonMessage),
+        SnackBar(
+          content: Text(minamiTr(minamiFacebookLoginComingSoonMessage)),
           duration: Duration(seconds: 6),
         ),
       );
@@ -436,9 +436,6 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                   icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
                   label: Text(
                     _googleLoginLoading ? minamiUiCopy(locale, 'Đang nối Google...') : minamiUiCopy(locale, 'Đăng nhập Google — không cần tạo tài khoản'),
-                    maxLines: 1,
-                    softWrap: false,
-                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
                   ),
                 ),
@@ -535,8 +532,6 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                     icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
                     label: Text(
                       _googleLoginLoading ? minamiUiCopy(locale, 'Đang nối Google...') : (_socialInitializationComplete ? minamiUiCopy(locale, 'Đăng nhập Google — không cần tạo tài khoản') : minamiUiCopy(locale, 'Đang chuẩn bị đăng nhập...')),
-                      maxLines: 1,
-                      softWrap: false,
                       style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
                     ),
                   ),
@@ -718,7 +713,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
       const SizedBox(height: 6),
       Text(minamiUiCopy(locale, 'Chọn mục tiêu phù hợp. MINAMI sẽ tiếp tục mở rộng bài học và theo dõi tiến bộ theo kỹ năng.')),
       const SizedBox(height: 18),
-      _featureCard(icon: Icons.flag_rounded, title: 'JLPT N5–N1', subtitle: 'Từ vựng, Kanji, ngữ pháp và đọc hiểu theo cấp độ', color: const Color(0xFF963D43), onTap: _openDictionary),
+      _featureCard(icon: Icons.flag_rounded, title: 'JLPT N5–N1', subtitle: minamiUiCopy(locale, 'Từ vựng, Kanji, ngữ pháp và đọc hiểu theo cấp độ'), color: const Color(0xFF963D43), onTap: _openDictionary),
       const SizedBox(height: 8),
       Wrap(
         spacing: 8,
@@ -731,12 +726,12 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
       _featureCard(icon: Icons.business_center_rounded, title: minamiUiCopy(locale, 'BJT – tiếng Nhật thương mại'), subtitle: minamiUiCopy(locale, '12 bài học thực tế: kính ngữ, email, họp, khách hàng và đàm phán'), color: const Color(0xFF3D5368), onTap: () => _open(const MinamiBjtLessonsScreen())),
       _featureCard(icon: Icons.sports_esports_rounded, title: minamiUiCopy(locale, 'Phố Kagoshima nhập vai'), subtitle: minamiUiCopy(locale, 'Game hội thoại: combini, ramen, ga tàu, shiyakusho — bật mic nói tiếng Nhật'), color: const Color(0xFF1E7A5A), onTap: () => _open(const MinamiKagoshimaRoleplayScreen())),
       _featureCard(icon: Icons.chat_rounded, title: minamiUiCopy(locale, 'Giao tiếp tiếng Nhật'), subtitle: minamiUiCopy(locale, 'Luyện tình huống thực tế tại Nhật'), color: const Color(0xFFB56B35), onTap: () => _open(const MinamiVoiceTranslateScreen())),
-      _featureCard(icon: Icons.school_rounded, title: minamiUiCopy(locale, 'HSK 1–6'), subtitle: minamiUiCopy(locale, 'Lộ trình tiếng Trung theo cấp độ'), color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseLessonsScreen())),
+      _featureCard(icon: Icons.school_rounded, title: minamiUiCopy(locale, 'HSK 1–9'), subtitle: minamiUiCopy(locale, 'Lộ trình tiếng Trung theo cấp độ'), color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseLessonsScreen())),
       const SizedBox(height: 8),
       Wrap(
         spacing: 8,
         runSpacing: 8,
-        children: List.generate(6, (index) {
+        children: List.generate(9, (index) {
           final level = index + 1;
           return ActionChip(
             label: Text('HSK $level'),
@@ -794,8 +789,6 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
             icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
             label: Text(
               _googleLoginLoading ? minamiUiCopy(locale, 'Đang nối Google...') : minamiUiCopy(locale, 'Đăng nhập Google — không cần tạo tài khoản'),
-              maxLines: 1,
-              softWrap: false,
               style: const TextStyle(fontWeight: FontWeight.w800),
             ),
           ),

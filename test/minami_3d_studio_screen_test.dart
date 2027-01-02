@@ -156,6 +156,7 @@ void main() {
     final primaryBytes = Uint8List.fromList([1, 2, 3, 4]);
     final primaryKey = await client.directUploadImage(
       orderCode: 'MINAMI-3D-4821',
+      approvalCode: 'MINAMI-TEST-CODE',
       role: 'primary',
       fileName: 'front.jpg',
       bytes: primaryBytes,
@@ -175,9 +176,11 @@ void main() {
         notes: 'Giữ tóc sau gáy',
         contactChannel: Minami3DContactChannel.facebook,
         contactValue: 'https://facebook.com/minami.example',
+        approvalCode: 'MINAMI-TEST-CODE',
       ),
     );
     expect(created.jobId, 'job-99');
+    expect(generateBody?['approval_code'], 'MINAMI-TEST-CODE');
     expect(generateBody?['primary_storage_key'], primaryKey);
     expect(generateBody?.containsKey('secondary_storage_key'), isFalse);
     expect(generateBody?['contact_channel'], 'facebook');
@@ -218,7 +221,7 @@ void main() {
 
   test('order code format and safe URI validation', () {
     final code = generateMinami3DOrderCode();
-    expect(RegExp(r'^MINAMI-3D-\d{4}$').hasMatch(code), isTrue);
+    expect(RegExp(r'^MINAMI-3D-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$').hasMatch(code), isTrue);
     expect(canPreview3DImageInline('portrait.jpg'), isTrue);
     expect(canPreview3DImageInline('scan.TIFF'), isFalse);
     expect(() => validateSafeHttpUri('javascript:alert(1)'), throwsFormatException);

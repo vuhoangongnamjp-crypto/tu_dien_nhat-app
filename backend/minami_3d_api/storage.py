@@ -24,8 +24,10 @@ ALLOWED_CONTENT_TYPES = {
     "image/png",
     "image/webp",
 }
-ORDER_CODE_RE = re.compile(r"^MINAMI-3D-[0-9]{4}$")
-SAFE_KEY_RE = re.compile(r"^uploads/MINAMI-3D-[0-9]{4}/[A-Za-z0-9._-]+$")
+# Legacy 4-digit codes stay valid; new codes are 8 unambiguous
+# characters so customer order codes practically never collide.
+ORDER_CODE_RE = re.compile(r"^MINAMI-3D-(?:[0-9]{4}|[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8})$")
+SAFE_KEY_RE = re.compile(r"^uploads/MINAMI-3D-(?:[0-9]{4}|[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8})/[A-Za-z0-9._-]+$")
 SAFE_NAME_RE = re.compile(r"[^A-Za-z0-9._-]+")
 
 
@@ -46,7 +48,7 @@ def sanitize_filename(file_name: str) -> str:
 def validate_order_code(order_code: str) -> str:
     code = order_code.strip().upper()
     if not ORDER_CODE_RE.match(code):
-        raise ValueError("order_code must match MINAMI-3D-XXXX")
+        raise ValueError("order_code must match MINAMI-3D-XXXXXXXX")
     return code
 
 

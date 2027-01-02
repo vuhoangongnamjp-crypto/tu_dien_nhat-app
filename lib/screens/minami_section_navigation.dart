@@ -19,6 +19,21 @@ class MinamiSectionNavigation extends StatefulWidget {
   final GlobalKey<NavigatorState> navigatorKey;
   final int initialIndex;
 
+  /// Shareable, descriptive section URLs. The legacy `/?tab=<index>` form
+  /// keeps working in [initialIndexForUri] and in the route generator.
+  static const List<String> sectionRoutes = <String>[
+    // Not '/': MaterialApp.home would shadow onGenerateRoute and keep
+    // the section the app happened to start on.
+    '/trang-chu',
+    '/hoc-tap',
+    '/tu-dien',
+    '/cuoc-song',
+    '/ca-nhan',
+  ];
+
+  static String routeForIndex(int index) =>
+      sectionRoutes[index.clamp(0, sectionRoutes.length - 1)];
+
   static int initialIndexForUri(Uri uri) {
     var path = uri.path;
     while (path.length > 1 && path.endsWith('/')) {
@@ -31,8 +46,11 @@ class MinamiSectionNavigation extends StatefulWidget {
     }
 
     if (path.startsWith('/profile/')) return 4;
+    final sectionIndex = sectionRoutes.indexOf(path);
+    if (sectionIndex > 0) return sectionIndex;
     switch (path) {
       case '/dictionary':
+      case '/dictionary-home':
       case '/dictionary-ja':
       case '/dictionary-zh':
       case '/interpreter':
@@ -42,6 +60,8 @@ class MinamiSectionNavigation extends StatefulWidget {
       case '/chinese-reader':
       case '/bjt':
       case '/bjt-lessons':
+      case '/luyen-thi-bjt':
+      case '/dokkai':
       case '/3d-studio':
       case '/studio-3d':
         return 1;
@@ -94,7 +114,7 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
 
     // Replace the feature/deep-link stack with the selected home section.
     widget.navigatorKey.currentState?.pushNamedAndRemoveUntil(
-      '/?tab=$index',
+      MinamiSectionNavigation.routeForIndex(index),
       (route) => false,
     );
   }

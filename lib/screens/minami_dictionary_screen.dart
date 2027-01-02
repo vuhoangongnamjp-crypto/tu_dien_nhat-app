@@ -331,17 +331,14 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       return;
     }
 
-    // Debounce local JLPT filtering slightly to keep typing smooth on mobile.
-    _localSearchTimer = Timer(const Duration(milliseconds: 140), () {
-      if (!mounted) return;
-      _invalidateLocalCache();
-      setState(() {
-        _view = 'Tất cả';
-      });
+    // Local JLPT/common search is in-memory and single-pass: show results
+    // in the same frame as the keystroke, no debounce lag.
+    setState(() {
+      _view = 'Tất cả';
     });
 
     if (!_shouldSearchGeneral) return;
-    _generalSearchTimer = Timer(const Duration(milliseconds: 500), () async {
+    _generalSearchTimer = Timer(const Duration(milliseconds: 300), () async {
       await _maybeAutoSearchGeneral();
       // If the first download is already in progress, _loadGeneralDictionary
       // will search using the latest text when that shared request completes.
@@ -637,17 +634,31 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     if (_cachedLocalKey == cacheKey) {
       localResults = _cachedLocalResults;
     } else {
+      // Single pass: score each entry once (previously filtered with
+      // scorePrepared, then rank() scored everything a second time).
       final prepared = JapaneseSearchRanker.prepareQuery(q);
-      final filtered = _indexedEntries.where((e) {
-        final levelOK = _level == 'Tất cả' || _v(e, 'level') == _level;
-        final typeOK = _type == 'Tất cả' || _category(_v(e, 'type')) == _type;
-        final queryOK = q.isEmpty || JapaneseSearchRanker.scorePrepared(e, prepared) > 0;
-        final viewOK = _view != 'Yêu thích' || _favorites.contains(_id(e));
-        return levelOK && typeOK && queryOK && viewOK;
-      });
-      localResults = q.isEmpty
-          ? filtered.take(300).toList()
-          : JapaneseSearchRanker.rank(filtered, q).take(300).toList();
+      final scored = <({DictionaryRecord entry, int score})>[];
+      for (final e in _indexedEntries) {
+        if (_level != 'Tất cả' && _v(e, 'level') != _level) continue;
+        if (_type != 'Tất cả' && _category(_v(e, 'type')) != _type) continue;
+        if (_view == 'Yêu thích' && !_favorites.contains(_id(e))) continue;
+        if (q.isEmpty) {
+          scored.add((entry: e, score: 0));
+          if (scored.length >= 80) break;
+        } else {
+          final score = JapaneseSearchRanker.scorePrepared(e, prepared);
+          if (score > 0) scored.add((entry: e, score: score));
+        }
+      }
+      if (q.isNotEmpty) {
+        scored.sort((a, b) {
+          final byScore = b.score.compareTo(a.score);
+          if (byScore != 0) return byScore;
+          return JapaneseSearchRanker.jlptTieBreak(b.entry)
+              .compareTo(JapaneseSearchRanker.jlptTieBreak(a.entry));
+        });
+      }
+      localResults = scored.take(80).map((item) => item.entry).toList();
       _cachedLocalKey = cacheKey;
       _cachedLocalResults = localResults;
     }

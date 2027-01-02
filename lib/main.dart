@@ -160,7 +160,7 @@ Future<void> main() async {
   // Warm the bundled dictionary after first paint so tapping Tra từ is
   // instant; delayed so it never competes with opening the app on a
   // phone / Facebook webview.
-  Future<void>.delayed(const Duration(seconds: 3), () {
+  Future<void>.delayed(const Duration(milliseconds: 800), () {
     MinamiDictionaryScreen.preloadBundledEntries();
   });
 }
@@ -2143,7 +2143,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                             return;
                           }
                           _searchDebounce = Timer(
-                            const Duration(milliseconds: 180),
+                            const Duration(milliseconds: 60),
                             () {
                               if (mounted) _applyFilters();
                             },

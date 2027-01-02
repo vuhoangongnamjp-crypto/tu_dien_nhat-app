@@ -58,7 +58,7 @@ void main() {
     expect(bootstrap, isNot(contains('flutter_service_worker')));
 
     final sw = File('web/minami_sw.js').readAsStringSync();
-    expect(sw, contains("minami-assets-v8"));
+    expect(sw, contains("minami-assets-v9"));
     // CanvasKit must never be served stale next to a fresh bundle.
     expect(sw, isNot(contains(r'/\/canvaskit\//')));
     expect(sw, contains('dictionary'));

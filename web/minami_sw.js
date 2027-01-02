@@ -1,4 +1,4 @@
-// MINAMI fast-load service worker (v2027.01.02.8).
+// MINAMI fast-load service worker (v2027.01.02.9).
 // Cache-first/stale-while-revalidate ONLY for heavy, effectively immutable
 // assets (3D models, game photos, CJK font, dictionary.json, model-viewer,
 // Three.js CDN). HTML, flutter_bootstrap.js, main.dart.js and CanvasKit
@@ -11,7 +11,7 @@
 // without serviceWorkerSettings so Flutter's deprecated worker never
 // registers, unregisters and force-reloads the page (the v7 white-screen
 // / slow-dictionary regression on phones and Facebook webview).
-const CACHE = 'minami-assets-v8';
+const CACHE = 'minami-assets-v9';
 const HEAVY = [
   /\/assets\/assets\/models\//,
   /\/assets\/assets\/images\//,

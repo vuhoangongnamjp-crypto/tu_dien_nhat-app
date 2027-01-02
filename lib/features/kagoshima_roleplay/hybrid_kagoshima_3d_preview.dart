@@ -27,7 +27,7 @@ class HybridKagoshima3DPreview extends StatelessWidget {
   /// Absolute URL emitted by Flutter Web for [assetPath]. Absolute (not
   /// route-relative) plus a cache-busting query so a stale/negative CDN
   /// cache or a deep-link route can never leave the viewer blank white.
-  static const webAssetUrl = '/assets/$assetPath?v=20270102-3';
+  static const webAssetUrl = '/assets/$assetPath?v=20270102-7';
 
   static String get modelSrc => kIsWeb ? webAssetUrl : assetPath;
 
@@ -76,7 +76,7 @@ class HybridDazaifu3DPreview extends StatelessWidget {
   final Widget? playerOverlay;
 
   static const assetPath = 'assets/models/dazaifu_hybrid.gltf';
-  static const webAssetUrl = '/assets/$assetPath?v=20270102-3';
+  static const webAssetUrl = '/assets/$assetPath?v=20270102-7';
   static String get modelSrc => kIsWeb ? webAssetUrl : assetPath;
 
   /// West (university) to east (Tenmangu hall) camera travel.

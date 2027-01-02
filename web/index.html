@@ -12,8 +12,7 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MINAMI | Từ điển Nhật–Việt, học HSK, BJT và thi bằng lái xe"><meta name="twitter:description" content="Tra từ điển Nhật–Việt, học HSK, BJT và ôn thi bằng lái xe Nhật Bản bằng tiếng Việt."><meta name="twitter:image" content="https://tudien.nhatnguminami.online/icons/Icon-512.png"><meta name="twitter:image:alt" content="Logo Nhật Ngữ MINAMI">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="MINAMI">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" href="assets/assets/fonts/NotoSansCJK-MinamiSubset.ttf.b64" as="fetch" crossorigin>
-  <link rel="apple-touch-icon" href="icons/Icon-192.png"><link rel="icon" type="image/png" href="favicon.png"><link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/Icon-192.png"><link rel="icon" type="image/png" href="favicon.png"><link rel="manifest" href="manifest.json">
   <title>Học tiếng Nhật cho người Việt tại Nhật | Từ điển JLPT, BJT, HSK – MINAMI</title>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Nhật Ngữ MINAMI","url":"https://tudien.nhatnguminami.online/","logo":"https://tudien.nhatnguminami.online/icons/Icon-512.png","sameAs":["https://www.facebook.com/nhatnguminami/","https://www.instagram.com/vuhoangongnam/","https://www.tiktok.com/@vuhoangongnam"]},{"@type":"WebSite","name":"Nhật Ngữ MINAMI","url":"https://tudien.nhatnguminami.online/","inLanguage":"vi","description":"Học tiếng Nhật và tiếng Trung cho người Việt sống tại Nhật.","potentialAction":{"@type":"SearchAction","target":"https://tudien.nhatnguminami.online/dictionary-ja?q={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"WebApplication","name":"MINAMI","url":"https://tudien.nhatnguminami.online/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"vi","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}]}</script>
   <script>
@@ -125,7 +124,7 @@
         if(real)return real.mount(city,url,u,v);
         pending=[city,url,u,v];
         if(loading)return;loading=true;
-        import('/minami_game3d.js?v=20270102-5').then(function(){
+        import('/minami_game3d.js?v=20270102-7').then(function(){
           // The module replaces window.MinamiGame3D with the real runtime.
           real=window.MinamiGame3D;
           if(pending){var a=pending;pending=null;real.mount(a[0],a[1],a[2],a[3]);}
@@ -141,9 +140,11 @@
       s.src='/assets/packages/model_viewer_plus/assets/model-viewer.min.js';
       document.body.appendChild(s);
     }
+    try{if(/[?&]tab=1(&|$)/.test(location.search)){var l=document.createElement('link');l.rel='preconnect';l.href='https://cdn.jsdelivr.net';l.crossOrigin='anonymous';document.head.appendChild(l);}}catch(_){}
     window.addEventListener('flutter-first-frame',function(){
       if('requestIdleCallback' in window)requestIdleCallback(loadModelViewer,{timeout:6000});
       else setTimeout(loadModelViewer,2500);
+      try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/minami_sw.js?v=20270102-7').catch(function(){});}catch(_){}
     });
   })();
 </script>

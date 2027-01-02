@@ -35,7 +35,8 @@ void main() {
     await tester.pump();
 
     expect(find.text('Trang cá nhân'), findsOneWidget);
-    expect(find.text('Đăng nhập Facebook'), findsOneWidget);
+    expect(find.text('Đăng nhập Google'), findsWidgets);
+    expect(find.text('Đăng nhập Facebook (sắp mở)'), findsOneWidget);
     expect(find.text('Đăng xuất'), findsNothing);
     expect(tester.takeException(), isNull);
   });

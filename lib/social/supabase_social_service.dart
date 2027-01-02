@@ -128,6 +128,45 @@ class SupabaseSocialService {
   // 4. EMAIL LOGIN
   // ==========================================
 
+  /// Vietnamese, actionable messages for email auth failures so learners
+  /// in the Facebook webview never see raw English Supabase errors.
+  static String friendlyEmailAuthError(Object error) {
+    final raw = error.toString().replaceFirst('Exception: ', '');
+    final lower = raw.toLowerCase();
+    if (lower.contains('invalid login credentials') ||
+        lower.contains('invalid credentials')) {
+      return 'Email hoặc mật khẩu chưa đúng. Kiểm tra lại rồi thử đăng nhập ngay tại đây nhé.';
+    }
+    if (lower.contains('already registered') ||
+        lower.contains('already exists') ||
+        lower.contains('user already')) {
+      return 'Email này đã có tài khoản MINAMI. Hãy chuyển sang “Đăng nhập” bằng Email ngay tại đây.';
+    }
+    if (lower.contains('email not confirmed') ||
+        lower.contains('not confirmed')) {
+      return 'Email chưa được xác nhận. Mở hộp thư, bấm link xác nhận của MINAMI rồi quay lại đây đăng nhập bằng Email.';
+    }
+    if (lower.contains('password') &&
+        (lower.contains('weak') ||
+            lower.contains('short') ||
+            lower.contains('at least'))) {
+      return 'Mật khẩu cần ít nhất 6 ký tự. Hãy đặt mật khẩu dài hơn rồi thử lại.';
+    }
+    if (lower.contains('rate limit') || lower.contains('too many')) {
+      return 'Bạn thử hơi nhiều lần. Chờ ít phút rồi đăng nhập lại ngay tại đây nhé.';
+    }
+    if (lower.contains('invalid email') ||
+        lower.contains('unable to validate email')) {
+      return 'Địa chỉ Email chưa đúng định dạng. Kiểm tra lại Email rồi thử lại.';
+    }
+    if (lower.contains('network') ||
+        lower.contains('socket') ||
+        lower.contains('failed host lookup')) {
+      return 'Mạng đang chập chờn nên chưa đăng nhập được. Kiểm tra mạng rồi thử lại ngay tại đây.';
+    }
+    return 'Chưa đăng nhập được bằng Email. Kiểm tra lại Email/mật khẩu rồi thử lại. ($raw)';
+  }
+
   Future<void> signInWithEmail(
     String email,
     String password,
@@ -135,18 +174,28 @@ class SupabaseSocialService {
     if (email.trim().isEmpty || password.isEmpty) {
       throw Exception('Vui lòng nhập Email và mật khẩu.');
     }
+    if (!email.trim().contains('@')) {
+      throw Exception('Địa chỉ Email chưa đúng định dạng. Kiểm tra lại Email rồi thử lại.');
+    }
 
-    await _requireClient.auth.signInWithPassword(
-      email: email.trim(),
-      password: password,
-    );
+    try {
+      await _requireClient.auth.signInWithPassword(
+        email: email.trim(),
+        password: password,
+      );
+    } catch (e) {
+      throw Exception(friendlyEmailAuthError(e));
+    }
   }
 
   // ==========================================
   // 5. EMAIL REGISTER
   // ==========================================
 
-  Future<void> signUpWithEmail({
+  /// Returns true when a session is active right away (current Supabase
+  /// mailer_autoconfirm setting), false when email confirmation is needed
+  /// before the first sign-in.
+  Future<bool> signUpWithEmail({
     required String email,
     required String password,
     required String displayName,
@@ -165,24 +214,33 @@ class SupabaseSocialService {
     final name =
         displayName.trim().isEmpty ? 'Học viên JLPT' : displayName.trim();
 
-    final response = await c.auth.signUp(
-      email: email.trim(),
-      password: password,
-      data: {
-        'full_name': name,
-        'jlpt_level': jlptLevel,
-      },
-    );
+    late final AuthResponse response;
+    try {
+      response = await c.auth.signUp(
+        email: email.trim(),
+        password: password,
+        data: {
+          'full_name': name,
+          'jlpt_level': jlptLevel,
+        },
+      );
+    } catch (e) {
+      throw Exception(friendlyEmailAuthError(e));
+    }
 
     final user = response.user;
+    final hasSession = response.session != null;
 
-    if (user != null) {
+    // Only write the profile when signed in; without a session (email
+    // confirmation pending) RLS would reject the upsert.
+    if (user != null && hasSession) {
       await c.from('profiles').upsert({
         'id': user.id,
         'display_name': name,
         'jlpt_level': jlptLevel,
       });
     }
+    return hasSession;
   }
 
   // ==========================================
@@ -216,6 +274,12 @@ class SupabaseSocialService {
     final label = _providerLabel(provider);
     final raw = error.toString();
     final lower = raw.toLowerCase();
+    if (lower.contains('disallowed_useragent') ||
+        lower.contains('disallowed useragent') ||
+        lower.contains('403: disallowed')) {
+      return 'Google chưa qua được trong trình duyệt Facebook này. '
+          'Bạn đăng nhập bằng Email ngay tại đây nhé — không cần qua trình duyệt ngoài.';
+    }
     if (lower.contains('unsupported provider') ||
         lower.contains('provider is not enabled') ||
         lower.contains('provider not enabled') ||

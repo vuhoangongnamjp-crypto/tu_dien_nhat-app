@@ -20,7 +20,14 @@ import '../widgets/minami_logo_mark.dart';
 class SocialAuthDialog extends StatefulWidget {
   final bool startWithSignUp;
 
-  const SocialAuthDialog({super.key, this.startWithSignUp = false});
+  /// Override Facebook/Instagram webview detection (used in tests).
+  final bool? socialInAppBrowser;
+
+  const SocialAuthDialog({
+    super.key,
+    this.startWithSignUp = false,
+    this.socialInAppBrowser,
+  });
 
   @override
   State<SocialAuthDialog> createState() => _SocialAuthDialogState();
@@ -35,6 +42,10 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
   bool _isSignUp = false;
   bool _loading = false;
   String? _error;
+  String? _notice;
+
+  bool get _inAppBrowser =>
+      widget.socialInAppBrowser ?? isMinamiSocialInAppBrowser;
 
   @override
   void initState() {
@@ -59,18 +70,33 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
     setState(() {
       _loading = true;
       _error = null;
+      _notice = null;
     });
 
     try {
       if (_isSignUp) {
-        await SupabaseSocialService.instance.signUpWithEmail(
+        final hasSession =
+            await SupabaseSocialService.instance.signUpWithEmail(
           email: _emailCtrl.text.trim(),
           password: _passCtrl.text,
           displayName: _nameCtrl.text.trim().isEmpty
-              ? 'Hoc vien JLPT'
+              ? 'Học viên JLPT'
               : _nameCtrl.text.trim(),
           jlptLevel: _jlptLevel,
         );
+        if (!hasSession) {
+          // Email confirmation required by server config: keep the dialog
+          // open in sign-in mode with clear return guidance instead of
+          // pretending the member is signed in.
+          if (mounted) {
+            setState(() {
+              _isSignUp = false;
+              _notice =
+                  'Đã tạo tài khoản. MINAMI đã gửi email xác nhận — mở hộp thư, bấm link xác nhận rồi quay lại đây đăng nhập bằng Email. Bạn không cần rời khỏi trang này lâu đâu.';
+            });
+          }
+          return;
+        }
       } else {
         await SupabaseSocialService.instance.signInWithEmail(
           _emailCtrl.text.trim(),
@@ -80,22 +106,16 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
 
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
+      if (mounted) {
+        setState(() =>
+            _error = e.toString().replaceFirst('Exception: ', ''));
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
   }
 
   Future<void> _oauth(OAuthProvider provider) async {
-    // Google blocks OAuth in embedded social-network browsers. Do not launch
-    // a flow that is known to fail; explain how to continue in a real browser.
-    if (provider == OAuthProvider.google && isMinamiSocialInAppBrowser) {
-      setState(() {
-        _error = 'Google không hỗ trợ đăng nhập trong trình duyệt nhúng của Facebook/Instagram. Hãy bấm nút “Đăng nhập Facebook” màu xanh ngay bên dưới để vào ngay, hoặc nhấn dấu ⋯ và chọn Mở trong Safari/Chrome để dùng Google.';
-      });
-      return;
-    }
-
     setState(() {
       _loading = true;
       _error = null;
@@ -126,7 +146,7 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (isMinamiSocialInAppBrowser) ...[
+            if (_inAppBrowser) ...[
               Container(
                 padding: const EdgeInsets.all(12),
                 margin: const EdgeInsets.only(bottom: 12),
@@ -139,12 +159,12 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Bạn đang mở MINAMI từ Facebook/Instagram',
-                      style: TextStyle(fontWeight: FontWeight.w700),
+                      'Đăng nhập Google hoặc Email ngay tại đây',
+                      style: TextStyle(fontWeight: FontWeight.w800),
                     ),
                     SizedBox(height: 6),
                     Text(
-                      'Google chặn đăng nhập trong trình duyệt tích hợp này. Bấm nút “Đăng nhập Facebook” màu xanh bên dưới để đăng nhập ngay tại đây; muốn dùng Google, nhấn dấu ⋯ rồi chọn “Mở trong Safari/Chrome”.',
+                      'Bạn đang mở MINAMI từ Facebook: bấm Đăng nhập Google ở dưới để thử ngay, hoặc tạo tài khoản/đăng nhập bằng Email tại đây — không cần qua trình duyệt ngoài. Nếu Google báo lỗi, dùng Email ngay tại chỗ. Đăng nhập Facebook sắp mở.',
                     ),
                   ],
                 ),
@@ -200,58 +220,144 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
                 const SizedBox(height: 8),
               ],
               TextField(
+                key: const Key('auth-email-field'),
                 controller: _emailCtrl,
                 decoration: const InputDecoration(
                   labelText: 'Email',
+                  hintText: 'ban@example.com',
+                  prefixIcon: Icon(Icons.email_rounded),
+                  border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.emailAddress,
+                autofillHints: const [AutofillHints.email],
+                textInputAction: TextInputAction.next,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               TextField(
+                key: const Key('auth-password-field'),
                 controller: _passCtrl,
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   labelText: 'Mật khẩu',
+                  hintText:
+                      _isSignUp ? 'Ít nhất 6 ký tự' : 'Mật khẩu của bạn',
+                  prefixIcon: const Icon(Icons.lock_rounded),
+                  border: const OutlineInputBorder(),
                 ),
                 obscureText: true,
+                autofillHints: const [AutofillHints.password],
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) {
+                  if (!_loading) _submitEmail();
+                },
               ),
-              const SizedBox(height: 12),
-              ElevatedButton(
+              if (_notice != null) ...[
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.green.withValues(alpha: 0.12),
+                    border: Border.all(color: Colors.green.shade700),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(_notice!),
+                ),
+              ],
+              const SizedBox(height: 14),
+              FilledButton.icon(
+                key: const Key('auth-email-submit-button'),
                 onPressed: _loading ? null : _submitEmail,
-                child: Text(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(54),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                icon: Icon(
+                  _isSignUp
+                      ? Icons.person_add_alt_1_rounded
+                      : Icons.login_rounded,
+                ),
+                label: Text(
                   _loading
                       ? 'Đang xử lý...'
-                      : (_isSignUp ? 'Tạo tài khoản' : 'Đăng nhập Email'),
+                      : (_isSignUp
+                          ? 'Tạo tài khoản bằng Email'
+                          : 'Đăng nhập bằng Email'),
+                  maxLines: 1,
+                  softWrap: false,
+                  style: const TextStyle(
+                    fontSize: 15.5,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
-              TextButton(
+              const SizedBox(height: 8),
+              OutlinedButton(
+                key: const Key('auth-toggle-signup-button'),
                 onPressed: _loading
                     ? null
                     : () => setState(() {
                           _isSignUp = !_isSignUp;
                           _error = null;
+                          _notice = null;
                         }),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
                 child: Text(
                   _isSignUp
                       ? 'Đã có tài khoản? Đăng nhập'
-                      : 'Chưa có tài khoản? Đăng ký nhanh',
+                      : 'Chưa có tài khoản? Tạo tài khoản',
+                  maxLines: 1,
+                  softWrap: false,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
               ),
               const Divider(),
+              if (_inAppBrowser)
+                OutlinedButton.icon(
+                  key: const Key('auth-google-button'),
+                  onPressed:
+                      _loading ? null : () => _oauth(OAuthProvider.google),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(50),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  icon: const Icon(Icons.g_mobiledata, size: 24),
+                  label: const Text(
+                    'Đăng nhập Google',
+                    maxLines: 1,
+                    softWrap: false,
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                )
+              else
+                FilledButton.icon(
+                  onPressed:
+                      _loading ? null : () => _oauth(OAuthProvider.google),
+                  style: FilledButton.styleFrom(
+                    minimumSize: const Size.fromHeight(52),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  icon: const Icon(Icons.g_mobiledata, size: 26),
+                  label: const Text(
+                    'Đăng nhập Google',
+                    maxLines: 1,
+                    softWrap: false,
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
+              const SizedBox(height: 8),
               MinamiFacebookLoginButton(
                 loading: _loading,
                 onPressed: _loading ? null : () => _oauth(OAuthProvider.facebook),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                onPressed: _loading ? null : () => _oauth(OAuthProvider.google),
-                icon: const Icon(Icons.g_mobiledata),
-                label: Text(
-                  isMinamiSocialInAppBrowser
-                      ? 'Google (mở Safari/Chrome)'
-                      : 'Đăng nhập Google',
-                  maxLines: 1,
-                  softWrap: false,
-                ),
               ),
               const SizedBox(height: 8),
             ],
@@ -283,7 +389,17 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
 // ============================================================
 
 class JapaneseSocialHub extends StatefulWidget {
-  const JapaneseSocialHub({super.key});
+  const JapaneseSocialHub({super.key, this.initialTab = 0});
+
+  /// Tab mở đầu: 0 Bảng tin, 1 Thành viên, 2 Tìm quanh đây,
+  /// 3 Bạn bè, 4 Tin nhắn (chat).
+  final int initialTab;
+
+  static const int tabFeed = 0;
+  static const int tabMembers = 1;
+  static const int tabNearby = 2;
+  static const int tabFriends = 3;
+  static const int tabChat = 4;
 
   @override
   State<JapaneseSocialHub> createState() => _JapaneseSocialHubState();
@@ -299,8 +415,11 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   String _levelFilter = 'ALL';
   String _tag = 'N5';
 
-  late final TabController _tabController =
-      TabController(length: 5, vsync: this);
+  late final TabController _tabController = TabController(
+    length: 5,
+    vsync: this,
+    initialIndex: widget.initialTab.clamp(0, 4),
+  );
 
   final _postCtrl = TextEditingController();
   final _imgUrlCtrl = TextEditingController();
@@ -1738,8 +1857,12 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
     final uid = SupabaseSocialService.instance.currentUser?.id;
 
     if (uid == null) {
-      return const Center(
-        child: Text('Vui lòng đăng nhập để sử dụng chức năng kết bạn.'),
+      return _buildLoginPrompt(
+        icon: Icons.people_alt_rounded,
+        title: 'Đăng nhập để kết bạn học',
+        message:
+            'Bạn cần đăng nhập thành viên MINAMI (Google hoặc Email; Facebook sắp mở) để xem thành viên, kết bạn và nhắn tin.',
+        buttonLabel: 'Đăng nhập thành viên',
       );
     }
 
@@ -2005,12 +2128,68 @@ class _JapaneseSocialHubState extends State<JapaneseSocialHub>
   // CHAT REALTIME
   // ----------------------------------------------------------
 
+  Widget _buildLoginPrompt({
+    required IconData icon,
+    required String title,
+    required String message,
+    required String buttonLabel,
+  }) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 48, color: const Color(0xFF963D43)),
+                const SizedBox(height: 14),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(message, textAlign: TextAlign.center),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () async {
+                      await showDialog<bool>(
+                        context: context,
+                        builder: (_) => const SocialAuthDialog(),
+                      );
+                      if (!mounted) return;
+                      setState(() {});
+                      await _reloadAll();
+                    },
+                    icon: const Icon(Icons.login_rounded),
+                    label: Text(buttonLabel),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildChatTab() {
     final uid = SupabaseSocialService.instance.currentUser?.id;
 
     if (uid == null) {
-      return const Center(
-        child: Text('Vui lòng đăng nhập để chat realtime.'),
+      return _buildLoginPrompt(
+        icon: Icons.chat_bubble_rounded,
+        title: 'Đăng nhập để chat với bạn học',
+        message:
+            'Bạn cần đăng nhập thành viên MINAMI (Google hoặc Email; Facebook sắp mở) để nhắn tin và kết bạn. Đăng nhập xong quay lại đây là chat được ngay.',
+        buttonLabel: 'Đăng nhập để chat',
       );
     }
 

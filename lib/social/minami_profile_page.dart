@@ -6,6 +6,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:url_launcher/url_launcher.dart';
 import 'supabase_social_service.dart';
+import 'minami_auth_config.dart';
 import 'minami_facebook_login_button.dart';
 import '../widgets/minami_logo_mark.dart';
 
@@ -189,7 +190,27 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
     return '${two(time.day)}/${two(time.month)}/${time.year} ${two(time.hour)}:${two(time.minute)}';
   }
 
+  Future<void> _continueWithGoogle() async {
+    try {
+      await SupabaseSocialService.initialize();
+      await service.signInWithGoogle();
+    } catch (e) {
+      if (mounted) {
+        setState(() => error = e.toString().replaceFirst('Exception: ', ''));
+      }
+    }
+  }
+
   Future<void> _continueWithFacebook() async {
+    if (!minamiFacebookLoginEnabled) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(minamiFacebookLoginComingSoonMessage),
+          duration: Duration(seconds: 6),
+        ),
+      );
+      return;
+    }
     if (_facebookLoginLoading) return;
     setState(() {
       _facebookLoginLoading = true;
@@ -236,11 +257,11 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
     if (service.currentUser == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Đăng nhập Facebook để kết bạn và nhắn tin nhé. Bạn vẫn xem được trang cá nhân này mà không cần đăng nhập.'),
+          content: const Text('Đăng nhập Google/Email để kết bạn và nhắn tin nhé (Facebook sắp mở). Bạn vẫn xem được trang cá nhân này mà không cần đăng nhập.'),
           duration: const Duration(seconds: 10),
           action: SnackBarAction(
-            label: 'Đăng nhập Facebook',
-            onPressed: _continueWithFacebook,
+            label: 'Đăng nhập Google',
+            onPressed: _continueWithGoogle,
           ),
         ),
       );
@@ -485,13 +506,31 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
           ]),
           if (user == null) ...[
             const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _continueWithGoogle,
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                icon: const Icon(Icons.g_mobiledata_rounded, size: 26),
+                label: const Text(
+                  'Đăng nhập Google',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
             MinamiFacebookLoginButton(
               loading: _facebookLoginLoading,
               onPressed: _continueWithFacebook,
             ),
             const SizedBox(height: 8),
             const Text(
-              'Đăng nhập Facebook để kết bạn, chat và tìm bạn học gần mình.',
+              'Đăng nhập Google/Email để kết bạn, chat và tìm bạn học gần mình. Đăng nhập Facebook sắp mở.',
               style: TextStyle(color: Color(0xFF686868), height: 1.4),
             ),
           ],
@@ -502,9 +541,9 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
               onPressed: busy
                   ? null
                   : (_isOwnProfile
-                      ? (user == null ? _continueWithFacebook : editBio)
+                      ? (user == null ? _continueWithGoogle : editBio)
                       : _addFriend),
-              icon: Icon(_isOwnProfile ? (user == null ? Icons.facebook : Icons.edit) : Icons.person_add_alt_1_rounded, size: 18),
+              icon: Icon(_isOwnProfile ? (user == null ? Icons.login_rounded : Icons.edit) : Icons.person_add_alt_1_rounded, size: 18),
               label: Text(_isOwnProfile ? (user == null ? 'Đăng nhập' : 'Chỉnh sửa trang cá nhân') : 'Kết bạn', maxLines: 1, softWrap: false),
             )),
             const SizedBox(width: 10),

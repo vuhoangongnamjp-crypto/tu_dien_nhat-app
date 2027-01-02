@@ -8,6 +8,7 @@ import '../social/japanese_social_hub.dart';
 import '../social/minami_profile_page.dart';
 import '../social/supabase_social_service.dart';
 import '../social/minami_browser_info.dart';
+import '../social/minami_auth_config.dart';
 import '../social/minami_facebook_login_button.dart';
 import '../tts_reader.dart';
 import 'dokkai_screen.dart';
@@ -26,9 +27,16 @@ import '../widgets/minami_logo_mark.dart';
 /// New, additive MINAMI information architecture. Existing feature screens
 /// remain intact and are opened through their established widgets/routes.
 class MinamiHomeShell extends StatefulWidget {
-  const MinamiHomeShell({super.key, this.initialIndex = 0});
+  const MinamiHomeShell({
+    super.key,
+    this.initialIndex = 0,
+    this.socialInAppBrowser,
+  });
 
   final int initialIndex;
+
+  /// Override Facebook/Instagram webview detection (used in tests).
+  final bool? socialInAppBrowser;
 
   @override
   State<MinamiHomeShell> createState() => _MinamiHomeShellState();
@@ -36,6 +44,9 @@ class MinamiHomeShell extends StatefulWidget {
 
 class _MinamiHomeShellState extends State<MinamiHomeShell> {
   late int _selectedIndex = widget.initialIndex.clamp(0, 4);
+
+  bool get _inAppBrowser =>
+      widget.socialInAppBrowser ?? isMinamiSocialInAppBrowser;
   bool _googleLoginLoading = false;
   bool _facebookLoginLoading = false;
   bool _socialInitializationComplete = false;
@@ -127,15 +138,11 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   Future<void> _continueWithOAuth(OAuthProvider provider) async {
     final isFacebook = provider == OAuthProvider.facebook;
     if (_googleLoginLoading || _facebookLoginLoading) return;
-    if (!isFacebook && isMinamiSocialInAppBrowser) {
+    if (isFacebook && !minamiFacebookLoginEnabled) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text(minamiInAppGoogleLoginGuidance),
-          duration: const Duration(seconds: 10),
-          action: SnackBarAction(
-            label: 'Đăng nhập Facebook',
-            onPressed: () => _continueWithOAuth(OAuthProvider.facebook),
-          ),
+        const SnackBar(
+          content: Text(minamiFacebookLoginComingSoonMessage),
+          duration: Duration(seconds: 6),
         ),
       );
       return;
@@ -166,7 +173,14 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+          SnackBar(
+            content: Text(e.toString().replaceFirst('Exception: ', '')),
+            duration: const Duration(seconds: 10),
+            action: SnackBarAction(
+              label: 'Đăng nhập Email',
+              onPressed: () => _openEmailLogin(),
+            ),
+          ),
         );
       }
     } finally {
@@ -184,6 +198,25 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
 
   Future<void> _continueWithFacebook() =>
       _continueWithOAuth(OAuthProvider.facebook);
+
+  Future<void> _openEmailLogin({
+    int communityTab = JapaneseSocialHub.tabFeed,
+    bool startWithSignUp = false,
+  }) async {
+    final signedIn = await showDialog<bool>(
+      context: context,
+      builder: (_) => SocialAuthDialog(
+        startWithSignUp: startWithSignUp,
+        socialInAppBrowser: _inAppBrowser,
+      ),
+    );
+    if (!mounted) return;
+    setState(() {});
+    if (signedIn == true &&
+        SupabaseSocialService.instance.isLoggedIn) {
+      _open(JapaneseSocialHub(initialTab: communityTab));
+    }
+  }
 
   void _openDictionary() {
     TtsReader.stop();
@@ -238,6 +271,141 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               const Icon(Icons.chevron_right_rounded, color: Color(0xFF858585)),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _communityHomeCard() {
+    return Card(
+      key: const Key('home-community-card'),
+      elevation: 0,
+      clipBehavior: Clip.antiAlias,
+      color: const Color(0xFFEFF6F8),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: const BorderSide(color: Color(0xFFCFE0E8)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const MinamiLogoMark(size: 42),
+                const SizedBox(width: 12),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Cộng đồng MINAMI',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: Color(0xFF174A63),
+                        ),
+                      ),
+                      SizedBox(height: 3),
+                      Text(
+                        'Bảng tin · Thành viên · Bạn bè — tìm bạn học và chat cùng người Việt tại Nhật',
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          height: 1.35,
+                          color: Color(0xFF4A6572),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const Key('home-community-open-button'),
+                onPressed: () => _open(const JapaneseSocialHub()),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF1E5A78),
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(50),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                icon: const Icon(Icons.groups_rounded),
+                label: const Text(
+                  'Vào Cộng đồng MINAMI',
+                  style: TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('home-community-nearby-button'),
+                    onPressed: () => _open(
+                      const JapaneseSocialHub(
+                        initialTab: JapaneseSocialHub.tabNearby,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF963D43),
+                      side: const BorderSide(color: Color(0xFF963D43)),
+                      minimumSize: const Size.fromHeight(50),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    icon: const Icon(Icons.location_on_rounded, size: 20),
+                    label: const Text(
+                      'Tìm quanh đây',
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('home-community-chat-button'),
+                    onPressed: () => _open(
+                      const JapaneseSocialHub(
+                        initialTab: JapaneseSocialHub.tabChat,
+                      ),
+                    ),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF1E5A78),
+                      side: const BorderSide(color: Color(0xFF1E5A78)),
+                      minimumSize: const Size.fromHeight(50),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    icon: const Icon(Icons.chat_bubble_rounded, size: 20),
+                    label: const Text(
+                      'Chat',
+                      maxLines: 1,
+                      softWrap: false,
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Tìm quanh đây chỉ lấy vị trí khi bạn bấm nút trong trang Cộng đồng. Chưa đăng nhập, bấm Chat/Tìm quanh đây sẽ có hướng dẫn đăng nhập.',
+              style: TextStyle(fontSize: 11.5, height: 1.35, color: Color(0xFF5B737D)),
+            ),
+          ],
         ),
       ),
     );
@@ -354,8 +522,54 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               ),
               if (!SupabaseSocialService.instance.isLoggedIn) ...[
                 SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: _inAppBrowser
+                      ? FilledButton.icon(
+                          key: const Key('home-email-login-button'),
+                          onPressed: () =>
+                              _openEmailLogin(startWithSignUp: true),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            foregroundColor: const Color(0xFF762F39),
+                            minimumSize: const Size.fromHeight(54),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          icon: const Icon(Icons.email_rounded, size: 22),
+                          label: const Text(
+                            'Tạo tài khoản / Đăng nhập Email',
+                            maxLines: 1,
+                            softWrap: false,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        )
+                      : OutlinedButton.icon(
+                          key: const Key('home-email-login-button'),
+                          onPressed: () => _openEmailLogin(),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            side: const BorderSide(color: Colors.white70),
+                            minimumSize: const Size.fromHeight(50),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                          ),
+                          icon: const Icon(Icons.email_rounded, size: 20),
+                          label: const Text(
+                            'Đăng nhập bằng Email',
+                            style: TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                        ),
+                ),
+                SizedBox(height: 10),
                 MinamiFacebookLoginButton(
                   loading: _facebookLoginLoading,
+                  onDark: true,
                   onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete)
                       ? null
                       : _continueWithFacebook,
@@ -363,14 +577,16 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               ],
               SizedBox(height: 10),
               Text(
-                isMinamiSocialInAppBrowser
-                    ? 'Đang mở từ Facebook: bấm “Đăng nhập Facebook” để vào ngay, không cần rời ứng dụng.'
-                    : 'Đăng nhập Facebook hoặc Google để kết bạn, chat và tìm bạn học gần mình.',
+                _inAppBrowser
+                    ? 'Đang mở từ Facebook: bấm Google hoặc tạo tài khoản Email ngay tại đây, không cần qua trình duyệt ngoài. Đăng nhập Facebook sắp mở.'
+                    : 'Đăng nhập Google hoặc Email để kết bạn, chat và tìm bạn học gần mình. Đăng nhập Facebook sắp mở.',
                 style: TextStyle(color: Colors.white70, fontSize: 12.5, height: 1.4),
               ),
             ],
           ),
         ),
+        const SizedBox(height: 16),
+        _communityHomeCard(),
         const SizedBox(height: 20),
         const Text('BẮT ĐẦU NHANH', style: TextStyle(fontSize: 12, letterSpacing: 1.1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
         const SizedBox(height: 10),
@@ -543,22 +759,51 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
       const Text('Quản lý tài khoản, kết nối cộng đồng và theo dõi hành trình học.'),
       const SizedBox(height: 18),
       if (!SupabaseSocialService.instance.isLoggedIn) ...[
-        MinamiFacebookLoginButton(
-          loading: _facebookLoginLoading,
-          onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete)
-              ? null
-              : _continueWithFacebook,
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            key: const Key('personal-google-login-button'),
+            onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete)
+                ? null
+                : _continueWithGoogle,
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            icon: const Icon(Icons.g_mobiledata_rounded, size: 26),
+            label: Text(
+              _googleLoginLoading ? 'Đang nối Google...' : 'Đăng nhập Google',
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
         ),
         const SizedBox(height: 10),
         SizedBox(
           width: double.infinity,
           child: OutlinedButton.icon(
-            onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete)
-                ? null
-                : _continueWithGoogle,
-            icon: const Icon(Icons.g_mobiledata_rounded, size: 22),
-            label: Text(_googleLoginLoading ? 'Đang nối Google...' : 'Đăng nhập Google'),
+            key: const Key('personal-email-login-button'),
+            onPressed: () => _openEmailLogin(),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            icon: const Icon(Icons.email_rounded, size: 20),
+            label: const Text(
+              'Đăng nhập bằng Email',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
           ),
+        ),
+        const SizedBox(height: 10),
+        MinamiFacebookLoginButton(
+          loading: _facebookLoginLoading,
+          onPressed: (_googleLoginLoading || _facebookLoginLoading || !_socialInitializationComplete)
+              ? null
+              : _continueWithFacebook,
         ),
         const SizedBox(height: 18),
       ],

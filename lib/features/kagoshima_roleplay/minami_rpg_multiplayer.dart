@@ -557,7 +557,51 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
 
   @override
   void dispose() {
-    unawaited(leaveScene());
+    final channel = _channel;
+    final stream = _localAudioStream;
+    final peers = _voicePeers.values.toList();
+    _channel = null;
+    _channelReady = null;
+    _channelSubscribed = false;
+    _sceneId = null;
+    _localAudioStream = null;
+    _voiceEnabled = false;
+    _voicePeers.clear();
+    _pendingIce.clear();
+
+    Future<void> cleanup() async {
+      if (stream != null) {
+        for (final track in stream.getTracks()) {
+          try {
+            await track.stop();
+          } catch (_) {}
+        }
+        try {
+          await stream.dispose();
+        } catch (_) {}
+      }
+      for (final peer in peers) {
+        try {
+          await peer.close();
+          await peer.dispose();
+        } catch (_) {}
+      }
+      if (!kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.android ||
+              defaultTargetPlatform == TargetPlatform.iOS)) {
+        try {
+          await Helper.setSpeakerphoneOn(false);
+        } catch (_) {}
+      }
+      if (channel != null) {
+        try {
+          await channel.untrack();
+          await client.removeChannel(channel);
+        } catch (_) {}
+      }
+    }
+
+    unawaited(cleanup());
     super.dispose();
   }
 }

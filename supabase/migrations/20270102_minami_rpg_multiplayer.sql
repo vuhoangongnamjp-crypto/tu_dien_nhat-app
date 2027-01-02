@@ -6,6 +6,7 @@ alter table public.profiles
 create index if not exists profiles_game_character_gender_idx
   on public.profiles (game_character_gender);
 
+drop policy if exists "minami rpg members can receive scene presence and broadcast" on realtime.messages;
 create policy "minami rpg members can receive scene presence and broadcast"
 on realtime.messages
 for select
@@ -15,6 +16,7 @@ using (
   and realtime.messages.extension in ('presence', 'broadcast')
 );
 
+drop policy if exists "minami rpg members can send scene presence and broadcast" on realtime.messages;
 create policy "minami rpg members can send scene presence and broadcast"
 on realtime.messages
 for insert

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
@@ -46,7 +47,7 @@ class RpgRemotePlayer {
 }
 
 /// Supabase Realtime Presence + Broadcast for a small, scene-scoped RPG room.
-/// It deliberately does not carry voice media; WebRTC is a separate layer.
+/// WebRTC carries opt-in, proximity-limited audio; Realtime carries signaling only.
 class MinamiRpgMultiplayerService extends ChangeNotifier {
   MinamiRpgMultiplayerService({
     required this.client,
@@ -307,7 +308,7 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     for (final player in _players.values) {
       final dx = player.x - _localX;
       final dy = player.y - _localY;
-      final distance = (dx * dx + dy * dy).sqrt();
+      final distance = math.sqrt(dx * dx + dy * dy);
       if (player.voiceEnabled && distance <= 180 && nearby.length < 4) {
         nearby.add(player.userId);
         if (!_voicePeers.containsKey(player.userId) &&

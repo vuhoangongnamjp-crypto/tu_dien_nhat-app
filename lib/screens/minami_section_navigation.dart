@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/minami_language_switcher.dart';
 
 /// Shared selected section so the app shell and the persistent bar stay in sync.
 final ValueNotifier<int> minamiSelectedSection = ValueNotifier<int>(0);
@@ -115,10 +116,8 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
             child: ValueListenableBuilder<int>(
               valueListenable: minamiSelectedSection,
               builder: (context, selectedIndex, _) {
-                final l10n = AppLocalizations.of(context);
-                final labels = l10n == null
-                    ? const ['Trang chủ', 'Học tập', 'Từ điển', 'Cuộc sống', 'Cá nhân']
-                    : [l10n.navHome, l10n.navLearning, l10n.navDictionary, l10n.navLife, l10n.navPersonal];
+                final l10n = AppLocalizations.of(context)!;
+                final labels = [l10n.navHome, l10n.navLearning, l10n.navDictionary, l10n.navLife, l10n.navPersonal];
                 return Row(
                   children: [
                     ...List.generate(_items.length, (index) {
@@ -174,6 +173,7 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
                       ),
                     );
                   }),
+                    const MinamiLanguageSwitcher(compact: true),
                   ],
                 );
               },

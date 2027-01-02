@@ -21,6 +21,7 @@ import 'minami_kagoshima_roleplay_screen.dart';
 import 'minami_section_navigation.dart';
 import '../features/driving_license/driving_license_screens.dart';
 import '../services/affiliate_links.dart';
+import '../services/minami_ui_copy.dart';
 import '../widgets/affiliate_card.dart';
 import '../widgets/minami_logo_mark.dart';
 import '../l10n/app_localizations.dart';
@@ -195,7 +196,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
             content: Text(e.toString().replaceFirst('Exception: ', '')),
             duration: const Duration(seconds: 10),
             action: SnackBarAction(
-              label: 'Đăng nhập Email',
+              label: minamiUiCopy(locale, 'Đăng nhập Email'),
               onPressed: () => _openEmailLogin(),
             ),
           ),
@@ -295,6 +296,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   }
 
   Widget _communityHomeCard() {
+    final locale = Localizations.localeOf(context);
     return Card(
       key: const Key('home-community-card'),
       elevation: 0,
@@ -318,7 +320,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Cộng đồng MINAMI',
+                        minamiUiCopy(locale, 'Cộng đồng MINAMI'),
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
@@ -327,7 +329,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                       ),
                       SizedBox(height: 3),
                       Text(
-                        'Bảng tin · Thành viên · Bạn bè — tìm bạn học và chat cùng người Việt tại Nhật',
+                        minamiUiCopy(locale, 'Bảng tin · Thành viên · Bạn bè — tìm bạn học và chat cùng người Việt tại Nhật'),
                         style: TextStyle(
                           fontSize: 12.5,
                           height: 1.35,
@@ -354,8 +356,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                   ),
                 ),
                 icon: const Icon(Icons.groups_rounded),
-                label: const Text(
-                  'Vào Cộng đồng MINAMI',
+                label: Text(minamiUiCopy(locale, 'Vào Cộng đồng MINAMI'),
                   style: TextStyle(fontWeight: FontWeight.w800),
                 ),
               ),
@@ -381,8 +382,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                       ),
                     ),
                     icon: const Icon(Icons.location_on_rounded, size: 20),
-                    label: const Text(
-                      'Tìm quanh đây',
+                    label: Text(minamiUiCopy(locale, 'Tìm quanh đây'),
                       maxLines: 1,
                       softWrap: false,
                       style: TextStyle(fontWeight: FontWeight.w800),
@@ -434,7 +434,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                   ),
                   icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
                   label: Text(
-                    _googleLoginLoading ? 'Đang nối Google...' : 'Đăng nhập Google — không cần tạo tài khoản',
+                    _googleLoginLoading ? minamiUiCopy(locale, 'Đang nối Google...') : minamiUiCopy(locale, 'Đăng nhập Google — không cần tạo tài khoản'),
                     maxLines: 1,
                     softWrap: false,
                     overflow: TextOverflow.ellipsis,
@@ -444,8 +444,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               ),
             ],
             const SizedBox(height: 8),
-            const Text(
-              'Tìm quanh đây chỉ lấy vị trí khi bạn bấm nút trong trang Cộng đồng. Chưa đăng nhập, bấm Đăng nhập Google ở trên là dùng Chat/Tìm quanh đây được ngay.',
+            Text(minamiUiCopy(locale, 'Tìm quanh đây chỉ lấy vị trí khi bạn bấm nút trong trang Cộng đồng. Chưa đăng nhập, bấm Đăng nhập Google ở trên là dùng Chat/Tìm quanh đây được ngay.'),
               style: TextStyle(fontSize: 11.5, height: 1.35, color: Color(0xFF5B737D)),
             ),
           ],
@@ -455,6 +454,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   }
 
   Widget _home() {
+    final locale = Localizations.localeOf(context);
     final screenWidth = MediaQuery.sizeOf(context).width;
     final horizontalPadding = screenWidth < 360 ? 14.0 : 18.0;
     final heroPadding = screenWidth < 360 ? 18.0 : 22.0;
@@ -489,12 +489,12 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               ),
               SizedBox(height: 14),
               Text(
-                'Học tiếng Nhật & tiếng Trung cho người Việt sống tại Nhật',
+                minamiUiCopy(locale, 'Học tiếng Nhật & tiếng Trung cho người Việt sống tại Nhật'),
                 style: TextStyle(color: Colors.white, fontSize: heroTitleSize, height: 1.2, fontWeight: FontWeight.w800),
               ),
               SizedBox(height: 10),
               Text(
-                'JLPT N5–N1, BJT đi làm, HSK 1–9, thi thử bằng lái và hướng dẫn cuộc sống tại Nhật — miễn phí, học thử ngay không cần đăng nhập.',
+                minamiUiCopy(locale, 'JLPT N5–N1, BJT đi làm, HSK 1–9, thi thử bằng lái và hướng dẫn cuộc sống tại Nhật — miễn phí, học thử ngay không cần đăng nhập.'),
                 style: TextStyle(color: Colors.white, fontSize: 13.5, height: 1.45),
               ),
               SizedBox(height: 18),
@@ -511,8 +511,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
                   ),
                   icon: const Icon(Icons.school_rounded, size: 22),
-                  label: const Text(
-                    'Học thử miễn phí — không cần đăng nhập',
+                  label: Text(minamiUiCopy(locale, 'Học thử miễn phí — không cần đăng nhập'),
                     style: TextStyle(fontWeight: FontWeight.w800),
                     textAlign: TextAlign.center,
                   ),
@@ -534,7 +533,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                     ),
                     icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
                     label: Text(
-                      _googleLoginLoading ? 'Đang nối Google...' : (_socialInitializationComplete ? 'Đăng nhập Google — không cần tạo tài khoản' : 'Đang chuẩn bị đăng nhập...'),
+                      _googleLoginLoading ? minamiUiCopy(locale, 'Đang nối Google...') : (_socialInitializationComplete ? minamiUiCopy(locale, 'Đăng nhập Google — không cần tạo tài khoản') : minamiUiCopy(locale, 'Đang chuẩn bị đăng nhập...')),
                       maxLines: 1,
                       softWrap: false,
                       style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
@@ -555,7 +554,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
                       ),
                       icon: const Icon(Icons.search_rounded, size: 18),
-                      label: const Text('Tra từ', maxLines: 1, softWrap: false, style: TextStyle(fontWeight: FontWeight.w700)),
+                      label: Text(minamiUiCopy(locale, 'Tra từ'), maxLines: 1, softWrap: false, style: TextStyle(fontWeight: FontWeight.w700)),
                     ),
                   ),
                   SizedBox(width: 10),
@@ -571,7 +570,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
                       ),
                       icon: const Icon(Icons.email_rounded, size: 18),
-                      label: const Text('Email', maxLines: 1, softWrap: false, style: TextStyle(fontWeight: FontWeight.w600)),
+                      label: Text(minamiUiCopy(locale, 'Email'), maxLines: 1, softWrap: false, style: TextStyle(fontWeight: FontWeight.w600)),
                     ),
                   ),
                 ],
@@ -589,8 +588,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               SizedBox(height: 10),
               Text(
                 _inAppBrowser
-                    ? 'Đang mở từ Facebook: bấm Đăng nhập Google ngay tại đây, không cần tạo tài khoản, không cần qua trình duyệt ngoài. Đăng nhập Facebook sắp mở.'
-                    : 'Đăng nhập Google là dùng được ngay, không cần tạo tài khoản — kết bạn, chat và tìm bạn học gần mình. Đăng nhập Facebook sắp mở.',
+                    ? minamiUiCopy(locale, 'Đang mở từ Facebook: bấm Đăng nhập Google ngay tại đây, không cần tạo tài khoản, không cần qua trình duyệt ngoài. Đăng nhập Facebook sắp mở.')
+                    : minamiUiCopy(locale, 'Đăng nhập Google là dùng được ngay, không cần tạo tài khoản — kết bạn, chat và tìm bạn học gần mình. Đăng nhập Facebook sắp mở.'),
                 style: TextStyle(color: Colors.white70, fontSize: 12.5, height: 1.4),
               ),
             ],
@@ -599,57 +598,57 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         const SizedBox(height: 16),
         _communityHomeCard(),
         const SizedBox(height: 20),
-        const Text('BẮT ĐẦU NHANH', style: TextStyle(fontSize: 12, letterSpacing: 1.1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
+        Text(minamiUiCopy(locale, 'BẮT ĐẦU NHANH'), style: TextStyle(fontSize: 12, letterSpacing: 1.1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
         const SizedBox(height: 10),
         _featureCard(
           icon: Icons.search_rounded,
-          title: 'Tra từ điển Nhật – Việt',
-          subtitle: 'Kanji, từ vựng, ngữ pháp và JLPT N5–N1',
+          title: minamiUiCopy(locale, 'Tra từ điển Nhật – Việt'),
+          subtitle: minamiUiCopy(locale, 'Kanji, từ vựng, ngữ pháp và JLPT N5–N1'),
           color: const Color(0xFF963D43),
           onTap: _openDictionary,
         ),
         _featureCard(
           icon: Icons.business_center_rounded,
-          title: 'Học tiếng Nhật thương mại BJT · 30 bài',
-          subtitle: '30 bài học giao tiếp công sở, kính ngữ, nghe hiểu và đọc tài liệu',
+          title: minamiUiCopy(locale, 'Học tiếng Nhật thương mại BJT · 30 bài'),
+          subtitle: minamiUiCopy(locale, '30 bài học giao tiếp công sở, kính ngữ, nghe hiểu và đọc tài liệu'),
           color: const Color(0xFF3D5368),
           onTap: () => _open(const MinamiBjtLessonsScreen()),
         ),
         _featureCard(
           icon: Icons.sports_esports_rounded,
-          title: 'Phố Kagoshima nhập vai',
-          subtitle: 'Đi dạo phố, bật mic nói tiếng Nhật với người bản xứ AI',
+          title: minamiUiCopy(locale, 'Phố Kagoshima nhập vai'),
+          subtitle: minamiUiCopy(locale, 'Đi dạo phố, bật mic nói tiếng Nhật với người bản xứ AI'),
           color: const Color(0xFF1E7A5A),
           onTap: () => _open(const MinamiKagoshimaRoleplayScreen()),
         ),
         _featureCard(
           icon: Icons.translate_rounded,
-          title: 'Từ điển Trung – Việt',
-          subtitle: 'Tra chữ Hán, Pinyin và nghĩa tiếng Việt',
+          title: minamiUiCopy(locale, 'Từ điển Trung – Việt'),
+          subtitle: minamiUiCopy(locale, 'Tra chữ Hán, Pinyin và nghĩa tiếng Việt'),
           color: const Color(0xFF1E5A78),
           onTap: () => _open(const MinamiChineseDictionaryScreen()),
         ),
         _featureCard(
           icon: Icons.mic_rounded,
-          title: 'Phiên dịch giọng nói',
-          subtitle: 'Hỗ trợ hội thoại Việt ⇄ Nhật / Trung',
+          title: minamiUiCopy(locale, 'Phiên dịch giọng nói'),
+          subtitle: minamiUiCopy(locale, 'Hỗ trợ hội thoại Việt ⇄ Nhật / Trung'),
           color: const Color(0xFF76506C),
           onTap: () => _open(const MinamiVoiceTranslateScreen()),
         ),
         const SizedBox(height: 18),
-        const Text('KHÁM PHÁ MINAMI', style: TextStyle(fontSize: 12, letterSpacing: 1.1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
+        Text(minamiUiCopy(locale, 'KHÁM PHÁ MINAMI'), style: TextStyle(fontSize: 12, letterSpacing: 1.1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
         const SizedBox(height: 10),
         _featureCard(
           icon: Icons.school_rounded,
-          title: 'Tiếng Nhật JLPT & đọc hiểu',
-          subtitle: 'Từ vựng, Kanji, ngữ pháp N5–N1 và đọc hiểu theo cấp độ',
+          title: minamiUiCopy(locale, 'Tiếng Nhật JLPT & đọc hiểu'),
+          subtitle: minamiUiCopy(locale, 'Từ vựng, Kanji, ngữ pháp N5–N1 và đọc hiểu theo cấp độ'),
           color: const Color(0xFF963D43),
           onTap: () {
             _selectTab(1);
           },
         ),
         const SizedBox(height: 10),
-        const Text('ĐỌC HIỂU JLPT THEO CẤP ĐỘ',
+        Text(minamiUiCopy(locale, 'ĐỌC HIỂU JLPT THEO CẤP ĐỘ'),
             style: TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
         const SizedBox(height: 8),
         Wrap(
@@ -662,7 +661,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           )).toList(),
         ),
         const SizedBox(height: 14),
-        const Text('TIẾNG TRUNG HSK THEO CẤP ĐỘ',
+        Text(minamiUiCopy(locale, 'TIẾNG TRUNG HSK THEO CẤP ĐỘ'),
             style: TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
         const SizedBox(height: 8),
         Wrap(
@@ -679,29 +678,29 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         ),
         _featureCard(
           icon: Icons.menu_book_rounded,
-          title: 'Lộ trình tiếng Trung HSK 1–9',
-          subtitle: 'Từ vựng, mẫu câu và bài luyện theo cấp độ',
+          title: minamiUiCopy(locale, 'Lộ trình tiếng Trung HSK 1–9'),
+          subtitle: minamiUiCopy(locale, 'Từ vựng, mẫu câu và bài luyện theo cấp độ'),
           color: const Color(0xFF1E5A78),
           onTap: () => _open(const MinamiChineseLessonsScreen()),
         ),
         _featureCard(
           icon: Icons.view_in_ar_rounded,
-          title: 'MINAMI 3D Studio',
-          subtitle: 'Khám phá không gian thiết kế và mô hình 3D',
+          title: minamiUiCopy(locale, 'MINAMI 3D Studio'),
+          subtitle: minamiUiCopy(locale, 'Khám phá không gian thiết kế và mô hình 3D'),
           color: const Color(0xFF476A78),
           onTap: () => _open(const Minami3DStudioScreen()),
         ),
         _featureCard(
           icon: Icons.travel_explore_rounded,
-          title: 'Cuộc sống Nhật Bản',
-          subtitle: 'SIM, Internet, nhà ở, bằng lái và thủ tục',
+          title: minamiUiCopy(locale, 'Cuộc sống Nhật Bản'),
+          subtitle: minamiUiCopy(locale, 'SIM, Internet, nhà ở, bằng lái và thủ tục'),
           color: const Color(0xFFB56B35),
           onTap: () => _open(const _MinamiLifePage()),
         ),
         _featureCard(
           icon: Icons.directions_car_filled_rounded,
-          title: 'Thi bằng lái xe Nhật Bản',
-          subtitle: '仮免・本免・原付, thi thử, ôn câu sai và tìm trường lái xe',
+          title: minamiUiCopy(locale, 'Thi bằng lái xe Nhật Bản'),
+          subtitle: minamiUiCopy(locale, '仮免・本免・原付, thi thử, ôn câu sai và tìm trường lái xe'),
           color: const Color(0xFF293D43),
           onTap: () => _open(const DrivingLicenseHomeScreen()),
         ),
@@ -709,12 +708,14 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     );
   }
 
-  Widget _learning() => ListView(
+  Widget _learning() {
+    final locale = Localizations.localeOf(context);
+    return ListView(
     padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
     children: [
       Text(AppLocalizations.of(context)!.learningTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
       const SizedBox(height: 6),
-      const Text('Chọn mục tiêu phù hợp. MINAMI sẽ tiếp tục mở rộng bài học và theo dõi tiến bộ theo kỹ năng.'),
+      Text(minamiUiCopy(locale, 'Chọn mục tiêu phù hợp. MINAMI sẽ tiếp tục mở rộng bài học và theo dõi tiến bộ theo kỹ năng.')),
       const SizedBox(height: 18),
       _featureCard(icon: Icons.flag_rounded, title: 'JLPT N5–N1', subtitle: 'Từ vựng, Kanji, ngữ pháp và đọc hiểu theo cấp độ', color: const Color(0xFF963D43), onTap: _openDictionary),
       const SizedBox(height: 8),
@@ -722,14 +723,14 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         spacing: 8,
         runSpacing: 8,
         children: ['N1', 'N2', 'N3'].map((level) => ActionChip(
-          label: Text('Đọc hiểu $level'),
+          label: Text(minamiUiCopy(locale, 'Đọc hiểu $level')),
           onPressed: () => _open(DokkaiScreen(level: level)),
         )).toList(),
       ),
-      _featureCard(icon: Icons.business_center_rounded, title: 'BJT – tiếng Nhật thương mại', subtitle: '12 bài học thực tế: kính ngữ, email, họp, khách hàng và đàm phán', color: const Color(0xFF3D5368), onTap: () => _open(const MinamiBjtLessonsScreen())),
-      _featureCard(icon: Icons.sports_esports_rounded, title: 'Phố Kagoshima nhập vai', subtitle: 'Game hội thoại: combini, ramen, ga tàu, shiyakusho — bật mic nói tiếng Nhật', color: const Color(0xFF1E7A5A), onTap: () => _open(const MinamiKagoshimaRoleplayScreen())),
-      _featureCard(icon: Icons.chat_rounded, title: 'Giao tiếp tiếng Nhật', subtitle: 'Luyện tình huống thực tế tại Nhật', color: const Color(0xFFB56B35), onTap: () => _open(const MinamiVoiceTranslateScreen())),
-      _featureCard(icon: Icons.school_rounded, title: 'HSK 1–6', subtitle: 'Lộ trình tiếng Trung theo cấp độ', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseLessonsScreen())),
+      _featureCard(icon: Icons.business_center_rounded, title: minamiUiCopy(locale, 'BJT – tiếng Nhật thương mại'), subtitle: minamiUiCopy(locale, '12 bài học thực tế: kính ngữ, email, họp, khách hàng và đàm phán'), color: const Color(0xFF3D5368), onTap: () => _open(const MinamiBjtLessonsScreen())),
+      _featureCard(icon: Icons.sports_esports_rounded, title: minamiUiCopy(locale, 'Phố Kagoshima nhập vai'), subtitle: minamiUiCopy(locale, 'Game hội thoại: combini, ramen, ga tàu, shiyakusho — bật mic nói tiếng Nhật'), color: const Color(0xFF1E7A5A), onTap: () => _open(const MinamiKagoshimaRoleplayScreen())),
+      _featureCard(icon: Icons.chat_rounded, title: minamiUiCopy(locale, 'Giao tiếp tiếng Nhật'), subtitle: minamiUiCopy(locale, 'Luyện tình huống thực tế tại Nhật'), color: const Color(0xFFB56B35), onTap: () => _open(const MinamiVoiceTranslateScreen())),
+      _featureCard(icon: Icons.school_rounded, title: minamiUiCopy(locale, 'HSK 1–6'), subtitle: minamiUiCopy(locale, 'Lộ trình tiếng Trung theo cấp độ'), color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseLessonsScreen())),
       const SizedBox(height: 8),
       Wrap(
         spacing: 8,
@@ -742,31 +743,37 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           );
         }),
       ),
-      _featureCard(icon: Icons.record_voice_over_rounded, title: 'Từ điển Trung – Việt', subtitle: 'Tra cứu và nghe phát âm', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
+      _featureCard(icon: Icons.record_voice_over_rounded, title: minamiUiCopy(locale, 'Từ điển Trung – Việt'), subtitle: minamiUiCopy(locale, 'Tra cứu và nghe phát âm'), color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
       const SizedBox(height: 14),
       const AffiliateCard(program: affiliateItalki, icon: Icons.video_call_rounded, accentColor: Color(0xFF0F766E)),
     ],
   );
+  }
 
-  Widget _dictionary() => ListView(
+  Widget _dictionary() {
+    final locale = Localizations.localeOf(context);
+    return ListView(
     padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
     children: [
       Text(AppLocalizations.of(context)!.dictionaryTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
       const SizedBox(height: 6),
-      const Text('Tra cứu, nghe phát âm và học qua ngữ cảnh.'),
+      Text(minamiUiCopy(locale, 'Tra cứu, nghe phát âm và học qua ngữ cảnh.')),
       const SizedBox(height: 18),
-      _featureCard(icon: Icons.menu_book_rounded, title: 'Từ điển Nhật – Việt', subtitle: 'Kanji, từ vựng, ngữ pháp và JLPT', color: const Color(0xFF963D43), onTap: _openDictionary),
-      _featureCard(icon: Icons.language_rounded, title: 'Từ điển Trung – Việt', subtitle: 'Chữ Hán, Pinyin và nghĩa tiếng Việt', color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
-      _featureCard(icon: Icons.record_voice_over_rounded, title: 'Phiên dịch hai chiều', subtitle: 'Việt ⇄ Nhật và Việt ⇄ Trung', color: const Color(0xFF76506C), onTap: () => _open(const MinamiVoiceTranslateScreen())),
+      _featureCard(icon: Icons.menu_book_rounded, title: minamiUiCopy(locale, 'Từ điển Nhật – Việt'), subtitle: 'Kanji, từ vựng, ngữ pháp và JLPT', color: const Color(0xFF963D43), onTap: _openDictionary),
+      _featureCard(icon: Icons.language_rounded, title: minamiUiCopy(locale, 'Từ điển Trung – Việt'), subtitle: minamiUiCopy(locale, 'Chữ Hán, Pinyin và nghĩa tiếng Việt'), color: const Color(0xFF1E5A78), onTap: () => _open(const MinamiChineseDictionaryScreen())),
+      _featureCard(icon: Icons.record_voice_over_rounded, title: minamiUiCopy(locale, 'Phiên dịch hai chiều'), subtitle: minamiUiCopy(locale, 'Việt ⇄ Nhật và Việt ⇄ Trung'), color: const Color(0xFF76506C), onTap: () => _open(const MinamiVoiceTranslateScreen())),
     ],
   );
+  }
 
-  Widget _personal() => ListView(
+  Widget _personal() {
+    final locale = Localizations.localeOf(context);
+    return ListView(
     padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
     children: [
       Text(AppLocalizations.of(context)!.personalTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
       const SizedBox(height: 6),
-      const Text('Quản lý tài khoản, kết nối cộng đồng và theo dõi hành trình học.'),
+      Text(minamiUiCopy(locale, 'Quản lý tài khoản, kết nối cộng đồng và theo dõi hành trình học.')),
       const SizedBox(height: 18),
       if (!SupabaseSocialService.instance.isLoggedIn) ...[
         SizedBox(
@@ -785,7 +792,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
             ),
             icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
             label: Text(
-              _googleLoginLoading ? 'Đang nối Google...' : 'Đăng nhập Google — không cần tạo tài khoản',
+              _googleLoginLoading ? minamiUiCopy(locale, 'Đang nối Google...') : minamiUiCopy(locale, 'Đăng nhập Google — không cần tạo tài khoản'),
               maxLines: 1,
               softWrap: false,
               style: const TextStyle(fontWeight: FontWeight.w800),
@@ -805,8 +812,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               ),
             ),
             icon: const Icon(Icons.email_rounded, size: 18),
-            label: const Text(
-              'Đăng nhập bằng Email',
+            label: Text(minamiUiCopy(locale, 'Đăng nhập bằng Email'),
               style: TextStyle(fontWeight: FontWeight.w600),
             ),
           ),
@@ -820,10 +826,11 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         ),
         const SizedBox(height: 18),
       ],
-      _featureCard(icon: Icons.account_circle_rounded, title: 'Hồ sơ học viên', subtitle: 'Thông tin tài khoản và cá nhân', color: const Color(0xFF963D43), onTap: () => _open(const MinamiProfilePage())),
-      _featureCard(icon: Icons.groups_rounded, title: 'Cộng đồng MINAMI', subtitle: 'Kết nối và trao đổi cùng người học', color: const Color(0xFF1E5A78), onTap: () => _open(const JapaneseSocialHub())),
+      _featureCard(icon: Icons.account_circle_rounded, title: minamiUiCopy(locale, 'Hồ sơ học viên'), subtitle: minamiUiCopy(locale, 'Thông tin tài khoản và cá nhân'), color: const Color(0xFF963D43), onTap: () => _open(const MinamiProfilePage())),
+      _featureCard(icon: Icons.groups_rounded, title: minamiUiCopy(locale, 'Cộng đồng MINAMI'), subtitle: minamiUiCopy(locale, 'Kết nối và trao đổi cùng người học'), color: const Color(0xFF1E5A78), onTap: () => _open(const JapaneseSocialHub())),
     ],
   );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -868,17 +875,20 @@ class _MinamiLifePage extends StatelessWidget {
   const _MinamiLifePage();
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context);
+    return Scaffold(
     backgroundColor: const Color(0xFFFAF8F6),
     body: ListView(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
       children: [
         Text(AppLocalizations.of(context)!.lifeTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
         SizedBox(height: 6),
-        Text('Hướng dẫn thực tế, dễ hiểu và có thể áp dụng ngay.'),
+        Text(minamiUiCopy(locale, 'Hướng dẫn thực tế, dễ hiểu và có thể áp dụng ngay.')),
         SizedBox(height: 14),
         CuocSongNhatBanSection(initiallyExpanded: true),
       ],
     ),
   );
+  }
 }

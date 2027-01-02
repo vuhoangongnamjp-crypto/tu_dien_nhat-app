@@ -849,6 +849,23 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         surfaceTintColor: Colors.transparent,
         actions: [
           const MinamiLanguageSwitcher(),
+          if (!SupabaseSocialService.instance.isLoggedIn)
+            IconButton(
+              key: const Key('appbar-google-login-button'),
+              tooltip: 'Đăng nhập Google',
+              onPressed: (_googleLoginLoading ||
+                      _facebookLoginLoading ||
+                      !_socialInitializationComplete)
+                  ? null
+                  : _continueWithGoogle,
+              icon: _googleLoginLoading
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.g_mobiledata_rounded, size: 30),
+            ),
           IconButton(
             tooltip: l10n.searchDictionary,
             icon: const Icon(Icons.search_rounded),

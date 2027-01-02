@@ -548,17 +548,20 @@ class _MinamiKagoshimaRoleplayScreenState
                     child: FilledButton.icon(
                       onPressed: !_authReady
                           ? null
-                          : (auth.client == null
+                          : (_authInitializationFailed ||
+                                  SupabaseSocialService.initializationError != null
                               ? _initializeGameAccess
                               : _openGameLogin),
                       icon: Icon(
-                        auth.client == null
+                        _authInitializationFailed ||
+                                SupabaseSocialService.initializationError != null
                             ? Icons.refresh_rounded
                             : Icons.g_mobiledata,
                         size: 28,
                       ),
                       label: Text(
-                        auth.client == null
+                        _authInitializationFailed ||
+                                SupabaseSocialService.initializationError != null
                             ? 'Thử kết nối lại'
                             : 'Đăng nhập / đăng ký bằng Google',
                       ),

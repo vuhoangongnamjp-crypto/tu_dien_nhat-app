@@ -1553,7 +1553,10 @@ class _MinamiKagoshimaRoleplayScreenState
                                         : _personFigure(
                                             face: '',
                                             label: _gameUserName ?? 'Bạn',
-                                            shirt: const Color(0xFFE8E2D8),
+                                            gender: _gameCharacterGender,
+                                            shirt: _gameCharacterGender == 'female'
+                                                ? const Color(0xFFC9D7C2)
+                                                : const Color(0xFFE8E2D8),
                                             walkPhase: _world.player.walkPhase,
                                             moving: _world.player.moving,
                                             facing: _world.player.facing,
@@ -1762,7 +1765,10 @@ class _MinamiKagoshimaRoleplayScreenState
                                 return _personFigure(
                                   face: '',
                                   label: _gameUserName ?? 'Bạn',
-                                  shirt: const Color(0xFFE8E2D8),
+                                  gender: _gameCharacterGender,
+                                  shirt: _gameCharacterGender == 'female'
+                                      ? const Color(0xFFC9D7C2)
+                                      : const Color(0xFFE8E2D8),
                                   walkPhase: _world.player.walkPhase,
                                   moving: _world.player.moving,
                                   facing: _world.player.facing,
@@ -2245,6 +2251,7 @@ class _MinamiKagoshimaRoleplayScreenState
     required double walkPhase,
     required bool moving,
     required int facing,
+    String? gender,
     bool backView = false,
     double sizeScale = 1,
     double headTurn = 0,
@@ -2264,6 +2271,7 @@ class _MinamiKagoshimaRoleplayScreenState
       child: CustomPaint(
         painter: _PersonPainter(
           shirt: shirt,
+          femaleStyle: gender == 'female',
           walkPhase: walkPhase,
           moving: moving,
           facing: facing,
@@ -3135,8 +3143,10 @@ class _PersonPainter extends CustomPainter {
     this.shadowOffsetX = 12,
     this.shadowLength = 46,
     this.shadowAlpha = 0.3,
+    this.femaleStyle = false,
   });
   final Color shirt;
+  final bool femaleStyle;
   final double walkPhase;
   final bool moving;
   final int facing;
@@ -3322,6 +3332,22 @@ class _PersonPainter extends CustomPainter {
         4 * u,
         Paint()..color = const Color(0xFFF0C8A0),
       );
+      // A slightly longer silhouette distinguishes the female preset
+      // without adding heavier geometry or changing movement physics.
+      if (femaleStyle) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTRB(
+              headC.dx - 16 * u,
+              headC.dy + 2 * u,
+              headC.dx + 16 * u,
+              headC.dy + 29 * u,
+            ),
+            Radius.circular(9 * u),
+          ),
+          Paint()..color = const Color(0xFF2B211C),
+        );
+      }
       // Hair mass with highlight strands
       canvas.drawOval(
         Rect.fromCenter(center: headC, width: 40 * u, height: 42 * u),
@@ -3346,6 +3372,7 @@ class _PersonPainter extends CustomPainter {
       old.walkPhase != walkPhase ||
       old.moving != moving ||
       old.shirt != shirt ||
+      old.femaleStyle != femaleStyle ||
       old.backView != backView ||
       old.headTurn != headTurn ||
       old.bowDepth != bowDepth ||

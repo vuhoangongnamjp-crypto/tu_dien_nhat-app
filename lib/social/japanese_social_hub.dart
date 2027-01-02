@@ -151,7 +151,7 @@ class _SocialAuthDialogState extends State<SocialAuthDialog> {
           ],
           const SizedBox(height: 16),
           FilledButton.icon(
-            onPressed: _loading || user != null
+            onPressed: _loading || user != null || isMinamiSocialInAppBrowser
                 ? null
                 : () => _oauth(OAuthProvider.google),
             icon: const Icon(Icons.g_mobiledata, size: 26),

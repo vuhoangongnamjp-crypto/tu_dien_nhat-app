@@ -180,6 +180,25 @@ class JapaneseDictionaryApp extends StatelessWidget {
         // Bundled CJK subset first (no tofu flash on web), then system
         // Japanese/Chinese fonts, then the engine's downloaded fallback
         // for any glyph outside the subset.
+        // Mobile/Facebook: every button is an easy thumb target.
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+        ),
+        iconButtonTheme: IconButtonThemeData(
+          style: IconButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            tapTargetSize: MaterialTapTargetSize.padded,
+          ),
+        ),
+        chipTheme: const ChipThemeData(
+          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        ),
         fontFamilyFallback: const [
           'MinamiCJK',
           'Hiragino Sans',
@@ -192,15 +211,29 @@ class JapaneseDictionaryApp extends StatelessWidget {
           'sans-serif',
         ],
       ),
-      builder: (context, child) => Column(
-        children: [
-          Expanded(child: child ?? const SizedBox.shrink()),
-          MinamiSectionNavigation(
-            navigatorKey: minamiNavigatorKey,
-            initialIndex: MinamiSectionNavigation.initialIndexForUri(Uri.base),
+      builder: (context, child) {
+        // Facebook/webview and system font settings can scale text far
+        // beyond the layout budget and push labels off a 320-390px phone.
+        // Clamp gently: still honours larger text, never breaks the layout.
+        final media = MediaQuery.of(context);
+        final scaler = media.textScaler.clamp(
+          minScaleFactor: 0.9,
+          maxScaleFactor: 1.3,
+        );
+        return MediaQuery(
+          data: media.copyWith(textScaler: scaler),
+          child: Column(
+            children: [
+              Expanded(child: child ?? const SizedBox.shrink()),
+              MinamiSectionNavigation(
+                navigatorKey: minamiNavigatorKey,
+                initialIndex:
+                    MinamiSectionNavigation.initialIndexForUri(Uri.base),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
       home: MinamiHomeShell(
         initialIndex: MinamiSectionNavigation.initialIndexForUri(Uri.base),
       ),

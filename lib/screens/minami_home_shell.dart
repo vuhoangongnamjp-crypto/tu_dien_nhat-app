@@ -45,6 +45,19 @@ class MinamiHomeShell extends StatefulWidget {
 class _MinamiHomeShellState extends State<MinamiHomeShell> {
   late int _selectedIndex = widget.initialIndex.clamp(0, 4);
 
+  // Mobile/Facebook startup: only build a tab the first time it is opened,
+  // then keep it alive. Building home+learn+dictionary+life+personal (and
+  // their data loads) up front made first paint slow in the FB webview.
+  late final Set<int> _visitedTabs = {_selectedIndex};
+
+  void _selectTab(int index) {
+    setState(() {
+      _selectedIndex = index;
+      _visitedTabs.add(index);
+    });
+    minamiSelectedSection.value = index;
+  }
+
   bool get _inAppBrowser =>
       widget.socialInAppBrowser ?? isMinamiSocialInAppBrowser;
   bool _googleLoginLoading = false;
@@ -422,6 +435,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                     _googleLoginLoading ? 'Đang nối Google...' : 'Đăng nhập Google — không cần tạo tài khoản',
                     maxLines: 1,
                     softWrap: false,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
                   ),
                 ),
@@ -486,8 +500,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
                 width: double.infinity,
                 child: FilledButton.icon(
                   onPressed: () {
-                    setState(() => _selectedIndex = 1);
-                    minamiSelectedSection.value = 1;
+                    _selectTab(1);
                   },
                   style: FilledButton.styleFrom(
                     backgroundColor: Colors.white,
@@ -630,8 +643,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
           subtitle: 'Từ vựng, Kanji, ngữ pháp N5–N1 và đọc hiểu theo cấp độ',
           color: const Color(0xFF963D43),
           onTap: () {
-            setState(() => _selectedIndex = 1);
-            minamiSelectedSection.value = 1;
+            _selectTab(1);
           },
         ),
         const SizedBox(height: 10),
@@ -813,7 +825,18 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [_home(), _learning(), _dictionary(), const _MinamiLifePage(), _personal()];
+    Widget pageAt(int index) {
+      if (!_visitedTabs.contains(index)) return const SizedBox.shrink();
+      return switch (index) {
+        0 => _home(),
+        1 => _learning(),
+        2 => _dictionary(),
+        3 => const _MinamiLifePage(),
+        _ => _personal(),
+      };
+    }
+
+    final pages = [for (var i = 0; i < 5; i++) pageAt(i)];
     final titles = ['Trang chủ', 'Học tập', 'Từ điển', 'Cuộc sống', 'Cá nhân'];
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
@@ -826,8 +849,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
             tooltip: 'Tìm kiếm từ điển',
             icon: const Icon(Icons.search_rounded),
             onPressed: () {
-              setState(() => _selectedIndex = 2);
-              minamiSelectedSection.value = 2;
+              _selectTab(2);
             },
           ),
         ],

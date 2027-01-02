@@ -506,7 +506,6 @@ class _MinamiKagoshimaRoleplayScreenState
   }
 
   Widget _memberGate() {
-    final auth = SupabaseSocialService.instance;
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),

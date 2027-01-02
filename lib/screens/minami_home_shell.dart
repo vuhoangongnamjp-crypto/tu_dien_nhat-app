@@ -712,7 +712,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   Widget _learning() => ListView(
     padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
     children: [
-      Text(AppLocalizations.of(context)?.learningTitle ?? 'Lộ trình học tập', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      Text(AppLocalizations.of(context)!.learningTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
       const SizedBox(height: 6),
       const Text('Chọn mục tiêu phù hợp. MINAMI sẽ tiếp tục mở rộng bài học và theo dõi tiến bộ theo kỹ năng.'),
       const SizedBox(height: 18),
@@ -751,7 +751,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   Widget _dictionary() => ListView(
     padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
     children: [
-      Text(AppLocalizations.of(context)?.dictionaryTitle ?? 'Từ điển MINAMI', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      Text(AppLocalizations.of(context)!.dictionaryTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
       const SizedBox(height: 6),
       const Text('Tra cứu, nghe phát âm và học qua ngữ cảnh.'),
       const SizedBox(height: 18),
@@ -764,7 +764,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   Widget _personal() => ListView(
     padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
     children: [
-      Text(AppLocalizations.of(context)?.personalTitle ?? 'Không gian cá nhân', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      Text(AppLocalizations.of(context)!.personalTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
       const SizedBox(height: 6),
       const Text('Quản lý tài khoản, kết nối cộng đồng và theo dõi hành trình học.'),
       const SizedBox(height: 18),
@@ -839,10 +839,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     }
 
     final pages = [for (var i = 0; i < 5; i++) pageAt(i)];
-    final l10n = AppLocalizations.of(context);
-    final titles = l10n == null
-        ? const ['Trang chủ', 'Học tập', 'Từ điển', 'Cuộc sống', 'Cá nhân']
-        : [l10n.navHome, l10n.navLearning, l10n.navDictionary, l10n.navLife, l10n.navPersonal];
+    final l10n = AppLocalizations.of(context)!;
+    final titles = [l10n.navHome, l10n.navLearning, l10n.navDictionary, l10n.navLife, l10n.navPersonal];
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
       appBar: AppBar(
@@ -852,7 +850,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         actions: [
           const MinamiLanguageSwitcher(),
           IconButton(
-            tooltip: l10n?.searchDictionary ?? 'Tìm kiếm từ điển',
+            tooltip: l10n.searchDictionary,
             icon: const Icon(Icons.search_rounded),
             onPressed: () {
               _selectTab(2);
@@ -875,7 +873,7 @@ class _MinamiLifePage extends StatelessWidget {
     body: ListView(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
       children: [
-        Text(AppLocalizations.of(context)?.lifeTitle ?? 'Sống tốt hơn tại Nhật', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+        Text(AppLocalizations.of(context)!.lifeTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
         SizedBox(height: 6),
         Text('Hướng dẫn thực tế, dễ hiểu và có thể áp dụng ngay.'),
         SizedBox(height: 14),

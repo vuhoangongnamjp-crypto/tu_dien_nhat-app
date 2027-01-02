@@ -803,6 +803,7 @@ class _MinamiKagoshimaRoleplayScreenState
       _hintUsedThisStep = false;
     });
     _lastSpokenJa = character.steps.first.npcJa;
+    unawaited(_connectRpgMultiplayer());
     _armHintTimer();
   }
 

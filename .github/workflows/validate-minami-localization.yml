@@ -1,6 +1,8 @@
 name: Validate MINAMI localization
 
 on:
+  push:
+    branches: [feature/minami-three-language-switcher]
   pull_request:
     branches: [main]
     paths:

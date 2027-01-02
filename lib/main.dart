@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:ui' show PlatformDispatcher;
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/app_localizations.dart';
+import 'services/minami_locale_service.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show OAuthProvider;
@@ -158,6 +161,7 @@ Future<void> main() async {
   // Render the dictionary immediately. A slow or unavailable Supabase
   // initialization must never leave the Flutter web page on a blank screen.
   runApp(const JapaneseDictionaryApp());
+  unawaited(MinamiLocaleService.load());
 }
 
 class JapaneseDictionaryApp extends StatelessWidget {
@@ -170,7 +174,17 @@ class JapaneseDictionaryApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return ValueListenableBuilder<Locale>(
+      valueListenable: MinamiLocaleService.locale,
+      builder: (context, locale, _) => MaterialApp(
+      locale: locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       navigatorKey: minamiNavigatorKey,
       debugShowCheckedModeBanner: false,
       title: 'Từ Điển Tiếng Nhật N5 - N1',
@@ -384,6 +398,7 @@ class JapaneseDictionaryApp extends StatelessWidget {
       onUnknownRoute: (settings) => MaterialPageRoute(
         settings: settings,
         builder: (_) => const MinamiHomeShell(),
+      ),
       ),
     );
   }

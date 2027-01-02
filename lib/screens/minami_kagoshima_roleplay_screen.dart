@@ -437,11 +437,11 @@ class _MinamiKagoshimaRoleplayScreenState
     );
   }
 
-  Future<void> _openGameLogin({bool signUp = false}) async {
+  Future<void> _openGameLogin() async {
     await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => SocialAuthDialog(startWithSignUp: signUp),
+      builder: (_) => const SocialAuthDialog(googleOnly: true),
     );
     await _setGameUser(SupabaseSocialService.instance.currentUser);
   }
@@ -483,19 +483,17 @@ class _MinamiKagoshimaRoleplayScreenState
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton.icon(
-                      onPressed: !_authReady ? null : () => _openGameLogin(),
-                      icon: const Icon(Icons.login_rounded),
-                      label: const Text('Đăng nhập để vào game'),
+                      onPressed: !_authReady ? null : _openGameLogin,
+                      icon: const Icon(Icons.g_mobiledata, size: 28),
+                      label: const Text('Đăng nhập / đăng ký bằng Google'),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton.icon(
-                      onPressed: !_authReady ? null : () => _openGameLogin(signUp: true),
-                      icon: const Icon(Icons.person_add_alt_1_rounded),
-                      label: const Text('Tạo tài khoản thành viên'),
-                    ),
+                  const Text(
+                    'Lần đầu dùng Google sẽ tự tạo tài khoản thành viên MINAMI. '
+                    'Bạn không cần đăng ký email và mật khẩu riêng.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, height: 1.4),
                   ),
                   const SizedBox(height: 8),
                   TextButton(

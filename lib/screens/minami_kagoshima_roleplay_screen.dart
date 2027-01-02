@@ -111,20 +111,20 @@ class _MinamiKagoshimaRoleplayScreenState
           break;
         }
       }
-      if (displayName == null) {
-        try {
-          final profile = await SupabaseSocialService.instance.client!
-              .from('profiles')
-              .select('display_name, game_character_gender, avatar_url')
-              .eq('id', user.id)
-              .maybeSingle();
-          final value = profile?['display_name']?.toString().trim();
-          if (value != null && value.isNotEmpty) displayName = value;
-          _gameCharacterGender = profile?['game_character_gender']?.toString();
-          _gameAvatarUrl = profile?['avatar_url']?.toString();
-        } catch (_) {
-          // OAuth-only accounts may not have a profiles row yet.
+      try {
+        final profile = await SupabaseSocialService.instance.client!
+            .from('profiles')
+            .select('display_name, game_character_gender, avatar_url')
+            .eq('id', user.id)
+            .maybeSingle();
+        final value = profile?['display_name']?.toString().trim();
+        if (displayName == null && value != null && value.isNotEmpty) {
+          displayName = value;
         }
+        _gameCharacterGender = profile?['game_character_gender']?.toString();
+        _gameAvatarUrl = profile?['avatar_url']?.toString();
+      } catch (_) {
+        // OAuth-only accounts may not have a profiles row yet.
       }
       displayName ??= user.email?.split('@').first;
       displayName ??= 'Thành viên MINAMI';

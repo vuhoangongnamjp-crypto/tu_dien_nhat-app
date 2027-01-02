@@ -1,0 +1,38 @@
+name: Validate MINAMI localization
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'pubspec.yaml'
+      - 'l10n.yaml'
+      - '.github/workflows/validate-minami-localization.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-localization:
+    name: Validate Flutter localization and Web build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Generate localization code
+        run: flutter gen-l10n
+      - name: Analyze changed localization integration
+        run: flutter analyze --no-pub lib/main.dart lib/screens/minami_home_shell.dart lib/screens/minami_section_navigation.dart lib/services/minami_locale_service.dart lib/widgets/minami_language_switcher.dart
+      - name: Test locale persistence
+        run: flutter test --no-pub test/minami_locale_service_test.dart
+      - name: Build Flutter Web
+        run: flutter build web --release

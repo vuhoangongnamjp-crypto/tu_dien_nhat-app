@@ -116,8 +116,10 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
             child: ValueListenableBuilder<int>(
               valueListenable: minamiSelectedSection,
               builder: (context, selectedIndex, _) {
-                final l10n = AppLocalizations.of(context)!;
-                final labels = [l10n.navHome, l10n.navLearning, l10n.navDictionary, l10n.navLife, l10n.navPersonal];
+                final l10n = AppLocalizations.of(context);
+                final labels = l10n == null
+                    ? const ['Trang chủ', 'Học tập', 'Từ điển', 'Cuộc sống', 'Cá nhân']
+                    : [l10n.navHome, l10n.navLearning, l10n.navDictionary, l10n.navLife, l10n.navPersonal];
                 return Row(
                   children: [
                     ...List.generate(_items.length, (index) {

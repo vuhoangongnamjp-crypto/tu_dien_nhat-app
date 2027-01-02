@@ -1753,7 +1753,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                           ),
                                           SizedBox(height: 4),
                                           Text(
-                                            'Đăng nhập hoặc tạo tài khoản miễn phí bằng Google/Email (Facebook sắp mở) để lưu tiến độ, kết nối bạn học và tìm người học tiếng Nhật quanh bạn.',
+                                            'Đăng nhập Google là dùng được ngay, không cần tạo tài khoản (Facebook sắp mở) để lưu tiến độ, kết nối bạn học và tìm người học tiếng Nhật quanh bạn.',
                                             style: TextStyle(
                                               fontSize: 13,
                                               height: 1.4,
@@ -1780,7 +1780,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                     ),
                                     onPressed: (_googleLoginLoading || _facebookLoginLoading) ? null : _continueWithGoogle,
                                     icon: const Icon(Icons.g_mobiledata, size: 30),
-                                    label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Đăng nhập / đăng ký bằng Google'),
+                                    label: Text(_googleLoginLoading ? 'Đang kết nối Google...' : 'Đăng nhập Google — không cần tạo tài khoản', maxLines: 1, softWrap: false),
                                   ),
                                 ),
                                 const SizedBox(height: 10),
@@ -1792,7 +1792,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                 ),
                                 const SizedBox(height: 6),
                                 const Text(
-                                  'Đăng nhập Facebook sắp mở. Hiện tại hãy đăng nhập Google hoặc Email ngay tại đây, kể cả khi mở từ Facebook. Từ điển vẫn miễn phí kể cả khi chưa đăng nhập.',
+                                  'Đăng nhập Facebook sắp mở. Hiện tại bấm Đăng nhập Google ngay tại đây, kể cả khi mở từ Facebook. Từ điển vẫn miễn phí kể cả khi chưa đăng nhập.',
                                   style: TextStyle(fontSize: 12, color: Color(0xFF80696A)),
                                 ),
                               ],

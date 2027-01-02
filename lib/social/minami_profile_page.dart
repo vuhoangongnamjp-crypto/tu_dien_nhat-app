@@ -257,7 +257,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
     if (service.currentUser == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Đăng nhập Google/Email để kết bạn và nhắn tin nhé (Facebook sắp mở). Bạn vẫn xem được trang cá nhân này mà không cần đăng nhập.'),
+          content: const Text('Đăng nhập Google là dùng được ngay, không cần tạo tài khoản, để kết bạn và nhắn tin nhé (Facebook sắp mở). Bạn vẫn xem được trang cá nhân này mà không cần đăng nhập.'),
           duration: const Duration(seconds: 10),
           action: SnackBarAction(
             label: 'Đăng nhập Google',
@@ -511,15 +511,17 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
               child: FilledButton.icon(
                 onPressed: _continueWithGoogle,
                 style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
+                  minimumSize: const Size.fromHeight(56),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
                 icon: const Icon(Icons.g_mobiledata_rounded, size: 26),
                 label: const Text(
-                  'Đăng nhập Google',
-                  style: TextStyle(fontWeight: FontWeight.w800),
+                  'Đăng nhập Google — không cần tạo tài khoản',
+                  maxLines: 1,
+                  softWrap: false,
+                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800),
                 ),
               ),
             ),
@@ -530,7 +532,7 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Đăng nhập Google/Email để kết bạn, chat và tìm bạn học gần mình. Đăng nhập Facebook sắp mở.',
+              'Đăng nhập Google là dùng được ngay, không cần tạo tài khoản, để kết bạn, chat và tìm bạn học gần mình. Đăng nhập Facebook sắp mở.',
               style: TextStyle(color: Color(0xFF686868), height: 1.4),
             ),
           ],

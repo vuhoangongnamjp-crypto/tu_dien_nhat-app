@@ -56,13 +56,17 @@ void main() {
       expect(find.text('Feature deep link detail'), findsOneWidget);
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
 
-      await tester.tap(find.byKey(const ValueKey('minami-nav-3')));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Section 3'), findsOneWidget);
-      expect(find.text('Section content 3'), findsOneWidget);
+      // Every bottom tab must open its own section — especially Cuộc sống
+      // (index 3), which must not bounce back to Trang chủ (index 0).
+      for (var index = 0; index < 5; index++) {
+        await tester.tap(find.byKey(ValueKey('minami-nav-$index')));
+        await tester.pumpAndSettle();
+        expect(find.text('Section $index'), findsOneWidget,
+            reason: 'Tab $index did not open its section');
+        expect(find.text('Section content $index'), findsOneWidget);
+        expect(minamiSelectedSection.value, index);
+      }
       expect(find.byType(MinamiSectionNavigation), findsOneWidget);
-      expect(minamiSelectedSection.value, 3);
 
       // A shell-level tab change (for example the app-bar search shortcut)
       // must update the persistent bar rather than leaving a stale highlight.

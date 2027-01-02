@@ -80,7 +80,7 @@ window.MinamiGame3D = {
     if (!el) { this.state.error = 'no-host'; return; }
     const cfg = SCENES[city] || SCENES.kagoshima;
     this.state = { u, v, fps: 0, moving: false, ready: false, error: '' };
-    el.innerHTML = '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#a9cfe8,#e8f3e4);color:#7a2e35;font:700 15px sans-serif">MINAMI 3D · Đang tải cảnh đi lại…</div>';
+    el.innerHTML = '';
 
     const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
@@ -92,6 +92,35 @@ window.MinamiGame3D = {
     scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa37a, 1.15));
     const sun = new THREE.DirectionalLight(0xfff2dd, 1.6);
     sun.position.set(60, 120, 40); scene.add(sun);
+
+    // Ground + road drawn immediately, before the GLTF arrives, so the
+    // player never stares at an empty blue sky while the model loads
+    // (or if it fails on a weak phone/Facebook webview).
+    const spanX = cfg.x[1] - cfg.x[0], spanZ = cfg.z[1] - cfg.z[0];
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(spanX * 1.6, spanZ * 2.2),
+      new THREE.MeshLambertMaterial({ color: 0x9db98a }));
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.set((cfg.x[0] + cfg.x[1]) / 2, -0.05,
+                        (cfg.z[0] + cfg.z[1]) / 2);
+    scene.add(ground);
+    const road = new THREE.Mesh(
+      new THREE.PlaneGeometry(spanX * 1.6, spanZ * 0.42),
+      new THREE.MeshLambertMaterial({ color: 0x8d8d94 }));
+    road.rotation.x = -Math.PI / 2;
+    road.position.set((cfg.x[0] + cfg.x[1]) / 2, 0,
+                      cfg.z[0] + spanZ * 0.62);
+    scene.add(road);
+
+    // Attach the canvas NOW and place the camera behind the player from
+    // the first frame; waiting for the GLTF left a blue loading screen.
+    renderer.domElement.style.cssText =
+      'position:absolute;inset:0;width:100%;height:100%;touch-action:none';
+    el.appendChild(renderer.domElement);
+    const startX = cfg.x[0] + u * spanX, startZ = cfg.z[0] + v * spanZ;
+    camera.position.set(startX, cfg.camHeight, startZ + cfg.camDist);
+    camera.lookAt(startX, 4, startZ - 12);
+    this.state.ready = true;
 
     const player = makePerson(0xe8e2d8, 0x33506e);
     scene.add(player);
@@ -115,11 +144,13 @@ window.MinamiGame3D = {
     new GLTFLoader().load(modelUrl, (gltf) => {
       if (!S || S.renderer !== renderer) return;
       scene.add(gltf.scene);
-      el.innerHTML = '';
-      el.appendChild(renderer.domElement);
-      renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:none';
-      window.MinamiGame3D.state.ready = true;
-    }, undefined, () => { window.MinamiGame3D.state.error = 'model-load'; });
+    }, undefined, () => {
+      // Model failed: keep playing on the ground/road scene instead of
+      // bouncing to a blue/blank screen. Only WebGL failure is fatal.
+      if (S && S.renderer === renderer) {
+        window.MinamiGame3D.state.modelError = 'model-load';
+      }
+    });
 
     const collide = (nu, nv) => {
       nu = Math.min(0.985, Math.max(0.015, nu));

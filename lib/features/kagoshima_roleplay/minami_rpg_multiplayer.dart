@@ -394,7 +394,15 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
         nearby.add(player.userId);
         if (!_voicePeers.containsKey(player.userId) &&
             user.id.compareTo(player.userId) < 0) {
-          await _createVoicePeer(player.userId, makeOffer: true);
+          try {
+            await _createVoicePeer(player.userId, makeOffer: true);
+          } catch (_) {
+            final failedPeer = _voicePeers.remove(player.userId);
+            try {
+              await failedPeer?.close();
+              await failedPeer?.dispose();
+            } catch (_) {}
+          }
         }
       }
     }

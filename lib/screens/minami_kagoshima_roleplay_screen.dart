@@ -201,7 +201,8 @@ class _MinamiKagoshimaRoleplayScreenState
     try {
       final file = await FilePicker.pickFile(type: FileType.image);
       if (file == null) return;
-      if (file.size > 5 * 1024 * 1024) {
+      final fileSize = file.lengthSync() ?? await file.length();
+      if (fileSize != null && fileSize > 5 * 1024 * 1024) {
         _showGameMessage('Ảnh đại diện tối đa 5 MB nhé.');
         return;
       }

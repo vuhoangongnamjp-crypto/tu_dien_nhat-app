@@ -68,6 +68,8 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     required String displayName,
     String? gender,
     String? avatarUrl,
+    required double x,
+    required double y,
   }) async {
     if (_sceneId == sceneId && _channel != null) {
       _displayName = displayName;
@@ -110,6 +112,8 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
         'gender': _gender,
         'avatar_url': _avatarUrl,
         'scene_id': sceneId,
+        'x': x,
+        'y': y,
       });
       _readPresence();
     });

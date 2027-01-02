@@ -2,6 +2,30 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 
+/// Canonical Flutter asset-key and Web bundle URL handling for RPG models.
+///
+/// Repository/pubspec asset keys use one "assets/" prefix. Flutter Web
+/// publishes those keys below its own "assets/" bundle directory, so the
+/// browser URL intentionally contains "assets/assets/". Normalize incoming
+/// keys first so an already-prefixed key can never add a third segment.
+class MinamiRpgAssetPath {
+  static String assetKey(String path) {
+    var normalized = path.trim().replaceAll(String.fromCharCode(92), '/');
+    while (normalized.startsWith('/')) {
+      normalized = normalized.substring(1);
+    }
+    while (normalized.startsWith('assets/assets/')) {
+      normalized = normalized.substring('assets/'.length);
+    }
+    if (!normalized.startsWith('assets/')) {
+      normalized = 'assets/$normalized';
+    }
+    return normalized;
+  }
+
+  static String webBundleUrl(String path) => 'assets/${assetKey(path)}';
+}
+
 /// Walkable photographic 3D preview for Kagoshima-Chuo Station.
 ///
 /// The existing WorldEngine remains the single source of player movement.
@@ -25,7 +49,7 @@ class HybridKagoshima3DPreview extends StatelessWidget {
   static const assetPath = 'assets/models/kagoshima_chuo_hybrid.gltf';
 
   /// URL emitted by Flutter Web for [assetPath].
-  static const webAssetUrl = 'assets/$assetPath';
+  static String get webAssetUrl => MinamiRpgAssetPath.webBundleUrl(assetPath);
 
   static String get modelSrc => kIsWeb ? webAssetUrl : assetPath;
 

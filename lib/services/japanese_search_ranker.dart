@@ -114,6 +114,7 @@ class JapaneseSearchRanker {
     final example = (entry['example'] ?? '').trim();
     copy['kanjiNorm'] = (entry['kanji'] ?? '').trim().toLowerCase();
     copy['kanaNorm'] = kana.toLowerCase();
+    copy['kanaPlainNorm'] = kana.toLowerCase().replaceAll(' ', '');
     copy['romajiNorm'] = romaji;
     copy['moraCount'] = kana.runes.length.toString();
     copy['tokenLen'] = romaji.length.toString();
@@ -150,7 +151,7 @@ class JapaneseSearchRanker {
     if (query.isEmpty) return 0;
     final kanji = entry['kanjiNorm'] ?? (entry['kanji'] ?? '').trim().toLowerCase();
     final kana = entry['kanaNorm'] ?? (entry['hiragana'] ?? '').trim().toLowerCase();
-    final kanaPlain = kana.replaceAll(' ', '');
+    final kanaPlain = entry['kanaPlainNorm'] ?? kana.replaceAll(' ', '');
     final romaji = entry['romajiNorm'] ?? kanaToRomaji(kana);
     final meaning = entry['meaningLower'] ??
         (entry['meaningVi'] ?? entry['meaning'] ?? '').toLowerCase();

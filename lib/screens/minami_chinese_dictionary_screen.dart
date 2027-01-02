@@ -242,7 +242,7 @@ class _MinamiChineseDictionaryScreenState
       _translationNotice = null;
       _status = 'Đang tìm kiếm…';
     });
-    _searchDebounce = Timer(const Duration(milliseconds: 160), () {
+    _searchDebounce = Timer(const Duration(milliseconds: 60), () {
       _runSearch(unfocus: false);
     });
   }

@@ -1,6 +1,6 @@
 {{flutter_js}}
 {{flutter_build_config}}
-// MINAMI v2027.01.02.8: deliberately load WITHOUT serviceWorkerSettings.
+// MINAMI v2027.01.02.9: deliberately load WITHOUT serviceWorkerSettings.
 //
 // Flutter deprecated service worker only
 // registers when a service-worker registration already exists, then it

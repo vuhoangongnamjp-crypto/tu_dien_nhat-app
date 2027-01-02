@@ -316,7 +316,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
               children: [
                 const MinamiLogoMark(size: 42),
                 const SizedBox(width: 12),
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -724,7 +724,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         spacing: 8,
         runSpacing: 8,
         children: ['N1', 'N2', 'N3'].map((level) => ActionChip(
-          label: Text(minamiUiCopy(locale, 'Đọc hiểu $level')),
+          label: Text('${minamiUiCopy(locale, 'Đọc hiểu')} $level'),
           onPressed: () => _open(DokkaiScreen(level: level)),
         )).toList(),
       ),

@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' as flutter_l10n;
+import 'package:tu_dien_nhat/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tu_dien_nhat/screens/minami_section_navigation.dart';
 
@@ -15,6 +17,13 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           navigatorKey: navigatorKey,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            flutter_l10n.GlobalMaterialLocalizations.delegate,
+            flutter_l10n.GlobalWidgetsLocalizations.delegate,
+            flutter_l10n.GlobalCupertinoLocalizations.delegate,
+          ],
           home: const Scaffold(
             body: Center(child: Text('MINAMI home')),
           ),

@@ -3,10 +3,41 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tu_dien_nhat/features/kagoshima_roleplay/game_sfx.dart';
 import 'package:tu_dien_nhat/features/kagoshima_roleplay/kagoshima_roleplay_data.dart';
+import 'package:tu_dien_nhat/features/kagoshima_roleplay/minami_rpg_multiplayer.dart';
 import 'package:tu_dien_nhat/features/kagoshima_roleplay/roleplay_world.dart';
 import 'package:tu_dien_nhat/screens/minami_kagoshima_roleplay_screen.dart';
+import 'package:tu_dien_nhat/social/supabase_social_service.dart';
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({});
+    // Start Supabase outside widget-test fake async so GoTrue's auto-refresh
+    // timer is not left pending when the Google-only login dialog is tested.
+    await SupabaseSocialService.initialize();
+  });
+
+  test('remote RPG player payload preserves identity and scene position', () {
+    final player = RpgRemotePlayer.fromPayload({
+      'user_id': 'member-1',
+      'display_name': 'Nam',
+      'scene_id': 'street',
+      'x': 120.5,
+      'y': 88,
+      'gender': 'male',
+      'avatar_url': 'https://example.test/avatar.png',
+      'voice_enabled': true,
+    });
+    expect(player.userId, 'member-1');
+    expect(player.displayName, 'Nam');
+    expect(player.sceneId, 'street');
+    expect(player.x, 120.5);
+    expect(player.y, 88);
+    expect(player.gender, 'male');
+    expect(player.avatarUrl, 'https://example.test/avatar.png');
+    expect(player.voiceEnabled, isTrue);
+  });
+
   group('Kagoshima roleplay data', () {
     test('eight locations and eight characters, each with a quest', () {
       expect(kagoshimaLocations, hasLength(8));
@@ -249,9 +280,52 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('MINAMI RPG dành cho thành viên'), findsOneWidget);
-      expect(find.text('Đăng nhập để vào game'), findsOneWidget);
-      expect(find.text('Tạo tài khoản thành viên'), findsOneWidget);
+      expect(find.text('Đăng nhập / đăng ký bằng Google'), findsOneWidget);
+      expect(find.textContaining('Lần đầu dùng Google'), findsOneWidget);
+      expect(find.text('Tạo tài khoản thành viên'), findsNothing);
       expect(find.byKey(const Key('game-minimap')), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('game login opens Google-only Supabase OAuth dialog', (tester) async {
+      tester.view.physicalSize = const Size(390, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: MinamiKagoshimaRoleplayScreen(testUnauthenticated: true),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Đăng nhập / đăng ký bằng Google'));
+      await tester.pumpAndSettle();
+      expect(find.text('Đăng nhập MINAMI RPG'), findsOneWidget);
+      expect(find.text('Tiếp tục với Google'), findsOneWidget);
+      expect(find.text('Đăng nhập Email'), findsNothing);
+      expect(find.text('Đăng nhập Facebook'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('offers male/female presets and keeps photo upload optional', (tester) async {
+      tester.view.physicalSize = const Size(390, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: MinamiKagoshimaRoleplayScreen(testCharacterSetup: true),
+        ),
+      );
+      await tester.pump();
+      expect(find.text('Tạo nhân vật MINAMI RPG'), findsOneWidget);
+      expect(find.byKey(const Key('rpg-character-male')), findsOneWidget);
+      expect(find.byKey(const Key('rpg-character-female')), findsOneWidget);
+      expect(find.text('Ảnh đại diện (không bắt buộc)'), findsOneWidget);
+      expect(find.text('Chọn ảnh từ thiết bị'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('rpg-character-female')));
+      await tester.pump();
+      expect(tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, 'Vào thế giới 3D'),
+      ).onPressed, isNotNull);
       expect(tester.takeException(), isNull);
     });
 

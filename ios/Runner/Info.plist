@@ -54,7 +54,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>MINAMI chỉ sử dụng vị trí khi bạn chủ động chọn tìm trường lái xe gần mình. Bạn vẫn có thể chọn tỉnh/thành thủ công.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>MINAMI cần quyền micro để sử dụng máy phiên dịch giọng nói 2 chiều Việt - Nhật - Trung.</string>
+	<string>MINAMI chỉ sử dụng micro khi bạn chủ động bật phiên dịch giọng nói hoặc voice chat trong MINAMI RPG.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>MINAMI cần quyền nhận diện giọng nói để chuyển lời nói thành văn bản và phiên dịch 2 chiều.</string>
 	<key>UILaunchStoryboardName</key>

@@ -1,15 +1,22 @@
-// MINAMI fast-load service worker (v2027.01.02.7).
+// MINAMI fast-load service worker (v2027.01.02.8).
 // Cache-first/stale-while-revalidate ONLY for heavy, effectively immutable
-// assets (CanvasKit wasm ~3MB, 3D models, game photos, CJK font,
-// model-viewer, Three.js CDN). HTML, flutter_bootstrap.js and main.dart.js
-// are never cached here, so a new deploy is picked up immediately and a
-// stale bundle can never white-screen the app.
-const CACHE = 'minami-assets-v7';
+// assets (3D models, game photos, CJK font, dictionary.json, model-viewer,
+// Three.js CDN). HTML, flutter_bootstrap.js, main.dart.js and CanvasKit
+// are NEVER cached here:
+// - HTML/bootstrap/main: a new deploy is picked up immediately.
+// - CanvasKit: the engine JS/wasm must match the deployed main.dart.js
+//   build; serving a stale cached engine next to a fresh bundle can
+//   white-screen the app. HTTP caching (ETag) covers repeat loads.
+// This is the ONLY service worker: web/flutter_bootstrap.js loads Flutter
+// without serviceWorkerSettings so Flutter's deprecated worker never
+// registers, unregisters and force-reloads the page (the v7 white-screen
+// / slow-dictionary regression on phones and Facebook webview).
+const CACHE = 'minami-assets-v8';
 const HEAVY = [
-  /\/canvaskit\//,
   /\/assets\/assets\/models\//,
   /\/assets\/assets\/images\//,
   /\/assets\/assets\/fonts\//,
+  /\/assets\/assets\/dictionary\.json$/,
   /model-viewer\.min\.js$/,
   /cdn\.jsdelivr\.net\/npm\/three@/,
 ];

@@ -40,8 +40,17 @@ if (!window._flutter) {
 }
 _flutter.buildConfig = {"engineRevision":"9cd60c2018612c4602571f959abc20236181c996","wasmHashes":{"wimp.wasm":"ff8c68c4930436f8b0e9e18d75e8dd643c4f0c6fc26acb52de6ed7196b05d113","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e"},"builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}]};
 
-_flutter.loader.load({
-  serviceWorkerSettings: {
-    serviceWorkerVersion: "2963492643" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */
-  }
-});
+// MINAMI v2027.01.02.8: deliberately load WITHOUT serviceWorkerSettings.
+//
+// Flutter deprecated service worker only
+// registers when a service-worker registration already exists, then it
+// unregisters itself and reloads every client (client.navigate). Since
+// PR #134 registered our own /minami_sw.js for fast repeat loads, the
+// next visit saw that registration, installed Flutter's worker, and
+// force-reloaded the page: white screen / slow open / dictionary search
+// interrupted on phones and in the Facebook webview, every other visit.
+//
+// Loading with no serviceWorkerSettings makes the Flutter loader skip
+// service-worker handling entirely, so /minami_sw.js is the only worker
+// and nothing reloads the page behind the user's back.
+_flutter.loader.load();

@@ -349,7 +349,7 @@ class _MinamiKagoshimaRoleplayScreenState
                   ),
                   const SizedBox(height: 4),
                   const Text(
-                    'Bạn có thể tải ảnh để cá nhân hoá hồ sơ. Không tải ảnh vẫn chơi bình thường bằng nhân vật mẫu đã chọn.',
+                    'Bạn có thể tải ảnh để cá nhân hoá hồ sơ; ảnh sẽ hiển thị với người chơi khác. Không tải ảnh vẫn chơi bình thường bằng nhân vật mẫu đã chọn.',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 12, height: 1.4),
                   ),
@@ -1264,7 +1264,9 @@ class _MinamiKagoshimaRoleplayScreenState
   Widget _voiceControls() {
     final voice = _rpgMultiplayer;
     if (voice == null || !voice.voiceEnabled) {
-      return FilledButton.icon(
+      return Tooltip(
+        message: 'Khi bật, micro truyền giọng nói tới người chơi bật voice ở gần bạn.',
+        child: FilledButton.icon(
         key: const Key('rpg-voice-join'),
         onPressed: () async {
           try {
@@ -1283,6 +1285,7 @@ class _MinamiKagoshimaRoleplayScreenState
           foregroundColor: Colors.white,
           visualDensity: VisualDensity.compact,
         ),
+      ),
       );
     }
     return DecoratedBox(

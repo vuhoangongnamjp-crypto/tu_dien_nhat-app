@@ -155,7 +155,8 @@ class _Hybrid3DPreview extends StatelessWidget {
               '</div>'
               '<div slot="progress-bar" class="minami-3d-progress">'
               '<div class="minami-3d-progress-bar"></div></div>',
-          relatedCss: '.minami-3d-poster{position:absolute;inset:0;'
+          relatedCss: '#$viewerId{touch-action:none}'
+              '.minami-3d-poster{position:absolute;inset:0;'
               'display:flex;flex-direction:column;align-items:center;'
               'justify-content:center;gap:8px;'
               'background:linear-gradient(180deg,#a9cfe8,#e8f3e4);'

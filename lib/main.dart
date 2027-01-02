@@ -4,6 +4,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' as flutter_l10n;
 import 'l10n/app_localizations.dart';
+import 'l10n/minami_framework_localizations.dart';
 import 'services/minami_locale_service.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_web_plugins/url_strategy.dart';
@@ -181,6 +182,8 @@ class JapaneseDictionaryApp extends StatelessWidget {
       supportedLocales: MinamiLocaleService.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,
+        MinamiMaterialLocalizationsDelegate(),
+        MinamiCupertinoLocalizationsDelegate(),
         flutter_l10n.GlobalMaterialLocalizations.delegate,
         flutter_l10n.GlobalWidgetsLocalizations.delegate,
         flutter_l10n.GlobalCupertinoLocalizations.delegate,

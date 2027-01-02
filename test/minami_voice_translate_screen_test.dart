@@ -299,4 +299,55 @@ void main() {
     expect(find.textContaining('CORS'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Interim speech shows debounced preview, final uses cache',
+      (tester) async {
+    var requests = 0;
+    final fakeSpeech = _FakeSpeechController(available: true);
+    final mockClient = MockClient((request) async {
+      requests++;
+      return http.Response.bytes(
+        utf8.encode('[[["ありがとう","Cảm ơn bạn"]]]'),
+        200,
+      );
+    });
+    final spoken = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: MinamiVoiceTranslateScreen(
+          initialPair: VoiceInterpreterPair.viJa,
+          speechController: fakeSpeech,
+          httpClient: mockClient,
+          speakHandler: (text, lang, _) async => spoken.add('$lang:$text'),
+          stopSpeakHandler: () async {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('interpreter_mic_vi')));
+    await tester.pump();
+    expect(fakeSpeech.lastLocaleId, 'vi_VN');
+
+    // Partial (interim) result: preview after 600ms debounce, no TTS yet.
+    fakeSpeech.emitResult('Cảm ơn bạn', isFinal: false);
+    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump();
+    expect(find.byKey(const Key('interpreter_preview')), findsOneWidget);
+    expect(find.textContaining('ありがとう'), findsWidgets);
+    expect(spoken, isEmpty);
+    expect(requests, 1);
+    expect(
+      MinamiTranslationService.peekCache('Cảm ơn bạn', from: 'vi-VN', to: 'ja-JP'),
+      'ありがとう',
+    );
+
+    // Final same sentence: cache hit, no second network request, TTS runs.
+    fakeSpeech.emitResult('Cảm ơn bạn', isFinal: true);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pumpAndSettle();
+    expect(requests, 1, reason: 'final must reuse interim cache');
+    expect(spoken, ['ja-JP:ありがとう']);
+    expect(tester.takeException(), isNull);
+  });
 }

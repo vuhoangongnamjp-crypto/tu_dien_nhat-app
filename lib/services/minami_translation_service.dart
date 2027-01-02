@@ -33,6 +33,11 @@ class MinamiTranslationException implements Exception {
 class MinamiTranslationService {
   static const int _maxCacheEntries = 200;
   static final Map<String, String> _cache = {};
+
+  /// One shared client for the whole session: reusing the connection
+  /// (keep-alive/TLS) makes repeat translations noticeably faster than
+  /// opening a fresh client per sentence in a live conversation.
+  static final http.Client _sharedClient = http.Client();
   static final Map<String, Future<MinamiTranslationResult>> _inFlight = {};
 
   @visibleForTesting
@@ -82,12 +87,25 @@ class MinamiTranslationService {
     return text;
   }
 
+  /// Instant cached translation for interim/partial speech preview, or
+  /// null. Lets the interpreter show a result with zero network wait when
+  /// the same sentence was just previewed while the user was speaking.
+  static String? peekCache(
+    String text, {
+    required String from,
+    required String to,
+  }) {
+    final value = text.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (value.isEmpty) return null;
+    return _cache['${normalizeLangCode(from)}>${normalizeLangCode(to)}:$value'];
+  }
+
   static Future<MinamiTranslationResult> translate(
     String text, {
     required String from,
     required String to,
     http.Client? client,
-    Duration timeout = const Duration(seconds: 8),
+    Duration timeout = const Duration(seconds: 5),
     bool useCache = true,
   }) async {
     final value = text.trim();
@@ -101,7 +119,7 @@ class MinamiTranslationService {
       return MinamiTranslationResult(text: value, provider: 'identity');
     }
 
-    final cacheKey = '$sl>$tl:$value';
+    final cacheKey = '$sl>$tl:${value.replaceAll(RegExp(r'\s+'), ' ')}';
     if (useCache && _cache.containsKey(cacheKey)) {
       final cached = _cache[cacheKey]!;
       _putCache(cacheKey, cached);
@@ -148,11 +166,11 @@ class MinamiTranslationService {
     required Duration timeout,
     required bool useCache,
   }) async {
-    final httpClient = client ?? http.Client();
-    final ownsClient = client == null;
+    // Shared/mock clients are never closed here (keep-alive reuse).
+    final httpClient = client ?? _sharedClient;
     String primaryError;
 
-    try {
+    {
       try {
         final primary = await _translateWithGoogle(
           httpClient,
@@ -182,7 +200,11 @@ class MinamiTranslationService {
           value,
           sl,
           tl,
-          timeout,
+          // Conversation latency budget: primary 5s + fallback 4s worst
+          // case, instead of 8s + 8s of silence between two speakers.
+          timeout > const Duration(seconds: 4)
+              ? const Duration(seconds: 4)
+              : timeout,
         );
         if (fallback.isNotEmpty) {
           if (useCache) _putCache(cacheKey, fallback);
@@ -207,10 +229,6 @@ class MinamiTranslationService {
       }
 
       throw MinamiTranslationException(primaryError);
-    } finally {
-      if (ownsClient) {
-        httpClient.close();
-      }
     }
   }
 

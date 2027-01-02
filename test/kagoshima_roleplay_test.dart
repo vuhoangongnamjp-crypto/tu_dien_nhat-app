@@ -445,11 +445,11 @@ void main() {
         'acceptance: version, player label, audio bar and chips visible',
         (tester) async {
       await pumpGame(tester);
-      expect(find.text('2.5D v2027.01.02.8 · Hết trắng, tra từ nhanh, joystick thẳng'), findsOneWidget);
+      expect(find.text('2.5D v2027.01.02.9 · Tra từ tức thì, joystick thẳng'), findsOneWidget);
       expect(find.byKey(const Key('person-label-Thành viên kiểm thử')), findsOneWidget);
       await tester.tap(find.byKey(const Key('city-dazaifu')));
       await tester.pumpAndSettle();
-      expect(find.text('2.5D v2027.01.02.8 · Hết trắng, tra từ nhanh, joystick thẳng'), findsOneWidget);
+      expect(find.text('2.5D v2027.01.02.9 · Tra từ tức thì, joystick thẳng'), findsOneWidget);
       await tester.ensureVisible(find.textContaining('Mei · Miko'));
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Mei · Miko'));

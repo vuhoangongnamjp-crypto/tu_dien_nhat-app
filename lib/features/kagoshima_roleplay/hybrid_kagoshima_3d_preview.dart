@@ -39,9 +39,9 @@ class HybridKagoshima3DPreview extends StatelessWidget {
   static String cameraTargetFor(Offset position) {
     final xProgress = (position.dx / 2620).clamp(0.0, 1.0);
     final yProgress = (position.dy / 760).clamp(0.0, 1.0);
-    final x = (xProgress - 0.5) * 54;
-    final z = -18 + (yProgress - 0.5) * 25.8;
-    return '${x.toStringAsFixed(2)}m 20m ${z.toStringAsFixed(2)}m';
+    final x = (xProgress - 0.5) * 170;
+    final z = -18 + (yProgress - 0.5) * 64;
+    return '${x.toStringAsFixed(2)}m 7m ${z.toStringAsFixed(2)}m';
   }
 
   @override
@@ -51,8 +51,11 @@ class HybridKagoshima3DPreview extends StatelessWidget {
         src: modelSrc,
         alt: 'Kagoshima-Chuo Station and AMU Plaza 3D pilot scene',
         banner:
-            'KAGOSHIMA-CHUO · HYBRID 3D\nJoystick / WASD để đi · kéo để xoay camera\nNhân vật dùng chung điều khiển với bản 2.5D',
+            'KAGOSHIMA-CHUO · ĐI LẠI 3D\nJoystick / WASD / chạm để đi trong cảnh 3D',
         cameraTarget: cameraTargetFor(playerPosition),
+        cameraOrbit: '8deg 66deg 62m',
+        minCameraOrbit: '-55deg 44deg 34m',
+        maxCameraOrbit: '55deg 80deg 125m',
         playerOverlay: playerOverlay,
       );
 }
@@ -80,9 +83,9 @@ class HybridDazaifu3DPreview extends StatelessWidget {
   static String cameraTargetFor(Offset position) {
     final xProgress = (position.dx / 2050).clamp(0.0, 1.0);
     final yProgress = (position.dy / 760).clamp(0.0, 1.0);
-    final x = (xProgress - 0.5) * 300;
-    final z = 10 + (yProgress - 0.5) * 40;
-    return '${x.toStringAsFixed(2)}m 16m ${z.toStringAsFixed(2)}m';
+    final x = (xProgress - 0.5) * 340;
+    final z = 10 + (yProgress - 0.5) * 84;
+    return '${x.toStringAsFixed(2)}m 7m ${z.toStringAsFixed(2)}m';
   }
 
   @override
@@ -92,8 +95,11 @@ class HybridDazaifu3DPreview extends StatelessWidget {
         src: modelSrc,
         alt: 'Dazaifu university and Tenmangu shrine 3D hybrid scene',
         banner:
-            'DAZAIFU · HYBRID 3D\nTrường 日本経済大学 → 鳥居 → 太鼓橋 → 本殿\nJoystick / WASD để đi · ảnh thật của Nam',
+            'DAZAIFU · ĐI LẠI 3D\nTrường 日本経済大学 → 鳥居 → 太鼓橋 → 本殿\nJoystick / WASD / chạm để đi trong cảnh 3D',
         cameraTarget: cameraTargetFor(playerPosition),
+        cameraOrbit: '8deg 66deg 78m',
+        minCameraOrbit: '-55deg 44deg 40m',
+        maxCameraOrbit: '55deg 80deg 155m',
         playerOverlay: playerOverlay,
       );
 }
@@ -106,6 +112,9 @@ class _Hybrid3DPreview extends StatelessWidget {
     required this.alt,
     required this.banner,
     required this.cameraTarget,
+    required this.cameraOrbit,
+    required this.minCameraOrbit,
+    required this.maxCameraOrbit,
     required this.playerOverlay,
   });
   final Key modelKey;
@@ -114,6 +123,9 @@ class _Hybrid3DPreview extends StatelessWidget {
   final String alt;
   final String banner;
   final String cameraTarget;
+  final String cameraOrbit;
+  final String minCameraOrbit;
+  final String maxCameraOrbit;
   final Widget? playerOverlay;
 
   @override
@@ -127,7 +139,7 @@ class _Hybrid3DPreview extends StatelessWidget {
           // Transparent: the 2.5D street/photo scene stays painted
           // underneath, so a slow/failed model load can never leave
           // an empty sky-blue frame (Nam's iMac screenshot).
-          backgroundColor: Colors.transparent,
+          backgroundColor: const Color(0xFFA9CFE8),
           loading: Loading.eager,
           alt: alt,
           ar: false,
@@ -137,22 +149,25 @@ class _Hybrid3DPreview extends StatelessWidget {
           interactionPrompt: InteractionPrompt.none,
           cameraControls: true,
           disableZoom: false,
-          cameraOrbit: '8deg 64deg 215m',
+          cameraOrbit: cameraOrbit,
+          // Camera must track the walking player immediately, not lag
+          // behind with model-viewer's slow default interpolation.
+          interpolationDecay: 240,
           cameraTarget: cameraTarget,
-          minCameraOrbit: '-48deg 42deg 95m',
-          maxCameraOrbit: '48deg 82deg 340m',
+          minCameraOrbit: minCameraOrbit,
+          maxCameraOrbit: maxCameraOrbit,
           fieldOfView: '32deg',
           minFieldOfView: '24deg',
           maxFieldOfView: '42deg',
-          exposure: 1.25,
-          shadowIntensity: 0.85,
-          shadowSoftness: 0.8,
+          exposure: 1.12,
+          // Real-time shadows are the priciest part on phones/Facebook
+          // webview; the models already carry baked shading.
+          shadowIntensity: 0,
           id: viewerId,
           // Never a blank white screen while the ~1 MB model downloads
           // (or if WebGL/the network fails): a poster with a loading
           // message stays up until the scene actually reveals.
-          innerModelViewerHtml:
-              '<div slot="poster" class="minami-3d-poster">'
+          innerModelViewerHtml: '<div slot="poster" class="minami-3d-poster">'
               '<div class="minami-3d-poster-title">MINAMI 3D</div>'
               '<div class="minami-3d-poster-text">Đang tải cảnh 3D… Nếu lâu quá, tắt/bật lại nút 3D nhé.</div>'
               '</div>'
@@ -176,7 +191,7 @@ class _Hybrid3DPreview extends StatelessWidget {
           Positioned(
             left: 0,
             right: 0,
-            bottom: 30,
+            bottom: 16,
             child: IgnorePointer(
               child: Center(child: playerOverlay),
             ),

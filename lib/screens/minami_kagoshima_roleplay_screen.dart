@@ -22,6 +22,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, User;
 import '../features/kagoshima_roleplay/game_sfx.dart';
 import '../social/japanese_social_hub.dart' show SocialAuthDialog;
 import '../social/supabase_social_service.dart';
+import '../features/kagoshima_roleplay/game3d_bridge.dart';
+import '../features/kagoshima_roleplay/game3d_view.dart';
 import '../features/kagoshima_roleplay/hybrid_kagoshima_3d_preview.dart';
 import '../features/kagoshima_roleplay/kagoshima_roleplay_data.dart';
 import '../features/kagoshima_roleplay/roleplay_world.dart';
@@ -92,7 +94,12 @@ class _MinamiKagoshimaRoleplayScreenState
     String? displayName;
     if (user != null) {
       final metadata = user.userMetadata ?? const <String, dynamic>{};
-      for (final key in ['full_name', 'name', 'display_name', 'preferred_username']) {
+      for (final key in [
+        'full_name',
+        'name',
+        'display_name',
+        'preferred_username'
+      ]) {
         final value = metadata[key]?.toString().trim();
         if (value != null && value.isNotEmpty) {
           displayName = value;
@@ -152,11 +159,13 @@ class _MinamiKagoshimaRoleplayScreenState
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.lock_person_rounded, size: 58, color: Color(0xFF963D43)),
+                  const Icon(Icons.lock_person_rounded,
+                      size: 58, color: Color(0xFF963D43)),
                   const SizedBox(height: 14),
                   const Text('MINAMI RPG dành cho thành viên',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
+                      textAlign: TextAlign.center,
+                      style:
+                          TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 10),
                   Text(
                     !_authReady
@@ -165,11 +174,13 @@ class _MinamiKagoshimaRoleplayScreenState
                     textAlign: TextAlign.center,
                     style: const TextStyle(height: 1.5),
                   ),
-                  if (_authReady && SupabaseSocialService.initializationError != null) ...[
+                  if (_authReady &&
+                      SupabaseSocialService.initializationError != null) ...[
                     const SizedBox(height: 10),
-                    Text('Không kết nối được dịch vụ tài khoản: ${SupabaseSocialService.initializationError}',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.red)),
+                    Text(
+                        'Không kết nối được dịch vụ tài khoản: ${SupabaseSocialService.initializationError}',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.red)),
                   ],
                   const SizedBox(height: 18),
                   SizedBox(
@@ -184,7 +195,9 @@ class _MinamiKagoshimaRoleplayScreenState
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
-                      onPressed: !_authReady ? null : () => _openGameLogin(signUp: true),
+                      onPressed: !_authReady
+                          ? null
+                          : () => _openGameLogin(signUp: true),
                       icon: const Icon(Icons.person_add_alt_1_rounded),
                       label: const Text('Tạo tài khoản thành viên'),
                     ),
@@ -249,6 +262,15 @@ class _MinamiKagoshimaRoleplayScreenState
 
   /// Separate photographic 3D orbit preview; 2.5D remains the playable mode.
   bool _hybrid3dPreview = false;
+
+  /// Three.js runtime failed/too slow: fall back to model-viewer hybrid.
+  bool _threeFailed = false;
+
+  bool get _threeActive =>
+      _hybrid3dPreview &&
+      kUseThreeJsGame3d &&
+      !_threeFailed &&
+      game3dSupported();
 
   /// Audio race guard (DazaifuAudioPlayer equivalent): every playLine /
   /// stopAll bumps the token; stale async audio never overlaps.
@@ -335,6 +357,8 @@ class _MinamiKagoshimaRoleplayScreenState
     setState(() {
       _cityId = cityId;
       _hybrid3dPreview = false;
+      _threeFailed = false;
+      game3dDispose();
       _active = null;
       _questFinished = false;
       _sceneToast = cityId == 'dazaifu'
@@ -353,6 +377,7 @@ class _MinamiKagoshimaRoleplayScreenState
 
   Ticker? _ticker;
   Duration _lastTick = Duration.zero;
+  Duration _lastHybridPaint = Duration.zero;
   Vec _joyInput = const Vec(0, 0);
   Offset? _joyOrigin; // floating joystick base (local px)
   final Set<LogicalKeyboardKey> _keys = {};
@@ -386,7 +411,31 @@ class _MinamiKagoshimaRoleplayScreenState
     _ambient.value += dt;
     if (_ambientFramesLeft > 0) _ambientFramesLeft--;
     final before = _world.player.position;
-    final door = _world.update(dt, _input);
+    Door? door;
+    if (_threeActive) {
+      // Three.js runtime owns movement/camera in its own rAF loop.
+      // Flutter only forwards the joystick/keyboard vector and reads
+      // the position back for minimap/NPC proximity (no 60fps setState:
+      // the hybrid throttle below caps repaint at ~20fps).
+      game3dSetInput(_input.x, _input.y);
+      final st = game3dState();
+      if (st != null) {
+        if (st.error.isNotEmpty && mounted) {
+          setState(() => _threeFailed = true);
+        }
+        _world.player.position = Vec(
+          st.u * _world.scene.width,
+          st.v * _world.scene.height,
+        );
+        _world.player.moving = st.moving;
+        if (st.moving) _world.player.walkPhase += dt * 10;
+        if (_input.x.abs() > 0.1) {
+          _world.player.facing = _input.x > 0 ? 1 : -1;
+        }
+      }
+    } else {
+      door = _world.update(dt, _input);
+    }
     if (door != null) _ambientFramesLeft = 900;
     if (door != null) {
       // Combini-style ting-tong whenever a door is crossed.
@@ -400,12 +449,22 @@ class _MinamiKagoshimaRoleplayScreenState
     if (door != null ||
         before.distanceTo(_world.player.position) > 0.01 ||
         _world.player.moving) {
-      if (mounted) setState(() {});
+      // In 3D, repainting Flutter + model-viewer every frame janks on
+      // phones/Facebook webview. Movement still integrates every tick;
+      // the camera/overlay refresh at ~20fps, plenty for walking.
+      final hybridThrottle = _hybrid3dPreview &&
+          door == null &&
+          elapsed - _lastHybridPaint < const Duration(milliseconds: 50);
+      if (!hybridThrottle) {
+        _lastHybridPaint = elapsed;
+        if (mounted) setState(() {});
+      }
     }
     // Stop the loop when idle so the page can settle / save battery.
     // Ambient life runs a few seconds after entering a scene, then rests.
     if (_input.length < 0.08 &&
         _world.moveTarget == null &&
+        !_threeActive &&
         _ambientFramesLeft <= 0) {
       _ticker?.stop();
     }
@@ -436,6 +495,7 @@ class _MinamiKagoshimaRoleplayScreenState
     _ticker?.dispose();
     // FocusNode is left to GC: disposing while the Focus widget is still
     // finalizing throws in this Flutter version.
+    game3dDispose();
     _speech.cancel();
     TtsReader.stop();
     super.dispose();
@@ -865,7 +925,7 @@ class _MinamiKagoshimaRoleplayScreenState
                 label: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 110),
                   child: Text(_gameUserName ?? 'Thành viên',
-                    overflow: TextOverflow.ellipsis),
+                      overflow: TextOverflow.ellipsis),
                 ),
               ),
             ),
@@ -876,68 +936,74 @@ class _MinamiKagoshimaRoleplayScreenState
           const SizedBox(width: 10),
         ],
       ),
-      body: (!widget.testAuthenticated && (!_authReady || _gameUser == null)) ? _memberGate() : ListView(
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
-        children: [
-          // Compact horizontal city selector (never stacks vertically).
-          SizedBox(
-            height: 40,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
+      body: (!widget.testAuthenticated && (!_authReady || _gameUser == null))
+          ? _memberGate()
+          : ListView(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
               children: [
-                for (final city in roleplayCities)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ChoiceChip(
-                      key: Key('city-${city.id}'),
-                      visualDensity: VisualDensity.compact,
-                      avatar: Icon(
-                        city.unlocked
-                            ? Icons.location_city_rounded
-                            : Icons.lock_rounded,
-                        size: 15,
-                      ),
-                      label: Text(
-                        city.unlocked
-                            ? '${city.nameVi} ${city.nameJa}'
-                            : '${city.nameVi} · ${city.noteVi}',
-                        style: const TextStyle(fontSize: 13),
-                      ),
-                      selected: _cityId == city.id,
-                      onSelected:
-                          city.unlocked ? (_) => _switchCity(city.id) : null,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-          if (_inFacebook) ...[_facebookMicBanner(), const SizedBox(height: 8)],
-          // Tall game scene; dialogue overlays its bottom edge.
-          Stack(
-            children: [
-              _streetScene(),
-              if (_active != null)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxHeight: 560),
-                    child: SingleChildScrollView(child: _dialoguePanel()),
+                // Compact horizontal city selector (never stacks vertically).
+                SizedBox(
+                  height: 40,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      for (final city in roleplayCities)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            key: Key('city-${city.id}'),
+                            visualDensity: VisualDensity.compact,
+                            avatar: Icon(
+                              city.unlocked
+                                  ? Icons.location_city_rounded
+                                  : Icons.lock_rounded,
+                              size: 15,
+                            ),
+                            label: Text(
+                              city.unlocked
+                                  ? '${city.nameVi} ${city.nameJa}'
+                                  : '${city.nameVi} · ${city.noteVi}',
+                              style: const TextStyle(fontSize: 13),
+                            ),
+                            selected: _cityId == city.id,
+                            onSelected: city.unlocked
+                                ? (_) => _switchCity(city.id)
+                                : null,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          if (_active == null) _questList(),
-          const SizedBox(height: 8),
-          const Text(
-            '🎮 Chơi thử miễn phí · đăng nhập để lưu điểm, kết bạn và tìm bạn học cùng luyện hội thoại.',
-            style: TextStyle(color: Color(0xFF963D43), height: 1.35),
-          ),
-        ],
-      ),
+                const SizedBox(height: 8),
+                if (_inFacebook) ...[
+                  _facebookMicBanner(),
+                  const SizedBox(height: 8)
+                ],
+                // Tall game scene; dialogue overlays its bottom edge.
+                Stack(
+                  children: [
+                    _streetScene(),
+                    if (_active != null)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxHeight: 560),
+                          child: SingleChildScrollView(child: _dialoguePanel()),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                if (_active == null) _questList(),
+                const SizedBox(height: 8),
+                const Text(
+                  '🎮 Chơi thử miễn phí · đăng nhập để lưu điểm, kết bạn và tìm bạn học cùng luyện hội thoại.',
+                  style: TextStyle(color: Color(0xFF963D43), height: 1.35),
+                ),
+              ],
+            ),
     );
   }
 
@@ -999,10 +1065,22 @@ class _MinamiKagoshimaRoleplayScreenState
                     onTapDown: (d) {
                       // Let the embedded 3D viewer own taps and orbit gestures.
                       if (_hybrid3dPreview) {
-                        // Keep keyboard movement available after tapping the
-                        // 3D viewport; drag gestures remain owned by ModelViewer.
+                        // Tap-to-move inside the 3D scene: horizontal tap
+                        // position picks the destination along the street,
+                        // vertical position picks the lane depth. The
+                        // camera target follows the player there.
                         _gameFocus.requestFocus();
                         _ensureTicker();
+                        final tapU =
+                            (d.localPosition.dx / viewW).clamp(0.02, 0.98);
+                        final tapV = 0.35 +
+                            0.55 * (d.localPosition.dy / viewH).clamp(0.0, 1.0);
+                        if (_threeActive) {
+                          game3dSetTarget(tapU, tapV);
+                        } else {
+                          _world.moveTarget =
+                              Vec(tapU * scene.width, tapV * scene.height);
+                        }
                         return;
                       }
                       // iOS/Facebook WebView: unlock audio on first tap,
@@ -1021,7 +1099,7 @@ class _MinamiKagoshimaRoleplayScreenState
                     child: Stack(
                       children: [
                         // Real photo background, fully visible.
-                        if (scene.id == 'dz-tenmangu')
+                        if (!_hybrid3dPreview && scene.id == 'dz-tenmangu')
                           // Tenmangu approach: Nam's real video frames
                           // anchored to world zones with layered parallax
                           // (far layer drifts slower than the path).
@@ -1031,7 +1109,7 @@ class _MinamiKagoshimaRoleplayScreenState
                             viewW: viewW,
                             viewH: viewH,
                           )
-                        else if (!scene.isInterior)
+                        else if (!_hybrid3dPreview && !scene.isInterior)
                           Positioned(
                             left: 0,
                             right: 0,
@@ -1064,157 +1142,174 @@ class _MinamiKagoshimaRoleplayScreenState
                               ),
                             ),
                           ),
-                        // Always paint the 2.5D street: in hybrid 3D it
-                        // is the visible fallback under the transparent
-                        // model-viewer while/if the model cannot load.
-                        Positioned.fill(
-                          child: CustomPaint(
-                            painter: _WorldPainter(
-                              scene: scene,
-                              cam: cam,
-                              scale: scale,
-                              locations: _locations,
-                              buildings: _cityId == 'dazaifu'
-                                  ? dazaifuBuildings
-                                  : streetBuildings,
-                              petalPhase: _world.player.walkPhase,
-                              ambient: _ambient,
-                              photoBackground: !scene.isInterior ||
-                                  scene.id == 'dz-tenmangu',
-                              completed: {
-                                for (final c in _characters)
-                                  if (_completed.contains(c.id)) c.locationId,
-                              },
-                              player: _world.player.position,
-                              questHighlight:
-                                  _active?.locationId == 'combini' &&
-                                      !_questFinished,
-                              liteEffects: _liteEffects,
+                        // Paint the 2.5D street only in 2.5D mode. Painting
+                        // photo + painter + NPCs under the WebGL viewer
+                        // doubled the frame cost and made 3D jank on
+                        // phones; the viewer's poster covers loading.
+                        if (!_hybrid3dPreview || scene.isInterior)
+                          Positioned.fill(
+                            child: CustomPaint(
+                              painter: _WorldPainter(
+                                scene: scene,
+                                cam: cam,
+                                scale: scale,
+                                locations: _locations,
+                                buildings: _cityId == 'dazaifu'
+                                    ? dazaifuBuildings
+                                    : streetBuildings,
+                                petalPhase: _world.player.walkPhase,
+                                ambient: _ambient,
+                                photoBackground: !scene.isInterior ||
+                                    scene.id == 'dz-tenmangu',
+                                completed: {
+                                  for (final c in _characters)
+                                    if (_completed.contains(c.id)) c.locationId,
+                                },
+                                player: _world.player.position,
+                                questHighlight:
+                                    _active?.locationId == 'combini' &&
+                                        !_questFinished,
+                                liteEffects: _liteEffects,
+                              ),
                             ),
                           ),
-                        ),
                         if (_hybrid3dPreview && !scene.isInterior)
                           Positioned.fill(
-                            child: _cityId == 'dazaifu'
-                                ? HybridDazaifu3DPreview(
-                                    playerPosition: Offset(
-                                      _world.player.position.x,
-                                      _world.player.position.y,
-                                    ),
-                                    playerOverlay: _firstPerson
-                                        ? null
-                                        : _personFigure(
-                                            face: '',
-                                            label: _gameUserName ?? 'Bạn',
-                                            shirt: const Color(0xFFE8E2D8),
-                                            walkPhase: _world.player.walkPhase,
-                                            moving: _world.player.moving,
-                                            facing: _world.player.facing,
-                                            backView: true,
-                                            sizeScale: 1.25,
-                                            headTurn:
-                                                _world.player.facing * 0.35,
-                                            shadowOffsetX: 18,
-                                            shadowLength: 52,
-                                            shadowAlpha: 0.34,
-                                          ),
+                            child: _threeActive
+                                ? ThreeGame3dView(
+                                    city: _cityId,
+                                    modelUrl: _cityId == 'dazaifu'
+                                        ? HybridDazaifu3DPreview.modelSrc
+                                        : HybridKagoshima3DPreview.modelSrc,
+                                    startU:
+                                        _world.player.position.x / scene.width,
+                                    startV:
+                                        _world.player.position.y / scene.height,
+                                    playerName: _gameUserName ?? 'Bạn',
                                   )
-                                : HybridKagoshima3DPreview(
-                                    playerPosition: Offset(
-                                      _world.player.position.x,
-                                      _world.player.position.y,
-                                    ),
-                                    playerOverlay: _firstPerson
-                                        ? null
-                                        : _personFigure(
-                                            face: '',
-                                            label: _gameUserName ?? 'Bạn',
-                                            shirt: const Color(0xFFE8E2D8),
-                                            walkPhase: _world.player.walkPhase,
-                                            moving: _world.player.moving,
-                                            facing: _world.player.facing,
-                                            backView: true,
-                                            sizeScale: 1.25,
-                                            headTurn:
-                                                _world.player.facing * 0.35,
-                                            shadowOffsetX: 18,
-                                            shadowLength: 52,
-                                            shadowAlpha: 0.34,
-                                          ),
-                                  ),
+                                : _cityId == 'dazaifu'
+                                    ? HybridDazaifu3DPreview(
+                                        playerPosition: Offset(
+                                          _world.player.position.x,
+                                          _world.player.position.y,
+                                        ),
+                                        playerOverlay: _firstPerson
+                                            ? null
+                                            : _personFigure(
+                                                face: '',
+                                                label: _gameUserName ?? 'Bạn',
+                                                shirt: const Color(0xFFE8E2D8),
+                                                walkPhase:
+                                                    _world.player.walkPhase,
+                                                moving: _world.player.moving,
+                                                facing: _world.player.facing,
+                                                backView: true,
+                                                sizeScale: 1.5,
+                                                headTurn:
+                                                    _world.player.facing * 0.35,
+                                                shadowOffsetX: 18,
+                                                shadowLength: 52,
+                                                shadowAlpha: 0.34,
+                                              ),
+                                      )
+                                    : HybridKagoshima3DPreview(
+                                        playerPosition: Offset(
+                                          _world.player.position.x,
+                                          _world.player.position.y,
+                                        ),
+                                        playerOverlay: _firstPerson
+                                            ? null
+                                            : _personFigure(
+                                                face: '',
+                                                label: _gameUserName ?? 'Bạn',
+                                                shirt: const Color(0xFFE8E2D8),
+                                                walkPhase:
+                                                    _world.player.walkPhase,
+                                                moving: _world.player.moving,
+                                                facing: _world.player.facing,
+                                                backView: true,
+                                                sizeScale: 1.5,
+                                                headTurn:
+                                                    _world.player.facing * 0.35,
+                                                shadowOffsetX: 18,
+                                                shadowLength: 52,
+                                                shadowAlpha: 0.34,
+                                              ),
+                                      ),
                           ),
                         // NPCs: idle/stroll/wave/bow, head turns to player.
                         if (!_hybrid3dPreview)
                           for (final n in scene.npcs)
-                          ValueListenableBuilder<double>(
-                            valueListenable: _ambient,
-                            builder: (context, t, _) {
-                              final near = n.position.distanceTo(
-                                    _world.player.position,
-                                  ) <=
-                                  170;
-                              final anim = npcAnimationAt(
-                                t,
-                                seed: n.characterId.length.toDouble(),
-                                playerNear: near && _active == null,
-                                talking: _active?.locationId == n.characterId,
-                              );
-                              final pos = Vec(
-                                n.position.x + anim.offsetX,
-                                n.position.y,
-                              );
-                              final ds = depthScale(pos.y, scene.height);
-                              final sh = sunShadow(
-                                pos.y,
-                                scene.height,
-                                seconds: t,
-                              );
-                              return Positioned(
-                                left: toScreen(pos).dx - 34 * ds,
-                                top: toScreen(pos).dy - 104 * ds,
-                                child: _personFigure(
-                                  face: _allCharacters
-                                      .firstWhere(
-                                        (c) => c.locationId == n.characterId,
-                                      )
-                                      .face,
-                                  label: _allCharacters
-                                      .firstWhere(
-                                        (c) => c.locationId == n.characterId,
-                                      )
-                                      .name,
-                                  shirt: const Color(0xFF1E7A5A),
-                                  walkPhase: anim.walkPhase,
-                                  moving: anim.gesture == NpcGesture.stroll,
-                                  facing: anim.headTurn >= 0 ? 1 : -1,
-                                  sizeScale: ds,
-                                  headTurn: near
-                                      ? headTurnToward(
-                                          pos,
-                                          _world.player.position,
+                            ValueListenableBuilder<double>(
+                              valueListenable: _ambient,
+                              builder: (context, t, _) {
+                                final near = n.position.distanceTo(
+                                      _world.player.position,
+                                    ) <=
+                                    170;
+                                final anim = npcAnimationAt(
+                                  t,
+                                  seed: n.characterId.length.toDouble(),
+                                  playerNear: near && _active == null,
+                                  talking: _active?.locationId == n.characterId,
+                                );
+                                final pos = Vec(
+                                  n.position.x + anim.offsetX,
+                                  n.position.y,
+                                );
+                                final ds = depthScale(pos.y, scene.height);
+                                final sh = sunShadow(
+                                  pos.y,
+                                  scene.height,
+                                  seconds: t,
+                                );
+                                return Positioned(
+                                  left: toScreen(pos).dx - 34 * ds,
+                                  top: toScreen(pos).dy - 104 * ds,
+                                  child: _personFigure(
+                                    face: _allCharacters
+                                        .firstWhere(
+                                          (c) => c.locationId == n.characterId,
                                         )
-                                      : anim.headTurn,
-                                  bowDepth: anim.bowDepth,
-                                  armRaise: anim.armRaise,
-                                  idleBob: anim.bob,
-                                  shadowOffsetX: sh.offsetX,
-                                  shadowLength: sh.length,
-                                  shadowAlpha: sh.alpha,
-                                  // Bouncing ! while a quest waits here.
-                                  questMark: _active == null &&
-                                      !_completed.contains(
-                                        _allCharacters
-                                            .firstWhere(
-                                              (c) =>
-                                                  c.locationId == n.characterId,
-                                            )
-                                            .id,
-                                      ),
-                                  bouncePhase: t,
-                                ),
-                              );
-                            },
-                          ),
+                                        .face,
+                                    label: _allCharacters
+                                        .firstWhere(
+                                          (c) => c.locationId == n.characterId,
+                                        )
+                                        .name,
+                                    shirt: const Color(0xFF1E7A5A),
+                                    walkPhase: anim.walkPhase,
+                                    moving: anim.gesture == NpcGesture.stroll,
+                                    facing: anim.headTurn >= 0 ? 1 : -1,
+                                    sizeScale: ds,
+                                    headTurn: near
+                                        ? headTurnToward(
+                                            pos,
+                                            _world.player.position,
+                                          )
+                                        : anim.headTurn,
+                                    bowDepth: anim.bowDepth,
+                                    armRaise: anim.armRaise,
+                                    idleBob: anim.bob,
+                                    shadowOffsetX: sh.offsetX,
+                                    shadowLength: sh.length,
+                                    shadowAlpha: sh.alpha,
+                                    // Bouncing ! while a quest waits here.
+                                    questMark: _active == null &&
+                                        !_completed.contains(
+                                          _allCharacters
+                                              .firstWhere(
+                                                (c) =>
+                                                    c.locationId ==
+                                                    n.characterId,
+                                              )
+                                              .id,
+                                        ),
+                                    bouncePhase: t,
+                                  ),
+                                );
+                              },
+                            ),
                         // Player (hidden in first-person view)
                         // Large back-view player, camera behind/above.
                         if (!_hybrid3dPreview && !_firstPerson)
@@ -1278,7 +1373,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           left: 10,
                           top: 86,
                           child: Text(
-                            '2.5D v2027.01.02.3 · Kagoshima + Dazaifu 3D',
+                            '2.5D v2027.01.02.4 · Đi lại 3D mượt',
                             key: Key('game-version'),
                             style: TextStyle(
                               fontSize: 10,
@@ -1305,8 +1400,7 @@ class _MinamiKagoshimaRoleplayScreenState
                                 ),
                                 label: Text(scene.nameVi),
                               ),
-                              if (!scene.isInterior &&
-                                  _active == null) ...[
+                              if (!scene.isInterior && _active == null) ...[
                                 const SizedBox(width: 6),
                                 Tooltip(
                                   message: _hybrid3dPreview
@@ -1315,9 +1409,19 @@ class _MinamiKagoshimaRoleplayScreenState
                                   child: _cameraButton(
                                     key: const Key('toggle-hybrid-3d-preview'),
                                     icon: Icons.view_in_ar_rounded,
-                                    onTap: () => setState(
-                                      () => _hybrid3dPreview = !_hybrid3dPreview,
-                                    ),
+                                    onTap: () {
+                                      setState(() {
+                                        _hybrid3dPreview = !_hybrid3dPreview;
+                                        if (_hybrid3dPreview) {
+                                          // No ambient NPC repaint loop in 3D.
+                                          _ambientFramesLeft = 0;
+                                          _threeFailed = false;
+                                        } else {
+                                          game3dDispose();
+                                        }
+                                      });
+                                      _ensureTicker();
+                                    },
                                   ),
                                 ),
                               ],

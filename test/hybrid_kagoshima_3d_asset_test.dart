@@ -71,15 +71,15 @@ void main() {
   test('hybrid player camera follows the shared game position', () {
     expect(
       HybridKagoshima3DPreview.cameraTargetFor(const Offset(1310, 380)),
-      '0.00m 20m -18.00m',
+      '0.00m 7m -18.00m',
     );
     expect(
       HybridKagoshima3DPreview.cameraTargetFor(const Offset(0, 0)),
-      '-27.00m 20m -30.90m',
+      '-85.00m 7m -50.00m',
     );
     expect(
       HybridKagoshima3DPreview.cameraTargetFor(const Offset(2620, 760)),
-      '27.00m 20m -5.10m',
+      '85.00m 7m 14.00m',
     );
   });
 
@@ -104,9 +104,9 @@ void main() {
     expect(HybridDazaifu3DPreview.webAssetUrl,
         '/assets/assets/models/dazaifu_hybrid.gltf?v=20270102-3');
     expect(HybridDazaifu3DPreview.cameraTargetFor(const Offset(1025, 380)),
-        '0.00m 16m 10.00m');
+        '0.00m 7m 10.00m');
     expect(HybridDazaifu3DPreview.cameraTargetFor(const Offset(0, 760)),
-        '-150.00m 16m 30.00m');
+        '-170.00m 7m 52.00m');
   });
 
   test('joystick shaping: deadzone, analog ease, full speed', () {

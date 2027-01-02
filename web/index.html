@@ -5,7 +5,7 @@
   <meta name="keywords" content="học tiếng Nhật cho người Việt tại Nhật, từ điển Nhật Việt, JLPT N5 N4 N3 N2 N1, BJT, HSK, thi thử bằng lái xe Nhật, cuộc sống tại Nhật, tìm bạn học tiếng Nhật">
   <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#963d43">
   <link rel="canonical" href="https://tudien.nhatnguminami.online/"><link rel="alternate" hreflang="vi" href="https://tudien.nhatnguminami.online/"><link rel="alternate" hreflang="x-default" href="https://tudien.nhatnguminami.online/">
-  <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="Nhật Ngữ MINAMI">
+  <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:site_name" content="Nhật Ngữ MINAMI">
   <meta property="og:title" content="MINAMI – Học tiếng Nhật & tiếng Trung cho người Việt tại Nhật">
   <meta property="og:description" content="Tra từ Nhật–Việt, học JLPT N5–N1, BJT, HSK, thi thử bằng lái và tìm bạn học quanh bạn. Học thử miễn phí, không cần đăng nhập.">
   <meta property="og:url" content="https://tudien.nhatnguminami.online/"><meta property="og:image" content="https://tudien.nhatnguminami.online/icons/Icon-512.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Nhật Ngữ MINAMI – Từ điển Nhật Việt và học tiếng Nhật">
@@ -56,10 +56,17 @@
       // Facebook/organic campaign attribution survives for analytics.
       try{var u=new URL(location.href),changed=false;Array.from(u.searchParams.keys()).forEach(function(k){if(Boolean(exact[String(k||'').toLowerCase()])){u.searchParams.delete(k);changed=true;}});if(changed&&history.replaceState)history.replaceState({},document.title,u.pathname+u.search+u.hash);}catch(_){}
     })();
-    (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|FB4A|FB_IAB|Instagram|Messenger)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;try{if(sessionStorage.getItem('minami-banner-dismissed'))return;}catch(_){}b.style.display='block';
+    (function(){try{var ua=String(navigator.userAgent||'');if(!/(FBAN|FBAV|FB4A|FB_IAB|Instagram|Messenger|Threads|TikTok|musical_ly|Line\/|Zalo)/i.test(ua))return;var b=document.getElementById('minami-inapp-banner');if(!b)return;try{if(sessionStorage.getItem('minami-banner-dismissed'))return;}catch(_){}b.style.display='block';
+    try{var saved=String(localStorage.getItem('flutter.minami_ui_locale_v1')||'');var lang=saved.indexOf('ja')>=0?'ja':(saved.indexOf('zh')>=0?'zh':'vi');
+    if(lang!=='vi'){var copy={ja:{h:'MINAMIはこのアプリ内ブラウザーですぐ使えます。',b:'辞書検索、学習、生活ガイド、Googleログインはここで利用できます。Googleがブロックされた場合のみSafari/Chromeで開いてください。マイクを使うゲームもSafari/Chromeが必要です。',o:'ブラウザーで開く',c:'きれいなリンクをコピー',done:'リンクをコピーしました',prompt:'きれいなリンクをコピー:',ios:'iPhone/iPadでは、アプリ内の「…」メニューから「Safariで開く」を選び、MINAMIでGoogleログインしてください。',other:'アプリ内ブラウザーのメニューから「Chromeで開く」または「ブラウザーで開く」を選び、MINAMIでログインし直してください。',loading:'MINAMIを開いています…',slow:'通信が遅いため、MINAMIを読み込み中です…',reload:'ページを再読み込み'},zh:{h:'MINAMI 可直接在此应用内浏览器中使用。',b:'查词、学习、生活指南和 Google 登录都可在此完成。只有 Google 被拦截时才需要用 Safari/Chrome 打开；使用麦克风的游戏也需要 Safari/Chrome。',o:'用浏览器打开',c:'复制干净链接',done:'已复制链接',prompt:'复制干净链接：',ios:'在 iPhone/iPad 上，请点应用内的“…”菜单，选择“在 Safari 中打开”，然后在 MINAMI 使用 Google 登录。',other:'请打开应用内浏览器菜单，选择“用 Chrome 打开”或“在浏览器中打开”，然后在 MINAMI 重新登录。',loading:'正在打开 MINAMI…',slow:'网络较慢，MINAMI 仍在加载…',reload:'重新加载页面'}}[lang];
+    window.__minamiInAppCopy=copy;var strong=b.querySelector('strong');if(strong)strong.textContent=copy.h;
+    if(strong&&strong.nextSibling)strong.nextSibling.textContent=copy.b;
+    document.getElementById('minami-open-browser').textContent=copy.o;document.getElementById('minami-copy-clean').textContent=copy.c;
+    var ld=document.querySelector('#minami-loading div');if(ld)ld.textContent=copy.loading;
+    var rb=document.getElementById('minami-reload');if(rb)rb.textContent=copy.reload;}}catch(_){}
     document.getElementById('minami-dismiss-banner').addEventListener('click',function(){b.style.display='none';try{sessionStorage.setItem('minami-banner-dismissed','1');}catch(_){}});
     function clean(){return window.__minamiCleanUrl?window.__minamiCleanUrl(location.href):location.href;}
-    document.getElementById('minami-copy-clean').addEventListener('click',async function(){var v=clean();try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(v);else{var f=document.createElement('textarea');f.value=v;f.style.position='fixed';f.style.opacity='0';document.body.appendChild(f);f.select();document.execCommand('copy');f.remove();}this.textContent='Đã sao chép link';}catch(_){window.prompt('Sao chép link sạch:',v);}});
+    document.getElementById('minami-copy-clean').addEventListener('click',async function(){var v=clean();try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(v);else{var f=document.createElement('textarea');f.value=v;f.style.position='fixed';f.style.opacity='0';document.body.appendChild(f);f.select();document.execCommand('copy');f.remove();}this.textContent=(window.__minamiInAppCopy||{}).done||'Đã sao chép link';}catch(_){window.prompt((window.__minamiInAppCopy||{}).prompt||'Sao chép link sạch:',v);}});
     document.getElementById('minami-open-browser').addEventListener('click',function(){
       var v=clean(), ua=String(navigator.userAgent||'');
       // Android supports an explicit Chrome intent from a user gesture.
@@ -74,9 +81,9 @@
         }catch(_){}
       }
       if(/iPhone|iPad|iPod/i.test(ua)){
-        window.alert('Trên iPhone/iPad: nhấn dấu ⋯ trong Facebook/Instagram, chọn “Mở trong Safari” (Open in Safari), rồi đăng nhập Google tại MINAMI.');
+        window.alert((window.__minamiInAppCopy||{}).ios||'Trên iPhone/iPad: nhấn dấu ⋯ trong Facebook/Instagram, chọn “Mở trong Safari” (Open in Safari), rồi đăng nhập Google tại MINAMI.');
       }else{
-        window.alert('Hãy mở menu của trình duyệt nhúng và chọn “Mở bằng Chrome” hoặc “Open in browser”, sau đó đăng nhập lại tại MINAMI.');
+        window.alert((window.__minamiInAppCopy||{}).other||'Hãy mở menu của trình duyệt nhúng và chọn “Mở bằng Chrome” hoặc “Open in browser”, sau đó đăng nhập lại tại MINAMI.');
       }
     });
     }catch(_){/* Embedded-browser quirks must never prevent Flutter from booting. */}})();
@@ -113,7 +120,7 @@
       if(done)return;
       var b=document.getElementById('minami-reload');
       if(b){b.style.display='block';b.addEventListener('click',function(){location.reload();});}
-      var t=document.querySelector('#minami-loading div');if(t)t.textContent='Mạng đang chậm, MINAMI vẫn đang tải…';
+      var t=document.querySelector('#minami-loading div');if(t)t.textContent=(window.__minamiInAppCopy||{}).slow||'Mạng đang chậm, MINAMI vẫn đang tải…';
     },18000);
     // Game runtimes are heavy: load Three.js only when the game mounts,
     // model-viewer when idle. Dictionary/home stay light on phones.

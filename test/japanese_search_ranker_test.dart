@@ -87,4 +87,47 @@ void main() {
     final ranked = JapaneseSearchRanker.rank([n2, n5], 'an');
     expect(ranked.first['kanji'], '食べる');
   });
+
+  test('katakana query matches hiragana reading exactly', () {
+    const arigatou = <String, String>{
+      'level': 'N5', 'type': 'vocab', 'kanji': 'ありがとう',
+      'hiragana': 'ありがとう', 'meaning': 'cảm ơn',
+    };
+    expect(JapaneseSearchRanker.katakanaToHiragana('アリガトウ'), 'ありがとう');
+    expect(JapaneseSearchRanker.score(arigatou, 'アリガトウ'), 1000);
+    expect(JapaneseSearchRanker.score(arigatou, 'ありがとう'), 1000);
+    expect(JapaneseSearchRanker.score(arigatou, 'arigatou'), 900);
+  });
+
+  test('exact Vietnamese meaning outranks longer containing meaning', () {
+    const exact = <String, String>{
+      'level': 'N5', 'type': 'vocab', 'kanji': 'ありがとう',
+      'hiragana': 'ありがとう', 'meaning': 'cảm ơn',
+    };
+    const polite = <String, String>{
+      'level': 'N5', 'type': 'vocab', 'kanji': 'ありがとうございます',
+      'hiragana': 'ありがとうございます', 'meaning': 'cảm ơn (lịch sự)',
+    };
+    expect(JapaneseSearchRanker.rank([polite, exact], 'cảm ơn').first['kanji'],
+        'ありがとう');
+    expect(JapaneseSearchRanker.rank([polite, exact], 'cam on').first['kanji'],
+        'ありがとう');
+  });
+
+  test('vocab card outranks reading passage at equal relevance', () {
+    const reading = <String, String>{
+      'level': 'N2', 'type': 'reading', 'kanji': '読解',
+      'hiragana': 'どっかい', 'meaning': 'bài đọc',
+      'example': 'ありがとうございます。',
+    };
+    const vocab = <String, String>{
+      'level': 'N5', 'type': 'vocab', 'kanji': 'ありがたい',
+      'hiragana': 'ありがたい', 'meaning': 'đáng quý',
+      'example': 'ありがとうございます。',
+    };
+    final ranked = JapaneseSearchRanker.rank([reading, vocab], 'ありがとう');
+    expect(ranked.first['type'], 'vocab');
+    // Nothing is removed: the reading result is still present.
+    expect(ranked, hasLength(2));
+  });
 }

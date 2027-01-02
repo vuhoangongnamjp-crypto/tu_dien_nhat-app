@@ -8,7 +8,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../features/studio_3d/minami_3d_api_client.dart';
 import '../features/studio_3d/minami_3d_models.dart';
+import '../services/minami_ui_copy.dart';
 import '../social/supabase_social_service.dart';
+import '../widgets/minami_language_switcher.dart';
 import '../widgets/minami_logo_mark.dart';
 
 /// MINAMI 3D Studio screen for photorealistic custom human figures.
@@ -73,7 +75,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   bool _busy = false;
   bool _notifying = false;
   bool _orderSent = false;
-  String _status = 'Chọn một ảnh duy nhất để bắt đầu tạo preview 3D.';
+  String _status = minamiTr('Chọn một ảnh duy nhất để bắt đầu tạo preview 3D.');
   String? _error;
   String? _jobId;
   String? _orderCode;
@@ -85,6 +87,8 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   bool _creatingRenderCode = false;
   String? _createdRenderCode;
   String? _adminAccessToken;
+  bool _loadingAdminOrders = false;
+  List<Map<String, dynamic>>? _adminOrders;
 
   @override
   void initState() {
@@ -123,9 +127,27 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       if (!mounted) return;
       setState(() => _createdRenderCode = code);
     } catch (e) {
-      if (mounted) setState(() => _error = 'Chưa tạo được mã render: $e');
+      if (mounted) setState(() => _error = minamiTrf('Chưa tạo được mã render: {error}', {'error': e}));
     } finally {
       if (mounted) setState(() => _creatingRenderCode = false);
+    }
+  }
+
+  Future<void> _loadAdminOrders() async {
+    final token = _adminAccessToken;
+    if (token == null || _loadingAdminOrders) return;
+    setState(() {
+      _loadingAdminOrders = true;
+      _error = null;
+    });
+    try {
+      final orders = await _api.listAdminOrders(token);
+      if (!mounted) return;
+      setState(() => _adminOrders = orders);
+    } catch (e) {
+      if (mounted) setState(() => _error = minamiTrf('Chưa đọc được danh sách đơn: {error}', {'error': e}));
+    } finally {
+      if (mounted) setState(() => _loadingAdminOrders = false);
     }
   }
 
@@ -135,7 +157,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
     await Clipboard.setData(ClipboardData(text: code));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Đã sao chép mã render — dán gửi khách qua Messenger nhé.')),
+      SnackBar(content: Text(minamiTr('Đã sao chép mã render — dán gửi khách qua Messenger nhé.'))),
     );
   }
 
@@ -166,7 +188,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       if (file == null) return;
       final bytes = await file.readAsBytes();
       if (bytes.isEmpty) {
-        setState(() => _error = 'Không đọc được ảnh. Hãy thử chọn lại tệp.');
+        setState(() => _error = minamiTr('Không đọc được ảnh. Hãy thử chọn lại tệp.'));
         return;
       }
       final size = await file.length() ?? bytes.length;
@@ -181,12 +203,12 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         _error = null;
         _resetGeneratedModel();
         _status = selected.exceedsSoftLimit
-            ? 'Ảnh lớn hơn 20 MB, vượt giới hạn của AI 3D. Hãy nén ảnh xuống dưới 20 MB rồi chọn lại.'
-            : 'Đã chọn ảnh. Ảnh mới chỉ hiển thị trên máy của bạn; hãy nhập link Facebook rồi nhấn “Tạo mô hình 3D” để bắt đầu tải lên và dựng mô hình.';
+            ? minamiTr('Ảnh lớn hơn 20 MB, vượt giới hạn của AI 3D. Hãy nén ảnh xuống dưới 20 MB rồi chọn lại.')
+            : minamiTr('Đã chọn ảnh. Ảnh mới chỉ hiển thị trên máy của bạn; hãy nhập link Facebook rồi nhấn “Tạo mô hình 3D” để bắt đầu tải lên và dựng mô hình.');
       });
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'Không thể mở tệp ảnh: $e');
+        setState(() => _error = minamiTrf('Không thể mở tệp ảnh: {error}', {'error': e}));
       }
     }
   }
@@ -202,11 +224,12 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
     setState(() {
       photo.uploading = true;
       photo.uploadProgress = 0;
-      _status = 'Đang tải ảnh trực tiếp lên kho lưu trữ…';
+      _status = minamiTr('Đang tải ảnh trực tiếp lên kho lưu trữ…');
     });
     try {
       final storageKey = await _api.directUploadImage(
         orderCode: orderCode,
+        approvalCode: _approvalCodeController.text,
         role: role,
         fileName: photo.name,
         bytes: photo.bytes,
@@ -238,8 +261,17 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
   Future<void> _generate() async {
     final primary = _primaryPhoto;
     if (primary == null || _busy) return;
+    // Client-side guard (the server gate is the real protection):
+    // no render code -> do not even upload, let alone call Tripo.
+    if (_approvalCodeController.text.trim().isEmpty) {
+      setState(
+        () => _error =
+            minamiTr('Bạn chưa nhập mã render. Mỗi mã dùng 1 lần; liên hệ MINAMI qua Facebook để đặt cọc và nhận mã trước khi tạo mô hình.'),
+      );
+      return;
+    }
     if (_api.baseUri == null) {
-      setState(() => _error = 'MINAMI 3D API URL chưa hợp lệ.');
+      setState(() => _error = minamiTr('MINAMI 3D API URL chưa hợp lệ.'));
       return;
     }
 
@@ -250,7 +282,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       _orderCode = orderCode;
       _overallProgress = 0.02;
       _resetGeneratedModel();
-      _status = 'Đang chuẩn bị liên kết tải ảnh trực tiếp…';
+      _status = minamiTr('Đang chuẩn bị liên kết tải ảnh trực tiếp…');
     });
 
     try {
@@ -262,7 +294,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
 
       if (!mounted) return;
       setState(() {
-        _status = 'Đang gửi yêu cầu dựng figure 3D (${_style.label}, ${_height.label})…';
+        _status = minamiTrf('Đang gửi yêu cầu dựng figure 3D ({style}, {height})…', {'style': minamiTr(_style.label), 'height': _height.label});
         _overallProgress = 0.32;
       });
 
@@ -282,7 +314,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       if (!mounted) return;
       setState(() {
         _jobId = created.jobId;
-        _status = created.message ?? 'Đã nhận job ${created.jobId}. Đang dựng mô hình 3D…';
+        _status = created.message ?? minamiTrf('Đã nhận job {jobId}. Đang dựng mô hình 3D…', {'jobId': created.jobId});
         _overallProgress = created.progress ?? 0.36;
       });
       _applyJobResult(created);
@@ -292,8 +324,8 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       }
       if (mounted && _glbUrl != null) {
         setState(() {
-          _status =
-              'Preview 3D đã hoàn tất. Bạn có thể xoay duyệt dáng, tải .glb/.obj và gửi mã đơn.';
+          _status = minamiTr(
+              'Preview 3D đã hoàn tất. Bạn có thể xoay duyệt dáng, tải .glb/.obj và gửi mã đơn.');
           _overallProgress = 1.0;
         });
       }
@@ -302,8 +334,8 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         final detail = e.toString();
         setState(
           () => _error = detail.contains('HTTP 404')
-              ? 'Ảnh đã chọn nhưng máy chủ MINAMI 3D chưa được kết nối nên chưa tải lên/tạo mô hình được. Vui lòng liên hệ MINAMI qua Facebook để được hỗ trợ.'
-              : 'Không tạo được mô hình: $e',
+              ? minamiTr('Ảnh đã chọn nhưng máy chủ MINAMI 3D chưa được kết nối nên chưa tải lên/tạo mô hình được. Vui lòng liên hệ MINAMI qua Facebook để được hỗ trợ.')
+              : minamiTrf('Không tạo được mô hình: {error}', {'error': e}),
         );
       }
     } finally {
@@ -338,18 +370,18 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         return;
       }
       if (result.isFailed) {
-        throw Exception(result.error ?? result.message ?? 'Tác vụ tạo 3D thất bại.');
+        throw Exception(result.error ?? result.message ?? minamiTr('Tác vụ tạo 3D thất bại.'));
       }
       if (mounted) {
         setState(() {
           _status = result.message ??
-              'Đang dựng mô hình 3D… (${attempt + 1}/${widget.maxPollAttempts})';
+              minamiTrf('Đang dựng mô hình 3D… ({attempt}/{maxAttempts})', {'attempt': attempt + 1, 'maxAttempts': widget.maxPollAttempts});
           _overallProgress =
               ((_overallProgress ?? 0.36) + 0.005).clamp(0.36, 0.95).toDouble();
         });
       }
     }
-    throw Exception('Đã chờ quá lâu. Mã job: $jobId. Bạn có thể thử lại sau.');
+    throw Exception(minamiTrf('Đã chờ quá lâu. Mã job: {jobId}. Bạn có thể thử lại sau.', {'jobId': jobId}));
   }
 
   Future<void> _openDownload(String? value, String extension) async {
@@ -363,7 +395,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       }
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'Không mở được tệp .$extension: $e');
+        setState(() => _error = minamiTrf('Không mở được tệp .{extension}: {error}', {'extension': extension, 'error': e}));
       }
     }
   }
@@ -378,7 +410,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       await Clipboard.setData(const ClipboardData(text: _messengerUrl));
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Đã sao chép link Messenger: m.me/nhatnguminami')),
+          SnackBar(content: Text(minamiTr('Đã sao chép link Messenger: m.me/nhatnguminami'))),
         );
       }
     }
@@ -413,12 +445,12 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
       if (mounted) {
         setState(() => _orderSent = true);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Đã gửi mã đơn $orderCode đến hệ thống MINAMI 3D.')),
+          SnackBar(content: Text(minamiTrf('Đã gửi mã đơn {orderCode} đến hệ thống MINAMI 3D.', {'orderCode': orderCode}))),
         );
       }
     } catch (e) {
       if (mounted) {
-        setState(() => _error = 'Chưa gửi được thông báo đơn: $e');
+        setState(() => _error = minamiTrf('Chưa gửi được thông báo đơn: {error}', {'error': e}));
       }
     } finally {
       if (mounted) {
@@ -429,12 +461,14 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.localeOf(context); // Rebuild ngay khi đổi ngôn ngữ.
     final hasModel = _previewUrl != null && _glbUrl != null;
     return Scaffold(
       appBar: AppBar(
         title: const MinamiAppBarTitle('MINAMI 3D STUDIO', style: TextStyle(fontWeight: FontWeight.w800)),
         backgroundColor: _brand,
         foregroundColor: Colors.white,
+        actions: const [MinamiLanguageSwitcher()],
       ),
       backgroundColor: const Color(0xFFFAF8F6),
       body: ListView(
@@ -444,18 +478,18 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
           const SizedBox(height: 14),
           _buildPricingCard(),
           const SizedBox(height: 18),
-          _sectionTitle('1. Tải một ảnh mẫu duy nhất'),
+          _sectionTitle(minamiTr('1. Tải một ảnh mẫu duy nhất')),
           const SizedBox(height: 8),
           _buildPhotoSlot(
-            title: 'Một ảnh duy nhất (bắt buộc)',
-            subtitle: 'Ảnh cá nhân hoặc ảnh cưới của hai người • JPG • PNG • WEBP • tối đa 20 MB',
+            title: minamiTr('Một ảnh duy nhất (bắt buộc)'),
+            subtitle: minamiTr('Ảnh cá nhân hoặc ảnh cưới của hai người • JPG • PNG • WEBP • tối đa 20 MB'),
             photo: _primaryPhoto,
             buttonKey: const ValueKey('minami-3d-primary-upload'),
           ),
           const SizedBox(height: 12),
           _buildShootingGuide(),
           const SizedBox(height: 20),
-          _sectionTitle('2. Thông số figure & liên hệ'),
+          _sectionTitle(minamiTr('2. Thông số figure & liên hệ')),
           const SizedBox(height: 10),
           _buildOptionsCard(),
           const SizedBox(height: 18),
@@ -473,7 +507,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                     child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                   )
                 : const Icon(Icons.auto_awesome),
-            label: Text(_busy ? 'ĐANG XỬ LÝ…' : 'TẠO MÔ HÌNH 3D'),
+            label: Text(_busy ? minamiTr('ĐANG XỬ LÝ…') : minamiTr('TẠO MÔ HÌNH 3D')),
           ),
           const SizedBox(height: 10),
           if (_busy || _overallProgress != null) ...[
@@ -499,7 +533,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
           ],
           if (hasModel) ...[
             const SizedBox(height: 24),
-            _sectionTitle('3. Xem trước mô hình 3D xoay 360°'),
+            _sectionTitle(minamiTr('3. Xem trước mô hình 3D xoay 360°')),
             const SizedBox(height: 8),
             ClipRRect(
               borderRadius: BorderRadius.circular(18),
@@ -510,7 +544,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                     child: ModelViewer(
                       key: ValueKey(_previewUrl),
                       src: _previewUrl!,
-                      alt: 'Mô hình 3D được tạo từ ảnh của bạn',
+                      alt: minamiTr('Mô hình 3D được tạo từ ảnh của bạn'),
                       autoRotate: true,
                       cameraControls: true,
                       disableZoom: false,
@@ -535,12 +569,12 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Kéo để xoay mô hình 360°, chụm/mở để phóng to hoặc thu nhỏ duyệt dáng.',
-              style: TextStyle(color: Colors.black54, fontSize: 12),
+            Text(
+              minamiTr('Kéo để xoay mô hình 360°, chụm/mở để phóng to hoặc thu nhỏ duyệt dáng.'),
+              style: const TextStyle(color: Colors.black54, fontSize: 12),
             ),
             const SizedBox(height: 18),
-            _sectionTitle('4. Tải file gốc cho chủ shop'),
+            _sectionTitle(minamiTr('4. Tải file gốc cho chủ shop')),
             const SizedBox(height: 8),
             Wrap(
               spacing: 10,
@@ -549,30 +583,30 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                 OutlinedButton.icon(
                   onPressed: () => _openDownload(_glbUrl, 'glb'),
                   icon: const Icon(Icons.download),
-                  label: const Text('Tải GLB gốc'),
+                  label: Text(minamiTr('Tải GLB gốc')),
                 ),
                 if (_objUrl != null)
                   OutlinedButton.icon(
                     onPressed: () => _openDownload(_objUrl, 'obj'),
                     icon: const Icon(Icons.download),
-                    label: const Text('Tải OBJ gốc'),
+                    label: Text(minamiTr('Tải OBJ gốc')),
                   ),
               ],
             ),
             const SizedBox(height: 8),
             _note(
               Icons.build_outlined,
-              'Chủ shop tải .glb/.obj để sửa nhẹ, vá lỗ, chỉnh mặt/tóc, gắn đế và xuất STL trước khi in tượng 1 màu cao cấp.',
+              minamiTr('Chủ shop tải .glb/.obj để sửa nhẹ, vá lỗ, chỉnh mặt/tóc, gắn đế và xuất STL trước khi in tượng 1 màu cao cấp.'),
             ),
             const SizedBox(height: 18),
             _buildOrderCard(),
           ],
           const SizedBox(height: 22),
-          const Center(
+          Center(
             child: Text(
-              'MINAMI • Học hỏi hôm nay, sáng tạo ngày mai',
+              minamiTr('MINAMI • Học hỏi hôm nay, sáng tạo ngày mai'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.black54, fontSize: 12),
+              style: const TextStyle(color: Colors.black54, fontSize: 12),
             ),
           ),
         ],
@@ -590,24 +624,24 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
           ),
           borderRadius: BorderRadius.circular(22),
         ),
-        child: const Column(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(Icons.view_in_ar_rounded, color: Colors.white, size: 40),
-            SizedBox(height: 10),
+            const Icon(Icons.view_in_ar_rounded, color: Colors.white, size: 40),
+            const SizedBox(height: 10),
             Text(
-              'Tạo figure 3D giống người thật',
-              style: TextStyle(
+              minamiTr('Tạo figure 3D giống người thật'),
+              style: const TextStyle(
                 color: Colors.white,
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
                 height: 1.25,
               ),
             ),
-            SizedBox(height: 8),
+            const SizedBox(height: 8),
             Text(
-              'Chỉ cần một ảnh cá nhân hoặc ảnh cưới. Xem trước 3D xoay 360° để duyệt dáng, sau đó MINAMI in tượng lưu niệm 1 màu cao cấp: trắng ngọc, đen nhám hoặc vàng đồng. MINAMI không sơn tay/sơn màu chi tiết nên màu tượng là 1 màu đồng nhất, không giống màu thật trong ảnh.',
-              style: TextStyle(color: Colors.white, height: 1.45),
+              minamiTr('Chỉ cần một ảnh cá nhân hoặc ảnh cưới. Xem trước 3D xoay 360° để duyệt dáng, sau đó MINAMI in tượng lưu niệm 1 màu cao cấp: trắng ngọc, đen nhám hoặc vàng đồng. MINAMI không sơn tay/sơn màu chi tiết nên màu tượng là 1 màu đồng nhất, không giống màu thật trong ảnh.'),
+              style: const TextStyle(color: Colors.white, height: 1.45),
             ),
           ],
         ),
@@ -643,25 +677,25 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               children: [
-                MinamiLogoMark(size: 34),
-                SizedBox(width: 10),
+                const MinamiLogoMark(size: 34),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Bảng giá tượng MINAMI 3D',
-                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: _headingColor),
+                    minamiTr('Bảng giá tượng MINAMI 3D'),
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: _headingColor),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 6),
-            const Text(
-              'Tượng lưu niệm 1 màu cao cấp (trắng ngọc/đen nhám/vàng đồng), không sơn tay/sơn màu chi tiết.',
-              style: TextStyle(fontSize: 13, height: 1.4, color: _noteTextColor),
+            Text(
+              minamiTr('Tượng lưu niệm 1 màu cao cấp (trắng ngọc/đen nhám/vàng đồng), không sơn tay/sơn màu chi tiết.'),
+              style: const TextStyle(fontSize: 13, height: 1.4, color: _noteTextColor),
             ),
             const SizedBox(height: 8),
-            _priceRow('Kích thước', '1 người', '2 người/ảnh cưới', header: true),
+            _priceRow(minamiTr('Kích thước'), minamiTr('1 người'), minamiTr('2 người/ảnh cưới'), header: true),
             const Divider(height: 1),
             _priceRow('12cm', '¥6.980', '¥9.980'),
             _priceRow('15cm', '¥8.980', '¥13.980'),
@@ -678,18 +712,18 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    '🎉 Ưu đãi 10 khách đầu tiên',
-                    style: TextStyle(fontWeight: FontWeight.w800, color: _brand),
+                  Text(
+                    minamiTr('🎉 Ưu đãi 10 khách đầu tiên'),
+                    style: const TextStyle(fontWeight: FontWeight.w800, color: _brand),
                   ),
-                  _priceRow('12cm ưu đãi', '¥4.980', '¥7.980', promo: true),
+                  _priceRow(minamiTr('12cm ưu đãi'), '¥4.980', '¥7.980', promo: true),
                 ],
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Đặt cọc ¥2.000 để nhận mã render, số tiền cọc được trừ vào tổng tiền. Giá chưa gồm phí vận chuyển. Mỗi lần render tốn phí AI nên MINAMI chỉ render sau khi đặt cọc.',
-              style: TextStyle(fontSize: 13, height: 1.45, color: _noteTextColor),
+            Text(
+              minamiTr('Đặt cọc ¥2.000 để nhận mã render, số tiền cọc được trừ vào tổng tiền. Giá chưa gồm phí vận chuyển. Mỗi lần render tốn phí AI nên MINAMI chỉ render sau khi đặt cọc.'),
+              style: const TextStyle(fontSize: 13, height: 1.45, color: _noteTextColor),
             ),
             const SizedBox(height: 12),
             SizedBox(
@@ -703,7 +737,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                   minimumSize: const Size.fromHeight(48),
                 ),
                 icon: const Icon(Icons.chat_bubble_rounded),
-                label: const Text('Nhắn Messenger đặt cọc ¥2.000'),
+                label: Text(minamiTr('Nhắn Messenger đặt cọc ¥2.000')),
               ),
             ),
           ],
@@ -798,8 +832,9 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              '${formatFileSizeMb(photo.sizeBytes)} MB'
-                              '${photo.exceedsSoftLimit ? ' • Vượt giới hạn 20 MB' : ''}',
+                              photo.exceedsSoftLimit
+                                  ? minamiTrf('{size} MB • Vượt giới hạn 20 MB', {'size': formatFileSizeMb(photo.sizeBytes)})
+                                  : '${formatFileSizeMb(photo.sizeBytes)} MB',
                               style: TextStyle(
                                 fontSize: 12,
                                 color: photo.exceedsSoftLimit
@@ -822,8 +857,8 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                     const SizedBox(height: 4),
                     Text(
                       photo.storageKey != null
-                          ? 'Đã upload trực tiếp (100%) • ${photo.storageKey}'
-                          : 'Đang tải trực tiếp: ${((progress ?? 0) * 100).round()}%',
+                          ? minamiTrf('Đã upload trực tiếp (100%) • {storageKey}', {'storageKey': photo.storageKey})
+                          : minamiTrf('Đang tải trực tiếp: {percent}%', {'percent': ((progress ?? 0) * 100).round()}),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 11, color: _noteTextColor),
@@ -836,7 +871,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                       TextButton.icon(
                         onPressed: _busy ? null : _pickPhoto,
                         icon: const Icon(Icons.change_circle_outlined, size: 18),
-                        label: const Text('Đổi ảnh'),
+                        label: Text(minamiTr('Đổi ảnh')),
                       ),
                     ],
                   ),
@@ -856,24 +891,24 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Row(
+            Row(
               children: [
-                Icon(Icons.camera_alt_outlined, size: 18, color: _brand),
-                SizedBox(width: 8),
+                const Icon(Icons.camera_alt_outlined, size: 18, color: _brand),
+                const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Hướng dẫn chụp để giống người thật nhất',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: _headingColor),
+                    minamiTr('Hướng dẫn chụp để giống người thật nhất'),
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: _headingColor),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            _note(Icons.check_circle_outline, 'Một ảnh rõ nét, thấy rõ khuôn mặt và toàn bộ trang phục; ảnh cưới hai người vẫn dùng được.'),
+            _note(Icons.check_circle_outline, minamiTr('Một ảnh rõ nét, thấy rõ khuôn mặt và toàn bộ trang phục; ảnh cưới hai người vẫn dùng được.')),
             const SizedBox(height: 5),
-            _note(Icons.check_circle_outline, 'Ánh sáng đều, nền đơn giản (tường trơn càng tốt).'),
+            _note(Icons.check_circle_outline, minamiTr('Ánh sáng đều, nền đơn giản (tường trơn càng tốt).')),
             const SizedBox(height: 5),
-            _note(Icons.check_circle_outline, 'Không đeo kính râm; tóc và váy/áo không che mất khuôn mặt.'),
+            _note(Icons.check_circle_outline, minamiTr('Không đeo kính râm; tóc và váy/áo không che mất khuôn mặt.')),
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(10),
@@ -881,15 +916,15 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                 color: const Color(0xFFFFF5F2),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Text(
-                'Lưu ý: Bản preview 3D tự động chỉ dùng để duyệt dáng tổng thể, không phải màu tượng thật. Tượng hoàn thiện là 1 màu cao cấp (trắng ngọc/đen nhám/vàng đồng), không sơn tay/sơn màu chi tiết; MINAMI tinh chỉnh mặt/tóc/đế trước khi in.',
-                style: TextStyle(fontSize: 12, height: 1.45, color: _headingColor, fontWeight: FontWeight.w500),
+              child: Text(
+                minamiTr('Lưu ý: Bản preview 3D tự động chỉ dùng để duyệt dáng tổng thể, không phải màu tượng thật. Tượng hoàn thiện là 1 màu cao cấp (trắng ngọc/đen nhám/vàng đồng), không sơn tay/sơn màu chi tiết; MINAMI tinh chỉnh mặt/tóc/đế trước khi in.'),
+                style: const TextStyle(fontSize: 12, height: 1.45, color: _headingColor, fontWeight: FontWeight.w500),
               ),
             ),
             const SizedBox(height: 6),
             _note(
               Icons.lock_outline,
-              'Ảnh được tải trực tiếp qua link ký bảo mật (không gửi base64 qua server). Chỉ tải ảnh của bạn hoặc người đã đồng ý.',
+              minamiTr('Ảnh được tải trực tiếp qua link ký bảo mật (không gửi base64 qua server). Chỉ tải ảnh của bạn hoặc người đã đồng ý.'),
             ),
           ],
         ),
@@ -905,7 +940,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Chiều cao figure', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+            Text(minamiTr('Chiều cao figure'), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -925,14 +960,14 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               }).toList(),
             ),
             const SizedBox(height: 14),
-            const Text('Phong cách dựng hình', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+            Text(minamiTr('Phong cách dựng hình'), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
               runSpacing: 6,
               children: Minami3DStyle.values.map((item) {
                 return ChoiceChip(
-                  label: Text(item.label),
+                  label: Text(minamiTr(item.label)),
                   selected: _style == item,
                   selectedColor: _brand.withValues(alpha: 0.16),
                   checkmarkColor: _brand,
@@ -950,10 +985,10 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               controller: _notesController,
               enabled: !_busy,
               maxLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'Ghi chú (tùy chọn)',
-                hintText: 'Ví dụ: chọn màu tượng trắng ngọc/đen nhám/vàng đồng, kiểu đế tròn, dáng đứng…',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: minamiTr('Ghi chú (tùy chọn)'),
+                hintText: minamiTr('Ví dụ: chọn màu tượng trắng ngọc/đen nhám/vàng đồng, kiểu đế tròn, dáng đứng…'),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 14),
@@ -962,8 +997,8 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
               controller: _contactController,
               enabled: !_busy,
               decoration: InputDecoration(
-                labelText: 'Link Facebook liên hệ',
-                hintText: 'Dán link trang cá nhân hoặc Messenger của bạn',
+                labelText: minamiTr('Link Facebook liên hệ'),
+                hintText: minamiTr('Dán link trang cá nhân hoặc Messenger của bạn'),
                 border: const OutlineInputBorder(),
               ),
             ),
@@ -975,9 +1010,9 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: _borderColor),
               ),
-              child: const Text(
-                'Tượng lưu niệm 1 màu cao cấp (trắng ngọc/đen nhám/vàng đồng), không sơn tay/sơn màu chi tiết. Đặt cọc ¥2.000 (trừ vào tổng tiền, chưa gồm ship) để nhận mã render. Mỗi lần render tốn phí AI nên MINAMI chỉ render sau khi đặt cọc; mỗi mã dùng cho 1 lần render.',
-                style: TextStyle(fontSize: 12, height: 1.45, color: _headingColor),
+              child: Text(
+                minamiTr('Tượng lưu niệm 1 màu cao cấp (trắng ngọc/đen nhám/vàng đồng), không sơn tay/sơn màu chi tiết. Đặt cọc ¥2.000 (trừ vào tổng tiền, chưa gồm ship) để nhận mã render. Mỗi lần render tốn phí AI nên MINAMI chỉ render sau khi đặt cọc; mỗi mã dùng cho 1 lần render.'),
+                style: const TextStyle(fontSize: 12, height: 1.45, color: _headingColor),
               ),
             ),
             const SizedBox(height: 12),
@@ -993,7 +1028,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
                 icon: const Icon(Icons.chat_bubble_rounded),
-                label: const Text('Nhắn Messenger cho MINAMI để đặt cọc'),
+                label: Text(minamiTr('Nhắn Messenger cho MINAMI để đặt cọc')),
               ),
             ),
             const SizedBox(height: 12),
@@ -1010,14 +1045,14 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Dành riêng cho Nam (admin)',
-                      style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                    Text(
+                      minamiTr('Dành riêng cho admin MINAMI'),
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
-                      'Khách đặt cọc xong thì bấm tạo mã, sao chép gửi khách qua Messenger. Mỗi mã chỉ render được 1 lần.',
-                      style: TextStyle(fontSize: 12, height: 1.4),
+                    Text(
+                      minamiTr('Khách đặt cọc xong thì bấm tạo mã, sao chép gửi khách qua Messenger. Mỗi mã chỉ render được đúng 1 lần thành công.'),
+                      style: const TextStyle(fontSize: 12, height: 1.4),
                     ),
                     const SizedBox(height: 10),
                     SizedBox(
@@ -1032,7 +1067,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                                 child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                               )
                             : const Icon(Icons.vpn_key_rounded),
-                        label: Text(_creatingRenderCode ? 'Đang tạo mã…' : 'Tạo mã render cho khách'),
+                        label: Text(_creatingRenderCode ? minamiTr('Đang tạo mã…') : minamiTr('Tạo mã render cho khách')),
                       ),
                     ),
                     if (_createdRenderCode != null) ...[
@@ -1047,21 +1082,70 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                         key: const ValueKey('minami-3d-admin-copy-code-btn'),
                         onPressed: _copyRenderCode,
                         icon: const Icon(Icons.copy_rounded),
-                        label: const Text('Sao chép mã gửi Messenger'),
+                        label: Text(minamiTr('Sao chép mã gửi Messenger')),
                       ),
                     ],
                   ],
                 ),
               ),
+                    const SizedBox(height: 14),
+                    const Divider(height: 1),
+                    const SizedBox(height: 10),
+                    Text(
+                      minamiTr('Đơn khách đã đặt'),
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      minamiTr('Mỗi khách gửi đơn, hệ thống ghi mã đơn vào sổ này để admin đối chiếu và xử lý.'),
+                      style: const TextStyle(fontSize: 12, height: 1.4),
+                    ),
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        key: const ValueKey('minami-3d-admin-load-orders-btn'),
+                        onPressed: _loadingAdminOrders ? null : _loadAdminOrders,
+                        icon: _loadingAdminOrders
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : const Icon(Icons.receipt_long_rounded),
+                        label: Text(
+                          _loadingAdminOrders ? minamiTr('Đang tải đơn…') : minamiTr('Xem đơn gần nhất'),
+                        ),
+                      ),
+                    ),
+                    if (_adminOrders != null) ...[
+                      const SizedBox(height: 10),
+                      if (_adminOrders!.isEmpty)
+                        Text(
+                          minamiTr('Chưa có đơn nào được ghi.'),
+                          style: const TextStyle(fontSize: 12),
+                        )
+                      else
+                        ..._adminOrders!.take(10).map(
+                          (order) => Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: SelectableText(
+                              '${order['order_code'] ?? ''} • ${order['status'] ?? 'new'}'
+                              '${(order['contact_value'] ?? '').toString().isEmpty ? '' : ' • ${order['contact_value']}'}',
+                              style: const TextStyle(fontSize: 12.5, height: 1.4),
+                            ),
+                          ),
+                        ),
+                    ],
             ],
             TextField(
               key: const ValueKey('minami-3d-approval-code'),
               controller: _approvalCodeController,
               enabled: !_busy,
-              decoration: const InputDecoration(
-                labelText: 'Mã xác nhận render (sau đặt cọc)',
-                hintText: 'Nhập mã MINAMI gửi qua Facebook',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: minamiTr('Mã xác nhận render (sau đặt cọc)'),
+                hintText: minamiTr('Nhập mã MINAMI gửi qua Facebook'),
+                border: const OutlineInputBorder(),
               ),
             ),
           ],
@@ -1078,7 +1162,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _sectionTitle('5. Gửi mã đơn cho MINAMI'),
+            _sectionTitle(minamiTr('5. Gửi mã đơn cho MINAMI')),
             const SizedBox(height: 8),
             SelectableText(
               _orderCode ?? '',
@@ -1086,7 +1170,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Chiều cao: ${_height.label} • Phong cách: ${_style.label}',
+              minamiTrf('Chiều cao: {height} • Phong cách: {style}', {'height': _height.label, 'style': minamiTr(_style.label)}),
               style: const TextStyle(fontSize: 13, color: _noteTextColor),
             ),
             if (_primaryPhoto?.storageKey != null) ...[
@@ -1111,8 +1195,8 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                     : Icon(_orderSent ? Icons.check_circle_outline : Icons.send_rounded),
                 label: Text(
                   _notifying
-                      ? 'ĐANG GỬI…'
-                      : (_orderSent ? 'ĐÃ GỬI MÃ ĐƠN (GỬI LẠI)' : 'GỬI MÃ ĐƠN VỀ HỆ THỐNG'),
+                      ? minamiTr('ĐANG GỬI…')
+                      : (_orderSent ? minamiTr('ĐÃ GỬI MÃ ĐƠN (GỬI LẠI)') : minamiTr('GỬI MÃ ĐƠN VỀ HỆ THỐNG')),
                 ),
               ),
             ),

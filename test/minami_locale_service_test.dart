@@ -37,6 +37,23 @@ void main() {
     );
   });
 
+  test('shared-link language tags parse to supported locales', () {
+    expect(MinamiLocaleService.localeFromTag('vi'), const Locale('vi'));
+    expect(MinamiLocaleService.localeFromTag('ja'), const Locale('ja'));
+    expect(MinamiLocaleService.localeFromTag('ja-JP'), const Locale('ja'));
+    expect(
+      MinamiLocaleService.localeFromTag('zh'),
+      const Locale('zh', 'CN'),
+    );
+    expect(
+      MinamiLocaleService.localeFromTag('zh-CN'),
+      const Locale('zh', 'CN'),
+    );
+    expect(MinamiLocaleService.localeFromTag('ko'), isNull);
+    expect(MinamiLocaleService.localeFromTag(null), isNull);
+    expect(MinamiLocaleService.localeFromTag(''), isNull);
+  });
+
   test('unsupported locales are ignored', () async {
     await MinamiLocaleService.setLocale(const Locale('ko'));
 

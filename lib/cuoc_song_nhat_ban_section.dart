@@ -9,6 +9,7 @@ import 'social/supabase_social_service.dart';
 import 'features/driving_license/driving_license_screens.dart';
 import 'features/affiliate/affiliate_guides.dart';
 import 'services/affiliate_links.dart';
+import 'services/minami_ui_copy.dart';
 import 'widgets/affiliate_card.dart';
 import 'widgets/life_guide_articles.dart';
 
@@ -132,8 +133,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
           SnackBar(
             content: Text(
               kIsWeb
-                  ? 'Trình duyệt chưa hỗ trợ giọng đọc trực tiếp cho $langCode: $cleaned'
-                  : 'Không thể phát âm thanh ($langCode). Hãy kiểm tra gói giọng đọc trên thiết bị.',
+                  ? minamiTrf('Trình duyệt chưa hỗ trợ giọng đọc trực tiếp cho {lang}: {text}', {'lang': langCode, 'text': cleaned})
+                  : minamiTrf('Không thể phát âm thanh ({lang}). Hãy kiểm tra gói giọng đọc trên thiết bị.', {'lang': langCode}),
             ),
           ),
         );
@@ -160,7 +161,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     if (mounted) {
       setState(() {
         _isReadingAll = true;
-        _activeStatusLabel = 'Đang đọc toàn bộ: $cardTitle';
+        _activeStatusLabel = minamiTrf('Đang đọc toàn bộ: {title}', {'title': cardTitle});
       });
     }
 
@@ -172,8 +173,9 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
         if (seg.jaText.trim().isNotEmpty) {
           if (mounted && _readSessionId == session) {
             setState(() {
-              _activeStatusLabel =
-                  '[$cardTitle • ${i + 1}/${segments.length}] Đọc tiếng Nhật (ja-JP): ${seg.jaText}';
+              _activeStatusLabel = minamiTrf(
+                  '[{title} • {current}/{total}] Đọc tiếng Nhật (ja-JP): {text}',
+                  {'title': cardTitle, 'current': i + 1, 'total': segments.length, 'text': seg.jaText});
             });
           }
           await _flutterTts.setLanguage('ja-JP');
@@ -185,8 +187,9 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
         if (seg.viText.trim().isNotEmpty) {
           if (mounted && _readSessionId == session) {
             setState(() {
-              _activeStatusLabel =
-                  '[$cardTitle • ${i + 1}/${segments.length}] Đọc tiếng Việt (vi-VN): ${seg.viText}';
+              _activeStatusLabel = minamiTrf(
+                  '[{title} • {current}/{total}] Đọc tiếng Việt (vi-VN): {text}',
+                  {'title': cardTitle, 'current': i + 1, 'total': segments.length, 'text': seg.viText});
             });
           }
           await _flutterTts.setLanguage('vi-VN');
@@ -196,9 +199,9 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
+          SnackBar(
             content: Text(
-              'Không thể đọc toàn bộ bằng TTS trên môi trường này. Hãy kiểm tra cài đặt giọng đọc ja-JP / vi-VN.',
+              minamiTr('Không thể đọc toàn bộ bằng TTS trên môi trường này. Hãy kiểm tra cài đặt giọng đọc ja-JP / vi-VN.'),
             ),
           ),
         );
@@ -223,13 +226,13 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
       );
       if (!ok && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Link đăng ký: $rawUrl')),
+          SnackBar(content: Text(minamiTrf('Link đăng ký: {url}', {'url': rawUrl}))),
         );
       }
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Link đăng ký: $rawUrl')),
+          SnackBar(content: Text(minamiTrf('Link đăng ký: {url}', {'url': rawUrl}))),
         );
       }
     }
@@ -363,11 +366,11 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                       onPressed: () => _speakSingle(
                         text: item.jaText,
                         langCode: 'ja-JP',
-                        statusLabel: 'Đọc tiếng Nhật: ${item.jaText}',
+                        statusLabel: minamiTrf('Đọc tiếng Nhật: {text}', {'text': item.jaText}),
                       ),
                       icon: const Icon(Icons.volume_up, size: 15),
-                      label: const Text('Đọc Nhật',
-                          style: TextStyle(fontSize: 12)),
+                      label: Text(minamiTr('Đọc Nhật'),
+                          style: const TextStyle(fontSize: 12)),
                     ),
                     OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
@@ -377,11 +380,11 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                       onPressed: () => _speakSingle(
                         text: item.viText,
                         langCode: 'vi-VN',
-                        statusLabel: 'Đọc tiếng Việt: ${item.viText}',
+                        statusLabel: minamiTrf('Đọc tiếng Việt: {text}', {'text': item.viText}),
                       ),
                       icon: const Icon(Icons.record_voice_over, size: 15),
-                      label: const Text('Đọc Việt',
-                          style: TextStyle(fontSize: 12)),
+                      label: Text(minamiTr('Đọc Việt'),
+                          style: const TextStyle(fontSize: 12)),
                     ),
                   ],
                 ),
@@ -483,8 +486,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 ),
                 label: Text(
                   _isReadingAll
-                      ? 'Dừng đọc toàn bộ'
-                      : 'Đọc toàn bộ (Nhật + Việt)',
+                      ? minamiTr('Dừng đọc toàn bộ')
+                      : minamiTr('Đọc toàn bộ (Nhật + Việt)'),
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
               ),
@@ -492,7 +495,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 OutlinedButton.icon(
                   onPressed: () => _stopSpeaking(resetUi: true),
                   icon: const Icon(Icons.stop, size: 16),
-                  label: const Text('Tắt âm thanh'),
+                  label: Text(minamiTr('Tắt âm thanh')),
                 ),
             ],
           ),
@@ -536,15 +539,15 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             ),
           ],
           _buildBilingualBlock(
-            sectionTitle: '1. Chuẩn bị & nhận diện nhanh',
+            sectionTitle: minamiTr('1. Chuẩn bị & nhận diện nhanh'),
             items: prepItems,
           ),
           _buildBilingualBlock(
-            sectionTitle: '2. Các bước thực hiện chi tiết',
+            sectionTitle: minamiTr('2. Các bước thực hiện chi tiết'),
             items: stepItems,
           ),
           _buildBilingualBlock(
-            sectionTitle: '3. Nội quy / từ khóa & lưu ý quan trọng',
+            sectionTitle: minamiTr('3. Nội quy / từ khóa & lưu ý quan trọng'),
             items: tipItems,
           ),
         ],
@@ -773,7 +776,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
       await SupabaseSocialService.instance.signOut();
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Đăng xuất chưa thành công: $e')),
+        SnackBar(content: Text(minamiTrf('Đăng xuất chưa thành công: {error}', {'error': e}))),
       );
     }
     if (mounted) {
@@ -802,15 +805,15 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             icon: const Icon(Icons.account_circle, size: 18),
             label: Text(
               _userProfile == null
-                  ? 'Tài khoản'
-                  : 'Tài khoản: ${_userProfile!.name}',
+                  ? minamiTr('Tài khoản')
+                  : minamiTrf('Tài khoản: {name}', {'name': _userProfile!.name}),
             ),
           ),
           if (_userProfile != null)
             TextButton.icon(
               onPressed: _logoutAccount,
               icon: const Icon(Icons.logout, size: 16),
-              label: const Text('Đăng xuất'),
+              label: Text(minamiTr('Đăng xuất')),
             ),
         ],
       ),
@@ -819,6 +822,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuild immediately on language switch
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -832,15 +836,15 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: const Color(0xFFF3D5B5)),
             ),
-            child: const Row(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(Icons.info_outline_rounded, color: Color(0xFF9A3412), size: 20),
                 SizedBox(width: 9),
                 Expanded(
                   child: Text(
-                    'Một số bài hướng dẫn có chứa liên kết tiếp thị liên kết (affiliate). MINAMI có thể nhận hoa hồng nếu bạn đăng ký qua liên kết, không làm tăng chi phí của bạn. Hãy tự kiểm tra điều kiện và giá mới nhất trên trang nhà cung cấp.',
-                    style: TextStyle(fontSize: 12.5, height: 1.45, color: Color(0xFF7C2D12)),
+                    minamiTr('Một số bài hướng dẫn có chứa liên kết tiếp thị liên kết (affiliate). MINAMI có thể nhận hoa hồng nếu bạn đăng ký qua liên kết, không làm tăng chi phí của bạn. Hãy tự kiểm tra điều kiện và giá mới nhất trên trang nhà cung cấp.'),
+                    style: const TextStyle(fontSize: 12.5, height: 1.45, color: Color(0xFF7C2D12)),
                   ),
                 ),
               ],
@@ -850,11 +854,11 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
           _buildDrivingEntryCard(
             context: context,
             icon: Icons.quiz_rounded,
-            eyebrow: 'THI THỬ • 仮免 / 本免 / 原付',
-            title: 'Thi thử bằng lái xe tại Nhật',
-            summary:
-                'Chọn hạng bằng, luyện câu hỏi tiếng Việt kèm thuật ngữ Nhật, xem kết quả và lưu tiến độ ôn tập.',
-            buttonLabel: 'Vào khu vực thi thử',
+            eyebrow: minamiTr('THI THỬ • 仮免 / 本免 / 原付'),
+            title: minamiTr('Thi thử bằng lái xe tại Nhật'),
+            summary: minamiTr(
+                'Chọn hạng bằng, luyện câu hỏi tiếng Việt kèm thuật ngữ Nhật, xem kết quả và lưu tiến độ ôn tập.'),
+            buttonLabel: minamiTr('Vào khu vực thi thử'),
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(
@@ -868,10 +872,10 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
             context: context,
             icon: Icons.location_on_rounded,
             eyebrow: 'GPS • 通学 / 合宿免許',
-            title: 'Tìm trường lái xe gần bạn',
-            summary:
-                'Bật vị trí để gợi ý trường phù hợp hoặc tự chọn tỉnh/thành. Xem lựa chọn học đi về và học nội trú.',
-            buttonLabel: 'Tìm trường phù hợp',
+            title: minamiTr('Tìm trường lái xe gần bạn'),
+            summary: minamiTr(
+                'Bật vị trí để gợi ý trường phù hợp hoặc tự chọn tỉnh/thành. Xem lựa chọn học đi về và học nội trú.'),
+            buttonLabel: minamiTr('Tìm trường phù hợp'),
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(
@@ -892,7 +896,7 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 end: Alignment.bottomRight,
               ),
             ),
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
@@ -906,8 +910,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Cuộc sống Nhật Bản',
-                  style: TextStyle(
+                  minamiTr('Cuộc sống Nhật Bản'),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -915,8 +919,8 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Chọn tiện ích bạn đang cần — hướng dẫn ngắn gọn, dễ xem trên điện thoại.',
-                  style: TextStyle(
+                  minamiTr('Chọn tiện ích bạn đang cần — hướng dẫn ngắn gọn, dễ xem trên điện thoại.'),
+                  style: const TextStyle(
                     color: Color(0xFFE0E7FF),
                     fontSize: 13,
                     height: 1.45,
@@ -942,10 +946,10 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                       assetPath: 'assets/life/rakuten_sim_jp.png',
                       icon: Icons.sim_card_rounded,
                       eyebrow: 'SIM / eSIM',
-                      title: 'Chọn SIM tại Nhật',
-                      summary:
-                          'Tìm hiểu SIM vật lý, eSIM, đăng ký số mới và chuyển mạng giữ số MNP.',
-                      buttonLabel: 'Xem gói SIM',
+                      title: minamiTr('Chọn SIM tại Nhật'),
+                      summary: minamiTr(
+                          'Tìm hiểu SIM vật lý, eSIM, đăng ký số mới và chuyển mạng giữ số MNP.'),
+                      buttonLabel: minamiTr('Xem gói SIM'),
                       url: _rakutenUrl,
                       onPressedOverride: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RakutenSimGuideScreen())),
                     ),
@@ -956,11 +960,11 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
                       context: context,
                       assetPath: 'assets/life/driving_license_jp.png',
                       icon: Icons.directions_car_filled_rounded,
-                      eyebrow: '合宿免許 • HỌC LÁI XE',
-                      title: 'Tìm khóa học lái xe',
-                      summary:
-                          'Khám phá hình thức học tập trung, chọn trường, thời gian và nơi học phù hợp.',
-                      buttonLabel: 'Tìm khóa học',
+                      eyebrow: minamiTr('合宿免許 • HỌC LÁI XE'),
+                      title: minamiTr('Tìm khóa học lái xe'),
+                      summary: minamiTr(
+                          'Khám phá hình thức học tập trung, chọn trường, thời gian và nơi học phù hợp.'),
+                      buttonLabel: minamiTr('Tìm khóa học'),
                       url: _gasshukuUrl,
                       onPressedOverride: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const A8DrivingSchoolGuideScreen())),
                     ),
@@ -973,14 +977,14 @@ class _CuocSongNhatBanSectionState extends State<CuocSongNhatBanSection> {
           const LifeGuideArticleList(),
           const MercariGuideSection(),
           const SizedBox(height: 10),
-          const Text(
-            'Dịch vụ hỗ trợ đời sống tại Nhật',
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+          Text(
+            minamiTr('Dịch vụ hỗ trợ đời sống tại Nhật'),
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: 4),
-          const Text(
-            'SIM, internet, nhà ở và thu gom đồ cũ khi chuyển nhà — chọn dịch vụ phù hợp với nơi ở và nhu cầu của bạn.',
-            style: TextStyle(fontSize: 12.5, height: 1.45, color: Color(0xFF625B57)),
+          Text(
+            minamiTr('SIM, internet, nhà ở và thu gom đồ cũ khi chuyển nhà — chọn dịch vụ phù hợp với nơi ở và nhu cầu của bạn.'),
+            style: const TextStyle(fontSize: 12.5, height: 1.45, color: Color(0xFF625B57)),
           ),
           const SizedBox(height: 14),
           const Text('Mới sang Nhật: chọn SIM không cần thẻ tín dụng', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, height: 1.35)),

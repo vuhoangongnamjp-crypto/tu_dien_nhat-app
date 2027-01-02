@@ -7,6 +7,7 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:url_launcher/url_launcher.dart';
 import 'supabase_social_service.dart';
 import 'minami_auth_config.dart';
+import '../services/minami_ui_copy.dart';
 import 'minami_facebook_login_button.dart';
 import '../widgets/minami_logo_mark.dart';
 
@@ -204,8 +205,8 @@ class _MinamiProfilePageState extends State<MinamiProfilePage> {
   Future<void> _continueWithFacebook() async {
     if (!minamiFacebookLoginEnabled) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(minamiFacebookLoginComingSoonMessage),
+        SnackBar(
+          content: Text(minamiTr(minamiFacebookLoginComingSoonMessage)),
           duration: Duration(seconds: 6),
         ),
       );

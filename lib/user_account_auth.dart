@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'services/minami_ui_copy.dart';
+
 class UserAccountProfile {
   final String name;
   final String emailOrHandle;
@@ -231,9 +233,11 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuild immediately on language switch
     return AlertDialog(
-      title:
-          Text(_isRegisterMode ? 'Tạo tài khoản mới' : 'Đăng nhập tài khoản'),
+      title: Text(_isRegisterMode
+          ? minamiTr('Tạo tài khoản mới')
+          : minamiTr('Đăng nhập tài khoản')),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -243,7 +247,7 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
               children: [
                 Expanded(
                   child: ChoiceChip(
-                    label: const Text('Tạo tài khoản'),
+                    label: Text(minamiTr('Tạo tài khoản')),
                     selected: _isRegisterMode,
                     onSelected: (_) => setState(() {
                       _isRegisterMode = true;
@@ -254,7 +258,7 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: ChoiceChip(
-                    label: const Text('Đăng nhập'),
+                    label: Text(minamiTr('Đăng nhập')),
                     selected: !_isRegisterMode,
                     onSelected: (_) => setState(() {
                       _isRegisterMode = false;
@@ -265,9 +269,9 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
               ],
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Chọn kênh liên kết nhanh:',
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+            Text(
+              minamiTr('Chọn kênh liên kết nhanh:'),
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
             Wrap(
@@ -291,9 +295,9 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
             ),
             const SizedBox(height: 12),
             const SizedBox(height: 8),
-            const Text(
-              'Tạo tài khoản liên kết nhanh tại chỗ (không mở tab mới):',
-              style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
+            Text(
+              minamiTr('Tạo tài khoản liên kết nhanh tại chỗ (không mở tab mới):'),
+              style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 6),
             Wrap(
@@ -332,9 +336,9 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
             if (_isRegisterMode) ...[
               TextField(
                 controller: _nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Tên hiển thị',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: minamiTr('Tên hiển thị'),
+                  border: const OutlineInputBorder(),
                   isDense: true,
                 ),
               ),
@@ -342,9 +346,9 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
             ],
             TextField(
               controller: _contactController,
-              decoration: const InputDecoration(
-                labelText: 'Email / ID Gmail, Facebook, TikTok hoặc LINE',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: minamiTr('Email / ID Gmail, Facebook, TikTok hoặc LINE'),
+                border: const OutlineInputBorder(),
                 isDense: true,
               ),
             ),
@@ -352,18 +356,18 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
             TextField(
               controller: _passwordController,
               obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'Mật khẩu (tùy chọn)',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: minamiTr('Mật khẩu (tùy chọn)'),
+                border: const OutlineInputBorder(),
                 isDense: true,
               ),
             ),
             const SizedBox(height: 10),
             DropdownButtonFormField<String>(
               initialValue: _selectedGoal,
-              decoration: const InputDecoration(
-                labelText: 'Mục tiêu cấp độ',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: minamiTr('Mục tiêu cấp độ'),
+                border: const OutlineInputBorder(),
                 isDense: true,
               ),
               items: const [
@@ -380,14 +384,14 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
             if (_errorText != null) ...[
               const SizedBox(height: 8),
               Text(
-                _errorText!,
+                minamiTr(_errorText!),
                 style: const TextStyle(color: Color(0xFFDC2626), fontSize: 12),
               ),
             ],
             const SizedBox(height: 8),
-            const Text(
-              'Lưu ý: Nút Gmail/Facebook/TikTok/LINE lưu hồ sơ đăng nhập cục bộ để dùng ngay; khi nối OAuth thật, hãy cấu hình Redirect URI cho từng nền tảng.',
-              style: TextStyle(fontSize: 11.5, color: Color(0xFF6B7280)),
+            Text(
+              minamiTr('Lưu ý: Nút Gmail/Facebook/TikTok/LINE lưu hồ sơ đăng nhập cục bộ để dùng ngay; khi nối OAuth thật, hãy cấu hình Redirect URI cho từng nền tảng.'),
+              style: const TextStyle(fontSize: 11.5, color: Color(0xFF6B7280)),
             ),
           ],
         ),
@@ -395,11 +399,11 @@ class _AccountAuthDialogState extends State<AccountAuthDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Đóng'),
+          child: Text(minamiTr('Đóng')),
         ),
         FilledButton(
           onPressed: _submitForm,
-          child: Text(_isRegisterMode ? 'Tạo tài khoản' : 'Đăng nhập'),
+          child: Text(_isRegisterMode ? minamiTr('Tạo tài khoản') : minamiTr('Đăng nhập')),
         ),
       ],
     );

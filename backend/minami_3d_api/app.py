@@ -5,7 +5,10 @@ Routes:
   POST /api/3d/uploads/sign    -> short-lived signed/presigned PUT URL (R2 / Supabase)
   POST /api/3d/generate        -> enqueue Human/Portrait 3D job using storage_key(s)
   GET  /api/3d/jobs/{job_id}   -> normalized polling status + .glb/.obj download URLs
-  POST /api/3d/orders/notify   -> send MINAMI-3D-XXXX + storage_key to Telegram/webhook
+  POST /api/3d/orders/notify   -> record the order for the admin and send
+                                  MINAMI-3D-XXXXXXXX + storage_key to Telegram/webhook
+  GET  /api/3d/admin/orders    -> admin-only order list (newest first)
+  POST /api/3d/admin/orders/{order_code}/status -> admin-only status update
 
 Never commit real secrets. Copy .env.example to .env or inject via host secret manager.
 """
@@ -13,6 +16,7 @@ Never commit real secrets. Copy .env.example to .env or inject via host secret m
 from __future__ import annotations
 
 import asyncio
+import copy
 import datetime as dt
 import hashlib
 import hmac
@@ -57,6 +61,10 @@ def parse_allowed_origins(raw: Optional[str] = None) -> List[str]:
 
 class SignUploadRequest(BaseModel):
     order_code: str
+    # A valid, unused render code is required even to sign an upload URL,
+    # so nobody can fill the private bucket (or reach Tripo) without one.
+    # Signing only validates the code; the use is consumed at generate.
+    approval_code: Optional[str] = Field(default=None, max_length=80)
     role: Literal["primary", "secondary"] = "primary"
     file_name: str
     content_type: str
@@ -79,20 +87,32 @@ class GenerateRequest(BaseModel):
 
 
 class NotifyOrderRequest(BaseModel):
-    order_code: str
-    job_id: str
-    storage_key: Optional[str] = None
-    primary_storage_key: Optional[str] = None
-    secondary_storage_key: Optional[str] = None
+    order_code: str = Field(max_length=40)
+    job_id: str = Field(max_length=120)
+    storage_key: Optional[str] = Field(default=None, max_length=300)
+    primary_storage_key: Optional[str] = Field(default=None, max_length=300)
+    secondary_storage_key: Optional[str] = Field(default=None, max_length=300)
     secondary_angle: Optional[Literal["side_45", "back"]] = None
     height_cm: Optional[int] = None
-    style: Optional[str] = None
+    style: Optional[str] = Field(default=None, max_length=60)
     notes: Optional[str] = Field(default=None, max_length=2000)
-    contact_channel: Optional[str] = None
-    contact_value: Optional[str] = None
-    glb_url: Optional[str] = None
-    obj_url: Optional[str] = None
-    message: Optional[str] = None
+    contact_channel: Optional[str] = Field(default=None, max_length=40)
+    contact_value: Optional[str] = Field(default=None, max_length=200)
+    glb_url: Optional[str] = Field(default=None, max_length=1000)
+    obj_url: Optional[str] = Field(default=None, max_length=1000)
+    message: Optional[str] = Field(default=None, max_length=1000)
+
+
+class CreateRenderCodeRequest(BaseModel):
+    # Owner rule: one render code = exactly one successful render, and
+    # codes never expire. There is deliberately no max_uses/ttl option;
+    # the admin can still revoke an unused code at any time.
+    order_code: Optional[str] = None
+    note: Optional[str] = Field(default=None, max_length=200)
+
+
+class OrderStatusRequest(BaseModel):
+    status: Literal["new", "notified", "in_progress", "done", "cancelled"]
 
 
 def format_order_message(payload: NotifyOrderRequest) -> str:
@@ -148,6 +168,8 @@ def create_app(
     # rate-limited per client IP. No codes configured = render locked.
     used_code_hashes: set = set()
     generate_attempts: Dict[str, deque] = defaultdict(deque)
+    sign_attempts: Dict[str, deque] = defaultdict(deque)
+    notify_attempts: Dict[str, deque] = defaultdict(deque)
     RATE_LIMIT = int(os.getenv("MINAMI_3D_GENERATE_RATE_LIMIT", "5"))
     RATE_WINDOW = int(os.getenv("MINAMI_3D_GENERATE_RATE_WINDOW_SECONDS", "3600"))
     # Admin-issued render codes: only hashes are stored, in a private
@@ -158,6 +180,12 @@ def create_app(
     render_lock = asyncio.Lock()
     CODE_STORE_KEY = "admin/render-codes.json"
     _memory_code_store: Dict[str, object] = {"codes": []}
+    # Customer order registry: same private-bucket pattern as render
+    # codes, so the admin can list/manage orders even when Telegram or
+    # the webhook is not configured. No SQL/schema change.
+    order_lock = asyncio.Lock()
+    ORDER_STORE_KEY = "admin/orders.json"
+    _memory_order_store: Dict[str, object] = {"orders": []}
 
     def _configured_code_hashes() -> set:
         raw = os.getenv("MINAMI_3D_RENDER_CODES", "")
@@ -167,37 +195,110 @@ def create_app(
             if code.strip()
         }
 
+    # Shop owner admin, verified server-side against the Supabase login
+    # token. Extra admins can still be added via MINAMI_3D_ADMIN_EMAILS
+    # (Render env); the env list extends, never replaces, the owner.
+    OWNER_ADMIN_EMAILS = {"vuhoangongnamjp@gmail.com"}
+
     def _admin_emails() -> set:
         raw = os.getenv("MINAMI_3D_ADMIN_EMAILS", "")
-        return {item.strip().lower() for item in raw.split(",") if item.strip()}
+        configured = {item.strip().lower() for item in raw.split(",") if item.strip()}
+        return OWNER_ADMIN_EMAILS | configured
 
     async def _load_code_store() -> Dict[str, object]:
         st = _storage()
         getter = getattr(st, "get_object_text", None)
         if getter is None:
-            return _memory_code_store
-        try:
-            text = await getter(CODE_STORE_KEY)
-        except Exception:
-            return _memory_code_store
+            return copy.deepcopy(_memory_code_store)
+        # Fail closed: a transient read error must never be treated as an
+        # empty store, or the next save would wipe every record.
+        text = await getter(CODE_STORE_KEY)
         if not text:
             return {"codes": []}
-        try:
-            data = json.loads(text)
-        except (ValueError, TypeError):
-            return {"codes": []}
+        data = json.loads(text)
         if not isinstance(data, dict) or not isinstance(data.get("codes"), list):
-            return {"codes": []}
+            raise RuntimeError("Dữ liệu sổ MINAMI 3D không hợp lệ.")
         return data
 
     async def _save_code_store(store: Dict[str, object]) -> None:
+        snapshot = copy.deepcopy(store)
         _memory_code_store.clear()
-        _memory_code_store.update(store)
+        _memory_code_store.update(snapshot)
         st = _storage()
         putter = getattr(st, "put_object_text", None)
         if putter is None:
             return
-        await putter(CODE_STORE_KEY, json.dumps(store))
+        await putter(CODE_STORE_KEY, json.dumps(snapshot))
+
+    async def _load_order_store() -> Dict[str, object]:
+        st = _storage()
+        getter = getattr(st, "get_object_text", None)
+        if getter is None:
+            return copy.deepcopy(_memory_order_store)
+        # Fail closed: a transient read error must never be treated as an
+        # empty store, or the next save would wipe every record.
+        text = await getter(ORDER_STORE_KEY)
+        if not text:
+            return {"orders": []}
+        data = json.loads(text)
+        if not isinstance(data, dict) or not isinstance(data.get("orders"), list):
+            raise RuntimeError("Dữ liệu sổ MINAMI 3D không hợp lệ.")
+        return data
+
+    async def _save_order_store(store: Dict[str, object]) -> None:
+        snapshot = copy.deepcopy(store)
+        _memory_order_store.clear()
+        _memory_order_store.update(snapshot)
+        st = _storage()
+        putter = getattr(st, "put_object_text", None)
+        if putter is None:
+            return
+        await putter(ORDER_STORE_KEY, json.dumps(snapshot, ensure_ascii=False))
+
+    async def _record_order(
+        payload: NotifyOrderRequest, order_code: str
+    ) -> Dict[str, object]:
+        """Upsert by order_code so a customer re-sending never duplicates."""
+        now = dt.datetime.now(dt.timezone.utc).isoformat()
+        async with order_lock:
+            store = await _load_order_store()
+            orders = [o for o in store.get("orders", []) if isinstance(o, dict)]
+            existing = next(
+                (o for o in orders if o.get("order_code") == order_code), None
+            )
+            entry = existing or {"order_code": order_code, "created_at": now,
+                                 "status": "new", "delivered": []}
+            entry.update({
+                "job_id": payload.job_id,
+                "primary_storage_key": payload.primary_storage_key or payload.storage_key,
+                "secondary_storage_key": payload.secondary_storage_key,
+                "secondary_angle": payload.secondary_angle,
+                "height_cm": payload.height_cm,
+                "style": payload.style,
+                "notes": payload.notes,
+                "contact_channel": payload.contact_channel,
+                "contact_value": payload.contact_value,
+                "glb_url": payload.glb_url,
+                "obj_url": payload.obj_url,
+                "updated_at": now,
+            })
+            if existing is None:
+                orders.append(entry)
+            store["orders"] = orders[-1000:]
+            await _save_order_store(store)
+            return entry
+
+    async def _update_order(order_code: str, **fields: object) -> None:
+        async with order_lock:
+            store = await _load_order_store()
+            orders = [o for o in store.get("orders", []) if isinstance(o, dict)]
+            for entry in orders:
+                if entry.get("order_code") == order_code:
+                    entry.update(fields)
+                    entry["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+                    break
+            store["orders"] = orders
+            await _save_order_store(store)
 
     async def _verify_admin_email(token: str) -> Optional[str]:
         if admin_email_verifier is not None:
@@ -224,8 +325,15 @@ def create_app(
         if resp.status_code != 200:
             return None
         try:
-            email = resp.json().get("email")
+            body = resp.json()
         except ValueError:
+            return None
+        if not isinstance(body, dict):
+            return None
+        email = body.get("email")
+        # Only a confirmed email may be admin; otherwise anyone could
+        # register the owner's address before the owner does.
+        if not (body.get("email_confirmed_at") or body.get("confirmed_at")):
             return None
         return email.strip().lower() if isinstance(email, str) and email.strip() else None
 
@@ -247,25 +355,59 @@ def create_app(
             raise HTTPException(status_code=403, detail="Tài khoản này không có quyền tạo mã render.")
         return email
 
-    async def _check_render_gate(request: Request, approval_code: Optional[str]) -> str:
+    def _rate_limit(attempts: Dict[str, deque], request: Request, limit: int) -> None:
         client = request.client.host if request.client else "unknown"
         forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
         key = forwarded or client
         now = time.monotonic()
-        bucket = generate_attempts[key]
+        bucket = attempts[key]
         while bucket and now - bucket[0] > RATE_WINDOW:
             bucket.popleft()
-        if len(bucket) >= RATE_LIMIT:
+        if len(bucket) >= limit:
             raise HTTPException(
                 status_code=429,
-                detail="Bạn đã thử tạo mô hình quá nhiều lần. Vui lòng chờ một lúc hoặc liên hệ MINAMI qua Facebook.",
+                detail="Bạn đã thử quá nhiều lần. Vui lòng chờ một lúc hoặc liên hệ MINAMI qua Facebook.",
             )
         bucket.append(now)
+
+    def _code_uses(entry: Dict[str, object]) -> int:
+        uses = entry.get("uses")
+        if isinstance(uses, int):
+            return uses
+        return 1 if entry.get("used_at") else 0
+
+    def _code_max_uses(entry: Dict[str, object]) -> int:
+        max_uses = entry.get("max_uses")
+        return max_uses if isinstance(max_uses, int) and max_uses > 0 else 1
+
+    def _code_status(entry: Dict[str, object]) -> str:
+        if entry.get("revoked_at"):
+            return "revoked"
+        expires_at = entry.get("expires_at")
+        if isinstance(expires_at, str) and expires_at:
+            try:
+                if dt.datetime.fromisoformat(expires_at) <= dt.datetime.now(dt.timezone.utc):
+                    return "expired"
+            except ValueError:
+                pass
+        if _code_uses(entry) >= _code_max_uses(entry):
+            return "used"
+        return "unused"
+
+    async def _validate_render_code(
+        approval_code: Optional[str], order_code: Optional[str] = None
+    ) -> str:
+        """Validate a render code WITHOUT consuming a use.
+
+        This is the only path to Tripo: generate() calls it under
+        render_lock and consumes the use only after the provider accepts
+        the job, so a provider failure never burns the customer's code.
+        """
         code = (approval_code or "").strip()
         if not code:
             raise HTTPException(
                 status_code=402,
-                detail="Chưa có mã xác nhận render. Mỗi lần tạo mô hình tốn phí AI nên cần đặt cọc trước; liên hệ MINAMI qua Facebook để nhận mã.",
+                detail="Chưa có mã render. Mỗi lần tạo mô hình tốn phí AI nên cần đặt cọc trước; liên hệ MINAMI qua Facebook để nhận mã render.",
             )
         digest = hashlib.sha256(code.encode()).hexdigest()
         store = await _load_code_store()
@@ -274,56 +416,151 @@ def create_app(
             for entry in store.get("codes", [])
             if isinstance(entry, dict) and entry.get("hash")
         }
-        configured = _configured_code_hashes()
-        if digest in stored:
-            if stored[digest].get("used_at") or digest in used_code_hashes:
+        entry = stored.get(digest)
+        if entry is not None:
+            status = _code_status(entry)
+            if status == "revoked":
+                raise HTTPException(status_code=403, detail="Mã render này đã bị thu hồi. Liên hệ MINAMI qua Facebook để được hỗ trợ.")
+            if status == "expired":
+                raise HTTPException(status_code=403, detail="Mã render này đã hết hạn. Liên hệ MINAMI qua Facebook để được cấp mã mới.")
+            if status == "used" or (
+                entry.get("source") == "env" and digest in used_code_hashes
+            ):
                 raise HTTPException(
                     status_code=403,
-                    detail="Mã xác nhận này đã dùng cho một lần render rồi. Liên hệ MINAMI qua Facebook nếu cần render thêm.",
+                    detail="Mã render này đã hết lượt tạo mô hình. Liên hệ MINAMI qua Facebook nếu cần render thêm.",
+                )
+            bound_order = entry.get("order_code")
+            if bound_order and order_code and bound_order != order_code:
+                raise HTTPException(
+                    status_code=403,
+                    detail="Mã render này được cấp cho một mã đơn khác. Kiểm tra lại mã đơn/mã render MINAMI đã gửi.",
                 )
             return digest
+        configured = _configured_code_hashes()
         if not configured and not stored:
             raise HTTPException(
                 status_code=402,
-                detail="Render 3D cần đặt cọc trước vì mỗi lần tạo mô hình tốn phí AI. Vui lòng liên hệ MINAMI qua Facebook để đặt cọc và nhận mã xác nhận render.",
+                detail="Render 3D cần đặt cọc trước vì mỗi lần tạo mô hình tốn phí AI. Vui lòng liên hệ MINAMI qua Facebook để đặt cọc và nhận mã render.",
             )
         if not any(hmac.compare_digest(digest, item) for item in configured):
             raise HTTPException(
                 status_code=403,
-                detail="Mã xác nhận render không đúng. Kiểm tra lại mã MINAMI đã gửi qua Facebook.",
+                detail="Mã render không đúng. Kiểm tra lại mã MINAMI đã gửi qua Facebook.",
             )
         if digest in used_code_hashes:
             raise HTTPException(
                 status_code=403,
-                detail="Mã xác nhận này đã dùng cho một lần render rồi. Liên hệ MINAMI qua Facebook nếu cần render thêm.",
+                detail="Mã render này đã hết lượt tạo mô hình. Liên hệ MINAMI qua Facebook nếu cần render thêm.",
             )
         return digest
 
-    async def _mark_code_used(digest: str, job_id: str) -> None:
-        used_code_hashes.add(digest)
+    async def _check_render_gate(
+        request: Request,
+        approval_code: Optional[str],
+        order_code: Optional[str] = None,
+    ) -> str:
+        _rate_limit(generate_attempts, request, RATE_LIMIT)
+        return await _validate_render_code(approval_code, order_code)
+
+    async def _check_upload_gate(
+        request: Request,
+        approval_code: Optional[str],
+        order_code: Optional[str] = None,
+    ) -> str:
+        sign_limit = int(os.getenv("MINAMI_3D_SIGN_RATE_LIMIT", "20"))
+        _rate_limit(sign_attempts, request, sign_limit)
+        return await _validate_render_code(approval_code, order_code)
+
+    async def _append_render_log(
+        digest: str, log_entry: Dict[str, object]
+    ) -> None:
+        store = await _load_code_store()
+        codes = store.get("codes", [])
+        for entry in codes:
+            if isinstance(entry, dict) and entry.get("hash") == digest:
+                log = entry.get("render_log")
+                if not isinstance(log, list):
+                    log = []
+                log.append(log_entry)
+                entry["render_log"] = log[-20:]
+                break
+        store["codes"] = codes[-500:]
+        await _save_code_store(store)
+
+    async def _log_render_attempt(
+        digest: str,
+        order_code: Optional[str],
+        status: str,
+        job_id: Optional[str] = None,
+    ) -> None:
+        try:
+            await _append_render_log(digest, {
+                "at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "order_code": order_code,
+                "job_id": job_id,
+                "provider": os.getenv("MINAMI_3D_PROVIDER", "tripo"),
+                "status": status,
+            })
+        except Exception:
+            pass
+
+    async def _mark_code_used(
+        digest: str, job_id: str, order_code: Optional[str] = None
+    ) -> None:
+        """Consume one use. Called only after the provider accepted the
+        job, still under render_lock, so concurrent requests with the
+        same code cannot both render (single-process guarantee; a
+        multi-instance deployment needs the store in Postgres/Redis)."""
         try:
             store = await _load_code_store()
             codes = store.get("codes", [])
             found = False
             for entry in codes:
                 if isinstance(entry, dict) and entry.get("hash") == digest:
-                    entry["used_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+                    uses = _code_uses(entry) + 1
+                    entry["uses"] = uses
                     entry["job_id"] = job_id
+                    if uses >= _code_max_uses(entry):
+                        entry["used_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+                        if entry.get("source") == "env":
+                            used_code_hashes.add(digest)
+                    log = entry.get("render_log")
+                    if not isinstance(log, list):
+                        log = []
+                    log.append({
+                        "at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                        "order_code": order_code,
+                        "job_id": job_id,
+                        "provider": os.getenv("MINAMI_3D_PROVIDER", "tripo"),
+                        "status": "submitted",
+                    })
+                    entry["render_log"] = log[-20:]
                     found = True
             if not found:
+                used_code_hashes.add(digest)
                 codes.append({
                     "hash": digest,
                     "created_at": None,
                     "used_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                    "uses": 1,
+                    "max_uses": 1,
                     "job_id": job_id,
                     "source": "env",
+                    "render_log": [{
+                        "at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                        "order_code": order_code,
+                        "job_id": job_id,
+                        "provider": os.getenv("MINAMI_3D_PROVIDER", "tripo"),
+                        "status": "submitted",
+                    }],
                 })
             store["codes"] = codes[-500:]
             await _save_code_store(store)
         except Exception:
             # Job already accepted by the provider; in-memory set still
-            # blocks reuse for this process lifetime.
-            pass
+            # blocks reuse of env codes for this process lifetime.
+            used_code_hashes.add(digest)
 
     def _storage() -> StorageBackend:
         return storage or StorageBackend()
@@ -349,7 +586,7 @@ def create_app(
         }
 
     @app.post("/api/3d/uploads/sign")
-    async def sign_upload(payload: SignUploadRequest) -> Dict[str, object]:
+    async def sign_upload(payload: SignUploadRequest, request: Request) -> Dict[str, object]:
         if payload.file_size > MAX_UPLOAD_BYTES:
             raise HTTPException(
                 status_code=413,
@@ -363,6 +600,11 @@ def create_app(
             storage_key = build_storage_key(order_code, payload.role, payload.file_name)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        # No valid render code -> no signed upload URL. Validating here
+        # does not consume the code; generate() consumes one use only
+        # after Tripo accepts the job.
+        await _check_upload_gate(request, payload.approval_code, order_code)
 
         try:
             signed = await _storage().sign_upload(
@@ -393,8 +635,18 @@ def create_app(
         return {"is_admin": bool(email and email in allowlist), "configured": True}
 
     @app.post("/api/3d/admin/render-codes")
-    async def create_render_code(request: Request) -> Dict[str, object]:
+    async def create_render_code(
+        request: Request, payload: Optional[CreateRenderCodeRequest] = None
+    ) -> Dict[str, object]:
         await _require_admin(request)
+        options = payload or CreateRenderCodeRequest()
+        bound_order = None
+        if options.order_code:
+            try:
+                bound_order = validate_order_code(options.order_code)
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+        now = dt.datetime.now(dt.timezone.utc)
         alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
         code = "MINAMI-" + "".join(secrets.choice(alphabet) for _ in range(4)) + "-" + "".join(
             secrets.choice(alphabet) for _ in range(4)
@@ -405,9 +657,16 @@ def create_app(
             codes = store.get("codes", [])
             codes.append({
                 "hash": digest,
-                "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "created_at": now.isoformat(),
+                "expires_at": None,
+                "max_uses": 1,
+                "uses": 0,
+                "order_code": bound_order,
+                "note": options.note,
+                "revoked_at": None,
                 "used_at": None,
                 "job_id": None,
+                "render_log": [],
                 "source": "admin_button",
             })
             store["codes"] = codes[-500:]
@@ -418,16 +677,97 @@ def create_app(
                     status_code=503,
                     detail="Chưa lưu được mã render bền vững. Hãy thử lại sau ít phút.",
                 ) from exc
-        return {"code": code, "single_use": True}
+        return {
+            "code": code,
+            "single_use": True,
+            "max_uses": 1,
+            "expires_at": None,
+            "order_code": bound_order,
+        }
+
+    @app.get("/api/3d/admin/render-codes")
+    async def list_render_codes(request: Request) -> Dict[str, object]:
+        await _require_admin(request)
+        store = await _load_code_store()
+        codes = []
+        for entry in store.get("codes", []):
+            if not isinstance(entry, dict) or not entry.get("hash"):
+                continue
+            codes.append({
+                # Short id for revoke; the code itself is never stored.
+                "id": str(entry["hash"])[:8],
+                "status": _code_status(entry),
+                "uses": _code_uses(entry),
+                "max_uses": _code_max_uses(entry),
+                "created_at": entry.get("created_at"),
+                "expires_at": entry.get("expires_at"),
+                "order_code": entry.get("order_code"),
+                "note": entry.get("note"),
+                "job_id": entry.get("job_id"),
+                "render_log": entry.get("render_log") or [],
+            })
+        codes.reverse()
+        return {"render_codes": codes}
+
+    @app.post("/api/3d/admin/render-codes/{code_id}/revoke")
+    async def revoke_render_code(code_id: str, request: Request) -> Dict[str, object]:
+        await _require_admin(request)
+        async with render_lock:
+            store = await _load_code_store()
+            found = False
+            for entry in store.get("codes", []):
+                if (
+                    isinstance(entry, dict)
+                    and str(entry.get("hash") or "").startswith(code_id)
+                ):
+                    entry["revoked_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
+                    found = True
+                    break
+            if not found:
+                raise HTTPException(status_code=404, detail="Không tìm thấy mã render này.")
+            await _save_code_store(store)
+        return {"id": code_id, "status": "revoked"}
+
+    @app.get("/api/3d/admin/orders")
+    async def list_orders(request: Request) -> Dict[str, object]:
+        await _require_admin(request)
+        store = await _load_order_store()
+        orders = [o for o in store.get("orders", []) if isinstance(o, dict)]
+        orders.sort(key=lambda o: str(o.get("created_at") or ""), reverse=True)
+        return {"orders": orders}
+
+    @app.post("/api/3d/admin/orders/{order_code}/status")
+    async def update_order_status(
+        order_code: str, payload: OrderStatusRequest, request: Request
+    ) -> Dict[str, object]:
+        await _require_admin(request)
+        try:
+            code = validate_order_code(order_code)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        store = await _load_order_store()
+        if not any(
+            isinstance(o, dict) and o.get("order_code") == code
+            for o in store.get("orders", [])
+        ):
+            raise HTTPException(status_code=404, detail="Không tìm thấy mã đơn này.")
+        await _update_order(code, status=payload.status)
+        return {"order_code": code, "status": payload.status}
 
     async def _generate_locked(payload: GenerateRequest, request: Request) -> Dict[str, object]:
-        code_digest = await _check_render_gate(request, payload.approval_code)
+        try:
+            order_code = validate_order_code(payload.order_code)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        # Server-side gate: no valid render code -> Tripo is never called.
+        code_digest = await _check_render_gate(
+            request, payload.approval_code, order_code
+        )
         raw_primary = payload.primary_storage_key or payload.storage_key
         if not raw_primary:
             raise HTTPException(status_code=400, detail="Thiếu ảnh đã tải lên. Hãy chọn ảnh và thử lại.")
 
         try:
-            order_code = validate_order_code(payload.order_code)
             primary_key = validate_storage_key(raw_primary)
             secondary_key = (
                 validate_storage_key(payload.secondary_storage_key)
@@ -455,13 +795,17 @@ def create_app(
                 )
             )
         except ProviderUpstreamError as exc:
-            raise HTTPException(status_code=502, detail=f"AI 3D từ chối yêu cầu (Tripo {exc.status_code}, mã {exc.code}): {exc.upstream_message}") from exc
+            # Provider refused: the render code keeps its use.
+            await _log_render_attempt(code_digest, order_code, "provider_error")
+            raise HTTPException(status_code=502, detail=f"AI 3D từ chối yêu cầu (Tripo {exc.status_code}, mã {exc.code}): {exc.upstream_message}. Mã render của bạn chưa bị trừ lượt.") from exc
         except RuntimeError as exc:
+            await _log_render_attempt(code_digest, order_code, "server_error")
             raise HTTPException(status_code=503, detail=str(exc)) from exc
         except httpx.HTTPError as exc:
-            raise HTTPException(status_code=502, detail=f"Máy chủ AI 3D tạm thời không phản hồi ({type(exc).__name__}). Hãy thử lại sau ít phút.") from exc
+            await _log_render_attempt(code_digest, order_code, "provider_unreachable")
+            raise HTTPException(status_code=502, detail=f"Máy chủ AI 3D tạm thời không phản hồi ({type(exc).__name__}). Hãy thử lại sau ít phút. Mã render của bạn chưa bị trừ lượt.") from exc
 
-        await _mark_code_used(code_digest, job.job_id)
+        await _mark_code_used(code_digest, job.job_id, order_code)
         job_metadata[job.job_id] = {
             "order_code": order_code,
             "primary_storage_key": primary_key,
@@ -500,7 +844,11 @@ def create_app(
         return result
 
     @app.post("/api/3d/orders/notify")
-    async def notify_order(payload: NotifyOrderRequest) -> Dict[str, object]:
+    async def notify_order(
+        payload: NotifyOrderRequest, request: Request
+    ) -> Dict[str, object]:
+        notify_limit = int(os.getenv("MINAMI_3D_NOTIFY_RATE_LIMIT", "20"))
+        _rate_limit(notify_attempts, request, notify_limit)
         try:
             order_code = validate_order_code(payload.order_code)
             raw_primary = payload.primary_storage_key or payload.storage_key
@@ -509,8 +857,27 @@ def create_app(
             validate_storage_key(raw_primary)
             if payload.secondary_storage_key:
                 validate_storage_key(payload.secondary_storage_key)
+            # The photo must belong to this order, so a stranger cannot
+            # overwrite someone else's order record with their own keys.
+            prefix = f"uploads/{order_code}/"
+            if not raw_primary.lstrip("/").startswith(prefix) or (
+                payload.secondary_storage_key
+                and not payload.secondary_storage_key.lstrip("/").startswith(prefix)
+            ):
+                raise HTTPException(
+                    status_code=400,
+                    detail="Ảnh của đơn không khớp mã đơn.",
+                )
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        # Record first: the admin order list is the source of truth, the
+        # Telegram/webhook message is only a notification on top of it.
+        recorded = True
+        try:
+            await _record_order(payload, order_code)
+        except Exception:
+            recorded = False
 
         webhook_url = os.getenv("MINAMI_3D_WEBHOOK_URL", "").strip()
         webhook_secret = os.getenv("MINAMI_3D_WEBHOOK_SECRET", "").strip()
@@ -518,6 +885,13 @@ def create_app(
         telegram_chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
         if not webhook_url and not (telegram_token and telegram_chat_id):
+            if recorded:
+                return {
+                    "status": "recorded",
+                    "order_code": order_code,
+                    "delivered": [],
+                    "recorded": True,
+                }
             raise HTTPException(
                 status_code=503,
                 detail="Chưa cấu hình MINAMI_3D_WEBHOOK_URL hoặc TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID.",
@@ -529,7 +903,37 @@ def create_app(
             await _deliver_notification(webhook_url, webhook_secret, telegram_token, telegram_chat_id, payload, message_text, delivered)
         except httpx.HTTPError as exc:
             raise HTTPException(status_code=502, detail="Chưa gửi được thông báo đơn. Hãy liên hệ MINAMI qua Facebook kèm mã đơn.") from exc
-        return {"status": "sent", "order_code": order_code, "delivered": delivered}
+        if recorded:
+            try:
+                # Never drag an order the admin already advanced
+                # (in_progress/done/cancelled) back to "notified".
+                store = await _load_order_store()
+                current = next(
+                    (
+                        o for o in store.get("orders", [])
+                        if isinstance(o, dict)
+                        and o.get("order_code") == order_code
+                    ),
+                    None,
+                )
+                if current is not None and current.get("status") in (
+                    "new",
+                    "notified",
+                    None,
+                ):
+                    await _update_order(
+                        order_code, status="notified", delivered=delivered
+                    )
+                else:
+                    await _update_order(order_code, delivered=delivered)
+            except Exception:
+                pass
+        return {
+            "status": "sent",
+            "order_code": order_code,
+            "delivered": delivered,
+            "recorded": recorded,
+        }
 
     async def _deliver_notification(webhook_url, webhook_secret, telegram_token, telegram_chat_id, payload, message_text, delivered):
         async with httpx.AsyncClient(timeout=20.0) as client:

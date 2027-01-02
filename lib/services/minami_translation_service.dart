@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:http/http.dart' as http;
 
+import 'minami_ui_copy.dart';
+
 class MinamiTranslationResult {
   final String text;
   final String provider;
@@ -69,20 +71,20 @@ class MinamiTranslationService {
     required String targetName,
   }) {
     if (error is MinamiTranslationException) {
-      return error.message;
+      return minamiTr(error.message);
     }
     if (error is TimeoutException) {
-      return 'Tải $targetName quá thời gian chờ (timeout). Vui lòng kiểm tra kết nối mạng và thử lại.';
+      return minamiTrf('Tải {target} quá thời gian chờ (timeout). Vui lòng kiểm tra kết nối mạng và thử lại.', {'target': minamiTr(targetName)});
     }
     if (error is http.ClientException) {
-      return 'Không kết nối được $targetName (có thể do mất mạng hoặc trình duyệt chặn CORS). Vui lòng thử lại.';
+      return minamiTrf('Không kết nối được {target} (có thể do mất mạng hoặc trình duyệt chặn CORS). Vui lòng thử lại.', {'target': minamiTr(targetName)});
     }
     if (error is FormatException) {
-      return 'Dữ liệu nhận được từ $targetName không hợp lệ hoặc trống.';
+      return minamiTrf('Dữ liệu nhận được từ {target} không hợp lệ hoặc trống.', {'target': minamiTr(targetName)});
     }
     final text = error.toString().replaceFirst('Exception: ', '').trim();
     if (text.isEmpty) {
-      return 'Không thể tải $targetName lúc này. Vui lòng thử lại.';
+      return minamiTrf('Không thể tải {target} lúc này. Vui lòng thử lại.', {'target': minamiTr(targetName)});
     }
     return text;
   }
@@ -183,15 +185,15 @@ class MinamiTranslationService {
           if (useCache) _putCache(cacheKey, primary);
           return MinamiTranslationResult(text: primary, provider: 'google');
         }
-        primaryError = 'Dịch vụ dịch chính trả về nội dung trống.';
+        primaryError = minamiTr('Dịch vụ dịch chính trả về nội dung trống.');
       } on TimeoutException {
-        primaryError = 'Dịch vụ dịch chính quá thời gian chờ.';
+        primaryError = minamiTr('Dịch vụ dịch chính quá thời gian chờ.');
       } on http.ClientException {
-        primaryError = 'Lỗi mạng hoặc CORS khi gọi dịch vụ dịch chính.';
+        primaryError = minamiTr('Lỗi mạng hoặc CORS khi gọi dịch vụ dịch chính.');
       } on MinamiTranslationException catch (e) {
         primaryError = e.message;
       } catch (_) {
-        primaryError = 'Dịch vụ dịch chính tạm thời không khả dụng.';
+        primaryError = minamiTr('Dịch vụ dịch chính tạm thời không khả dụng.');
       }
 
       try {
@@ -215,12 +217,12 @@ class MinamiTranslationService {
           );
         }
       } on TimeoutException {
-        throw const MinamiTranslationException(
-          'Dịch vụ dịch quá thời gian chờ (timeout). Vui lòng kiểm tra mạng và thử lại.',
+        throw MinamiTranslationException(
+          minamiTr('Dịch vụ dịch quá thời gian chờ (timeout). Vui lòng kiểm tra mạng và thử lại.'),
         );
       } on http.ClientException {
-        throw const MinamiTranslationException(
-          'Không kết nối được dịch vụ dịch (có thể do mất mạng hoặc trình duyệt chặn CORS).',
+        throw MinamiTranslationException(
+          minamiTr('Không kết nối được dịch vụ dịch (có thể do mất mạng hoặc trình duyệt chặn CORS).'),
         );
       } on MinamiTranslationException {
         rethrow;
@@ -248,13 +250,13 @@ class MinamiTranslationService {
     });
     final response = await client.get(uri).timeout(timeout);
     if (response.statusCode == 429) {
-      throw const MinamiTranslationException(
-        'Dịch vụ dịch tạm giới hạn tốc độ (HTTP 429). Vui lòng thử lại sau ít phút.',
+      throw MinamiTranslationException(
+        minamiTr('Dịch vụ dịch tạm giới hạn tốc độ (HTTP 429). Vui lòng thử lại sau ít phút.'),
       );
     }
     if (response.statusCode != 200) {
       throw MinamiTranslationException(
-        'Dịch vụ dịch trả về mã HTTP ${response.statusCode}.',
+        minamiTrf('Dịch vụ dịch trả về mã HTTP {code}.', {'code': response.statusCode}),
       );
     }
     final decoded = jsonDecode(utf8.decode(response.bodyBytes, allowMalformed: true));
@@ -282,13 +284,13 @@ class MinamiTranslationService {
     });
     final response = await client.get(uri).timeout(timeout);
     if (response.statusCode == 429) {
-      throw const MinamiTranslationException(
-        'Dịch vụ dịch dự phòng tạm giới hạn lượt dùng (HTTP 429).',
+      throw MinamiTranslationException(
+        minamiTr('Dịch vụ dịch dự phòng tạm giới hạn lượt dùng (HTTP 429).'),
       );
     }
     if (response.statusCode != 200) {
       throw MinamiTranslationException(
-        'Dịch vụ dịch dự phòng trả về mã HTTP ${response.statusCode}.',
+        minamiTrf('Dịch vụ dịch dự phòng trả về mã HTTP {code}.', {'code': response.statusCode}),
       );
     }
     final decoded = jsonDecode(utf8.decode(response.bodyBytes, allowMalformed: true));
@@ -298,7 +300,7 @@ class MinamiTranslationService {
     final status = decoded['responseStatus'];
     if (status is num && status != 200) {
       throw MinamiTranslationException(
-        'Dịch vụ dịch dự phòng chưa thể xử lý (mã $status).',
+        minamiTrf('Dịch vụ dịch dự phòng chưa thể xử lý (mã {code}).', {'code': status}),
       );
     }
     final data = decoded['responseData'];

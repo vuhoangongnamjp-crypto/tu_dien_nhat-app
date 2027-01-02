@@ -3,6 +3,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../tts_reader.dart';
 import '../data/minami_chinese_hsk_loader.dart';
+import '../services/minami_ui_copy.dart';
+import '../widgets/minami_language_switcher.dart';
 import '../widgets/minami_logo_mark.dart';
 
 part 'minami_chinese_hsk_curriculum.dart';
@@ -86,7 +88,7 @@ class _MinamiChineseLessonsScreenState
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Chưa thể lưu tiến độ trên thiết bị này.')),
+          SnackBar(content: Text(minamiTr('Chưa thể lưu tiến độ trên thiết bị này.'))),
         );
       }
     }
@@ -100,21 +102,22 @@ class _MinamiChineseLessonsScreenState
 
   @override
   Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuild immediately on language switch
     final lessons = _lessons;
     final completedInLevel = lessons.where((lesson) => _completed.contains(lesson.id)).length;
     final progress = lessons.isEmpty ? 0.0 : completedInLevel / lessons.length;
     return Scaffold(
       backgroundColor: const Color(0xFFF6F8FA),
-      appBar: AppBar(title: const MinamiAppBarTitle('Học tiếng Trung'), backgroundColor: _brand, foregroundColor: Colors.white),
+      appBar: AppBar(title: MinamiAppBarTitle(minamiTr('Học tiếng Trung')), backgroundColor: _brand, foregroundColor: Colors.white, actions: const [MinamiLanguageSwitcher()]),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Card(elevation: 0, color: Colors.white, child: Padding(
             padding: const EdgeInsets.all(18),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Lộ trình tiếng Trung HSK 1–9', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              Text(minamiTr('Lộ trình tiếng Trung HSK 1–9'), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 6),
-              const Text('Chữ Hán giản thể · Giải thích tiếng Việt'),
+              Text(minamiTr('Chữ Hán giản thể · Giải thích tiếng Việt')),
               const SizedBox(height: 14),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (var level = 1; level <= 9; level++)
@@ -127,23 +130,22 @@ class _MinamiChineseLessonsScreenState
               const SizedBox(height: 14),
               if (_selectedLevel >= 7) ...[
                 const SizedBox(height: 8),
-                const Text(
-                  'HSK 7–9 là một dải nâng cao chung. MINAMI chia thành 3 chặng học nội bộ, mỗi chặng có 20 bài; nội dung đang tiếp tục được rà soát và bổ sung.',
-                  style: TextStyle(color: Colors.black54, height: 1.4),
+                Text(
+                  minamiTr('HSK 7–9 là một dải nâng cao chung. MINAMI chia thành 3 chặng học nội bộ, mỗi chặng có 20 bài; nội dung đang tiếp tục được rà soát và bổ sung.'),
+                  style: const TextStyle(color: Colors.black54, height: 1.4),
                 ),
               ],
               if (!_curriculumReady)
-                Text('Đang tải nội dung HSK ' + _selectedLevel.toString() + '…'),
+                Text(minamiTrf('Đang tải nội dung HSK {level}…', {'level': _selectedLevel})),
               if (_curriculumReady && lessons.isNotEmpty) ...[
                 LinearProgressIndicator(value: progress, minHeight: 8),
                 const SizedBox(height: 8),
                 Text(_progressReady
-                    ? 'HSK ' + _selectedLevel.toString() + ': đã hoàn thành ' +
-                        completedInLevel.toString() + '/' + lessons.length.toString() + ' bài'
-                    : 'Đang tải tiến độ học…'),
+                    ? minamiTrf('HSK {level}: đã hoàn thành {completed}/{total} bài', {'level': _selectedLevel, 'completed': completedInLevel, 'total': lessons.length})
+                    : minamiTr('Đang tải tiến độ học…')),
               ],
               if (_curriculumReady && lessons.isEmpty)
-                const Text('Nội dung cấp độ này đang được biên soạn.', style: TextStyle(color: Colors.black54)),
+                Text(minamiTr('Nội dung cấp độ này đang được biên soạn.'), style: const TextStyle(color: Colors.black54)),
             ]),
           )),
           const SizedBox(height: 12),
@@ -156,12 +158,12 @@ class _MinamiChineseLessonsScreenState
                   child: Icon(_completed.contains(lesson.id) ? Icons.check : Icons.menu_book_rounded, color: _completed.contains(lesson.id) ? Colors.green : _brand),
                 ),
                 title: Text(lesson.titleVi, style: const TextStyle(fontWeight: FontWeight.bold)),
-                subtitle: Text(lesson.level + ' · ' + lesson.vocabulary.length.toString() + ' từ mới'),
+                subtitle: Text(minamiTrf('{level} · {count} từ mới', {'level': lesson.level, 'count': lesson.vocabulary.length})),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => _openLesson(lesson),
               )),
           const SizedBox(height: 8),
-          const Text('Tiến độ học được lưu bằng khóa hiện tại; các bài và kết quả đã lưu trước đây vẫn được giữ nguyên.', style: TextStyle(color: Colors.black54, fontSize: 12)),
+          Text(minamiTr('Tiến độ học được lưu bằng khóa hiện tại; các bài và kết quả đã lưu trước đây vẫn được giữ nguyên.'), style: const TextStyle(color: Colors.black54, fontSize: 12)),
         ],
       ),
     );
@@ -236,6 +238,7 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
 
   @override
   Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuild immediately on language switch
     final lesson = widget.lesson;
     return Scaffold(
       appBar: AppBar(title: MinamiAppBarTitle(lesson.titleVi)),
@@ -247,8 +250,8 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
           Text(lesson.introduction, style: const TextStyle(height: 1.5)),
           if (lesson.grammarNotes.isNotEmpty) ...[
             const SizedBox(height: 16),
-            const Text('NGỮ PHÁP TRỌNG TÂM',
-                style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+            Text(minamiTr('NGỮ PHÁP TRỌNG TÂM'),
+                style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
             const SizedBox(height: 8),
             for (final note in lesson.grammarNotes)
               Card(
@@ -261,7 +264,7 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
               ),
           ],
           const SizedBox(height: 16),
-          const Text('TỪ VỰNG', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+          Text(minamiTr('TỪ VỰNG'), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
           const SizedBox(height: 8),
           for (final word in lesson.vocabulary)
             Card(
@@ -270,7 +273,7 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                 title: Text(word.hanzi, style: const TextStyle(fontSize: 27, fontWeight: FontWeight.bold)),
                 subtitle: Text('${word.pinyin} · ${word.meaningVi}'),
                 trailing: IconButton(
-                  tooltip: 'Nghe phát âm tiếng Trung',
+                  tooltip: minamiTr('Nghe phát âm tiếng Trung'),
                   icon: const Icon(Icons.volume_up_rounded),
                   onPressed: () => TtsReader.speakChinese(word.hanzi, keyId: 'lesson_${lesson.id}_${word.hanzi}'),
                 ),
@@ -278,7 +281,7 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
             ),
           if (lesson.examples.isNotEmpty) ...[
             const SizedBox(height: 8),
-            const Text('MẪU CÂU', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+            Text(minamiTr('MẪU CÂU'), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
           ],
           for (final example in lesson.examples)
             Card(
@@ -295,7 +298,7 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                     Align(
                       alignment: Alignment.centerRight,
                       child: IconButton(
-                        tooltip: 'Nghe câu tiếng Trung',
+                        tooltip: minamiTr('Nghe câu tiếng Trung'),
                         onPressed: () => TtsReader.speakChinese(example.hanzi, keyId: 'lesson_example_${lesson.id}'),
                         icon: const Icon(Icons.volume_up_rounded),
                       ),
@@ -305,14 +308,14 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
               ),
             ),
           const SizedBox(height: 12),
-          const Text('NGHE & ĐỌC HIỂU', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+          Text(minamiTr('NGHE & ĐỌC HIỂU'), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
           const SizedBox(height: 6),
-          const Text(
-            'Bài nghe và đoạn đọc hiểu sẽ được bổ sung sau khi có nội dung và đáp án được rà soát. Phát âm từng từ hiện có thể nghe bằng nút loa.',
-            style: TextStyle(color: Colors.black54, height: 1.4),
+          Text(
+            minamiTr('Bài nghe và đoạn đọc hiểu sẽ được bổ sung sau khi có nội dung và đáp án được rà soát. Phát âm từng từ hiện có thể nghe bằng nút loa.'),
+            style: const TextStyle(color: Colors.black54, height: 1.4),
           ),
           const SizedBox(height: 12),
-          const Text('LUYỆN TẬP', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+          Text(minamiTr('LUYỆN TẬP'), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
           const SizedBox(height: 8),
           if (!_finished) _buildExercise(lesson.exercises[_questionIndex]),
           if (_finished)
@@ -322,12 +325,12 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   children: [
-                    Text('Kết quả: $_correct/${lesson.exercises.length}',
+                    Text(minamiTrf('Kết quả: {correct}/{total}', {'correct': _correct, 'total': lesson.exercises.length}),
                         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 6),
                     Text(_correct == lesson.exercises.length
-                        ? 'Xuất sắc! Bài học đã được đánh dấu hoàn thành.'
-                        : 'Hãy ôn lại từ vựng và thử lại bài tập để hoàn thành bài học.'),
+                        ? minamiTr('Xuất sắc! Bài học đã được đánh dấu hoàn thành.')
+                        : minamiTr('Hãy ôn lại từ vựng và thử lại bài tập để hoàn thành bài học.')),
                     if (_correct != lesson.exercises.length)
                       TextButton(
                         onPressed: () => setState(() {
@@ -337,16 +340,16 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                           _correct = 0;
                           _finished = false;
                         }),
-                        child: const Text('Làm lại bài tập'),
+                        child: Text(minamiTr('Làm lại bài tập')),
                       ),
                   ],
                 ),
               ),
             ),
           if (widget.completed)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
-              child: Text('Bạn đã hoàn thành bài này trước đó.', style: TextStyle(color: Colors.green)),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(minamiTr('Bạn đã hoàn thành bài này trước đó.'), style: const TextStyle(color: Colors.green)),
             ),
         ],
       ),
@@ -361,7 +364,7 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Câu ${_questionIndex + 1}/${widget.lesson.exercises.length}',
+            Text(minamiTrf('Câu {current}/{total}', {'current': _questionIndex + 1, 'total': widget.lesson.exercises.length}),
                 style: const TextStyle(color: Color(0xFF1E5A78), fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Text(exercise.prompt, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
@@ -379,8 +382,8 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
                   _selected == exercise.answerIndex
-                      ? 'Chính xác!'
-                      : 'Chưa đúng. Đáp án: ${exercise.options[exercise.answerIndex]}',
+                      ? minamiTr('Chính xác!')
+                      : minamiTrf('Chưa đúng. Đáp án: {answer}', {'answer': exercise.options[exercise.answerIndex]}),
                   style: TextStyle(
                     color: _selected == exercise.answerIndex ? Colors.green : Colors.red,
                     fontWeight: FontWeight.bold,
@@ -390,8 +393,8 @@ class _ChineseLessonDetailScreenState extends State<_ChineseLessonDetailScreen> 
             FilledButton(
               onPressed: _answered ? _next : null,
               child: Text(_questionIndex + 1 == widget.lesson.exercises.length
-                  ? 'Xem kết quả'
-                  : 'Câu tiếp theo'),
+                  ? minamiTr('Xem kết quả')
+                  : minamiTr('Câu tiếp theo')),
             ),
           ],
         ),

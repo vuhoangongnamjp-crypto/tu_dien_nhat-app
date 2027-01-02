@@ -26,8 +26,8 @@ void main() {
             body: Center(child: Text('MINAMI home')),
           ),
           onGenerateRoute: (settings) {
-            final uri = Uri.tryParse(settings.name ?? '/');
-            final tab = int.tryParse(uri?.queryParameters['tab'] ?? '') ?? 0;
+            final uri = Uri.tryParse(settings.name ?? '/') ?? Uri(path: '/');
+            final tab = MinamiSectionNavigation.initialIndexForUri(uri);
             return MaterialPageRoute<void>(
               settings: settings,
               builder: (_) => Scaffold(
@@ -149,6 +149,27 @@ void main() {
     expect(
       MinamiSectionNavigation.initialIndexForUri(
         Uri.parse('https://tudien.nhatnguminami.online/?tab=4'),
+      ),
+      4,
+    );
+    // Pretty section routes map to the same sections, legacy tab included.
+    expect(MinamiSectionNavigation.routeForIndex(1), '/hoc-tap');
+    expect(MinamiSectionNavigation.routeForIndex(2), '/tu-dien');
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/hoc-tap'),
+      ),
+      1,
+    );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/cuoc-song'),
+      ),
+      3,
+    );
+    expect(
+      MinamiSectionNavigation.initialIndexForUri(
+        Uri.parse('https://tudien.nhatnguminami.online/ca-nhan'),
       ),
       4,
     );

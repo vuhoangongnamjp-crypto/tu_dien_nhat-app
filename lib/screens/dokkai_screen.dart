@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/dokkai_clean_item.dart';
 import '../services/dokkai_loader.dart';
+import '../services/minami_ui_copy.dart';
+import '../widgets/minami_language_switcher.dart';
 
 class DokkaiScreen extends StatefulWidget {
   const DokkaiScreen({super.key, this.level = 'N3'});
@@ -78,7 +80,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
   void _submitAnswers(DokkaiCleanItem item) {
     if (_selectedAnswers.length != item.questions.length) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Bạn hãy trả lời tất cả câu hỏi trước khi nộp bài.')),
+        SnackBar(content: Text(minamiTr('Bạn hãy trả lời tất cả câu hỏi trước khi nộp bài.'))),
       );
       return;
     }
@@ -95,12 +97,13 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuild immediately on language switch
     return Scaffold(
       appBar: AppBar(
-        title: Text('Đọc hiểu $_selectedLevel (Dokkai)'),
+        title: Text(minamiTrf('Đọc hiểu {level} (Dokkai)', {'level': _selectedLevel})),
         actions: [
           IconButton(
-            tooltip: 'Bật/tắt bản dịch tiếng Việt',
+            tooltip: minamiTr('Bật/tắt bản dịch tiếng Việt'),
             icon: Icon(
               _showTranslation ? Icons.translate : Icons.translate_outlined,
             ),
@@ -108,10 +111,11 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                 setState(() => _showTranslation = !_showTranslation),
           ),
           IconButton(
-            tooltip: 'Đồng bộ dữ liệu từ GitHub',
+            tooltip: minamiTr('Đồng bộ dữ liệu từ GitHub'),
             icon: const Icon(Icons.sync),
             onPressed: () => _refresh(syncFromGithub: true),
           ),
+          const MinamiLanguageSwitcher(),
         ],
       ),
       body: Column(
@@ -121,11 +125,11 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Align(
+                Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Chọn cấp độ đọc hiểu',
-                    style: TextStyle(fontWeight: FontWeight.w700),
+                    minamiTr('Chọn cấp độ đọc hiểu'),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -140,9 +144,9 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                     );
                   }).toList(),
                 ),
-                const Text(
-                  'Hiện có kho bài đọc N1, N2 và N3. Các cấp N4–N5 sẽ được hiển thị khi dữ liệu được bổ sung.',
-                  style: TextStyle(fontSize: 11, color: Colors.black54),
+                Text(
+                  minamiTr('Hiện có kho bài đọc N1, N2 và N3. Các cấp N4–N5 sẽ được hiển thị khi dữ liệu được bổ sung.'),
+                  style: const TextStyle(fontSize: 11, color: Colors.black54),
                 ),
               ],
             ),
@@ -161,11 +165,11 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('Lỗi tải dữ liệu: ${snapshot.error}'),
+                    Text(minamiTrf('Lỗi tải dữ liệu: {error}', {'error': snapshot.error})),
                     const SizedBox(height: 12),
                     ElevatedButton(
                       onPressed: () => _refresh(syncFromGithub: false),
-                      child: const Text('Thử đọc dữ liệu offline'),
+                      child: Text(minamiTr('Thử đọc dữ liệu offline')),
                     ),
                   ],
                 ),
@@ -175,7 +179,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
 
           final items = snapshot.data ?? [];
           if (items.isEmpty) {
-            return const Center(child: Text('Chưa có bài đọc hiểu nào.'));
+            return Center(child: Text(minamiTr('Chưa có bài đọc hiểu nào.')));
           }
 
           final safeIndex = _selectedIndex.clamp(0, items.length - 1);
@@ -208,7 +212,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                   padding: const EdgeInsets.all(16),
                   children: [
                     Text(
-                      'Bài ${current.id} — ${current.title}',
+                      minamiTrf('Bài {id} — {title}', {'id': current.id, 'title': current.title}),
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 12),
@@ -233,9 +237,9 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'Bản dịch tiếng Việt',
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                              Text(
+                                minamiTr('Bản dịch tiếng Việt'),
+                                style: const TextStyle(fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(height: 6),
                               SelectableText(
@@ -306,7 +310,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                                       color: Theme.of(context).colorScheme.surfaceContainerHighest,
                                       borderRadius: BorderRadius.circular(8),
                                     ),
-                                    child: Text('Giải thích: ${q.explanationVi}'),
+                                    child: Text(minamiTrf('Giải thích: {explanation}', {'explanation': q.explanationVi})),
                                   ),
                                 ],
                               ],
@@ -319,7 +323,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                       const SizedBox(height: 4),
                       if (!_hasValidAnswerKey(current))
                         Card(
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.all(14),
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -328,7 +332,7 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                                 SizedBox(width: 10),
                                 Expanded(
                                   child: Text(
-                                    'Đáp án chuẩn của bài này đang được kiểm tra. Bạn vẫn có thể luyện đọc và chọn đáp án, nhưng chức năng chấm điểm sẽ mở khi dữ liệu được xác minh.',
+                                    minamiTr('Đáp án chuẩn của bài này đang được kiểm tra. Bạn vẫn có thể luyện đọc và chọn đáp án, nhưng chức năng chấm điểm sẽ mở khi dữ liệu được xác minh.'),
                                   ),
                                 ),
                               ],
@@ -344,12 +348,12 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Kết quả: ${_scoreFor(current)}/${current.questions.length} câu đúng',
+                                    minamiTrf('Kết quả: {score}/{total} câu đúng', {'score': _scoreFor(current), 'total': current.questions.length}),
                                     style: Theme.of(context).textTheme.titleMedium,
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    'Tỷ lệ đúng: ${(_scoreFor(current) * 100 / current.questions.length).round()}%',
+                                    minamiTrf('Tỷ lệ đúng: {percent}%', {'percent': (_scoreFor(current) * 100 / current.questions.length).round()}),
                                   ),
                                 ],
                               ),
@@ -364,13 +368,13 @@ class _DokkaiScreenState extends State<DokkaiScreen> {
                                     ? null
                                     : () => _submitAnswers(current),
                                 icon: const Icon(Icons.check_circle_outline),
-                                label: const Text('Nộp bài và chấm điểm'),
+                                label: Text(minamiTr('Nộp bài và chấm điểm')),
                               ),
                             ),
                             if (_isSubmitted) ...[
                               const SizedBox(width: 8),
                               IconButton(
-                                tooltip: 'Làm lại bài',
+                                tooltip: minamiTr('Làm lại bài'),
                                 onPressed: _resetAnswers,
                                 icon: const Icon(Icons.refresh),
                               ),

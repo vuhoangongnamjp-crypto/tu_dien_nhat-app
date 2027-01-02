@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../services/minami_ui_copy.dart';
+import '../widgets/minami_language_switcher.dart';
 import '../widgets/minami_logo_mark.dart';
 
 const String _bjtProgressKey = 'minami_bjt_lessons_completed_v1';
@@ -63,10 +65,12 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuild immediately on language switch
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
       appBar: AppBar(
-        title: const MinamiAppBarTitle('BJT · Tiếng Nhật thương mại', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: MinamiAppBarTitle(minamiTr('BJT · Tiếng Nhật thương mại'), style: const TextStyle(fontWeight: FontWeight.w800)),
+        actions: const [MinamiLanguageSwitcher()],
         backgroundColor: const Color(0xFFFAF8F6),
         surfaceTintColor: Colors.transparent,
       ),
@@ -79,7 +83,7 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
           if (snapshot.hasError || !snapshot.hasData) {
             return Center(child: Padding(
               padding: const EdgeInsets.all(24),
-              child: Text('Chưa tải được dữ liệu BJT. Vui lòng thử tải lại.\n${snapshot.error ?? ''}', textAlign: TextAlign.center),
+              child: Text(minamiTrf('Chưa tải được dữ liệu BJT. Vui lòng thử tải lại.\n{error}', {'error': snapshot.error ?? ''}), textAlign: TextAlign.center),
             ));
           }
           final lessons = snapshot.data!;
@@ -100,14 +104,14 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
                     end: Alignment.bottomRight,
                   ),
                 ),
-                child: const Column(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('MINAMI BUSINESS JAPANESE', style: TextStyle(color: Colors.white70, fontSize: 11, letterSpacing: 1.2, fontWeight: FontWeight.w800)),
                     SizedBox(height: 10),
-                    Text('Tiếng Nhật dùng được\nngay tại nơi làm việc.', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.2, fontWeight: FontWeight.w800)),
+                    Text(minamiTr('Tiếng Nhật dùng được\nngay tại nơi làm việc.'), style: const TextStyle(color: Colors.white, fontSize: 25, height: 1.2, fontWeight: FontWeight.w800)),
                     SizedBox(height: 10),
-                    Text('Học từ vựng · kính ngữ · hội thoại · xử lý tình huống · luyện nghe và đọc', style: TextStyle(color: Colors.white, height: 1.45)),
+                    Text(minamiTr('Học từ vựng · kính ngữ · hội thoại · xử lý tình huống · luyện nghe và đọc'), style: const TextStyle(color: Colors.white, height: 1.45)),
                   ],
                 ),
               ),
@@ -117,14 +121,14 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
               Container(
                 padding: const EdgeInsets.all(13),
                 decoration: BoxDecoration(color: const Color(0xFFFFF6E7), borderRadius: BorderRadius.circular(13), border: Border.all(color: const Color(0xFFF0E1C4))),
-                child: const Text('Thang điểm hiện hành: 0–800, xếp hạng J5–J1+. Từ 01/04/2027, BJT đổi sang thang 100–1.000 điểm; cấu trúc và năng lực đánh giá giữ nguyên. Ngưỡng điểm mới sẽ được công bố khoảng tháng 03/2027.', style: TextStyle(fontSize: 11.5, height: 1.45, color: Color(0xFF72552B))),
+                child: Text(minamiTr('Thang điểm hiện hành: 0–800, xếp hạng J5–J1+. Từ 01/04/2027, BJT đổi sang thang 100–1.000 điểm; cấu trúc và năng lực đánh giá giữ nguyên. Ngưỡng điểm mới sẽ được công bố khoảng tháng 03/2027.'), style: const TextStyle(fontSize: 11.5, height: 1.45, color: Color(0xFF72552B))),
               ),
               const SizedBox(height: 16),
-              const Text('BA KỸ NĂNG THEO ĐỊNH DẠNG BJT', style: TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
+              Text(minamiTr('BA KỸ NĂNG THEO ĐỊNH DẠNG BJT'), style: const TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
               const SizedBox(height: 8),
-              const _BjtSectionTile(icon: Icons.headphones_rounded, title: '聴解 · Nghe hiểu', subtitle: 'Nắm tình huống và ý định của người nói'),
-              const _BjtSectionTile(icon: Icons.chrome_reader_mode_rounded, title: '聴読解 · Nghe kết hợp đọc', subtitle: 'Kết hợp hội thoại với email, lịch và tài liệu'),
-              const _BjtSectionTile(icon: Icons.menu_book_rounded, title: '読解 · Đọc hiểu', subtitle: 'Từ vựng, ngữ pháp và văn bản công việc'),
+              _BjtSectionTile(icon: Icons.headphones_rounded, title: minamiTr('聴解 · Nghe hiểu'), subtitle: minamiTr('Nắm tình huống và ý định của người nói')),
+              _BjtSectionTile(icon: Icons.chrome_reader_mode_rounded, title: minamiTr('聴読解 · Nghe kết hợp đọc'), subtitle: minamiTr('Kết hợp hội thoại với email, lịch và tài liệu')),
+              _BjtSectionTile(icon: Icons.menu_book_rounded, title: minamiTr('読解 · Đọc hiểu'), subtitle: minamiTr('Từ vựng, ngữ pháp và văn bản công việc')),
               const SizedBox(height: 18),
               for (final entry in groups.entries) ...[
                 Text(entry.key.toUpperCase(), style: const TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w800, color: Color(0xFF77716E))),
@@ -147,7 +151,7 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
                           color: _completed.contains(lesson.id) ? const Color(0xFF267447) : const Color(0xFF3D5368)),
                       ),
                       title: Text(lesson.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-                      subtitle: Text('20 từ vựng · 3 cấu trúc · nghe/đọc/tình huống', style: const TextStyle(fontSize: 11.5)),
+                      subtitle: Text(minamiTr('20 từ vựng · 3 cấu trúc · nghe/đọc/tình huống'), style: const TextStyle(fontSize: 11.5)),
                       trailing: const Icon(Icons.chevron_right_rounded),
                       onTap: () => _openLesson(lesson),
                       ),
@@ -155,7 +159,7 @@ class _MinamiBjtLessonsScreenState extends State<MinamiBjtLessonsScreen> {
                   ),
                 const SizedBox(height: 10),
               ],
-              const Text('Lưu ý: Bài học MINAMI được biên soạn mới để rèn năng lực giao tiếp công việc và làm quen dạng bài; không sao chép câu hỏi thi có bản quyền.', style: TextStyle(fontSize: 11, color: Color(0xFF77716E), height: 1.4)),
+              Text(minamiTr('Lưu ý: Bài học MINAMI được biên soạn mới để rèn năng lực giao tiếp công việc và làm quen dạng bài; không sao chép câu hỏi thi có bản quyền.'), style: const TextStyle(fontSize: 11, color: Color(0xFF77716E), height: 1.4)),
             ],
           );
         },
@@ -177,13 +181,13 @@ class _BjtInfoCard extends StatelessWidget {
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE8E5E2))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Expanded(child: Text('Tiến độ học BJT', style: TextStyle(fontWeight: FontWeight.w700))),
-          Text('$completed/$total bài', style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF3D5368))),
+          Expanded(child: Text(minamiTr('Tiến độ học BJT'), style: const TextStyle(fontWeight: FontWeight.w700))),
+          Text(minamiTrf('{completed}/{total} bài', {'completed': completed, 'total': total}), style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF3D5368))),
         ]),
         const SizedBox(height: 9),
         ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: progress, minHeight: 7, backgroundColor: const Color(0xFFECEFF1), color: const Color(0xFF3D5368))),
         const SizedBox(height: 8),
-        const Text('BJT đánh giá năng lực sử dụng tiếng Nhật trong bối cảnh kinh doanh; không phải kỳ thi đỗ/trượt.', style: TextStyle(fontSize: 11, color: Color(0xFF77716E))),
+        Text(minamiTr('BJT đánh giá năng lực sử dụng tiếng Nhật trong bối cảnh kinh doanh; không phải kỳ thi đỗ/trượt.'), style: const TextStyle(fontSize: 11, color: Color(0xFF77716E))),
       ]),
     );
   }
@@ -265,14 +269,14 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
       await _tts.speak(text);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Thiết bị hiện chưa hỗ trợ phát âm tiếng Nhật.')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(minamiTr('Thiết bị hiện chưa hỗ trợ phát âm tiếng Nhật.'))));
       }
     }
   }
 
   Future<void> _submit() async {
     if (_answers.length != widget.lesson.questions.length) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Bạn hãy trả lời tất cả câu hỏi trước nhé.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(minamiTr('Bạn hãy trả lời tất cả câu hỏi trước nhé.'))));
       return;
     }
     setState(() => _submitted = true);
@@ -285,6 +289,7 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Localizations.localeOf(context); // rebuild immediately on language switch
     final lesson = widget.lesson;
     final correct = lesson.questions.asMap().entries.where((entry) => _answers[entry.key] == entry.value.answer).length;
     return Scaffold(
@@ -295,7 +300,7 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
         children: [
           Text(lesson.goal, style: const TextStyle(fontSize: 14, height: 1.5)),
           const SizedBox(height: 16),
-          _sectionTitle('TỪ VỰNG TRỌNG TÂM · ${lesson.vocabulary.length} TỪ'),
+          _sectionTitle(minamiTrf('TỪ VỰNG TRỌNG TÂM · {count} TỪ', {'count': lesson.vocabulary.length})),
           ...lesson.vocabulary.map((word) => Container(
             margin: const EdgeInsets.only(bottom: 6),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
@@ -306,14 +311,14 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
                 Text(word.reading, style: const TextStyle(fontSize: 11, color: Color(0xFF77716E))),
                 Text(word.meaning, style: const TextStyle(fontSize: 12.5)),
               ])),
-              IconButton(visualDensity: VisualDensity.compact, tooltip: 'Nghe phát âm', onPressed: () => _speak(word.word), icon: const Icon(Icons.volume_up_rounded, size: 19)),
+              IconButton(visualDensity: VisualDensity.compact, tooltip: minamiTr('Nghe phát âm'), onPressed: () => _speak(word.word), icon: const Icon(Icons.volume_up_rounded, size: 19)),
             ]),
           )),
           const SizedBox(height: 14),
-          _sectionTitle('NGỮ PHÁP VÀ KÍNH NGỮ'),
+          _sectionTitle(minamiTr('NGỮ PHÁP VÀ KÍNH NGỮ')),
           ...lesson.grammar.asMap().entries.map((entry) => _noteTile(entry.key + 1, entry.value)),
           const SizedBox(height: 14),
-          _sectionTitle('HỘI THOẠI CÔNG SỞ'),
+          _sectionTitle(minamiTr('HỘI THOẠI CÔNG SỞ')),
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15), border: Border.all(color: const Color(0xFFE8E5E2))),
@@ -327,22 +332,22 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
                   IconButton(visualDensity: VisualDensity.compact, onPressed: () => _speak(line.text), icon: const Icon(Icons.volume_up_rounded, size: 18)),
                 ]),
               ),
-              Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => _speak(lesson.dialogue.map((line) => line.text).join('。')), icon: const Icon(Icons.play_arrow_rounded), label: const Text('Nghe toàn bộ hội thoại'))),
+              Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => _speak(lesson.dialogue.map((line) => line.text).join('。')), icon: const Icon(Icons.play_arrow_rounded), label: Text(minamiTr('Nghe toàn bộ hội thoại')))),
             ]),
           ),
           const SizedBox(height: 14),
-          _sectionTitle('ĐỌC HIỂU · VĂN BẢN CÔNG VIỆC'),
+          _sectionTitle(minamiTr('ĐỌC HIỂU · VĂN BẢN CÔNG VIỆC')),
           _textPanel(lesson.reading),
           const SizedBox(height: 7),
           _textPanel(lesson.readingVi, muted: true),
           const SizedBox(height: 14),
-          _sectionTitle('LUYỆN TẬP THEO 3 PHẦN BJT'),
+          _sectionTitle(minamiTr('LUYỆN TẬP THEO 3 PHẦN BJT')),
           for (var i = 0; i < lesson.questions.length; i++) _questionCard(i, lesson.questions[i]),
           const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: _submitted ? null : _submit,
             icon: const Icon(Icons.task_alt_rounded),
-            label: Text(_submitted ? 'Đã chấm: $correct/${lesson.questions.length}' : 'Nộp bài và xem kết quả'),
+            label: Text(_submitted ? minamiTrf('Đã chấm: {correct}/{total}', {'correct': correct, 'total': lesson.questions.length}) : minamiTr('Nộp bài và xem kết quả')),
             style: FilledButton.styleFrom(backgroundColor: const Color(0xFF34495A), padding: const EdgeInsets.symmetric(vertical: 14)),
           ),
           if (_submitted) ...[
@@ -350,9 +355,9 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(color: const Color(0xFFEAF2ED), borderRadius: BorderRadius.circular(13)),
-              child: Text(correct == lesson.questions.length ? 'Xuất sắc! Bạn đã hoàn thành bài học.' : 'Bạn trả lời đúng $correct/${lesson.questions.length} câu. Hãy xem giải thích và ôn lại nhé.', style: const TextStyle(fontWeight: FontWeight.w700, height: 1.4)),
+              child: Text(correct == lesson.questions.length ? minamiTr('Xuất sắc! Bạn đã hoàn thành bài học.') : minamiTrf('Bạn trả lời đúng {correct}/{total} câu. Hãy xem giải thích và ôn lại nhé.', {'correct': correct, 'total': lesson.questions.length}), style: const TextStyle(fontWeight: FontWeight.w700, height: 1.4)),
             ),
-            if (correct == lesson.questions.length) const Padding(padding: EdgeInsets.only(top: 8), child: Text('Đã lưu tiến độ hoàn thành bài học.', style: TextStyle(color: Color(0xFF267447), fontSize: 12))),
+            if (correct == lesson.questions.length) Padding(padding: const EdgeInsets.only(top: 8), child: Text(minamiTr('Đã lưu tiến độ hoàn thành bài học.'), style: const TextStyle(color: Color(0xFF267447), fontSize: 12))),
           ],
         ],
       ),
@@ -411,7 +416,7 @@ class _BjtLessonDetailScreenState extends State<_BjtLessonDetailScreen> {
           width: double.infinity,
           padding: const EdgeInsets.all(9),
           decoration: BoxDecoration(color: isCorrect ? const Color(0xFFEAF2ED) : const Color(0xFFF8ECEA), borderRadius: BorderRadius.circular(9)),
-          child: Text('${isCorrect ? 'Chính xác' : 'Đáp án: ${question.options[question.answer]}'} · ${question.explanation}', style: const TextStyle(fontSize: 11.5, height: 1.4)),
+          child: Text('${isCorrect ? minamiTr('Chính xác') : minamiTrf('Đáp án: {answer}', {'answer': question.options[question.answer]})} · ${question.explanation}', style: const TextStyle(fontSize: 11.5, height: 1.4)),
         ),
       ]),
     );

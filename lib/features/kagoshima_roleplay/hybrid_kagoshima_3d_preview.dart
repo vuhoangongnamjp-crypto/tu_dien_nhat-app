@@ -27,7 +27,7 @@ class HybridKagoshima3DPreview extends StatelessWidget {
   /// Absolute URL emitted by Flutter Web for [assetPath]. Absolute (not
   /// route-relative) plus a cache-busting query so a stale/negative CDN
   /// cache or a deep-link route can never leave the viewer blank white.
-  static const webAssetUrl = '/assets/$assetPath?v=20270102-2';
+  static const webAssetUrl = '/assets/$assetPath?v=20270102-3';
 
   static String get modelSrc => kIsWeb ? webAssetUrl : assetPath;
 
@@ -73,7 +73,7 @@ class HybridDazaifu3DPreview extends StatelessWidget {
   final Widget? playerOverlay;
 
   static const assetPath = 'assets/models/dazaifu_hybrid.gltf';
-  static const webAssetUrl = '/assets/$assetPath?v=20270102-2';
+  static const webAssetUrl = '/assets/$assetPath?v=20270102-3';
   static String get modelSrc => kIsWeb ? webAssetUrl : assetPath;
 
   /// West (university) to east (Tenmangu hall) camera travel.
@@ -124,7 +124,10 @@ class _Hybrid3DPreview extends StatelessWidget {
         ModelViewer(
           key: modelKey,
           src: src,
-          backgroundColor: const Color(0xFFA9CFE8),
+          // Transparent: the 2.5D street/photo scene stays painted
+          // underneath, so a slow/failed model load can never leave
+          // an empty sky-blue frame (Nam's iMac screenshot).
+          backgroundColor: Colors.transparent,
           loading: Loading.eager,
           alt: alt,
           ar: false,
@@ -134,14 +137,14 @@ class _Hybrid3DPreview extends StatelessWidget {
           interactionPrompt: InteractionPrompt.none,
           cameraControls: true,
           disableZoom: false,
-          cameraOrbit: '17deg 70deg 315m',
+          cameraOrbit: '8deg 64deg 215m',
           cameraTarget: cameraTarget,
-          minCameraOrbit: '-48deg 48deg 170m',
-          maxCameraOrbit: '48deg 82deg 430m',
+          minCameraOrbit: '-48deg 42deg 95m',
+          maxCameraOrbit: '48deg 82deg 340m',
           fieldOfView: '32deg',
           minFieldOfView: '24deg',
           maxFieldOfView: '42deg',
-          exposure: 1.12,
+          exposure: 1.25,
           shadowIntensity: 0.85,
           shadowSoftness: 0.8,
           id: viewerId,

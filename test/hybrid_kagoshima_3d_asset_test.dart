@@ -49,6 +49,23 @@ void main() {
       expect(accessor['bufferView'] as int, inInclusiveRange(0, views.length - 1));
       expect(accessor['count'] as int, greaterThan(0));
     }
+    // Regression: POSITION/NORMAL must be float32 (5126). Integer
+    // quantized attributes without KHR_mesh_quantization (and int16
+    // centimetre overflow past 327.67 m) left model-viewer showing
+    // only its empty sky-blue background on Nam's iMac.
+    for (final mesh in (decoded['meshes'] as List).cast<Map<String, dynamic>>()) {
+      for (final prim in (mesh['primitives'] as List).cast<Map<String, dynamic>>()) {
+        final attrs = prim['attributes'] as Map<String, dynamic>;
+        for (final name in ['POSITION', 'NORMAL']) {
+          expect(accessors[attrs[name] as int]['componentType'], 5126,
+              reason: '$name must be float32');
+        }
+      }
+    }
+    for (final node in (decoded['nodes'] as List).cast<Map<String, dynamic>>()) {
+      expect(node.containsKey('scale'), isFalse,
+          reason: 'positions are already in metres');
+    }
   });
 
   test('hybrid player camera follows the shared game position', () {
@@ -73,7 +90,7 @@ void main() {
     );
     expect(
       HybridKagoshima3DPreview.webAssetUrl,
-      '/assets/assets/models/kagoshima_chuo_hybrid.gltf?v=20270102-2',
+      '/assets/assets/models/kagoshima_chuo_hybrid.gltf?v=20270102-3',
     );
   });
 
@@ -85,7 +102,7 @@ void main() {
     expect((decoded['images'] as List).length, greaterThanOrEqualTo(10));
     expect((decoded['extras'] as Map)['notGaussianSplatting'], isTrue);
     expect(HybridDazaifu3DPreview.webAssetUrl,
-        '/assets/assets/models/dazaifu_hybrid.gltf?v=20270102-2');
+        '/assets/assets/models/dazaifu_hybrid.gltf?v=20270102-3');
     expect(HybridDazaifu3DPreview.cameraTargetFor(const Offset(1025, 380)),
         '0.00m 16m 10.00m');
     expect(HybridDazaifu3DPreview.cameraTargetFor(const Offset(0, 760)),

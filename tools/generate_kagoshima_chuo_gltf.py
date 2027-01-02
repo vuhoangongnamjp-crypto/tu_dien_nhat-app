@@ -721,9 +721,13 @@ def gltf_bytes(scene, textures):
         mesh = scene.meshes.get(name)
         if not mesh or not mesh.idx:
             continue
-        # Weld exact vertices, then quantize: centimetre positions in int16
-        # (node scale 0.01), int8 normals and uint8 vertex colors. This keeps
-        # the photographic diorama near 1 MB instead of several MB of floats.
+        # Weld exact vertices (centimetre key), but store spec-compliant
+        # float32 POSITION (metres) and NORMAL: glTF 2.0 only allows
+        # integer POSITION/NORMAL with KHR_mesh_quantization declared,
+        # and centimetre int16 overflowed past 327.67 m (Sakurajima
+        # backdrop at x=385 m wrapped), which left model-viewer showing
+        # only its sky-blue background on Nam's iMac. Vertex colors stay
+        # uint8 normalized (allowed without an extension).
         welded = {}
         pos_q, nor_q, col_q, uv_q, idx_q = [], [], [], [], []
         for old_index in mesh.idx:
@@ -734,14 +738,14 @@ def gltf_bytes(scene, textures):
             key = (pos, nor, col, uv)
             if key not in welded:
                 welded[key] = len(pos_q)
-                pos_q.append(pos)
-                nor_q.append(nor)
+                pos_q.append(tuple(v / 100.0 for v in pos))
+                nor_q.append(tuple(v / 127.0 for v in nor))
                 col_q.append(col)
                 uv_q.append(uv)
             idx_q.append(welded[key])
         attrs = {
-            "POSITION": add_array(pos_q, np.int16, "VEC3"),
-            "NORMAL": add_array(nor_q, np.int8, "VEC3", normalized=True),
+            "POSITION": add_array(pos_q, np.float32, "VEC3"),
+            "NORMAL": add_array(nor_q, np.float32, "VEC3"),
         }
         if name == "color":
             attrs["COLOR_0"] = add_array(col_q, np.uint8, "VEC4", normalized=True)
@@ -755,7 +759,7 @@ def gltf_bytes(scene, textures):
                 "primitives": [{"attributes": attrs, "indices": idx, "material": material_index[name]}],
             }
         )
-        nodes.append({"name": f"Kagoshima-Chuo {name}", "mesh": len(meshes) - 1, "scale": [0.01, 0.01, 0.01]})
+        nodes.append({"name": f"Kagoshima-Chuo {name}", "mesh": len(meshes) - 1})
 
     doc = {
         "asset": {

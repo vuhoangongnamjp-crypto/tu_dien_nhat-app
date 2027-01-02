@@ -124,7 +124,7 @@
         if(real)return real.mount(city,url,u,v);
         pending=[city,url,u,v];
         if(loading)return;loading=true;
-        import('/minami_game3d.js?v=20270102-8').then(function(){
+        import('/minami_game3d.js?v=20270102-9').then(function(){
           // The module replaces window.MinamiGame3D with the real runtime.
           real=window.MinamiGame3D;
           if(pending){var a=pending;pending=null;real.mount(a[0],a[1],a[2],a[3]);}
@@ -144,7 +144,7 @@
     window.addEventListener('flutter-first-frame',function(){
       if('requestIdleCallback' in window)requestIdleCallback(loadModelViewer,{timeout:6000});
       else setTimeout(loadModelViewer,2500);
-      try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/minami_sw.js?v=20270102-8').catch(function(){});}catch(_){}
+      try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/minami_sw.js?v=20270102-9').catch(function(){});}catch(_){}
     });
   })();
 </script>

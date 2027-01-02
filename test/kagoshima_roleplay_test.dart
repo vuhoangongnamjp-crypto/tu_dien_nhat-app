@@ -6,8 +6,17 @@ import 'package:tu_dien_nhat/features/kagoshima_roleplay/kagoshima_roleplay_data
 import 'package:tu_dien_nhat/features/kagoshima_roleplay/minami_rpg_multiplayer.dart';
 import 'package:tu_dien_nhat/features/kagoshima_roleplay/roleplay_world.dart';
 import 'package:tu_dien_nhat/screens/minami_kagoshima_roleplay_screen.dart';
+import 'package:tu_dien_nhat/social/supabase_social_service.dart';
 
 void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    SharedPreferences.setMockInitialValues({});
+    // Start Supabase outside widget-test fake async so GoTrue's auto-refresh
+    // timer is not left pending when the Google-only login dialog is tested.
+    await SupabaseSocialService.initialize();
+  });
+
   test('remote RPG player payload preserves identity and scene position', () {
     final player = RpgRemotePlayer.fromPayload({
       'user_id': 'member-1',

@@ -1577,7 +1577,10 @@ class _MinamiKagoshimaRoleplayScreenState
                                         : _personFigure(
                                             face: '',
                                             label: _gameUserName ?? 'Bạn',
-                                            shirt: const Color(0xFFE8E2D8),
+                                            gender: _gameCharacterGender,
+                                            shirt: _gameCharacterGender == 'female'
+                                                ? const Color(0xFFC9D7C2)
+                                                : const Color(0xFFE8E2D8),
                                             walkPhase: _world.player.walkPhase,
                                             moving: _world.player.moving,
                                             facing: _world.player.facing,

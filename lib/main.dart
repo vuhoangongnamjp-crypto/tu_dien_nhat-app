@@ -178,7 +178,7 @@ class JapaneseDictionaryApp extends StatelessWidget {
       valueListenable: MinamiLocaleService.locale,
       builder: (context, locale, _) => MaterialApp(
       locale: locale,
-      supportedLocales: AppLocalizations.supportedLocales,
+      supportedLocales: MinamiLocaleService.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         flutter_l10n.GlobalMaterialLocalizations.delegate,

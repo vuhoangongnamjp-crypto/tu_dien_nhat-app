@@ -157,6 +157,12 @@ Future<void> main() async {
   // Render the dictionary immediately. A slow or unavailable Supabase
   // initialization must never leave the Flutter web page on a blank screen.
   runApp(const JapaneseDictionaryApp());
+  // Warm the bundled dictionary after first paint so tapping Tra từ is
+  // instant; delayed so it never competes with opening the app on a
+  // phone / Facebook webview.
+  Future<void>.delayed(const Duration(seconds: 3), () {
+    MinamiDictionaryScreen.preloadBundledEntries();
+  });
 }
 
 class JapaneseDictionaryApp extends StatelessWidget {

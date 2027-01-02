@@ -90,7 +90,7 @@ void main() {
     );
     expect(
       HybridKagoshima3DPreview.webAssetUrl,
-      '/assets/assets/models/kagoshima_chuo_hybrid.gltf?v=20270102-7',
+      '/assets/assets/models/kagoshima_chuo_hybrid.gltf?v=20270102-8',
     );
   });
 
@@ -102,7 +102,7 @@ void main() {
     expect((decoded['images'] as List).length, greaterThanOrEqualTo(10));
     expect((decoded['extras'] as Map)['notGaussianSplatting'], isTrue);
     expect(HybridDazaifu3DPreview.webAssetUrl,
-        '/assets/assets/models/dazaifu_hybrid.gltf?v=20270102-7');
+        '/assets/assets/models/dazaifu_hybrid.gltf?v=20270102-8');
     expect(HybridDazaifu3DPreview.cameraTargetFor(const Offset(1025, 380)),
         '0.00m 7m 10.00m');
     expect(HybridDazaifu3DPreview.cameraTargetFor(const Offset(0, 760)),

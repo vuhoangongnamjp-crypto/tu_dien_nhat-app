@@ -132,8 +132,8 @@ class _DeviceSpeechController implements InterpreterSpeechController {
       onResult: (res) => onResult(res.recognizedWords, res.finalResult),
       listenOptions: stt.SpeechListenOptions(
         localeId: normalizeInterpreterSpeechLocale(resolved),
-        listenFor: const Duration(minutes: 1),
-        pauseFor: const Duration(seconds: 3),
+        listenFor: const Duration(seconds: 30),
+        pauseFor: const Duration(milliseconds: 1500),
         partialResults: true,
         cancelOnError: false,
         listenMode: stt.ListenMode.dictation,
@@ -248,6 +248,10 @@ class _MinamiVoiceTranslateScreenState
   bool _speechNoticeDismissed = false;
 
   int _sessionToken = 0;
+  Timer? _previewTimer;
+  int _previewToken = 0;
+  String? _previewText;
+  String _previewForText = '';
   String _lastProcessedUtterance = '';
   DateTime? _lastProcessedAt;
 
@@ -264,6 +268,11 @@ class _MinamiVoiceTranslateScreenState
     _pair = widget.initialPair;
     _speech = widget.speechController ?? _DeviceSpeechController();
     _initSpeech();
+    // Warm TTS voices now so the first spoken translation is not delayed
+    // by voice enumeration in the middle of a conversation.
+    if (widget.speakHandler == null) {
+      unawaited(TtsReader.checkVoiceAvailability().catchError((_) => false));
+    }
   }
 
   @override
@@ -290,6 +299,7 @@ class _MinamiVoiceTranslateScreenState
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _sessionToken++;
+    _previewTimer?.cancel();
     _inputController.dispose();
     _historyScroll.dispose();
     _speech.cancel();
@@ -347,8 +357,8 @@ class _MinamiVoiceTranslateScreenState
       setState(() {
         _speechInitializing = false;
         _speechAvailable = false;
-        _speechNotice = 'Trình duyệt mở bên trong Facebook trên điện thoại không cung cấp nhận diện giọng nói cho trang web. Hãy mở menu của Facebook (⋯) và chọn “Mở bằng Safari”. Bạn vẫn có thể nhập chữ để dịch và nghe phát âm ngay tại đây.';
-        _status = 'Hãy mở MINAMI bằng Safari để dùng micro.';
+        _speechNotice = 'Trình duyệt mở bên trong Facebook trên điện thoại không cung cấp nhận diện giọng nói cho trang web. Hãy mở menu của Facebook (⋯) và chọn mở bằng Safari (iPhone) hoặc Chrome (Android). Bạn vẫn có thể nhập chữ để dịch và nghe phát âm ngay tại đây.';
+        _status = 'Hãy mở MINAMI bằng Safari/Chrome để dùng micro.';
       });
       return;
     }
@@ -468,6 +478,79 @@ class _MinamiVoiceTranslateScreenState
     });
   }
 
+  /// Debounced interim translation preview: while the user is still
+  /// speaking/typing, translate the partial text (600ms after it stops
+  /// changing) and show it immediately. The final sentence then usually
+  /// hits the cache, so the spoken translation starts with no network
+  /// wait — conversation pace instead of walkie-talkie pace.
+  void _schedulePreview(String text, {String? explicitSourceLocale}) {
+    _previewTimer?.cancel();
+    final cleaned = text.trim();
+    if (cleaned.runes.length < 2) {
+      if (_previewText != null && mounted) {
+        setState(() {
+          _previewText = null;
+          _previewForText = '';
+        });
+      }
+      return;
+    }
+    if (cleaned == _previewForText && _previewText != null) return;
+    final token = ++_previewToken;
+    _previewTimer = Timer(const Duration(milliseconds: 600), () async {
+      final sourceLocale = explicitSourceLocale ??
+          (_autoDetectDirection
+              ? detectInterpreterSourceLocale(
+                  cleaned,
+                  pair: _pair,
+                  fallbackLocale: _manualSourceLocale,
+                )
+              : _manualSourceLocale);
+      final targetLocale = _targetForSource(sourceLocale);
+      final cached = MinamiTranslationService.peekCache(
+        cleaned,
+        from: sourceLocale,
+        to: targetLocale,
+      );
+      if (cached != null) {
+        if (mounted && token == _previewToken) {
+          setState(() {
+            _previewText = cached;
+            _previewForText = cleaned;
+          });
+        }
+        return;
+      }
+      try {
+        final result = await MinamiTranslationService.translate(
+          cleaned,
+          from: sourceLocale,
+          to: targetLocale,
+          client: widget.httpClient,
+          timeout: const Duration(seconds: 4),
+        );
+        if (!mounted || token != _previewToken || result.text.isEmpty) {
+          return;
+        }
+        // Only show it if the input still matches this partial text.
+        if (_inputController.text.trim() != cleaned) return;
+        setState(() {
+          _previewText = result.text;
+          _previewForText = cleaned;
+        });
+      } catch (_) {
+        // Preview is best-effort; the final translation reports errors.
+      }
+    });
+  }
+
+  void _clearPreview() {
+    _previewTimer?.cancel();
+    _previewToken++;
+    _previewText = null;
+    _previewForText = '';
+  }
+
   Future<void> _toggleMic(String sourceLocale) async {
     if (_facebookEmbeddedBrowser) {
       setState(() {
@@ -536,7 +619,13 @@ class _MinamiVoiceTranslateScreenState
           _inputController.text = cleaned;
           _inputController.selection =
               TextSelection.collapsed(offset: cleaned.length);
+          _status = isFinal
+              ? 'Đã nghe xong, đang dịch…'
+              : 'Đang nghe… $cleaned';
         });
+        if (!isFinal) {
+          _schedulePreview(cleaned, explicitSourceLocale: sourceLocale);
+        }
         if (isFinal && cleaned.isNotEmpty) {
           final now = DateTime.now();
           final isDuplicate = cleaned == _lastProcessedUtterance &&
@@ -602,11 +691,13 @@ class _MinamiVoiceTranslateScreenState
     // Invalidate earlier requests before awaiting audio shutdown, so a slow
     // previous request cannot overwrite a newer translation or pair switch.
     final token = ++_sessionToken;
+    _previewTimer?.cancel();
+    _previewToken++;
     // Stop listening before translating/speaking to prevent any TTS feedback loop.
     if (_listening || _speech.isListening) {
       await _speech.stop();
     }
-    await _stopSpeakingSafely();
+    if (_speaking) await _stopSpeakingSafely();
 
     if (!mounted || token != _sessionToken) return;
     final sourceLocale = explicitSourceLocale ??
@@ -665,6 +756,8 @@ class _MinamiVoiceTranslateScreenState
 
       setState(() {
         _translating = false;
+        _previewText = null;
+        _previewForText = '';
         _turns.insert(0, turn);
         if (_turns.length > _maxTurns) {
           _turns.removeRange(_maxTurns, _turns.length);
@@ -717,6 +810,7 @@ class _MinamiVoiceTranslateScreenState
     _sessionToken++;
     _stopSpeakingSafely();
     _speech.stop();
+    _clearPreview();
     setState(() {
       _turns.clear();
       _error = null;
@@ -920,6 +1014,29 @@ class _MinamiVoiceTranslateScreenState
                                 setState(() => _speechNoticeDismissed = true),
                           ),
                         ],
+                      ),
+                    ),
+                  ],
+                  if (_previewText != null && !_translating) ...[
+                    const SizedBox(height: 6),
+                    Container(
+                      key: const Key('interpreter_preview'),
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: accent.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                            color: accent.withValues(alpha: 0.35)),
+                      ),
+                      child: Text(
+                        'Dịch nhanh: $_previewText',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: accent,
+                        ),
                       ),
                     ),
                   ],
@@ -1198,7 +1315,7 @@ class _MinamiVoiceTranslateScreenState
                               borderSide: BorderSide.none,
                             ),
                           ),
-                          onChanged: (_) => setState(() {}),
+                          onChanged: (value) { setState(() {}); _schedulePreview(value); },
                         ),
                       ),
                       const SizedBox(width: 8),

@@ -34,6 +34,25 @@ bool dictionarySearchButtonLoading({
   return hasQuery && !hasVisibleResults;
 }
 
+/// Whether typing/searching may auto-download the general dictionary CSV.
+///
+/// The general CSV is ~9.8MB gzipped and parsing it indexes ~360k rows:
+/// auto-downloading it on every keystroke made common searches such as
+/// `gakkou`/`koohii` feel slow on phones and in the Facebook webview even
+/// though the offline JLPT/common-word result was already on screen.
+/// Auto-load only when the user picked the general tab, when the CSV is
+/// already downloaded, or when there is no local result at all. Otherwise
+/// the "Tìm thêm trong kho phổ thông" button loads it on demand, so the
+/// feature is kept, just not forced on every search.
+bool dictionaryShouldAutoLoadGeneral({
+  required bool generalLoaded,
+  required bool generalLevelSelected,
+  required bool hasLocalResults,
+}) {
+  if (generalLoaded || generalLevelSelected) return true;
+  return !hasLocalResults;
+}
+
 class MinamiDictionaryScreen extends StatefulWidget {
   final List<DictionaryRecord> entries;
   final String initialQuery;
@@ -45,6 +64,13 @@ class MinamiDictionaryScreen extends StatefulWidget {
     this.initialQuery = '',
     this.httpClient,
   });
+
+  /// Warm the bundled JLPT dictionary in the background (called a few
+  /// seconds after app start) so opening Tra từ is instant instead of
+  /// fetching/parsing dictionary.json on tap.
+  static void preloadBundledEntries() {
+    _MinamiDictionaryScreenState._ensureBundledEntries();
+  }
 
   @visibleForTesting
   static void clearCacheForTesting() {
@@ -65,6 +91,8 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
       'https://raw.githubusercontent.com/bunchaway/tu-dien-nhat-viet/main/final.csv';
   static const _historyKey = 'minami_dictionary_history_v1';
   static const _generalHistoryKey = 'minami_dictionary_general_history_v1';
+  static List<DictionaryRecord>? _bundledEntriesCache;
+  static Future<List<DictionaryRecord>>? _bundledEntriesFuture;
   static String? _generalCsvCache;
   static List<DictionaryRecord>? _generalParsedCache;
   static Future<List<DictionaryRecord>>? _generalIndexFuture;
@@ -100,45 +128,104 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
   void initState() {
     super.initState();
     _search = TextEditingController(text: widget.initialQuery.trim());
-    _indexedEntries = mergeCommonJapaneseWords(widget.entries)
-        .map(JapaneseSearchRanker.prepare)
-        .toList(growable: false);
-    if (widget.entries.isEmpty) _loadBundledEntries();
+    final bundled = _bundledEntriesCache;
+    _indexedEntries = mergeCommonJapaneseWords(
+      widget.entries.isNotEmpty
+          ? widget.entries
+          : (bundled ?? const <DictionaryRecord>[]),
+    ).map(JapaneseSearchRanker.prepare).toList(growable: false);
+    if (widget.entries.isEmpty && bundled == null) _loadBundledEntries();
     _loadPersonalData();
     if (_search.text.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _loadGeneralDictionary();
+        if (mounted) _maybeAutoSearchGeneral();
       });
     }
   }
 
+  /// Fetch/parse dictionary.json once per app session and share it across
+  /// every dictionary screen; reopening Tra từ must not re-parse 2MB.
+  static Future<List<DictionaryRecord>> _ensureBundledEntries() {
+    final cached = _bundledEntriesCache;
+    if (cached != null) return Future.value(cached);
+    return _bundledEntriesFuture ??= () async {
+      try {
+        final raw = await rootBundle.loadString('assets/dictionary.json');
+        final decoded = jsonDecode(raw);
+        if (decoded is! List) return const <DictionaryRecord>[];
+        final entries = decoded.whereType<Map>().map((item) {
+          String value(String key) => (item[key] ?? '').toString().trim();
+          return <String, String>{
+            'level': value('level').isEmpty ? 'N1' : value('level'),
+            'type': value('type').isEmpty ? 'vocab' : value('type'),
+            'kanji': value('kanji'),
+            'hiragana': value('hiragana'),
+            'romaji': value('romaji'),
+            'meaning': value('meaning'),
+            'example': value('example'),
+          };
+        }).toList(growable: false);
+        _bundledEntriesCache = entries;
+        return entries;
+      } catch (_) {
+        // General dictionary search remains available if the bundled JLPT
+        // asset cannot be read in an embedded/mobile browser.
+        return const <DictionaryRecord>[];
+      }
+    }();
+  }
+
   Future<void> _loadBundledEntries() async {
-    try {
-      final raw = await rootBundle.loadString('assets/dictionary.json');
-      final decoded = jsonDecode(raw);
-      if (decoded is! List || !mounted) return;
-      final entries = decoded.whereType<Map>().map((item) {
-        String value(String key) => (item[key] ?? '').toString().trim();
-        return <String, String>{
-          'level': value('level').isEmpty ? 'N1' : value('level'),
-          'type': value('type').isEmpty ? 'vocab' : value('type'),
-          'kanji': value('kanji'),
-          'hiragana': value('hiragana'),
-          'romaji': value('romaji'),
-          'meaning': value('meaning'),
-          'example': value('example'),
-        };
-      }).toList(growable: false);
-      setState(() {
-        _indexedEntries = mergeCommonJapaneseWords(entries)
-            .map(JapaneseSearchRanker.prepare)
-            .toList(growable: false);
-        _invalidateLocalCache();
-      });
-    } catch (_) {
-      // General dictionary search remains available if the bundled JLPT asset
-      // cannot be read in an embedded/mobile browser.
+    final entries = await _ensureBundledEntries();
+    if (!mounted || entries.isEmpty) return;
+    setState(() {
+      _indexedEntries = mergeCommonJapaneseWords(entries)
+          .map(JapaneseSearchRanker.prepare)
+          .toList(growable: false);
+      _invalidateLocalCache();
+    });
+  }
+
+  bool get _hasLocalResults {
+    if (_search.text.trim().isEmpty) return false;
+    // _generalResults is empty until the CSV loads, so _results here is
+    // exactly the offline JLPT/common-word result set.
+    return _results.isNotEmpty;
+  }
+
+  /// Auto-search the general dictionary only when it will not make a
+  /// search that already has offline results feel slow (see
+  /// [dictionaryShouldAutoLoadGeneral]). Waits for the bundled JLPT data
+  /// first so a JLPT word is not mistaken for "no local result" while
+  /// dictionary.json is still loading.
+  Future<void> _maybeAutoSearchGeneral() async {
+    if (!_shouldSearchGeneral) return;
+    if (_generalLoaded || _generalCsvCache != null) {
+      // Already downloaded this session: searching it costs no network.
+      await _loadGeneralDictionary();
+      return;
     }
+    if (_generalLoading) return;
+    if (_level != 'Phổ thông' && widget.entries.isEmpty) {
+      await _ensureBundledEntries();
+      if (!mounted || !_shouldSearchGeneral) return;
+      if (_bundledEntriesCache != null &&
+          _indexedEntries.length <= commonJapaneseWords.length) {
+        await _loadBundledEntries();
+        if (!mounted) return;
+      }
+    }
+    if (!dictionaryShouldAutoLoadGeneral(
+      generalLoaded: _generalLoaded,
+      generalLevelSelected: _level == 'Phổ thông',
+      hasLocalResults: _hasLocalResults,
+    )) {
+      // Offline result already on screen: offer the general dictionary
+      // as an explicit button instead of downloading ~9.8MB unasked.
+      if (mounted) setState(() {});
+      return;
+    }
+    await _loadGeneralDictionary();
   }
 
   bool get _shouldSearchGeneral {
@@ -255,11 +342,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
 
     if (!_shouldSearchGeneral) return;
     _generalSearchTimer = Timer(const Duration(milliseconds: 500), () async {
-      if (!_generalLoaded && !_generalLoading) {
-        await _loadGeneralDictionary();
-      } else if (_generalLoaded) {
-        await _runGeneralSearch();
-      }
+      await _maybeAutoSearchGeneral();
       // If the first download is already in progress, _loadGeneralDictionary
       // will search using the latest text when that shared request completes.
     });
@@ -272,11 +355,7 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
     _invalidateLocalCache();
     setState(() => _view = 'Tất cả');
     if (_shouldSearchGeneral) {
-      if (!_generalLoaded && !_generalLoading) {
-        await _loadGeneralDictionary();
-      } else if (_generalLoaded) {
-        await _runGeneralSearch();
-      }
+      await _maybeAutoSearchGeneral();
       if (_level == 'Phổ thông') return;
     }
     // Re-filter local JLPT entries immediately.
@@ -1027,6 +1106,23 @@ class _MinamiDictionaryScreenState extends State<MinamiDictionaryScreen> {
             },
           ),
         ),
+        if (!_generalLoaded &&
+            !_generalLoading &&
+            _level == 'Tất cả' &&
+            _search.text.trim().isNotEmpty &&
+            _results.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: OutlinedButton.icon(
+              onPressed: _loadGeneralDictionary,
+              icon: const Icon(Icons.travel_explore_rounded, size: 18),
+              label: const Text('Tìm thêm trong kho phổ thông'),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(0, 48),
+                foregroundColor: _brand,
+              ),
+            ),
+          ),
         if ((_generalLoading || _generalSearching) &&
             _level != 'Phổ thông' &&
             _results.isNotEmpty)

@@ -1344,9 +1344,9 @@ class _MinamiKagoshimaRoleplayScreenState
   Widget _nearbyPlayersPanel() {
     final players = _rpgMultiplayer?.players ?? const <RpgRemotePlayer>[];
     if (players.isEmpty) return const SizedBox.shrink();
+    final visiblePlayers = players.take(4);
     return Container(
       width: 148,
-      constraints: const BoxConstraints(maxHeight: 190),
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.68),
@@ -1366,54 +1366,51 @@ class _MinamiKagoshimaRoleplayScreenState
             ),
           ),
           const SizedBox(height: 4),
-          Flexible(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                for (final player in players)
-                  InkWell(
-                    onTap: () {
-                      unawaited(_rpgMultiplayer?.sendGreeting(
-                        toUserId: player.userId,
-                      ));
-                      _showGameMessage('Bạn đã gửi lời chào đến ${player.displayName}.');
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 12,
-                            backgroundImage: player.avatarUrl != null &&
-                                    player.avatarUrl!.isNotEmpty
-                                ? NetworkImage(player.avatarUrl!)
-                                : null,
-                            child: player.avatarUrl == null ||
-                                    player.avatarUrl!.isEmpty
-                                ? const Icon(Icons.person, size: 14)
-                                : null,
-                          ),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              player.displayName,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 10,
-                              ),
-                            ),
-                          ),
-                          if (player.voiceEnabled)
-                            const Icon(Icons.mic, color: Colors.lightGreenAccent, size: 13),
-                        ],
+          for (final player in visiblePlayers)
+            InkWell(
+              onTap: () {
+                unawaited(_rpgMultiplayer?.sendGreeting(
+                  toUserId: player.userId,
+                ));
+                _showGameMessage('Bạn đã gửi lời chào đến ${player.displayName}.');
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 12,
+                      backgroundImage: player.avatarUrl != null &&
+                              player.avatarUrl!.isNotEmpty
+                          ? NetworkImage(player.avatarUrl!)
+                          : null,
+                      child: player.avatarUrl == null ||
+                              player.avatarUrl!.isEmpty
+                          ? const Icon(Icons.person, size: 14)
+                          : null,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        player.displayName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                        ),
                       ),
                     ),
-                  ),
-              ],
+                    if (player.voiceEnabled)
+                      const Icon(
+                        Icons.mic,
+                        color: Colors.lightGreenAccent,
+                        size: 13,
+                      ),
+                  ],
+                ),
+              ),
             ),
-          ),
         ],
       ),
     );

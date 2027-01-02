@@ -58,6 +58,8 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
   final User user;
 
   RealtimeChannel? _channel;
+  Completer<void>? _channelReady;
+  bool _channelSubscribed = false;
   String? _sceneId;
   String _displayName = 'Thành viên MINAMI';
   String? _gender;
@@ -102,6 +104,9 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     _localX = x;
     _localY = y;
 
+    final ready = Completer<void>();
+    _channelReady = ready;
+    _channelSubscribed = false;
     final channel = client.channel(
       'minami-rpg:$sceneId',
       opts: RealtimeChannelConfig(key: user.id, private: true),
@@ -141,7 +146,11 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
           },
         )
         .subscribe((status, error) async {
-      if (status != RealtimeSubscribeStatus.subscribed) return;
+      if (status != RealtimeSubscribeStatus.subscribed) {
+        if (error != null && !ready.isCompleted) ready.completeError(error);
+        return;
+      }
+      _channelSubscribed = true;
       await channel.track({
         'user_id': user.id,
         'display_name': _displayName,
@@ -153,7 +162,15 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
         'y': y,
       });
       _readPresence();
+      if (!ready.isCompleted) ready.complete();
     });
+  }
+
+  Future<void> _waitForChannel() async {
+    if (_channelSubscribed) return;
+    final ready = _channelReady;
+    if (ready == null) throw StateError('RPG scene channel is not connected');
+    await ready.future.timeout(const Duration(seconds: 8));
   }
 
   void _readPresence() {
@@ -244,6 +261,7 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
 
   Future<void> enableVoice() async {
     if (_voiceEnabled) return;
+    await _waitForChannel();
     final stream = await navigator.mediaDevices.getUserMedia({
       'audio': true,
       'video': false,
@@ -473,6 +491,8 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     await leaveVoice();
     final channel = _channel;
     _channel = null;
+    _channelSubscribed = false;
+    _channelReady = null;
     _sceneId = null;
     _players.clear();
     notifyListeners();

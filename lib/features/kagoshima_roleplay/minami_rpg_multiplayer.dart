@@ -60,6 +60,7 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
   RealtimeChannel? _channel;
   Completer<void>? _channelReady;
   bool _channelSubscribed = false;
+  Object? _channelError;
   String? _sceneId;
   String _displayName = 'Thành viên MINAMI';
   String? _gender;
@@ -107,6 +108,7 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     final ready = Completer<void>();
     _channelReady = ready;
     _channelSubscribed = false;
+    _channelError = null;
     final channel = client.channel(
       'minami-rpg:$sceneId',
       opts: RealtimeChannelConfig(key: user.id, private: true),
@@ -147,7 +149,8 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
         )
         .subscribe((status, error) async {
       if (status != RealtimeSubscribeStatus.subscribed) {
-        if (error != null && !ready.isCompleted) ready.completeError(error);
+        _channelError = error ?? status;
+        if (!ready.isCompleted) ready.complete();
         return;
       }
       _channelSubscribed = true;
@@ -171,6 +174,9 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     final ready = _channelReady;
     if (ready == null) throw StateError('RPG scene channel is not connected');
     await ready.future.timeout(const Duration(seconds: 8));
+    if (!_channelSubscribed) {
+      throw StateError('RPG scene channel unavailable: $_channelError');
+    }
   }
 
   void _readPresence() {
@@ -521,7 +527,12 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     final channel = _channel;
     _channel = null;
     _channelSubscribed = false;
+    final pendingReady = _channelReady;
+    if (pendingReady != null && !pendingReady.isCompleted) {
+      pendingReady.complete();
+    }
     _channelReady = null;
+    _channelError = null;
     _sceneId = null;
     _players.clear();
     notifyListeners();

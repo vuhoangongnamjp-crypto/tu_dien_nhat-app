@@ -163,6 +163,77 @@ void main() {
     expect(engine.nearbyNpc(range: 120), isNotNull);
   });
 
+  test('asset URL normalization prevents accidental repeated asset prefixes', () {
+    expect(
+      MinamiRpgAssetPath.assetKey('assets/models/sample.gltf'),
+      'assets/models/sample.gltf',
+    );
+    expect(
+      MinamiRpgAssetPath.assetKey('assets/assets/models/sample.gltf'),
+      'assets/models/sample.gltf',
+    );
+    expect(
+      MinamiRpgAssetPath.webBundleUrl('assets/assets/models/sample.gltf'),
+      'assets/assets/models/sample.gltf',
+    );
+    expect(
+      MinamiRpgAssetPath.webBundleUrl('/models/sample.gltf'),
+      'assets/assets/models/sample.gltf',
+    );
+  });
+
+  test('Dazaifu glTF embeds geometry and textures without sidecar paths', () async {
+    final decoded = jsonDecode(
+      await rootBundle.loadString(HybridDazaifu3DPreview.assetPath),
+    ) as Map<String, dynamic>;
+    final buffers = (decoded['buffers'] as List).cast<Map<String, dynamic>>();
+    expect(buffers, hasLength(1));
+    expect(
+      buffers.single['uri'],
+      startsWith('data:application/octet-stream;base64,'),
+    );
+    final images = (decoded['images'] as List).cast<Map<String, dynamic>>();
+    expect(images, isNotEmpty);
+    for (final image in images) {
+      expect(image['uri'], startsWith('data:image/jpeg;base64,'));
+    }
+  });
+
+  test('shared lightweight world engine handles doors, collision and NPC range', () {
+    final engine = WorldEngine(
+      scenes: {
+        'street': buildStreetScene(),
+        'combini': buildInteriorScene('combini', 'Cửa hàng tiện lợi'),
+      },
+    );
+    engine.teleport('street', streetDoorSpawn('combini'));
+    Door? entered;
+    for (var i = 0; i < 90 && entered == null; i++) {
+      entered = engine.update(1 / 60, const Vec(0, -1));
+    }
+    expect(entered?.toSceneId, 'combini');
+    expect(engine.player.sceneId, 'combini');
+
+    final shelf = engine.scene.obstacles.first;
+    engine.teleport(
+      'combini',
+      Vec(shelf.left - PlayerState.radius - 30, shelf.center.y),
+    );
+    final startX = engine.player.position.x;
+    for (var i = 0; i < 90; i++) {
+      engine.update(1 / 60, const Vec(1, 0));
+    }
+    expect(engine.player.position.x, greaterThan(startX));
+    expect(
+      engine.player.position.x,
+      lessThan(shelf.left),
+      reason: 'the existing player body must not pass through the shelf',
+    );
+
+    engine.teleport('combini', const Vec(670, 210));
+    expect(engine.nearbyNpc(range: 120), isNotNull);
+  });
+
   test('joystick shaping: deadzone, analog ease, full speed', () {
     expect(shapeJoystickInput(const Vec(0.05, 0.05)).length, 0);
     final half = shapeJoystickInput(const Vec(0.56, 0));

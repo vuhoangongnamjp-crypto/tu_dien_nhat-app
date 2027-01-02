@@ -146,6 +146,40 @@ class Minami3DApiClient {
     return Minami3DJobResult.fromJson(_decodeObject(response));
   }
 
+  /// Admin-only: whether the logged-in MINAMI account may issue render codes.
+  /// The server verifies the Supabase token + admin email allowlist;
+  /// ordinary customers get is_admin=false and never see the button.
+  Future<bool> isRenderCodeAdmin(String accessToken) async {
+    try {
+      final response = await _http.get(
+        endpoint('/api/3d/admin/status'),
+        headers: {'Authorization': 'Bearer $accessToken'},
+      ).timeout(const Duration(seconds: 20));
+      if (response.statusCode != 200) return false;
+      return _decodeObject(response)['is_admin'] == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Admin-only: create a single-use render code to send a customer.
+  Future<String> createRenderCode(String accessToken) async {
+    final response = await _http.post(
+      endpoint('/api/3d/admin/render-codes'),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $accessToken',
+      },
+      body: '{}',
+    ).timeout(const Duration(seconds: 30));
+    _ensureOk(response, 'Chưa tạo được mã render');
+    final code = _decodeObject(response)['code'];
+    if (code is! String || code.isEmpty) {
+      throw const FormatException('Máy chủ chưa trả mã render.');
+    }
+    return code;
+  }
+
   /// Polls a single job status.
   Future<Minami3DJobResult> getJobStatus(String jobId) async {
     final response = await _http

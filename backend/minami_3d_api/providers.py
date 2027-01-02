@@ -86,7 +86,7 @@ class TripoHumanAdapter(Human3DProviderAdapter):
     Docs (checked 31/12/2026): POST https://openapi.tripo3d.ai/v3/generation/image-to-model
     with {"input": <image URL>, "model": "v3.5-20261108", ...}; poll
     GET /v3/tasks/{task_id}; output.model_url is the GLB, rendered_image_url the preview.
-    Input image: PNG/JPEG/WebP, max 20 MB. Standard texture+geometry = 40 credits (~US$0.40).
+    Input image: PNG/JPEG/WebP, max 20 MB. Standard texture+geometry generation.
     """
 
     def __init__(

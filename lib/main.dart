@@ -22,7 +22,7 @@ import 'services/minami_cjk_font.dart';
 import 'social/japanese_social_hub.dart';
 import 'social/minami_profile_page.dart';
 import 'social/supabase_social_service.dart';
-import 'social/minami_browser_info.dart';
+import 'social/minami_auth_config.dart';
 import 'social/minami_facebook_login_button.dart';
 import 'user_account_auth.dart';
 import 'screens/minami_home_shell.dart';
@@ -492,15 +492,11 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
   Future<void> _continueWithOAuth(OAuthProvider provider) async {
     final isFacebook = provider == OAuthProvider.facebook;
     if (_googleLoginLoading || _facebookLoginLoading) return;
-    if (!isFacebook && isMinamiSocialInAppBrowser) {
+    if (isFacebook && !minamiFacebookLoginEnabled) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text(minamiInAppGoogleLoginGuidance),
-          duration: const Duration(seconds: 10),
-          action: SnackBarAction(
-            label: 'Đăng nhập Facebook',
-            onPressed: () => _continueWithOAuth(OAuthProvider.facebook),
-          ),
+        const SnackBar(
+          content: Text(minamiFacebookLoginComingSoonMessage),
+          duration: Duration(seconds: 6),
         ),
       );
       return;
@@ -522,7 +518,14 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+        SnackBar(
+          content: Text(e.toString().replaceFirst('Exception: ', '')),
+          duration: const Duration(seconds: 10),
+          action: SnackBarAction(
+            label: 'Đăng nhập Email',
+            onPressed: () => _openMainAccount(),
+          ),
+        ),
       );
     } finally {
       if (mounted) {
@@ -1426,7 +1429,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
         actions: [
           if (_currentUser == null)
             IconButton(
-              tooltip: 'Đăng nhập Facebook',
+              tooltip: minamiFacebookLoginEnabled ? 'Đăng nhập Facebook' : minamiFacebookLoginComingSoonLabel,
               onPressed: (_googleLoginLoading || _facebookLoginLoading)
                   ? null
                   : _continueWithFacebook,
@@ -1750,7 +1753,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                           ),
                                           SizedBox(height: 4),
                                           Text(
-                                            'Đăng nhập hoặc tạo tài khoản miễn phí bằng Facebook/Google để lưu tiến độ, kết nối bạn học và tìm người học tiếng Nhật quanh bạn.',
+                                            'Đăng nhập hoặc tạo tài khoản miễn phí bằng Google/Email (Facebook sắp mở) để lưu tiến độ, kết nối bạn học và tìm người học tiếng Nhật quanh bạn.',
                                             style: TextStyle(
                                               fontSize: 13,
                                               height: 1.4,
@@ -1789,7 +1792,7 @@ class _DictionaryHomeScreenState extends State<DictionaryHomeScreen> {
                                 ),
                                 const SizedBox(height: 6),
                                 const Text(
-                                  'Đang mở từ Facebook thì bấm nút xanh để đăng nhập ngay. Từ điển vẫn miễn phí kể cả khi chưa đăng nhập.',
+                                  'Đăng nhập Facebook sắp mở. Hiện tại hãy đăng nhập Google hoặc Email ngay tại đây, kể cả khi mở từ Facebook. Từ điển vẫn miễn phí kể cả khi chưa đăng nhập.',
                                   style: TextStyle(fontSize: 12, color: Color(0xFF80696A)),
                                 ),
                               ],

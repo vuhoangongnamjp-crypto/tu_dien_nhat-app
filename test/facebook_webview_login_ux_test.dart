@@ -6,7 +6,7 @@ import 'package:tu_dien_nhat/social/minami_facebook_login_button.dart';
 import 'package:tu_dien_nhat/social/supabase_social_service.dart';
 
 void main() {
-  testWidgets('Facebook login is prominent and Google label fits 320px',
+  testWidgets('Facebook login is coming-soon (not tappable into error) and Google label fits 320px',
       (tester) async {
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;
@@ -54,15 +54,21 @@ void main() {
     );
 
     expect(find.text('Google'), findsOneWidget);
-    expect(find.text('Đăng nhập Facebook'), findsOneWidget);
+    expect(find.text('Đăng nhập Facebook (sắp mở)'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.tap(find.byKey(const Key('minami-facebook-login-button')));
-    expect(facebookTaps, 1);
+    await tester.pump();
+    // Chưa được Meta duyệt: bấm không gọi OAuth, chỉ hiện hướng dẫn Google/Email.
+    expect(facebookTaps, 0);
+    expect(find.textContaining('sắp mở'), findsWidgets);
+    expect(find.textContaining('Google hoặc Email'), findsOneWidget);
   });
 
-  test('in-app guidance points to the visible Facebook button', () {
+  test('in-app fallback guidance points to Email right here', () {
     expect(minamiInAppGoogleLoginGuidance, contains('Đăng nhập Facebook'));
-    expect(minamiInAppGoogleLoginGuidance, contains('màu xanh'));
+    expect(minamiInAppGoogleLoginGuidance, contains('sắp mở'));
+    expect(minamiInAppGoogleLoginGuidance, contains('Email'));
+    expect(minamiInAppGoogleLoginGuidance, contains('ngay tại đây'));
   });
 
   test('disabled Facebook provider gets a clear fallback message', () {
@@ -73,6 +79,15 @@ void main() {
     expect(message, contains('chưa được bật'));
     expect(message, contains('học thử miễn phí'));
     expect(message, contains('Safari/Chrome'));
+  });
+
+  test('disallowed_useragent falls back to Email right here', () {
+    final message = SupabaseSocialService.friendlyOAuthError(
+      OAuthProvider.google,
+      Exception('403: disallowed_useragent'),
+    );
+    expect(message, contains('Email ngay tại đây'));
+    expect(message, contains('không cần qua trình duyệt ngoài'));
   });
 
   test('OAuth callback errors are surfaced after redirect', () {

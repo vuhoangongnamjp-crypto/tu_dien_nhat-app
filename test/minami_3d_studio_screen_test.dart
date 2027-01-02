@@ -14,10 +14,21 @@ void main() {
       '3D studio shows one-photo upload, Facebook contact and disables generate without photo',
       (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Minami3DStudioScreen()),
+      const MaterialApp(home: Minami3DStudioScreen(adminAccessTokenOverride: '')),
     );
 
     expect(find.text('MINAMI 3D STUDIO'), findsOneWidget);
+    expect(find.text('Bảng giá tượng MINAMI 3D'), findsOneWidget);
+    expect(find.text('¥6.980'), findsOneWidget);
+    expect(find.text('¥19.980'), findsOneWidget);
+    expect(find.text('¥4.980'), findsOneWidget);
+    expect(find.text('¥7.980'), findsOneWidget);
+    expect(find.textContaining('Đặt cọc ¥2.000'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.text('Một ảnh duy nhất (bắt buộc)'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('1. Tải một ảnh mẫu duy nhất'), findsOneWidget);
     expect(find.text('Một ảnh duy nhất (bắt buộc)'), findsOneWidget);
     expect(find.textContaining('ảnh cưới'), findsWidgets);
@@ -33,7 +44,9 @@ void main() {
     expect(find.textContaining('Ánh sáng đều, nền đơn giản'), findsOneWidget);
     expect(find.textContaining('Không đeo kính râm'), findsOneWidget);
     expect(find.textContaining('duyệt dáng tổng thể'), findsOneWidget);
-    expect(find.textContaining('trước khi in resin'), findsOneWidget);
+    expect(find.textContaining('1 màu cao cấp'), findsWidgets);
+    expect(find.textContaining('không sơn tay'), findsWidgets);
+    expect(find.byKey(const ValueKey('minami-3d-admin-code-card')), findsNothing);
 
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('minami-3d-generate-btn')),
@@ -42,9 +55,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('12cm'), findsOneWidget);
-    expect(find.text('15cm'), findsOneWidget);
-    expect(find.text('20cm'), findsOneWidget);
+    expect(find.text('12cm'), findsWidgets);
+    expect(find.text('15cm'), findsWidgets);
+    expect(find.text('20cm'), findsWidgets);
     expect(find.text('Giống người thật'), findsOneWidget);
     expect(find.text('Stylized'), findsOneWidget);
     expect(find.byKey(const ValueKey('minami-3d-notes')), findsOneWidget);
@@ -210,5 +223,47 @@ void main() {
     expect(canPreview3DImageInline('scan.TIFF'), isFalse);
     expect(() => validateSafeHttpUri('javascript:alert(1)'), throwsFormatException);
     expect(validateSafeHttpUri('https://example.com/model.glb').scheme, 'https');
+  });
+
+  testWidgets('admin sees create render code button, customer does not', (tester) async {
+    final mockHttp = MockClient((request) async {
+      if (request.url.path == '/api/3d/admin/status') {
+        final auth = request.headers['authorization'] ?? request.headers['Authorization'] ?? '';
+        return http.Response(
+          jsonEncode({'is_admin': auth.contains('nam-token'), 'configured': true}),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      }
+      if (request.url.path == '/api/3d/admin/render-codes') {
+        return http.Response(
+          jsonEncode({'code': 'MINAMI-TEST-1234', 'single_use': true}),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      }
+      return http.Response('not found', 404);
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Minami3DStudioScreen(
+          apiClient: Minami3DApiClient(httpClient: mockHttp),
+          adminAccessTokenOverride: 'nam-token',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('minami-3d-admin-create-code-btn')),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Tạo mã render cho khách'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('minami-3d-admin-create-code-btn')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('minami-3d-admin-create-code-btn')));
+    await tester.pumpAndSettle();
+    expect(find.text('MINAMI-TEST-1234'), findsOneWidget);
+    expect(find.text('Sao chép mã gửi Messenger'), findsOneWidget);
   });
 }

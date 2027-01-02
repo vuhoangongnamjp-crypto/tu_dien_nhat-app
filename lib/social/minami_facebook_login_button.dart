@@ -1,21 +1,68 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Prominent Facebook OAuth entry point.
+import 'minami_auth_config.dart';
+
+/// Facebook OAuth entry point.
 ///
-/// Facebook login is the in-app-browser-safe alternative to Google OAuth,
-/// so it must never be hidden behind a secondary dialog on mobile.
+/// While [minamiFacebookLoginEnabled] is false (Meta app not yet approved
+/// for ordinary users) this renders a muted "sắp mở" button that explains
+/// the situation instead of launching an OAuth flow that would fail.
+/// The OAuth callback stays wired so flipping the flag re-enables it.
 class MinamiFacebookLoginButton extends StatelessWidget {
   const MinamiFacebookLoginButton({
     super.key,
     required this.onPressed,
     this.loading = false,
+    this.enabled = minamiFacebookLoginEnabled,
+    this.onDark = false,
   });
 
   final VoidCallback? onPressed;
   final bool loading;
 
+  /// Override for tests / future rollout; defaults to the build flag.
+  final bool enabled;
+
+  /// Muted "sắp mở" styling on dark hero backgrounds.
+  final bool onDark;
+
   @override
   Widget build(BuildContext context) {
+    if (!enabled) {
+      return SizedBox(
+        width: double.infinity,
+        child: OutlinedButton.icon(
+          key: const Key('minami-facebook-login-button'),
+          onPressed: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text(minamiFacebookLoginComingSoonMessage),
+                duration: Duration(seconds: 6),
+              ),
+            );
+          },
+          style: OutlinedButton.styleFrom(
+            foregroundColor: onDark ? Colors.white70 : const Color(0xFF6B7A85),
+            side: BorderSide(
+              color: onDark ? Colors.white54 : const Color(0xFFB9C6CE),
+            ),
+            minimumSize: const Size.fromHeight(50),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+          ),
+          icon: const Icon(Icons.facebook, size: 22),
+          label: const Text(
+            minamiFacebookLoginComingSoonLabel,
+            maxLines: 1,
+            softWrap: false,
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          ),
+        ),
+      );
+    }
+
     return SizedBox(
       width: double.infinity,
       child: FilledButton.icon(

@@ -23,6 +23,8 @@ import '../features/driving_license/driving_license_screens.dart';
 import '../services/affiliate_links.dart';
 import '../widgets/affiliate_card.dart';
 import '../widgets/minami_logo_mark.dart';
+import '../l10n/app_localizations.dart';
+import '../widgets/minami_language_switcher.dart';
 
 /// New, additive MINAMI information architecture. Existing feature screens
 /// remain intact and are opened through their established widgets/routes.
@@ -710,7 +712,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   Widget _learning() => ListView(
     padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
     children: [
-      const Text('Lộ trình học tập', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      Text(AppLocalizations.of(context)!.learningTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
       const SizedBox(height: 6),
       const Text('Chọn mục tiêu phù hợp. MINAMI sẽ tiếp tục mở rộng bài học và theo dõi tiến bộ theo kỹ năng.'),
       const SizedBox(height: 18),
@@ -749,7 +751,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   Widget _dictionary() => ListView(
     padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
     children: [
-      const Text('Từ điển MINAMI', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      Text(AppLocalizations.of(context)!.dictionaryTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
       const SizedBox(height: 6),
       const Text('Tra cứu, nghe phát âm và học qua ngữ cảnh.'),
       const SizedBox(height: 18),
@@ -762,7 +764,7 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
   Widget _personal() => ListView(
     padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
     children: [
-      const Text('Không gian cá nhân', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      Text(AppLocalizations.of(context)!.personalTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
       const SizedBox(height: 6),
       const Text('Quản lý tài khoản, kết nối cộng đồng và theo dõi hành trình học.'),
       const SizedBox(height: 18),
@@ -837,7 +839,8 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
     }
 
     final pages = [for (var i = 0; i < 5; i++) pageAt(i)];
-    final titles = ['Trang chủ', 'Học tập', 'Từ điển', 'Cuộc sống', 'Cá nhân'];
+    final l10n = AppLocalizations.of(context)!;
+    final titles = [l10n.navHome, l10n.navLearning, l10n.navDictionary, l10n.navLife, l10n.navPersonal];
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F6),
       appBar: AppBar(
@@ -845,8 +848,26 @@ class _MinamiHomeShellState extends State<MinamiHomeShell> {
         backgroundColor: const Color(0xFFFAF8F6),
         surfaceTintColor: Colors.transparent,
         actions: [
+          const MinamiLanguageSwitcher(),
+          if (!SupabaseSocialService.instance.isLoggedIn)
+            IconButton(
+              key: const Key('appbar-google-login-button'),
+              tooltip: 'Đăng nhập Google',
+              onPressed: (_googleLoginLoading ||
+                      _facebookLoginLoading ||
+                      !_socialInitializationComplete)
+                  ? null
+                  : _continueWithGoogle,
+              icon: _googleLoginLoading
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.g_mobiledata_rounded, size: 30),
+            ),
           IconButton(
-            tooltip: 'Tìm kiếm từ điển',
+            tooltip: l10n.searchDictionary,
             icon: const Icon(Icons.search_rounded),
             onPressed: () {
               _selectTab(2);
@@ -868,8 +889,8 @@ class _MinamiLifePage extends StatelessWidget {
     backgroundColor: const Color(0xFFFAF8F6),
     body: ListView(
       padding: const EdgeInsets.fromLTRB(18, 12, 18, 28),
-      children: const [
-        Text('Sống tốt hơn tại Nhật', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      children: [
+        Text(AppLocalizations.of(context)!.lifeTitle, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
         SizedBox(height: 6),
         Text('Hướng dẫn thực tế, dễ hiểu và có thể áp dụng ngay.'),
         SizedBox(height: 14),

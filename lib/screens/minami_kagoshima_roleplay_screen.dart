@@ -1373,7 +1373,7 @@ class _MinamiKagoshimaRoleplayScreenState
                           left: 10,
                           top: 86,
                           child: Text(
-                            '2.5D v2027.01.02.4 · Đi lại 3D mượt',
+                            '2.5D v2027.01.02.5 · Hết lỗi xanh, đi lại 3D',
                             key: Key('game-version'),
                             style: TextStyle(
                               fontSize: 10,

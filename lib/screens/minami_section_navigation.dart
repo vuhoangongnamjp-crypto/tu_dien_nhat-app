@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
-import '../widgets/minami_language_switcher.dart';
 
 /// Shared selected section so the app shell and the persistent bar stay in sync.
 final ValueNotifier<int> minamiSelectedSection = ValueNotifier<int>(0);
@@ -175,7 +174,6 @@ class _MinamiSectionNavigationState extends State<MinamiSectionNavigation> {
                       ),
                     );
                   }),
-                    const MinamiLanguageSwitcher(compact: true),
                   ],
                 );
               },

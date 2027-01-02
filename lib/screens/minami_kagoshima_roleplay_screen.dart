@@ -950,11 +950,18 @@ class _MinamiKagoshimaRoleplayScreenState
         ClipRRect(
           borderRadius: BorderRadius.circular(20),
           child: AspectRatio(
-            // Fullscreen-ish: tall in portrait, wide in landscape.
-            aspectRatio:
-                MediaQuery.orientationOf(context) == Orientation.landscape
-                    ? 1.9
-                    : 0.85,
+            // Fullscreen-ish but capped: on a wide iMac window the
+            // uncapped 1.9 scene was taller than the viewport, so the
+            // city chips/minimap/buttons scrolled off and only empty
+            // sky + player showed. Keep the whole scene visible.
+            aspectRatio: () {
+              final size = MediaQuery.sizeOf(context);
+              final landscape = size.width > size.height;
+              final base = landscape ? 1.9 : 0.85;
+              final maxH = size.height * (landscape ? 0.74 : 0.72);
+              final w = size.width - 24;
+              return w / maxH > base ? w / maxH : base;
+            }(),
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final viewW = constraints.maxWidth;
@@ -1013,6 +1020,79 @@ class _MinamiKagoshimaRoleplayScreenState
                     },
                     child: Stack(
                       children: [
+                        // Real photo background, fully visible.
+                        if (scene.id == 'dz-tenmangu')
+                          // Tenmangu approach: Nam's real video frames
+                          // anchored to world zones with layered parallax
+                          // (far layer drifts slower than the path).
+                          ..._tenmanguPhotoLayers(
+                            cam: cam,
+                            scale: scale,
+                            viewW: viewW,
+                            viewH: viewH,
+                          )
+                        else if (!scene.isInterior)
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            top: 0,
+                            // Dazaifu is side-scrolling: keep the real photo
+                            // as a faded far layer only. The painted
+                            // sidewalk below is opaque, so no triangle road
+                            // or photo vehicles can show through it.
+                            height: _cityId == 'dazaifu' ? viewH * 0.58 : viewH,
+                            child: Transform.translate(
+                              offset: parallax,
+                              child: Transform.scale(
+                                scale: 1.12,
+                                // Softened backdrop: desaturated + faded
+                                // so signs/buildings don't clash with it.
+                                child: ColorFiltered(
+                                  colorFilter: const ColorFilter.matrix([
+                                    0.62, 0.28, 0.10, 0, 18, //
+                                    0.22, 0.68, 0.10, 0, 18, //
+                                    0.22, 0.28, 0.50, 0, 24, //
+                                    0, 0, 0, 0.82, 0,
+                                  ]),
+                                  child: _PhotoImage(
+                                    asset: _cityId == 'dazaifu'
+                                        ? _locationPhotos['dz-gate']!
+                                        : _locationPhotos['station']!,
+                                    height: viewH,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        // Always paint the 2.5D street: in hybrid 3D it
+                        // is the visible fallback under the transparent
+                        // model-viewer while/if the model cannot load.
+                        Positioned.fill(
+                          child: CustomPaint(
+                            painter: _WorldPainter(
+                              scene: scene,
+                              cam: cam,
+                              scale: scale,
+                              locations: _locations,
+                              buildings: _cityId == 'dazaifu'
+                                  ? dazaifuBuildings
+                                  : streetBuildings,
+                              petalPhase: _world.player.walkPhase,
+                              ambient: _ambient,
+                              photoBackground: !scene.isInterior ||
+                                  scene.id == 'dz-tenmangu',
+                              completed: {
+                                for (final c in _characters)
+                                  if (_completed.contains(c.id)) c.locationId,
+                              },
+                              player: _world.player.position,
+                              questHighlight:
+                                  _active?.locationId == 'combini' &&
+                                      !_questFinished,
+                              liteEffects: _liteEffects,
+                            ),
+                          ),
+                        ),
                         if (_hybrid3dPreview && !scene.isInterior)
                           Positioned.fill(
                             child: _cityId == 'dazaifu'
@@ -1063,77 +1143,6 @@ class _MinamiKagoshimaRoleplayScreenState
                                           ),
                                   ),
                           ),
-                        // Real photo background, fully visible.
-                        if (!_hybrid3dPreview && scene.id == 'dz-tenmangu')
-                          // Tenmangu approach: Nam's real video frames
-                          // anchored to world zones with layered parallax
-                          // (far layer drifts slower than the path).
-                          ..._tenmanguPhotoLayers(
-                            cam: cam,
-                            scale: scale,
-                            viewW: viewW,
-                            viewH: viewH,
-                          )
-                        else if (!_hybrid3dPreview && !scene.isInterior)
-                          Positioned(
-                            left: 0,
-                            right: 0,
-                            top: 0,
-                            // Dazaifu is side-scrolling: keep the real photo
-                            // as a faded far layer only. The painted
-                            // sidewalk below is opaque, so no triangle road
-                            // or photo vehicles can show through it.
-                            height: _cityId == 'dazaifu' ? viewH * 0.58 : viewH,
-                            child: Transform.translate(
-                              offset: parallax,
-                              child: Transform.scale(
-                                scale: 1.12,
-                                // Softened backdrop: desaturated + faded
-                                // so signs/buildings don't clash with it.
-                                child: ColorFiltered(
-                                  colorFilter: const ColorFilter.matrix([
-                                    0.62, 0.28, 0.10, 0, 18, //
-                                    0.22, 0.68, 0.10, 0, 18, //
-                                    0.22, 0.28, 0.50, 0, 24, //
-                                    0, 0, 0, 0.82, 0,
-                                  ]),
-                                  child: _PhotoImage(
-                                    asset: _cityId == 'dazaifu'
-                                        ? _locationPhotos['dz-gate']!
-                                        : _locationPhotos['station']!,
-                                    height: viewH,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        if (!_hybrid3dPreview)
-                          Positioned.fill(
-                          child: CustomPaint(
-                            painter: _WorldPainter(
-                              scene: scene,
-                              cam: cam,
-                              scale: scale,
-                              locations: _locations,
-                              buildings: _cityId == 'dazaifu'
-                                  ? dazaifuBuildings
-                                  : streetBuildings,
-                              petalPhase: _world.player.walkPhase,
-                              ambient: _ambient,
-                              photoBackground: !scene.isInterior ||
-                                  scene.id == 'dz-tenmangu',
-                              completed: {
-                                for (final c in _characters)
-                                  if (_completed.contains(c.id)) c.locationId,
-                              },
-                              player: _world.player.position,
-                              questHighlight:
-                                  _active?.locationId == 'combini' &&
-                                      !_questFinished,
-                              liteEffects: _liteEffects,
-                            ),
-                          ),
-                        ),
                         // NPCs: idle/stroll/wave/bow, head turns to player.
                         if (!_hybrid3dPreview)
                           for (final n in scene.npcs)
@@ -1264,14 +1273,12 @@ class _MinamiKagoshimaRoleplayScreenState
                               },
                             ),
                           ),
-                        if (!_hybrid3dPreview)
-                          Positioned(left: 10, top: 10, child: _minimap(scene)),
-                        if (!_hybrid3dPreview)
-                          const Positioned(
+                        Positioned(left: 10, top: 10, child: _minimap(scene)),
+                        const Positioned(
                           left: 10,
                           top: 86,
                           child: Text(
-                            '2.5D v2027.01.02.2 · Dazaifu 3D',
+                            '2.5D v2027.01.02.3 · Kagoshima + Dazaifu 3D',
                             key: Key('game-version'),
                             style: TextStyle(
                               fontSize: 10,
@@ -1319,8 +1326,7 @@ class _MinamiKagoshimaRoleplayScreenState
                         ),
                         if (_active == null)
                           Positioned(left: 6, bottom: 6, child: _joystick()),
-                        if (!_hybrid3dPreview)
-                          Positioned(
+                        Positioned(
                           right: 10,
                           top: 56,
                           child: Column(
@@ -2558,7 +2564,18 @@ class _PhotoImage extends StatelessWidget {
       future: _load(),
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
-          return SizedBox(height: height);
+          // Loading/error fallback: sky-to-ground gradient, never blank.
+          return Container(
+            height: height,
+            width: width ?? double.infinity,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFBFE3F2), Color(0xFFDDE8D5)],
+              ),
+            ),
+          );
         }
         return Image.memory(
           snapshot.data!,
@@ -3011,7 +3028,10 @@ class _WorldPainter extends CustomPainter {
   }
 
   void _paintStreet(Canvas canvas, Size size) {
-    if (!photoBackground) {
+    // Always paint sky/ground/road first: the real photo covers them
+    // when it loads, and if the photo asset ever fails the street is
+    // still a street, never an empty blue frame.
+    {
       canvas.drawRect(
         Offset.zero & size,
         Paint()..color = const Color(0xFFBFE3F2),

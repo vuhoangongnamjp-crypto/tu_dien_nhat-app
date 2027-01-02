@@ -445,11 +445,11 @@ void main() {
         'acceptance: version, player label, audio bar and chips visible',
         (tester) async {
       await pumpGame(tester);
-      expect(find.text('2.5D v2027.01.02.2 · Dazaifu 3D'), findsOneWidget);
+      expect(find.text('2.5D v2027.01.02.3 · Kagoshima + Dazaifu 3D'), findsOneWidget);
       expect(find.byKey(const Key('person-label-Thành viên kiểm thử')), findsOneWidget);
       await tester.tap(find.byKey(const Key('city-dazaifu')));
       await tester.pumpAndSettle();
-      expect(find.text('2.5D v2027.01.02.2 · Dazaifu 3D'), findsOneWidget);
+      expect(find.text('2.5D v2027.01.02.3 · Kagoshima + Dazaifu 3D'), findsOneWidget);
       await tester.ensureVisible(find.textContaining('Mei · Miko'));
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Mei · Miko'));

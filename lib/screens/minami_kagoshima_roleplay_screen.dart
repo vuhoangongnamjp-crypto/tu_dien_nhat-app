@@ -43,6 +43,7 @@ class MinamiKagoshimaRoleplayScreen extends StatefulWidget {
     this.facebookWebview,
     @visibleForTesting this.testAuthenticated = false,
     @visibleForTesting this.testUnauthenticated = false,
+    @visibleForTesting this.testCharacterSetup = false,
   });
 
   /// False forces the microphone-unavailable guidance (used in tests).
@@ -59,6 +60,9 @@ class MinamiKagoshimaRoleplayScreen extends StatefulWidget {
   /// Renders the locked member gate in widget tests without starting Supabase timers.
   @visibleForTesting
   final bool testUnauthenticated;
+
+  @visibleForTesting
+  final bool testCharacterSetup;
 
   @override
   State<MinamiKagoshimaRoleplayScreen> createState() =>
@@ -729,9 +733,11 @@ class _MinamiKagoshimaRoleplayScreenState
     super.initState();
     minamiHideSectionNavigation.value = true;
     _loadProgress();
-    if (widget.testAuthenticated || widget.testUnauthenticated) {
+    if (widget.testAuthenticated || widget.testUnauthenticated || widget.testCharacterSetup) {
       _authReady = true;
-      if (widget.testAuthenticated) _gameUserName = 'Thành viên kiểm thử';
+      if (widget.testAuthenticated || widget.testCharacterSetup) {
+        _gameUserName = 'Thành viên kiểm thử';
+      }
     } else {
       _initializeGameAccess();
     }
@@ -1195,7 +1201,7 @@ class _MinamiKagoshimaRoleplayScreenState
           const SizedBox(width: 10),
         ],
       ),
-      body: (!widget.testAuthenticated && (!_authReady || _gameUser == null)) ? _memberGate() : (!widget.testAuthenticated && _gameCharacterGender == null) ? _characterSetup() : ListView(
+      body: widget.testCharacterSetup ? _characterSetup() : (!widget.testAuthenticated && (!_authReady || _gameUser == null)) ? _memberGate() : (!widget.testAuthenticated && _gameCharacterGender == null) ? _characterSetup() : ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
           // Compact horizontal city selector (never stacks vertically).

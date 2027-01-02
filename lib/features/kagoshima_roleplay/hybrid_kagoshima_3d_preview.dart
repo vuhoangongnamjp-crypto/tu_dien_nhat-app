@@ -94,7 +94,7 @@ class HybridDazaifu3DPreview extends StatelessWidget {
   final Widget? playerOverlay;
 
   static const assetPath = 'assets/models/dazaifu_hybrid.gltf';
-  static const webAssetUrl = 'assets/$assetPath';
+  static String get webAssetUrl => MinamiRpgAssetPath.webBundleUrl(assetPath);
   static String get modelSrc => kIsWeb ? webAssetUrl : assetPath;
 
   /// West (university) to east (Tenmangu hall) camera travel.

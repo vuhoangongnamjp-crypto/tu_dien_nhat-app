@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:flutter/services.dart'
     show
@@ -17,7 +18,7 @@ import 'package:flutter/services.dart'
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, User;
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, User, FileOptions;
 
 import '../features/kagoshima_roleplay/game_sfx.dart';
 import '../social/japanese_social_hub.dart' show SocialAuthDialog;
@@ -73,6 +74,11 @@ class _MinamiKagoshimaRoleplayScreenState
   bool _authReady = false;
   User? _gameUser;
   String? _gameUserName;
+  String? _gameCharacterGender;
+  String? _gameAvatarUrl;
+  Uint8List? _selectedAvatarBytes;
+  String? _selectedAvatarName;
+  bool _savingCharacterSetup = false;
 
   Future<void> _initializeGameAccess() async {
     final auth = SupabaseSocialService.instance;
@@ -103,11 +109,13 @@ class _MinamiKagoshimaRoleplayScreenState
         try {
           final profile = await SupabaseSocialService.instance.client!
               .from('profiles')
-              .select('display_name')
+              .select('display_name, game_character_gender, avatar_url')
               .eq('id', user.id)
               .maybeSingle();
           final value = profile?['display_name']?.toString().trim();
           if (value != null && value.isNotEmpty) displayName = value;
+          _gameCharacterGender = profile?['game_character_gender']?.toString();
+          _gameAvatarUrl = profile?['avatar_url']?.toString();
         } catch (_) {
           // OAuth-only accounts may not have a profiles row yet.
         }
@@ -117,6 +125,10 @@ class _MinamiKagoshimaRoleplayScreenState
     }
     if (!mounted) return;
     if (user == null) {
+      _gameCharacterGender = null;
+      _gameAvatarUrl = null;
+      _selectedAvatarBytes = null;
+      _selectedAvatarName = null;
       _joyInput = const Vec(0, 0);
       _keys.clear();
       _stopAllAudio();
@@ -127,6 +139,241 @@ class _MinamiKagoshimaRoleplayScreenState
       _gameUserName = displayName;
       _authReady = true;
     });
+  }
+
+  Future<void> _pickGameAvatar() async {
+    try {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.image,
+        allowMultiple: false,
+        withData: true,
+      );
+      if (result == null || result.files.isEmpty) return;
+      final file = result.files.single;
+      final bytes = file.bytes;
+      if (bytes == null || bytes.isEmpty) {
+        _showGameMessage('Không đọc được ảnh. Bạn có thể thử ảnh JPG hoặc PNG khác.');
+        return;
+      }
+      if (bytes.length > 5 * 1024 * 1024) {
+        _showGameMessage('Ảnh đại diện tối đa 5 MB nhé.');
+        return;
+      }
+      setState(() {
+        _selectedAvatarBytes = bytes;
+        _selectedAvatarName = file.name;
+      });
+    } catch (_) {
+      _showGameMessage('Chưa thể chọn ảnh trên thiết bị này. Bạn vẫn có thể dùng nhân vật mẫu.');
+    }
+  }
+
+  void _showGameMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
+    );
+  }
+
+  Future<void> _saveCharacterSetup() async {
+    final user = _gameUser;
+    final gender = _gameCharacterGender;
+    if (user == null || gender == null || _savingCharacterSetup) return;
+    setState(() => _savingCharacterSetup = true);
+    try {
+      var avatarUrl = _gameAvatarUrl;
+      final bytes = _selectedAvatarBytes;
+      if (bytes != null) {
+        final name = (_selectedAvatarName ?? 'avatar.jpg').toLowerCase();
+        final extension = name.endsWith('.png')
+            ? 'png'
+            : (name.endsWith('.webp') ? 'webp' : 'jpg');
+        final mime = extension == 'png'
+            ? 'image/png'
+            : (extension == 'webp' ? 'image/webp' : 'image/jpeg');
+        final path =
+            '${user.id}/game-avatar-${DateTime.now().millisecondsSinceEpoch}.$extension';
+        final storage = SupabaseSocialService.instance.client!.storage
+            .from('community-media');
+        await storage.uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(contentType: mime, upsert: false),
+        );
+        avatarUrl = storage.getPublicUrl(path);
+      }
+      await SupabaseSocialService.instance.client!.from('profiles').upsert({
+        'id': user.id,
+        'display_name': _gameUserName,
+        'game_character_gender': gender,
+        'avatar_url': avatarUrl,
+      }, onConflict: 'id');
+      if (!mounted) return;
+      setState(() {
+        _gameAvatarUrl = avatarUrl;
+        _selectedAvatarBytes = null;
+        _selectedAvatarName = null;
+      });
+      _showGameMessage(
+        avatarUrl == null
+            ? 'Đã lưu nhân vật mẫu. Bạn có thể thêm ảnh đại diện bất cứ lúc nào.'
+            : 'Đã lưu nhân vật và ảnh đại diện MINAMI RPG.',
+      );
+    } catch (error) {
+      _showGameMessage('Chưa lưu được nhân vật: $error');
+    } finally {
+      if (mounted) setState(() => _savingCharacterSetup = false);
+    }
+  }
+
+  Widget _characterSetup() {
+    final hasPhoto = _selectedAvatarBytes != null || _gameAvatarUrl != null;
+    ImageProvider? avatarImage;
+    if (_selectedAvatarBytes != null) {
+      avatarImage = MemoryImage(_selectedAvatarBytes!);
+    } else if (_gameAvatarUrl != null && _gameAvatarUrl!.isNotEmpty) {
+      avatarImage = NetworkImage(_gameAvatarUrl!);
+    }
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(22),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.person_pin_circle_rounded,
+                      size: 48, color: Color(0xFF963D43)),
+                  const SizedBox(height: 10),
+                  const Text(
+                    'Tạo nhân vật MINAMI RPG',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Chào ${_gameUserName ?? 'bạn'}! Chọn nhân vật nam hoặc nữ trước khi vào thế giới 3D.',
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _characterChoice(
+                          gender: 'male',
+                          title: 'Nam',
+                          icon: Icons.man_rounded,
+                          description: 'Nhân vật nam',
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _characterChoice(
+                          gender: 'female',
+                          title: 'Nữ',
+                          icon: Icons.woman_rounded,
+                          description: 'Nhân vật nữ',
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                  CircleAvatar(
+                    radius: 42,
+                    backgroundColor: const Color(0xFFE9E3DB),
+                    backgroundImage: avatarImage,
+                    child: avatarImage == null
+                        ? const Icon(Icons.add_a_photo_outlined,
+                            size: 30, color: Color(0xFF765F52))
+                        : null,
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Ảnh đại diện (không bắt buộc)',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Bạn có thể tải ảnh để cá nhân hoá hồ sơ. Không tải ảnh vẫn chơi bình thường bằng nhân vật mẫu đã chọn.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, height: 1.4),
+                  ),
+                  TextButton.icon(
+                    onPressed: _savingCharacterSetup ? null : _pickGameAvatar,
+                    icon: const Icon(Icons.photo_library_outlined),
+                    label: Text(hasPhoto ? 'Đổi ảnh đại diện' : 'Chọn ảnh từ thiết bị'),
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: _gameCharacterGender == null ||
+                              _savingCharacterSetup
+                          ? null
+                          : _saveCharacterSetup,
+                      icon: _savingCharacterSetup
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.play_arrow_rounded),
+                      label: Text(
+                        _savingCharacterSetup
+                            ? 'Đang lưu…'
+                            : 'Vào thế giới 3D',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _characterChoice({
+    required String gender,
+    required String title,
+    required IconData icon,
+    required String description,
+  }) {
+    final selected = _gameCharacterGender == gender;
+    return InkWell(
+      key: Key('rpg-character-$gender'),
+      borderRadius: BorderRadius.circular(16),
+      onTap: _savingCharacterSetup
+          ? null
+          : () => setState(() => _gameCharacterGender = gender),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+        decoration: BoxDecoration(
+          color: selected
+              ? const Color(0xFFF7E8E6)
+              : const Color(0xFFF5F3EF),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: selected
+                ? const Color(0xFF963D43)
+                : const Color(0xFFD8D2CA),
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, size: 42, color: const Color(0xFF765F52)),
+            const SizedBox(height: 6),
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+            Text(description, style: const TextStyle(fontSize: 11)),
+          ],
+        ),
+      ),
+    );
   }
 
   Future<void> _openGameLogin({bool signUp = false}) async {
@@ -876,7 +1123,7 @@ class _MinamiKagoshimaRoleplayScreenState
           const SizedBox(width: 10),
         ],
       ),
-      body: (!widget.testAuthenticated && (!_authReady || _gameUser == null)) ? _memberGate() : ListView(
+      body: (!widget.testAuthenticated && (!_authReady || _gameUser == null)) ? _memberGate() : (!widget.testAuthenticated && _gameCharacterGender == null) ? _characterSetup() : ListView(
         padding: const EdgeInsets.fromLTRB(12, 8, 12, 24),
         children: [
           // Compact horizontal city selector (never stacks vertically).

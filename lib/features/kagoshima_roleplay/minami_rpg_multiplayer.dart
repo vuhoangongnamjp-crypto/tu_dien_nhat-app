@@ -266,32 +266,57 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
       'audio': true,
       'video': false,
     });
-    _localAudioStream = stream;
-    if (!kIsWeb &&
-        (defaultTargetPlatform == TargetPlatform.android ||
-            defaultTargetPlatform == TargetPlatform.iOS)) {
-      await Helper.setSpeakerphoneOn(true);
+    try {
+      if (!kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.android ||
+              defaultTargetPlatform == TargetPlatform.iOS)) {
+        await Helper.setSpeakerphoneOn(true);
+      }
+      _localAudioStream = stream;
+      _voiceEnabled = true;
+      _voiceMuted = false;
+      for (final track in stream.getAudioTracks()) {
+        track.enabled = true;
+      }
+      try {
+        await _channel?.track({
+          'user_id': user.id,
+          'display_name': _displayName,
+          'gender': _gender,
+          'avatar_url': _avatarUrl,
+          'voice_enabled': true,
+          'scene_id': _sceneId,
+          'x': _localX,
+          'y': _localY,
+        });
+      } catch (_) {
+        // Local gameplay and mic state remain usable if Presence briefly drops.
+      }
+      notifyListeners();
+      await _syncVoicePeers();
+    } catch (_) {
+      _voiceEnabled = false;
+      _voiceMuted = false;
+      _localAudioStream = null;
+      for (final track in stream.getTracks()) {
+        try {
+          track.enabled = false;
+          await track.stop();
+        } catch (_) {}
+      }
+      try {
+        await stream.dispose();
+      } catch (_) {}
+      if (!kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.android ||
+              defaultTargetPlatform == TargetPlatform.iOS)) {
+        try {
+          await Helper.setSpeakerphoneOn(false);
+        } catch (_) {}
+      }
+      notifyListeners();
+      rethrow;
     }
-    _voiceEnabled = true;
-    _voiceMuted = false;
-    for (final track in stream.getAudioTracks()) {
-      track.enabled = true;
-    }
-    final channel = _channel;
-    if (channel != null) {
-      await channel.track({
-        'user_id': user.id,
-        'display_name': _displayName,
-        'gender': _gender,
-        'avatar_url': _avatarUrl,
-        'voice_enabled': true,
-        'scene_id': _sceneId,
-        'x': _localX,
-        'y': _localY,
-      });
-    }
-    notifyListeners();
-    await _syncVoicePeers();
   }
 
   Future<void> muteVoice(bool muted) async {
@@ -309,9 +334,13 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     _localAudioStream = null;
     if (stream != null) {
       for (final track in stream.getTracks()) {
-        await track.stop();
+        try {
+          await track.stop();
+        } catch (_) {}
       }
-      await stream.dispose();
+      try {
+        await stream.dispose();
+      } catch (_) {}
     }
     final peers = _voicePeers.values.toList();
     _voicePeers.clear();

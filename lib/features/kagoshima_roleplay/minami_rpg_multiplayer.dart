@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Lightweight scene-scoped player state. Position is sent with Broadcast;
@@ -14,6 +15,7 @@ class RpgRemotePlayer {
     required this.y,
     this.gender,
     this.avatarUrl,
+    this.voiceEnabled = false,
   });
 
   final String userId;
@@ -23,6 +25,7 @@ class RpgRemotePlayer {
   final double y;
   final String? gender;
   final String? avatarUrl;
+  final bool voiceEnabled;
 
   factory RpgRemotePlayer.fromPayload(Map<String, dynamic> payload) {
     double number(dynamic value) =>
@@ -37,6 +40,7 @@ class RpgRemotePlayer {
       y: number(payload['y']),
       gender: payload['gender']?.toString(),
       avatarUrl: payload['avatar_url']?.toString(),
+      voiceEnabled: payload['voice_enabled'] == true,
     );
   }
 }
@@ -57,6 +61,13 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
   String _displayName = 'Thành viên MINAMI';
   String? _gender;
   String? _avatarUrl;
+  double _localX = 0;
+  double _localY = 0;
+  bool _voiceEnabled = false;
+  bool _voiceMuted = false;
+  MediaStream? _localAudioStream;
+  final Map<String, RTCPeerConnection> _voicePeers = {};
+  final Map<String, List<RTCIceCandidate>> _pendingIce = {};
   final Map<String, RpgRemotePlayer> _players = {};
   String? _latestGreeting;
   String? get latestGreeting => _latestGreeting;
@@ -64,6 +75,9 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
   List<RpgRemotePlayer> get players => List.unmodifiable(_players.values);
   String? get sceneId => _sceneId;
   bool get connected => _channel != null;
+  bool get voiceEnabled => _voiceEnabled;
+  bool get voiceMuted => _voiceMuted;
+  int get voicePeerCount => _voicePeers.length;
 
   Future<void> joinScene({
     required String sceneId,
@@ -84,6 +98,8 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     _displayName = displayName;
     _gender = gender;
     _avatarUrl = avatarUrl;
+    _localX = x;
+    _localY = y;
 
     final channel = client.channel(
       'minami-rpg:$sceneId',
@@ -93,6 +109,10 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
 
     channel
         .onPresenceSync((_) => _readPresence())
+        .onBroadcast(
+          event: 'voice_signal',
+          callback: (payload) => unawaited(_handleVoiceSignal(payload)),
+        )
         .onBroadcast(
           event: 'player_greet',
           callback: (payload) {
@@ -116,6 +136,7 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
             if (player.userId.isEmpty || player.userId == user.id) return;
             _players[player.userId] = player;
             notifyListeners();
+            unawaited(_syncVoicePeers());
           },
         )
         .subscribe((status, error) async {
@@ -125,6 +146,7 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
         'display_name': _displayName,
         'gender': _gender,
         'avatar_url': _avatarUrl,
+        'voice_enabled': _voiceEnabled,
         'scene_id': sceneId,
         'x': x,
         'y': y,
@@ -156,6 +178,7 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
       ..clear()
       ..addAll(next);
     notifyListeners();
+    unawaited(_syncVoicePeers());
   }
 
   Future<void> sendGreeting({
@@ -182,6 +205,8 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     final channel = _channel;
     final sceneId = _sceneId;
     if (channel == null || sceneId == null) return;
+    _localX = x;
+    _localY = y;
     try {
       await channel.sendBroadcastMessage(
         event: 'player_move',
@@ -198,9 +223,226 @@ class MinamiRpgMultiplayerService extends ChangeNotifier {
     } catch (_) {
       // A transient Realtime failure must never interrupt local gameplay.
     }
+    unawaited(_syncVoicePeers());
+  }
+
+  Future<void> enableVoice() async {
+    if (_voiceEnabled) return;
+    final stream = await navigator.mediaDevices.getUserMedia({
+      'audio': true,
+      'video': false,
+    });
+    _localAudioStream = stream;
+    _voiceEnabled = true;
+    _voiceMuted = false;
+    for (final track in stream.getAudioTracks()) {
+      track.enabled = true;
+    }
+    final channel = _channel;
+    if (channel != null) {
+      await channel.track({
+        'user_id': user.id,
+        'display_name': _displayName,
+        'gender': _gender,
+        'avatar_url': _avatarUrl,
+        'voice_enabled': true,
+        'scene_id': _sceneId,
+        'x': _localX,
+        'y': _localY,
+      });
+    }
+    notifyListeners();
+    await _syncVoicePeers();
+  }
+
+  Future<void> muteVoice(bool muted) async {
+    _voiceMuted = muted;
+    for (final track in _localAudioStream?.getAudioTracks() ?? <MediaStreamTrack>[]) {
+      track.enabled = !muted;
+    }
+    notifyListeners();
+  }
+
+  Future<void> leaveVoice() async {
+    _voiceEnabled = false;
+    _voiceMuted = false;
+    final stream = _localAudioStream;
+    _localAudioStream = null;
+    if (stream != null) {
+      for (final track in stream.getTracks()) {
+        await track.stop();
+      }
+      await stream.dispose();
+    }
+    final peers = _voicePeers.values.toList();
+    _voicePeers.clear();
+    _pendingIce.clear();
+    for (final peer in peers) {
+      try {
+        await peer.close();
+        await peer.dispose();
+      } catch (_) {}
+    }
+    final channel = _channel;
+    if (channel != null) {
+      try {
+        await channel.track({
+          'user_id': user.id,
+          'display_name': _displayName,
+          'gender': _gender,
+          'avatar_url': _avatarUrl,
+          'voice_enabled': false,
+          'scene_id': _sceneId,
+          'x': _localX,
+          'y': _localY,
+        });
+      } catch (_) {}
+    }
+    notifyListeners();
+  }
+
+  Future<void> _syncVoicePeers() async {
+    if (!_voiceEnabled || _channel == null) return;
+    final nearby = <String>{};
+    for (final player in _players.values) {
+      final dx = player.x - _localX;
+      final dy = player.y - _localY;
+      final distance = (dx * dx + dy * dy).sqrt();
+      if (player.voiceEnabled && distance <= 180 && nearby.length < 4) {
+        nearby.add(player.userId);
+        if (!_voicePeers.containsKey(player.userId) &&
+            user.id.compareTo(player.userId) < 0) {
+          await _createVoicePeer(player.userId, makeOffer: true);
+        }
+      }
+    }
+    final stale = _voicePeers.keys.where((id) => !nearby.contains(id)).toList();
+    for (final id in stale) {
+      final peer = _voicePeers.remove(id);
+      _pendingIce.remove(id);
+      try {
+        await peer?.close();
+        await peer?.dispose();
+      } catch (_) {}
+    }
+    notifyListeners();
+  }
+
+  Future<RTCPeerConnection> _createVoicePeer(
+    String peerId, {
+    required bool makeOffer,
+  }) async {
+    final existing = _voicePeers[peerId];
+    if (existing != null) return existing;
+    final peer = await createPeerConnection({
+      'iceServers': [
+        {'urls': 'stun:stun.l.google.com:19302'},
+      ],
+      'sdpSemantics': 'unified-plan',
+    });
+    _voicePeers[peerId] = peer;
+    final stream = _localAudioStream;
+    if (stream != null) {
+      for (final track in stream.getAudioTracks()) {
+        await peer.addTrack(track, stream);
+      }
+    }
+    peer.onIceCandidate = (candidate) {
+      if (candidate.candidate == null) return;
+      unawaited(_sendVoiceSignal(peerId, {
+        'kind': 'candidate',
+        'candidate': candidate.candidate,
+        'sdp_mid': candidate.sdpMid,
+        'sdp_mline_index': candidate.sdpMLineIndex,
+      }));
+    };
+    peer.onConnectionState = (_) => notifyListeners();
+    if (makeOffer) {
+      final offer = await peer.createOffer();
+      await peer.setLocalDescription(offer);
+      await _sendVoiceSignal(peerId, {
+        'kind': 'offer',
+        'sdp': offer.sdp,
+        'sdp_type': offer.type,
+      });
+    }
+    return peer;
+  }
+
+  Future<void> _sendVoiceSignal(
+    String peerId,
+    Map<String, dynamic> signal,
+  ) async {
+    try {
+      await _channel?.sendBroadcastMessage(
+        event: 'voice_signal',
+        payload: {
+          'from_user_id': user.id,
+          'to_user_id': peerId,
+          ...signal,
+        },
+      );
+    } catch (_) {}
+  }
+
+  Future<void> _handleVoiceSignal(Map<String, dynamic> envelope) async {
+    final raw = envelope['payload'];
+    final data = raw is Map
+        ? Map<String, dynamic>.from(raw)
+        : Map<String, dynamic>.from(envelope);
+    if (data['to_user_id']?.toString() != user.id || !_voiceEnabled) return;
+    final peerId = data['from_user_id']?.toString() ?? '';
+    if (peerId.isEmpty) return;
+    final kind = data['kind']?.toString();
+    try {
+      if (kind == 'offer') {
+        final peer = await _createVoicePeer(peerId, makeOffer: false);
+        await peer.setRemoteDescription(RTCSessionDescription(
+          data['sdp']?.toString(),
+          data['sdp_type']?.toString() ?? 'offer',
+        ));
+        for (final candidate in _pendingIce.remove(peerId) ?? <RTCIceCandidate>[]) {
+          await peer.addCandidate(candidate);
+        }
+        final answer = await peer.createAnswer();
+        await peer.setLocalDescription(answer);
+        await _sendVoiceSignal(peerId, {
+          'kind': 'answer',
+          'sdp': answer.sdp,
+          'sdp_type': answer.type,
+        });
+      } else if (kind == 'answer') {
+        final peer = _voicePeers[peerId];
+        if (peer == null) return;
+        await peer.setRemoteDescription(RTCSessionDescription(
+          data['sdp']?.toString(),
+          data['sdp_type']?.toString() ?? 'answer',
+        ));
+        for (final candidate in _pendingIce.remove(peerId) ?? <RTCIceCandidate>[]) {
+          await peer.addCandidate(candidate);
+        }
+      } else if (kind == 'candidate') {
+        final candidate = RTCIceCandidate(
+          data['candidate']?.toString(),
+          data['sdp_mid']?.toString(),
+          data['sdp_mline_index'] is num
+              ? (data['sdp_mline_index'] as num).toInt()
+              : null,
+        );
+        final peer = _voicePeers[peerId];
+        if (peer == null || await peer.getRemoteDescription() == null) {
+          (_pendingIce[peerId] ??= []).add(candidate);
+        } else {
+          await peer.addCandidate(candidate);
+        }
+      }
+    } catch (_) {
+      // Voice negotiation errors must not interrupt the game or movement.
+    }
   }
 
   Future<void> leaveScene() async {
+    await leaveVoice();
     final channel = _channel;
     _channel = null;
     _sceneId = null;

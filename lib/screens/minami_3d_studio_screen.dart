@@ -816,7 +816,7 @@ class _Minami3DStudioScreenState extends State<Minami3DStudioScreen> {
                 border: Border.all(color: _borderColor),
               ),
               child: const Text(
-                'Mỗi lần render tốn phí AI thật (khoảng 60 yên/mô hình) nên MINAMI chỉ render sau khi đặt cọc. Liên hệ MINAMI qua Facebook để đặt cọc và nhận mã xác nhận; mỗi mã dùng cho 1 lần render. Chưa có mã thì hệ thống sẽ không tạo mô hình.',
+                'Mỗi lần render tốn phí AI nên MINAMI chỉ render sau khi đặt cọc. Liên hệ MINAMI qua Facebook/Messenger để đặt cọc và nhận mã xác nhận; mỗi mã dùng cho 1 lần render. Chưa có mã thì hệ thống sẽ không tạo mô hình.',
                 style: TextStyle(fontSize: 12, height: 1.45, color: _headingColor),
               ),
             ),

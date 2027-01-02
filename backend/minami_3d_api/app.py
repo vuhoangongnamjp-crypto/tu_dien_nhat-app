@@ -137,7 +137,7 @@ def create_app(
     # In-memory job metadata map for attaching storage_key references during polling.
     # Replace with Redis/Postgres in multi-instance production deployments.
     job_metadata: Dict[str, Dict[str, Optional[str]]] = {}
-    # Anti-abuse: each render costs real AI credit (~60 yen/model), so a
+    # Anti-abuse: each render costs real AI credit, so a
     # deposit/approval code issued by the admin after Facebook contact is
     # required. Codes live only in Render env MINAMI_3D_RENDER_CODES
     # (comma-separated), are single-use per process, and attempts are

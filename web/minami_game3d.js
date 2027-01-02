@@ -9,15 +9,15 @@
 //
 // Mobile/Facebook-webview budget: DPR capped at 1.25, no shadows, no
 // MSAA, no post-processing, one scene loaded at a time, full dispose on
-// switch, adaptive quality (drop DPR, then report 'slow' so Flutter can
-// fall back to the model-viewer / 2.5D path).
+// switch, adaptive quality (drop DPR steps only). Slow FPS never kicks
+// the player back to 2D; only a real load/context failure reports error.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const SCENES = {
   kagoshima: {
     // World X/Z span the walkable forecourt maps onto (metres).
-    x: [-85, 85], z: [-50, 14], camDist: 36, camHeight: 19,
+    x: [-85, 85], z: [-50, 14], camDist: 27, camHeight: 14,
     // AABB colliders in normalized u/v space (station, AMU, AEON blocks).
     colliders: [
       [0.30, 0.02, 0.72, 0.30], [0.78, 0.05, 0.98, 0.42],
@@ -26,7 +26,7 @@ const SCENES = {
     npcs: [[0.38, 0.55], [0.58, 0.48], [0.68, 0.66]],
   },
   dazaifu: {
-    x: [-170, 170], z: [-32, 52], camDist: 42, camHeight: 20,
+    x: [-170, 170], z: [-32, 52], camDist: 30, camHeight: 15,
     colliders: [
       [0.04, 0.02, 0.24, 0.34], [0.82, 0.02, 0.99, 0.40],
       [0.60, 0.58, 0.78, 0.86], [0.40, 0.06, 0.50, 0.26],
@@ -57,6 +57,120 @@ function makePerson(shirt, pants) {
   return g;
 }
 
+
+// --- Realistic-but-light environment dressing -------------------------
+// Instanced trees/lamps/benches/vending machines, canvas-texture signs
+// with real place names, fake blob shadows, warm film colour. A few
+// dozen instanced draws total: no realtime shadow maps, FPS-safe on
+// weak phones. Backdrop GLTF already carries Nam's real photos; this
+// layer adds street furniture so it reads like the real place.
+function signTexture(text, bg, fg) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, 512, 128);
+  g.fillStyle = fg; g.font = 'bold 54px sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, 256, 66);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+function addSign(scene, text, bg, fg, x, y, z, w) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 4),
+    new THREE.MeshBasicMaterial({ map: signTexture(text, bg, fg) }));
+  m.position.set(x, y, z); scene.add(m); return m;
+}
+function blobShadow(scene, x, z, r) {
+  const m = new THREE.Mesh(new THREE.CircleGeometry(r, 20),
+    new THREE.MeshBasicMaterial({ color: 0x1c2a1c, transparent: true, opacity: 0.28 }));
+  m.rotation.x = -Math.PI / 2; m.position.set(x, 0.06, z); scene.add(m);
+}
+function dressEnvironment(scene, city, cfg) {
+  const X = (u) => cfg.x[0] + u * (cfg.x[1] - cfg.x[0]);
+  const Z = (v) => cfg.z[0] + v * (cfg.z[1] - cfg.z[0]);
+  const dummy = new THREE.Object3D();
+  // Trees (instanced trunk + canopy), lamps, benches.
+  const spots = [];
+  for (let i = 0; i < 22; i++) {
+    const u = 0.04 + (i / 22) * 0.92;
+    spots.push([u, i % 2 ? 0.86 : 0.40]);
+  }
+  const trunk = new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(0.28, 0.4, 3.4, 6),
+    new THREE.MeshLambertMaterial({ color: 0x5a4230 }), spots.length);
+  const canopy = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(2.3, 10, 8),
+    new THREE.MeshLambertMaterial({ color: city === 'dazaifu' ? 0xd98aa5 : 0x4d7c4f }),
+    spots.length);
+  const lampPost = new THREE.InstancedMesh(
+    new THREE.CylinderGeometry(0.12, 0.12, 5.4, 6),
+    new THREE.MeshLambertMaterial({ color: 0x3a3f44 }), 12);
+  const lampHead = new THREE.InstancedMesh(
+    new THREE.SphereGeometry(0.45, 8, 6),
+    new THREE.MeshBasicMaterial({ color: 0xffe9b0 }), 12);
+  const bench = new THREE.InstancedMesh(
+    new THREE.BoxGeometry(3.2, 0.5, 1.1),
+    new THREE.MeshLambertMaterial({ color: 0x8a6844 }), 10);
+  spots.forEach(([u, v], i) => {
+    dummy.position.set(X(u), 1.7, Z(v)); dummy.rotation.set(0, 0, 0);
+    dummy.updateMatrix(); trunk.setMatrixAt(i, dummy.matrix);
+    dummy.position.y = 5.2; dummy.updateMatrix();
+    canopy.setMatrixAt(i, dummy.matrix);
+    blobShadow(scene, X(u), Z(v), 2.6);
+  });
+  for (let i = 0; i < 12; i++) {
+    const u = 0.06 + (i / 12) * 0.88, v = i % 2 ? 0.78 : 0.48;
+    dummy.position.set(X(u), 2.7, Z(v)); dummy.updateMatrix();
+    lampPost.setMatrixAt(i, dummy.matrix);
+    dummy.position.y = 5.6; dummy.updateMatrix();
+    lampHead.setMatrixAt(i, dummy.matrix);
+  }
+  for (let i = 0; i < 10; i++) {
+    dummy.position.set(X(0.08 + i * 0.09), 0.55, Z(i % 2 ? 0.82 : 0.44));
+    dummy.rotation.set(0, i % 2 ? Math.PI : 0, 0); dummy.updateMatrix();
+    bench.setMatrixAt(i, dummy.matrix);
+  }
+  scene.add(trunk, canopy, lampPost, lampHead, bench);
+  // Vending machines (real-life street detail), few boxes.
+  const vendMat = new THREE.MeshLambertMaterial({ color: 0xc23b2e });
+  const vendMat2 = new THREE.MeshLambertMaterial({ color: 0x2e6fc2 });
+  [[0.24, 0.80], [0.62, 0.80], [0.86, 0.46]].forEach(([u, v], i) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(1.8, 3.4, 1.1),
+      i % 2 ? vendMat2 : vendMat);
+    m.position.set(X(u), 1.7, Z(v)); scene.add(m);
+    blobShadow(scene, X(u), Z(v), 1.6);
+  });
+  if (city === 'dazaifu') {
+    // Two connected zones: 1) 日本経済大学  2) 太宰府天満宮
+    addSign(scene, '日本経済大学', '#123a6d', '#ffffff', X(0.16), 9, Z(0.30), 26);
+    addSign(scene, '太宰府天満宮', '#7a1f1f', '#ffe9b0', X(0.86), 10, Z(0.30), 26);
+    // Vermilion torii gate mid-route.
+    const toriiMat = new THREE.MeshLambertMaterial({ color: 0xc23b2e });
+    const tx = X(0.52), tz = Z(0.52);
+    [-4.2, 4.2].forEach((dx) => {
+      const pillar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.55, 0.65, 11, 10), toriiMat);
+      pillar.position.set(tx + dx, 5.5, tz); scene.add(pillar);
+      blobShadow(scene, tx + dx, tz, 1.4);
+    });
+    const top = new THREE.Mesh(new THREE.BoxGeometry(13, 1.1, 1.4), toriiMat);
+    top.position.set(tx, 11.4, tz); scene.add(top);
+    const mid = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.8, 1.1), toriiMat);
+    mid.position.set(tx, 8.6, tz); scene.add(mid);
+    // Red arched bridge (taikobashi) toward the main hall.
+    const bridgeMat = new THREE.MeshLambertMaterial({ color: 0xb03024 });
+    for (let i = 0; i < 7; i++) {
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.5, 5), bridgeMat);
+      const t = i / 6;
+      seg.position.set(X(0.64) + i * 3.2, 0.8 + Math.sin(t * Math.PI) * 1.8, Z(0.60));
+      seg.rotation.z = Math.cos(t * Math.PI) * 0.42;
+      scene.add(seg);
+    }
+  } else {
+    addSign(scene, '鹿児島中央駅', '#1c1c1c', '#ffffff', X(0.50), 12, Z(0.26), 30);
+    addSign(scene, 'アミュプラザ', '#f4f0e6', '#7a2e35', X(0.86), 10, Z(0.34), 22);
+    addSign(scene, '桜島', '#dceef7', '#33506e', X(0.12), 9, Z(0.34), 16);
+  }
+}
+
 function disposeSession() {
   if (!S) return;
   cancelAnimationFrame(S.raf);
@@ -85,15 +199,27 @@ window.MinamiGame3D = {
     const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.shadowMap.enabled = false;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; // warm film look
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault(); // allow restore instead of dying to 2D
+      window.MinamiGame3D.state.error = 'context-lost';
+    });
+    renderer.domElement.addEventListener('webglcontextrestored', () => {
+      window.MinamiGame3D.state.error = '';
+    });
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xa9cfe8);
     scene.fog = new THREE.Fog(0xcfe4f2, 160, 420);
-    const camera = new THREE.PerspectiveCamera(46, 1, 0.5, 900);
+    const camera = new THREE.PerspectiveCamera(55, 1, 0.5, 900);
     scene.add(new THREE.HemisphereLight(0xffffff, 0x8aa37a, 1.15));
     const sun = new THREE.DirectionalLight(0xfff2dd, 1.6);
     sun.position.set(60, 120, 40); scene.add(sun);
 
+    dressEnvironment(scene, city, cfg);
     const player = makePerson(0xe8e2d8, 0x33506e);
+    blobShadow(scene, 0, 0, 1.5);
     scene.add(player);
     for (const [nu, nv] of cfg.npcs) {
       const npc = makePerson(0x1e7a5a, 0x444444);
@@ -140,35 +266,62 @@ window.MinamiGame3D = {
         const fps = S.frames * 1000 / (now - S.fpsTime);
         window.MinamiGame3D.state.fps = Math.round(fps);
         S.frames = 0; S.fpsTime = now;
+        // Adaptive quality lowers resolution only; it must never bounce
+        // the player back to 2D just because a phone/Facebook webview
+        // dips in FPS while loading or walking.
         if (fps < 24 && S.quality === 0) {
           S.quality = 1; renderer.setPixelRatio(1);
-        } else if (fps < 17 && S.quality === 1) {
-          S.slowTime++;
-          if (S.slowTime >= 3) window.MinamiGame3D.state.error = 'slow';
-        } else S.slowTime = 0;
+        } else if (fps < 15 && S.quality === 1) {
+          S.quality = 2; renderer.setPixelRatio(0.85);
+        }
       }
-      // Character controller: joystick vector -> u/v, deltaTime, easing.
+      // Character controller: joystick vector -> world direction.
+      // Camera sits south looking north, so stick up = away from
+      // camera (-v), stick right = +u. Speed is in metres/sec on both
+      // axes (equal), direction comes from the stick itself, and the
+      // body turns smoothly (shortest angle, capped) instead of being
+      // snapped to atan2(velocity) every frame -- that snap, with
+      // unequal axis speeds, made the character spin in circles.
       let ix = S.input.x, iy = S.input.y;
-      if (Math.hypot(ix, iy) < 0.08 && S.target) {
+      let mag = Math.hypot(ix, iy);
+      if (mag < 0.14 && S.target) {
         const du = S.target.u - S.pos.u, dv = S.target.v - S.pos.v;
-        const dist = Math.hypot(du, dv * 0.6);
-        if (dist < 0.012) S.target = null;
-        else { ix = du / dist; iy = dv / dist; }
-      } else if (Math.hypot(ix, iy) >= 0.08) S.target = null;
-      const speedU = 0.085, speedV = 0.16; // cross street in ~12s / lane ~6s
-      const blend = Math.min(1, dt * 9);
-      S.vel.u += (ix * speedU - S.vel.u) * blend;
-      S.vel.v += (iy * speedV - S.vel.v) * blend;
-      const moving = Math.hypot(S.vel.u, S.vel.v) > 0.004;
+        const distM = Math.hypot(du * (cfg.x[1] - cfg.x[0]),
+                                 dv * (cfg.z[1] - cfg.z[0]));
+        if (distM < 1.2) S.target = null;
+        else {
+          ix = du * (cfg.x[1] - cfg.x[0]) / distM;
+          iy = dv * (cfg.z[1] - cfg.z[0]) / distM;
+          mag = 0.85;
+        }
+      } else if (mag >= 0.14) S.target = null;
+      const spanX = cfg.x[1] - cfg.x[0], spanZ = cfg.z[1] - cfg.z[0];
+      const speedM = 15; // metres/sec at full push, same every direction
+      let moving = false;
+      if (mag >= 0.14) {
+        const m = Math.min(1, mag);
+        const dx = ix / mag, dy = iy / mag; // pure direction
+        const blend = Math.min(1, dt * 10); // smooth accel, no drift
+        S.vel.u += (dx * m * speedM / spanX - S.vel.u) * blend;
+        S.vel.v += (dy * m * speedM / spanZ - S.vel.v) * blend;
+        moving = true;
+        // Turn toward stick direction, shortest way, max ~540deg/s.
+        const targetHeading = Math.atan2(dx, dy);
+        let diff = targetHeading - S.heading;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        const maxTurn = 10.2 * dt; // ~585deg/s clamp
+        S.heading += Math.max(-maxTurn, Math.min(maxTurn, diff));
+        S.walkPhase += dt * (6 + m * 6);
+      } else {
+        S.vel.u = 0; S.vel.v = 0; // release = stop immediately
+      }
       if (moving) {
         // Axis-separated AABB collision gives wall sliding.
         let next = collide(S.pos.u + S.vel.u * dt, S.pos.v);
         if (next) S.pos.u = next[0];
         next = collide(S.pos.u, S.pos.v + S.vel.v * dt);
         if (next) S.pos.v = next[1];
-        S.heading = Math.atan2(S.vel.u * (cfg.x[1] - cfg.x[0]),
-                               S.vel.v * (cfg.z[1] - cfg.z[0]));
-        S.walkPhase += dt * 10;
       }
       const px = cfg.x[0] + S.pos.u * (cfg.x[1] - cfg.x[0]);
       const pz = cfg.z[0] + S.pos.v * (cfg.z[1] - cfg.z[0]);
